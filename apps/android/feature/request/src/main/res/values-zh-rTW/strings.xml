@@ -294,8 +294,8 @@
     <string name="directory_checks">僅限聯絡人查核</string>
     <string name="directory_paused">請求已暫停</string>
     <string name="directory_query">名稱或指紋</string>
-    <string name="directory_search">搜尋和篩選</string>
-    <string name="directory_applied">已選取：%1$s</string>
+    <string name="directory_access">存取權</string>
+    <string name="directory_all">所有聯絡人</string>
     <string name="directory_empty">沒有相符的聯絡人。</string>
     <string name="directory_reset">清除搜尋和篩選條件</string>
     <string name="directory_details">聯絡人詳細資料和紀錄</string>

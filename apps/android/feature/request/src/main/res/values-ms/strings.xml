@@ -294,8 +294,8 @@
     <string name="directory_checks">Semakan kenalan sahaja</string>
     <string name="directory_paused">Permintaan dijeda</string>
     <string name="directory_query">Nama atau cap jari</string>
-    <string name="directory_search">Cari dan tapis</string>
-    <string name="directory_applied">Dipilih — %1$s</string>
+    <string name="directory_access">Akses</string>
+    <string name="directory_all">Semua kenalan</string>
     <string name="directory_empty">Tiada kenalan yang sepadan.</string>
     <string name="directory_reset">Kosongkan carian dan penapis</string>
     <string name="directory_details">Butiran dan sejarah kenalan</string>

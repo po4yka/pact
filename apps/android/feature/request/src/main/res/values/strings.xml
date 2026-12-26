@@ -295,8 +295,8 @@
     <string name="directory_checks">Contact checks only</string>
     <string name="directory_paused">Requests paused</string>
     <string name="directory_query">Name or fingerprint</string>
-    <string name="directory_search">Search and filter</string>
-    <string name="directory_applied">Selected — %1$s</string>
+    <string name="directory_access">Access</string>
+    <string name="directory_all">All contacts</string>
     <string name="directory_empty">No matching contacts.</string>
     <string name="directory_reset">Clear search and filters</string>
     <string name="directory_details">Contact details and history</string>

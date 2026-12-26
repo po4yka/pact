@@ -136,6 +136,7 @@
     <string name="intro_last">Yhteyshenkilö lisätty. Lähetä tämä viimeinen tiedosto linkitettyyn puhelimeen, niin se viimeistelee tarkistuksensa.</string>
     <string name="intro_done">Yhteyshenkilö lisätty suoran avainvahvistuksen jälkeen.</string>
     <string name="rotation_title">Vaihda vastaanottoavain</string>
+    <string name="rotation_resume">Jatka avaimen vaihtoa</string>
     <string name="rotation_start">Luo avaintarjous</string>
     <string name="rotation_open">Avaa avaimen vaihtotiedosto</string>
     <string name="rotation_start_note">Allekirjoitetaanko avaintarjous tälle yhteyshenkilölle? Kaikkia yhteyshenkilöitä koskeva vaihto käyttää samaa uutta avainversiota. Viimeistele lähettämällä todiste. Tarkista ennen uutta aloitusta, että mahdollinen aiempi todiste saapui.</string>

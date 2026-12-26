@@ -135,6 +135,7 @@
     <string name="intro_last">連絡先を追加しました。この最後のファイルを連携した端末に送って、その端末側の確認を完了してください。</string>
     <string name="intro_done">直接の鍵確認の後、連絡先を追加しました。</string>
     <string name="rotation_title">受信鍵を変更</string>
+    <string name="rotation_resume">鍵の変更を再開</string>
     <string name="rotation_start">鍵のオファーを作成</string>
     <string name="rotation_open">鍵の変更ファイルを開く</string>
     <string name="rotation_start_note">この連絡先向けの鍵のオファーに署名しますか。すべての連絡先への変更では、同じ新しい鍵バージョンを使います。完了するには証明を送ってください。もう一度始める前に、以前の証明が届いたことを確認してください。</string>

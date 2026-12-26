@@ -136,6 +136,7 @@
     <string name="intro_last">เพิ่มผู้ติดต่อแล้ว ส่งไฟล์สุดท้ายนี้ไปยังโทรศัพท์ที่เชื่อมโยงเพื่อให้ตรวจสอบเสร็จ</string>
     <string name="intro_done">เพิ่มผู้ติดต่อแล้วหลังการยืนยันคีย์โดยตรง</string>
     <string name="rotation_title">เปลี่ยนคีย์รับ</string>
+    <string name="rotation_resume">ดำเนินการเปลี่ยนคีย์ต่อ</string>
     <string name="rotation_start">สร้างข้อเสนอคีย์</string>
     <string name="rotation_open">เปิดไฟล์เปลี่ยนคีย์</string>
     <string name="rotation_start_note">ลงนามข้อเสนอคีย์สำหรับผู้ติดต่อนี้หรือไม่ การเปลี่ยนสำหรับผู้ติดต่อทั้งหมดใช้คีย์เวอร์ชันใหม่เดียวกัน ส่งหลักฐานเพื่อให้เสร็จสิ้น ตรวจสอบว่าหลักฐานก่อนหน้าส่งถึงแล้วก่อนเริ่มใหม่</string>

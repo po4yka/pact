@@ -136,6 +136,7 @@
     <string name="intro_last">Contato adicionado. Envie este último arquivo ao celular vinculado para concluir a verificação dele.</string>
     <string name="intro_done">Contato adicionado após a confirmação direta das chaves.</string>
     <string name="rotation_title">Trocar chave de recebimento</string>
+    <string name="rotation_resume">Retomar a troca de chave</string>
     <string name="rotation_start">Criar uma oferta de chave</string>
     <string name="rotation_open">Abrir um arquivo de troca de chave</string>
     <string name="rotation_start_note">Assinar a oferta de chave para este contato? Uma troca para todos os contatos usa a mesma nova versão de chave. Envie o comprovante para concluir. Confira se qualquer comprovante anterior chegou antes de começar de novo.</string>

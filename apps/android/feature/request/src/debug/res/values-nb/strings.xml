@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakten er lagt til. Send denne siste filen til den tilknyttede telefonen for å fullføre kontrollen der.</string>
     <string name="intro_done">Kontakten er lagt til etter direkte nøkkelbekreftelse.</string>
     <string name="rotation_title">Bytt mottaksnøkkel</string>
+    <string name="rotation_resume">Gjenoppta nøkkelbyttet</string>
     <string name="rotation_start">Opprett et nøkkeltilbud</string>
     <string name="rotation_open">Åpne en fil for nøkkelbytte</string>
     <string name="rotation_start_note">Signere nøkkeltilbudet til denne kontakten? Et bytte for alle kontakter bruker den samme nye nøkkelversjonen. Send beviset for å fullføre. Kontroller at et eventuelt tidligere bevis har kommet fram før du starter på nytt.</string>

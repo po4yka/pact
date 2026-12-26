@@ -71,7 +71,7 @@ A remote contact can exchange contact checks only. To enable other requests, fin
 
 ## Find a contact and resume work
 
-Unlock saved contacts. Search by device name, fingerprint or local name. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again. On iPhone, the device shows how you verified it and that it is paused. Select **Trust history and permissions** or **Resume key change** below it to open the reason. A revoked device shows only that it is revoked, with the same row to the trust history.
+Unlock saved contacts. Search by device name, fingerprint or local name. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again. The device shows how you verified it and that it is paused. Select **Trust history and permissions** or **Resume key change** below it to open the reason. On iPhone, a revoked device shows only that it is revoked, with the same row to the trust history.
 
 If Pact locks after a screenshot, a screen recording or five minutes in the background, the lock screen of the directory tells you the reason. Unlock to continue. A change of screen orientation, theme or text size does not lock Pact.
 
@@ -144,7 +144,7 @@ In **Requests**, open the saved directory. On iPhone, select **Notifications**, 
 
 An [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) also supports alerts between two iPhones. Read the disclosure before you enable either direction. An alert can arrive before the request or fail to arrive. Send the actual message separately. Android has no remote push.
 
-In the directory, select the clock (**History**) at the top on iPhone or open **Request history** on Android to check completed decisions. Pact keeps the full terms for up to 90 days. You can clear the completed entries on this phone. This does not clear copies on another phone or in an exported archive.
+In the directory, select the clock at the top (**History** on iPhone, **Request history** on Android) to check completed decisions. Pact keeps the full terms for up to 90 days. You can clear the completed entries on this phone. This does not clear copies on another phone or in an exported archive.
 
 ## Prepare for loss
 

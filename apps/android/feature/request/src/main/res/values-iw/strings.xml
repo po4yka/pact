@@ -296,8 +296,8 @@
     <string name="directory_checks">בדיקות איש קשר בלבד</string>
     <string name="directory_paused">בקשות מושהות</string>
     <string name="directory_query">שם או טביעת אצבע</string>
-    <string name="directory_search">חיפוש וסינון</string>
-    <string name="directory_applied">נבחר — \u2068%1$s\u2069</string>
+    <string name="directory_access">גישה</string>
+    <string name="directory_all">כל אנשי הקשר</string>
     <string name="directory_empty">אין אנשי קשר תואמים.</string>
     <string name="directory_reset">ניקוי החיפוש והמסננים</string>
     <string name="directory_details">פרטי איש הקשר והיסטוריה</string>

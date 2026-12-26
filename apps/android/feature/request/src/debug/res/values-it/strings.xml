@@ -136,6 +136,7 @@
     <string name="intro_last">Contatto aggiunto. Invia quest’ultimo file al telefono collegato per completare il suo controllo.</string>
     <string name="intro_done">Contatto aggiunto dopo la conferma diretta delle chiavi.</string>
     <string name="rotation_title">Cambia chiave di ricezione</string>
+    <string name="rotation_resume">Riprendi cambio di chiave</string>
     <string name="rotation_start">Crea un’offerta di chiave</string>
     <string name="rotation_open">Apri un file di cambio chiave</string>
     <string name="rotation_start_note">Vuoi firmare l’offerta di chiave per questo contatto? Un cambio per tutti i contatti usa la stessa nuova versione della chiave. Invia la prova per completare. Controlla che un’eventuale prova precedente sia arrivata prima di ricominciare.</string>

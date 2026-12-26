@@ -136,6 +136,7 @@
     <string name="intro_last">Kontak ditambahkan. Kirim file terakhir ini ke ponsel tertaut untuk menyelesaikan pemeriksaannya.</string>
     <string name="intro_done">Kontak ditambahkan setelah konfirmasi kunci langsung.</string>
     <string name="rotation_title">Ganti kunci penerima</string>
+    <string name="rotation_resume">Lanjutkan perubahan kunci</string>
     <string name="rotation_start">Buat tawaran kunci</string>
     <string name="rotation_open">Buka file perubahan kunci</string>
     <string name="rotation_start_note">Tandatangani tawaran kunci untuk kontak ini? Perubahan untuk semua kontak memakai versi kunci baru yang sama. Kirim bukti untuk menyelesaikan. Pastikan bukti sebelumnya sudah sampai sebelum Anda memulai lagi.</string>

@@ -294,8 +294,8 @@
     <string name="directory_checks">연락 확인만</string>
     <string name="directory_paused">요청 일시 중지됨</string>
     <string name="directory_query">이름 또는 지문</string>
-    <string name="directory_search">검색 및 필터</string>
-    <string name="directory_applied">선택됨 — %1$s</string>
+    <string name="directory_access">접근 권한</string>
+    <string name="directory_all">모든 연락처</string>
     <string name="directory_empty">일치하는 연락처가 없어요.</string>
     <string name="directory_reset">검색 및 필터 지우기</string>
     <string name="directory_details">연락처 세부 정보 및 기록</string>

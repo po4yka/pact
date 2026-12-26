@@ -136,6 +136,7 @@
     <string name="intro_last">Kişi eklendi. Kontrolünü tamamlaması için bu son dosyayı bağlı telefona gönderin.</string>
     <string name="intro_done">Kişi, doğrudan anahtar teyidinden sonra eklendi.</string>
     <string name="rotation_title">Alım anahtarını değiştir</string>
+    <string name="rotation_resume">Anahtar değişikliğini sürdür</string>
     <string name="rotation_start">Anahtar teklifi oluştur</string>
     <string name="rotation_open">Anahtar değişikliği dosyası aç</string>
     <string name="rotation_start_note">Bu kişi için anahtar teklifi imzalansın mı? Tüm kişiler için yapılan bir değişiklik aynı yeni anahtar sürümünü kullanır. Bitirmek için kanıtı gönderin. Yeniden başlamadan önce önceki kanıtların ulaştığını kontrol edin.</string>

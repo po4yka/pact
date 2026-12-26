@@ -295,8 +295,8 @@
     <string name="directory_checks">Csak névjegy-ellenőrzés</string>
     <string name="directory_paused">A kérések szünetelnek</string>
     <string name="directory_query">Név vagy ujjlenyomat</string>
-    <string name="directory_search">Keresés és szűrés</string>
-    <string name="directory_applied">Kiválasztva: %1$s</string>
+    <string name="directory_access">Hozzáférés</string>
+    <string name="directory_all">Minden névjegy</string>
     <string name="directory_empty">Nincs egyező névjegy.</string>
     <string name="directory_reset">Keresés és szűrők törlése</string>
     <string name="directory_details">Névjegy adatai és előzményei</string>

@@ -189,6 +189,7 @@ internal fun InboxModel.inboxActions(
         paste = { text -> withSelection(displayed) { paste(text) } },
         endSession = onEndSession,
         pair = if (canPair && (!hasDirectory || displayed != null)) ::startPairing else null,
+        history = if (displayed == null) null else ({ journal() }),
     )
 
 internal fun InboxModel.withSelection(displayed: ContactBook?, action: () -> Unit) {

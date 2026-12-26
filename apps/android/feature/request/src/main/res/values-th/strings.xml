@@ -294,8 +294,8 @@
     <string name="directory_checks" tools:ignore="DuplicateStrings">การตรวจสอบผู้ติดต่อเท่านั้น</string>
     <string name="directory_paused">คำขอถูกหยุดชั่วคราว</string>
     <string name="directory_query">ชื่อหรือลายนิ้วมือคีย์</string>
-    <string name="directory_search">ค้นหาและกรอง</string>
-    <string name="directory_applied">เลือกอยู่ — %1$s</string>
+    <string name="directory_access">การเข้าถึง</string>
+    <string name="directory_all">ผู้ติดต่อทั้งหมด</string>
     <string name="directory_empty">ไม่มีผู้ติดต่อที่ตรงกัน</string>
     <string name="directory_reset">ล้างการค้นหาและตัวกรอง</string>
     <string name="directory_details">รายละเอียดและประวัติของผู้ติดต่อ</string>

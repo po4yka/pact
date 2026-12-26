@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakt hinzugefügt. Senden Sie diese letzte Datei an das verknüpfte Telefon, damit es seine Prüfung abschließt.</string>
     <string name="intro_done">Kontakt nach direkter Schlüsselbestätigung hinzugefügt.</string>
     <string name="rotation_title">Empfangsschlüssel ändern</string>
+    <string name="rotation_resume">Schlüsselwechsel fortsetzen</string>
     <string name="rotation_start">Schlüsselangebot erstellen</string>
     <string name="rotation_open">Datei zum Schlüsselwechsel öffnen</string>
     <string name="rotation_start_note">Das Schlüsselangebot für diesen Kontakt signieren? Ein Wechsel für alle Kontakte verwendet dieselbe neue Schlüsselversion. Senden Sie zum Abschluss den Nachweis. Prüfen Sie vor einem neuen Start, ob frühere Nachweise angekommen sind.</string>

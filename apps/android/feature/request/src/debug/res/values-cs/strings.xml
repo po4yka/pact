@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakt přidán. Pošlete tento poslední soubor na propojený telefon, aby dokončil kontrolu.</string>
     <string name="intro_done">Kontakt přidán po přímém potvrzení klíčů.</string>
     <string name="rotation_title">Změnit přijímací klíč</string>
+    <string name="rotation_resume">Pokračovat ve změně klíče</string>
     <string name="rotation_start">Vytvořit nabídku klíče</string>
     <string name="rotation_open">Otevřít soubor změny klíče</string>
     <string name="rotation_start_note">Podepsat nabídku klíče pro tento kontakt? Změna pro všechny kontakty používá stejnou novou verzi klíče. Změnu dokončíte odesláním důkazu. Než začnete znovu, zkontrolujte, že všechny dřívější důkazy dorazily.</string>

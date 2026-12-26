@@ -136,6 +136,7 @@
     <string name="intro_last">Contact adăugat. Trimite acest ultim fișier pe telefonul legat pentru a-i încheia verificarea.</string>
     <string name="intro_done">Contact adăugat după confirmarea directă a cheilor.</string>
     <string name="rotation_title">Schimbă cheia de primire</string>
+    <string name="rotation_resume">Reia schimbarea cheii</string>
     <string name="rotation_start">Creează o ofertă de cheie</string>
     <string name="rotation_open">Deschide un fișier de schimbare a cheii</string>
     <string name="rotation_start_note">Semnezi oferta de cheie pentru acest contact? O schimbare pentru toate contactele folosește aceeași versiune nouă a cheii. Trimite dovada pentru a termina. Înainte de a o lua de la început, verifică dacă dovezile anterioare au ajuns.</string>

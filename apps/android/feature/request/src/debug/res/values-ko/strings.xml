@@ -135,6 +135,7 @@
     <string name="intro_last">연락처를 추가했어요. 이 마지막 파일을 연동한 휴대전화로 보내 확인을 마치세요.</string>
     <string name="intro_done">기기 간 키 확인 후 연락처를 추가했어요.</string>
     <string name="rotation_title">수신 키 변경</string>
+    <string name="rotation_resume">키 변경 이어서 하기</string>
     <string name="rotation_start">키 제안 만들기</string>
     <string name="rotation_open">키 변경 파일 열기</string>
     <string name="rotation_start_note">이 연락처에 대한 키 제안에 서명할까요? 모든 연락처의 변경에는 같은 새 키 버전이 사용돼요. 마치려면 증명을 보내세요. 다시 시작하기 전에 이전 증명이 도착했는지 확인하세요.</string>

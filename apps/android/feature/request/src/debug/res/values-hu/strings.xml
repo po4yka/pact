@@ -136,6 +136,7 @@
     <string name="intro_last">Névjegy hozzáadva. Ezt az utolsó fájlt küldje az összekapcsolt telefonra, hogy befejezze az ellenőrzést.</string>
     <string name="intro_done">A névjegy a közvetlen kulcsmegerősítés után hozzáadva.</string>
     <string name="rotation_title">Fogadókulcs cseréje</string>
+    <string name="rotation_resume">Kulcscsere folytatása</string>
     <string name="rotation_start">Kulcsajánlat létrehozása</string>
     <string name="rotation_open">Kulcscserefájl megnyitása</string>
     <string name="rotation_start_note">Aláírja a kulcsajánlatot ennek a névjegynek? A minden névjegyet érintő csere ugyanazt az új kulcsverziót használja. A befejezéshez küldje el a bizonyítékot. Mielőtt újrakezdi, ellenőrizze, hogy a korábbi bizonyítékok megérkeztek-e.</string>

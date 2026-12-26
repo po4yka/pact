@@ -135,6 +135,7 @@
     <string name="intro_last">Đã thêm liên hệ. Gửi tệp cuối này đến điện thoại đã liên kết để hoàn tất việc kiểm tra.</string>
     <string name="intro_done">Đã thêm liên hệ sau khi hai thiết bị xác nhận khóa với nhau.</string>
     <string name="rotation_title">Đổi khóa nhận</string>
+    <string name="rotation_resume">Tiếp tục đổi khóa</string>
     <string name="rotation_start">Tạo đề nghị khóa</string>
     <string name="rotation_open">Mở tệp đổi khóa</string>
     <string name="rotation_start_note">Ký đề nghị khóa cho liên hệ này? Đổi khóa cho mọi liên hệ sẽ dùng cùng một phiên bản khóa mới. Gửi bằng chứng để hoàn tất. Trước khi bắt đầu lại, kiểm tra rằng mọi bằng chứng trước đó đã đến.</string>

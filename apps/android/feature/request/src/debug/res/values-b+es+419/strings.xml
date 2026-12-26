@@ -136,6 +136,7 @@
     <string name="intro_last">Se agregó el contacto. Envía este último archivo al teléfono vinculado para terminar su comprobación.</string>
     <string name="intro_done">Se agregó el contacto después de la confirmación directa de claves.</string>
     <string name="rotation_title">Cambiar la clave de recepción</string>
+    <string name="rotation_resume">Reanudar el cambio de clave</string>
     <string name="rotation_start">Crear una oferta de clave</string>
     <string name="rotation_open">Abrir un archivo de cambio de clave</string>
     <string name="rotation_start_note">¿Firmar la oferta de clave para este contacto? Un cambio para todos los contactos usa la misma versión nueva de la clave. Envía la prueba para terminar. Antes de comenzar de nuevo, comprueba que las pruebas anteriores hayan llegado.</string>

@@ -295,8 +295,8 @@
     <string name="directory_checks">მხოლოდ კონტაქტის შემოწმებები</string>
     <string name="directory_paused">მოთხოვნები შეჩერებულია</string>
     <string name="directory_query">სახელი ან ანაბეჭდი</string>
-    <string name="directory_search">ძებნა და გაფილტვრა</string>
-    <string name="directory_applied">არჩეულია — %1$s</string>
+    <string name="directory_access">წვდომა</string>
+    <string name="directory_all">ყველა კონტაქტი</string>
     <string name="directory_empty">შესაბამისი კონტაქტი არ არის.</string>
     <string name="directory_reset">ძებნისა და ფილტრების გასუფთავება</string>
     <string name="directory_details">კონტაქტის დეტალები და ისტორია</string>
