@@ -194,7 +194,7 @@ Apply the first row that matches.
 | Not a pass, and the median P of the 40 runs is less than 120 s | Not a pass. The time goes mostly outside the signing and review steps. The owner selects a faster carrier, and the freeze waits for it, or starts with `payment_opinion` |
 | Not a pass, and the median P of the 40 runs is 120 s or more | Not a pass. Start with `payment_opinion`. A faster carrier alone is not likely to change the result |
 
-The limit of 300 s is the lifetime of an interactive request in Rust. The other numbers are choices of this plan, and no measurement supports them:
+The limit of 300 s is the lifetime of an interactive request in Rust. The other numbers are choices of this plan, and no measurement supports them. On 26 December 2026 the owner accepted 240 s and 20 runs for each carrier.
 
 - **240 s** keeps 60 s in reserve for a first use, surprise and a worse network.
 - **20 runs for each carrier.** When 20 of 20 succeed, at least 86 of 100 runs of the same kind would succeed, with 95% confidence. The runs use the same two people and phones and are not independent, so the real share can be lower. One miss fails the carrier.
