@@ -110,28 +110,12 @@
         func theNewContactIsHighlighted(variant: SnapshotVariant) {
             let list = List {
                 Section {
-                    DeviceIdentity(
-                        name: "Pixel of Anna",
-                        fingerprint: "0000 0001",
-                        large: false,
-                        copies: true
-                    )
-                    .newContactRow(Data([1]), new: Data([2]), highlighted: Data([2]))
+                    ContactCard(contact: savedContact(1, "Pixel of Anna")) {}
+                        .newContactRow(Data([1]), new: Data([2]), highlighted: Data([2]))
                 }
                 Section {
-                    Group {
-                        VStack(alignment: .leading, spacing: 6) {
-                            DeviceIdentity(
-                                name: "iPhone of Boris",
-                                fingerprint: "0000 0002",
-                                large: false,
-                                copies: true
-                            )
-                            NewContactLabel()
-                        }
-                        Button("Open requests") {}
-                    }
-                    .newContactRow(Data([2]), new: Data([2]), highlighted: Data([2]))
+                    ContactCard(contact: savedContact(2, "iPhone of Boris"), isNew: true) {}
+                        .newContactRow(Data([2]), new: Data([2]), highlighted: Data([2]))
                 }
             }
             assertScreen(list, variant, named: "directory-new-contact")

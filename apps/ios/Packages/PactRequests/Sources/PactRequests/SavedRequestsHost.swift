@@ -237,44 +237,21 @@ private struct DirectoryScreen: View {
         }
     }
 
-    private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if let alias = contact.localAlias {
-                Text(requestsText("Local name")).font(.subheadline)
-                Text(verbatim: alias).font(.headline)
-            }
-            DeviceIdentity(
-                name: contact.name,
-                fingerprint: contact.fingerprint,
-                large: false,
-                copies: true,
-                enlarge: { enlarged = OpenFingerprint(contact) }
-            )
-            if model.newContact == contact.id { NewContactLabel() }
-            RemoteVerificationLabel(
-                method: contact.remote,
-                verifiedAt: contact.verifiedAt
-            )
-            #if DEBUG
-                ContactTrustLabel(
-                    contact: contact,
-                    trust: model.trust,
-                    rotating: snapshot.rotating(contact)
-                )
-            #endif
-            if let open = snapshot.records.first(where: {
+    private func contactCard(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
+        ContactCard(
+            contact: contact,
+            isNew: model.newContact == contact.id,
+            open: snapshot.records.first {
                 $0.relationship == contact.id
                     && ($0.status == .pending || $0.status == .reviewing)
-            }) {
-                Text(open.status.text(for: open.intent))
             }
-        }
+        ) { enlarged = OpenFingerprint(contact) }
+        .newContactRow(contact.id, new: model.newContact, highlighted: highlighted)
     }
 
-    @ViewBuilder private func contactRow(_ contact: SavedContact, in snapshot: JournalSnapshot)
+    @ViewBuilder private func requestAction(_ contact: SavedContact, in snapshot: JournalSnapshot)
         -> some View
     {
-        contactLabel(contact, in: snapshot)
         #if DEBUG
             if let reason = DirectoryRoute.pause(
                 of: contact,
@@ -308,11 +285,30 @@ private struct DirectoryScreen: View {
         .accessibilityIdentifier("directory.openContact")
     }
 
-    private func contactSection(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View
-    {
+    @ViewBuilder private func contactSection(
+        _ contact: SavedContact,
+        in snapshot: JournalSnapshot
+    ) -> some View {
+        Section { contactCard(contact, in: snapshot) }
+        #if DEBUG
+            Section {
+                ContactStatus(contact: contact) {
+                    ContactTrustLabel(
+                        contact: contact,
+                        trust: model.trust,
+                        rotating: snapshot.rotating(contact),
+                        textInset: 12
+                    )
+                }
+            }
+            .listSectionSpacing(0)
+        #else
+            if contact.remote != nil {
+                Section { ContactStatus(contact: contact) {} }.listSectionSpacing(0)
+            }
+        #endif
         Section {
-            contactRow(contact, in: snapshot)
-                .newContactRow(contact.id, new: model.newContact, highlighted: highlighted)
+            requestAction(contact, in: snapshot)
             #if DEBUG
                 ContactDetails(contact: contact, model: model, snapshot: snapshot) {
                     revoking = contact

@@ -158,10 +158,11 @@ func remoteMethod(_ method: String) -> LocalizedStringResource {
 struct RemoteVerificationLabel: View {
     let method: String?
     var verifiedAt: Date?
+    var showsStatus = true
 
     var body: some View {
         if let method {
-            Text(requestsText("Remote · Contact checks only"))
+            if showsStatus { Text(requestsText("Remote · Contact checks only")) }
             Text(remoteMethod(method))
             if let verifiedAt {
                 Text(
