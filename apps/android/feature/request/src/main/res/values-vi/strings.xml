@@ -289,8 +289,8 @@
     <string name="directory_checks">Chỉ kiểm tra liên hệ</string>
     <string name="directory_paused">Yêu cầu đang tạm dừng</string>
     <string name="directory_query">Tên hoặc mã băm</string>
-    <string name="directory_search">Tìm kiếm và lọc</string>
-    <string name="directory_applied">Đang chọn — %1$s</string>
+    <string name="directory_access">Quyền truy cập</string>
+    <string name="directory_all">Mọi liên hệ</string>
     <string name="directory_empty">Không có liên hệ phù hợp.</string>
     <string name="directory_reset">Xóa tìm kiếm và bộ lọc</string>
     <string name="directory_details">Chi tiết liên hệ và lịch sử</string>

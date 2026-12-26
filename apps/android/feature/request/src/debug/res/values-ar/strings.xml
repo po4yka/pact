@@ -134,6 +134,7 @@
     <string name="intro_last">تمت إضافة جهة الاتصال. يجب إرسال هذا الملف الأخير إلى الهاتف المرتبط لإكمال فحصه.</string>
     <string name="intro_done">تمت إضافة جهة الاتصال بعد التأكيد المباشر للمفتاح.</string>
     <string name="rotation_title">تغيير مفتاح الاستلام</string>
+    <string name="rotation_resume">استئناف تغيير المفتاح</string>
     <string name="rotation_start">إنشاء عرض مفتاح</string>
     <string name="rotation_open">فتح ملف تغيير المفتاح</string>
     <string name="rotation_start_note">هل يتم توقيع عرض المفتاح لجهة الاتصال هذه؟ يستخدم التغيير لجميع جهات الاتصال إصدار المفتاح الجديد نفسه. يجب إرسال الإثبات لإكمال العملية. يجب التأكد من وصول أي إثبات سابق قبل البدء من جديد.</string>

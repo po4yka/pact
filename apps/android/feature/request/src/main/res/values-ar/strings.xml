@@ -292,8 +292,8 @@
     <string name="directory_checks">فحوص جهة الاتصال فقط</string>
     <string name="directory_paused">الطلبات موقوفة مؤقتًا</string>
     <string name="directory_query">الاسم أو البصمة الرقمية</string>
-    <string name="directory_search">البحث والتصفية</string>
-    <string name="directory_applied">المحدد — \u2068%1$s\u2069</string>
+    <string name="directory_access">الوصول</string>
+    <string name="directory_all">جميع جهات الاتصال</string>
     <string name="directory_empty">لا توجد جهات اتصال مطابقة.</string>
     <string name="directory_reset">مسح البحث والمرشحات</string>
     <string name="directory_details">تفاصيل جهة الاتصال والسجل</string>

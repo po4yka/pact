@@ -4,7 +4,6 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -17,8 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.isolated
@@ -41,7 +38,9 @@ internal val SavedContact.effectiveAccess: ContactAccess
 internal class DirectoryFilter {
     var query by mutableStateOf("")
     var access by mutableStateOf<ContactAccess?>(null)
-    var open by mutableStateOf(false)
+
+    val active: Boolean
+        get() = access != null || query.isNotBlank()
 
     fun matching(devices: List<SavedContact>): List<SavedContact> {
         val search = query.filterNot(Char::isWhitespace)
@@ -57,11 +56,10 @@ internal class DirectoryFilter {
     fun reset() {
         access = null
         query = ""
-        open = false
     }
 }
 
-private fun ContactAccess.filterLabel(): Int =
+internal fun ContactAccess.filterLabel(): Int =
     when (this) {
         ContactAccess.Ordinary -> R.string.directory_ordinary
         ContactAccess.Checks -> R.string.directory_checks
@@ -69,39 +67,11 @@ private fun ContactAccess.filterLabel(): Int =
     }
 
 @Composable
-internal fun SearchDevices(filter: DirectoryFilter, empty: Boolean) {
-    Column(Modifier.padding(horizontal = 16.dp)) {
-        if (filter.open) {
-            Field(R.string.directory_query, filter.query, true) { filter.query = it }
-            ContactAccess.entries.forEach { access ->
-                AccessFilterButton(filter, access)
-            }
-            if (empty) Text(stringResource(R.string.directory_empty))
-            TextButton(filter::reset) { Text(stringResource(R.string.directory_reset)) }
-        } else {
-            TextButton({ filter.open = true }) { Text(stringResource(R.string.directory_search)) }
-        }
-    }
-}
-
-@Composable
-private fun AccessFilterButton(filter: DirectoryFilter, access: ContactAccess) {
-    val selected = filter.access == access
-    val label = stringResource(access.filterLabel())
-    TextButton({ filter.access = if (selected) null else access }) {
-        Text(if (selected) stringResource(R.string.directory_applied, label) else label)
-    }
-}
-
-@Composable
 internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: SavedContact) {
     var showing by remember { mutableStateOf(false) }
     val title = stringResource(R.string.directory_details)
-    TextButton(
-        { showing = true },
-        Modifier.sensitiveData().semantics { contentDescription = "$title · ${contact.label}" },
-    ) {
-        Text(title)
+    DirectoryRow(R.string.directory_details, R.drawable.request_info, contact.label) {
+        showing = true
     }
     if (!showing) return
     val editor = remember(contact) { AliasEditor(contact.localAlias) }

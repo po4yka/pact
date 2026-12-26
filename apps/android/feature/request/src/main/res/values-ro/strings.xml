@@ -296,8 +296,8 @@
     <string name="directory_checks">Doar verificări de contact</string>
     <string name="directory_paused">Cereri în pauză</string>
     <string name="directory_query">Nume sau amprentă</string>
-    <string name="directory_search">Caută și filtrează</string>
-    <string name="directory_applied">Selectat — %1$s</string>
+    <string name="directory_access">Acces</string>
+    <string name="directory_all">Toate contactele</string>
     <string name="directory_empty">Niciun contact găsit.</string>
     <string name="directory_reset">Șterge căutarea și filtrele</string>
     <string name="directory_details">Detaliile și istoricul contactului</string>

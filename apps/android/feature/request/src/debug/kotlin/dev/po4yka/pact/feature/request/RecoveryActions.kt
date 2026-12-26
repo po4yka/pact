@@ -21,11 +21,15 @@ import dev.po4yka.pact.core.ffi.RecoveryTask
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
-internal fun RecoveryActions(model: InboxModel, book: ContactBook) {
+internal fun RecoveryActions(
+    model: InboxModel,
+    book: ContactBook,
+    row: @Composable (Int, () -> Unit) -> Unit = { label, open -> TransferButton(label, open) },
+) {
     val journal = model.persistent as? RecoveryJournal ?: return
     val operation = retain(model, book) { DirectoryOperation(model, book) }
     var tasks by retain(book) { mutableStateOf<ImmutableList<RecoveryTask>?>(null) }
-    TransferButton(R.string.remote_resume) {
+    row(R.string.remote_resume) {
         operation.run(R.string.pending_failure) { tasks = journal.recoveryTasks(book.devices) }
     }
     tasks?.let { list ->

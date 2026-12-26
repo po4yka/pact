@@ -11,6 +11,7 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.setValue
@@ -26,11 +27,18 @@ import dev.po4yka.pact.core.ffi.ContactAccess
  * state until the directory locks or the user leaves the screen.
  */
 @Composable
-private fun DirectoryTools(actions: SavedActions, book: ContactBook) {
+private fun KeptTools(
+    actions: SavedActions,
+    key: String,
+    content: @Composable (TransferSlots) -> Unit,
+) {
     val tools = actions.tools ?: return
-    actions.kept?.LocalRetainedValuesStoreProvider("tools") {
-        tools.receive(book, actions.directory)
-    }
+    actions.kept?.LocalRetainedValuesStoreProvider(key) { content(tools) }
+}
+
+@Composable
+private fun DirectoryTools(actions: SavedActions, book: ContactBook) {
+    KeptTools(actions, "tools") { it.receive(book, actions.directory) }
 }
 
 internal fun LazyListScope.savedActions(
@@ -40,7 +48,7 @@ internal fun LazyListScope.savedActions(
     actions: SavedActions,
     filter: DirectoryFilter,
 ) {
-    if (actions.directory) directoryItems(model, book, state, actions, filter)
+    if (actions.directory) directoryItems(model, book, actions, filter)
     else contactItems(model, book, state, actions)
     item { JournalActions(model, book) }
 }
@@ -48,17 +56,18 @@ internal fun LazyListScope.savedActions(
 private fun LazyListScope.directoryItems(
     model: InboxModel,
     book: ContactBook,
-    state: InboxState,
     actions: SavedActions,
     filter: DirectoryFilter,
 ) {
     val empty = book.devices.isEmpty()
     if (empty) item { EmptyDirectory(if (actions.canPair) model::startPairing else null) }
-    item { HistoryAction(model, state.historyCount) }
+    if (!empty && actions.tools != null) {
+        item { KeptTools(actions, "resume") { it.resume(book) } }
+    }
     if (actions.canPair && !empty) pairItem(model)
     if (actions.tools != null) item { DirectoryTools(actions, book) }
     if (empty) item { PhoneLossGuide(true, Modifier.padding(horizontal = 16.dp)) }
-    savedDevices(model, book, filter, actions.openRequests)
+    directoryContacts(model, book, actions, filter)
     blockedDevices(model, book)
 }
 
@@ -73,7 +82,7 @@ private fun LazyListScope.contactItems(
         item { key(book) { SelectedContactActions(model, book, state) } }
         if (actions.canPair) pairItem(model)
     }
-    savedDevices(model, book, null, actions.openRequests)
+    savedDevices(model, book)
     item { HistoryAction(model, state.historyCount) }
 }
 
@@ -131,36 +140,52 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
     }
 }
 
-private fun LazyListScope.savedDevices(
+private fun LazyListScope.directoryContacts(
     model: InboxModel,
     book: ContactBook,
-    filter: DirectoryFilter?,
-    openRequests: (() -> Unit)?,
+    actions: SavedActions,
+    filter: DirectoryFilter,
 ) {
     if (book.devices.isEmpty()) return
-    item { SectionTitle(stringResource(R.string.book_devices)) }
-    val visible = filter?.matching(book.devices) ?: book.devices
-    if (filter != null) item { SearchDevices(filter, visible.isEmpty()) }
+    val visible = filter.matching(book.devices)
+    item { SearchDevices(filter, visible.isEmpty()) }
     items(
         visible.size,
         key = { if (book.added?.marks(visible[it]) == true) NewContact.KEY else it },
     ) { index ->
         val device = visible[index]
-        val added = book.added?.takeIf { it.marks(device) }
+        val paused = device.effectiveAccess == ContactAccess.Paused
+        val trust: @Composable () -> Unit = {
+            KeptTools(actions, "trust ${device.deviceId}") { it.trust(book, device) }
+        }
         key(book, device) {
-            OutlinedCard(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                colors = newContactCardColors(added),
+            ContactCard(
+                device,
+                added = book.added?.takeIf { it.marks(device) },
+                openRequests =
+                    if (paused) null
+                    else
+                        ({
+                            model.withSelection(book) { model.select(device, actions.openRequests) }
+                        }),
+                trust = if (paused && actions.tools != null) trust else null,
             ) {
-                if (added != null) NewContactLabel(added)
-                ContactChoice(
-                    device,
-                    book.selected?.deviceId == device.deviceId,
-                    openRequests != null,
-                ) {
-                    model.withSelection(book) { model.select(device, openRequests) }
+                ContactDetails(model, book, device)
+            }
+        }
+    }
+}
+
+private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
+    if (book.devices.isEmpty()) return
+    item { SectionTitle(stringResource(R.string.book_devices)) }
+    items(book.devices.size) { index ->
+        val device = book.devices[index]
+        key(book, device) {
+            OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                ContactChoice(device, book.selected?.deviceId == device.deviceId) {
+                    model.withSelection(book) { model.select(device) }
                 }
-                if (filter != null) ContactDetails(model, book, device)
             }
         }
     }
@@ -169,12 +194,15 @@ private fun LazyListScope.savedDevices(
 @Composable
 private fun HistoryAction(model: InboxModel, count: Int?) {
     TextButton({ model.journal() }, Modifier.padding(horizontal = 16.dp)) {
-        Text(
-            if (count == null) stringResource(R.string.book_history)
-            else stringResource(R.string.book_count, count),
-        )
+        Text(historyTitle(count))
     }
 }
+
+@Composable
+@ReadOnlyComposable
+internal fun historyTitle(count: Int?): String =
+    if (count == null) stringResource(R.string.book_history)
+    else stringResource(R.string.book_count, count)
 
 @Composable
 private fun JournalActions(model: InboxModel, book: ContactBook) {

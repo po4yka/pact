@@ -295,8 +295,8 @@
     <string name="directory_checks">Yalnızca kişi kontrolleri</string>
     <string name="directory_paused">İstekler duraklatıldı</string>
     <string name="directory_query">Ad veya parmak izi</string>
-    <string name="directory_search">Ara ve filtrele</string>
-    <string name="directory_applied">Seçilen: %1$s</string>
+    <string name="directory_access">Erişim</string>
+    <string name="directory_all">Tüm kişiler</string>
     <string name="directory_empty">Eşleşen kişi yok.</string>
     <string name="directory_reset">Aramayı ve filtreleri temizle</string>
     <string name="directory_details">Kişi ayrıntıları ve geçmiş</string>

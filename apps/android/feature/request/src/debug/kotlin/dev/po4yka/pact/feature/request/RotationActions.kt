@@ -28,11 +28,12 @@ internal fun RotationActions(
     devices: DeviceEnrollment,
     operation: DirectoryOperation,
     resume: SavedContact? = null,
+    row: @Composable (Int, () -> Unit) -> Unit = { label, open -> TransferButton(label, open) },
     output: (DeviceDocument) -> Unit,
 ) {
     var generation by retain(book) { mutableStateOf<DeviceGeneration?>(null) }
     val selection = retain(book, devices) { RotationSelection(devices) }
-    TransferButton(R.string.rotation_title) {
+    row(R.string.rotation_title) {
         selection.clear()
         if (generation != null) generation = null
         else

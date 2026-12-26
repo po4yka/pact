@@ -295,8 +295,8 @@
     <string name="directory_checks">Μόνο έλεγχοι επαφής</string>
     <string name="directory_paused">Αιτήματα σε παύση</string>
     <string name="directory_query">Όνομα ή αποτύπωμα</string>
-    <string name="directory_search">Αναζήτηση και φίλτρο</string>
-    <string name="directory_applied">Ενεργό φίλτρο — %1$s</string>
+    <string name="directory_access">Πρόσβαση</string>
+    <string name="directory_all">Όλες οι επαφές</string>
     <string name="directory_empty">Καμία επαφή που να ταιριάζει.</string>
     <string name="directory_reset">Απαλοιφή αναζήτησης και φίλτρων</string>
     <string name="directory_details">Στοιχεία και ιστορικό επαφής</string>

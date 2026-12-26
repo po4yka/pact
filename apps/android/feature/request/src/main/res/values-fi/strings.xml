@@ -295,8 +295,8 @@
     <string name="directory_checks">Vain tarkistukset</string>
     <string name="directory_paused">Pyynnöt keskeytetty</string>
     <string name="directory_query">Nimi tai sormenjälki</string>
-    <string name="directory_search">Haku ja suodatus</string>
-    <string name="directory_applied">Valittu — %1$s</string>
+    <string name="directory_access">Käyttöoikeus</string>
+    <string name="directory_all">Kaikki yhteyshenkilöt</string>
     <string name="directory_empty">Ei vastaavia yhteyshenkilöitä.</string>
     <string name="directory_reset">Tyhjennä haku ja suodattimet</string>
     <string name="directory_details">Yhteyshenkilön tiedot ja historia</string>

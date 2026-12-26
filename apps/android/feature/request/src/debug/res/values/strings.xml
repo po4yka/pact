@@ -136,6 +136,7 @@
     <string name="intro_last">Contact added. Send this last file to the linked phone to finish its check.</string>
     <string name="intro_done">Contact added after direct key confirmation.</string>
     <string name="rotation_title">Change receive key</string>
+    <string name="rotation_resume">Resume key change</string>
     <string name="rotation_start">Create a key offer</string>
     <string name="rotation_open">Open a key change file</string>
     <string name="rotation_start_note">Sign the key offer for this contact? A change for all contacts uses the same new key version. Send the proof to finish. Check that any earlier proof arrived before you start again.</string>

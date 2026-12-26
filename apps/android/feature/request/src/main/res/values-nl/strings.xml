@@ -295,8 +295,8 @@
     <string name="directory_checks">Alleen contactcontroles</string>
     <string name="directory_paused">Verzoeken gepauzeerd</string>
     <string name="directory_query">Naam of vingerafdruk</string>
-    <string name="directory_search">Zoeken en filteren</string>
-    <string name="directory_applied">Geselecteerd — %1$s</string>
+    <string name="directory_access">Toegang</string>
+    <string name="directory_all">Alle contacten</string>
     <string name="directory_empty">Geen contacten gevonden.</string>
     <string name="directory_reset">Zoekopdracht en filters wissen</string>
     <string name="directory_details">Contactdetails en geschiedenis</string>

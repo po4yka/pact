@@ -16,6 +16,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -178,7 +179,9 @@ class DirectoryPromptsTest {
         empty()
         compose.onNodeWithText("No contacts yet").assertIsDisplayed()
         compose.onAllNodesWithText("Pair with a contact").assertCountEquals(1)
-        compose.onNodeWithText("Request history", substring = true).assertIsDisplayed()
+        compose
+            .onNodeWithContentDescription("Request history", substring = true)
+            .assertIsDisplayed()
         capture("contacts_empty")
     }
 
@@ -186,8 +189,8 @@ class DirectoryPromptsTest {
     @Config(qualifiers = "ar-ldrtl-w390dp-h880dp-xxhdpi")
     fun theDirectoryWithoutAContactFromRightToLeft() {
         empty(dark = true, LayoutDirection.Rtl)
-        val row = compose.onNodeWithText("سجل الطلبات").getUnclippedBoundsInRoot()
-        assertTrue(row.left > 195.dp)
+        val row = compose.onNodeWithContentDescription("سجل الطلبات").getUnclippedBoundsInRoot()
+        assertTrue(row.right < 195.dp)
         capture("contacts_empty_rtl_dark")
     }
 }

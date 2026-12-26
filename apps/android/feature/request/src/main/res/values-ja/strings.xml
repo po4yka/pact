@@ -294,8 +294,8 @@
     <string name="directory_checks">連絡先確認のみ</string>
     <string name="directory_paused">リクエストは一時停止中</string>
     <string name="directory_query">名前またはフィンガープリント</string>
-    <string name="directory_search">検索と絞り込み</string>
-    <string name="directory_applied">選択中：%1$s</string>
+    <string name="directory_access">アクセス</string>
+    <string name="directory_all">すべての連絡先</string>
     <string name="directory_empty">該当する連絡先はありません。</string>
     <string name="directory_reset">検索と絞り込みを解除</string>
     <string name="directory_details">連絡先の詳細と履歴</string>

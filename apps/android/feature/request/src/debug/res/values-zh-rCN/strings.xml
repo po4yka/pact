@@ -133,6 +133,7 @@
     <string name="intro_last">联系人已添加。将最后这个文件发送到已关联手机以完成它的核查。</string>
     <string name="intro_done">直接确认密钥后，联系人已添加。</string>
     <string name="rotation_title">更换接收密钥</string>
+    <string name="rotation_resume">继续密钥更改</string>
     <string name="rotation_start">创建密钥邀约</string>
     <string name="rotation_open">打开密钥更改文件</string>
     <string name="rotation_start_note">要为此联系人签署密钥邀约吗？对所有联系人的更改使用同一个新密钥版本。发送证明即可完成。重新开始前，先确认之前的证明已送达。</string>

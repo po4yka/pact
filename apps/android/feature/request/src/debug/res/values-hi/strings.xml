@@ -134,6 +134,7 @@
     <string name="intro_last">संपर्क जुड़ गया। जाँच पूरी करने के लिए यह आखिरी फ़ाइल लिंक किए गए फ़ोन पर भेजें।</string>
     <string name="intro_done">सीधी कुंजी पुष्टि के बाद संपर्क जुड़ गया।</string>
     <string name="rotation_title">प्राप्त करने की कुंजी बदलें</string>
+    <string name="rotation_resume">कुंजी बदलाव फिर शुरू करें</string>
     <string name="rotation_start">कुंजी ऑफ़र बनाएँ</string>
     <string name="rotation_open">कुंजी बदलाव फ़ाइल खोलें</string>
     <string name="rotation_start_note">इस संपर्क के लिए कुंजी ऑफ़र पर हस्ताक्षर करें? सभी संपर्कों के लिए बदलाव में एक ही नया कुंजी वर्ज़न इस्तेमाल होता है। पूरा करने के लिए प्रमाण भेजें। फिर से शुरू करने से पहले जाँचें कि पहले वाला प्रमाण पहुँचा या नहीं।</string>

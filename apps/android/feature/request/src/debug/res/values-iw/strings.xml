@@ -136,6 +136,7 @@
     <string name="intro_last">איש הקשר נוסף. יש לשלוח את הקובץ האחרון הזה לטלפון המקושר כדי להשלים את הבדיקה שלו.</string>
     <string name="intro_done">איש הקשר נוסף אחרי אישור ישיר של המפתח.</string>
     <string name="rotation_title">החלפת מפתח הקבלה</string>
+    <string name="rotation_resume">המשך החלפת המפתח</string>
     <string name="rotation_start">יצירת הצעת מפתח</string>
     <string name="rotation_open">פתיחת קובץ החלפת מפתח</string>
     <string name="rotation_start_note">לחתום על הצעת המפתח עבור איש הקשר הזה? החלפה עבור כל אנשי הקשר משתמשת באותה גרסת מפתח חדשה. כדי לסיים יש לשלוח את ההוכחה. לפני שמתחילים מחדש, יש לוודא שכל הוכחה קודמת הגיעה.</string>

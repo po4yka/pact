@@ -136,6 +136,7 @@
     <string name="intro_last">Contact ajouté. Envoyez ce dernier fichier au téléphone lié pour terminer sa vérification.</string>
     <string name="intro_done">Contact ajouté après confirmation directe des clés.</string>
     <string name="rotation_title">Changer la clé de réception</string>
+    <string name="rotation_resume">Reprendre le changement de clé</string>
     <string name="rotation_start">Créer une offre de clé</string>
     <string name="rotation_open">Ouvrir un fichier de changement de clé</string>
     <string name="rotation_start_note">Signer l’offre de clé pour ce contact ? Un changement pour tous les contacts utilise la même nouvelle version de clé. Envoyez la preuve pour terminer. Vérifiez que toute preuve antérieure est bien arrivée avant de recommencer.</string>
