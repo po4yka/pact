@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakten har lagts till. Skicka den sista filen till den länkade telefonen för att slutföra dess kontroll.</string>
     <string name="intro_done">Kontakten har lagts till efter direkt nyckelbekräftelse.</string>
     <string name="rotation_title">Byt mottagningsnyckel</string>
+    <string name="rotation_resume">Återuppta nyckelbytet</string>
     <string name="rotation_start">Skapa ett nyckelerbjudande</string>
     <string name="rotation_open">Öppna en nyckelbytesfil</string>
     <string name="rotation_start_note">Signera nyckelerbjudandet till den här kontakten? Ett byte för alla kontakter använder samma nya nyckelversion. Skicka beviset för att slutföra. Kontrollera att tidigare bevis har kommit fram innan du börjar om.</string>

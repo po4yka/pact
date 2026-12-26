@@ -99,7 +99,7 @@ class NewContactTest {
         compose.onNodeWithText("New contact").assertDoesNotExist()
         assertFalse(book.added?.highlighted == true)
         compose.runOnIdle { shown.value = true }
-        compose.onNodeWithText("Paired devices").assertIsDisplayed()
+        compose.onNodeWithText("Name or fingerprint").assertIsDisplayed()
         assertFalse(book.added?.highlighted == true)
     }
 

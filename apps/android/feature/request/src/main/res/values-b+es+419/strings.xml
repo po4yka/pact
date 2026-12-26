@@ -296,8 +296,8 @@
     <string name="directory_checks">Solo comprobaciones de contacto</string>
     <string name="directory_paused">Solicitudes en pausa</string>
     <string name="directory_query">Nombre o huella digital de clave</string>
-    <string name="directory_search">Buscar y filtrar</string>
-    <string name="directory_applied">Seleccionado — %1$s</string>
+    <string name="directory_access">Acceso</string>
+    <string name="directory_all">Todos los contactos</string>
     <string name="directory_empty">No hay contactos que coincidan.</string>
     <string name="directory_reset">Borrar búsqueda y filtros</string>
     <string name="directory_details">Datos e historial del contacto</string>

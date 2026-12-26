@@ -288,8 +288,8 @@
     <string name="directory_checks">सिर्फ़ संपर्क जाँच</string>
     <string name="directory_paused">अनुरोध रुके हुए</string>
     <string name="directory_query">नाम या फ़िंगरप्रिंट</string>
-    <string name="directory_search">खोजें और फ़िल्टर करें</string>
-    <string name="directory_applied">चुना हुआ — %1$s</string>
+    <string name="directory_access">ऐक्सेस</string>
+    <string name="directory_all">सभी संपर्क</string>
     <string name="directory_empty">कोई मिलता-जुलता संपर्क नहीं।</string>
     <string name="directory_reset">खोज और फ़िल्टर साफ़ करें</string>
     <string name="directory_details">संपर्क का विवरण और इतिहास</string>

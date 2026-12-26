@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.FingerprintBlock
+import dev.po4yka.pact.core.designsystem.R as DesignR
+import dev.po4yka.pact.core.designsystem.StatusContent
+import dev.po4yka.pact.core.designsystem.StatusRole
+import dev.po4yka.pact.core.designsystem.StatusSymbol
+import dev.po4yka.pact.core.designsystem.StatusView
+import dev.po4yka.pact.core.designsystem.TrustStatePresentation
+import dev.po4yka.pact.core.designsystem.content
+import dev.po4yka.pact.core.designsystem.isolated
+import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.ContactAccess
+import dev.po4yka.pact.core.ffi.SavedContact
+import java.util.Date
+
+/**
+ * A contact of the directory: its names and fingerprint in a card, its status below, then a card
+ * with its actions. [openRequests] is null for a paused contact. [trust] shows the action that can
+ * end the pause.
+ */
+@Composable
+internal fun ContactCard(
+    device: SavedContact,
+    added: NewContact?,
+    openRequests: (() -> Unit)?,
+    trust: (@Composable () -> Unit)?,
+    details: @Composable () -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedCard(Modifier.fillMaxWidth(), colors = newContactCardColors(added)) {
+            if (added != null) NewContactLabel(added)
+            ContactIdentity(device)
+        }
+        contactStatus(device).forEach { StatusView(it, Modifier.fillMaxWidth()) }
+        OutlinedCard(Modifier.fillMaxWidth()) {
+            if (openRequests != null) {
+                DirectoryRow(
+                    R.string.book_open_requests,
+                    R.drawable.request_inbox,
+                    device.label,
+                    openRequests,
+                )
+                HorizontalDivider()
+            }
+            if (trust != null) {
+                trust()
+                HorizontalDivider()
+            }
+            details()
+        }
+    }
+}
+
+@Composable
+private fun ContactIdentity(device: SavedContact) {
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(DesignR.drawable.symbol_smartphone), contentDescription = null)
+            Column(Modifier.semantics(mergeDescendants = true) {}.sensitiveData()) {
+                device.localAlias?.let {
+                    Text(
+                        stringResource(R.string.alias_label, isolated(it)),
+                        Modifier.sensitiveData(),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
+                Text(
+                    device.name,
+                    Modifier.sensitiveData(),
+                    style =
+                        if (device.localAlias == null) MaterialTheme.typography.titleMedium
+                        else MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    stringResource(R.string.device_reported),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+        DeviceFingerprint(device)
+    }
+}
+
+/** The facts of the core about a contact. A pause does not hide how the contact was added. */
+@Composable
+@ReadOnlyComposable
+private fun contactStatus(device: SavedContact): List<StatusContent> = buildList {
+    val method = device.remote
+    when {
+        method != null ->
+            add(
+                StatusContent(
+                    StatusRole.Attention,
+                    StatusSymbol.Warning,
+                    stringResource(R.string.remote_contact_check),
+                    listOfNotNull(
+                            remoteMethodLabel(method),
+                            device.verifiedAt?.let { dateTimeFormat().format(Date.from(it)) },
+                        )
+                        .joinToString("\n"),
+                ),
+            )
+        device.introduced == true ->
+            add(
+                StatusContent(
+                    StatusRole.Attention,
+                    StatusSymbol.Warning,
+                    stringResource(R.string.contact_introduced),
+                ),
+            )
+        device.introduced == false -> add(TrustStatePresentation.Verified.content())
+    }
+    if (device.effectiveAccess == ContactAccess.Paused) {
+        add(TrustStatePresentation.Suspended.content())
+    } else if (device.access == ContactAccess.Checks) {
+        add(
+            StatusContent(
+                StatusRole.Neutral,
+                StatusSymbol.HowToReg,
+                stringResource(R.string.contact_checks),
+            ),
+        )
+    }
+}
+
+/** A row that opens a screen or a task. [target] names the contact for TalkBack. */
+@Composable
+internal fun DirectoryRow(label: Int, icon: Int, target: String? = null, onClick: () -> Unit) {
+    val title = stringResource(label)
+    val owner =
+        if (target == null) Modifier
+        else Modifier.sensitiveData().semantics { contentDescription = "$title · $target" }
+    ListItem(
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        modifier = owner.clickable(role = Role.Button, onClick = onClick),
+        leadingContent = { Icon(painterResource(icon), contentDescription = null) },
+        trailingContent = {
+            Icon(painterResource(R.drawable.request_disclosure), contentDescription = null)
+        },
+    ) {
+        Text(title)
+    }
+}
+
+@Composable
+internal fun DeviceFingerprint(device: SavedContact) {
+    FingerprintBlock(
+        stringResource(R.string.device_fingerprint),
+        device.deviceId,
+        large = false,
+        copyOwner = device.label,
+    ) {
+        device.localAlias?.let {
+            Text(
+                stringResource(R.string.alias_label, isolated(it)),
+                Modifier.sensitiveData(),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+        }
+        DialogTerm(stringResource(R.string.device_reported), device.name)
+    }
+}

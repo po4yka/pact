@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakt dodany. Wyślij ten ostatni plik na powiązany telefon, aby dokończył sprawdzanie.</string>
     <string name="intro_done">Kontakt dodany po bezpośrednim potwierdzeniu klucza.</string>
     <string name="rotation_title">Zmień klucz odbierania</string>
+    <string name="rotation_resume">Wznów zmianę klucza</string>
     <string name="rotation_start">Utwórz ofertę klucza</string>
     <string name="rotation_open">Otwórz plik zmiany klucza</string>
     <string name="rotation_start_note">Podpisać ofertę klucza dla tego kontaktu? Zmiana dla wszystkich kontaktów używa tej samej nowej wersji klucza. Aby ją dokończyć, wyślij dowód. Przed ponownym rozpoczęciem sprawdź, czy wcześniejszy dowód dotarł.</string>

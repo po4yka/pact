@@ -295,8 +295,8 @@
     <string name="directory_checks">Endast kontaktkontroller</string>
     <string name="directory_paused">Förfrågningar pausade</string>
     <string name="directory_query">Namn eller fingeravtryck</string>
-    <string name="directory_search">Sök och filtrera</string>
-    <string name="directory_applied">Vald — %1$s</string>
+    <string name="directory_access">Åtkomst</string>
+    <string name="directory_all">Alla kontakter</string>
     <string name="directory_empty">Inga matchande kontakter.</string>
     <string name="directory_reset">Rensa sökning och filter</string>
     <string name="directory_details">Kontaktuppgifter och historik</string>

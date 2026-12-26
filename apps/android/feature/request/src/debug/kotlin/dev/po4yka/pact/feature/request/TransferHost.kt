@@ -9,10 +9,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,7 +30,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.ContactAccess
+import dev.po4yka.pact.core.ffi.DeviceEnrollment
+import dev.po4yka.pact.core.ffi.RecoveryJournal
+import dev.po4yka.pact.core.ffi.SavedContact
 import dev.po4yka.pact.core.ffi.TransferPacket
 import dev.po4yka.pact.core.ffi.decodeFile
 import dev.po4yka.pact.core.ffi.encodeFile
@@ -79,6 +86,8 @@ fun transferSlots(
                 }
             }
         },
+        resume = { book -> ResumeExchange(model, book) },
+        trust = { book, contact -> EndPause(model, book, contact) },
         send = { screen ->
             key(screen) {
                 SendFiles(model, radio, screen) {
@@ -94,6 +103,53 @@ fun transferSlots(
             }
         },
     )
+}
+
+@Composable
+private fun ResumeExchange(model: InboxModel, book: ContactBook) {
+    if (model.persistent !is RecoveryJournal) return
+    OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        RecoveryActions(model, book) { label, open ->
+            DirectoryRow(label, DesignR.drawable.symbol_sync, onClick = open)
+        }
+    }
+}
+
+/** The history of trust ends its own pause. An unfinished key change has its own task. */
+@Composable
+private fun EndPause(model: InboxModel, book: ContactBook, contact: SavedContact) {
+    val devices = model.persistent as? DeviceEnrollment ?: return
+    val operation = retain(model, book) { DirectoryOperation(model, book) }
+    var output by retain(book) { mutableStateOf<DeviceDocument?>(null) }
+    if (contact.access == ContactAccess.Paused) {
+        TrustActions(
+            devices,
+            operation,
+            model::refresh,
+            { label, open -> DirectoryRow(label, R.drawable.request_trust, contact.label, open) },
+        ) {
+            output = it
+        }
+    } else {
+        RotationActions(
+            book,
+            devices,
+            operation,
+            contact,
+            { _, open ->
+                DirectoryRow(
+                    R.string.rotation_resume,
+                    DesignR.drawable.symbol_sync,
+                    contact.label,
+                    open,
+                )
+            },
+        ) {
+            output = it
+        }
+    }
+    operation.Status()
+    output?.let { document -> DeliverDeviceDocument(document, operation) { output = null } }
 }
 
 @Composable

@@ -27,7 +27,7 @@ class ContactChoiceTest {
     fun copyDoesNotSelectTheContact() {
         copy(ContactAccess.Ordinary)
         assertEquals(0, selections)
-        compose.onNode(hasText("Phone") and hasText("Open requests")).performClick()
+        compose.onNode(hasText("Phone") and hasText("Select device")).performClick()
         compose.runOnIdle { assertEquals(1, selections) }
     }
 
@@ -40,7 +40,7 @@ class ContactChoiceTest {
     private fun copy(access: ContactAccess) {
         val contact = SavedContact(byteArrayOf(1), "Phone", "2abb36f1 76f54a93", access = access)
         compose.setContent {
-            Themed { ContactChoice(contact, false, opensRequests = true) { selections++ } }
+            Themed { ContactChoice(contact, false) { selections++ } }
         }
         compose
             .onNode(hasContentDescription("Copy device fingerprint", substring = true))

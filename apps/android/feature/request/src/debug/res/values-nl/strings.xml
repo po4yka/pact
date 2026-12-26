@@ -136,6 +136,7 @@
     <string name="intro_last">Contact toegevoegd. Stuur dit laatste bestand naar de gelinkte telefoon om de controle daar af te ronden.</string>
     <string name="intro_done">Contact toegevoegd na rechtstreekse bevestiging van de sleutel.</string>
     <string name="rotation_title">Ontvangstsleutel wijzigen</string>
+    <string name="rotation_resume">Sleutelwijziging hervatten</string>
     <string name="rotation_start">Een sleutelaanbod maken</string>
     <string name="rotation_open">Een sleutelwijzigingsbestand openen</string>
     <string name="rotation_start_note">Het sleutelaanbod voor dit contact ondertekenen? Een wijziging voor alle contacten gebruikt dezelfde nieuwe sleutelversie. Stuur het bewijs om af te ronden. Controleer of een eerder bewijs is aangekomen voordat je opnieuw begint.</string>

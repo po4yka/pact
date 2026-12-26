@@ -136,6 +136,7 @@
     <string name="intro_last">已新增聯絡人。請將最後這個檔案傳送到已連結的手機，以完成其查核。</string>
     <string name="intro_done">直接確認金鑰後已新增聯絡人。</string>
     <string name="rotation_title">變更接收金鑰</string>
+    <string name="rotation_resume">繼續金鑰變更</string>
     <string name="rotation_start">建立金鑰提議</string>
     <string name="rotation_open">開啟金鑰變更檔案</string>
     <string name="rotation_start_note">要為此聯絡人簽署金鑰提議嗎？對所有聯絡人的變更使用同一個新金鑰版本。傳送證明以完成。重新開始前，請確認先前的證明是否已送達。</string>

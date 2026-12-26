@@ -7,22 +7,25 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
-import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -69,14 +72,18 @@ class PersistentScreensTest {
                 }
             Themed { RequestsHost(model, directory = true, openRequests = { opened++ }) }
         }
-        compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
+        compose
+            .onNode(hasContentDescription("Request history", substring = true))
+            .assertDoesNotExist()
         assertEquals(0, prompts)
         compose.onNodeWithText("Unlock contacts and requests").performClick()
-        compose.onNodeWithText("Request history", substring = true).assertIsDisplayed()
+        compose
+            .onNode(hasContentDescription("Request history", substring = true))
+            .assertIsDisplayed()
         assertEquals(1, prompts)
-        compose.onNodeWithText("Request history (0)").assertIsDisplayed()
+        compose.onNode(hasContentDescription("Request history (0)")).assertIsDisplayed()
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
-        compose.onNode(hasText("Phone") and hasText("A") and sensitive).assertExists()
+        compose.onAllNodes(hasText("Phone") and sensitive).assertCountEquals(2)
         compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
         listOf("Phone · A", "Phone · B").forEach { target ->
             compose
@@ -88,13 +95,18 @@ class PersistentScreensTest {
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
         compose.onNodeWithText("Block this device").assertDoesNotExist()
-        compose.onNode(hasText("B") and hasText("Open requests")).performClick()
+        compose
+            .onNode(hasContentDescription("Open requests · Phone · B"))
+            .performScrollTo()
+            .performClick()
         compose.runOnIdle {
             assertEquals(1, opened)
             assertEquals(directory.second, model.book.value?.selected)
         }
         compose.runOnIdle { model.lock() }
-        compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
+        compose
+            .onNode(hasContentDescription("Request history", substring = true))
+            .assertDoesNotExist()
         compose.onNodeWithText("Unlock contacts and requests").assertIsDisplayed()
     }
 
@@ -303,9 +315,18 @@ class RevocationDialogTest {
             Themed { RequestsHost(model, directory = true, onEndSession = model::lock) }
         }
         compose.runOnIdle { model.unlock() }
-        compose.onNode(hasText("Phone") and hasText("0")).assertIsNotEnabled()
-        compose.onNode(hasText("Phone") and hasText("1")).assertIsNotEnabled().assertIsNotSelected()
-        compose.onNodeWithText("Lock contacts").assertIsDisplayed().performClick()
+        listOf("0", "1").forEach { paused ->
+            compose
+                .onNode(hasScrollToNodeAction())
+                .performScrollToNode(
+                    hasContentDescription("Contact details and history · Phone · $paused"),
+                )
+            compose
+                .onNode(hasContentDescription("Open requests · Phone · $paused"))
+                .assertDoesNotExist()
+            compose.onAllNodesWithText("Paused on this device").onLast().assertIsDisplayed()
+        }
+        compose.onNode(hasContentDescription("Lock contacts")).assertIsDisplayed().performClick()
         compose.onNode(hasAnyAncestor(isDialog()) and hasText("Lock contacts")).performClick()
         compose.onNodeWithText("Unlock contacts and requests").assertIsDisplayed()
     }

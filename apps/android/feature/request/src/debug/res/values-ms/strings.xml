@@ -136,6 +136,7 @@
     <string name="intro_last">Kenalan ditambah. Hantar fail terakhir ini kepada telefon terpaut untuk melengkapkan semakannya.</string>
     <string name="intro_done">Kenalan ditambah selepas pengesahan kunci terus.</string>
     <string name="rotation_title">Tukar kunci penerimaan</string>
+    <string name="rotation_resume">Sambung semula pertukaran kunci</string>
     <string name="rotation_start">Cipta tawaran kunci</string>
     <string name="rotation_open">Buka fail pertukaran kunci</string>
     <string name="rotation_start_note">Tandatangani tawaran kunci untuk kenalan ini? Perubahan untuk semua kenalan menggunakan versi kunci baharu yang sama. Hantar bukti untuk menyelesaikannya. Pastikan bukti terdahulu telah sampai sebelum anda bermula semula.</string>

@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
@@ -24,7 +23,6 @@ import java.util.Date
 internal fun ContactChoice(
     device: SavedContact,
     selected: Boolean,
-    opensRequests: Boolean = false,
     onSelect: () -> Unit,
 ) {
     val available = device.effectiveAccess != ContactAccess.Paused
@@ -34,32 +32,17 @@ internal fun ContactChoice(
             Modifier.sensitiveData().selectable(
                 selected = selected,
                 enabled = available,
-                role = if (opensRequests) Role.Button else Role.RadioButton,
+                role = Role.RadioButton,
             ) {
                 onSelect()
             },
         supportingContent = {
             Column {
-                FingerprintBlock(
-                    stringResource(R.string.device_fingerprint),
-                    device.deviceId,
-                    large = false,
-                    copyOwner = device.label,
-                ) {
-                    device.localAlias?.let {
-                        Text(
-                            stringResource(R.string.alias_label, isolated(it)),
-                            Modifier.sensitiveData(),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    }
-                    DialogTerm(stringResource(R.string.device_reported), device.name)
-                }
+                DeviceFingerprint(device)
                 if (available) {
                     Text(
                         stringResource(
-                            if (opensRequests) R.string.book_open_requests
-                            else if (selected) R.string.book_selected else R.string.book_choose,
+                            if (selected) R.string.book_selected else R.string.book_choose,
                         ),
                         Modifier.sensitiveData(),
                         style = MaterialTheme.typography.labelLarge,

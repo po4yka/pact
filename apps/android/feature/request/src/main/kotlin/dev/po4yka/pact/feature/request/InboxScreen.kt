@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -39,6 +40,7 @@ import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.DeviceChange
@@ -78,6 +80,9 @@ fun InboxScreen(
         topBar = {
             TopAppBar(
                 actions = {
+                    if (directory && actions.history != null) {
+                        HistoryButton(actions.history, state.historyCount)
+                    }
                     if (durable && actions.endSession != null) {
                         EndSessionAction(actions.endSession, durable)
                     }
@@ -114,6 +119,13 @@ fun InboxScreen(
             saved()
             if (!durable) endSessionAction(actions.endSession, state.holdsSession, false)
         }
+    }
+}
+
+@Composable
+private fun HistoryButton(open: () -> Unit, count: Int?) {
+    IconButton(open) {
+        Icon(painterResource(DesignR.drawable.symbol_history), historyTitle(count))
     }
 }
 

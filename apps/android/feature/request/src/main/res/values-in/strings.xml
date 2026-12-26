@@ -294,8 +294,8 @@
     <string name="directory_checks">Hanya pemeriksaan kontak</string>
     <string name="directory_paused">Permintaan dijeda</string>
     <string name="directory_query">Nama atau sidik jari</string>
-    <string name="directory_search">Cari dan filter</string>
-    <string name="directory_applied">Dipilih — %1$s</string>
+    <string name="directory_access">Akses</string>
+    <string name="directory_all">Semua kontak</string>
     <string name="directory_empty">Tidak ada kontak yang cocok.</string>
     <string name="directory_reset">Hapus pencarian dan filter</string>
     <string name="directory_details">Detail dan riwayat kontak</string>
