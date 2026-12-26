@@ -128,7 +128,7 @@
             NavigationLink {
                 TrustPanel(model: model)
             } label: {
-                Text(requestsText("Trust history"))
+                Text(requestsText("Trust history and permissions"))
             }
             if !snapshot.contacts.isEmpty {
                 NavigationLink {

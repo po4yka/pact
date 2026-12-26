@@ -55,18 +55,22 @@
     struct ContactTrustLabel: View {
         let contact: SavedContact
         let trust: ContactTrust
+        var rotating = false
 
         var body: some View {
             let records = trust.restrictions(for: contact)
             if records.contains(where: { !$0.localSecondary && $0.applied == .revoked }) {
                 StatusView(TrustStatePresentation.revoked.content)
-            } else if trust.paused(contact) {
-                StatusView(TrustStatePresentation.suspended.content)
-            } else if contact.remote == nil {
-                if trust.introduced.contains(contact.id) {
-                    StatusView(RequesterTrust.introduced.presentation)
-                } else {
-                    StatusView(RequesterTrust.verified.presentation)
+            } else {
+                if contact.remote == nil {
+                    if trust.introduced.contains(contact.id) {
+                        StatusView(RequesterTrust.introduced.presentation)
+                    } else {
+                        StatusView(RequesterTrust.verified.presentation)
+                    }
+                }
+                if rotating || trust.paused(contact) {
+                    StatusView(TrustStatePresentation.suspended.content)
                 }
             }
             ForEach(records.indices, id: \.self) { index in
@@ -76,10 +80,6 @@
                 }
                 Text(record.assessment)
                 if record.applied == .checks { Text(TrustEvent.Permission.checks.title) }
-            }
-            if !records.isEmpty {
-                Text(requestsText("Open Link devices → Trust history to review signed changes."))
-                    .font(.footnote)
             }
         }
     }

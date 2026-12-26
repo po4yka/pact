@@ -39,7 +39,7 @@ func accessibilityLabels(of view: some View, height: CGFloat = 200) throws -> [S
 
 @diagnose(DeprecatedDeclaration, as: ignored, reason: "A package test has no window scene")
 @MainActor
-private func windowWithoutScene(frame: CGRect) -> UIWindow {
+func windowWithoutScene(frame: CGRect) -> UIWindow {
     UIWindow(frame: frame)
 }
 

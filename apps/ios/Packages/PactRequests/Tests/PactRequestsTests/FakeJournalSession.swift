@@ -31,6 +31,8 @@
             /// The capsules that the user checked.
             var reviewed: [Data] = []
             var tasks: [RecoveryTask] = []
+            var devices: [SavedDevice] = []
+            var history: [TrustHistory] = []
             /// The next portable calls fail.
             var fails = false
             var unlockFailure: ApprovalError?
@@ -70,6 +72,7 @@
                     selected: $0.selected,
                     pausedRelationship: nil,
                     recoveryTasks: $0.tasks,
+                    devices: $0.devices,
                     revocation: nil,
                     revocationPreview: nil
                 )
@@ -85,7 +88,7 @@
             switch action {
             case .sender: return .sender(state.withLock { $0.sender })
             case .circle: return .circle([])
-            case .trustHistory: return .trustHistory([])
+            case .trustHistory: return .trustHistory(state.withLock { $0.history })
             case .restore, .remote:
                 state.withLock {
                     $0.names.append(deviceName)

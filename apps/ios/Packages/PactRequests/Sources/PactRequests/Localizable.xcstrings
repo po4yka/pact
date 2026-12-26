@@ -7832,197 +7832,6 @@
         }
       }
     },
-    "Open Link devices → Trust history to review signed changes." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يمكن فتح ربط الأجهزة ← سجل الثقة لمراجعة التغييرات الموقّعة."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podepsané změny si projdete přes Propojit zařízení → Historie důvěry."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Åbn Tilknyt enheder → Tillidshistorik for at gennemgå signerede ændringer."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffnen Sie „Geräte verknüpfen“ → „Vertrauensverlauf“, um signierte Änderungen zu prüfen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ανοίξτε «Σύνδεση συσκευών» → «Ιστορικό εμπιστοσύνης» για να εξετάσετε τις υπογεγραμμένες αλλαγές."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Link devices → Trust history to review signed changes."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre Vincular dispositivos → Historial de confianza para revisar los cambios firmados."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarkista allekirjoitetut muutokset avaamalla Linkitä laitteet → Luottamushistoria."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrez Lier des appareils → Historique de confiance pour examiner les modifications signées."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש לפתוח ״קישור מכשירים״ ← ״היסטוריית אמון״ כדי לעיין בשינויים חתומים."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "साइन किए गए बदलाव देखने के लिए “डिवाइस लिंक करें” → “भरोसे का इतिहास” खोलें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az aláírt módosításokat itt tekintheti át: Eszközök összekapcsolása → Bizalmi előzmények."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka Tautkan perangkat → Riwayat kepercayaan untuk meninjau perubahan bertanda tangan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri Collega dispositivi → Cronologia della fiducia per esaminare le modifiche firmate."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "署名付きの変更を確認するには、「端末を連携」→「信頼の履歴」を開いてください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ხელმოწერილი ცვლილებების განსახილველად გახსენით „მოწყობილობების მიბმა“ → „ნდობის ისტორია“."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "서명된 변경 사항을 검토하려면 ‘기기 연동’ → ‘신뢰 기록’을 여세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka Pautkan peranti → Sejarah kepercayaan untuk menyemak perubahan yang ditandatangani."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Åpne Knytt sammen enheter → Tillitshistorikk for å se gjennom signerte endringer."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Apparaten linken → Vertrouwensgeschiedenis om ondertekende wijzigingen te bekijken."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otwórz „Powiąż urządzenia” → „Historia zaufania”, aby przejrzeć podpisane zmiany."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abra Vincular dispositivos → Histórico de confiança para revisar as alterações assinadas."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deschide Leagă dispozitivele → Istoricul încrederii pentru a revizui modificările semnate."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Откройте «Связать устройства» → «История доверия», чтобы проверить подписанные изменения."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öppna Länka enheter → Förtroendehistorik för att granska signerade ändringar."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เปิด “เชื่อมโยงอุปกรณ์” → “ประวัติความเชื่อถือ” เพื่อตรวจดูการเปลี่ยนแปลงที่ลงนามแล้ว"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İmzalı değişiklikleri incelemek için Cihazları bağla → Güven geçmişi’ni açın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Відкрийте «Прив’язати пристрої» → «Історія довіри», щоб переглянути підписані зміни."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở Liên kết thiết bị → Lịch sử tin cậy để xem các thay đổi đã ký."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开“关联设备 → 信任历史记录”查看已签名的更改。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟「連結裝置」→「信任紀錄」以檢視已簽署的變更。"
-          }
-        }
-      }
-    },
     "Before loss, save an encrypted archive and a signed revocation separately. Keep the archive key in a third place." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8401,197 +8210,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手機遺失後，請在配對前還原封存檔。掃描紙本副本或使用儲存的撤銷檔案。請每位聯絡人封鎖遺失的手機。"
-          }
-        }
-      }
-    },
-    "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update only with contacts who know both phones." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إذا كان الهاتف الأساسي لا يزال لديك، فيمكن فتح ربط الأجهزة ← سجل الثقة لإلغاء الثقة بهاتف مرتبط. يجب مشاركة التحديث فقط مع جهات الاتصال التي تعرف الهاتفين."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokud máte stále hlavní telefon, otevřete Propojit zařízení → Historie důvěry a propojený telefon odvolejte. Aktualizaci sdílejte jen s kontakty, které znají oba telefony."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Har du stadig den primære telefon, så åbn Tilknyt enheder → Tillidshistorik for at tilbagekalde en tilknyttet telefon. Del kun opdateringen med kontakter, der kender begge telefoner."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn Sie das Haupttelefon noch haben, öffnen Sie „Geräte verknüpfen“ → „Vertrauensverlauf“, um ein verknüpftes Telefon zu widerrufen. Teilen Sie die Aktualisierung nur mit Kontakten, die beide Telefone kennen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αν έχετε ακόμη το κύριο τηλέφωνο, ανοίξτε «Σύνδεση συσκευών» → «Ιστορικό εμπιστοσύνης» για να ανακαλέσετε ένα συνδεδεμένο τηλέφωνο. Κοινοποιήστε την ενημέρωση μόνο σε επαφές που γνωρίζουν και τα δύο τηλέφωνα."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update only with contacts who know both phones."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si todavía tienes el teléfono principal, abre Vincular dispositivos → Historial de confianza para revocar un teléfono vinculado. Comparte la actualización solo con los contactos que conocen ambos teléfonos."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jos pääpuhelin on yhä sinulla, mitätöi linkitetty puhelin avaamalla Linkitä laitteet → Luottamushistoria. Jaa päivitys vain yhteyshenkilöille, jotka tuntevat molemmat puhelimet."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si vous avez toujours le téléphone principal, ouvrez Lier des appareils → Historique de confiance pour révoquer un téléphone lié. Partagez la mise à jour uniquement avec les contacts qui connaissent les deux téléphones."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אם הטלפון הראשי עדיין אצלך, יש לפתוח ״קישור מכשירים״ ← ״היסטוריית אמון״ כדי לבטל את האמון בטלפון מקושר. יש לשתף את העדכון רק עם אנשי קשר שמכירים את שני הטלפונים."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अगर मुख्य फ़ोन अब भी आपके पास है, तो लिंक किए गए फ़ोन का भरोसा रद्द करने के लिए “डिवाइस लिंक करें” → “भरोसे का इतिहास” खोलें। अपडेट सिर्फ़ उन संपर्कों से शेयर करें जो दोनों फ़ोन जानते हैं।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ha az elsődleges telefon még megvan, az összekapcsolt telefont itt vonhatja vissza: Eszközök összekapcsolása → Bizalmi előzmények. A frissítést csak azokkal a névjegyekkel ossza meg, akik mindkét telefont ismerik."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jika Anda masih memiliki ponsel utama, buka Tautkan perangkat → Riwayat kepercayaan untuk mencabut ponsel tertaut. Bagikan pembaruan hanya kepada kontak yang mengenal kedua ponsel."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se hai ancora il telefono principale, apri Collega dispositivi → Cronologia della fiducia per revocare un telefono collegato. Condividi l’aggiornamento solo con i contatti che conoscono entrambi i telefoni."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "メインの端末が手元にある場合は、「端末を連携」→「信頼の履歴」を開いて、連携した端末を取り消してください。更新は、両方の端末を知っている連絡先にだけ共有してください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "თუ მთავარი ტელეფონი ჯერ კიდევ გაქვთ, მიბმული ტელეფონისთვის ნდობის გასაუქმებლად გახსენით „მოწყობილობების მიბმა“ → „ნდობის ისტორია“. განახლება გაუზიარეთ მხოლოდ კონტაქტებს, რომლებიც ორივე ტელეფონს იცნობენ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "주 휴대전화가 아직 있다면 ‘기기 연동’ → ‘신뢰 기록’을 열어 연동한 휴대전화의 신뢰를 철회하세요. 업데이트는 두 휴대전화를 아는 연락처에게만 공유하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jika anda masih mempunyai telefon utama, buka Pautkan peranti → Sejarah kepercayaan untuk menarik balik kepercayaan terhadap telefon terpaut. Kongsi kemas kini hanya dengan kenalan yang mengenali kedua-dua telefon."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hvis du fortsatt har hovedtelefonen, åpne Knytt sammen enheter → Tillitshistorikk for å tilbakekalle en tilknyttet telefon. Del oppdateringen bare med kontakter som kjenner begge telefonene."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heb je de primaire telefoon nog, open dan Apparaten linken → Vertrouwensgeschiedenis om een gelinkte telefoon in te trekken. Deel de update alleen met contacten die beide telefoons kennen."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jeśli nadal masz telefon główny, otwórz „Powiąż urządzenia” → „Historia zaufania”, aby cofnąć zaufanie do powiązanego telefonu. Udostępnij aktualizację tylko kontaktom, które znają oba telefony."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se você ainda tem o celular principal, abra Vincular dispositivos → Histórico de confiança para revogar um celular vinculado. Compartilhe a atualização somente com contatos que conhecem os dois celulares."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dacă mai ai telefonul principal, deschide Leagă dispozitivele → Istoricul încrederii pentru a revoca un telefon legat. Partajează actualizarea doar cu contactele care cunosc ambele telefoane."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Если основной телефон всё ещё у вас, откройте на нём «Связать устройства» → «История доверия», чтобы отозвать доверие к связанному телефону. Передайте обновление только контактам, которые знают оба телефона."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Om du fortfarande har huvudtelefonen, öppna Länka enheter → Förtroendehistorik för att återkalla en länkad telefon. Dela uppdateringen endast med kontakter som känner till båda telefonerna."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "หากคุณยังมีโทรศัพท์หลัก ให้เปิด “เชื่อมโยงอุปกรณ์” → “ประวัติความเชื่อถือ” เพื่อเพิกถอนโทรศัพท์ที่เชื่อมโยง แชร์การอัปเดตเฉพาะกับผู้ติดต่อที่รู้จักโทรศัพท์ทั้งสอง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ana telefon hâlâ sizdeyse bağlı bir telefonun güvenini geri almak için Cihazları bağla → Güven geçmişi’ni açın. Güncellemeyi yalnızca iki telefonu da tanıyan kişilerle paylaşın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Якщо основний телефон досі у вас, відкрийте «Прив’язати пристрої» → «Історія довіри», щоб відкликати прив’язаний телефон. Поділіться оновленням лише з контактами, які знають обидва телефони."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nếu vẫn còn điện thoại chính, mở Liên kết thiết bị → Lịch sử tin cậy để thu hồi điện thoại đã liên kết. Chỉ chia sẻ bản cập nhật với liên hệ biết cả hai điện thoại."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果你仍持有主手机，打开“关联设备 → 信任历史记录”撤销已关联手机。仅将更新分享给知晓这两部手机的联系人。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果主要手機仍在，請開啟「連結裝置」→「信任紀錄」撤銷已連結的手機。只將更新分享給認識兩支手機的聯絡人。"
           }
         }
       }
@@ -14326,193 +13944,193 @@
         }
       }
     },
-    "Trust history" : {
+    "Trust history and permissions" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "سجل الثقة"
+            "value" : "سجل الثقة والأذونات"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historie důvěry"
+            "value" : "Historie důvěry a oprávnění"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillidshistorik"
+            "value" : "Tillidshistorik og tilladelser"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vertrauensverlauf"
+            "value" : "Vertrauensverlauf und Berechtigungen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ιστορικό εμπιστοσύνης"
+            "value" : "Ιστορικό εμπιστοσύνης και άδειες"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trust history"
+            "value" : "Trust history and permissions"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historial de confianza"
+            "value" : "Historial de confianza y permisos"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luottamushistoria"
+            "value" : "Luottamushistoria ja oikeudet"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historique de confiance"
+            "value" : "Historique de confiance et autorisations"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "היסטוריית אמון"
+            "value" : "היסטוריית האמון וההרשאות"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "भरोसे का इतिहास"
+            "value" : "भरोसे का इतिहास और अनुमतियाँ"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bizalmi előzmények"
+            "value" : "Bizalmi előzmények és jogosultságok"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riwayat kepercayaan"
+            "value" : "Riwayat kepercayaan dan izin"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cronologia della fiducia"
+            "value" : "Cronologia della fiducia e permessi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "信頼の履歴"
+            "value" : "信頼の履歴と権限"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ნდობის ისტორია"
+            "value" : "ნდობის ისტორია და ნებართვები"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "신뢰 기록"
+            "value" : "신뢰 기록 및 권한"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sejarah kepercayaan"
+            "value" : "Sejarah kepercayaan dan kebenaran"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tillitshistorikk"
+            "value" : "Tillitshistorikk og tillatelser"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vertrouwensgeschiedenis"
+            "value" : "Vertrouwensgeschiedenis en bevoegdheden"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Historia zaufania"
+            "value" : "Historia zaufania i uprawnienia"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Histórico de confiança"
+            "value" : "Histórico de confiança e permissões"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Istoricul încrederii"
+            "value" : "Istoricul încrederii și permisiunile"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "История доверия"
+            "value" : "История доверия и права"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Förtroendehistorik"
+            "value" : "Förtroendehistorik och behörigheter"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ประวัติความเชื่อถือ"
+            "value" : "ประวัติความเชื่อถือและสิทธิ์"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Güven geçmişi"
+            "value" : "Güven geçmişi ve izinler"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Історія довіри"
+            "value" : "Історія довіри та дозволи"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lịch sử tin cậy"
+            "value" : "Lịch sử tin cậy và quyền"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "信任历史记录"
+            "value" : "信任历史记录和权限"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "信任紀錄"
+            "value" : "信任紀錄和權限"
           }
         }
       }
@@ -26737,197 +26355,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "由已連結的手機引介此聯絡人。金鑰未經當面比對。"
-          }
-        }
-      }
-    },
-    "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الطلبات موقوفة مؤقتًا. يمكن فتح ربط الأجهزة ← مفاتيح الاستلام واختيار هذا الهاتف لإكمال التبادل."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Žádosti jsou pozastavené. Chcete-li výměnu dokončit, otevřete Propojit zařízení → Přijímací klíče a vyberte tento telefon."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anmodninger er sat på pause. Åbn Tilknyt enheder → Modtagernøgler, og vælg denne telefon for at afslutte udvekslingen."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anfragen sind pausiert. Öffnen Sie „Geräte verknüpfen“ → „Empfangsschlüssel“ und wählen Sie dieses Telefon, um den Austausch abzuschließen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Τα αιτήματα είναι σε παύση. Ανοίξτε «Σύνδεση συσκευών» → «Κλειδιά λήψης» και επιλέξτε αυτό το τηλέφωνο για να ολοκληρώσετε την ανταλλαγή."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las solicitudes están en pausa. Abre Vincular dispositivos → Claves de recepción y selecciona este teléfono para terminar el intercambio."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pyynnöt on keskeytetty. Avaa Linkitä laitteet → Vastaanottoavaimet ja viimeistele vaihto valitsemalla tämä puhelin."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les demandes sont suspendues. Ouvrez Lier des appareils → Clés de réception et sélectionnez ce téléphone pour terminer l’échange."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "הבקשות מושהות. יש לפתוח ״קישור מכשירים״ ← ״מפתחות קבלה״ ולבחור את הטלפון הזה כדי להשלים את ההחלפה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अनुरोध रुके हुए हैं। एक्सचेंज पूरा करने के लिए “डिवाइस लिंक करें” → “प्राप्त करने की कुंजियाँ” खोलें और यह फ़ोन चुनें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A kérések szünetelnek. A csere befejezéséhez nyissa meg: Eszközök összekapcsolása → Fogadókulcsok, és válassza ki ezt a telefont."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permintaan dijeda. Buka Tautkan perangkat → Kunci penerima dan pilih ponsel ini untuk menyelesaikan pertukaran."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le richieste sono in pausa. Apri Collega dispositivi → Chiavi di ricezione e seleziona questo telefono per completare lo scambio."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "リクエストは一時停止中です。やり取りを完了するには、「端末を連携」→「受信鍵」を開いて、この端末を選択してください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "მოთხოვნები შეჩერებულია. გაცვლის დასასრულებლად გახსენით „მოწყობილობების მიბმა“ → „მიმღები გასაღებები“ და აირჩიეთ ეს ტელეფონი."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "요청이 일시 중지됐어요. ‘기기 연동’ → ‘수신 키’를 열고 이 휴대전화를 선택해 교환을 완료하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permintaan dijeda. Buka Pautkan peranti → Kunci penerimaan dan pilih telefon ini untuk menyelesaikan pertukaran."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forespørsler er satt på pause. Åpne Knytt sammen enheter → Mottaksnøkler og velg denne telefonen for å fullføre utvekslingen."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verzoeken zijn gepauzeerd. Open Apparaten linken → Ontvangstsleutels en selecteer deze telefoon om de uitwisseling af te ronden."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prośby są wstrzymane. Otwórz „Powiąż urządzenia” → „Klucze odbierania” i wybierz ten telefon, aby dokończyć wymianę."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As solicitações estão em pausa. Abra Vincular dispositivos → Chaves de recebimento e selecione este celular para concluir a troca."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cererile sunt în pauză. Deschide Leagă dispozitivele → Cheile de primire și selectează acest telefon pentru a termina schimbul."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запросы приостановлены. Откройте «Связать устройства» → «Ключи получения» и выберите этот телефон, чтобы завершить обмен."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Förfrågningar är pausade. Öppna Länka enheter → Mottagningsnycklar och välj den här telefonen för att slutföra utbytet."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "คำขอถูกหยุดชั่วคราว เปิด “เชื่อมโยงอุปกรณ์” → “คีย์รับ” แล้วเลือกโทรศัพท์เครื่องนี้เพื่อแลกเปลี่ยนให้เสร็จ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "İstekler duraklatıldı. Anahtar alışverişini tamamlamak için Cihazları bağla → Alım anahtarları’nı açıp bu telefonu seçin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запити призупинено. Відкрийте «Прив’язати пристрої» → «Ключі отримання» та виберіть цей телефон, щоб завершити обмін."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yêu cầu đang tạm dừng. Mở Liên kết thiết bị → Khóa nhận và chọn điện thoại này để hoàn tất việc trao đổi."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请求已暂停。打开“关联设备 → 接收密钥”并选择此手机以完成交换。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請求已暫停。請開啟「連結裝置」→「接收金鑰」並選取此手機以完成交換。"
           }
         }
       }
@@ -102218,197 +101645,6 @@
         }
       }
     },
-    "Open Link devices to check trust history" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يجب فتح «ربط الأجهزة» لفحص سجل الثقة"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otevřete „Propojit zařízení“ a zkontrolujte historii důvěry"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Åbn Tilknyt enheder for at tjekke tillidshistorikken"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffnen Sie „Geräte verknüpfen“, um den Vertrauensverlauf zu prüfen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ανοίξτε τη «Σύνδεση συσκευών» για έλεγχο του ιστορικού εμπιστοσύνης"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Link devices to check trust history"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre “Vincular dispositivos” para revisar el historial de confianza"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tarkista luottamushistoria avaamalla Linkitä laitteet"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrez « Lier des appareils » pour vérifier l’historique de confiance"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש לפתוח את ״קישור מכשירים״ כדי לבדוק את היסטוריית האמון"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "भरोसे का इतिहास जाँचने के लिए “डिवाइस लिंक करें” खोलें"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A bizalmi előzmények ellenőrzéséhez nyissa meg az „Eszközök összekapcsolása” részt"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka Tautkan perangkat untuk memeriksa riwayat kepercayaan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri “Collega dispositivi” per controllare la cronologia della fiducia"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "信頼の履歴を確認するには「端末を連携」を開く"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ნდობის ისტორიის შესამოწმებლად გახსენით „მოწყობილობების მიბმა“"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“기기 연동”을 열어 신뢰 기록 확인"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka Pautkan peranti untuk menyemak sejarah kepercayaan"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Åpne Knytt sammen enheter for å kontrollere tillitshistorikken"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Apparaten linken om de vertrouwensgeschiedenis te controleren"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otwórz „Powiąż urządzenia”, aby sprawdzić historię zaufania"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abra “Vincular dispositivos” para conferir o histórico de confiança"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deschide „Leagă dispozitivele” pentru a verifica istoricul încrederii"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Открыть «Связать устройства» и проверить историю доверия"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öppna Länka enheter för att se förtroendehistoriken"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เปิด “เชื่อมโยงอุปกรณ์” เพื่อตรวจสอบประวัติความเชื่อถือ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Güven geçmişini kontrol etmek için “Cihazları bağla” ekranını açın"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Відкрийте «Прив’язати пристрої», щоб перевірити історію довіри"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở Liên kết thiết bị để kiểm tra lịch sử tin cậy"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开“关联设备”以检查信任历史记录"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開啟「連結裝置」以查看信任紀錄"
-          }
-        }
-      }
-    },
     "Resume remote pairing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -117498,193 +116734,193 @@
         }
       }
     },
-    "On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in Trust history on the primary phone and share the update with contacts who know both phones." : {
+    "On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in “Trust history and permissions” on the primary phone and share the update with contacts who know both phones." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "من هاتف آخر، يجب إرسال إلغاء الثقة المحفوظ إلى جهات اتصالك أو الطلب منها حظر الهاتف المفقود. بالنسبة إلى هاتف مرتبط، يجب إلغاء الثقة به في سجل الثقة على الهاتف الأساسي ومشاركة التحديث مع جهات الاتصال التي تعرف الهاتفين."
+            "value" : "من هاتف آخر، يجب إرسال إلغاء الثقة المحفوظ إلى جهات اتصالك أو الطلب منها حظر الهاتف المفقود. بالنسبة إلى هاتف مرتبط، يجب إلغاء الثقة به في «سجل الثقة والأذونات» على الهاتف الأساسي ومشاركة التحديث مع جهات الاتصال التي تعرف الهاتفين."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Z jiného telefonu pošlete uložené odvolání svým kontaktům nebo je požádejte, aby ztracený telefon zablokovali. Propojený telefon odvolejte v historii důvěry na hlavním telefonu a aktualizaci sdílejte s kontakty, které znají oba telefony."
+            "value" : "Z jiného telefonu pošlete uložené odvolání svým kontaktům nebo je požádejte, aby ztracený telefon zablokovali. Propojený telefon odvolejte na hlavním telefonu v sekci „Historie důvěry a oprávnění“ a aktualizaci sdílejte s kontakty, které znají oba telefony."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Send den gemte tilbagekaldelse til dine kontakter fra en anden telefon, eller bed dem om at blokere den mistede telefon. En tilknyttet telefon tilbagekalder du i Tillidshistorik på den primære telefon. Del opdateringen med kontakter, der kender begge telefoner."
+            "value" : "Send den gemte tilbagekaldelse til dine kontakter fra en anden telefon, eller bed dem om at blokere den mistede telefon. En tilknyttet telefon tilbagekalder du i “Tillidshistorik og tilladelser” på den primære telefon. Del opdateringen med kontakter, der kender begge telefoner."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Senden Sie von einem anderen Telefon den gespeicherten Widerruf an Ihre Kontakte oder bitten Sie sie, das verlorene Telefon zu blockieren. Ein verknüpftes Telefon widerrufen Sie im Vertrauensverlauf auf dem Haupttelefon und teilen die Aktualisierung mit Kontakten, die beide Telefone kennen."
+            "value" : "Senden Sie von einem anderen Telefon den gespeicherten Widerruf an Ihre Kontakte oder bitten Sie sie, das verlorene Telefon zu blockieren. Ein verknüpftes Telefon widerrufen Sie auf dem Haupttelefon unter „Vertrauensverlauf und Berechtigungen“ und teilen die Aktualisierung mit Kontakten, die beide Telefone kennen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Από άλλο τηλέφωνο, στείλτε την αποθηκευμένη ανάκληση στις επαφές σας ή ζητήστε τους να αποκλείσουν το χαμένο τηλέφωνο. Για συνδεδεμένο τηλέφωνο, ανακαλέστε το από το Ιστορικό εμπιστοσύνης στο κύριο τηλέφωνο και κοινοποιήστε την ενημέρωση στις επαφές που γνωρίζουν και τα δύο τηλέφωνα."
+            "value" : "Από άλλο τηλέφωνο, στείλτε την αποθηκευμένη ανάκληση στις επαφές σας ή ζητήστε τους να αποκλείσουν το χαμένο τηλέφωνο. Για συνδεδεμένο τηλέφωνο, ανακαλέστε το από το «Ιστορικό εμπιστοσύνης και άδειες» στο κύριο τηλέφωνο και κοινοποιήστε την ενημέρωση στις επαφές που γνωρίζουν και τα δύο τηλέφωνα."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in Trust history on the primary phone and share the update with contacts who know both phones."
+            "value" : "On another phone, send the saved revocation to your contacts or ask them to block the lost phone. For a linked phone, revoke it in “Trust history and permissions” on the primary phone and share the update with contacts who know both phones."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desde otro teléfono, envía la revocación guardada a tus contactos o pídeles que bloqueen el teléfono perdido. Si era un teléfono vinculado, revócalo en el Historial de confianza del teléfono principal y comparte la actualización con los contactos que conocen ambos teléfonos."
+            "value" : "Desde otro teléfono, envía la revocación guardada a tus contactos o pídeles que bloqueen el teléfono perdido. Si era un teléfono vinculado, revócalo en “Historial de confianza y permisos” en el teléfono principal y comparte la actualización con los contactos que conocen ambos teléfonos."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lähetä tallennettu mitätöinti yhteyshenkilöillesi toiselta puhelimelta tai pyydä heitä estämään kadonnut puhelin. Jos puhelin on linkitetty, mitätöi se pääpuhelimen Luottamushistoriassa ja jaa päivitys yhteyshenkilöille, jotka tuntevat molemmat puhelimet."
+            "value" : "Lähetä tallennettu mitätöinti yhteyshenkilöillesi toiselta puhelimelta tai pyydä heitä estämään kadonnut puhelin. Jos puhelin on linkitetty, mitätöi se pääpuhelimen kohdassa ”Luottamushistoria ja oikeudet” ja jaa päivitys yhteyshenkilöille, jotka tuntevat molemmat puhelimet."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Depuis un autre téléphone, envoyez la révocation enregistrée à vos contacts ou demandez-leur de bloquer le téléphone perdu. Pour un téléphone lié, révoquez-le dans Historique de confiance sur le téléphone principal et partagez la mise à jour avec les contacts qui connaissent les deux téléphones."
+            "value" : "Depuis un autre téléphone, envoyez la révocation enregistrée à vos contacts ou demandez-leur de bloquer le téléphone perdu. Pour un téléphone lié, révoquez-le dans « Historique de confiance et autorisations » sur le téléphone principal et partagez la mise à jour avec les contacts qui connaissent les deux téléphones."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מטלפון אחר יש לשלוח את ביטול האמון השמור לאנשי הקשר שלך או לבקש מהם לחסום את הטלפון שאבד. לגבי טלפון מקושר, יש לבטל את האמון בו בהיסטוריית האמון בטלפון הראשי ולשתף את העדכון עם אנשי קשר שמכירים את שני הטלפונים."
+            "value" : "מטלפון אחר יש לשלוח את ביטול האמון השמור לאנשי הקשר שלך או לבקש מהם לחסום את הטלפון שאבד. לגבי טלפון מקושר, יש לבטל את האמון בו ב״היסטוריית האמון וההרשאות״ בטלפון הראשי ולשתף את העדכון עם אנשי קשר שמכירים את שני הטלפונים."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "दूसरे फ़ोन से सेव किया गया रिवोकेशन अपने संपर्कों को भेजें या उनसे खोए हुए फ़ोन को ब्लॉक करने के लिए कहें। लिंक किए गए फ़ोन के लिए मुख्य फ़ोन पर भरोसे के इतिहास में उसका भरोसा रद्द करें और अपडेट उन संपर्कों से शेयर करें जो दोनों फ़ोन जानते हैं।"
+            "value" : "दूसरे फ़ोन से सेव किया गया रिवोकेशन अपने संपर्कों को भेजें या उनसे खोए हुए फ़ोन को ब्लॉक करने के लिए कहें। लिंक किए गए फ़ोन के लिए मुख्य फ़ोन पर “भरोसे का इतिहास और अनुमतियाँ” में उसका भरोसा रद्द करें और अपडेट उन संपर्कों से शेयर करें जो दोनों फ़ोन जानते हैं।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Egy másik telefonról küldje el a mentett visszavonást a névjegyeinek, vagy kérje meg őket, hogy tiltsák le az elveszett telefont. Összekapcsolt telefon esetén azt az elsődleges telefonon vonja vissza a Bizalmi előzmények részben, és ossza meg a frissítést azokkal a névjegyekkel, akik mindkét telefont ismerik."
+            "value" : "Egy másik telefonról küldje el a mentett visszavonást a névjegyeinek, vagy kérje meg őket, hogy tiltsák le az elveszett telefont. Összekapcsolt telefon esetén azt az elsődleges telefonon vonja vissza a „Bizalmi előzmények és jogosultságok” részben, és ossza meg a frissítést azokkal a névjegyekkel, akik mindkét telefont ismerik."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dari ponsel lain, kirim pencabutan tersimpan kepada kontak Anda atau minta mereka memblokir ponsel yang hilang. Untuk ponsel tertaut, cabut di Riwayat kepercayaan pada ponsel utama lalu bagikan pembaruan kepada kontak yang mengenal kedua ponsel."
+            "value" : "Dari ponsel lain, kirim pencabutan tersimpan kepada kontak Anda atau minta mereka memblokir ponsel yang hilang. Untuk ponsel tertaut, cabut di “Riwayat kepercayaan dan izin” pada ponsel utama lalu bagikan pembaruan kepada kontak yang mengenal kedua ponsel."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Da un altro telefono, invia la revoca salvata ai tuoi contatti oppure chiedi loro di bloccare il telefono perso. Per un telefono collegato, revocalo in Cronologia della fiducia sul telefono principale e condividi l’aggiornamento con i contatti che conoscono entrambi i telefoni."
+            "value" : "Da un altro telefono, invia la revoca salvata ai tuoi contatti oppure chiedi loro di bloccare il telefono perso. Per un telefono collegato, revocalo in “Cronologia della fiducia e permessi” sul telefono principale e condividi l’aggiornamento con i contatti che conoscono entrambi i telefoni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "別の端末で、保存した取り消しを連絡先に送るか、紛失した端末のブロックを依頼してください。連携した端末の場合は、メインの端末の信頼の履歴で取り消し、両方の端末を知っている連絡先に更新を共有してください。"
+            "value" : "別の端末で、保存した取り消しを連絡先に送るか、紛失した端末のブロックを依頼してください。連携した端末の場合は、メインの端末の「信頼の履歴と権限」で取り消し、両方の端末を知っている連絡先に更新を共有してください。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "სხვა ტელეფონიდან გაუგზავნეთ ნდობის შენახული გაუქმება თქვენს კონტაქტებს ან სთხოვეთ, დაკარგული ტელეფონი დაბლოკონ. მიბმული ტელეფონის შემთხვევაში მთავარ ტელეფონზე „ნდობის ისტორიაში“ გაუუქმეთ მას ნდობა და განახლება გაუზიარეთ კონტაქტებს, რომლებიც ორივე ტელეფონს იცნობენ."
+            "value" : "სხვა ტელეფონიდან გაუგზავნეთ ნდობის შენახული გაუქმება თქვენს კონტაქტებს ან სთხოვეთ, დაკარგული ტელეფონი დაბლოკონ. მიბმული ტელეფონის შემთხვევაში მთავარ ტელეფონზე განყოფილებაში „ნდობის ისტორია და ნებართვები“ გაუუქმეთ მას ნდობა და განახლება გაუზიარეთ კონტაქტებს, რომლებიც ორივე ტელეფონს იცნობენ."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다른 휴대전화에서 저장해 둔 철회를 연락처에게 보내거나, 잃어버린 휴대전화를 차단해 달라고 요청하세요. 연동한 휴대전화는 주 휴대전화의 신뢰 기록에서 신뢰를 철회하고, 두 휴대전화를 아는 연락처에게 업데이트를 공유하세요."
+            "value" : "다른 휴대전화에서 저장해 둔 철회를 연락처에게 보내거나, 잃어버린 휴대전화를 차단해 달라고 요청하세요. 연동한 휴대전화는 주 휴대전화의 “신뢰 기록 및 권한”에서 신뢰를 철회하고, 두 휴대전화를 아는 연락처에게 업데이트를 공유하세요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pada telefon lain, hantar penarikan balik yang disimpan kepada kenalan anda atau minta mereka menyekat telefon yang hilang. Bagi telefon terpaut, tarik balik kepercayaannya dalam Sejarah kepercayaan pada telefon utama dan kongsi kemas kini dengan kenalan yang mengenali kedua-dua telefon."
+            "value" : "Pada telefon lain, hantar penarikan balik yang disimpan kepada kenalan anda atau minta mereka menyekat telefon yang hilang. Bagi telefon terpaut, tarik balik kepercayaannya dalam “Sejarah kepercayaan dan kebenaran” pada telefon utama dan kongsi kemas kini dengan kenalan yang mengenali kedua-dua telefon."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Send den lagrede tilbakekallingen til kontaktene dine fra en annen telefon, eller be dem blokkere den mistede telefonen. En tilknyttet telefon tilbakekaller du i Tillitshistorikk på hovedtelefonen. Del deretter oppdateringen med kontakter som kjenner begge telefonene."
+            "value" : "Send den lagrede tilbakekallingen til kontaktene dine fra en annen telefon, eller be dem blokkere den mistede telefonen. En tilknyttet telefon tilbakekaller du i «Tillitshistorikk og tillatelser» på hovedtelefonen. Del deretter oppdateringen med kontakter som kjenner begge telefonene."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stuur vanaf een andere telefoon de opgeslagen intrekking naar je contacten of vraag ze de verloren telefoon te blokkeren. Trek een gelinkte telefoon in via de Vertrouwensgeschiedenis op de primaire telefoon en deel de update met contacten die beide telefoons kennen."
+            "value" : "Stuur vanaf een andere telefoon de opgeslagen intrekking naar je contacten of vraag ze de verloren telefoon te blokkeren. Trek een gelinkte telefoon in via “Vertrouwensgeschiedenis en bevoegdheden” op de primaire telefoon en deel de update met contacten die beide telefoons kennen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na innym telefonie wyślij zapisane cofnięcie zaufania do swoich kontaktów lub poproś je o zablokowanie utraconego telefonu. W przypadku powiązanego telefonu cofnij mu zaufanie w Historii zaufania na telefonie głównym i udostępnij aktualizację kontaktom, które znają oba telefony."
+            "value" : "Na innym telefonie wyślij zapisane cofnięcie zaufania do swoich kontaktów lub poproś je o zablokowanie utraconego telefonu. W przypadku powiązanego telefonu cofnij mu zaufanie w sekcji „Historia zaufania i uprawnienia” na telefonie głównym i udostępnij aktualizację kontaktom, które znają oba telefony."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em outro celular, envie a revogação salva aos seus contatos ou peça que bloqueiem o celular perdido. No caso de um celular vinculado, revogue-o em Histórico de confiança no celular principal e compartilhe a atualização com contatos que conhecem os dois celulares."
+            "value" : "Em outro celular, envie a revogação salva aos seus contatos ou peça que bloqueiem o celular perdido. No caso de um celular vinculado, revogue-o em “Histórico de confiança e permissões” no celular principal e compartilhe a atualização com contatos que conhecem os dois celulares."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De pe alt telefon, trimite revocarea salvată contactelor tale sau cere-le să blocheze telefonul pierdut. Pentru un telefon legat, revocă-l în Istoricul încrederii pe telefonul principal și partajează actualizarea cu contactele care cunosc ambele telefoane."
+            "value" : "De pe alt telefon, trimite revocarea salvată contactelor tale sau cere-le să blocheze telefonul pierdut. Pentru un telefon legat, revocă-l în „Istoricul încrederii și permisiunile” pe telefonul principal și partajează actualizarea cu contactele care cunosc ambele telefoane."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "С другого телефона передайте контактам сохранённый код отзыва или попросите заблокировать потерянный телефон. Доверие к связанному телефону отзовите на основном телефоне в разделе «История доверия». Передайте обновление тем, кто знает оба устройства."
+            "value" : "С другого телефона передайте контактам сохранённый код отзыва или попросите заблокировать потерянный телефон. Доверие к связанному телефону отзовите на основном телефоне в разделе «История доверия и права». Передайте обновление тем, кто знает оба устройства."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Skicka den sparade återkallelsen till dina kontakter från en annan telefon, eller be dem blockera den förlorade telefonen. För en länkad telefon, återkalla den i Förtroendehistorik på huvudtelefonen och dela uppdateringen med kontakter som känner till båda telefonerna."
+            "value" : "Skicka den sparade återkallelsen till dina kontakter från en annan telefon, eller be dem blockera den förlorade telefonen. För en länkad telefon, återkalla den i ”Förtroendehistorik och behörigheter” på huvudtelefonen och dela uppdateringen med kontakter som känner till båda telefonerna."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บนโทรศัพท์เครื่องอื่น ส่งการเพิกถอนที่บันทึกไว้ให้ผู้ติดต่อของคุณ หรือขอให้บล็อกโทรศัพท์ที่หาย สำหรับโทรศัพท์ที่เชื่อมโยง ให้เพิกถอนในประวัติความเชื่อถือบนโทรศัพท์หลัก แล้วแชร์การอัปเดตกับผู้ติดต่อที่รู้จักโทรศัพท์ทั้งสอง"
+            "value" : "บนโทรศัพท์เครื่องอื่น ส่งการเพิกถอนที่บันทึกไว้ให้ผู้ติดต่อของคุณ หรือขอให้บล็อกโทรศัพท์ที่หาย สำหรับโทรศัพท์ที่เชื่อมโยง ให้เพิกถอนใน “ประวัติความเชื่อถือและสิทธิ์”บนโทรศัพท์หลัก แล้วแชร์การอัปเดตกับผู้ติดต่อที่รู้จักโทรศัพท์ทั้งสอง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Başka bir telefondan kayıtlı güven iptalini kişilerinize gönderin veya kayıp telefonu engellemelerini isteyin. Bağlı bir telefonun güvenini ana telefondaki Güven geçmişi’nden geri alın ve güncellemeyi iki telefonu da tanıyan kişilerle paylaşın."
+            "value" : "Başka bir telefondan kayıtlı güven iptalini kişilerinize gönderin veya kayıp telefonu engellemelerini isteyin. Bağlı bir telefonun güvenini ana telefondaki “Güven geçmişi ve izinler” bölümünden geri alın ve güncellemeyi iki telefonu da tanıyan kişilerle paylaşın."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "З іншого телефона надішліть збережене відкликання своїм контактам або попросіть їх заблокувати втрачений телефон. Прив’язаний телефон відкличте в «Історії довіри» на основному телефоні та поділіться оновленням із контактами, які знають обидва телефони."
+            "value" : "З іншого телефона надішліть збережене відкликання своїм контактам або попросіть їх заблокувати втрачений телефон. Прив’язаний телефон відкличте в розділі «Історія довіри та дозволи» на основному телефоні та поділіться оновленням із контактами, які знають обидва телефони."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trên một điện thoại khác, gửi bản thu hồi đã lưu cho các liên hệ hoặc đề nghị họ chặn điện thoại bị mất. Với điện thoại đã liên kết, thu hồi nó trong Lịch sử tin cậy trên điện thoại chính và chia sẻ bản cập nhật với các liên hệ biết cả hai điện thoại."
+            "value" : "Trên một điện thoại khác, gửi bản thu hồi đã lưu cho các liên hệ hoặc đề nghị họ chặn điện thoại bị mất. Với điện thoại đã liên kết, thu hồi nó trong “Lịch sử tin cậy và quyền” trên điện thoại chính và chia sẻ bản cập nhật với các liên hệ biết cả hai điện thoại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在另一部手机上，将已保存的撤销文件发送给你的联系人，或请他们屏蔽丢失的手机。对于已关联手机，请在主手机的信任历史记录中撤销它，并将更新分享给知晓这两部手机的联系人。"
+            "value" : "在另一部手机上，将已保存的撤销文件发送给你的联系人，或请他们屏蔽丢失的手机。对于已关联手机，请在主手机的“信任历史记录和权限”中撤销它，并将更新分享给知晓这两部手机的联系人。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在另一支手機上，將儲存的撤銷資料傳送給你的聯絡人，或請他們封鎖遺失的手機。若是已連結的手機，請在主要手機的「信任紀錄」中撤銷它，並將更新分享給認識兩支手機的聯絡人。"
+            "value" : "在另一支手機上，將儲存的撤銷資料傳送給你的聯絡人，或請他們封鎖遺失的手機。若是已連結的手機，請在主要手機的「信任紀錄和權限」中撤銷它，並將更新分享給認識兩支手機的聯絡人。"
           }
         }
       }

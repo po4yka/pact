@@ -184,6 +184,33 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         try checkTheNewContact(FlowConfiguration(name: "ax", largeText: true))
     }
 
+    /// The row with the number opens the list. The list closes when its last device is removed.
+    @MainActor
+    func testABlockedDeviceMovesToItsOwnListUntilItIsRemoved() throws {
+        let configuration = FlowConfiguration(name: "en")
+        let app = openDirectory(configuration)
+        pair(app, configuration)
+        XCTAssertTrue(
+            element(app, "directory.openContact").waitForExistence(timeout: Self.pairingTimeout)
+        )
+        tapButton(app, "Contact details and history")
+        tapButton(app, "Block this device")
+        tap(app, "directory.revoke.action")
+        tap(app, "directory.blocked")
+        XCTAssertTrue(app.navigationBars["Blocked devices"].waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(app.staticTexts["Test iPhone"].exists)
+        capture(app, name: "blocked-devices")
+        tap(app, "directory.remove")
+        tap(app, "directory.remove.confirm.action")
+        XCTAssertTrue(
+            app.navigationBars["Blocked devices"].waitForNonExistence(
+                timeout: Self.pairingTimeout
+            )
+        )
+        XCTAssertTrue(app.buttons["Link devices"].waitForExistence(timeout: Self.timeout))
+        XCTAssertFalse(element(app, "directory.blocked").exists)
+    }
+
     /// The locked and the empty screen in the two tabs. The contrast check runs on the locked
     /// screen only. The empty screen uses the same colors for the texts, the button and the page,
     /// but its rows continue below the glass tab bar. There, the audit reports the contrast of an

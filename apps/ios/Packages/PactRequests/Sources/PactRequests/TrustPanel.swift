@@ -98,7 +98,7 @@
                 }
             }
             .disabled(model.busy || reading)
-            .navigationTitle(Text(requestsText("Trust history")))
+            .navigationTitle(Text(requestsText("Trust history and permissions")))
             .navigationBarTitleDisplayMode(.inline)
             .task { await reload() }
             .modifier(TransferExport(document: $document))
