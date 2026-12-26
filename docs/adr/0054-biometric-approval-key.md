@@ -2,7 +2,7 @@
 
 # ADR-054: Optional biometric approval key
 
-- Status: Draft. The project owner has not decided anything in this record. No build implements it, and no device test ran for it. The owner must answer the [questions](#questions-for-the-owner) before step 4 of the [protocol freeze](0049-protocol-freeze.md#how-to-freeze).
+- Status: Draft. On 26 December 2026 the project owner decided that version 1 gets the key ([question 1](#questions-for-the-owner)). Questions 2 to 5 are open. No build implements the key, and no device test ran for it. Questions 3 and 5 need an answer before step 4 of the [protocol freeze](0049-protocol-freeze.md#how-to-freeze).
 - Date: 2026-12-26
 - Register: no row yet. [Text for other documents](#text-for-other-documents) has the row for ARCHITECTURE.md §20.
 
@@ -33,7 +33,7 @@ An answer that the biometric key signed shows these things:
 1. Both signatures are valid for the biometric key that this contact stored at a pairing. Rust checks this.
 2. If the Pact application and the operating system of the other phone work as specified: at each of the two signatures the system accepted a biometric of that phone, and the system counted no change of the biometric set since the key was made. This is a property of the other phone. Pact does not check it.
 
-The second item has one open case. An iPhone permits one alternate appearance for Face ID. The Apple text does not say if adding it disables the key. If it does not, a person with the passcode can add an own face in this way and use the key. [Check 1](#checks-before-acceptance) decides this, and question 1 depends on it.
+The second item has one open case. An iPhone permits one alternate appearance for Face ID. The Apple text does not say if adding it disables the key. If it does not, a person with the passcode can add an own face in this way and use the key. [Check 1](#checks-before-acceptance) decides this. A failed check changes what the option can be on an iPhone with Face ID.
 
 It does not show these things:
 
@@ -46,7 +46,7 @@ It does not show these things:
 
 ## Design
 
-This section applies only if the owner accepts the recommendation.
+The owner decided that version 1 gets the key. The details in this section are the proposal of this record, and the answers to questions 2 to 5 can change them.
 
 ### The key
 
@@ -187,9 +187,11 @@ If the application work does not fit in version 1, the better choice is to defin
 
 ## Questions for the owner
 
-| # | Question | Recommended answer | Cost or alternative |
+The owner decided question 1 on 26 December 2026. The other questions are open.
+
+| # | Question | Decision or recommended answer | Cost or alternative |
 | ---: | --- | --- | --- |
-| 1 | Does version 1 get the optional biometric key, with its pairing fields, before the freeze? | Yes, if [check 1](#checks-before-acceptance) shows that an alternate appearance disables the key or that Pact can detect it | More work before the freeze: codec, vectors, model, key creation and texts on two platforms, and tests on phones. A "no" means a new profile later, or the strict approval key |
+| 1 | Does version 1 get the optional biometric key, with its pairing fields, before the freeze? | **Decided: yes** | More work before the freeze: codec, vectors, model, key creation and texts on two platforms, and tests on phones. The recommendation had a condition: [check 1](#checks-before-acceptance) shows that an alternate appearance disables the key or that Pact can detect it. That check is still open. Not selected: a new profile later, or the strict approval key |
 | 2 | Can a phone with the key approve with the ordinary key when the biometric key cannot sign? | Yes, as a separate action, and the contact sees it | With a "no", the application approves for such a contact only with the biometric key, also after the option is turned off. A person with the passcode cannot approve with the unchanged application. But each change of the biometrics stops each approval to that contact until a meeting |
 | 3 | Can a remote pairing register the key? | Only when it makes a new contact | With pairing in person only, the rule is simpler, but people who live far apart never get the key |
 | 4 | Does version 1 let a contact refuse each approval without the biometric key? | No | It is a local rule of the contact. It can come later without a change of a frozen byte |
@@ -211,7 +213,13 @@ On 26 December 2026, ADR-053 and a draft registry `protocol/schemas/remote-pairi
 The row for [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register):
 
 ```text
-| [ADR-054](adr/0054-biometric-approval-key.md) | Optional biometric approval key | Draft. A second approval key that works only with the current biometric set, set at a pairing. The result shows which key signed. The owner has not decided. |
+| [ADR-054](adr/0054-biometric-approval-key.md) | Optional biometric approval key | Draft. Version 1 gets a second approval key that works only with the current biometric set, set at a pairing. The result shows which key signed. Four questions are open. |
 ```
 
-If the owner accepts the recommendation, the change that implements it also updates: ARCHITECTURE.md §13.3, §14.3 and §16.5; CRYPTOGRAPHY.md §4.1 and §4.5; DESIGN.md §3 and §5.3; the pairing, remote pairing, signed object, key bundle, approval response and trust registries; a new row in [ADR-049](0049-protocol-freeze.md#additional-decisions); and the user guide.
+The row for the table [Work that a decision does not replace](0049-protocol-freeze.md#work-that-a-decision-does-not-replace) of ADR-049:
+
+```text
+| Add the biometric key of [ADR-054](0054-biometric-approval-key.md): key usage 4, the pairing field and the two transcript elements of both paths, vectors, the model, and check 1 of ADR-054 on phones. The owner added this scope on 26 December 2026 | Engineering, and the owner for the test on phones | Questions 3 and 5 of ADR-054 |
+```
+
+The change that implements the key also updates: ARCHITECTURE.md §13.3, §14.3 and §16.5; CRYPTOGRAPHY.md §4.1 and §4.5; DESIGN.md §3 and §5.3; the pairing, remote pairing, signed object, key bundle, approval response and trust registries; a new row in [ADR-049](0049-protocol-freeze.md#additional-decisions); and the user guide.
