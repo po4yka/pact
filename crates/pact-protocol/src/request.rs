@@ -42,6 +42,10 @@ const ACTION_APPROVAL: u64 = 3;
 const DEVICE_ADMISSION: u64 = 4;
 const DEVICE_REVOCATION: u64 = 5;
 const RECOVERY_APPROVAL: u64 = 6;
+const CALL_CHECK: u64 = 7;
+
+const CHANNEL_VOICE: u64 = 1;
+const CHANNEL_VIDEO: u64 = 2;
 
 /// Profiles pinned by fields 18 and 19 of the original request.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -110,6 +114,18 @@ pub enum Intent {
     DeviceAdmission(crate::DeviceTarget),
     /// Consent to revoke a specific device and its bundle.
     DeviceRevocation(crate::DeviceTarget),
+    /// "I am in a call of this kind with the requester". It does not identify
+    /// the person in the call. Interactive only.
+    CallCheck(CallChannel),
+}
+
+/// The kind of the call of a `call_check`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum CallChannel {
+    /// A voice call.
+    Voice,
+    /// A video call.
+    Video,
 }
 
 impl Intent {
@@ -122,6 +138,7 @@ impl Intent {
             Self::ActionApproval(_) => ACTION_APPROVAL,
             Self::DeviceAdmission(_) => DEVICE_ADMISSION,
             Self::DeviceRevocation(_) => DEVICE_REVOCATION,
+            Self::CallCheck(_) => CALL_CHECK,
         }
     }
 }
@@ -170,12 +187,18 @@ impl ApprovalRequest {
     /// # Errors
     ///
     /// Returns [`ErrorCategory::MalformedInput`] if a time has a fraction of
-    /// a second or the deadline is not later than the time of the request,
-    /// and [`ErrorCategory::InternalFailure`] if the encoder fails.
+    /// a second, the deadline is not later than the time of the request, or a
+    /// call check has the deferred profile, and
+    /// [`ErrorCategory::InternalFailure`] if the encoder fails.
     pub fn encode(&self) -> Result<Vec<u8>, ErrorCategory> {
         let issued_at = seconds(self.issued_at)?;
         let expires_at = seconds(self.expires_at)?;
         if expires_at <= issued_at {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        if matches!(self.intent, Intent::CallCheck(_))
+            && self.freshness == FreshnessProfile::Deferred
+        {
             return Err(ErrorCategory::MalformedInput);
         }
         let mut w = Writer::default();
@@ -280,8 +303,19 @@ fn read_intent(
         DEVICE_ADMISSION => crate::DeviceTarget::read(r).map(Intent::DeviceAdmission),
         DEVICE_REVOCATION => crate::DeviceTarget::read(r).map(Intent::DeviceRevocation),
         RECOVERY_APPROVAL => Err(ErrorCategory::UnsupportedCapability),
+        CALL_CHECK => read_call_check(r),
         _ => Err(ErrorCategory::MalformedInput),
     }
+}
+
+fn read_call_check(r: &mut Reader<'_>) -> Result<Intent, ErrorCategory> {
+    r.map(1)?;
+    let channel = match field(r, 1)?.uint()? {
+        CHANNEL_VOICE => CallChannel::Voice,
+        CHANNEL_VIDEO => CallChannel::Video,
+        _ => return Err(ErrorCategory::MalformedInput),
+    };
+    Ok(Intent::CallCheck(channel))
 }
 
 fn read_claim(
@@ -348,6 +382,13 @@ fn write_intent(
         Intent::ClaimConfirmation(claim) => write_claim(w, claim, responder),
         Intent::ActionApproval(action) => action.write(w),
         Intent::DeviceAdmission(device) | Intent::DeviceRevocation(device) => device.write(w),
+        Intent::CallCheck(channel) => {
+            w.map(1)?;
+            key(w, 1)?.uint(match channel {
+                CallChannel::Voice => CHANNEL_VOICE,
+                CallChannel::Video => CHANNEL_VIDEO,
+            })
+        }
     }
 }
 

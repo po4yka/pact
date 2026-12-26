@@ -214,7 +214,7 @@ mod tests {
     }
 
     #[test]
-    fn proposals_require_an_interactive_deadline() {
+    fn proposals_and_call_checks_require_an_interactive_deadline() {
         let target = crate::DeviceTarget {
             device: pact_types::DeviceId::from_bytes([1; 32]),
             bundle: pact_types::KeyBundleHash::from_bytes([2; 64]),
@@ -222,6 +222,7 @@ mod tests {
         for intent in [
             Intent::DeviceAdmission(target),
             Intent::DeviceRevocation(target),
+            Intent::CallCheck(crate::CallChannel::Voice),
         ] {
             let mut req = request(intent);
             let current = now(1_800_000_000);

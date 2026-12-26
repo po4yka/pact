@@ -188,6 +188,12 @@ func requestVectors() []vector {
 	}
 	action := numbered([][]byte{cborUint(1), tstr("Mia"), tstr("School gate"), tstr("2027-01-15 14:30")})
 	target := numbered([][]byte{id(0x12), hash(0x13)})
+	typed := func(intent uint64, terms []byte) []byte {
+		return array(requestParts(numbered(requestFields(intent, terms)))...)
+	}
+	channel := func(value uint64) []byte { return numbered([][]byte{cborUint(value)}) }
+	deferredCall := requestFields(7, channel(1))
+	deferredCall[14] = cborUint(2)
 	return []vector{
 		{"contact check", "ok", valid},
 		{"payment claim", "ok", claim(50_000, "Nino Beridze")},
@@ -229,6 +235,10 @@ func requestVectors() []vector {
 		{"payment of zero", "malformed", claim(0, "Nino Beridze")},
 		{"bidirectional control in a name", "malformed", claim(50_000, "Nino\u202eBeridze")},
 		{"line break in a name", "malformed", claim(50_000, "Nino\nBeridze")},
+		{"call check", "ok", typed(7, channel(1))},
+		{"unknown call channel", "malformed", typed(7, channel(3))},
+		{"call check without a channel", "malformed", typed(7, empty)},
+		{"deferred call check", "malformed", array(requestParts(numbered(deferredCall))...)},
 	}
 }
 

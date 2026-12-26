@@ -43,7 +43,7 @@ The parser checks the deadline only against `issued_at_utc`. The check of freshn
 
 ## Value tables
 
-Intent type, in the order of [ARCHITECTURE.md §7.1](../../docs/ARCHITECTURE.md#71-roles-and-semantics):
+Intent type. Values 1 to 6 are in the order of [ARCHITECTURE.md §7.1](../../docs/ARCHITECTURE.md#71-roles-and-semantics). The values from 7 are from ADR-053:
 
 | Value | Intent type | Parser |
 | ---: | --- | --- |
@@ -53,10 +53,11 @@ Intent type, in the order of [ARCHITECTURE.md §7.1](../../docs/ARCHITECTURE.md#
 | 4 | `device_admission` | Supported |
 | 5 | `device_revocation` | Supported |
 | 6 | `recovery_approval` | Rejected: not implemented |
+| 7 | `call_check` | Supported |
 
 Decision: 1 is `approve`, 2 is `decline`.
 
-Freshness policy ([ARCHITECTURE.md §9.3](../../docs/ARCHITECTURE.md#93-time-and-freshness)): 1 is interactive, 2 is deferred. In the [trial applications](../../docs/adr/0045-device-continuity.md#deferred-checks-and-claims), a contact check or payment claim can use the 24-hour option. The default is five minutes. Family actions and device proposals always use the interactive option.
+Freshness policy ([ARCHITECTURE.md §9.3](../../docs/ARCHITECTURE.md#93-time-and-freshness)): 1 is interactive, 2 is deferred. In the [trial applications](../../docs/adr/0045-device-continuity.md#deferred-checks-and-claims), a contact check or payment claim can use the 24-hour option. The default is five minutes. Family actions and device proposals always use the interactive option. A `call_check` also is interactive only: the decoder rejects a `call_check` with the deferred option.
 
 Profile: 1 is `Pact-Sign-1`, 2 is `Pact-Seal-2`, 3 is `Pact-Vault-1`, in the order of `ProfileId::ALL`. A request can require only the profiles of the table above.
 
@@ -118,3 +119,11 @@ The intent type specifies the change. Both proposals use this map.
 | 2 | `bundle` | 64 bytes | Nonzero hash of the device key bundle |
 
 The requester selects an active paired device. The requester and the responder see the full identifier and bundle hash. The responder must compare the target with independent information. A signature records consent to the proposal only. It cannot add a pin, change trust, or replace a signed management event. The [device link](../../docs/adr/0041-verified-device-links.md) and [revocation](../../docs/adr/0039-persistent-requests.md) procedures still apply. Recovery approval requires a separate specification.
+
+### Call check
+
+The requester asks: are you in a call of this kind with me? An approval means "I am in a call of this kind with the requester". It does not identify the person in the call, because a relayed call gives the same answer. A message is not a channel: the requester can read a message hours after it was sent.
+
+| Key | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 1 | `channel` | unsigned integer | 1 for a voice call, 2 for a video call |

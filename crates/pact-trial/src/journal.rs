@@ -129,12 +129,12 @@ pub struct TrialResume {
 impl TrialHistory {
     fn from_intent(
         intent: &Intent,
-    ) -> (
+    ) -> Result<(
         TrialIntentKind,
         Option<TrialPayment>,
         Option<TrialReviewTerms>,
-    ) {
-        match intent {
+    )> {
+        Ok(match intent {
             Intent::ContactCheck => (TrialIntentKind::ContactCheck, None, None),
             Intent::ClaimConfirmation(c) => (
                 TrialIntentKind::ClaimConfirmation,
@@ -162,7 +162,8 @@ impl TrialHistory {
                     device: (*device).into(),
                 }),
             ),
-        }
+            Intent::CallCheck(_) => return Err(Rejected),
+        })
     }
 
     pub(crate) fn expire_terms(&mut self, now: u64) -> bool {
@@ -301,7 +302,7 @@ impl Journal {
         if !self.seen.insert((id, *req.request_id.as_bytes())) {
             return Err(Rejected);
         }
-        let (kind, payment, extra) = TrialHistory::from_intent(&req.intent);
+        let (kind, payment, extra) = TrialHistory::from_intent(&req.intent)?;
         let status = if incoming {
             TrialStatus::Reviewing
         } else {

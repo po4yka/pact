@@ -56,6 +56,8 @@ pub enum IntentKind {
     DeviceAdmission,
     /// Consent to revoke a specific device and its bundle.
     DeviceRevocation,
+    /// `call_check`. An approval does not identify the person in the call.
+    CallCheck,
 }
 
 /// One fact of a result, in the order of `docs/ARCHITECTURE.md` §16.5.
@@ -146,6 +148,7 @@ impl ResponseResult {
             Intent::ActionApproval(_) => IntentKind::ActionApproval,
             Intent::DeviceAdmission(_) => IntentKind::DeviceAdmission,
             Intent::DeviceRevocation(_) => IntentKind::DeviceRevocation,
+            Intent::CallCheck(_) => IntentKind::CallCheck,
         };
         let mut facts = vec![
             local(

@@ -82,7 +82,7 @@ impl PermittedDecisions {
 
 /// The freshness profile of a request (`docs/ARCHITECTURE.md` §9.3).
 ///
-/// Both intent types of this model permit both profiles.
+/// The request schema says which intent types permit the deferred profile.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum FreshnessProfile {
     /// The users are in contact at the same time, and the wait period is
@@ -198,6 +198,9 @@ pub enum ReviewTerms {
     DeviceAdmission(crate::DeviceTarget),
     /// Consent to revoke a specific device and its bundle.
     DeviceRevocation(crate::DeviceTarget),
+    /// `call_check`: the requester asks if the addressee is in a call of this
+    /// kind with them.
+    CallCheck(crate::CallChannel),
 }
 
 /// The facts that the review screen shows (`docs/ARCHITECTURE.md` §15.5).
@@ -320,6 +323,7 @@ impl PreparedApproval {
             Intent::ActionApproval(action) => ReviewTerms::ActionApproval(action.clone()),
             Intent::DeviceAdmission(device) => ReviewTerms::DeviceAdmission(*device),
             Intent::DeviceRevocation(device) => ReviewTerms::DeviceRevocation(*device),
+            Intent::CallCheck(channel) => ReviewTerms::CallCheck(*channel),
         };
         let policy = request.policy();
         let token = OperationToken {

@@ -85,7 +85,7 @@ policy_hash = SHA512(C(["Pact/TrustPolicy/1", [threshold, self_revocation]]))
 request_policy_hash = SHA512(C(["Pact/RelationshipPolicy/1", [version, intents, deferred_intents, confirmation_required]]))
 ```
 
-`version` is the `PolicyVersion` of the request. `intents` is the strictly ascending array of permitted intent types. `deferred_intents` is the part of `intents` that permits the deferred profile. It can contain only types 1 and 2. `confirmation_required` is 0 or 1, for [Protected Confirmation](../../docs/ARCHITECTURE.md#144-protected-confirmation).
+`version` is the `PolicyVersion` of the request. `intents` is the strictly ascending array of permitted intent types. `deferred_intents` is the part of `intents` that permits the deferred profile. It can contain only types 1 and 2. `intents` can contain the types 1 to 5 and 7 of the [intent type table](approval-request.md#value-tables). Type 6 has no parser. `confirmation_required` is 0 or 1, for [Protected Confirmation](../../docs/ARCHITECTURE.md#144-protected-confirmation).
 
 The signed request already carries `request_policy_version` and `request_policy_hash`, but no document defined the hashed content. In the trial, a contact from an in-person pairing has this content with the trial label. For a [remote contact](../../docs/adr/0046-remote-contacts.md), the hash is the transcript digest.
 

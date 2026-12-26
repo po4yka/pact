@@ -14,6 +14,8 @@ use crate::payment::{BankAccount, PaymentDetails};
 use crate::review::{Decision, FreshnessProfile, PaymentClaim, PermittedDecisions};
 use crate::text::CriticalText;
 
+mod types;
+
 pub(crate) const CONTACT_CHECK: &str = concat!(
     "b301010258201111111111111111111111111111111111111111111111111111",
     "1111111111110358202222222222222222222222222222222222222222222222",

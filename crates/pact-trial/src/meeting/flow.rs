@@ -46,9 +46,12 @@ impl<'a> Local<'a> {
     }
 }
 
-/// A trial phone has no Protected Confirmation key, and it pins one version.
+/// A trial phone has no Protected Confirmation key, it pins one version, and
+/// it offers only the types of [`INTENTS`].
 fn supported(policy: &RelationshipPolicy) -> bool {
-    policy.version() == POLICY_VERSION && !policy.confirmation_required()
+    policy.version() == POLICY_VERSION
+        && !policy.confirmation_required()
+        && policy.intents().iter().all(|t| INTENTS.contains(t))
 }
 
 impl Pending {
@@ -260,4 +263,17 @@ fn sign(
     keys.verifying_key()?
         .verify(payload.message, payload.classic, payload.quantum)?;
     Ok(signed)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{INTENTS, POLICY_VERSION, RelationshipPolicy, supported};
+
+    #[test]
+    fn a_peer_policy_with_a_type_that_the_trial_does_not_offer_is_refused() {
+        let policy =
+            |intents: &[u64]| RelationshipPolicy::new(POLICY_VERSION, intents, &[], false).unwrap();
+        assert!(supported(&policy(&INTENTS)));
+        assert!(!supported(&policy(&[1, 7])));
+    }
 }

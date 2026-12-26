@@ -6,7 +6,7 @@ These files are the candidate vectors of [CRYPTOGRAPHY.md §15](../../docs/CRYPT
 
 | File | Content | Rust check |
 | --- | --- | --- |
-| [signed-request.txt](signed-request.txt) | 6 valid requests, 1 unsupported request and 33 malformed requests | The [request decoder](../../crates/pact-protocol/src/signed.rs) gives the same outcome |
+| [signed-request.txt](signed-request.txt) | 7 valid requests, 1 unsupported request and 36 malformed requests | The [request decoder](../../crates/pact-protocol/src/signed.rs) gives the same outcome |
 | [signed-response.txt](signed-response.txt) | An approval and a decline of the first request | The [response encoder](../../crates/pact-protocol/src/signed/response.rs) gives the same bytes |
 | [signatures.txt](signatures.txt) | Named keys and signatures, then 1 valid and 11 invalid combinations | The [verifier](../../crates/pact-crypto/src/signature.rs) gives the same outcome |
 | [items.txt](items.txt) | The [key bundle](../schemas/key-bundle.md), [pairing](../schemas/pairing.md), [admission](../schemas/admission.md) and [trust](../schemas/trust.md) items with their SHA-512 hashes | The [codec](../../crates/pact-codec/src/lib.rs) builds the same bytes in a test. In the [pairing tests](../../crates/pact-protocol/src/pairing/tests/vectors.rs), the release decoders read the core of the device key bundle, the two offers, the trust states, the identity policy and the relationship policy. The release code also builds the same pairing transcript and the same messages of the initiator. No release decoder exists for the revocation, self-revocation and admission items. The signing bundles, the responder set and the capsule `info` are only inputs of a hash or of HPKE |

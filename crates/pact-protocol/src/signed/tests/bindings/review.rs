@@ -12,8 +12,8 @@ use crate::request::tests::{claim_intent, request};
 use crate::signed::tests::object;
 use crate::text::CriticalText;
 use crate::{
-    AuthorizationPrompts, Decision, KeyDataStatus, LocalReview, PreparedApproval, ReviewTerms,
-    SessionBinding, SignedRequest, TrustState,
+    AuthorizationPrompts, CallChannel, Decision, KeyDataStatus, LocalReview, PreparedApproval,
+    ReviewTerms, SessionBinding, SignedRequest, TrustState,
 };
 
 fn local() -> LocalReview {
@@ -40,6 +40,20 @@ fn prepare(object: SignedRequest) -> (PreparedApproval, crate::binding::Addresse
     let (mut bound, _, _) = exchange(signed_fields(object));
     let prepared = PreparedApproval::for_request(&mut bound, now(), local(), session()).unwrap();
     (prepared, bound)
+}
+
+#[test]
+fn shows_the_terms_of_each_type_of_adr_0053() {
+    for (intent, terms) in [(
+        Intent::CallCheck(CallChannel::Video),
+        ReviewTerms::CallCheck(CallChannel::Video),
+    )] {
+        let (prepared, _) = prepare(SignedRequest {
+            request: request(intent),
+            ..object()
+        });
+        assert_eq!(prepared.review().terms, terms);
+    }
 }
 
 fn claim_object() -> SignedRequest {
