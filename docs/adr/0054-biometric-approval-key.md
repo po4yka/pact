@@ -1,0 +1,217 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# ADR-054: Optional biometric approval key
+
+- Status: Draft. The project owner has not decided anything in this record. No build implements it, and no device test ran for it. The owner must answer the [questions](#questions-for-the-owner) before step 4 of the [protocol freeze](0049-protocol-freeze.md#how-to-freeze).
+- Date: 2026-12-26
+- Register: no row yet. [Text for other documents](#text-for-other-documents) has the row for ARCHITECTURE.md §20.
+
+## Problem
+
+The approval keys and the management keys accept the biometrics or the device passcode, and a change of the biometric set does not disable them ([ARCHITECTURE.md §13.3](../ARCHITECTURE.md#133-keychain-and-biometrics), [§14.3](../ARCHITECTURE.md#143-authorization-of-each-operation)). The code does this: [iOS](../../apps/ios/Pact/DeviceTrialSigner.swift) uses `userPresence`, and [Android](../../apps/android/core/platform/src/main/kotlin/dev/po4yka/pact/core/platform/ApprovalKeyStore.kt) accepts a strong biometric or the device credential and keeps the key after a new enrollment.
+
+Thus a person who has the phone and knows its passcode can sign an answer. That person can also add an own face or finger and sign with it. The contact sees no difference.
+
+The current rule keeps the keys usable after a change of the biometrics. This record does not change that rule. It asks if a person can add a second key that stops after such a change, so that the contact can see the difference.
+
+The question has a time limit. The pairing has to carry the new key, and the pairing bytes are part of the freeze.
+
+## Recommendation
+
+Version 1 gets an optional **biometric key**: a second approval signing bundle that works only with the current biometric set.
+
+- The person turns it on. It is off by default.
+- A phone that has it signs each approval with it, and the contact sees which key signed.
+- The ordinary approval key stays. A change of the biometrics stops no request.
+
+The key gives the contact **evidence**. It does not **prevent** an answer: a person with the passcode can still approve with the ordinary key, and the contact sees that. The [strict approval key](#alternatives-not-selected) prevents instead, at a much higher cost of recovery.
+
+## What the key proves
+
+An answer that the biometric key signed shows these things:
+
+1. Both signatures are valid for the biometric key that this contact stored at a pairing. Rust checks this.
+2. If the Pact application and the operating system of the other phone work as specified: at each of the two signatures the system accepted a biometric of that phone, and the system counted no change of the biometric set since the key was made. This is a property of the other phone. Pact does not check it.
+
+The second item has one open case. An iPhone permits one alternate appearance for Face ID. The Apple text does not say if adding it disables the key. If it does not, a person with the passcode can add an own face in this way and use the key. [Check 1](#checks-before-acceptance) decides this, and question 1 depends on it.
+
+It does not show these things:
+
+- **Who used it.** Each stored biometric passes, also a finger of a second person that was enrolled before the key was made. For Face ID, the probability of a false match is higher for twins, for siblings who look alike and for children under 13 ([Apple](https://support.apple.com/en-us/102381)).
+- **A free decision.** A forced face or finger signs too, and so can the finger of a sleeping person. Face ID asks for attention by default, but the person can turn this off, and a forced person can look at the phone.
+- **Understanding or honesty.** It does not show that the person read the request, or that the request is honest ([§7.9](../ARCHITECTURE.md#79-what-the-protocol-does-not-do)).
+- **The key policy, to the contact.** The pairing carries no attestation of the keys, so the contact gets no proof of how the other phone protects the key. Android key attestation could show that a key needs a biometric, but it has no field that shows that a new enrollment disables the key ([attestation](https://source.android.com/docs/security/features/keystore/attestation)). This record found no attestation of the access control of a Secure Enclave key. The claim is thus as good as the application and the system of the other phone. This is sufficient against a person who has the phone and the passcode but cannot change the application. It is not a check against a dishonest contact or a changed system ([§16.6](../ARCHITECTURE.md#166-assurance-profiles)).
+- **Protection of the device list.** The management keys keep the passcode. A person with the passcode can still admit a phone to the identity or revoke one. An admitted phone has its own keys. The draft [ADR-053](#relation-to-other-work) also lets such a phone pair remotely. A thief who has the phone, its passcode and its messenger can thus add an own phone, and the biometric key of the first phone does not stop this.
+- **Protection of stored data.** The vault still opens with the passcode: history, contacts and names.
+
+## Design
+
+This section applies only if the owner accepts the recommendation.
+
+### The key
+
+It is a third composite signing bundle with a P-256 key and an ML-DSA-87 key, with `purpose` 4. A device has at most one. The phone makes it only when the person turns the option on.
+
+| | iOS | Android |
+| --- | --- | --- |
+| Access rule | Secure Enclave key with `privateKeyUsage` and `biometryCurrentSet`, without a passcode path | `setUserAuthenticationParameters(0, AUTH_BIOMETRIC_STRONG)` and `setInvalidatedByBiometricEnrollment(true)` |
+| Other rules | As for the ordinary approval key | As for the ordinary approval key: hardware, unlocked device, one authorization for each signature |
+
+### Pairing
+
+The key belongs to a relationship, which a pairing makes. It is not part of the device key bundle.
+
+- The [offer](../../protocol/schemas/pairing.md#offer) gets one field, `biometric_bundle_hash`: null or 64 bytes. It is the [`signing_bundle_hash`](../../protocol/schemas/key-bundle.md#hashes) of the biometric bundle with key usage 4. The steps that carry the offer also carry the bundle, or null.
+- The [transcript](../../protocol/schemas/pairing.md#transcript) gets two elements, the value of the initiator and the value of the responder. The 15 elements become 17. The remote pairing transcript gets the same two elements.
+- A device accepts the bundle only if its hash is equal to the value in the offer. It rejects a key that is equal to another key of an offer, a device bundle or a stored contact, as the offer rules do for the other keys.
+- The first answer proves possession, as for the trusted confirmation key ([CRYPTOGRAPHY.md §4.5](../CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose)). Before that, the screen says that the phone reports this key.
+
+The reason for the relationship: version 1 has no message that changes a bundle. In the device bundle, a new biometric key would need a new device identity. In the relationship, it needs one meeting with the action "Change the relationship". The identity and the other contacts stay.
+
+Which action can set the stored value:
+
+| Action | Rule |
+| --- | --- |
+| Pairing in person, each action | Adds, replaces or removes the key. The screen shows the change before the contact confirms |
+| Remote pairing that makes a new contact | Adds a key, or none |
+| Remote pairing that changes the relationship of a stored contact | The offer carries the stored value. A different value is a rejection |
+| Remote pairing that adds a phone | The value is null |
+
+The last two rows exist because the messenger that carries a remote pairing is usually on the same phone, behind the same passcode. For the same reason, a QR code that arrives as a forwarded image is a risk here too: Rust cannot see that it is not a meeting ([pairing sequence](../../protocol/schemas/pairing.md#sequence)). The screen that shows a changed key tells the contact to confirm only when the two phones are side by side.
+
+A person who turns the option on after a pairing meets each contact who is to see the key, and uses "Change the relationship". A remote contact who cannot meet gets the key only as a new contact.
+
+### Answers
+
+- A phone whose relationship has the biometric key signs an approval with it. The message type stays 2, the key usage is 4, and `signing_bundle_hash` names the biometric bundle. The response body, its size and the number of prompts stay the same.
+- A decline uses the ordinary approval key. A person whose biometrics fail can still decline.
+- When the biometric key cannot sign, Pact sends nothing. The application offers a separate action that approves with the ordinary key, and says first that the contact will see that the biometric key was not used. The application does not change the key by itself (invariant 3 of [INVARIANTS.md](../INVARIANTS.md#invariants)).
+- The contact accepts key usage 2 and 4 from a phone with a stored biometric key. It rejects key usage 4 from a relationship without one.
+- A request still uses the ordinary approval key.
+- A revocation or a self-revocation of the device also ends the biometric key. The specification has to say this, because the key is not in the device bundle.
+
+### What the contact sees
+
+The result gets the fact "Authorization" of [ARCHITECTURE.md §16.5](../ARCHITECTURE.md#165-clear-results), which the [result model](../../crates/pact-protocol/src/outcome.rs) does not have yet. The model also needs a fifth status, `Stated`, with the `neutral` role: the current statuses cannot show a fact without the tone of a verified fact, an attention or a failure.
+
+| Stored biometric key for this phone | Answer | Line | Role |
+| --- | --- | --- | --- |
+| No | Each | No line. The screen is the same as today | None |
+| Yes | Approval with the biometric key | "Signed with the biometric key of this phone." | `neutral` |
+| Yes | Approval with the ordinary key | "The biometric key of this phone was not used." | `attention`, and repeated before the list ([DESIGN.md §5.3](../DESIGN.md#53-result)) |
+| Yes | Decline | No line | None |
+
+The line with the biometric key is not green and has no success style, because Pact checks which key signed and not how the other phone protects it.
+
+The attention line stays rare. It needs a phone that registered the key, an approval, and an answer without the key. The cause can be a changed biometric set, biometrics that fail, or another person with the passcode. Pact cannot tell these apart, so the text names no cause and has no urgency word ([DESIGN.md §6](../DESIGN.md#6-writing)).
+
+A line that repeats for a known cause teaches the contact to ignore it. Thus the contact gets a local action, "Do not expect the biometric key of this phone". After it, an answer with the ordinary key has no line. The contact keeps the stored value, and the action sends nothing. The other phone cannot cause this action.
+
+The contact details of a phone with a key say "This phone reports a biometric key." A pairing that changes the key says "This phone has a new biometric key." or "This phone reports no biometric key."
+
+These English texts are drafts. They need all [languages](../../tools/languages.json) before a build shows them.
+
+### A change of the biometric set and recovery
+
+What disables the key:
+
+- iOS: a finger is added or removed, or Face ID is enrolled again ([Apple](https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/biometrycurrentset)).
+- Android: a new biometric is enrolled, or all biometrics are deleted. The change cannot be undone ([Android](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setInvalidatedByBiometricEnrollment(boolean))).
+
+The ordinary keys, the vault, the contacts and the open requests stay.
+
+Recovery:
+
+1. Pact says that the biometric key stopped, because the biometrics on this phone changed.
+2. The person makes a new biometric key, or turns the option off.
+3. The person meets each contact and uses "Change the relationship". This closes the open requests with that contact, as for each change of a relationship.
+4. Until then, an approval to that contact uses the ordinary key, and the contact sees the attention line.
+
+There is no remote replacement. The keys that could sign a replacement accept the passcode, and the person with the passcode is the adversary ([§11.8](../ARCHITECTURE.md#118-recovery-must-not-become-a-bypass)). A remote contact who cannot meet can stop the expectation, or remove the phone and pair again as a new contact with a new wait.
+
+### A person without biometrics
+
+Nothing changes for this person. The option stays off, the offer carries null, and contacts see no line and no mark. Pact offers the option only when Face ID or Touch ID, or a Class 3 biometric on Android, is enrolled. A person who later cannot use biometrics turns the option off. The contacts still expect the key until a meeting or their local action.
+
+### Differences between iOS and Android
+
+| Topic | iOS | Android |
+| --- | --- | --- |
+| Removal of one of several biometrics | A removed finger disables the key | Not in the documented causes |
+| Which biometrics work | Face ID and Touch ID | Class 3 only. A Class 2 face unlock cannot use a key with one authorization for each use ([AOSP](https://source.android.com/docs/security/features/biometric)) |
+| Face without an action of the person | Face ID asks for attention, and the person can turn this off | `BiometricPrompt` asks for a confirmation press by default, but this is a hint that the system can ignore ([Android](https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt.Builder)) |
+| Evidence of the key policy for another device | None found | Attestation shows the type of authentication, not the reaction to an enrollment |
+| Cause of a failure | The signature fails. `LAContext` can report that the biometric set changed | `KeyPermanentlyInvalidatedException` ([Android](https://developer.android.com/reference/android/security/keystore/KeyPermanentlyInvalidatedException)). The current store maps each Keystore error to one kind, so it needs a new kind |
+| Theft protection of the system | [Stolen Device Protection](https://support.apple.com/en-us/120340), by default only away from familiar locations | [Identity Check](https://support.google.com/android/answer/15146908), on some phones and only outside trusted places |
+
+The theft protections of the last row make it harder for a thief to use the passcode away from home. By default they do not apply at home, where a family member can know the passcode. Pact does not check them, so they do not replace the key.
+
+## What must be decided before the freeze
+
+After the freeze, a change of a frozen byte is a new profile. These items are frozen bytes or rules that the contact applies to them:
+
+| Item | Change |
+| --- | --- |
+| [Signed object values](../../protocol/schemas/signed-object.md#value-tables) | Key usage 4, "biometric approval". Message type 2 permits key usage 2 or 4 |
+| [Key bundle](../../protocol/schemas/key-bundle.md#devicekeybundlecore) | `DeviceKeyBundleCore` does not change. A composite bundle can have `purpose` 4 |
+| Pairing offer and transcript, in person and remote | One field in the offer, two elements in the transcript, the bundle in the carried items |
+| [Approval response](../../protocol/schemas/approval-response.md) | The body does not change. The biometric bundle can sign it |
+| [Trust registry](../../protocol/schemas/trust.md#self-revocation) | No new bytes. A revocation also ends the biometric key |
+| Request, trust state, events, admission, capsule and profiles | No change |
+
+The [pairing codec](../../crates/pact-protocol/src/pairing.rs) and its vectors exist and change. The Tamarin model of the pairing must cover the two elements and show that a signature with key usage 4 cannot pass as a signature of another bundle.
+
+These items are not frozen bytes and can change later: the fallback action, the result lines and the status, the local actions of the contact, and a local rule that refuses an approval without the key.
+
+## Cost if version 1 only reserves a value
+
+A reservation puts key usage 4 in the table, and a decoder of version 1 rejects it. It costs two lines and one negative vector. It keeps the number free. It does not make the feature cheaper later:
+
+- The offer and the transcript have no field for the key. A new field changes signed bytes, so it needs new labels and a new profile, the approval of the owner, a way for two phones to agree on the version, new vectors, a new model run and a new external review.
+- A phone of version 1 rejects an answer with key usage 4. Both people must update, and they must meet again.
+- Two reserved transcript elements that must be null do not help. A phone of version 1 rejects a value in them.
+
+If the application work does not fit in version 1, the better choice is to define the bytes and the check of the contact now, and to add the key creation later. No new profile is then necessary.
+
+## Alternatives not selected
+
+| Alternative | Cost or reason |
+| --- | --- |
+| **Strict approval key.** At setup the person makes the approval key itself work only with the current biometric set, without a second key | It prevents an approval by a person with the passcode, and it changes no frozen byte, so it can also come after the freeze. But each change of the biometrics stops each approval until the person has a new device identity and met each contact. The contact sees nothing |
+| The biometric bundle in the device key bundle | The transcript does not change. But each new biometric key is a new device identity |
+| Two signatures on each approval, one of each key | It shows both keys, but it needs four prompts and a second ML-DSA-87 signature of 4,627 bytes |
+| Proof of possession of the biometric key at the pairing | It proves the key at the meeting, but each person with the key gets two more prompts at each pairing |
+| The contact always refuses an approval without the key | No person has to read an attention line. But a change of the biometrics stops each approval to that contact until a meeting |
+| A biometric flag that the application signs | A flag is not a proof ([§16.6](../ARCHITECTURE.md#166-assurance-profiles)), and it changes the response body |
+| No key. The user guide recommends the theft protection of the system and a long passcode | No code. It does not help at home, and the contact sees nothing |
+
+## Questions for the owner
+
+| # | Question | Recommended answer | Cost or alternative |
+| ---: | --- | --- | --- |
+| 1 | Does version 1 get the optional biometric key, with its pairing fields, before the freeze? | Yes, if [check 1](#checks-before-acceptance) shows that an alternate appearance disables the key or that Pact can detect it | More work before the freeze: codec, vectors, model, key creation and texts on two platforms, and tests on phones. A "no" means a new profile later, or the strict approval key |
+| 2 | Can a phone with the key approve with the ordinary key when the biometric key cannot sign? | Yes, as a separate action, and the contact sees it | With a "no", the application approves for such a contact only with the biometric key, also after the option is turned off. A person with the passcode cannot approve with the unchanged application. But each change of the biometrics stops each approval to that contact until a meeting |
+| 3 | Can a remote pairing register the key? | Only when it makes a new contact | With pairing in person only, the rule is simpler, but people who live far apart never get the key |
+| 4 | Does version 1 let a contact refuse each approval without the biometric key? | No | It is a local rule of the contact. It can come later without a change of a frozen byte |
+| 5 | Do admission and revocation of a phone need the biometric key too? | No | A "yes" closes the way to add a phone with only the passcode. But after a change of the biometrics, the person cannot revoke a lost phone until new meetings. It also changes the frozen key usage of an endorsement, so this answer has the same time limit as question 1 |
+
+## Relation to other work
+
+On 26 December 2026, ADR-053 and a draft registry `protocol/schemas/remote-pairing.md` were not committed. They put a remote pairing and three request types in version 1. This record uses them in the draft state of that day. The biometric key applies to each request type. The rules for a remote pairing are in [Pairing](#pairing). Question 8 of ADR-053 gives the way past the key that [What the key proves](#what-the-key-proves) names.
+
+## Checks before acceptance
+
+1. On an iPhone and an Android phone, make the key and then add a biometric, remove it, remove all and enroll again. On iOS, also enroll Face ID again and add an alternate appearance. Record when the key still signs. If it signs after an alternate appearance, record if the [domain state](https://developer.apple.com/documentation/localauthentication/lacontext/evaluatedpolicydomainstate) of `LAContext` changed, so that the application can stop the use of the key itself. If neither changes, do not offer the option on an iPhone with Face ID. Repeat the check after a system update. Confirm that both platforms give the ML-DSA-87 key this access rule.
+2. Add vectors: an approval with key usage 4, a rejection of key usage 4 without a stored key, a repeated key, a remote pairing that changes the stored value, and a revocation that ends the biometric key.
+3. Extend the Tamarin model as [What must be decided before the freeze](#what-must-be-decided-before-the-freeze) says.
+4. In a user test, ask what the participants think that each of the two result lines proves.
+
+## Text for other documents
+
+The row for [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register):
+
+```text
+| [ADR-054](adr/0054-biometric-approval-key.md) | Optional biometric approval key | Draft. A second approval key that works only with the current biometric set, set at a pairing. The result shows which key signed. The owner has not decided. |
+```
+
+If the owner accepts the recommendation, the change that implements it also updates: ARCHITECTURE.md §13.3, §14.3 and §16.5; CRYPTOGRAPHY.md §4.1 and §4.5; DESIGN.md §3 and §5.3; the pairing, remote pairing, signed object, key bundle, approval response and trust registries; a new row in [ADR-049](0049-protocol-freeze.md#additional-decisions); and the user guide.
