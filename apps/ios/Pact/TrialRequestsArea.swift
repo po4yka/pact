@@ -26,30 +26,33 @@
             case .practice:
                 if showRequests == nil { RequestPractice() } else { ContactPractice(finish: nil) }
             case .inbox(let model):
-                if let saved = trial.session?.saved {
-                    SavedRequestsHost(
-                        model: saved,
-                        scanner: trial.scanner,
-                        openSettings: {
-                            if let url = URL(string: UIApplication.openSettingsURLString) {
-                                openURL(url)
+                Group {
+                    if let saved = trial.session?.saved {
+                        SavedRequestsHost(
+                            model: saved,
+                            scanner: trial.scanner,
+                            openSettings: {
+                                if let url = URL(string: UIApplication.openSettingsURLString) {
+                                    openURL(url)
+                                }
+                            },
+                            showRequests: showRequests
+                        )
+                    } else {
+                        RequestsHost(
+                            model: model,
+                            onEndSession: { trial.end() },
+                            scanner: trial.scanner,
+                            onOpenSettings: {
+                                if let url = URL(string: UIApplication.openSettingsURLString) {
+                                    openURL(url)
+                                }
                             }
-                        },
-                        showRequests: showRequests
-                    )
-                } else {
-                    RequestsHost(
-                        model: model,
-                        onEndSession: { trial.end() },
-                        scanner: trial.scanner,
-                        onOpenSettings: {
-                            if let url = URL(string: UIApplication.openSettingsURLString) {
-                                openURL(url)
-                            }
-                        }
-                    )
-                    .id(ObjectIdentifier(model))
+                        )
+                        .id(ObjectIdentifier(model))
+                    }
                 }
+                .task { await TrialCallerAdvice.requestPermission() }
             }
         }
     }
