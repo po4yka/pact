@@ -23,6 +23,7 @@
 mod action;
 pub mod confirmation;
 pub mod decision;
+mod details;
 mod money;
 mod outcome;
 pub mod pairing;
@@ -33,6 +34,7 @@ mod signed;
 mod text;
 
 pub use action::{ActionKind, DeviceTarget, FamilyAction};
+pub use details::{ContactDetail, PhoneNumber};
 pub use money::{Amount, Currency, FormattingRules};
 pub use outcome::{
     ContactLink, Fact, FactStatus, IntentKind, ResponseResult, ResultContext, ResultFact,

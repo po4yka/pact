@@ -16,10 +16,10 @@ const IDENTITY_SCOPE: [u8; 32] = [0; 32];
 const THRESHOLD: u64 = 1;
 /// The intent types with a parser (`protocol/schemas/approval-request.md`).
 /// Type 6, `recovery_approval`, has none.
-const INTENTS: [u64; 7] = [1, 2, 3, 4, 5, 7, 9];
+const INTENTS: [u64; 8] = [1, 2, 3, 4, 5, 7, 8, 9];
 /// The intent types that permit the deferred profile: `contact_check`,
-/// `claim_confirmation` and `payment_opinion`.
-const DEFERRED_INTENTS: [u64; 3] = [1, 2, 9];
+/// `claim_confirmation`, `details_confirmation` and `payment_opinion`.
+const DEFERRED_INTENTS: [u64; 4] = [1, 2, 8, 9];
 
 fn labelled(label: &str, fields: u64) -> Result<Writer, ErrorCategory> {
     let mut w = Writer::default();

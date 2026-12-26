@@ -9,6 +9,7 @@ use pact_types::{
 };
 
 use super::{ApprovalRequest, ClaimIntent, Intent, PaymentOpinion};
+use crate::details::{ContactDetail, PhoneNumber};
 use crate::money::{Amount, Currency, FormattingRules};
 use crate::payment::{BankAccount, PaymentDetails};
 use crate::review::{Decision, FreshnessProfile, PaymentClaim, PermittedDecisions};
@@ -79,6 +80,10 @@ pub(crate) fn claim_intent() -> ClaimIntent {
             purpose: CriticalText::new("Rent for December".to_owned()).unwrap(),
         },
     }
+}
+
+pub(crate) fn phone() -> ContactDetail {
+    ContactDetail::PhoneNumber(PhoneNumber::new("+995555000111".to_owned()).unwrap())
 }
 
 pub(crate) fn opinion() -> PaymentOpinion {

@@ -11,7 +11,7 @@ use super::super::{bundle, object, signatures};
 use super::response::proof;
 use super::{now, policy, routes, signed_fields};
 use crate::binding::{AddressedRequest, ApprovalPolicy, LocalTime, Route};
-use crate::request::tests::{claim_intent, opinion, request};
+use crate::request::tests::{claim_intent, opinion, phone, request};
 use crate::request::{CallChannel, Intent};
 use crate::response::{Payload, Received, ReplyPins};
 use crate::{
@@ -210,6 +210,10 @@ fn the_meaning_names_each_type_of_adr_0053() {
         (
             Intent::PaymentOpinion(opinion()),
             IntentKind::PaymentOpinion,
+        ),
+        (
+            Intent::DetailsConfirmation(phone()),
+            IntentKind::DetailsConfirmation,
         ),
     ] {
         let object = SignedRequest {

@@ -8,7 +8,7 @@ use pact_types::{
 use super::{exchange, now, signed_fields};
 use crate::binding::LocalTime;
 use crate::request::Intent;
-use crate::request::tests::{claim_intent, opinion, request};
+use crate::request::tests::{claim_intent, opinion, phone, request};
 use crate::signed::tests::object;
 use crate::text::CriticalText;
 use crate::{
@@ -52,6 +52,10 @@ fn shows_the_terms_of_each_type_of_adr_0053() {
         (
             Intent::PaymentOpinion(opinion()),
             ReviewTerms::PaymentOpinion(opinion()),
+        ),
+        (
+            Intent::DetailsConfirmation(phone()),
+            ReviewTerms::DetailsConfirmation(phone()),
         ),
     ] {
         let (prepared, _) = prepare(SignedRequest {

@@ -167,7 +167,9 @@ impl Pair {
             | Intent::DeviceAdmission(_)
             | Intent::DeviceRevocation(_) => true,
             Intent::ClaimConfirmation(claim) => claim.payer == sender.member,
-            Intent::CallCheck(_) | Intent::PaymentOpinion(_) => return Err(Rejected),
+            Intent::CallCheck(_) | Intent::DetailsConfirmation(_) | Intent::PaymentOpinion(_) => {
+                return Err(Rejected);
+            }
         };
         if bound.get().sender_trust_head != sender.head
             || !sender_matches

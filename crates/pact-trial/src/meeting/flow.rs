@@ -275,6 +275,7 @@ mod tests {
             |intents: &[u64]| RelationshipPolicy::new(POLICY_VERSION, intents, &[], false).unwrap();
         assert!(supported(&policy(&INTENTS)));
         assert!(!supported(&policy(&[1, 7])));
+        assert!(!supported(&policy(&[1, 8])));
         assert!(!supported(&policy(&[1, 9])));
     }
 }

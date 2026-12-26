@@ -201,6 +201,9 @@ pub enum ReviewTerms {
     /// `call_check`: the requester asks if the addressee is in a call of this
     /// kind with them.
     CallCheck(crate::CallChannel),
+    /// `details_confirmation`: the requester asks if this number or account
+    /// belongs to the addressee.
+    DetailsConfirmation(crate::ContactDetail),
     /// `payment_opinion`: the requester asks if the addressee objects to this
     /// transfer. An approval is an opinion and gives no permission to pay.
     PaymentOpinion(crate::PaymentOpinion),
@@ -327,6 +330,7 @@ impl PreparedApproval {
             Intent::DeviceAdmission(device) => ReviewTerms::DeviceAdmission(*device),
             Intent::DeviceRevocation(device) => ReviewTerms::DeviceRevocation(*device),
             Intent::CallCheck(channel) => ReviewTerms::CallCheck(*channel),
+            Intent::DetailsConfirmation(detail) => ReviewTerms::DetailsConfirmation(detail.clone()),
             Intent::PaymentOpinion(opinion) => ReviewTerms::PaymentOpinion(opinion.clone()),
         };
         let policy = request.policy();

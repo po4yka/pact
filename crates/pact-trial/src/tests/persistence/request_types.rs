@@ -5,8 +5,8 @@
 use super::{Phone, draft, remote};
 use crate::{TrialError, signer::local_time, tests::payments::sign_content};
 use pact_protocol::{
-    CallChannel, CriticalText, FreshnessProfile::Interactive, Intent, PaymentOpinion,
-    binding::Direction,
+    CallChannel, ContactDetail, CriticalText, FreshnessProfile::Interactive, Intent,
+    PaymentOpinion, PhoneNumber, binding::Direction,
 };
 
 /// A met contact has a policy without the types, so the policy refuses them in
@@ -21,8 +21,10 @@ fn the_trial_rejects_a_type_that_it_does_not_offer_in_each_direction() {
         claim: draft().claim().unwrap(),
         claimed_requester: CriticalText::new("Caller".to_owned()).unwrap(),
     };
+    let number = PhoneNumber::new("+995555000111".to_owned()).unwrap();
     let intents = [
         Intent::CallCheck(CallChannel::Voice),
+        Intent::DetailsConfirmation(ContactDetail::PhoneNumber(number)),
         Intent::PaymentOpinion(opinion),
     ];
     for (id, receiver) in [met, far] {

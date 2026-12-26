@@ -40,6 +40,7 @@ impl Deadline {
             request.intent,
             crate::Intent::ContactCheck
                 | crate::Intent::ClaimConfirmation(_)
+                | crate::Intent::DetailsConfirmation(_)
                 | crate::Intent::PaymentOpinion(_)
         ) {
             Duration::from_hours(24)
@@ -238,12 +239,17 @@ mod tests {
     }
 
     #[test]
-    fn a_payment_opinion_can_use_the_deferred_deadline() {
-        let mut req = request(Intent::PaymentOpinion(crate::request::tests::opinion()));
-        req.freshness = FreshnessProfile::Deferred;
-        req.issued_at = now(100).utc;
-        req.expires_at = now(86_500).utc;
-        assert!(Deadline::start(&req, now(100)).is_ok());
+    fn details_and_opinions_can_use_the_deferred_deadline() {
+        for intent in [
+            Intent::DetailsConfirmation(crate::request::tests::phone()),
+            Intent::PaymentOpinion(crate::request::tests::opinion()),
+        ] {
+            let mut req = request(intent);
+            req.freshness = FreshnessProfile::Deferred;
+            req.issued_at = now(100).utc;
+            req.expires_at = now(86_500).utc;
+            assert!(Deadline::start(&req, now(100)).is_ok());
+        }
     }
 
     #[test]

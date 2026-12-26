@@ -162,7 +162,9 @@ impl TrialHistory {
                     device: (*device).into(),
                 }),
             ),
-            Intent::CallCheck(_) | Intent::PaymentOpinion(_) => return Err(Rejected),
+            Intent::CallCheck(_) | Intent::DetailsConfirmation(_) | Intent::PaymentOpinion(_) => {
+                return Err(Rejected);
+            }
         })
     }
 
