@@ -38,6 +38,7 @@ In the availability column, **Both** means the feature is in each main app in bo
 | Contacts, inbox and history | [Persistent exchange](../crates/pact-trial/src/persistent.rs) | Protected journal files | Protected journal files | Trial. One active request per contact. Full terms for up to 90 days. |
 | Contact check or payment claim | [Deadline checks](../crates/pact-trial/src/deferred.rs) | Five minutes or 24 hours | Five minutes or 24 hours | Trial. The longer window depends on the device clock. |
 | Family action or device proposal | [Typed terms](../crates/pact-protocol/src/action.rs) | Review and reply | Review and reply | Trial. Five minutes. Consent alone cannot change trust or execute an action. |
+| Call check, details confirmation or payment opinion | [Codec and policy](../crates/pact-protocol/src/request.rs) | None | None | Library only ([ADR-053](adr/0053-new-request-types.md)). The trial rejects these types. |
 | Local alert | A new verified request must commit first | Optional system alert | Optional notification channel | Trial. A tap opens Pact. |
 | Remote alert | [Relationship and direction checks](../crates/pact-trial/src/notification.rs) | Optional CloudKit build, iPhone to iPhone | No remote sender | Trial. The sender must transfer the request separately. |
 

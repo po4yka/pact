@@ -126,7 +126,7 @@ The consequences are explicit. Remote delivery uses channels that Pact does not 
 These are the goals for the first version. In the main trial, users can pair in person by animated QR. For requests and replies they can use animated QR, text, files or Bluetooth LE.
 
 1. Create a local profile and device keys.
-2. Add a trusted contact in person.
+2. Add a trusted contact in person, or remotely with [fewer permitted requests](adr/0053-new-request-types.md#remote-contacts). The remote path needs its [own specification](adr/0053-new-request-types.md#remote-pairing-in-version-1) before the protocol freeze.
 3. Request a contact check from a known contact.
 4. Confirm a specific claim or intent.
 5. Decline a request, cancel a pending request, and handle expiry.
@@ -136,12 +136,11 @@ These are the goals for the first version. In the main trial, users can pair in 
 9. Export user data and restore it on a new device.
 10. Show a clear history of approvals and trust status.
 
-For the first version, it is reasonable to limit the intent types to these: contact check, confirmation of a payment request, approval of a family action that was described in advance, and admission or revocation of a device. Each type has its own schema and action text.
+For the first version, it is reasonable to limit the intent types to these: contact check, confirmation of a payment request, approval of a family action that was described in advance, and admission or revocation of a device. On 26 December 2026 the owner added three types: a call check, a confirmation of new details and an opinion about a payment ([ADR-053](adr/0053-new-request-types.md#proposed-types)). Each type has its own schema and action text.
 
 ### 2.2. Functions that need a separate specification
 
 - Full messaging with forward secrecy and post-compromise security.
-- Remote initial pairing: not in the first version; the plan is a CPace-based protocol for a later version, after CPace is an RFC ([§6.3](#63-short-codes)).
 - Group governance with quorum and guardian recovery.
 - Information-theoretic one-time materials.
 - Approval of actions of third-party applications through an SDK.
@@ -314,6 +313,7 @@ protocol/
   profiles/
   vectors/
   threat-model/
+  models/
 tools/
   packaging/
   compatibility/
@@ -441,11 +441,11 @@ The crates `pact-trust` and `pact-protocol` have the codecs and the checks of th
 
 A short number or some words can help people find the same operation on two screens. They do not replace the full commitment and the cryptographic verification.
 
-The scheme "compare six digits of the public key hash" is not accepted as a safe pairing by itself. An active adversary can try to search for keys or a transcript that match the short value. A remote SAS is not part of the first version. It needs a separate verified protocol with commitment to contributions, reveal, a limit on attempts, and a channel check. The plan for a later version is a remote pairing that is based on CPace, after CPace is published as an RFC.
+The scheme "compare six digits of the public key hash" is not accepted as a safe pairing by itself. An active adversary can try to search for keys or a transcript that match the short value. A remote SAS needs a separate verified protocol with commitment to contributions, reveal, a limit on attempts, and a channel check. On 26 December 2026 the owner included a remote pairing in the first version. It sends the full commitment through a chat that both people verified before, and it has no short code ([remote pairing registry](../protocol/schemas/remote-pairing.md), [ADR-053](adr/0053-new-request-types.md#remote-pairing-in-version-1)). This decision replaces the earlier plan of a pairing that is based on CPace.
 
 ### 6.4. Remote invitation
 
-[ADR-046](adr/0046-remote-contacts.md) describes the debug and trial implementation. It allows contact checks after two independent channel checks or a signed introduction by a mutual in-person contact. Both routes require a signed confirmation from each device. The release restriction in §2.2 still applies.
+[ADR-046](adr/0046-remote-contacts.md) describes the debug and trial implementation. It allows contact checks after two independent channel checks or a signed introduction by a mutual in-person contact. Both routes require a signed confirmation from each device. The release does not have this procedure. The remote pairing of the first version gets its own specification ([ADR-053](adr/0053-new-request-types.md#remote-pairing-in-version-1)).
 
 A contact that arrives through a link first has the `Unverified` status. A match of the name, number, avatar, email address, or a message from a known messenger does not change it to `Verified`.
 
@@ -469,6 +469,11 @@ The intent types are different:
 | `device_admission` | Admission of a specific new bundle |
 | `device_revocation` | Revocation of the given device |
 | `recovery_approval` | Approval of a specific recovery proposal |
+| `call_check` | "I am in a call of this kind with the requester" |
+| `details_confirmation` | "This number or account is mine" |
+| `payment_opinion` | "I read these terms and do not object to this transfer" |
+
+An approval of a `payment_opinion` is an opinion. It is not a success and not a permission to pay. A signature for a `payment_opinion` or a `details_confirmation` cannot pass as a `claim_confirmation`.
 
 A `contact_check` signature cannot be presented as an `action_approval`. A confirmation of a payment request is not the fact of a completed payment.
 
@@ -783,7 +788,7 @@ A remote push is optional and exists only between two iOS devices ([§16.3](#163
 - the deadline is a UTC time on the wall clock; the maximum period is 24 hours, which is a product setting;
 - after a restart, the initiator has no monotonic measurement of the elapsed time, so the result states that its freshness depends on the wall clock;
 - the result shows the delay: the time between the request and the response;
-- only the intent types `contact_check` and `claim_confirmation` permit this profile. The types `action_approval`, `device_admission`, `device_revocation`, and `recovery_approval` need the interactive profile. A policy can also refuse this profile for a permitted type.
+- only the intent types `contact_check`, `claim_confirmation`, `details_confirmation` and `payment_opinion` permit this profile. The types `call_check`, `action_approval`, `device_admission`, `device_revocation`, and `recovery_approval` need the interactive profile. A policy can also refuse this profile for a permitted type.
 
 The guarantees of the deferred profile are explicitly weaker. The challenge still binds the response to one request, and Pact still accepts a response only for a locally pending request.
 
@@ -920,7 +925,7 @@ The [admission registry](../protocol/schemas/admission.md) has the exact message
 4. The event gets a new trust state version and the hash of the previous state.
 5. Contacts verify the event against the policy that they already accepted.
 6. Each contact enforces the restrictions and any separate confirmation required by the relationship policy. Admission alone creates no route to the new device.
-7. In version 1, the new device and each contact pair in person with the action "[Add a device](../protocol/schemas/pairing.md#offer)". Not in version 1 ([decision 8](adr/0049-protocol-freeze.md#decisions)): for a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
+7. In version 1, the new device and each contact pair in person with the action "[Add a device](../protocol/schemas/pairing.md#offer)". A remote contact can add the device [remotely](../protocol/schemas/remote-pairing.md#existing-contacts). Not in version 1 ([decision 8](adr/0049-protocol-freeze.md#decisions)): for a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
 
 The main trial supports a [signed device link](adr/0041-verified-device-links.md) and a [separate introduction with consent](adr/0045-device-continuity.md#introduce-one-linked-phone). The [primary can issue restrictions or a revocation](adr/0052-trust-and-offline-recovery.md) for a linked phone. A signed device proposal only records consent. It cannot change the trusted set.
 
@@ -1828,7 +1833,7 @@ Test forwarding as two independent operations. A sending device with no known co
 
 The secret challenges of key confirmation are verified separately: the ability to encrypt a message MUST NOT be treated as proof of ownership of the decryption key.
 
-The Tamarin model of the pairing transcript and the key confirmation is a condition of the protocol freeze ([§6.2](#62-transcript-binding)). The state and races can be described in a separate formal model. This document does not mean that these tools were applied.
+The Tamarin model of the pairing transcript and the key confirmation is a condition of the protocol freeze ([§6.2](#62-transcript-binding)). The [model](../protocol/models/README.md) exists, but some of its properties have no result. The state and races can be described in a separate formal model, which does not exist.
 
 ### 17.3. Fault injection
 
@@ -2011,18 +2016,18 @@ The initial decisions date from 1 December 2026. Later decisions and trial imple
 | Hybrid signature | ECDSA P-256 **and** ML-DSA-87 (AND composition, hardware P-256); the weak non-separability statement stays ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)) | External analysis of the composition and key binding before release; the hedged signing variant of each provider |
 | Management keys | User presence for each use, the same as the approval keys: biometrics or the device passcode; a biometric change does not destroy the keys ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The exact rules for each management action |
 | Two auth-per-use operations | Two system prompts in a row are accepted when the platform needs them; each key keeps its per-use ACL ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The device spike measures the number of prompts and the UX; [DESIGN.md §5.2.3](DESIGN.md#523-system-authorization-prompts) states the text and the failure rules |
-| Pairing | The pairing transcript and the key confirmation are modeled in Tamarin before the protocol freeze ([§6.2](#62-transcript-binding)) | The model and a release implementation. The owner accepted the [pairing registry](../protocol/schemas/pairing.md) ([decision 5](adr/0049-protocol-freeze.md#decisions)). The model can still change it. |
+| Pairing | The pairing transcript and the key confirmation are modeled in Tamarin before the protocol freeze ([§6.2](#62-transcript-binding)) | The open results of the [model](../protocol/models/README.md) and a release implementation. The owner accepted the [pairing registry](../protocol/schemas/pairing.md) ([decision 5](adr/0049-protocol-freeze.md#decisions)). The model can still change it. |
 | State format | SQLite (`rusqlite` with bundled SQLite) with XChaCha20-Poly1305 records, the manifest, and WAL with full synchronous writes; the vault DEK opens only with user presence at each open ([§10.2](#102-vault-design)) | The owner selected `rusqlite` 0.44.0 and [local schema 2](VAULT-AND-ARCHIVE.md#local-schema-version-2). Future migrations and independent rollback evidence need review. The optional [local schema 3](VAULT-AND-ARCHIVE.md#local-schema-version-3) is implemented as a storage candidate ([ADR-048](adr/0048-release-journal.md)). Its capacity and retention need a review before Stage C. |
 | Freshness | Interactive profile: 5 minutes on a monotonic clock, closed after a reboot ([§9.3](#93-time-and-freshness)) | The boot identifier on each platform needs a device test |
 | Recovery | In the first version: a new identity, a restore of the archive, and a new pairing in person; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) | Guardian recovery, with permissions, conflicts, and quorum, gets its own specification later |
 | Attestation | On Android, a separate attested key during pairing, with a challenge from the nonce of the contact; it shows the device state at pairing and does not attest the long-term keys again ([§14.5](#145-verification-of-hardware-attestation)) | Trust roots, rotation, revocation, the offline rule for certificates that are no longer valid, and privacy |
 | Protected Confirmation | Optional on the devices that support it; the result shows the extra proof; enrollment makes proof mandatory for the responder in that session; no default policy requires the proof, because few devices support it and AOSP once deprecated the API ([§14.4](#144-protected-confirmation)) | Stage B uses the v1 proof, a separate P-256 key and the contact nonce. Production enrollment, other intents, device tests, and the device coverage remain open |
-| Remote SAS | Not in the first version; a later version gets a remote pairing based on CPace, after CPace is an RFC ([§6.3](#63-short-codes)) | The separate specification and its analysis |
+| Remote pairing | In the first version, by the decision of the owner on 26 December 2026. A remote contact gets fewer permitted requests, and all except contact checks open after 24 hours ([ADR-053](adr/0053-new-request-types.md#remote-contacts)) | The [registry](../protocol/schemas/remote-pairing.md) is a draft with a threat analysis and a model. The vectors, some results of the model and two decisions stay open before the freeze ([list](adr/0053-new-request-types.md#remote-pairing-in-version-1)) |
 | History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete the history before the 90 days end; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | None for the text: [DESIGN.md §5.2.1](DESIGN.md#521-transferability-explanation) states it, decided on the delegation of the owner on 3 December 2026 |
 | Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | Peer notification without an application version in the trust head; the transition encoding and the recovery of lost confirmations in [§11.2.1](#1121-profile-changes); the checks in [§17.5.1](#1751-rust-acceptance-criteria-for-profile-changes) |
 | Local channel | Bluetooth LE GATT with a large MTU; a QR code starts the session with the two applications in the foreground; the iOS device is the central ([§8.4](#84-local-channel)) | The GATT layout, the MTU values, the background behavior, and the session binding need device tests |
 | Capsule representations | Multipart UR with fountain-coded frames for QR images and animated QR codes; base64url with a short header for text ([§8.3](#83-capsule-representations)) | A release implementation, and the registration of the file type and the URL scheme. The owner accepted the file, text, and QR forms of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) with a limit of 64 KiB ([decision 12](adr/0049-protocol-freeze.md#decisions)). |
-| Deferred freshness | At most 24 hours on the wall clock, with the delay shown; only `contact_check` and `claim_confirmation` permit it ([§9.3](#93-time-and-freshness)) | Verify the [trial clock checks](adr/0045-device-continuity.md#deferred-checks-and-claims) on each platform across suspension and reboot. |
+| Deferred freshness | At most 24 hours on the wall clock, with the delay shown; only `contact_check`, `claim_confirmation`, `details_confirmation` and `payment_opinion` permit it ([§9.3](#93-time-and-freshness)) | Verify the [trial clock checks](adr/0045-device-continuity.md#deferred-checks-and-claims) on each platform across suspension and reboot. |
 | Trust head | The forwarding device checks common-circle membership locally and forwards the exact signed envelope ([§11.4](#114-limit-of-offline-revocation)) | A release implementation of the [signed object](../protocol/schemas/signed-object.md) for each type. The owner accepted the [trust registry](../protocol/schemas/trust.md), the reaction rules and the manual transfer of missing events ([decisions 6 and 9](adr/0049-protocol-freeze.md#decisions)). |
 | Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | Implement the event of the [trust registry](../protocol/schemas/trust.md#self-revocation), and define its storage and the paper layout. The [trial event](adr/0039-persistent-requests.md#self-revocation) has the older form. |
 | Duress signal | Not in the first version ([§2.2](#22-functions-that-need-a-separate-specification)) | A research section and a threat analysis for version 2 |
@@ -2094,6 +2099,8 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-050](adr/0050-remove-saved-devices.md) | Remove a saved device | Accepted for the trial. The user can delete a contact or a local block. Only a new pairing adds the device again. |
 | [ADR-051](adr/0051-delivery-hints.md) | Contact lookup and message note | Candidate for the trial. The routing reference of a capsule suggests the saved contact, and a shared message starts with a note. The lookup proves nothing about the sender. |
 | [ADR-052](adr/0052-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
+| [ADR-053](adr/0053-new-request-types.md) | Request types for a call, new details and a second opinion | Candidate. The owner decided all eight questions: three new intent types and a remote pairing in the first version, with the full commitment in a verified chat, and more requests for remote contacts after 24 hours. The release crates have the codec and the vectors of the types. No screen offers them. |
+| [ADR-054](adr/0054-biometric-approval-key.md) | Optional biometric approval key | Draft. Version 1 gets a second approval key that works only with the current biometric set, set at a pairing. The result shows which key signed. The checks before acceptance are open. |
 
 ## 21. Glossary
 

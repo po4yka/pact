@@ -2,9 +2,9 @@
 
 # Pairing and key confirmation: candidate registry
 
-This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives an encoding to the in-person pairing of [ARCHITECTURE.md §6](../../docs/ARCHITECTURE.md#6-device-pairing) and to the proofs of [CRYPTOGRAPHY.md §4.5](../../docs/CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose). The crates `pact-trust` and `pact-protocol` implement the encoding and the checks. Only the [trial](../../docs/adr/0038-candidate-decisions-and-trial-path.md#pairing-sequence) runs the sequence, with its own labels, and no release build has it. The Tamarin model of this transcript does not exist yet, and it is a [condition of the freeze](../../docs/ARCHITECTURE.md#172-protocol-attacks). A result of the model can change this page.
+This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives an encoding to the in-person pairing of [ARCHITECTURE.md §6](../../docs/ARCHITECTURE.md#6-device-pairing) and to the proofs of [CRYPTOGRAPHY.md §4.5](../../docs/CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose). The crates `pact-trust` and `pact-protocol` implement the encoding and the checks. Only the [trial](../../docs/adr/0038-candidate-decisions-and-trial-path.md#pairing-sequence) runs the sequence, with its own labels, and no release build has it. The [Tamarin model](../models/README.md) of this transcript is a [condition of the freeze](../../docs/ARCHITECTURE.md#172-protocol-attacks), and some of its properties have no result yet. It found a [relay of the QR codes](../models/README.md#falsified-peer_view_agreement) that no rule of this page stops. A result of the model can change this page.
 
-Use the [encoding rules of the signed object](signed-object.md#encoding-rules). The initiator is the device that shows the first QR code. Role 1 is the initiator and role 2 is the responder.
+Use the [encoding rules of the signed object](signed-object.md#encoding-rules). The initiator is the device that shows the first QR code. Role 1 is the initiator and role 2 is the responder. The [remote pairing](remote-pairing.md) uses the offer and the messages of this page with other commitment codes and a different transcript label.
 
 ## Sequence
 

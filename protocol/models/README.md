@@ -2,9 +2,9 @@
 
 # Tamarin model of pairing and admission
 
-This folder has the Tamarin model of the [pairing registry](../schemas/pairing.md) and the [admission registry](../schemas/admission.md) that [ADR-049](../../docs/adr/0049-protocol-freeze.md#work-that-a-decision-does-not-replace) makes a condition of the freeze. The theory has three runs. Without a flag it is the pairing in person. With the flag `REMOTE`, it adds the remote pairing of the draft registry `protocol/schemas/remote-pairing.md` (row 9 of ADR-053). With the flag `ADMISSION`, it is the device admission. That registry and ADR-053 are not in this branch yet.
+This folder has the Tamarin model of the [pairing registry](../schemas/pairing.md) and the [admission registry](../schemas/admission.md) that [ADR-049](../../docs/adr/0049-protocol-freeze.md#work-that-a-decision-does-not-replace) makes a condition of the freeze. The theory has three runs. Without a flag it is the pairing in person. With the flag `REMOTE`, it adds the [draft registry of the remote pairing](../schemas/remote-pairing.md) (row 9 of [ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). With the flag `ADMISSION`, it is the device admission.
 
-The model is a candidate, like the registries. A change of a registry needs a change of the model and a new run of each lemma. For example, the draft ADR-054 adds a biometric bundle hash to the offer and two elements to each transcript; the model does not have them yet.
+The model is a candidate, like the registries. A change of a registry needs a change of the model and a new run of each lemma. For example, [ADR-054](../../docs/adr/0054-biometric-approval-key.md) adds a biometric bundle hash to the offer and two elements to each transcript; the model does not have them yet.
 
 ## Results
 
@@ -156,7 +156,7 @@ A lemma that names a device or a person as honest excludes a compromise of it at
 - **Policies.** A relationship policy is an opaque value. The check of the remote policy is a restriction on the constant `RemotePolicy`.
 - **One identity for each device.** Each device starts with its own member reference. The model does one admission into the identity of the admitting device, and does not use the new member reference after the admission.
 - **The contact of an admission** knows the admitting device and its management key from an earlier pairing. The rule `Contact_knows` gives this knowledge directly.
-- **State rules.** The model does not have the resend of stored bytes, the end after 24 hours, the rejection of a device ID, route or `relationship_id` that a device already stores, the actions for existing contacts ("Add a device", "Replace the contact", "Change the relationship"), the wait of 24 hours, rule 6 of the commitment text, the constant-time comparison and the deletion of the pending challenge. A session uses its challenge once, because its state fact is linear.
+- **State rules.** The model does not have the resend of stored bytes, the end after 24 hours, the rejection of a device ID, route or `relationship_id` that a device already stores, the actions for existing contacts ("Add a device", "Replace the contact", "Change the relationship"), the wait of 24 hours, rules 6 and 7 of the commitment text, the constant-time comparison and the deletion of the pending challenge. A session uses its challenge once, because its state fact is linear.
 - **Order.** In person, the initiator sends 13 and 14 together, as in file 3 of the remote path. The registry permits this order.
 - **Files and texts.** The file `kind`, the file wrapper and the base64url text are not in the model. They prove nothing.
 - **The user.** The user reviews the policy, the names and the permissions. The model has no check by the user, except the scan and the source of the text.

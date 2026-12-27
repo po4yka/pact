@@ -199,7 +199,7 @@ The owner answered each question on 26 December 2026.
 
 ## Relation to other work
 
-On 26 December 2026, ADR-053 and a draft registry `protocol/schemas/remote-pairing.md` were not committed. They put a remote pairing and three request types in version 1. This record uses them in the draft state of that day. The biometric key applies to each request type. The rules for a remote pairing are in [Pairing](#pairing). Question 8 of ADR-053 gives the way past the key that [What the key proves](#what-the-key-proves) names.
+[ADR-053](0053-new-request-types.md) and the [draft registry](../../protocol/schemas/remote-pairing.md) put a remote pairing and three request types in version 1. This record uses their draft state of 26 December 2026. The biometric key applies to each request type. The rules for a remote pairing are in [Pairing](#pairing). Question 8 of ADR-053 gives the way past the key that [What the key proves](#what-the-key-proves) names.
 
 ## Checks before acceptance
 

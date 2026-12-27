@@ -43,7 +43,7 @@ The parser checks the deadline only against `issued_at_utc`. The check of freshn
 
 ## Value tables
 
-Intent type. Values 1 to 6 are in the order of [ARCHITECTURE.md §7.1](../../docs/ARCHITECTURE.md#71-roles-and-semantics). The values from 7 are from ADR-053:
+Intent type. Values 1 to 6 are in the order of [ARCHITECTURE.md §7.1](../../docs/ARCHITECTURE.md#71-roles-and-semantics). The values from 7 are from [ADR-053](../../docs/adr/0053-new-request-types.md#proposed-types):
 
 | Value | Intent type | Parser |
 | ---: | --- | --- |
