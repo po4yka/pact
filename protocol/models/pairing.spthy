@@ -29,6 +29,13 @@ restriction Inequality:
 restriction RemotePolicy:
   "All p #i. PolicyCheck('RemotePairing', p) @ #i ==> p = 'RemotePolicy'"
 
+// pairing.md, transcript: a device keeps each relationship_id that it made
+// as initiator or accepted as responder, also after the pairing failed or
+// ended, and a responder rejects a type 13 of an initiator with one of these
+// values.
+restriction Unique_relationship_id:
+  "All d r #i #j. RelUse(d, r) @ #i & RelUse(d, r) @ #j ==> #i = #j"
+
 #ifdef NAMES
 // pairing.md, sequence: the user confirms that the device name in the offer
 // of the peer is the name of the person that the user selected. The device
@@ -101,6 +108,27 @@ tactic: pact
 presort: s
 prio:
   regex "∥"
+prio:
+  regex "Register\( " | regex "SentChal\( "
+prio:
+  regex "!KU\( ~sk"
+prio:
+  regex "\b(I1|I1b|I2|R1|R2|AdmA1|AdmN1|AdmN2)\( "
+prio:
+  regex "!KU\( sign\("
+prio:
+  regex "!KU\( aenc\("
+deprio:
+  regex "!KU\( ~"
+
+// The order for no_unknown_key_share: first the stored contacts and the uses
+// of the relationship_id, then the order of the tactic pact.
+tactic: relationship
+presort: s
+prio:
+  regex "∥"
+prio:
+  regex "Paired\( " | regex "RelUse\( "
 prio:
   regex "Register\( " | regex "SentChal\( "
 prio:
@@ -522,7 +550,7 @@ rule I2_confirm:
   , Fr(~rel), Fr(~chI)
   // The rule reads again the public values that it puts in a capsule (see README).
   , In(<mR, rtR, pol>) ]
---[ PolicyCheck(L, pol), SentChal(~chI)
+--[ PolicyCheck(L, pol), SentChal(~chI), RelUse(dI, ~rel)
   , RunningI(dI, PA, L, PB, tr), Sent(dI, tr, '13', '1')
   , SignedM(dI, '13', tr), SignedA(dI, tr), Challenge(dI, PA, bhR, ~chI) ]->
   [ I2(dI, PA, L, PB, tr, pid, th, mI, mR, bhI, bhR, dR, kMR, kAR, kER, rtI, rtR,
@@ -559,7 +587,7 @@ rule R2:
   , Fr(~chR)
   // The rule reads again the public values that it puts in a capsule (see README).
   , In(<pid, mI, rtI, ~rel>) ]
---[ Neq(~rel, 'zero'), PolicyCheck(L, $pol), RecvChal(~chI), SentChal(~chR)
+--[ Neq(~rel, 'zero'), PolicyCheck(L, $pol), RecvChal(~chI), SentChal(~chR), RelUse(dR, ~rel)
   , Accepted(dR, tr, '13', '1'), Decrypted(dR, ~chI)
   , RunningR(dR, PB, L, PA, tr), Sent(dR, tr, '13', '2'), Sent(dR, tr, '12', '2')
   , SignedM(dR, '13', tr), SignedM(dR, '12', tr), SignedA(dR, tr)
@@ -730,34 +758,21 @@ lemma no_reflection:
   "All d tr ty r #i #j.
      Accepted(d, tr, ty, r) @ #i & Sent(d, tr, ty, r) @ #j ==> F"
 
-// No unknown key share: if honest device a stores honest device b, then
-// the contact that b stores for this relationship_id is a, with the member
-// of a, the same path, the other role and the same transcript.
-lemma no_unknown_key_share [heuristic={pact}, hide_lemma=challenge_sources]:
-  "All a Pa ma ra La Ya b mb bhb rel tra Pb mb2 rb Lb Yb x mx bhx trb #i #j.
-     Paired(a, Pa, ma, ra, La, Ya, b, mb, bhb, rel, tra) @ #i
-   & Paired(b, Pb, mb2, rb, Lb, Yb, x, mx, bhx, rel, trb) @ #j
-   & not(Ex #c. Corrupt(Pa) @ #c) & not(Ex #c. Corrupt(Pb) @ #c)
-   & not(Ex #r. RevealM(a) @ #r) & not(Ex #r. RevealM(b) @ #r)
-   & not(Ex #r. RevealA(a) @ #r) & not(Ex #r. RevealA(b) @ #r)
-   & not(Ex #r. RevealE(a) @ #r) & not(Ex #r. RevealE(b) @ #r)
-   ==> x = a & mx = ma & mb = mb2 & La = Lb & not(ra = rb) & tra = trb"
-
-// A trace against no_unknown_key_share: honest device b answers the honest
-// initiator a, and a stores b. Then the device x of a dishonest person starts
-// a new pairing with b and sends the same relationship_id, and b stores x for
-// it. The search permits one honest initiator run, and responder runs of b
-// only.
-lemma relationship_id_relay [heuristic={pact}, hide_lemma=challenge_sources]:
+// The copy of a device ID: the device ID is a random value in the public
+// bundle core, and no key binds it. A dishonest person Y puts the device ID
+// of honest device b in its own bundle. Honest device a pairs with Y, stores
+// the device ID of b with the keys of Y, and Y gets the relationship_id from
+// the capsule of a. Then Y starts a new pairing with b and sends this
+// relationship_id. The search permits one run of a and one run of b.
+lemma device_id_copy [heuristic={pact}, hide_lemma=challenge_sources]:
   exists-trace
-  "Ex a Pa ma b Pb mb bhb rel tra Px x mx bhx trb #i #j #c #s1 #s2 #s3.
-     Paired(a, Pa, ma, '1', 'Pairing', Pb, b, mb, bhb, rel, tra) @ #i
-   & Paired(b, Pb, mb, '2', 'Pairing', Px, x, mx, bhx, rel, trb) @ #j
-   & Corrupt(Px) @ #c
-   & not(x = a) & not(Pa = Pb) & not(Pa = Px) & not(Pb = Px)
-   & Start(a, 'Pairing', '1') @ #s1
-   & Start(b, 'Pairing', '2') @ #s2 & Start(b, 'Pairing', '2') @ #s3 & #s2 < #s3
-   & (All d l r #y. Start(d, l, r) @ #y ==> #y = #s1 | #y = #s2 | #y = #s3)
+  "Ex a Pa ma b mb bhb rel tra Pb mb2 Y x mx bhx trb #i #j #c #s1 #s2.
+     Paired(a, Pa, ma, '1', 'Pairing', Y, b, mb, bhb, rel, tra) @ #i
+   & Paired(b, Pb, mb2, '2', 'Pairing', Y, x, mx, bhx, rel, trb) @ #j
+   & Corrupt(Y) @ #c
+   & not(Pa = Pb) & not(Pa = Y) & not(Pb = Y)
+   & Start(a, 'Pairing', '1') @ #s1 & Start(b, 'Pairing', '2') @ #s2
+   & (All d l r #y. Start(d, l, r) @ #y ==> #y = #s1 | #y = #s2)
    & (All P #y. Corrupt(P) @ #y ==> #y = #c)
    & not(Ex d #r. RevealM(d) @ #r) & not(Ex d #r. RevealA(d) @ #r)
    & not(Ex d #r. RevealE(d) @ #r)"
@@ -788,6 +803,71 @@ lemma path_agreement [heuristic={pact}, hide_lemma=challenge_sources]:
    & not(Ex #x. RevealM(pd) @ #x)
    ==> Ex #j. SignedM(pd, '13', tr) @ #j & #j < #i"
 
+#endif
+
+#ifdef not ADMISSION
+
+/* ---------------------------------------------------------------- */
+/* No unknown key share                                              */
+/* ---------------------------------------------------------------- */
+
+// Helper lemmas: the honest peer of a stored bundle ran its part of the
+// same transcript and used the relationship_id there. They and
+// no_unknown_key_share come after the other lemmas, so the prover reuses
+// them only in the lemmas of this part.
+lemma relationship_id_of_responder [reuse, heuristic={pact}, hide_lemma=challenge_sources]:
+  "All a Pa ma La Ya b mb bhb rel tra Pb #i #g.
+     Paired(a, Pa, ma, '1', La, Ya, b, mb, bhb, rel, tra) @ #i
+   & Register(Pb, b, bhb) @ #g
+   & not(Ex #c. Corrupt(Pb) @ #c)
+   & not(Ex #r. RevealM(b) @ #r)
+   ==> Ex X #k. RunningR(b, Pb, La, X, tra) @ #k & RelUse(b, rel) @ #k & #k < #i"
+
+lemma relationship_id_of_initiator [reuse, heuristic={pact}, hide_lemma=challenge_sources]:
+  "All a Pa ma La Ya b mb bhb rel tra Pb #i #g.
+     Paired(a, Pa, ma, '2', La, Ya, b, mb, bhb, rel, tra) @ #i
+   & Register(Pb, b, bhb) @ #g
+   & not(Ex #c. Corrupt(Pb) @ #c)
+   & not(Ex #r. RevealM(b) @ #r)
+   ==> Ex X #k. RunningI(b, Pb, La, X, tra) @ #k & RelUse(b, rel) @ #k & #k < #i"
+
+// No unknown key share: if honest device a stores the bundle of honest
+// device b, then the contact that b stores for this relationship_id is a,
+// with the member of a, the same path, the other role and the same
+// transcript. The device ID alone does not identify b: see device_id_copy.
+lemma no_unknown_key_share [reuse, heuristic={relationship}, hide_lemma=challenge_sources]:
+  "All a Pa ma ra La Ya b mb bhb rel tra Pb mb2 rb Lb Yb x mx bhx trb #i #j #g.
+     Paired(a, Pa, ma, ra, La, Ya, b, mb, bhb, rel, tra) @ #i
+   & Register(Pb, b, bhb) @ #g
+   & Paired(b, Pb, mb2, rb, Lb, Yb, x, mx, bhx, rel, trb) @ #j
+   & not(Ex #c. Corrupt(Pa) @ #c) & not(Ex #c. Corrupt(Pb) @ #c)
+   & not(Ex #r. RevealM(a) @ #r) & not(Ex #r. RevealM(b) @ #r)
+   & not(Ex #r. RevealA(a) @ #r) & not(Ex #r. RevealA(b) @ #r)
+   & not(Ex #r. RevealE(a) @ #r) & not(Ex #r. RevealE(b) @ #r)
+   ==> x = a & mx = ma & mb = mb2 & La = Lb & not(ra = rb) & tra = trb"
+
+// The relay of relationship_id: honest device b answers the honest initiator
+// a, and a stores b. Then the device x of a dishonest person starts a new
+// pairing with b and sends the same relationship_id, and b stores x for it.
+// The search permits one honest initiator run, and responder runs of b only.
+// Without the restriction Unique_relationship_id, this trace exists.
+lemma relationship_id_relay [heuristic={pact}, hide_lemma=challenge_sources]:
+  exists-trace
+  "Ex a Pa ma b Pb mb bhb rel tra Px x mx bhx trb #i #j #c #s1 #s2 #s3.
+     Paired(a, Pa, ma, '1', 'Pairing', Pb, b, mb, bhb, rel, tra) @ #i
+   & Paired(b, Pb, mb, '2', 'Pairing', Px, x, mx, bhx, rel, trb) @ #j
+   & Corrupt(Px) @ #c
+   & not(x = a) & not(Pa = Pb) & not(Pa = Px) & not(Pb = Px)
+   & Start(a, 'Pairing', '1') @ #s1
+   & Start(b, 'Pairing', '2') @ #s2 & Start(b, 'Pairing', '2') @ #s3 & #s2 < #s3
+   & (All d l r #y. Start(d, l, r) @ #y ==> #y = #s1 | #y = #s2 | #y = #s3)
+   & (All P #y. Corrupt(P) @ #y ==> #y = #c)
+   & not(Ex d #r. RevealM(d) @ #r) & not(Ex d #r. RevealA(d) @ #r)
+   & not(Ex d #r. RevealE(d) @ #r)"
+
+#endif
+
+#ifdef REMOTE
 // The trace of relationship_id_relay through the remote path.
 lemma relationship_id_relay_remote [heuristic={pact}, hide_lemma=challenge_sources]:
   exists-trace

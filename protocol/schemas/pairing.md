@@ -51,7 +51,7 @@ offer_hash = SHA512(C(["Pact/PairingOffer/1", pairing_id, nonce, member, route, 
 | `device_bundle_hash` | 64 bytes | The [bundle hash](key-bundle.md#hashes) of this device |
 | `device_name` | text | [Critical text](approval-request.md#encoding-rules) of at most 64 bytes |
 
-A device MUST reject an offer that repeats its own nonce, member, route, device ID or any of its public keys. It MUST reject a device ID, a route, a public key or a `relationship_id` that it already stores for a contact, except as the three actions below permit. It MUST reject a `relationship_id` of 32 zero bytes.
+A device MUST reject an offer that repeats its own nonce, member, route, device ID or any of its public keys. It MUST reject a device ID, a route or a public key that it already stores for a contact, except as the three actions below permit. The [transcript](#transcript) gives the rules for `relationship_id`.
 
 The `member` value is a claim of the peer. Each contact of a person knows it, so another person can copy it. If the value is already stored for a contact, the device MUST stop, unless the user first selected that contact and one of these actions. A person who lost the last device has a new identity and a new value ([additional decision 2](../../docs/adr/0049-protocol-freeze.md#additional-decisions)). Thus at each pairing the application asks if this person replaces an existing contact, also for an unknown value. The screen then names the contact.
 
@@ -85,6 +85,8 @@ The transcript is an array of 15 elements.
 | 14 | `initial_trust_policy_hash` | 64 bytes, the hash of the [relationship policy](trust.md#relationship-policy) |
 
 The confirmation of the initiator is the first message that carries `relationship_id`. The other elements come from the two offers and the selected policy. Each device builds the transcript from its own copy of the offers and compares it with the received bytes.
+
+A device MUST keep each `relationship_id` that it made as initiator, or that it accepted as responder in the type 13 of an initiator, also after the pairing failed or ended. A responder MUST reject a type 13 of an initiator with a `relationship_id` that is one of these values, that it stores for a contact, or that has 32 zero bytes. An exact copy of the type 13 that it accepted in the same exchange is a resend and not a second use. These rules apply to the pairing in person and to the [remote pairing](remote-pairing.md). Without them, a dishonest person who learns the `relationship_id` of an unfinished pairing, for example from a log, can send it in a new pairing. The responder then stores the device of that person with the value that the initiator stored for the responder ([trace](../models/README.md#trace-against-no_unknown_key_share)). A rule for open and stored pairings only is not sufficient, because the responder deletes an unfinished pairing when it fails or ends. The crates check only a `relationship_id` that is stored for a contact; they do not have this rule yet.
 
 The logical structure of §6.2 has no member references and no device names. This page adds them. Without the member references, no signed data connects `intended_responder` of a request to the device that paired. The device name is on the review screen, so it must be authenticated.
 
