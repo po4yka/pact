@@ -148,7 +148,7 @@ In the directory, select the clock at the top (**History** on iPhone, **Request 
 
 ## Prepare for loss
 
-In **Settings**, select **If you lose your phone**. In the trial, select **Open Contacts** and unlock the directory. On Android, select **Manage devices and recovery** to find the archive.
+In **Settings**, select **If you lose your phone**. In the trial, select **Open Contacts** and unlock the directory. On Android, **Contacts** also has the **If you lose your phone** row, and **Manage devices and recovery** contains the archive.
 
 After pairing, keep three items in separate safe places away from your phone. Use **Contacts**.
 

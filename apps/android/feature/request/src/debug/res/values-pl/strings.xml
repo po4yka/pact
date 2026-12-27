@@ -294,7 +294,6 @@
     <string name="radio_timeout">Upłynął czas połączenia Bluetooth. Trzymaj telefony blisko siebie i spróbuj ponownie z nowym kodem.</string>
     <string name="radio_mismatch">Ten kod nie pasuje do przesyłania. Jeden telefon musi wysyłać, a drugi odbierać. Użyj nowego kodu Bluetooth.</string>
     <string name="device_manage">Zarządzaj urządzeniami i odzyskiwaniem</string>
-    <string name="device_hide">Ukryj narzędzia urządzeń i odzyskiwania</string>
     <string name="policy_update">Zastosuj podpisaną aktualizację</string>
     <string name="policy_limit">Zezwól tylko na sprawdzenia kontaktu</string>
     <string name="policy_permit">Zezwól na wszystkie działania z parowania</string>

@@ -294,7 +294,6 @@
     <string name="radio_timeout">Vypršel časový limit Bluetooth. Nechte telefony blízko sebe a zkuste to znovu s novým kódem.</string>
     <string name="radio_mismatch">Tento kód neodpovídá přenosu. Jeden telefon musí posílat a druhý přijímat. Použijte nový kód Bluetooth.</string>
     <string name="device_manage">Správa zařízení a obnovení</string>
-    <string name="device_hide">Skrýt nástroje pro zařízení a obnovení</string>
     <string name="policy_update">Použít podepsanou aktualizaci</string>
     <string name="policy_limit">Povolit jen ověřování kontaktu</string>
     <string name="policy_permit">Povolit všechny akce dovolené párováním</string>

@@ -294,7 +294,6 @@
     <string name="radio_timeout">Bluetooth aikakatkaistiin. Pidä puhelimet lähekkäin ja yritä uudelleen uudella koodilla.</string>
     <string name="radio_mismatch">Tämä koodi ei vastaa siirtoa. Yhden puhelimen on lähetettävä ja toisen vastaanotettava. Käytä uutta Bluetooth-koodia.</string>
     <string name="device_manage">Hallitse laitteita ja palautusta</string>
-    <string name="device_hide">Piilota laite- ja palautustyökalut</string>
     <string name="policy_update">Ota päivitys käyttöön</string>
     <string name="policy_limit">Salli vain yhteyshenkilön tarkistukset</string>
     <string name="policy_permit">Salli kaikki pariliitoksen toimet</string>

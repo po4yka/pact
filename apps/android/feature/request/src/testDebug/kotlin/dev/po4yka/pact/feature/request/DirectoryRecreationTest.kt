@@ -106,15 +106,15 @@ class DirectoryRecreationTest {
         compose.runOnIdle { model.unlock() }
         scrollTo("Manage devices and recovery")
         compose.onNodeWithText("Manage devices and recovery").performClick()
-        scrollTo("Hide device and recovery tools")
+        scrollTo("Scan emergency copy")
         val book = model.book.value
         val before = reads
         controller.recreate()
         compose.waitForIdle()
         assertSame(book, model.book.value)
         assertEquals(before, reads)
-        scrollTo("Hide device and recovery tools")
-        compose.onNodeWithText("Hide device and recovery tools").assertIsDisplayed()
+        scrollTo("Scan emergency copy")
+        compose.onNodeWithText("Scan emergency copy").assertIsDisplayed()
     }
 
     /** The low window keeps the row of the tools off the screen after the rotation. */

@@ -293,7 +293,6 @@
     <string name="radio_timeout">Bluetooth hết thời gian. Giữ hai điện thoại gần nhau và thử lại bằng mã mới.</string>
     <string name="radio_mismatch">Mã này không khớp với lượt truyền. Một điện thoại phải gửi và điện thoại kia phải nhận. Dùng mã Bluetooth mới.</string>
     <string name="device_manage">Quản lý thiết bị và khôi phục</string>
-    <string name="device_hide">Ẩn công cụ thiết bị và khôi phục</string>
     <string name="policy_update">Áp dụng bản cập nhật đã ký</string>
     <string name="policy_limit">Chỉ cho phép kiểm tra liên hệ</string>
     <string name="policy_permit">Cho phép mọi hành động theo các lần ghép đôi</string>

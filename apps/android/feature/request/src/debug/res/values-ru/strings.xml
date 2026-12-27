@@ -294,7 +294,6 @@
     <string name="radio_timeout">Время передачи по Bluetooth истекло. Поместите телефоны рядом и повторите с новым кодом.</string>
     <string name="radio_mismatch">Код не соответствует передаче. Один телефон должен отправлять, другой — принимать. Используйте новый код Bluetooth.</string>
     <string name="device_manage">Устройства и восстановление</string>
-    <string name="device_hide">Скрыть управление устройствами и восстановление</string>
     <string name="policy_update">Применить подписанное обновление</string>
     <string name="policy_limit">Разрешить только проверки контакта</string>
     <string name="policy_permit">Разрешить все действия по сопряжениям</string>

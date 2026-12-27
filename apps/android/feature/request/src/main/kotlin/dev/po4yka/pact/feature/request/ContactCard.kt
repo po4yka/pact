@@ -19,11 +19,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.FingerprintBlock
@@ -68,7 +71,7 @@ internal fun ContactCard(
                     R.string.book_open_requests,
                     R.drawable.request_inbox,
                     device.label,
-                    openRequests,
+                    onClick = openRequests,
                 )
                 HorizontalDivider()
             }
@@ -157,20 +160,43 @@ private fun contactStatus(device: SavedContact): List<StatusContent> = buildList
     }
 }
 
+private const val EXPANDED_ROTATION = 180f
+
 /** A row that opens a screen or a task. [target] names the contact for TalkBack. */
 @Composable
-internal fun DirectoryRow(label: Int, icon: Int, target: String? = null, onClick: () -> Unit) {
+internal fun DirectoryRow(
+    label: Int,
+    icon: Int,
+    target: String? = null,
+    supporting: String? = null,
+    expanded: Boolean? = null,
+    onClick: () -> Unit,
+) {
     val title = stringResource(label)
+    val toggle =
+        when (expanded) {
+            null -> Modifier
+            true -> Modifier.semantics { collapse { true.also { onClick() } } }
+            false -> Modifier.semantics { expand { true.also { onClick() } } }
+        }
     val owner =
         if (target == null) Modifier
         else Modifier.sensitiveData().semantics { contentDescription = "$title · $target" }
     ListItem(
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        modifier = owner.clickable(role = Role.Button, onClick = onClick),
+        modifier = owner.then(toggle).clickable(role = Role.Button, onClick = onClick),
         leadingContent = { Icon(painterResource(icon), contentDescription = null) },
         trailingContent = {
-            Icon(painterResource(R.drawable.request_disclosure), contentDescription = null)
+            Icon(
+                painterResource(
+                    if (expanded == null) R.drawable.request_disclosure
+                    else R.drawable.request_expand,
+                ),
+                contentDescription = null,
+                Modifier.rotate(if (expanded == true) EXPANDED_ROTATION else 0f),
+            )
         },
+        supportingContent = supporting?.let { { Text(it) } },
     ) {
         Text(title)
     }

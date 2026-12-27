@@ -294,7 +294,6 @@
     <string name="radio_timeout">藍牙逾時。請讓手機彼此靠近，用新代碼再試一次。</string>
     <string name="radio_mismatch">此代碼與傳輸不符。一支手機必須傳送，另一支必須接收。請使用新的藍牙代碼。</string>
     <string name="device_manage">管理裝置和復原</string>
-    <string name="device_hide">隱藏裝置和復原工具</string>
     <string name="policy_update">套用已簽署的更新</string>
     <string name="policy_limit">僅允許聯絡人查核</string>
     <string name="policy_permit">允許所有配對許可的操作</string>

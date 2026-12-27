@@ -294,7 +294,6 @@
     <string name="radio_timeout">Zeitüberschreitung bei Bluetooth. Halten Sie die Telefone nah beieinander und versuchen Sie es mit einem neuen Code erneut.</string>
     <string name="radio_mismatch">Dieser Code passt nicht zur Übertragung. Ein Telefon muss senden und das andere empfangen. Verwenden Sie einen neuen Bluetooth-Code.</string>
     <string name="device_manage">Geräte und Wiederherstellung verwalten</string>
-    <string name="device_hide">Geräte- und Wiederherstellungswerkzeuge ausblenden</string>
     <string name="policy_update">Signierte Aktualisierung anwenden</string>
     <string name="policy_limit">Nur Kontaktprüfungen erlauben</string>
     <string name="policy_permit">Alle Aktionen der Kopplung erlauben</string>
