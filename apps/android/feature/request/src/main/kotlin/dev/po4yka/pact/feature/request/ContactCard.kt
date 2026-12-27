@@ -87,34 +87,39 @@ internal fun ContactCard(
 @Composable
 private fun ContactIdentity(device: SavedContact) {
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(painterResource(DesignR.drawable.symbol_smartphone), contentDescription = null)
-            Column(Modifier.semantics(mergeDescendants = true) {}.sensitiveData()) {
-                device.localAlias?.let {
-                    Text(
-                        stringResource(R.string.alias_label, isolated(it)),
-                        Modifier.sensitiveData(),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
+        DeviceName(device.name, device.localAlias)
+        DeviceFingerprint(device)
+    }
+}
+
+@Composable
+internal fun DeviceName(name: String, alias: String? = null) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(DesignR.drawable.symbol_smartphone), contentDescription = null)
+        Column(Modifier.semantics(mergeDescendants = true) {}.sensitiveData()) {
+            alias?.let {
                 Text(
-                    device.name,
+                    stringResource(R.string.alias_label, isolated(it)),
                     Modifier.sensitiveData(),
-                    style =
-                        if (device.localAlias == null) MaterialTheme.typography.titleMedium
-                        else MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    stringResource(R.string.device_reported),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.titleMedium,
                 )
             }
+            Text(
+                name,
+                Modifier.sensitiveData(),
+                style =
+                    if (alias == null) MaterialTheme.typography.titleMedium
+                    else MaterialTheme.typography.bodyLarge,
+            )
+            Text(
+                stringResource(R.string.device_reported),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
-        DeviceFingerprint(device)
     }
 }
 
@@ -170,6 +175,7 @@ internal fun DirectoryRow(
     target: String? = null,
     supporting: String? = null,
     expanded: Boolean? = null,
+    count: Int? = null,
     onClick: () -> Unit,
 ) {
     val title = stringResource(label)
@@ -187,14 +193,20 @@ internal fun DirectoryRow(
         modifier = owner.then(toggle).clickable(role = Role.Button, onClick = onClick),
         leadingContent = { Icon(painterResource(icon), contentDescription = null) },
         trailingContent = {
-            Icon(
-                painterResource(
-                    if (expanded == null) R.drawable.request_disclosure
-                    else R.drawable.request_expand,
-                ),
-                contentDescription = null,
-                Modifier.rotate(if (expanded == true) EXPANDED_ROTATION else 0f),
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                count?.let { Text("$it", style = MaterialTheme.typography.bodyLarge) }
+                Icon(
+                    painterResource(
+                        if (expanded == null) R.drawable.request_disclosure
+                        else R.drawable.request_expand,
+                    ),
+                    contentDescription = null,
+                    Modifier.rotate(if (expanded == true) EXPANDED_ROTATION else 0f),
+                )
+            }
         },
         supportingContent = supporting?.let { { Text(it) } },
     ) {

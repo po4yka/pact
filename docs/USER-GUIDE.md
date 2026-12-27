@@ -79,7 +79,7 @@ Check the pairing method in the contact list. On iPhone, the trust status and th
 
 ### Remove or unblock a device
 
-A blocked device leaves the contact list and moves to **Blocked devices** in **Contacts**. On iPhone, select **Blocked devices** to open the list. On Android, **Copy** is there too. There is no direct unblock action. If you blocked a device by mistake, select **Remove from this phone** there. Do the same with your phone on the other device. Then [pair again in person](#pair-two-phones-in-person).
+A blocked device leaves the contact list and moves to **Blocked devices** in **Contacts**. Select **Blocked devices** to open the list. On Android, **Copy** is there too. There is no direct unblock action. If you blocked a device by mistake, select **Remove from this phone** there. Do the same with your phone on the other device. Then [pair again in person](#pair-two-phones-in-person).
 
 To delete a contact that you did not block, open its details and select **Remove from this phone**. Removal deletes the device with its requests, history and local name on this phone. It ends open requests. The other person gets no message. **Encrypted archive** and exported files can still contain the old records. Each phone keeps up to 64 devices, and blocked devices count until you remove them.
 

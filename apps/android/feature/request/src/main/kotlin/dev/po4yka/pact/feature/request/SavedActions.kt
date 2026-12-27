@@ -74,9 +74,9 @@ private fun LazyListScope.directoryItems(
     }
     directoryContacts(model, book, actions, filter)
     pairingTools(model, book, actions, pair = actions.canPair && !empty)
-    blockedDevices(model, book)
     item(TransferPlace.Management.name) {
         ToolCard {
+            BlockedDevicesRow(model, book)
             Tools(actions, book, TransferPlace.Management)
             PhoneLossRow()
             JournalActions(model, book, rows = true)
@@ -144,14 +144,14 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
                 R.string.book_cancel,
                 stringResource(R.string.book_cancel_body),
             ) {
-                model.withSelection(book, model::cancel)
+                model.withSelection(book, action = model::cancel)
             }
         else if (state.incoming != null)
             ConfirmAction(
                 R.string.book_abandon,
                 stringResource(R.string.book_abandon_body),
             ) {
-                model.withSelection(book, model::cancel)
+                model.withSelection(book, action = model::cancel)
             }
         else if (book.selected?.remote == null && book.selected?.access == ContactAccess.Ordinary) {
             book.selected.let { contact ->
@@ -164,13 +164,13 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
                 }
             }
             OutlinedButton(
-                { model.withSelection(book, model.drafts::payment) },
+                { model.withSelection(book, action = model.drafts::payment) },
                 Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.payment_title))
             }
             OutlinedButton(
-                { model.withSelection(book, model.drafts::propose) },
+                { model.withSelection(book, action = model.drafts::propose) },
                 Modifier.fillMaxWidth(),
             ) {
                 Text(stringResource(R.string.consent_title))

@@ -277,7 +277,7 @@ private fun InfoText(text: String) {
 }
 
 @Composable
-private fun MessageText(message: InboxMessage, contactLabel: String, durable: Boolean) {
+internal fun MessageText(message: InboxMessage, contactLabel: String, durable: Boolean) {
     Text(
         messageText(message, contactLabel, durable),
         Modifier.sensitiveData().padding(horizontal = 16.dp, vertical = 8.dp).semantics {
