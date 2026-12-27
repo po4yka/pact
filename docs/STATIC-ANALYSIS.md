@@ -439,7 +439,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 - [rustc lints allowed by default](https://doc.rust-lang.org/rustc/lints/listing/allowed-by-default.html) and [Cargo workspace lints](https://doc.rust-lang.org/cargo/reference/workspaces.html).
 - [Clippy lints](https://github.com/rust-lang/rust-clippy/tree/main/clippy_lints/src) and [Clippy configuration](https://github.com/rust-lang/rust-clippy/blob/main/book/src/lint_configuration.md).
 - [cargo-deny](https://crates.io/crates/cargo-deny), [cargo-vet](https://crates.io/crates/cargo-vet), [cargo-shear](https://crates.io/crates/cargo-shear), [cargo-geiger](https://github.com/geiger-rs/cargo-geiger), and [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz/blob/main/README.md).
-- Clippy size lints: [`too_many_lines`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/functions/too_many_lines.rs), [`excessive_nesting`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/excessive_nesting.rs), and [rustfmt configuration](https://github.com/rust-lang/rustfmt/blob/main/Configurations.md).
+- Clippy size lints: [`too_many_lines`](https://github.com/rust-lang/rust/blob/1.101.0/src/tools/clippy/clippy_lints/src/functions/too_many_lines.rs), [`excessive_nesting`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/excessive_nesting.rs), and [rustfmt configuration](https://github.com/rust-lang/rustfmt/blob/main/Configurations.md).
 - [Miri README](https://github.com/rust-lang/miri/blob/master/README.md) and [cargo-careful README](https://github.com/RalfJung/cargo-careful/blob/master/README.md).
 
 ### 11.2. Android
