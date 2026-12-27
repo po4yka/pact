@@ -5,7 +5,7 @@ use crate::{
     TrialExchange, TrialIntentKind, TrialPayment, TrialReviewTerms, capsule, signer::local_time,
     trial_payment_preview,
 };
-use pact_protocol::{Intent, binding::Direction};
+use pact_protocol::{Intent, SignedRequest, binding::Direction};
 
 fn payment(amount: &str) -> TrialPayment {
     TrialPayment {
@@ -58,6 +58,21 @@ fn invalid_input_does_not_sign_or_close_the_pair() {
     assert!(f.a.request_payment(payment("1.01")).is_ok());
 }
 
+/// Signs a request as the sender does and returns the capsule content.
+pub(super) fn sign_content(
+    sender: &TrialExchange,
+    signed: &SignedRequest,
+) -> crate::error::Result<Vec<u8>> {
+    let message = signed.trial_to_be_signed()?;
+    let step = TrialStep {
+        position: 1,
+        total: 1,
+    };
+    let classic = sender.callback(|n| n.sign_classic(message.clone(), step))?;
+    let quantum = sender.callback(|n| n.sign_quantum(message.clone(), step))?;
+    capsule::signed(&message, &capsule::raw_signature(&classic)?, &quantum, None)
+}
+
 fn other_request(sender: &TrialExchange, wrong_payer: bool) -> Vec<u8> {
     sender
         .run(|session| {
@@ -77,15 +92,7 @@ fn other_request(sender: &TrialExchange, wrong_payer: bool) -> Vec<u8> {
                 };
                 intent.payer = pair.peer.member;
             }
-            let message = signed.trial_to_be_signed()?;
-            let step = TrialStep {
-                position: 1,
-                total: 1,
-            };
-            let classic = sender.callback(|n| n.sign_classic(message.clone(), step))?;
-            let quantum = sender.callback(|n| n.sign_quantum(message.clone(), step))?;
-            let content =
-                capsule::signed(&message, &capsule::raw_signature(&classic)?, &quantum, None)?;
+            let content = sign_content(sender, &signed)?;
             if wrong_payer {
                 assert!(matches!(
                     pair.bind(&content, true, now),

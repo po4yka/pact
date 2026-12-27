@@ -14,10 +14,12 @@ use crate::Domain;
 /// The relationship field of the identity scope.
 const IDENTITY_SCOPE: [u8; 32] = [0; 32];
 const THRESHOLD: u64 = 1;
-/// `contact_check` and `claim_confirmation` permit the deferred profile.
-const LAST_DEFERRED_INTENT: u64 = 2;
-/// The last intent type with a parser (`protocol/schemas/approval-request.md`).
-const LAST_INTENT: u64 = 5;
+/// The intent types with a parser (`protocol/schemas/approval-request.md`).
+/// Type 6, `recovery_approval`, has none.
+const INTENTS: [u64; 8] = [1, 2, 3, 4, 5, 7, 8, 9];
+/// The intent types that permit the deferred profile: `contact_check`,
+/// `claim_confirmation`, `details_confirmation` and `payment_opinion`.
+const DEFERRED_INTENTS: [u64; 4] = [1, 2, 8, 9];
 
 fn labelled(label: &str, fields: u64) -> Result<Writer, ErrorCategory> {
     let mut w = Writer::default();
@@ -280,10 +282,10 @@ impl RelationshipPolicy {
             || intents.is_empty()
             || !ascending(intents)
             || !ascending(deferred)
-            || intents.iter().any(|t| !(1..=LAST_INTENT).contains(t))
+            || intents.iter().any(|t| !INTENTS.contains(t))
             || deferred
                 .iter()
-                .any(|t| *t > LAST_DEFERRED_INTENT || !intents.contains(t))
+                .any(|t| !DEFERRED_INTENTS.contains(t) || !intents.contains(t))
         {
             return Err(ErrorCategory::MalformedInput);
         }
@@ -356,9 +358,10 @@ impl RelationshipPolicy {
     pub fn decode(domain: Domain, bytes: &[u8]) -> Result<Self, ErrorCategory> {
         let mut r = open(bytes, Self::MAX_LEN, domain.relationship_policy, 4)?;
         let version = PolicyVersion::new(r.uint()?);
+        let limit = u64::try_from(INTENTS.len()).map_err(|_| ErrorCategory::InternalFailure)?;
         let mut lists = [Vec::new(), Vec::new()];
         for list in &mut lists {
-            for _ in 0..r.array_in(0..=LAST_INTENT)? {
+            for _ in 0..r.array_in(0..=limit)? {
                 list.push(r.uint()?);
             }
         }

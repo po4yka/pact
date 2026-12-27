@@ -15,6 +15,7 @@ mod recovery;
 mod relay;
 mod remote;
 mod removal;
+mod request_types;
 mod rotation;
 mod tasks;
 mod transfer;

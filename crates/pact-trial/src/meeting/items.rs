@@ -237,7 +237,7 @@ impl Met {
         let mut met = Self {
             role: Role::from_value(r.uint()?)?,
             pairing: PairingId::from_bytes(r.fixed()?),
-            policy: RelationshipPolicy::decode(DOMAIN, r.bytes(RelationshipPolicy::MAX_LEN)?)?,
+            policy: super::flow::stored_policy(r.bytes(RelationshipPolicy::MAX_LEN)?)?,
             former: Vec::new(),
         };
         let limit = u64::try_from(Self::MAX_FORMER).map_err(|_| Rejected)?;

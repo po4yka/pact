@@ -56,6 +56,14 @@ pub enum IntentKind {
     DeviceAdmission,
     /// Consent to revoke a specific device and its bundle.
     DeviceRevocation,
+    /// `call_check`. An approval does not identify the person in the call.
+    CallCheck,
+    /// `details_confirmation`. An approval changes no contact.
+    DetailsConfirmation,
+    /// `payment_opinion`. An approval says only that the responder does not
+    /// object. The screen MUST show it as neutral: it is not a success and not
+    /// a permission to pay.
+    PaymentOpinion,
 }
 
 /// One fact of a result, in the order of `docs/ARCHITECTURE.md` §16.5.
@@ -146,6 +154,9 @@ impl ResponseResult {
             Intent::ActionApproval(_) => IntentKind::ActionApproval,
             Intent::DeviceAdmission(_) => IntentKind::DeviceAdmission,
             Intent::DeviceRevocation(_) => IntentKind::DeviceRevocation,
+            Intent::CallCheck(_) => IntentKind::CallCheck,
+            Intent::DetailsConfirmation(_) => IntentKind::DetailsConfirmation,
+            Intent::PaymentOpinion(_) => IntentKind::PaymentOpinion,
         };
         let mut facts = vec![
             local(

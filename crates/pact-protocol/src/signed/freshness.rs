@@ -38,7 +38,10 @@ impl Deadline {
             Duration::from_mins(5)
         } else if matches!(
             request.intent,
-            crate::Intent::ContactCheck | crate::Intent::ClaimConfirmation(_)
+            crate::Intent::ContactCheck
+                | crate::Intent::ClaimConfirmation(_)
+                | crate::Intent::DetailsConfirmation(_)
+                | crate::Intent::PaymentOpinion(_)
         ) {
             Duration::from_hours(24)
         } else {
@@ -214,7 +217,7 @@ mod tests {
     }
 
     #[test]
-    fn proposals_require_an_interactive_deadline() {
+    fn proposals_and_call_checks_require_an_interactive_deadline() {
         let target = crate::DeviceTarget {
             device: pact_types::DeviceId::from_bytes([1; 32]),
             bundle: pact_types::KeyBundleHash::from_bytes([2; 64]),
@@ -222,6 +225,7 @@ mod tests {
         for intent in [
             Intent::DeviceAdmission(target),
             Intent::DeviceRevocation(target),
+            Intent::CallCheck(crate::CallChannel::Voice),
         ] {
             let mut req = request(intent);
             let current = now(1_800_000_000);
@@ -231,6 +235,20 @@ mod tests {
                 Deadline::start(&req, current),
                 Err(ErrorCategory::InvalidEvidence)
             ));
+        }
+    }
+
+    #[test]
+    fn details_and_opinions_can_use_the_deferred_deadline() {
+        for intent in [
+            Intent::DetailsConfirmation(crate::request::tests::phone()),
+            Intent::PaymentOpinion(crate::request::tests::opinion()),
+        ] {
+            let mut req = request(intent);
+            req.freshness = FreshnessProfile::Deferred;
+            req.issued_at = now(100).utc;
+            req.expires_at = now(86_500).utc;
+            assert!(Deadline::start(&req, now(100)).is_ok());
         }
     }
 

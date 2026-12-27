@@ -11,8 +11,8 @@ use super::super::{bundle, object, signatures};
 use super::response::proof;
 use super::{now, policy, routes, signed_fields};
 use crate::binding::{AddressedRequest, ApprovalPolicy, LocalTime, Route};
-use crate::request::Intent;
-use crate::request::tests::{claim_intent, request};
+use crate::request::tests::{claim_intent, opinion, phone, request};
+use crate::request::{CallChannel, Intent};
 use crate::response::{Payload, Received, ReplyPins};
 use crate::{
     ContactLink, Decision, Fact, FactStatus, FreshnessProfile, IntentKind, KeyDataStatus,
@@ -200,6 +200,36 @@ fn a_decline_is_a_confirmed_meaning_and_never_an_approval() {
         }
     );
     assert_eq!(result.accepted(), Some(Decision::Decline));
+}
+
+#[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
+fn the_meaning_names_each_type_of_adr_0053() {
+    for (intent, kind) in [
+        (Intent::CallCheck(CallChannel::Voice), IntentKind::CallCheck),
+        (
+            Intent::PaymentOpinion(opinion()),
+            IntentKind::PaymentOpinion,
+        ),
+        (
+            Intent::DetailsConfirmation(phone()),
+            IntentKind::DetailsConfirmation,
+        ),
+    ] {
+        let object = SignedRequest {
+            request: request(intent),
+            ..object()
+        };
+        let mut exchange = Exchange::new(object, Decision::Approve);
+        let result = exchange.result(now(), 1, TRUSTED).unwrap();
+        assert_eq!(
+            result.facts()[2].fact,
+            Fact::Meaning {
+                intent: kind,
+                decision: Some(Decision::Approve),
+            }
+        );
+    }
 }
 
 #[test]

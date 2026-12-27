@@ -23,6 +23,7 @@
 mod action;
 pub mod confirmation;
 pub mod decision;
+mod details;
 mod money;
 mod outcome;
 pub mod pairing;
@@ -33,12 +34,15 @@ mod signed;
 mod text;
 
 pub use action::{ActionKind, DeviceTarget, FamilyAction};
+pub use details::{ContactDetail, PhoneNumber};
 pub use money::{Amount, Currency, FormattingRules};
 pub use outcome::{
     ContactLink, Fact, FactStatus, IntentKind, ResponseResult, ResultContext, ResultFact,
 };
 pub use payment::{BankAccount, PaymentDetails, PaymentField};
-pub use request::{ApprovalRequest, ClaimIntent, Intent, RequiredProfiles};
+pub use request::{
+    ApprovalRequest, CallChannel, ClaimIntent, Intent, PaymentOpinion, RequiredProfiles,
+};
 pub use review::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, LocalReview, PaymentClaim,
     PermittedDecisions, PreparedApproval, Review, ReviewTerms, SessionBinding, TrustState,

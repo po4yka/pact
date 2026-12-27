@@ -188,6 +188,27 @@ func requestVectors() []vector {
 	}
 	action := numbered([][]byte{cborUint(1), tstr("Mia"), tstr("School gate"), tstr("2027-01-15 14:30")})
 	target := numbered([][]byte{id(0x12), hash(0x13)})
+	typed := func(intent uint64, terms []byte) []byte {
+		return array(requestParts(numbered(requestFields(intent, terms)))...)
+	}
+	channel := func(value uint64) []byte { return numbered([][]byte{cborUint(value)}) }
+	deferredCall := requestFields(7, channel(1))
+	deferredCall[14] = cborUint(2)
+	opinion := func(kind uint64, requester string) [][]byte {
+		return [][]byte{
+			cborUint(50_000), tstr("GEL"),
+			numbered([][]byte{cborUint(kind), tstr("GE29NB0000000101904917"), tstr("Nino Beridze")}),
+			tstr("Rent for December"), tstr(requester), cborUint(1),
+		}
+	}
+	details := func(kind uint64, value string) []byte {
+		return numbered([][]byte{cborUint(kind), tstr(value)})
+	}
+	deferredDetails := requestFields(8, details(1, "+995555000111"))
+	deferredDetails[14] = cborUint(2)
+	caller := opinion(1, "Caller from the bank")
+	deferredOpinion := requestFields(9, numbered(caller))
+	deferredOpinion[14] = cborUint(2)
 	return []vector{
 		{"contact check", "ok", valid},
 		{"payment claim", "ok", claim(50_000, "Nino Beridze")},
@@ -229,6 +250,24 @@ func requestVectors() []vector {
 		{"payment of zero", "malformed", claim(0, "Nino Beridze")},
 		{"bidirectional control in a name", "malformed", claim(50_000, "Nino\u202eBeridze")},
 		{"line break in a name", "malformed", claim(50_000, "Nino\nBeridze")},
+		{"call check", "ok", typed(7, channel(1))},
+		{"unknown call channel", "malformed", typed(7, channel(3))},
+		{"call check without a channel", "malformed", typed(7, empty)},
+		{"deferred call check", "malformed", array(requestParts(numbered(deferredCall))...)},
+		{"phone number confirmation", "ok", typed(8, details(1, "+995555000111"))},
+		{"account confirmation", "ok", typed(8, details(2, "GE29NB0000000101904917"))},
+		{"deferred phone number confirmation", "ok", array(requestParts(numbered(deferredDetails))...)},
+		{"unknown detail kind", "malformed", typed(8, details(3, "+995555000111"))},
+		{"phone number without a plus", "malformed", typed(8, details(1, "995555000111"))},
+		{"phone number above its limit", "malformed", typed(8, details(1, "+1234567890123456"))},
+		{"account above its limit", "malformed", typed(8, details(2, strings.Repeat("1", 35)))},
+		{"details without a value", "malformed", typed(8, numbered([][]byte{cborUint(1)}))},
+		{"payment opinion", "ok", typed(9, numbered(caller))},
+		{"deferred payment opinion", "ok", array(requestParts(numbered(deferredOpinion))...)},
+		{"unknown beneficiary kind in an opinion", "malformed", typed(9, numbered(opinion(2, "Caller from the bank")))},
+		{"claimed requester above its limit", "malformed", typed(9, numbered(opinion(1, strings.Repeat("a", 129))))},
+		{"claimed requester with a final space", "malformed", typed(9, numbered(opinion(1, "Caller ")))},
+		{"payment opinion without formatting rules", "malformed", typed(9, numbered(caller[:5]))},
 	}
 }
 

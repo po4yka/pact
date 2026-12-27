@@ -46,9 +46,23 @@ impl<'a> Local<'a> {
     }
 }
 
-/// A trial phone has no Protected Confirmation key, and it pins one version.
+/// A trial phone has no Protected Confirmation key, it pins one version, and
+/// it offers only the types of [`INTENTS`].
 fn supported(policy: &RelationshipPolicy) -> bool {
-    policy.version() == POLICY_VERSION && !policy.confirmation_required()
+    policy.version() == POLICY_VERSION
+        && !policy.confirmation_required()
+        && policy.intents().iter().all(|t| INTENTS.contains(t))
+}
+
+/// Reads a stored policy. A later build can store a type that this build does
+/// not offer.
+pub(super) fn stored_policy(bytes: &[u8]) -> Result<RelationshipPolicy> {
+    let policy = RelationshipPolicy::decode(DOMAIN, bytes)?;
+    if supported(&policy) {
+        Ok(policy)
+    } else {
+        Err(Rejected)
+    }
 }
 
 impl Pending {
@@ -260,4 +274,22 @@ fn sign(
     keys.verifying_key()?
         .verify(payload.message, payload.classic, payload.quantum)?;
     Ok(signed)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{DOMAIN, INTENTS, POLICY_VERSION, RelationshipPolicy, stored_policy, supported};
+
+    #[test]
+    fn a_policy_with_a_type_that_the_trial_does_not_offer_is_refused() {
+        let policy =
+            |intents: &[u64]| RelationshipPolicy::new(POLICY_VERSION, intents, &[], false).unwrap();
+        let stored = |policy: RelationshipPolicy| stored_policy(&policy.encode(DOMAIN).unwrap());
+        assert!(supported(&policy(&INTENTS)));
+        assert!(stored(policy(&INTENTS)).is_ok());
+        for added in [7, 8, 9] {
+            assert!(!supported(&policy(&[1, added])));
+            assert!(stored(policy(&[1, added])).is_err());
+        }
+    }
 }
