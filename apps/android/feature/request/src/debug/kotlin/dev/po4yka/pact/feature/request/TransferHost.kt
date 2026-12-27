@@ -66,19 +66,7 @@ fun transferSlots(
             key(book) {
                 val invitation = input?.takeIf { it.invitation }
                 when (place) {
-                    TransferPlace.Requests ->
-                        Column(Modifier.padding(horizontal = 16.dp)) {
-                            RemoteActions(model, book, invitation, consumed, false)
-                            RecoveryActions(model, book)
-                            ReceiveFiles(
-                                model,
-                                book,
-                                input?.takeUnless { it.invitation },
-                                consumed,
-                                radio,
-                            )
-                            NotificationPreference(model, platform.activity)
-                        }
+                    TransferPlace.Requests -> RequestTools(model, book, input, consumed, platform)
                     TransferPlace.Arrival ->
                         Column(Modifier.padding(horizontal = 16.dp)) {
                             RemoteActions(model, book, invitation, consumed, false)
@@ -110,6 +98,22 @@ fun transferSlots(
             }
         },
     )
+}
+
+@Composable
+private fun RequestTools(
+    model: InboxModel,
+    book: ContactBook,
+    input: IncomingTransfer?,
+    consumed: () -> Unit,
+    platform: TransferPlatform,
+) {
+    Column(Modifier.padding(horizontal = 16.dp)) {
+        RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, false)
+        RecoveryActions(model, book)
+        ReceiveFiles(model, book, input?.takeUnless { it.invitation }, consumed, platform.radio)
+        NotificationPreference(model, platform.activity)
+    }
 }
 
 @Composable

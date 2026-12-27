@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -45,6 +46,14 @@ private const val MANAGE = "Manage devices and recovery"
 private const val LOSS = "If you lose your phone"
 private const val PREPARE = "Prepare a revocation code"
 private const val CHECK = "Check a revocation code"
+
+private fun saved(blocked: Boolean) =
+    SavedDevice(byteArrayOf(1), "Phone", "A", blocked, DeviceRemoval.Allowed)
+
+private fun ComposeContentTestRule.assertOrder(vararg rows: String) {
+    val tops = rows.map { onNodeWithText(it).getUnclippedBoundsInRoot().top }
+    assertEquals(tops.sorted().distinct(), tops)
+}
 
 /** The tools below the contacts: their order, their conditions and the actions behind them. */
 @RunWith(AndroidJUnit4::class)
@@ -80,9 +89,6 @@ class DirectoryToolsTest {
         }
     private lateinit var model: InboxModel
 
-    private fun saved(blocked: Boolean) =
-        SavedDevice(byteArrayOf(1), "Phone", "A", blocked, DeviceRemoval.Allowed)
-
     private fun show(directory: Boolean = true) {
         val platform = TransferPlatform(::fakeQrMatrix, PLACEHOLDER_SCANNER, Activity::class.java)
         compose.setContent {
@@ -103,11 +109,6 @@ class DirectoryToolsTest {
         compose.runOnIdle { model.unlock() }
     }
 
-    private fun assertOrder(vararg rows: String) {
-        val tops = rows.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot().top }
-        assertEquals(tops.sorted().distinct(), tops)
-    }
-
     @Test
     fun theToolsFollowTheContactsInOrder() {
         directory.saved = persistentListOf(saved(blocked = false))
@@ -115,7 +116,7 @@ class DirectoryToolsTest {
         val details = hasContentDescription("Contact details and history · Phone · A")
         val contact = compose.onNode(details).getUnclippedBoundsInRoot()
         assertTrue(contact.bottom <= compose.onNodeWithText(PAIR).getUnclippedBoundsInRoot().top)
-        assertOrder(PAIR, REMOTE, MANAGE, LOSS, PREPARE, CHECK)
+        compose.assertOrder(PAIR, REMOTE, MANAGE, LOSS, PREPARE, CHECK)
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/directory_tools.png")
     }
@@ -170,7 +171,7 @@ class DirectoryToolsTest {
         contacts = persistentListOf()
         directory.saved = persistentListOf(saved(blocked = true))
         show()
-        assertOrder(PAIR, REMOTE, "Blocked devices", MANAGE, LOSS, PREPARE, CHECK)
+        compose.assertOrder(PAIR, REMOTE, "Blocked devices", MANAGE, LOSS, PREPARE, CHECK)
     }
 
     @Test
@@ -178,7 +179,7 @@ class DirectoryToolsTest {
         contacts = persistentListOf()
         identity = false
         show()
-        assertOrder(PAIR, REMOTE, MANAGE, LOSS)
+        compose.assertOrder(PAIR, REMOTE, MANAGE, LOSS)
         compose.onNodeWithText(PREPARE).assertDoesNotExist()
         compose.onNodeWithText(CHECK).assertDoesNotExist()
     }

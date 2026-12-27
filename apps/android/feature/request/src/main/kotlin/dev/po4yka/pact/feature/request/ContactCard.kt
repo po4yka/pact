@@ -160,6 +160,8 @@ private fun contactStatus(device: SavedContact): List<StatusContent> = buildList
     }
 }
 
+private const val EXPANDED_ROTATION = 180f
+
 /** A row that opens a screen or a task. [target] names the contact for TalkBack. */
 @Composable
 internal fun DirectoryRow(
@@ -191,7 +193,7 @@ internal fun DirectoryRow(
                     else R.drawable.request_expand,
                 ),
                 contentDescription = null,
-                Modifier.rotate(if (expanded == true) 180f else 0f),
+                Modifier.rotate(if (expanded == true) EXPANDED_ROTATION else 0f),
             )
         },
         supportingContent = supporting?.let { { Text(it) } },

@@ -73,27 +73,34 @@ private fun LazyListScope.directoryItems(
         }
     }
     directoryContacts(model, book, actions, filter)
-    val pair = actions.canPair && !empty
-    if (pair || actions.tools != null) {
-        item(TransferPlace.Remote.name) {
-            ToolCard {
-                if (pair) {
-                    DirectoryRow(
-                        R.string.pairing_start_title,
-                        R.drawable.request_pair,
-                        onClick = model::startPairing,
-                    )
-                }
-                Tools(actions, book, TransferPlace.Remote)
-            }
-        }
-    }
+    pairingTools(model, book, actions, pair = actions.canPair && !empty)
     blockedDevices(model, book)
     item(TransferPlace.Management.name) {
         ToolCard {
             Tools(actions, book, TransferPlace.Management)
             PhoneLossRow()
             JournalActions(model, book, rows = true)
+        }
+    }
+}
+
+private fun LazyListScope.pairingTools(
+    model: InboxModel,
+    book: ContactBook,
+    actions: SavedActions,
+    pair: Boolean,
+) {
+    if (!pair && actions.tools == null) return
+    item(TransferPlace.Remote.name) {
+        ToolCard {
+            if (pair) {
+                DirectoryRow(
+                    R.string.pairing_start_title,
+                    R.drawable.request_pair,
+                    onClick = model::startPairing,
+                )
+            }
+            Tools(actions, book, TransferPlace.Remote)
         }
     }
 }
