@@ -65,7 +65,7 @@ The 64-byte HPKE `info` equals SHA-512 of the deterministic CBOR array below. Th
 
 ## Reproduce the reference capsule
 
-The [host check](../tools/compatibility/capsule_test.go) uses Go 1.27.4 and only its standard library. It checks the derived recipient seed and the digest of the full 1,216-byte public key against the published values from [PQ HPKE revision 05, Appendix A.5.1](https://www.ietf.org/archive/id/draft-ietf-hpke-pq-05.html#appendix-A.5.1). That appendix uses a different AEAD. Only its recipient key material is used here.
+The [host check](../tools/compatibility/capsule_test.go) uses Go 1.27.5 and only its standard library. It checks the derived recipient seed and the digest of the full 1,216-byte public key against the published values from [PQ HPKE revision 05, Appendix A.5.1](https://www.ietf.org/archive/id/draft-ietf-hpke-pq-05.html#appendix-A.5.1). That appendix uses a different AEAD. Only its recipient key material is used here.
 
 The generator uses the public test random source `testing/cryptotest.SetGlobalRandom(t, 1)`. Two independent devices sign the same event hash with P-256 and ML-DSA-87. The test uses its own signed-object domain, one preceding policy, and small message and evidence schemas. It cannot authorize a Pact intent. Go opens the capsule, checks both votes, checks the forwarder's local circle, and seals the unchanged event to a second recipient with independent key material. The receiving verifier takes the preceding policy and decrypted bytes as inputs.
 
@@ -102,4 +102,4 @@ For the independent Apple check, run these commands on a Mac with an iOS 27 arm6
 )
 ```
 
-Release requires an exchange on physical iOS and Android devices with the selected product providers. The two-provider exchange above passed with Go 1.27.4 and Apple CryptoKit on an arm64 iOS 27.0 simulator.
+Release requires an exchange on physical iOS and Android devices with the selected product providers. The two-provider exchange above passed with Go 1.27.5 and Apple CryptoKit on an arm64 iOS 27.0 simulator.

@@ -12,7 +12,7 @@
 
 ## Decision
 
-- The Go reference uses Go 1.27.4 standard library implementations. The deterministic random source exists only in Go tests.
+- The Go reference uses Go 1.27.5 standard library implementations. The deterministic random source exists only in Go tests.
 - The Swift program reads only the public Go test fixture. It has no product keys.
 - The recipient material is the published material of draft-ietf-hpke-pq-05 Appendix A.5.1.
 - The capsule and quorum references use a one-byte message and one-byte evidence in a private test domain. No test key, message registry, or previous policy is a product input. Message numbers and bundle layouts belong to the host test domain only.
