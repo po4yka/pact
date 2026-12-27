@@ -445,6 +445,20 @@ fn a_relationship_that_the_phone_made_as_initiator_is_refused_after_the_contact_
     refuses_relationship(&c, &b, id.try_into().unwrap());
 }
 
+/// A journal of an earlier build has no used relationships.
+#[test]
+fn a_removed_contact_from_an_earlier_build_keeps_its_relationship_used() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = a.link(&b).unwrap();
+    let forget = |s: &mut crate::session::Session| {
+        s.journal.used.clear();
+        Ok(())
+    };
+    b.open().run(forget).unwrap();
+    b.open().remove_device(id.clone()).unwrap();
+    refuses_relationship(&c, &b, id.try_into().unwrap());
+}
+
 #[test]
 fn an_exact_copy_of_the_accepted_confirmation_is_a_resend() {
     let (a, b) = (Phone::new(1), Phone::new(2));

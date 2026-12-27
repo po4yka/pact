@@ -99,7 +99,9 @@ impl Exchange {
     }
 
     /// Opens the pairing confirmation of the initiator, the first message with
-    /// the relationship and the policy. Returns the challenge of the peer.
+    /// the relationship and the policy. Returns the challenge of the peer. The
+    /// caller must also reject a relationship that this device made or
+    /// accepted before, except in an exact copy of the accepted confirmation.
     ///
     /// # Errors
     ///

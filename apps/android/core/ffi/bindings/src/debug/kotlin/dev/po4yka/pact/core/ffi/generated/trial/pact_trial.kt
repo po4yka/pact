@@ -1566,10 +1566,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_join_pairing() and 0xFFFF) != 36234) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_receive_pairing() and 0xFFFF) != 45902) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_receive_pairing() and 0xFFFF) != 13741) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_pairing() and 0xFFFF) != 46004) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_pairing() and 0xFFFF) != 21409) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_notification_invitation() and 0xFFFF) != 8154) {
@@ -1611,7 +1611,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_stage() and 0xFFFF) != 29271) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remove_device() and 0xFFFF) != 2628) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remove_device() and 0xFFFF) != 1482) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_saved_devices() and 0xFFFF) != 63614) {
@@ -2909,8 +2909,10 @@ public interface TrialExchangeInterface {
      *
      * # Errors
      *
-     * `Rejected` for a code that does not verify. The saved pairing stays
-     * as it was. `Stale` when this step expects no code.
+     * `Rejected` for a code that does not verify, or for a relationship that
+     * this phone made or accepted before. The saved pairing stays as it was.
+     * `Stale` when this step expects no code. `Unavailable` when the list of
+     * used relationships is full.
      */
     fun `receivePairing`(`packet`: kotlin.ByteArray): TrialPairing
 
@@ -2923,7 +2925,8 @@ public interface TrialExchangeInterface {
      * `Rejected` for a name without a valid normal form: this error does not
      * close the exchange. `Stale` while another pairing is not closed, or
      * for a contact that is not active. `Rejected` for a linked device.
-     * `Unavailable` when the contact list is full.
+     * `Unavailable` when the contact list or the list of used relationships
+     * is full.
      */
     fun `startPairing`(`deviceName`: kotlin.String, `choice`: TrialPairingChoice): TrialPairing
 
@@ -3045,11 +3048,12 @@ public interface TrialExchangeInterface {
 
     /**
      * Removes the device with its routes, requests, history and private label.
-     * A new pairing makes a new relationship, so no old packet can return.
+     * A new pairing makes a new relationship, so no old packet can return. The
+     * relationships of the device stay in the list of used relationships.
      *
      * # Errors
      *
-     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
+     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit. `Unavailable` when the list of used relationships is full.
      */
     fun `removeDevice`(`relationshipId`: kotlin.ByteArray)
 
@@ -4197,8 +4201,10 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
      *
      * # Errors
      *
-     * `Rejected` for a code that does not verify. The saved pairing stays
-     * as it was. `Stale` when this step expects no code.
+     * `Rejected` for a code that does not verify, or for a relationship that
+     * this phone made or accepted before. The saved pairing stays as it was.
+     * `Stale` when this step expects no code. `Unavailable` when the list of
+     * used relationships is full.
      */
     @Throws(TrialException::class)override fun `receivePairing`(`packet`: kotlin.ByteArray): TrialPairing {
             return FfiConverterTypeTrialPairing.lift(
@@ -4224,7 +4230,8 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
      * `Rejected` for a name without a valid normal form: this error does not
      * close the exchange. `Stale` while another pairing is not closed, or
      * for a contact that is not active. `Rejected` for a linked device.
-     * `Unavailable` when the contact list is full.
+     * `Unavailable` when the contact list or the list of used relationships
+     * is full.
      */
     @Throws(TrialException::class)override fun `startPairing`(`deviceName`: kotlin.String, `choice`: TrialPairingChoice): TrialPairing {
             return FfiConverterTypeTrialPairing.lift(
@@ -4524,11 +4531,12 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
     /**
      * Removes the device with its routes, requests, history and private label.
-     * A new pairing makes a new relationship, so no old packet can return.
+     * A new pairing makes a new relationship, so no old packet can return. The
+     * relationships of the device stay in the list of used relationships.
      *
      * # Errors
      *
-     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
+     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit. `Unavailable` when the list of used relationships is full.
      */
     @Throws(TrialException::class)override fun `removeDevice`(`relationshipId`: kotlin.ByteArray)
         =

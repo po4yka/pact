@@ -68,6 +68,7 @@ impl Journal {
             .is_some_and(|card| Pairing::binds(card, pin))
     }
 
+    /// The relationships of the pin stay used: no pairing can make them again.
     fn remove(&mut self, id: &[u8]) -> Result<()> {
         let index = self.pins.iter().position(|p| p.id == id).ok_or(Stale)?;
         let pin = self.pins.get(index).ok_or(Stale)?;
@@ -75,6 +76,9 @@ impl Journal {
             return Err(Rejected);
         }
         let id = pin.id;
+        let earlier = pin.met.iter().flat_map(|met| &met.former).map(|old| old.id);
+        let previous = pin.previous.as_ref().map(|(old, _)| *old);
+        self.used.extend(earlier.chain(previous).chain([id]));
         if !self.remote.is_empty() && crate::remote::involves(&self.remote, &pin.peer, &id)? {
             self.remote = Secret::default();
         }
@@ -116,11 +120,12 @@ impl TrialExchange {
     }
 
     /// Removes the device with its routes, requests, history and private label.
-    /// A new pairing makes a new relationship, so no old packet can return.
+    /// A new pairing makes a new relationship, so no old packet can return. The
+    /// relationships of the device stay in the list of used relationships.
     ///
     /// # Errors
     ///
-    /// Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
+    /// Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit. `Unavailable` when the list of used relationships is full.
     pub fn remove_device(&self, relationship_id: Vec<u8>) -> Result<()> {
         self.run(move |s| {
             s.journal.remove(&relationship_id)?;
