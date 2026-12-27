@@ -8,7 +8,7 @@ The model is a candidate, like the registries. A change of a registry needs a ch
 
 ## Results
 
-The table has one result of the prover for each lemma of each run, 61 results in total: 51 verified, 2 falsified (one lemma in two runs), and 8 with no result in the limits (30 minutes and 4 GB of memory for each lemma). "No result" is not a proof and not an attack. The computer had a high load from other programs, so the times are not benchmark values. Section [Run](#run) gives the command. These 61 results are without the check of the name. [Another table](#with-the-check-of-the-name) has the results with it.
+The table has one result of the prover for each lemma of each run, 64 results in total: 52 verified, 2 falsified (one lemma in two runs), and 10 with no result in the limits (30 minutes and 4 GB of memory for each lemma). For a lemma that states that a trace exists, "verified" means that the prover found the trace. "No result" is not a proof and not an attack. The computer had a high load from other programs, so the times are not benchmark values. Section [Run](#run) gives the command. These 64 results are without the check of the name. [Another table](#with-the-check-of-the-name) has the results with it.
 
 | Lemma | Run | Result | Steps | Time |
 | --- | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ The table has one result of the prover for each lemma of each run, 61 results in
 | `challenge_secrecy` | in person | no result: 4 GB memory limit |  | 1177 s |
 | `no_reflection` | in person | verified | 142 | 23 s |
 | `no_unknown_key_share` | in person | no result: 4 GB memory limit |  | 878 s |
+| `relationship_id_relay` | in person | verified (trace found) | 61 | 778 s |
 | `peer_view_agreement` | in person | falsified (trace found) | 30 | 122 s |
 | `challenge_sources` | remote | verified | 44 | 23 s |
 | `management_key_secrecy` | remote | verified | 34 | 25 s |
@@ -54,8 +55,10 @@ The table has one result of the prover for each lemma of each run, 61 results in
 | `challenge_secrecy` | remote | no result in 30 min |  | 1800 s |
 | `no_reflection` | remote | verified | 272 | 39 s |
 | `no_unknown_key_share` | remote | no result: 4 GB memory limit |  | 1293 s |
+| `relationship_id_relay` | remote | no result: 4 GB memory limit |  | 1010 s |
 | `peer_view_agreement` | remote | falsified (trace found) | 30 | 1083 s |
 | `path_agreement` | remote | verified | 186 | 181 s |
+| `relationship_id_relay_remote` | remote | no result: 4 GB memory limit |  | 990 s |
 | `challenge_sources` | admission | verified | 10 | 23 s |
 | `management_key_secrecy` | admission | verified | 10 | 28 s |
 | `approval_key_secrecy` | admission | verified | 10 | 30 s |
@@ -80,7 +83,8 @@ The table has one result of the prover for each lemma of each run, 61 results in
 - **Pairing in person.** The scan binds the stored bundle to the person that the user selected, if that person is honest (`channel_binding_*`). Each side agrees on the transcript with the honest device of the stored bundle, and the agreement is injective (`agreement_*`, `unique_commit_*`). Steps 5 to 7 prove the possession of the management key and of the approval key (`possession_management`, `possession_approval`). A device never accepts a message that it signed itself (`no_reflection`).
 - **Remote pairing.** The attacker controls the file chat, and reads the verified chat but cannot change it. The same lemmas are verified as in person. `path_agreement` is verified: the honest peer signed type 13 over the same transcript, and the first element of the transcript is the label of the path. Thus a remote pairing cannot pass as a pairing in person, and a pairing in person cannot pass as a remote pairing (row 9 of ADR-053).
 - **Admission.** The scan binds the new bundle to the person of the admitting device (`adm_scan_binding`). The two devices agree on the admission hash and the permissions (`adm_agreement_*`). The new device proves the possession of its management key and approval key (`adm_possession_management`, `adm_possession_approval`). A contact that accepts the evidence knows that the honest admitting device endorsed this admission and that the new device signed types 14 and 12 (`adm_contact_endorser`, `adm_contact_new_keys`).
-- **No result.** The prover found no result for the possession of the encryption key and the secrecy of the challenge in each run, and for `no_unknown_key_share` in the pairing runs. For `possession_encryption` and `challenge_secrecy` of the pairing in person, three other orders of the goals (the default order and two variants of the tactic) also gave no result in 7 to 10 minutes. These properties are not proved.
+- **Unknown key share.** `relationship_id_relay` found a trace in which an honest device stores a dishonest device with the `relationship_id` of another pairing. Thus `no_unknown_key_share` is false in the pairing in person. Section [Trace against `no_unknown_key_share`](#trace-against-no_unknown_key_share) gives the trace and the conditions.
+- **No result.** The prover found no result for the possession of the encryption key and the secrecy of the challenge in each run, for `no_unknown_key_share` in the pairing runs, and for the two relay lemmas in the remote run. For `possession_encryption` and `challenge_secrecy` of the pairing in person, three other orders of the goals (the default order and two variants of the tactic) also gave no result in 7 to 10 minutes. Two orders that solve the knowledge of the challenge first used all of 6 GB of memory after 33 minutes. These properties are not proved.
 
 ### Falsified: `peer_view_agreement`
 
@@ -108,6 +112,24 @@ The flag `NAMES` adds the rule of the registry: the user confirms that the name 
 `peer_view_agreement` shows that the check stops the relay. `executable_in_person` and `executable_remote` show that honest devices can still complete both pairings. The flag only removes traces, so each verified lemma of the first table that is about all traces stays verified. The properties with no result stay without a result.
 
 The result depends on the assumption about the names. If the honest device has a generic name, or if two persons have the same name, the relay stays possible.
+
+### Trace against `no_unknown_key_share`
+
+The lemma states: if honest device a stores honest device b for a `relationship_id`, then the contact that b stores for this `relationship_id` is a. The prover has no result for this lemma. The lemma `relationship_id_relay` states that a trace exists that does not satisfy `no_unknown_key_share`. The prover found this trace in 61 steps:
+
+1. Persons A and B are honest. Person P is dishonest. No key of a device is revealed.
+2. Device a of A and device b of B pair in person. b sends 13, 14 and 12, and a stores b with the `relationship_id` that a made. The attacker stops message 12 of a, so b does not store a.
+3. The user of B scans the phone of P and starts a new pairing. The attacker sends to b a message 13 of a device x of P. This message has the `relationship_id` of a and b, and a key of P signs it.
+4. b completes this pairing and stores x with the same `relationship_id`.
+
+The trace needs two conditions:
+
+- **The attacker knows the `relationship_id`.** The model makes it public, because the registries do not make it a secret (section [What the model abstracts away](#what-the-model-abstracts-away)). The registries send the value only in capsules, so the attacker must get it from a leak, for example a log.
+- **b accepts a `relationship_id` that an open pairing of b uses.** The [pairing registry](../schemas/pairing.md) rejects a `relationship_id` that a device "already stores for a contact", and b did not store a. [Additional decision 1 of ADR-049](../../docs/adr/0049-protocol-freeze.md#additional-decisions) states that pairing refuses a second use of a `relationship_id`, but the registry does not state this rule for an open pairing.
+
+After the trace, b has the contact x for the `relationship_id` that a stored for b. When a later request of a arrives, b verifies it with the keys of x, and b rejects it. The attacker gets no key and no message of a. The property needs one of two rules in the registry: the `relationship_id` is a secret, or a device rejects a `relationship_id` that one of its open or stored pairings uses. A copy of the model with the second rule gave no result for `no_unknown_key_share` in 25 minutes, so the model does not show that this rule is sufficient.
+
+In the remote run, the prover found no result for the same trace and for the trace through the remote path (`relationship_id_relay_remote`).
 
 ### Steps 5 to 7 and the second check of the trial
 
@@ -166,7 +188,7 @@ A lemma that names a device or a person as honest excludes a compromise of it at
 - **Encoding.** Each CBOR item is a tuple. The model assumes the deterministic encoding and the second encoding check: one message has one term, and two different items never have the same bytes.
 - **Typed 32-byte values.** A rule that decrypts a challenge or a `relationship_id` accepts only an atomic value, and a policy is a public value. The registries give these fields exactly 32 bytes, so a hash, a key or a pair cannot take their place. Without this typing, Tamarin has incomplete sources for the values that a device decrypts and sends again.
 - **The transcript in type 13.** The body carries `relationship_id` and the transcript hash in place of the transcript bytes. The receiver compares the same values: it builds the other elements from the label of its path, its own copies of the offers, which are public, and the policy in the body. A hash has no collision in the model, so a signature over the hash is equal to a signature over the bytes. This keeps the search of the prover small.
-- **`relationship_id` is public.** The initiator also sends it without encryption. The registries do not make it a secret. This makes the attacker stronger, so a lemma that holds in the model also holds with a secret `relationship_id`.
+- **`relationship_id` is public.** The initiator also sends it without encryption. The registries do not make it a secret. This makes the attacker stronger, so a lemma that holds in the model also holds with a secret `relationship_id`. The trace of `relationship_id_relay` uses this knowledge.
 - **Public values read again.** A rule that puts a value from an offer, a QR code or the admission into a capsule (route, member, `pairing_id`, admission ID, name) also reads that value from the network. These values are always public, so the rule runs in the same traces. Without this, and without `challenge_sources`, Tamarin must consider that the value in the capsule is a private key, and the search does not end.
 - **Fields without a security function in the model.** `protocol_version`, `signature_profile_id`, the trust head, the content of the identity state and of the identity policy, the key versions, the device epoch, the trusted confirmation key, the supported profiles and the evidence binding of the pairing messages. `agreed_protocol_profiles` is a constant. The identity state of an admission is the hash of the member and the bundle hash of the admitting device.
 - **Policies.** A relationship policy is an opaque value. The check of the remote policy is a restriction on the constant `RemotePolicy`.
