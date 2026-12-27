@@ -357,6 +357,7 @@
     <string name="pairing_start_scan">Zeskanuj pierwszy kod</string>
     <string name="pairing_name">Drugi telefon podał nazwę „%1$s”. Pact jeszcze nie sprawdził jego kluczy.</string>
     <string name="pairing_name_verified">Pact sprawdził klucze telefonu „%1$s”.</string>
+    <string name="pairing_name_question">Czy tak nazywa się osoba przed tobą? Jeśli nie, zamknij parowanie.</string>
     <string name="pairing_rights">Możecie wysyłać sobie te prośby. Każda odpowiedź wymaga potwierdzenia na telefonie, który odpowiada.</string>
     <string name="pairing_deferred">Odpowiedź możliwa w ciągu 24 godzin</string>
     <string name="pairing_person">Kontynuuj tylko wtedy, gdy kody zostały zeskanowane bezpośrednio z telefonu osoby przed tobą.</string>

@@ -292,7 +292,6 @@
     <string name="radio_timeout">Bluetooth का समय खत्म हो गया। फ़ोन पास रखें और नए कोड से फिर कोशिश करें।</string>
     <string name="radio_mismatch">यह कोड इस ट्रांसफ़र से मेल नहीं खाता। एक फ़ोन को भेजना और दूसरे को पाना होगा। नया Bluetooth कोड इस्तेमाल करें।</string>
     <string name="device_manage">डिवाइस और रिकवरी प्रबंधित करें</string>
-    <string name="device_hide">डिवाइस और रिकवरी टूल छिपाएँ</string>
     <string name="policy_update">साइन किया गया अपडेट लागू करें</string>
     <string name="policy_limit">सिर्फ़ संपर्क जाँच की अनुमति दें</string>
     <string name="policy_permit">पेयरिंग की सभी कार्रवाइयों की अनुमति दें</string>

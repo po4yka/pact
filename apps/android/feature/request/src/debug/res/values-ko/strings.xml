@@ -293,7 +293,6 @@
     <string name="radio_timeout">Bluetooth 시간이 초과됐어요. 휴대전화를 가까이 두고 새 코드로 다시 시도하세요.</string>
     <string name="radio_mismatch">이 코드는 전송과 일치하지 않아요. 한 휴대전화는 보내고 다른 휴대전화는 받아야 해요. 새 Bluetooth 코드를 사용하세요.</string>
     <string name="device_manage">기기 관리 및 복구</string>
-    <string name="device_hide">기기 및 복구 도구 숨기기</string>
     <string name="policy_update">서명된 업데이트 적용</string>
     <string name="policy_limit">연락 확인만 허용</string>
     <string name="policy_permit">페어링된 모든 동작 허용</string>

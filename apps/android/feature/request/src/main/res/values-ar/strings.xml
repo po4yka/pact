@@ -352,6 +352,7 @@
     <string name="pairing_start_scan">مسح الرمز الأول</string>
     <string name="pairing_name">قدّم الهاتف الآخر الاسم “\u2068%1$s\u2069”. لم يتحقق Pact من مفاتيحه بعد.</string>
     <string name="pairing_name_verified">تحقق Pact من مفاتيح الهاتف “\u2068%1$s\u2069”.</string>
+    <string name="pairing_name_question">هل هذا اسم الشخص الموجود أمامك؟ إذا لم يكن كذلك، يجب إغلاق الإقران.</string>
     <string name="pairing_rights">يمكن لكل منكما إرسال هذه الطلبات إلى الآخر. تحتاج كل إجابة إلى تأكيد على الهاتف الذي يجيب.</string>
     <string name="pairing_deferred">يمكن الرد خلال 24 ساعة</string>
     <string name="pairing_person">لا تتابع إلا إذا مُسحت الرموز مباشرة من هاتف الشخص الموجود أمامك.</string>

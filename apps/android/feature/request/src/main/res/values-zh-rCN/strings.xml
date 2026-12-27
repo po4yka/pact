@@ -347,6 +347,7 @@
     <string name="pairing_start_scan">扫描第一个代码</string>
     <string name="pairing_name">对方手机提供的名称是“%1$s”。Pact 尚未检查它的密钥。</string>
     <string name="pairing_name_verified">Pact 已检查手机“%1$s”的密钥。</string>
+    <string name="pairing_name_question">这是你面前这个人的名字吗？如果不是，请关闭配对。</string>
     <string name="pairing_rights">你们可以互相发送以下请求。每次回答都需要在回答的手机上确认。</string>
     <string name="pairing_deferred">可在 24 小时内回答</string>
     <string name="pairing_person">仅当你直接从面前这个人的手机上扫描了代码时才继续。</string>

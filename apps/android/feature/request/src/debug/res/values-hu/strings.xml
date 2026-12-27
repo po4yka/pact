@@ -294,7 +294,6 @@
     <string name="radio_timeout">A Bluetooth időtúllépés miatt leállt. Tartsa egymás közelében a telefonokat, és próbálja újra új kóddal.</string>
     <string name="radio_mismatch">Ez a kód nem illik az átvitelhez. Az egyik telefonnak küldenie, a másiknak fogadnia kell. Használjon új Bluetooth-kódot.</string>
     <string name="device_manage">Eszközök és helyreállítás kezelése</string>
-    <string name="device_hide">Eszközkezelési és helyreállítási funkciók elrejtése</string>
     <string name="policy_update">Aláírt frissítés alkalmazása</string>
     <string name="policy_limit">Csak névjegy-ellenőrzés engedélyezése</string>
     <string name="policy_permit">A párosítások szerinti összes művelet engedélyezése</string>

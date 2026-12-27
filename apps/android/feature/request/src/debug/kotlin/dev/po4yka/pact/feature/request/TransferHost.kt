@@ -62,30 +62,25 @@ fun transferSlots(
 ): TransferSlots {
     val radio = platform.radio
     return TransferSlots(
-        receive = { book, directory ->
+        tools = { book, place ->
             key(book) {
-                Column(Modifier.padding(horizontal = 16.dp)) {
-                    RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, directory)
-                    RecoveryKeyNotice(model)
-                    if (directory) {
-                        if (book.hasIdentity && book.devices.isEmpty()) {
-                            Text(stringResource(R.string.archive_updated))
+                val invitation = input?.takeIf { it.invitation }
+                when (place) {
+                    TransferPlace.Requests -> RequestTools(model, book, input, consumed, platform)
+                    TransferPlace.Arrival ->
+                        Column(Modifier.padding(horizontal = 16.dp)) {
+                            RemoteActions(model, book, invitation, consumed, false)
+                            if (book.hasIdentity && book.devices.isEmpty()) {
+                                Text(stringResource(R.string.archive_updated))
+                            }
                         }
-                        ManagementTools(model, book, radio, haptics)
-                    } else {
-                        RecoveryActions(model, book)
-                        ReceiveFiles(
-                            model,
-                            book,
-                            input?.takeUnless { it.invitation },
-                            consumed,
-                            radio,
-                        )
-                        NotificationPreference(model, platform.activity)
-                    }
+                    TransferPlace.Remote ->
+                        RemoteActions(model, book, null, {}, directory = invitation == null)
+                    TransferPlace.Management -> ManagementTools(model, book, radio, haptics)
                 }
             }
         },
+        notice = { RecoveryKeyNotice(model) },
         resume = { book, opened -> ResumeExchange(model, book, opened) },
         trust = { book, contact -> EndPause(model, book, contact) },
         send = { screen ->
@@ -103,6 +98,22 @@ fun transferSlots(
             }
         },
     )
+}
+
+@Composable
+private fun RequestTools(
+    model: InboxModel,
+    book: ContactBook,
+    input: IncomingTransfer?,
+    consumed: () -> Unit,
+    platform: TransferPlatform,
+) {
+    Column(Modifier.padding(horizontal = 16.dp)) {
+        RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, false)
+        RecoveryActions(model, book)
+        ReceiveFiles(model, book, input?.takeUnless { it.invitation }, consumed, platform.radio)
+        NotificationPreference(model, platform.activity)
+    }
 }
 
 @Composable
@@ -128,7 +139,7 @@ private fun EndPause(model: InboxModel, book: ContactBook, contact: SavedContact
     var output by retain(book) { mutableStateOf<DeviceDocument?>(null) }
     if (contact.access == ContactAccess.Paused) {
         TrustActions(devices, operation, model::refresh, output = { output = it }) { label, open ->
-            DirectoryRow(label, R.drawable.request_trust, contact.label, open)
+            DirectoryRow(label, R.drawable.request_trust, contact.label, onClick = open)
         }
     } else {
         RotationActions(book, devices, operation, contact, output = { output = it }) { _, open ->
@@ -136,7 +147,7 @@ private fun EndPause(model: InboxModel, book: ContactBook, contact: SavedContact
                 R.string.rotation_resume,
                 DesignR.drawable.symbol_sync,
                 contact.label,
-                open,
+                onClick = open,
             )
         }
     }
@@ -152,16 +163,16 @@ private fun ManagementTools(
     haptics: TransferHaptics,
 ) {
     var managing by retain { mutableStateOf(false) }
-    TransferButton(
-        if (managing) R.string.device_hide else R.string.device_manage,
-    ) {
+    DirectoryRow(R.string.device_manage, R.drawable.request_devices, expanded = managing) {
         managing = !managing
     }
     if (managing) {
-        DeviceActions(model, book)
-        CircleActions(model, book)
-        ArchiveActions(model, book, haptics.enabled, haptics.apply)
-        ScanEmergency(model, radio)
+        Column(Modifier.padding(horizontal = 16.dp)) {
+            DeviceActions(model, book)
+            CircleActions(model, book)
+            ArchiveActions(model, book, haptics.enabled, haptics.apply)
+            ScanEmergency(model, radio)
+        }
     }
 }
 

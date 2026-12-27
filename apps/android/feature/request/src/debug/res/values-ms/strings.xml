@@ -294,7 +294,6 @@
     <string name="radio_timeout">Bluetooth telah tamat masa. Dekatkan telefon dan cuba lagi dengan kod baharu.</string>
     <string name="radio_mismatch">Kod ini tidak sepadan dengan pemindahan. Satu telefon mesti menghantar dan satu lagi mesti menerima. Gunakan kod Bluetooth baharu.</string>
     <string name="device_manage">Urus peranti dan pemulihan</string>
-    <string name="device_hide">Sembunyikan alat peranti dan pemulihan</string>
     <string name="policy_update">Gunakan kemas kini yang ditandatangani</string>
     <string name="policy_limit">Benarkan semakan kenalan sahaja</string>
     <string name="policy_permit">Benarkan semua tindakan gandingan</string>

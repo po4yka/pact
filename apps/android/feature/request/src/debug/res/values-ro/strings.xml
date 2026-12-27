@@ -294,7 +294,6 @@
     <string name="radio_timeout">Bluetooth a depășit timpul alocat. Ține telefoanele aproape și încearcă din nou cu un cod nou.</string>
     <string name="radio_mismatch">Acest cod nu corespunde transferului. Un telefon trebuie să trimită, iar celălalt să primească. Folosește un cod Bluetooth nou.</string>
     <string name="device_manage">Gestionează dispozitivele și recuperarea</string>
-    <string name="device_hide">Ascunde instrumentele pentru dispozitive și recuperare</string>
     <string name="policy_update">Aplică actualizarea semnată</string>
     <string name="policy_limit">Permite doar verificări de contact</string>
     <string name="policy_permit">Permite toate acțiunile asocierii</string>

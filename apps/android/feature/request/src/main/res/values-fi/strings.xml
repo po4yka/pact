@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Skannaa ensimmäinen koodi</string>
     <string name="pairing_name">Toinen puhelin ilmoitti nimen ”%1$s”. Pact ei ole vielä tarkistanut sen avaimia.</string>
     <string name="pairing_name_verified">Pact tarkisti puhelimen ”%1$s” avaimet.</string>
+    <string name="pairing_name_question">Onko tämä edessäsi olevan henkilön nimi? Jos ei ole, sulje parin muodostaminen.</string>
     <string name="pairing_rights">Voitte lähettää toisillenne näitä pyyntöjä. Jokainen vastaus on vahvistettava vastaavassa puhelimessa.</string>
     <string name="pairing_deferred">Vastata voi 24 tunnin kuluessa</string>
     <string name="pairing_person">Jatka vain, jos skannasit koodit suoraan edessäsi olevan henkilön puhelimesta.</string>

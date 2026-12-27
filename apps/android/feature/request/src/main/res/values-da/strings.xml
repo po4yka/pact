@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Scan den første kode</string>
     <string name="pairing_name">Den anden telefon oplyste navnet “%1$s”. Pact har endnu ikke kontrolleret dens nøgler.</string>
     <string name="pairing_name_verified">Pact har kontrolleret nøglerne for telefonen “%1$s”.</string>
+    <string name="pairing_name_question">Er det navnet på personen foran dig? Hvis ikke, skal du lukke parringen.</string>
     <string name="pairing_rights">I kan sende hinanden disse anmodninger. Hvert svar kræver en bekræftelse på den telefon, der svarer.</string>
     <string name="pairing_deferred">Der kan svares inden for 24 timer</string>
     <string name="pairing_person">Fortsæt kun, hvis du scannede koderne direkte fra telefonen hos personen foran dig.</string>

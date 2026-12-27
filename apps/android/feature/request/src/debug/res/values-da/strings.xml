@@ -294,7 +294,6 @@
     <string name="radio_timeout">Tiden til Bluetooth-overførslen udløb. Hold telefonerne tæt på hinanden, og prøv igen med en ny kode.</string>
     <string name="radio_mismatch">Denne kode passer ikke til overførslen. Den ene telefon skal sende, og den anden skal modtage. Brug en ny Bluetooth-kode.</string>
     <string name="device_manage">Administrér enheder og gendannelse</string>
-    <string name="device_hide">Skjul enheds- og gendannelsesværktøj</string>
     <string name="policy_update">Anvend signeret opdatering</string>
     <string name="policy_limit">Tillad kun kontakttjek</string>
     <string name="policy_permit">Tillad alle handlinger fra parringerne</string>

@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.R as DesignR
 
 /** Opens no journal until the user chooses Contacts and unlocks it. */
 @Composable
@@ -41,15 +42,32 @@ fun PhoneLossGuide(
         }
         if (expanded) {
             if (trial) {
-                LossStep(R.string.loss_prepare, R.string.loss_prepare_hint)
-                LossStep(R.string.loss_replace, R.string.loss_replace_hint)
-                LossStep(R.string.loss_lost, R.string.loss_lost_hint)
+                LossSteps()
                 if (openContacts != null) {
                     Text(stringResource(R.string.loss_locked))
                     TextButton(openContacts) { Text(stringResource(R.string.loss_open)) }
                 }
             } else Text(stringResource(R.string.loss_local))
         }
+    }
+}
+
+/** The same steps as a row of the contacts. The user is there already. */
+@Composable
+internal fun PhoneLossRow() {
+    var expanded by remember { mutableStateOf(false) }
+    DirectoryRow(R.string.loss_title, DesignR.drawable.symbol_help, expanded = expanded) {
+        expanded = !expanded
+    }
+    if (expanded) LossSteps(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
+}
+
+@Composable
+private fun LossSteps(modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LossStep(R.string.loss_prepare, R.string.loss_prepare_hint)
+        LossStep(R.string.loss_replace, R.string.loss_replace_hint)
+        LossStep(R.string.loss_lost, R.string.loss_lost_hint)
     }
 }
 

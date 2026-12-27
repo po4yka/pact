@@ -356,6 +356,7 @@
     <string name="pairing_start_scan">Scanner le premier code</string>
     <string name="pairing_name">L’autre téléphone a indiqué le nom « %1$s ». Pact n’a pas encore vérifié ses clés.</string>
     <string name="pairing_name_verified">Pact a vérifié les clés du téléphone « %1$s ».</string>
+    <string name="pairing_name_question">Est-ce le nom de la personne en face de vous ? Si ce n’est pas le cas, fermez l’appairage.</string>
     <string name="pairing_rights">Vous pouvez vous envoyer ces demandes. Chaque réponse exige une confirmation sur le téléphone qui répond.</string>
     <string name="pairing_deferred">Une réponse sous 24 heures est possible</string>
     <string name="pairing_person">Continuez seulement si vous avez scanné les codes directement sur le téléphone de la personne en face de vous.</string>

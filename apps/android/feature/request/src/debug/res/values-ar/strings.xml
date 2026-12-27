@@ -292,7 +292,6 @@
     <string name="radio_timeout">انتهت مهلة Bluetooth. يجب إبقاء الهاتفين متقاربين والمحاولة مرة أخرى برمز جديد.</string>
     <string name="radio_mismatch">هذا الرمز لا يطابق عملية النقل. يجب أن يرسل أحد الهاتفين وأن يستلم الآخر. يجب استخدام رمز Bluetooth جديد.</string>
     <string name="device_manage">إدارة الأجهزة والاستعادة</string>
-    <string name="device_hide">إخفاء أدوات الأجهزة والاستعادة</string>
     <string name="policy_update">تطبيق التحديث الموقّع</string>
     <string name="policy_limit">السماح بفحوص جهة الاتصال فقط</string>
     <string name="policy_permit">السماح بجميع الإجراءات المسموح بها في الإقران</string>

@@ -294,7 +294,6 @@
     <string name="radio_timeout">Έληξε το χρονικό όριο του Bluetooth. Κρατήστε τα τηλέφωνα κοντά και δοκιμάστε ξανά με νέο κωδικό.</string>
     <string name="radio_mismatch">Αυτός ο κωδικός δεν ταιριάζει με τη μεταφορά. Το ένα τηλέφωνο πρέπει να στέλνει και το άλλο να λαμβάνει. Χρησιμοποιήστε νέο κωδικό Bluetooth.</string>
     <string name="device_manage">Διαχείριση συσκευών και ανάκτησης</string>
-    <string name="device_hide">Απόκρυψη εργαλείων συσκευών και ανάκτησης</string>
     <string name="policy_update">Εφαρμογή υπογεγραμμένης ενημέρωσης</string>
     <string name="policy_limit">Να επιτρέπονται μόνο έλεγχοι επαφής</string>
     <string name="policy_permit">Να επιτρέπονται όλες οι ενέργειες της σύζευξης</string>

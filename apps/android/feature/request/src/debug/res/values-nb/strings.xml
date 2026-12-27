@@ -294,7 +294,6 @@
     <string name="radio_timeout">Bluetooth fikk tidsavbrudd. Hold telefonene nær hverandre og prøv igjen med en ny kode.</string>
     <string name="radio_mismatch">Denne koden passer ikke til overføringen. Én telefon må sende og den andre må motta. Bruk en ny Bluetooth-kode.</string>
     <string name="device_manage">Administrer enheter og gjenoppretting</string>
-    <string name="device_hide">Skjul verktøy for enheter og gjenoppretting</string>
     <string name="policy_update">Bruk signert oppdatering</string>
     <string name="policy_limit">Tillat bare kontaktkontroller</string>
     <string name="policy_permit">Tillat alle handlinger fra parkoblingen</string>

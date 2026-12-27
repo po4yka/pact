@@ -9,9 +9,21 @@ import dev.po4yka.pact.core.ffi.SavedContact
 /** A transient reference. No carrier bytes go to the navigation state. */
 class IncomingTransfer(val uri: Uri?, val text: String?, val invitation: Boolean = false)
 
+/**
+ * Where the transfer tools show. The directory puts them in three places of its list. A received
+ * invitation continues at [Arrival], and the row at [Remote] is absent until then.
+ */
+internal enum class TransferPlace {
+    Requests,
+    Arrival,
+    Remote,
+    Management,
+}
+
 class TransferSlots
 internal constructor(
-    internal val receive: @Composable (ContactBook, Boolean) -> Unit,
+    internal val tools: @Composable (ContactBook, TransferPlace) -> Unit,
+    internal val notice: @Composable () -> Unit,
     internal val resume: @Composable (ContactBook, (() -> Unit)?) -> Unit,
     internal val trust: @Composable (ContactBook, SavedContact) -> Unit,
     internal val send: @Composable (RequestRoute.Send) -> Unit,

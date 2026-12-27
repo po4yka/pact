@@ -294,7 +294,6 @@
     <string name="radio_timeout">O tempo do Bluetooth se esgotou. Mantenha os celulares próximos e tente de novo com um novo código.</string>
     <string name="radio_mismatch">Este código não corresponde à transferência. Um celular precisa enviar e o outro receber. Use um novo código Bluetooth.</string>
     <string name="device_manage">Gerenciar dispositivos e recuperação</string>
-    <string name="device_hide">Ocultar ferramentas de dispositivos e recuperação</string>
     <string name="policy_update">Aplicar atualização assinada</string>
     <string name="policy_limit">Permitir somente verificações de contato</string>
     <string name="policy_permit">Permitir todas as ações do emparelhamento</string>

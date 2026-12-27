@@ -294,7 +294,6 @@
     <string name="radio_timeout">תם הזמן של Bluetooth. יש להשאיר את הטלפונים קרובים ולנסות שוב עם קוד חדש.</string>
     <string name="radio_mismatch">הקוד הזה לא מתאים להעברה. טלפון אחד צריך לשלוח והשני לקבל. יש להשתמש בקוד Bluetooth חדש.</string>
     <string name="device_manage">ניהול מכשירים ושחזור</string>
-    <string name="device_hide">הסתרת כלי המכשיר והשחזור</string>
     <string name="policy_update">החלת העדכון החתום</string>
     <string name="policy_limit">התרת בדיקות איש קשר בלבד</string>
     <string name="policy_permit">התרת כל הפעולות בצימוד</string>
