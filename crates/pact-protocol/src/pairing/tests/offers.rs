@@ -78,6 +78,24 @@ fn a_peer_must_send_the_committed_offer() {
 }
 
 #[test]
+fn a_bundle_cannot_copy_the_device_id_of_another_device() {
+    let anna = device(ANNA).party;
+    let commitment = anna.commitment(Role::Initiator).unwrap();
+    let copy = DeviceKeyBundle {
+        device: bundle(BORIS).device,
+        ..bundle(ANNA)
+    };
+    let package = Package {
+        bundle: copy.encode().unwrap(),
+        ..anna.package().unwrap()
+    };
+    assert_eq!(
+        Party::receive(DOMAIN, &commitment, &package),
+        Err(MALFORMED)
+    );
+}
+
+#[test]
 fn a_state_must_list_the_device_with_a_permission() {
     let bundle = bundle(ANNA);
     let join = |devices| {

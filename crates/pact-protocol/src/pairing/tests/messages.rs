@@ -335,26 +335,29 @@ fn a_peer_with_a_repeated_key_or_device_is_refused() {
     let boris = device(BORIS).party;
     let mut shared = boris.bundle().clone();
     shared.encryption.clone_from(&anna.bundle().encryption);
-    let mut same_device = boris.bundle().clone();
-    same_device.device = anna.bundle().device;
-    for bundle in [shared, same_device] {
+    shared.device = shared.derived_device(DOMAIN).unwrap().unwrap();
+    let peer = Party::new(
+        DOMAIN,
+        offer(BORIS, &shared),
+        shared.clone(),
+        state(vec![entry(&shared)]),
+        POLICY,
+    )
+    .unwrap();
+    assert_eq!(start(peer), Some(INVALID));
+    let same_device = DeviceEntry {
+        bundle: KeyBundleHash::from_bytes([1; 64]),
+        ..entry(anna.bundle())
+    };
+    for listed in [entry(anna.bundle()), same_device] {
         let peer = Party::new(
             DOMAIN,
-            offer(BORIS, &bundle),
-            bundle.clone(),
-            state(vec![entry(&bundle)]),
+            boris.offer().clone(),
+            boris.bundle().clone(),
+            state(vec![listed, entry(boris.bundle())]),
             POLICY,
         )
         .unwrap();
         assert_eq!(start(peer), Some(INVALID));
     }
-    let listed = Party::new(
-        DOMAIN,
-        boris.offer().clone(),
-        boris.bundle().clone(),
-        state(vec![entry(anna.bundle()), entry(boris.bundle())]),
-        POLICY,
-    )
-    .unwrap();
-    assert_eq!(start(listed), Some(INVALID));
 }

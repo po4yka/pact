@@ -36,6 +36,16 @@ restriction RemotePolicy:
 restriction Unique_relationship_id:
   "All d r #i #j. RelUse(d, r) @ #i & RelUse(d, r) @ #j ==> #i = #j"
 
+// key-bundle.md, device ID: the device ID is a hash of the public keys of
+// the core, and a device rejects a core with another device ID. A hash has
+// no collision, so a core with the device ID of a registered device has the
+// keys of that device. protocol/models/README.md gives the reason for a
+// restriction in place of a hash term.
+restriction Device_id:
+  "All d kM kA kE P skM skA skE #i #j.
+     IdCheck(d, kM, kA, kE) @ #i & DevKeys(P, d, skM, skA, skE) @ #j
+   ==> kM = skM & kA = skA & kE = skE"
+
 #ifdef NAMES
 // pairing.md, sequence: the user confirms that the device name in the offer
 // of the peer is the name of the person that the user selected. The device
@@ -57,7 +67,8 @@ restriction Name_check:
 /* ---------------------------------------------------------------- */
 
 // A device of person $P with its own identity (member ~m) and the three
-// key pairs of the bundle core: management, approval and encryption.
+// key pairs of the bundle core: management, approval and encryption. The
+// restriction Device_id binds the device ID to the three keys.
 rule Device:
   let core = <'Core', ~did, pk(~skM), pk(~skA), pk(~skE)>
       bh   = h(<'Bundle', core>)
@@ -222,7 +233,8 @@ rule Adm_admit:
   , Fr(~aid), Fr(~rtA), Fr(~chA)
   // The rule reads again the public values that it puts in a capsule (see README).
   , In(<rtN, nameN>) ]
---[ Neq(dN, dA), Neq(kMN, skMA), Neq(kAN, skAA), Neq(kEN, skEA), Neq($perms, 'none'), SentChal(~chA)
+--[ IdCheck(dN, kMN, kAN, kEN)
+  , Neq(dN, dA), Neq(kMN, skMA), Neq(kAN, skAA), Neq(kEN, skEA), Neq($perms, 'none'), SentChal(~chA)
   , AdmRunningA(dA, $P, bhN, ah, $perms), AdmChallenge(dA, $P, bhN, ~chA) ]->
   [ AdmA1(dA, $P, m, bhA, skMA, skEA, ~aid, adm, ah, st, $perms, ~chA, ~rtA,
           dN, kMN, kAN, coreN, bhN)
@@ -250,7 +262,7 @@ rule Adm_new_proves:
   , In(aenc(<'Capsule', rtN, h(<'HPKE', bhN>), <a13, sign(a13, kMA)>>, pk(skEN)))
   // The rule reads again the public values that it puts in a capsule (see README).
   , In(<aid, m, rtA>) ]
---[ Neq(dA, dN), RecvChal(~chA)
+--[ IdCheck(dA, kMA, kAA, kEA), Neq(dA, dN), RecvChal(~chA)
   , AdmRunningN(dN, P, bhA, ah, perms), AdmDecrypted(dN, ~chA)
   , AdmSigned(dN, '14', ah), AdmSigned(dN, '12', ah) ]->
   [ AdmN2(P, dN, bhN, m, dA, bhA, kMA, ah, adm, perms)
@@ -319,7 +331,8 @@ rule Contact_checks:
   in
   [ !Known(C, P, dA, m, bhA, kMA)
   , In(<body, <a4, sign(a4, kMA)>, ev>) ]
---[ Neq(dN, dA), Neq(perms, 'none'), ContactAccepts(C, m, bhA, bhN, ah, perms) ]->
+--[ IdCheck(dN, kMN, kAN, kEN), Neq(dN, dA), Neq(perms, 'none')
+  , ContactAccepts(C, m, bhA, bhN, ah, perms) ]->
   [ ]
 
 // A trace with one run of each step of the admission. This is a stronger
@@ -456,7 +469,7 @@ rule R1_in_person:
   [ !Dev($B, dR, mR, nameR, skMR, skAR, skER)
   , !ShownQR($A, <'1', '1', pid, h(<'Offer', offerI>)>)
   , In(<offerI, coreI>), Fr(~nR), Fr(~rtR) ]
---[ Start(dR, 'Pairing', '2')
+--[ Start(dR, 'Pairing', '2'), IdCheck(dI, kMI, kAI, kEI)
   , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER)
   , NameCheck($A, nameI) ]->
   [ R1(dR, $B, 'Pairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
@@ -472,7 +485,8 @@ rule I2_accept_in_person:
   [ I1(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI)
   , !ShownQR(PB, <'1', '2', pid, h(<'Offer', offerR>)>)
   , In(<offerR, coreR>) ]
---[ Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
+--[ IdCheck(dR, kMR, kAR, kER)
+  , Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
   , NameCheck(PB, nameR) ]->
   [ I1b(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
         nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, $pol) ]
@@ -506,7 +520,7 @@ rule R1_remote:
   [ !Dev($B, dR, mR, nameR, skMR, skAR, skER)
   , !VChat($A, $B, <'1', '5', pid, h(<'Offer', offerI>)>)
   , In(<offerI, coreI>), Fr(~nR), Fr(~rtR) ]
---[ Start(dR, 'RemotePairing', '2')
+--[ Start(dR, 'RemotePairing', '2'), IdCheck(dI, kMI, kAI, kEI)
   , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER)
   , NameCheck($A, nameI) ]->
   [ R1(dR, $B, 'RemotePairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
@@ -521,7 +535,8 @@ rule I2_accept_remote:
   [ I1(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI)
   , !VChat(PB, PA, <'1', '6', pid, h(<'Offer', offerR>)>)
   , In(<offerR, coreR>) ]
---[ Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
+--[ IdCheck(dR, kMR, kAR, kER)
+  , Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
   , NameCheck(PB, nameR) ]->
   [ I1b(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
         nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, 'RemotePolicy') ]
@@ -758,24 +773,17 @@ lemma no_reflection:
   "All d tr ty r #i #j.
      Accepted(d, tr, ty, r) @ #i & Sent(d, tr, ty, r) @ #j ==> F"
 
-// The copy of a device ID: the device ID is a random value in the public
-// bundle core, and no key binds it. A dishonest person Y puts the device ID
-// of honest device b in its own bundle. Honest device a pairs with Y, stores
-// the device ID of b with the keys of Y, and Y gets the relationship_id from
-// the capsule of a. Then Y starts a new pairing with b and sends this
-// relationship_id. The search permits one run of a and one run of b.
+// The copy of a device ID: device a stores the device ID of device b with a
+// bundle hash that is not the registered bundle hash of b. Before the
+// rule for the device ID, a dishonest person Y could put the device ID of
+// honest device b in its own bundle and pair with a. With the restriction
+// Device_id, no trace may exist, with any number of runs and any compromise.
 lemma device_id_copy [heuristic={pact}, hide_lemma=challenge_sources]:
   exists-trace
-  "Ex a Pa ma b mb bhb rel tra Pb mb2 Y x mx bhx trb #i #j #c #s1 #s2.
-     Paired(a, Pa, ma, '1', 'Pairing', Y, b, mb, bhb, rel, tra) @ #i
-   & Paired(b, Pb, mb2, '2', 'Pairing', Y, x, mx, bhx, rel, trb) @ #j
-   & Corrupt(Y) @ #c
-   & not(Pa = Pb) & not(Pa = Y) & not(Pb = Y)
-   & Start(a, 'Pairing', '1') @ #s1 & Start(b, 'Pairing', '2') @ #s2
-   & (All d l r #y. Start(d, l, r) @ #y ==> #y = #s1 | #y = #s2)
-   & (All P #y. Corrupt(P) @ #y ==> #y = #c)
-   & not(Ex d #r. RevealM(d) @ #r) & not(Ex d #r. RevealA(d) @ #r)
-   & not(Ex d #r. RevealE(d) @ #r)"
+  "Ex a Pa ma ra La Y b mb bhb rel tra Pb bh #i #g.
+     Paired(a, Pa, ma, ra, La, Y, b, mb, bhb, rel, tra) @ #i
+   & Register(Pb, b, bh) @ #g
+   & not(bhb = bh)"
 
 // Agreement on the persons: the person that the user of the initiator met
 // (or wrote to) owns the peer device, and that device paired with the
@@ -834,7 +842,7 @@ lemma relationship_id_of_initiator [reuse, heuristic={pact}, hide_lemma=challeng
 // No unknown key share: if honest device a stores the bundle of honest
 // device b, then the contact that b stores for this relationship_id is a,
 // with the member of a, the same path, the other role and the same
-// transcript. The device ID alone does not identify b: see device_id_copy.
+// transcript. The device ID identifies the bundle of b: see device_id_copy.
 lemma no_unknown_key_share [reuse, heuristic={relationship}, hide_lemma=challenge_sources]:
   "All a Pa ma ra La Ya b mb bhb rel tra Pb mb2 rb Lb Yb x mx bhx trb #i #j #g.
      Paired(a, Pa, ma, ra, La, Ya, b, mb, bhb, rel, tra) @ #i

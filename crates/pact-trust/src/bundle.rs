@@ -149,6 +149,16 @@ impl DeviceKeyBundle {
         w.uint(FORMAT_VERSION)?;
         w.bytes(self.device.as_bytes())?;
         w.uint(self.epoch.get())?;
+        self.write_keys(w)?;
+        w.array(2)?;
+        for profile in PROFILES {
+            w.uint(profile)?;
+        }
+        w.uint(self.policy.get())
+    }
+
+    /// Writes fields 3 to 6 of the core: the public keys.
+    fn write_keys(&self, w: &mut Writer) -> Result<(), ErrorCategory> {
         self.management.write(w, 1)?;
         self.approval.write(w, 2)?;
         w.array(3)?;
@@ -156,14 +166,31 @@ impl DeviceKeyBundle {
         w.uint(self.encryption_version)?;
         w.bytes(&self.encryption)?;
         match &self.confirmation {
-            Some(key) => w.bytes(key)?,
-            None => w.null()?,
+            Some(key) => w.bytes(key),
+            None => w.null(),
         }
-        w.array(2)?;
-        for profile in PROFILES {
-            w.uint(profile)?;
-        }
-        w.uint(self.policy.get())
+    }
+
+    /// Returns the device ID that the public keys give in `domain`
+    /// (`key-bundle.md`, device ID), or `None` if the device ID of the domain
+    /// does not come from the keys.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::MalformedInput`] if a field violates the registry, or
+    /// if one key occurs twice.
+    pub fn derived_device(&self, domain: Domain) -> Result<Option<DeviceId>, ErrorCategory> {
+        let Some(label) = domain.device_id else {
+            return Ok(None);
+        };
+        self.check()?;
+        let mut w = Writer::default();
+        w.array(5)?;
+        w.text(label)?;
+        self.write_keys(&mut w)?;
+        let hash = digest(&w.finish());
+        let device = hash.first_chunk().ok_or(ErrorCategory::InternalFailure)?;
+        Ok(Some(DeviceId::from_bytes(*device)))
     }
 
     /// Encodes the core.
@@ -178,7 +205,9 @@ impl DeviceKeyBundle {
         Ok(w.finish())
     }
 
-    /// Decodes a core. The bytes are not authenticated.
+    /// Decodes a core. The bytes are not authenticated. The device ID is not
+    /// checked here, because its rule depends on the domain: [`Self::hash`]
+    /// checks it.
     ///
     /// # Errors
     ///
@@ -231,8 +260,15 @@ impl DeviceKeyBundle {
     ///
     /// # Errors
     ///
-    /// The errors of [`Self::encode`].
+    /// [`ErrorCategory::MalformedInput`] if the device ID is not the one that
+    /// the keys give in `domain`, and the errors of [`Self::encode`].
     pub fn hash(&self, domain: Domain) -> Result<KeyBundleHash, ErrorCategory> {
+        if self
+            .derived_device(domain)?
+            .is_some_and(|device| device != self.device)
+        {
+            return Err(ErrorCategory::MalformedInput);
+        }
         let mut w = Writer::default();
         w.array(2)?;
         w.text(domain.device_bundle)?;
@@ -245,7 +281,7 @@ impl DeviceKeyBundle {
     /// # Errors
     ///
     /// [`ErrorCategory::UnsupportedCapability`] for a purpose that does not
-    /// sign, and the errors of [`Self::encode`].
+    /// sign, and the errors of [`Self::hash`].
     pub fn signing_hash(
         &self,
         domain: Domain,

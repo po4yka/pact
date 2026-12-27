@@ -7,6 +7,9 @@
 /// (`docs/adr/0049-protocol-freeze.md`, decision 1).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Domain {
+    /// The label of the device ID, or `None` if the device ID does not come
+    /// from the keys.
+    pub(crate) device_id: Option<&'static str>,
     pub(crate) device_bundle: &'static str,
     pub(crate) signing_bundle: &'static str,
     pub(crate) trust_state: &'static str,
@@ -20,6 +23,7 @@ pub struct Domain {
 impl Domain {
     /// The candidate labels of the registries.
     pub const PRODUCTION: Self = Self {
+        device_id: Some("Pact/DeviceId/1"),
         device_bundle: "Pact/DeviceKeyBundle/1",
         signing_bundle: "Pact/SigningBundle/1",
         trust_state: "Pact/TrustState/1",
@@ -32,9 +36,10 @@ impl Domain {
 
     /// The labels of the trial. The bundle and the state have version 2,
     /// because version 1 has the content of the trial card and of the trial
-    /// device link.
+    /// device link. The device ID of a trial card comes from the CSPRNG.
     #[cfg(feature = "trial")]
     pub const TRIAL: Self = Self {
+        device_id: None,
         device_bundle: "Pact/Trial/DeviceKeyBundle/2",
         signing_bundle: "Pact/Trial/SigningBundle/1",
         trust_state: "Pact/Trial/TrustState/2",

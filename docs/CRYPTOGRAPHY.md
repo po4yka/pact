@@ -220,9 +220,9 @@ The authorization of management signing keys MUST NOT be weaker than the authori
 initialize_device():
     require_supported_os_and_lock_configuration()
     probe_exact_crypto_capabilities()
-    generate_device_id_with_system_rng()
     create_management_and_approval_key_pairs()
     create_encryption_key_for_pinned_profile()
+    derive_device_id_from_public_keys()
     create_random_vault_key()
     protect_vault_key_with_platform_policy()
     construct_and_self_verify_key_bundle()
@@ -356,7 +356,22 @@ Device management keys and approval keys SHOULD be separate. A key that is permi
 
 The two parts of a composite bundle are pinned together. It is not permitted to take the P-256 key of one device and the ML-DSA key of a different device and to present them as an already verified combination.
 
-The hash is defined without self-references:
+`device_id` is not random. It is the first 32 bytes of a hash of the public keys, so another bundle cannot copy it with other keys. A verifier rejects a core with a different value ([key bundle registry](../protocol/schemas/key-bundle.md#device-id)):
+
+```text
+device_id = Truncate(
+    SHA512(C([
+        "Pact/DeviceId/1",
+        device_signing_bundle,
+        approval_signing_bundle,
+        encryption_key,
+        trusted_confirmation_key
+    ])),
+    first 32 bytes
+)
+```
+
+The bundle hashes are defined without self-references:
 
 ```text
 device_bundle_hash = SHA512(C([
@@ -459,6 +474,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 
 | Label | Use | Defined in |
 | --- | --- | --- |
+| `Pact/DeviceId/1` | Device ID from the public keys of the core | [§6](#6-key-bundle) |
 | `Pact/DeviceKeyBundle/1` | Hash of the device key bundle core | [§6](#6-key-bundle) |
 | `Pact/SigningBundle/1` | Hash of a composite signing bundle | [§6](#6-key-bundle) |
 | `Pact/ProtectedConfirmation/1` | Domain of the Android v1 proof in `extraData` | [ARCHITECTURE §14.4](ARCHITECTURE.md#144-protected-confirmation) |

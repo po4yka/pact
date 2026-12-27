@@ -48,6 +48,7 @@ fn a_new_contact_must_be_unknown() {
     }
     let mut shared = bundle(CAROL);
     shared.approval = boris.bundle().management.clone();
+    shared.device = shared.derived_device(DOMAIN).unwrap().unwrap();
     let key = Party::new(
         DOMAIN,
         offer(CAROL, &shared),
