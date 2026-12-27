@@ -95,7 +95,8 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     /// The texts with such a report only in Russian at the default text size.
     static let measuredRussianTexts: Set<String> = [
         "deviceName.note", "pairing.camera.unsupported", "pairing.last.text", "pairing.name",
-        "pairing.name.verified", "pairing.review.person", "pairing.review.rights",
+        "pairing.name.verified", "pairing.review.name", "pairing.review.person",
+        "pairing.review.rights",
     ]
 
     /// The inset of a pairing text from each edge of the window in a compact

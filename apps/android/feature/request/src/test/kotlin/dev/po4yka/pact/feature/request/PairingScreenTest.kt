@@ -236,6 +236,9 @@ class PairingScreenTest {
             .assertIsDisplayed()
         compose.onNodeWithText("Pact checked the keys", substring = true).assertDoesNotExist()
         compose
+            .onNodeWithText("Is this the name of the person in front of you?", substring = true)
+            .assertIsDisplayed()
+        compose
             .onNodeWithText("Pact blocks the earlier phone of “Anna”", substring = true)
             .assertIsDisplayed()
         for (kind in

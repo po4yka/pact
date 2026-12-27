@@ -348,6 +348,7 @@
     <string name="pairing_start_scan">पहला कोड स्कैन करें</string>
     <string name="pairing_name">दूसरे फ़ोन ने अपना नाम “%1$s” बताया है। Pact ने अभी उसकी कुंजियाँ नहीं जाँची हैं।</string>
     <string name="pairing_name_verified">Pact ने फ़ोन “%1$s” की कुंजियाँ जाँच ली हैं।</string>
+    <string name="pairing_name_question">क्या यह आपके सामने मौजूद व्यक्ति का नाम है? अगर नहीं, तो पेयरिंग बंद करें।</string>
     <string name="pairing_rights">आप एक-दूसरे को ये अनुरोध भेज सकते हैं। हर जवाब के लिए जवाब देने वाले फ़ोन पर पुष्टि ज़रूरी है।</string>
     <string name="pairing_deferred">24 घंटे के भीतर जवाब दिया जा सकता है</string>
     <string name="pairing_person">तभी जारी रखें जब आपने कोड सीधे सामने मौजूद व्यक्ति के फ़ोन से स्कैन किए हों।</string>

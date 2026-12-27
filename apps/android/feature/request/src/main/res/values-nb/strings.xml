@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Skann den første koden</string>
     <string name="pairing_name">Den andre telefonen oppga navnet «%1$s». Pact har ikke kontrollert nøklene ennå.</string>
     <string name="pairing_name_verified">Pact har kontrollert nøklene til telefonen «%1$s».</string>
+    <string name="pairing_name_question">Er dette navnet til personen foran deg? Hvis ikke, lukker du parkoblingen.</string>
     <string name="pairing_rights">Dere kan sende hverandre disse forespørslene. Hvert svar krever en bekreftelse på telefonen som svarer.</string>
     <string name="pairing_deferred">Det er mulig å svare innen 24 timer</string>
     <string name="pairing_person">Fortsett bare hvis du skannet kodene direkte fra telefonen til personen foran deg.</string>

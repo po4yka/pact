@@ -22,6 +22,13 @@ struct PairingReviewStep: View {
                     .accessibilityIdentifier("pairing.title")
                 PairingNoticeText(notice: model.notice)
                 PairingPeerName(progress: progress)
+                Text(
+                    requestsText(
+                        "Is this the name of the person in front of you? If not, close the pairing."
+                    )
+                )
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("pairing.review.name")
                 if let name = progress.replacedName {
                     PairingEffect(name: name, blocks: progress.blocksReplaced)
                 }

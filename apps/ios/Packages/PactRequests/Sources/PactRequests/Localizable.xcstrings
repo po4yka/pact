@@ -3248,6 +3248,197 @@
         }
       }
     },
+    "Is this the name of the person in front of you? If not, close the pairing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل هذا اسم الشخص الموجود أمامك؟ إذا لم يكن كذلك، يجب إغلاق الإقران."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je to jméno člověka, který je před vámi? Pokud ne, zavřete párování."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er det navnet på personen foran dig? Hvis ikke, skal du lukke parringen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist das der Name der Person vor Ihnen? Falls nicht, schließen Sie die Kopplung."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Είναι αυτό το όνομα του ατόμου που βρίσκεται μπροστά σας; Αν όχι, κλείστε τη σύζευξη."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is this the name of the person in front of you? If not, close the pairing."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Es este el nombre de la persona que tienes enfrente? Si no lo es, cierra el emparejamiento."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onko tämä edessäsi olevan henkilön nimi? Jos ei ole, sulje parin muodostaminen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Est-ce le nom de la personne en face de vous ? Si ce n’est pas le cas, fermez l’appairage."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "האם זה השם של האדם שנמצא מולך? אם לא, יש לסגור את הצימוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या यह आपके सामने मौजूद व्यक्ति का नाम है? अगर नहीं, तो पेयरिंग बंद करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez az Ön előtt álló személy neve? Ha nem, zárja be a párosítást."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apakah ini nama orang di depan Anda? Jika bukan, tutup pemasangan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È questo il nome della persona davanti a te? Se non lo è, chiudi l’abbinamento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これは目の前にいる相手の名前ですか？違う場合は、ペアリングを閉じてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს თქვენ წინ მყოფი ადამიანის სახელია? თუ არა, დახურეთ დაწყვილება."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞에 있는 사람의 이름이 맞나요? 아니라면 페어링을 닫으세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adakah ini nama orang di hadapan anda? Jika bukan, tutup gandingan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er dette navnet til personen foran deg? Hvis ikke, lukker du parkoblingen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is dit de naam van de persoon tegenover je? Zo niet, sluit dan het koppelscherm."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czy tak nazywa się osoba przed tobą? Jeśli nie, zamknij parowanie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este é o nome da pessoa à sua frente? Se não for, feche o emparelhamento."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acesta este numele persoanei din fața ta? Dacă nu, închide asocierea."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это имя человека, который сейчас рядом с вами? Если нет, закройте сопряжение."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Är det här namnet på personen framför dig? Om inte, stäng parkopplingen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นี่คือชื่อของคนที่อยู่ตรงหน้าคุณหรือไม่ หากไม่ใช่ ให้ปิดการจับคู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu, karşınızdaki kişinin adı mı? Değilse eşleştirmeyi kapatın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це ім’я людини, яка зараз перед вами? Якщо ні, закрийте створення пари."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây có phải là tên của người đang ở trước mặt bạn không? Nếu không phải, hãy đóng ghép đôi."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这是你面前这个人的名字吗？如果不是，请关闭配对。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這是你面前這個人的名字嗎？如果不是，請關閉配對。"
+          }
+        }
+      }
+    },
     "No contacts yet" : {
       "extractionState" : "manual",
       "localizations" : {

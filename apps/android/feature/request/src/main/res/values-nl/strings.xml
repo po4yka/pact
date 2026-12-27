@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Eerste code scannen</string>
     <string name="pairing_name">De andere telefoon gaf de naam ‘%1$s’ op. Pact heeft de sleutels nog niet gecontroleerd.</string>
     <string name="pairing_name_verified">Pact heeft de sleutels van de telefoon ‘%1$s’ gecontroleerd.</string>
+    <string name="pairing_name_question">Is dit de naam van de persoon tegenover je? Zo niet, sluit dan het koppelscherm.</string>
     <string name="pairing_rights">Jullie kunnen elkaar deze verzoeken sturen. Elk antwoord vraagt een bevestiging op de telefoon die antwoordt.</string>
     <string name="pairing_deferred">Antwoorden kan binnen 24 uur</string>
     <string name="pairing_person">Ga alleen door als je de codes rechtstreeks hebt gescand van de telefoon van de persoon tegenover je.</string>
