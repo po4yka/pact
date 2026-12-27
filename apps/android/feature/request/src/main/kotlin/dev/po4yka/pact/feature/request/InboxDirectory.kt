@@ -153,7 +153,7 @@ internal class InboxDirectory(
     }
 
     fun openBlocked() = withBook {
-        mutableState.update { it.copy(message = null) }
+        mutableState.update { state -> state.copy(message = null) }
         mutableRoute.value = RequestRoute.Blocked
     }
 
