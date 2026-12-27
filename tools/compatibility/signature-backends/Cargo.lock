@@ -510,11 +510,12 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "libcrux-ecdsa"
-version = "0.0.11"
+version = "0.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f42504d8cc35eb90ba2d71c7b838e32f3c903d88764b921e7860140e943ba300"
+checksum = "a73ca9454cf0ceba6e1dda766e88d46723925408c3e74e1473d8e296bc538706"
 dependencies = [
  "libcrux-p256",
+ "libcrux-p384",
  "libcrux-secrets",
  "libcrux-sha2",
  "rand",
@@ -577,6 +578,15 @@ dependencies = [
  "libcrux-secrets",
  "libcrux-sha2",
  "libcrux-traits",
+]
+
+[[package]]
+name = "libcrux-p384"
+version = "0.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0a64d784e48ab6c73635a2f8ed78839713065efeb380be82d48517126eabc604"
+dependencies = [
+ "libcrux-secrets",
 ]
 
 [[package]]
