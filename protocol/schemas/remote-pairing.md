@@ -14,6 +14,8 @@ The two people compare the keys in person, or through a different chat that is a
 
 Each person selects the remote path before the first step. Rust cannot see where a text comes from. Thus the application MUST ask the user to confirm the source before Rust accepts the text. The question names the person: did this person make the code, and did it come from your verified chat with this person? A forwarded or copied commitment of a different person does not satisfy steps 1 and 3. An edit of the text removes this confirmation.
 
+The [check of the name](pairing.md#check-of-the-name) also applies. Here the name in the offer must be the name of the person in the verified chat.
+
 The files can go through any carrier. The carrier SHOULD be end-to-end encrypted, because it can read files 1 and 2 ([Limits](#limits)). Before each of these files, the application MUST tell the user what the carrier can read. A different chat for the files hides them from the service of the verified chat. It does not stop an attacker who can write in the verified chat, because no rule checks the source of a file.
 
 ## Sequence
@@ -98,7 +100,7 @@ The [relationship policy](trust.md#relationship-policy) of a remote pairing has 
 - A device MUST reject a remote transcript whose policy contains any other type, for example 3, 4 or 5. It does this before it signs.
 - `deferred_intents` obeys the common rule of the trust registry.
 
-The [wait of 24 hours](../../docs/adr/0053-new-request-types.md#remote-contacts) is a local rule and is not in the policy. It belongs to the contact and starts when the device stores the first phone of the contact. The device then stores the remote method, the UTC time, the boot identifier and the elapsed time. The actions "Add a device" and "Change the relationship" do not start the wait again and do not shorten it. Only a completed pairing in person removes the remote method.
+The [wait of 24 hours](../../docs/adr/0053-new-request-types.md#remote-contacts) is a local rule and is not in the policy. It belongs to the contact and starts when the device stores the first phone of the contact. The device then stores the remote method, the UTC time, the boot identifier and the elapsed time. The actions "Add a device" and "Change the relationship" do not shorten it. If one of them gives the contact a type of 2, 7, 8 or 9 that no current relationship with this contact permits, the wait of the contact starts again. The device stores the new start in the same transaction as the relationship, and these four types close until the wait ends. If they add no type, the wait does not change. Only a completed pairing in person removes the remote method.
 
 In the same boot, the UTC clock and the elapsed time must both reach 24 hours. After a restart, only UTC is available. A UTC reading that is earlier than the last stored reading keeps the wait closed. The device checks the wait at each use and does not store that it ended, so a corrected clock can close it again.
 
@@ -130,7 +132,7 @@ The [trust registry](trust.md#self-revocation) can tell a contact to select "Rep
 ## Limits
 
 - An attacker who can write in the verified chat as the other person can pair as that person. Examples are a stolen account and a device that the attacker linked to the account.
-- A thief who has the phone of a remote contact, its passcode and its messenger can admit another phone and add it remotely. The owner accepted this risk ([question 8](../../docs/adr/0053-new-request-types.md#questions-for-the-owner)).
+- A person who has the phone of a remote contact, its passcode and its messenger can admit another phone and add it remotely. This can be a thief, or a person who had the phone for a short time and returned it. The owner accepted this risk for both ([question 8](../../docs/adr/0053-new-request-types.md#questions-for-the-owner)).
 - The pairing does not show who holds the phone. It shows that the verified chat and the keys belong together.
 - The carrier of files 1 and 2 can read the names, members, routes and public keys. A carrier that sees both chats can connect the two commitments with these files.
 - People who never compared the keys of a chat cannot use this path. They must meet once, or compare the keys through a different verified chat. Version 1 has no path with a mutual witness ([question 7](../../docs/adr/0053-new-request-types.md#questions-for-the-owner)).
@@ -139,8 +141,7 @@ The [trust registry](trust.md#self-revocation) can tell a contact to select "Rep
 ## Open
 
 - The vectors ([row 10](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)).
-- The [results that the model does not have](../models/README.md#what-the-results-show), and the [relay of a commitment](../models/README.md#falsified-peer_view_agreement) that the pairing in person also has.
-- Two [decisions of the owner](../threat-model/README.md#decisions-that-stay-open) from the threat analysis.
+- The [results that the model does not have](../models/README.md#what-the-results-show).
 - The biometric key of [ADR-054](../../docs/adr/0054-biometric-approval-key.md). It adds one field to the offer and two elements to the transcript of both paths, so the change must come before the vectors.
 - An independent review of this page. No person or tool other than the author has reviewed it.
 - A test that each supported messenger keeps the text. Some messengers use `_` for formatting. A changed text gives a rejection and not a false match, but the user cannot continue. If a messenger changes the text, use base32: 165 characters without `_` and `-`.

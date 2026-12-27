@@ -29,6 +29,18 @@ restriction Inequality:
 restriction RemotePolicy:
   "All p #i. PolicyCheck('RemotePairing', p) @ #i ==> p = 'RemotePolicy'"
 
+#ifdef NAMES
+// pairing.md, sequence: the user confirms that the device name in the offer
+// of the peer is the name of the person that the user selected. The device
+// of an honest person has a name that identifies this person. The attacker
+// can put any name in its own offers.
+restriction Honest_names:
+  "All P n #i. Named(P, n) @ #i ==> n = P | (Ex #c. Corrupt(P) @ #c)"
+
+restriction Name_check:
+  "All P n #i. NameCheck(P, n) @ #i ==> n = P"
+#endif
+
 // Typing: the challenges and the relationship_id are 32-byte values, so a
 // rule that decrypts one accepts only an atomic value (~x). A policy is a
 // public value ($pol). protocol/models/README.md gives the reason.
@@ -44,7 +56,8 @@ rule Device:
       bh   = h(<'Bundle', core>)
   in
   [ Fr(~did), Fr(~m), Fr(~skM), Fr(~skA), Fr(~skE) ]
---[ Register($P, ~did, bh), DevKeys($P, ~did, ~skM, ~skA, ~skE) ]->
+--[ Register($P, ~did, bh), DevKeys($P, ~did, ~skM, ~skA, ~skE)
+   , Named($P, $N) ]->
   [ !Dev($P, ~did, ~m, $N, ~skM, ~skA, ~skE), Out(core) ]
 
 rule Reveal_management:
@@ -416,7 +429,8 @@ rule R1_in_person:
   , !ShownQR($A, <'1', '1', pid, h(<'Offer', offerI>)>)
   , In(<offerI, coreI>), Fr(~nR), Fr(~rtR) ]
 --[ Start(dR, 'Pairing', '2')
-  , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER) ]->
+  , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER)
+  , NameCheck($A, nameI) ]->
   [ R1(dR, $B, 'Pairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
        ~nR, mR, ~rtR, nameR, bhR, skMR, skAR, skER)
   , !ShownQR($B, qrR), Out(qrR), Out(<offerR, coreR>) ]
@@ -430,7 +444,8 @@ rule I2_accept_in_person:
   [ I1(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI)
   , !ShownQR(PB, <'1', '2', pid, h(<'Offer', offerR>)>)
   , In(<offerR, coreR>) ]
---[ Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI) ]->
+--[ Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
+  , NameCheck(PB, nameR) ]->
   [ I1b(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
         nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, $pol) ]
 
@@ -464,7 +479,8 @@ rule R1_remote:
   , !VChat($A, $B, <'1', '5', pid, h(<'Offer', offerI>)>)
   , In(<offerI, coreI>), Fr(~nR), Fr(~rtR) ]
 --[ Start(dR, 'RemotePairing', '2')
-  , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER) ]->
+  , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER)
+  , NameCheck($A, nameI) ]->
   [ R1(dR, $B, 'RemotePairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
        ~nR, mR, ~rtR, nameR, bhR, skMR, skAR, skER)
   , !VChat($B, $A, textR), Out(textR), Out(<offerR, coreR>) ]
@@ -477,7 +493,8 @@ rule I2_accept_remote:
   [ I1(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI)
   , !VChat(PB, PA, <'1', '6', pid, h(<'Offer', offerR>)>)
   , In(<offerR, coreR>) ]
---[ Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI) ]->
+--[ Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
+  , NameCheck(PB, nameR) ]->
   [ I1b(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
         nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, 'RemotePolicy') ]
 #endif

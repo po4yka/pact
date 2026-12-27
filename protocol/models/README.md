@@ -2,13 +2,13 @@
 
 # Tamarin model of pairing and admission
 
-This folder has the Tamarin model of the [pairing registry](../schemas/pairing.md) and the [admission registry](../schemas/admission.md) that [ADR-049](../../docs/adr/0049-protocol-freeze.md#work-that-a-decision-does-not-replace) makes a condition of the freeze. The theory has three runs. Without a flag it is the pairing in person. With the flag `REMOTE`, it adds the [draft registry of the remote pairing](../schemas/remote-pairing.md) (row 9 of [ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). With the flag `ADMISSION`, it is the device admission.
+This folder has the Tamarin model of the [pairing registry](../schemas/pairing.md) and the [admission registry](../schemas/admission.md) that [ADR-049](../../docs/adr/0049-protocol-freeze.md#work-that-a-decision-does-not-replace) makes a condition of the freeze. The theory has three runs. Without a flag it is the pairing in person. With the flag `REMOTE`, it adds the [draft registry of the remote pairing](../schemas/remote-pairing.md) (row 9 of [ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). With the flag `ADMISSION`, it is the device admission. The flag `NAMES` adds the [check of the name](../schemas/pairing.md#check-of-the-name) to a pairing run.
 
 The model is a candidate, like the registries. A change of a registry needs a change of the model and a new run of each lemma. For example, [ADR-054](../../docs/adr/0054-biometric-approval-key.md) adds a biometric bundle hash to the offer and two elements to each transcript; the model does not have them yet.
 
 ## Results
 
-The table has one result of the prover for each lemma of each run, 61 results in total: 51 verified, 2 falsified (one lemma in two runs), and 8 with no result in the limits (30 minutes and 4 GB of memory for each lemma). "No result" is not a proof and not an attack. The computer had a high load from other programs, so the times are not benchmark values. Section [Run](#run) gives the command.
+The table has one result of the prover for each lemma of each run, 61 results in total: 51 verified, 2 falsified (one lemma in two runs), and 8 with no result in the limits (30 minutes and 4 GB of memory for each lemma). "No result" is not a proof and not an attack. The computer had a high load from other programs, so the times are not benchmark values. Section [Run](#run) gives the command. These 61 results are without the check of the name. [Another table](#with-the-check-of-the-name) has the results with it.
 
 | Lemma | Run | Result | Steps | Time |
 | --- | --- | --- | --- | --- |
@@ -91,7 +91,21 @@ The lemma states: if an honest initiator stores a device of an honest person Q, 
 3. B shows a copy of the QR code of P on the phone of B. The user of A scans the phone of B.
 4. The devices of A and P complete steps 5 to 7 with each other. A stores the device of P and thinks that it is the device of B. P thinks that its new contact is A1.
 
-B and A1 get no key and no message. The concerned rule is steps 1 and 3 of the [pairing registry](../schemas/pairing.md) with the text: "A QR code that arrives as a forwarded image does not satisfy steps 1 and 3." The screen text tells the user to scan the other phone directly. That text does not stop a dishonest person who shows the code of a third person on the phone of the dishonest person, because the user scans that phone directly. The offer carries the device name of P, so a user who compares the name on the screen with the person in front of the user can see the relay. The model has no check by the user, so the property needs a rule in the registry, for example a confirmation that the name on the screen is the name of the person in front of the user. In the remote run, the prover found the same trace through the scan in person. The model has no separate lemma for this relay through the verified chats.
+B and A1 get no key and no message. The concerned rule is steps 1 and 3 of the [pairing registry](../schemas/pairing.md) with the text: "A QR code that arrives as a forwarded image does not satisfy steps 1 and 3." The screen text tells the user to scan the other phone directly. That text does not stop a dishonest person who shows the code of a third person on the phone of the dishonest person, because the user scans that phone directly. The offer carries the device name of P, so a user who compares the name on the screen with the person in front of the user can see the relay. These runs have no check by the user, so the property needs a rule in the registry. The [check of the name](../schemas/pairing.md#check-of-the-name) is this rule. In the remote run, the prover found the same trace through the scan in person. The model has no separate lemma for this relay through the verified chats.
+
+### With the check of the name
+
+The flag `NAMES` adds the rule of the registry: the user confirms that the name in the offer of the peer is the name of the selected person. The model assumes that the device of an honest person has a name that identifies this person. The attacker can put any name in its own offers.
+
+| Lemma | Run | Result | Steps | Time |
+| --- | --- | --- | --- | --- |
+| `peer_view_agreement` | in person | verified | 68 | 33 s |
+| `executable_in_person` | in person | verified | 28 | 115 s |
+| `peer_view_agreement` | remote | verified | 150 | 92 s |
+
+`peer_view_agreement` shows that the check stops the relay. `executable_in_person` shows that honest devices can still complete the pairing in person. The flag only removes traces, so each verified lemma of the first table that is about all traces stays verified. The properties with no result stay without a result.
+
+The result depends on the assumption about the names. If the honest device has a generic name, or if two persons have the same name, the relay stays possible.
 
 ### Steps 5 to 7 and the second check of the trial
 
@@ -101,7 +115,7 @@ The remote registry states that steps 5 to 7 replace the second pair of codes of
 
 | File | Content |
 | --- | --- |
-| [pairing.spthy](pairing.spthy) | One theory. Without flags: the pairing in person. With `-D=REMOTE`: the pairing in person and the remote path. With `-D=ADMISSION`: the device admission |
+| [pairing.spthy](pairing.spthy) | One theory. Without flags: the pairing in person. With `-D=REMOTE`: the pairing in person and the remote path. With `-D=ADMISSION`: the device admission. `-D=NAMES` adds the check of the name to a pairing run |
 
 ## Run
 
@@ -113,7 +127,7 @@ Each result in the table comes from one run of the prover for one lemma, with a 
 tamarin-prover protocol/models/pairing.spthy -d=1 -c=20 --stop-on-trace=SEQDFS --prove=NAME +RTS -N2 -M4G -RTS
 ```
 
-For the remote run, add `-D=REMOTE`. For the admission run, add `-D=ADMISSION`. Without `--prove=NAME`, `--prove` proves each lemma of the run in sequence.
+For the remote run, add `-D=REMOTE`. For the admission run, add `-D=ADMISSION`. For the check of the name, add `-D=NAMES` to a pairing run. Without `--prove=NAME`, `--prove` proves each lemma of the run in sequence.
 
 - `-c=20` lets the precomputation follow 20 open chains in place of 10. With 10, it stops early and keeps more cases.
 - `--stop-on-trace=SEQDFS` makes the search for a trace sequential. With the default parallel search, `executable_in_person` used all of its memory; with the sequential search, the prover finds the trace in 28 steps.
@@ -159,6 +173,6 @@ A lemma that names a device or a person as honest excludes a compromise of it at
 - **State rules.** The model does not have the resend of stored bytes, the end after 24 hours, the rejection of a device ID, route or `relationship_id` that a device already stores, the actions for existing contacts ("Add a device", "Replace the contact", "Change the relationship"), the wait of 24 hours, rules 6 and 7 of the commitment text, the constant-time comparison and the deletion of the pending challenge. A session uses its challenge once, because its state fact is linear.
 - **Order.** In person, the initiator sends 13 and 14 together, as in file 3 of the remote path. The registry permits this order.
 - **Files and texts.** The file `kind`, the file wrapper and the base64url text are not in the model. They prove nothing.
-- **The user.** The user reviews the policy, the names and the permissions. The model has no check by the user, except the scan and the source of the text.
+- **The user.** The user reviews the policy, the names and the permissions. The model has no check by the user, except the scan, the source of the text and, with the flag `NAMES`, the name of the peer.
 - **Separate runs for pairing and admission.** No run has the rules of both, so the prover does not look for a confusion between a pairing message and an admission message. The two bodies of type 13 and type 12 have a different structure, and a typed value cannot take the place of a tuple, so a term of one protocol does not match a pattern of the other.
 - **The variant with four prompts** of [decision 5](../../docs/adr/0049-protocol-freeze.md#decisions) is not in the model.
