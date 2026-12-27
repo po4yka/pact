@@ -471,6 +471,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | `Pact/Admission/1` | Hash of an admission transcript | [Admission registry](../protocol/schemas/admission.md) |
 | `Pact/TrustState/1` | Hash of the canonical trust state | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
 | `Pact/PairingOffer/1`, `Pact/Pairing/1` | Pairing offer and transcript | [Pairing registry](../protocol/schemas/pairing.md) |
+| `Pact/RemotePairing/1` | Remote pairing transcript, a draft | [Remote pairing registry](../protocol/schemas/remote-pairing.md) |
 | `Pact/TrustPolicy/1`, `Pact/RelationshipPolicy/1`, `Pact/ResponderSet/1` | Identity policy, request policy and responder set | [Trust registry](../protocol/schemas/trust.md) |
 | `Pact/VoiceKey/1` | Research: derivation of the pairwise voice key | [§13.2](#132-model) |
 | `Pact/VoiceCode/1` | Research: voice code | [§13.2](#132-model) |

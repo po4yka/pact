@@ -1,0 +1,773 @@
+// SPDX-License-Identifier: MPL-2.0
+/*
+ * Pact pairing in person, device admission and, with the flag REMOTE, the
+ * remote pairing of version 1.
+ *
+ * Sources: protocol/schemas/pairing.md, protocol/schemas/admission.md,
+ * protocol/schemas/signed-object.md, docs/CRYPTOGRAPHY.md 4.5 and 7, and the
+ * draft registry protocol/schemas/remote-pairing.md.
+ *
+ * protocol/models/README.md gives the commands, the results and the
+ * abstractions.
+ */
+
+theory PactPairing
+begin
+
+builtins: hashing, signing, asymmetric-encryption
+
+/* ---------------------------------------------------------------- */
+/* Checks of the registries that the rules state as restrictions     */
+/* ---------------------------------------------------------------- */
+
+// A device rejects a peer value that is equal to its own value.
+restriction Inequality:
+  "All x #i. Neq(x, x) @ #i ==> F"
+
+// remote-pairing.md, permitted requests: a device rejects a remote
+// transcript with another policy, before it signs.
+restriction RemotePolicy:
+  "All p #i. PolicyCheck('RemotePairing', p) @ #i ==> p = 'RemotePolicy'"
+
+#ifdef NAMES
+// pairing.md, sequence: the user confirms that the device name in the offer
+// of the peer is the name of the person that the user selected. The device
+// of an honest person has a name that identifies this person. The attacker
+// can put any name in its own offers.
+restriction Honest_names:
+  "All P n #i. Named(P, n) @ #i ==> n = P | (Ex #c. Corrupt(P) @ #c)"
+
+restriction Name_check:
+  "All P n #i. NameCheck(P, n) @ #i ==> n = P"
+#endif
+
+// Typing: the challenges and the relationship_id are 32-byte values, so a
+// rule that decrypts one accepts only an atomic value (~x). A policy is a
+// public value ($pol). protocol/models/README.md gives the reason.
+
+/* ---------------------------------------------------------------- */
+/* Devices, persons and compromise                                   */
+/* ---------------------------------------------------------------- */
+
+// A device of person $P with its own identity (member ~m) and the three
+// key pairs of the bundle core: management, approval and encryption.
+rule Device:
+  let core = <'Core', ~did, pk(~skM), pk(~skA), pk(~skE)>
+      bh   = h(<'Bundle', core>)
+  in
+  [ Fr(~did), Fr(~m), Fr(~skM), Fr(~skA), Fr(~skE) ]
+--[ Register($P, ~did, bh), DevKeys($P, ~did, ~skM, ~skA, ~skE)
+   , Named($P, $N) ]->
+  [ !Dev($P, ~did, ~m, $N, ~skM, ~skA, ~skE), Out(core) ]
+
+rule Reveal_management:
+  [ !Dev(P, d, m, n, skM, skA, skE) ] --[ RevealM(d) ]-> [ Out(skM) ]
+
+rule Reveal_approval:
+  [ !Dev(P, d, m, n, skM, skA, skE) ] --[ RevealA(d) ]-> [ Out(skA) ]
+
+rule Reveal_encryption:
+  [ !Dev(P, d, m, n, skM, skA, skE) ] --[ RevealE(d) ]-> [ Out(skE) ]
+
+// A dishonest person: the attacker has the keys of each device of the
+// person, shows any QR code on the screen of the person, and writes any
+// text as the person in a verified chat.
+rule Corrupt_person:
+  [ ] --[ Corrupt($P) ]-> [ !Dishonest($P) ]
+
+rule Corrupt_device:
+  [ !Dishonest(P), !Dev(P, d, m, n, skM, skA, skE) ] --> [ Out(<skM, skA, skE>) ]
+
+rule Corrupt_screen:
+  [ !Dishonest(P), In(x) ] --> [ !ShownQR(P, x) ]
+
+#ifdef REMOTE
+rule Corrupt_chat:
+  [ !Dishonest(P), In(x) ] --> [ !VChat(P, $Q, x) ]
+#endif
+
+/* ---------------------------------------------------------------- */
+/* Proof order                                                       */
+/* ---------------------------------------------------------------- */
+
+// The order in which the prover solves goals. It changes only the search,
+// never the result. First: disjunctions (for example, the negated
+// conclusion), the registration that links a bundle hash to the keys of a
+// device, the origin of a challenge, and the knowledge of a private key.
+// Then the state of a device, signatures and capsules. Last: the knowledge
+// of other fresh values. The lemmas that the default order proves do not
+// use this tactic.
+tactic: pact
+presort: s
+prio:
+  regex "∥"
+prio:
+  regex "Register\( " | regex "SentChal\( "
+prio:
+  regex "!KU\( ~sk"
+prio:
+  regex "\b(I1|I1b|I2|R1|R2|AdmA1|AdmN1|AdmN2)\( "
+prio:
+  regex "!KU\( sign\("
+prio:
+  regex "!KU\( aenc\("
+deprio:
+  regex "!KU\( ~"
+
+/* ---------------------------------------------------------------- */
+/* Sources: a device copies a received challenge into its message 12 */
+/* ---------------------------------------------------------------- */
+
+// A challenge that a device receives comes from the attacker or from the
+// honest device that made it. Without this lemma, Tamarin must consider
+// that a copied challenge is a private key, and the search does not end.
+lemma challenge_sources [sources, reuse, heuristic={pact}]:
+  "All x #i. RecvChal(x) @ #i
+     ==> (Ex #j. KU(x) @ #j & #j < #i) | (Ex #j. SentChal(x) @ #j & #j < #i)"
+
+/* ---------------------------------------------------------------- */
+/* Helper lemmas: the keys of a device stay secret                   */
+/* ---------------------------------------------------------------- */
+
+// The prover proves these lemmas first and reuses them in the proofs below.
+
+lemma management_key_secrecy [reuse]:
+  "All P d kM kA kE #i #k. DevKeys(P, d, kM, kA, kE) @ #i & K(kM) @ #k
+   ==> (Ex #r. RevealM(d) @ #r) | (Ex #c. Corrupt(P) @ #c)"
+
+lemma approval_key_secrecy [reuse]:
+  "All P d kM kA kE #i #k. DevKeys(P, d, kM, kA, kE) @ #i & K(kA) @ #k
+   ==> (Ex #r. RevealA(d) @ #r) | (Ex #c. Corrupt(P) @ #c)"
+
+lemma encryption_key_secrecy [reuse]:
+  "All P d kM kA kE #i #k. DevKeys(P, d, kM, kA, kE) @ #i & K(kE) @ #k
+   ==> (Ex #r. RevealE(d) @ #r) | (Ex #c. Corrupt(P) @ #c)"
+
+// A device that receives a private key of a device as a challenge got it
+// from the attacker, who knew the key before.
+lemma management_key_not_challenge [reuse, heuristic=s]:
+  "All P d kM kA kE #i #j. DevKeys(P, d, kM, kA, kE) @ #i & RecvChal(kM) @ #j
+   ==> Ex #k. KU(kM) @ #k & #k < #j"
+
+lemma approval_key_not_challenge [reuse, heuristic=s]:
+  "All P d kM kA kE #i #j. DevKeys(P, d, kM, kA, kE) @ #i & RecvChal(kA) @ #j
+   ==> Ex #k. KU(kA) @ #k & #k < #j"
+
+lemma encryption_key_not_challenge [reuse, heuristic=s]:
+  "All P d kM kA kE #i #j. DevKeys(P, d, kM, kA, kE) @ #i & RecvChal(kE) @ #j
+   ==> Ex #k. KU(kE) @ #k & #k < #j"
+
+
+#ifdef ADMISSION
+
+/* ---------------------------------------------------------------- */
+/* Device admission (admission.md)                                   */
+/* ---------------------------------------------------------------- */
+
+// Step 1 and 2: the new phone of person $P shows its bundle hash.
+rule Adm_new_shows:
+  let coreN = <'Core', dN, pk(skMN), pk(skAN), pk(skEN)>
+      bhN   = h(<'Bundle', coreN>)
+      qrN   = <'1', '3', bhN, ~rtN, nameN>
+  in
+  [ !Dev($P, dN, mN, nameN, skMN, skAN, skEN), Fr(~rtN) ]
+--[ Start(dN, 'Admission', '2') ]->
+  [ AdmN1($P, dN, nameN, ~rtN, bhN, skMN, skAN, skEN)
+  , !ShownQR($P, qrN), Out(qrN), Out(coreN) ]
+
+// Step 3 to 5: the admitting device of the same person scans the new
+// phone, shows the admission hash, and sends type 13 with a challenge.
+rule Adm_admit:
+  let coreA = <'Core', dA, pk(skMA), pk(skAA), pk(skEA)>
+      bhA   = h(<'Bundle', coreA>)
+      coreN = <'Core', dN, pk(kMN), pk(kAN), pk(kEN)>
+      bhN   = h(<'Bundle', coreN>)
+      st    = h(<'TrustState', m, bhA>)
+      adm   = <'Admission', ~aid, m, bhA, bhN, st, $perms, nameN>
+      ah    = h(adm)
+      qrA   = <'1', '4', ~aid, ah, ~rtA>
+      a13   = <'SignedObject', '13', '1', h(<'SigningBundle', bhA, '1', pk(skMA)>),
+             dA, m, 'zero', <adm, ~chA>>
+  in
+  [ !Dev($P, dA, m, nameA, skMA, skAA, skEA)
+  , !ShownQR($P, <'1', '3', bhN, rtN, nameN>), In(coreN)
+  , Fr(~aid), Fr(~rtA), Fr(~chA)
+  // The rule reads again the public values that it puts in a capsule (see README).
+  , In(<rtN, nameN>) ]
+--[ Neq(dN, dA), Neq(kMN, skMA), Neq(kAN, skAA), Neq(kEN, skEA), Neq($perms, 'none'), SentChal(~chA)
+  , AdmRunningA(dA, $P, bhN, ah, $perms), AdmChallenge(dA, $P, bhN, ~chA) ]->
+  [ AdmA1(dA, $P, m, bhA, skMA, skEA, ~aid, adm, ah, st, $perms, ~chA, ~rtA,
+          dN, kMN, kAN, coreN, bhN)
+  , !ShownQR($P, qrA), Out(qrA), Out(<adm, coreA>)
+  , Out(aenc(<'Capsule', rtN, h(<'HPKE', bhN>), <a13, sign(a13, skMA)>>, pk(kEN))) ]
+
+// Step 6: the new phone checks the transcript and type 13, and proves its
+// approval keys (type 14) and its management keys with the challenge (12).
+rule Adm_new_proves:
+  let coreA = <'Core', dA, pk(kMA), pk(kAA), pk(kEA)>
+      bhA   = h(<'Bundle', coreA>)
+      st    = h(<'TrustState', m, bhA>)
+      adm   = <'Admission', aid, m, bhA, bhN, st, perms, nameN>
+      ah    = h(adm)
+      a13   = <'SignedObject', '13', '1', h(<'SigningBundle', bhA, '1', pk(kMA)>),
+             dA, m, 'zero', <adm, ~chA>>
+      n14   = <'SignedObject', '14', '3', h(<'SigningBundle', bhN, '2', pk(skAN)>),
+             dN, m, 'zero', <aid, ah, bhN>>
+      n12   = <'SignedObject', '12', '1', h(<'SigningBundle', bhN, '1', pk(skMN)>),
+             dN, m, 'zero', <aid, ah, bhA, bhN, '2', ~chA>>
+      info  = h(<'HPKE', bhA>)
+  in
+  [ AdmN1(P, dN, nameN, rtN, bhN, skMN, skAN, skEN)
+  , !ShownQR(P, <'1', '4', aid, ah, rtA>), In(<adm, coreA>)
+  , In(aenc(<'Capsule', rtN, h(<'HPKE', bhN>), <a13, sign(a13, kMA)>>, pk(skEN)))
+  // The rule reads again the public values that it puts in a capsule (see README).
+  , In(<aid, m, rtA>) ]
+--[ Neq(dA, dN), RecvChal(~chA)
+  , AdmRunningN(dN, P, bhA, ah, perms), AdmDecrypted(dN, ~chA)
+  , AdmSigned(dN, '14', ah), AdmSigned(dN, '12', ah) ]->
+  [ AdmN2(P, dN, bhN, m, dA, bhA, kMA, ah, adm, perms)
+  , Out(aenc(<'Capsule', rtA, info, <n14, sign(n14, skAN)>>, pk(kEA)))
+  , Out(aenc(<'Capsule', rtA, info, <n12, sign(n12, skMN)>>, pk(kEA))) ]
+
+// Step 7: the admitting device checks both messages and endorses the
+// admission event. The evidence makes the challenge public.
+rule Adm_endorse:
+  let info  = h(<'HPKE', bhA>)
+      n14   = <'SignedObject', '14', '3', h(<'SigningBundle', bhN, '2', pk(kAN)>),
+             dN, m, 'zero', <aid, ah, bhN>>
+      n12   = <'SignedObject', '12', '1', h(<'SigningBundle', bhN, '1', pk(kMN)>),
+             dN, m, 'zero', <aid, ah, bhA, bhN, '2', chA>>
+      ev    = <coreN, adm, <n14, sign(n14, kAN)>, <n12, sign(n12, kMN)>>
+      body  = <<'2', '0', st, ~eid, bhN, perms>, h(ev)>
+      a4    = <'SignedObject', '4', '1', h(<'SigningBundle', bhA, '1', pk(skMA)>),
+             dA, 'zero', 'zero', <'1', h(<'TrustEvent', body>)>>
+  in
+  [ AdmA1(dA, P, m, bhA, skMA, skEA, aid, adm, ah, st, perms, chA, rtA,
+          dN, kMN, kAN, coreN, bhN)
+  , In(aenc(<'Capsule', rtA, info, <n14, sign(n14, kAN)>>, pk(skEA)))
+  , In(aenc(<'Capsule', rtA, info, <n12, sign(n12, kMN)>>, pk(skEA)))
+  , Fr(~eid) ]
+--[ AdmCommitA(dA, P, bhN, ah, perms), AdmProven(dA, bhN, ah, chA), Publish(chA) ]->
+  [ Out(<body, <a4, sign(a4, skMA)>, ev>) ]
+
+// The new phone checks the event and takes the member of the identity.
+rule Adm_new_joins:
+  let ev   = <coreN, adm, p14, p12>
+      body = <<'2', '0', st, eid, bhN, perms>, h(ev)>
+      a4   = <'SignedObject', '4', '1', h(<'SigningBundle', bhA, '1', pk(kMA)>),
+             dA, 'zero', 'zero', <'1', h(<'TrustEvent', body>)>>
+      st   = h(<'TrustState', m, bhA>)
+  in
+  [ AdmN2(P, dN, bhN, m, dA, bhA, kMA, ah, adm, perms)
+  , In(<body, <a4, sign(a4, kMA)>, ev>) ]
+--[ AdmJoined(dN, P, m, bhA, ah, perms) ]->
+  [ ]
+
+// A contact of the identity knows the admitting device from an earlier
+// pairing in person. The model gives this knowledge directly.
+rule Contact_knows:
+  let coreA = <'Core', dA, pk(skMA), pk(skAA), pk(skEA)>
+  in
+  [ !Dev($P, dA, m, nameA, skMA, skAA, skEA) ]
+-->
+  [ !Known($C, $P, dA, m, h(<'Bundle', coreA>), skMA) ]
+
+// admission.md, evidence: the contact checks the event, the endorsement,
+// the transcript and both proofs of the new device.
+rule Contact_checks:
+  let coreN = <'Core', dN, pk(kMN), pk(kAN), pk(kEN)>
+      bhN   = h(<'Bundle', coreN>)
+      st    = h(<'TrustState', m, bhA>)
+      adm   = <'Admission', aid, m, bhA, bhN, st, perms, nameN>
+      ah    = h(adm)
+      n14   = <'SignedObject', '14', '3', h(<'SigningBundle', bhN, '2', pk(kAN)>),
+             dN, m, 'zero', <aid, ah, bhN>>
+      n12   = <'SignedObject', '12', '1', h(<'SigningBundle', bhN, '1', pk(kMN)>),
+             dN, m, 'zero', <aid, ah, bhA, bhN, '2', chA>>
+      ev    = <coreN, adm, <n14, sign(n14, kAN)>, <n12, sign(n12, kMN)>>
+      body  = <<'2', '0', st, eid, bhN, perms>, h(ev)>
+      a4    = <'SignedObject', '4', '1', h(<'SigningBundle', bhA, '1', pk(kMA)>),
+             dA, 'zero', 'zero', <'1', h(<'TrustEvent', body>)>>
+  in
+  [ !Known(C, P, dA, m, bhA, kMA)
+  , In(<body, <a4, sign(a4, kMA)>, ev>) ]
+--[ Neq(dN, dA), Neq(perms, 'none'), ContactAccepts(C, m, bhA, bhN, ah, perms) ]->
+  [ ]
+
+// A trace with one run of each step of the admission. This is a stronger
+// claim than a trace with any number of runs. The limit also stops the
+// search from adding a new run for each public value that it must find.
+lemma executable_admission [heuristic={pact}, hide_lemma=challenge_sources]:
+  exists-trace
+  "Ex dN P m bhA ah perms C bhN #i #j.
+     AdmJoined(dN, P, m, bhA, ah, perms) @ #i
+   & ContactAccepts(C, m, bhA, bhN, ah, perms) @ #j
+   & (All d1 d2 l1 l2 r1 r2 #x #y. Start(d1, l1, r1) @ #x & Start(d2, l2, r2) @ #y ==> #x = #y)
+   & (All a1 a2 b1 b2 c1 c2 e1 e2 f1 f2 #x #y.
+        AdmRunningA(a1, b1, c1, e1, f1) @ #x & AdmRunningA(a2, b2, c2, e2, f2) @ #y ==> #x = #y)
+   & (All a1 a2 b1 b2 c1 c2 e1 e2 f1 f2 #x #y.
+        AdmRunningN(a1, b1, c1, e1, f1) @ #x & AdmRunningN(a2, b2, c2, e2, f2) @ #y ==> #x = #y)
+   & (All a1 a2 b1 b2 c1 c2 e1 e2 f1 f2 #x #y.
+        AdmCommitA(a1, b1, c1, e1, f1) @ #x & AdmCommitA(a2, b2, c2, e2, f2) @ #y ==> #x = #y)
+   & not(Ex Q #c. Corrupt(Q) @ #c)
+   & not(Ex d #r. RevealM(d) @ #r)
+   & not(Ex d #r. RevealA(d) @ #r)
+   & not(Ex d #r. RevealE(d) @ #r)"
+
+/* ---------------------------------------------------------------- */
+/* Lemmas: device admission                                          */
+/* ---------------------------------------------------------------- */
+
+lemma adm_scan_binding:
+  "All dA P bhN ah perms #i.
+     AdmCommitA(dA, P, bhN, ah, perms) @ #i
+   & not(Ex #c. Corrupt(P) @ #c)
+   ==> Ex dN #g. Register(P, dN, bhN) @ #g"
+
+lemma adm_agreement_admitting [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dA P bhN ah perms Q dN #i #g.
+     AdmCommitA(dA, P, bhN, ah, perms) @ #i
+   & Register(Q, dN, bhN) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dN) @ #r)
+   ==> Ex bhA #j. AdmRunningN(dN, Q, bhA, ah, perms) @ #j & #j < #i"
+
+lemma adm_agreement_new [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dN P m bhA ah perms Q dA #i #g.
+     AdmJoined(dN, P, m, bhA, ah, perms) @ #i
+   & Register(Q, dA, bhA) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dA) @ #r)
+   ==> Ex bhN #j. AdmCommitA(dA, Q, bhN, ah, perms) @ #j & #j < #i"
+
+lemma adm_possession_management [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dA bhN ah ch Q dN #i #g.
+     AdmProven(dA, bhN, ah, ch) @ #i
+   & Register(Q, dN, bhN) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dN) @ #r)
+   ==> Ex #s. AdmSigned(dN, '12', ah) @ #s & #s < #i"
+
+lemma adm_possession_approval [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dA bhN ah ch Q dN #i #g.
+     AdmProven(dA, bhN, ah, ch) @ #i
+   & Register(Q, dN, bhN) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealA(dN) @ #r)
+   ==> Ex #s. AdmSigned(dN, '14', ah) @ #s & #s < #i"
+
+lemma adm_possession_encryption [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dA bhN ah ch Q dN #i #g.
+     AdmProven(dA, bhN, ah, ch) @ #i
+   & Register(Q, dN, bhN) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealE(dN) @ #r)
+   ==> Ex #s. AdmDecrypted(dN, ch) @ #s & #s < #i"
+
+// The challenge is secret until the admitting device publishes the evidence.
+lemma adm_challenge_secrecy [heuristic={pact}]:
+  "All dA P bhN ch Q dN #i #g #k.
+     AdmChallenge(dA, P, bhN, ch) @ #i
+   & Register(Q, dN, bhN) @ #g
+   & K(ch) @ #k
+   & not(Ex #c. Corrupt(P) @ #c) & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealE(dA) @ #r) & not(Ex #r. RevealE(dN) @ #r)
+   ==> Ex #p. Publish(ch) @ #p & #p < #k"
+
+lemma adm_contact_endorser [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All C m bhA bhN ah perms Q dA #i #g.
+     ContactAccepts(C, m, bhA, bhN, ah, perms) @ #i
+   & Register(Q, dA, bhA) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dA) @ #r)
+   ==> Ex #j. AdmCommitA(dA, Q, bhN, ah, perms) @ #j & #j < #i"
+
+lemma adm_contact_new_keys [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All C m bhA bhN ah perms Q dN #i #g.
+     ContactAccepts(C, m, bhA, bhN, ah, perms) @ #i
+   & Register(Q, dN, bhN) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dN) @ #r)
+   & not(Ex #r. RevealA(dN) @ #r)
+   ==> (Ex #s. AdmSigned(dN, '14', ah) @ #s & #s < #i)
+     & (Ex #s. AdmSigned(dN, '12', ah) @ #s & #s < #i)"
+
+
+#endif
+
+#ifdef not ADMISSION
+
+/* ---------------------------------------------------------------- */
+/* Pairing: first message of each side                               */
+/* ---------------------------------------------------------------- */
+
+// Step 1 and 2 in person. The QR code is public, but only the phone of
+// person $A shows it ($B is the person that the user wants to pair with).
+rule I1_in_person:
+  let coreI  = <'Core', dI, pk(skMI), pk(skAI), pk(skEI)>
+      bhI    = h(<'Bundle', coreI>)
+      offerI = <~pid, ~nI, mI, ~rtI, bhI, nameI>
+      qrI    = <'1', '1', ~pid, h(<'Offer', offerI>)>
+  in
+  [ !Dev($A, dI, mI, nameI, skMI, skAI, skEI), Fr(~pid), Fr(~nI), Fr(~rtI) ]
+--[ Start(dI, 'Pairing', '1') ]->
+  [ I1(dI, $A, 'Pairing', $B, ~pid, ~nI, ~rtI, mI, nameI, bhI, skMI, skAI, skEI)
+  , !ShownQR($A, qrI), Out(qrI), Out(<offerI, coreI>) ]
+
+// Step 3 and 4 in person: the responder scanned the phone of $A, and makes
+// its own offer with the same pairing_id.
+rule R1_in_person:
+  let coreI  = <'Core', dI, pk(kMI), pk(kAI), pk(kEI)>
+      bhI    = h(<'Bundle', coreI>)
+      offerI = <pid, nI, mI, rtI, bhI, nameI>
+      coreR  = <'Core', dR, pk(skMR), pk(skAR), pk(skER)>
+      bhR    = h(<'Bundle', coreR>)
+      offerR = <pid, ~nR, mR, ~rtR, bhR, nameR>
+      qrR    = <'1', '2', pid, h(<'Offer', offerR>)>
+  in
+  [ !Dev($B, dR, mR, nameR, skMR, skAR, skER)
+  , !ShownQR($A, <'1', '1', pid, h(<'Offer', offerI>)>)
+  , In(<offerI, coreI>), Fr(~nR), Fr(~rtR) ]
+--[ Start(dR, 'Pairing', '2')
+  , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER)
+  , NameCheck($A, nameI) ]->
+  [ R1(dR, $B, 'Pairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
+       ~nR, mR, ~rtR, nameR, bhR, skMR, skAR, skER)
+  , !ShownQR($B, qrR), Out(qrR), Out(<offerR, coreR>) ]
+
+// The initiator scanned the phone of $B. The initiator selects the policy.
+rule I2_accept_in_person:
+  let coreR  = <'Core', dR, pk(kMR), pk(kAR), pk(kER)>
+      bhR    = h(<'Bundle', coreR>)
+      offerR = <pid, nR, mR, rtR, bhR, nameR>
+  in
+  [ I1(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI)
+  , !ShownQR(PB, <'1', '2', pid, h(<'Offer', offerR>)>)
+  , In(<offerR, coreR>) ]
+--[ Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
+  , NameCheck(PB, nameR) ]->
+  [ I1b(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
+        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, $pol) ]
+
+#endif
+
+#ifdef REMOTE
+// remote-pairing.md: the commitment goes as text through the verified chat
+// of $A and $B. The attacker reads the chat and the file carrier, and
+// changes the files.
+rule I1_remote:
+  let coreI  = <'Core', dI, pk(skMI), pk(skAI), pk(skEI)>
+      bhI    = h(<'Bundle', coreI>)
+      offerI = <~pid, ~nI, mI, ~rtI, bhI, nameI>
+      textI  = <'1', '5', ~pid, h(<'Offer', offerI>)>
+  in
+  [ !Dev($A, dI, mI, nameI, skMI, skAI, skEI), Fr(~pid), Fr(~nI), Fr(~rtI) ]
+--[ Start(dI, 'RemotePairing', '1') ]->
+  [ I1(dI, $A, 'RemotePairing', $B, ~pid, ~nI, ~rtI, mI, nameI, bhI, skMI, skAI, skEI)
+  , !VChat($A, $B, textI), Out(textI), Out(<offerI, coreI>) ]
+
+rule R1_remote:
+  let coreI  = <'Core', dI, pk(kMI), pk(kAI), pk(kEI)>
+      bhI    = h(<'Bundle', coreI>)
+      offerI = <pid, nI, mI, rtI, bhI, nameI>
+      coreR  = <'Core', dR, pk(skMR), pk(skAR), pk(skER)>
+      bhR    = h(<'Bundle', coreR>)
+      offerR = <pid, ~nR, mR, ~rtR, bhR, nameR>
+      textR  = <'1', '6', pid, h(<'Offer', offerR>)>
+  in
+  [ !Dev($B, dR, mR, nameR, skMR, skAR, skER)
+  , !VChat($A, $B, <'1', '5', pid, h(<'Offer', offerI>)>)
+  , In(<offerI, coreI>), Fr(~nR), Fr(~rtR) ]
+--[ Start(dR, 'RemotePairing', '2')
+  , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER)
+  , NameCheck($A, nameI) ]->
+  [ R1(dR, $B, 'RemotePairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
+       ~nR, mR, ~rtR, nameR, bhR, skMR, skAR, skER)
+  , !VChat($B, $A, textR), Out(textR), Out(<offerR, coreR>) ]
+
+rule I2_accept_remote:
+  let coreR  = <'Core', dR, pk(kMR), pk(kAR), pk(kER)>
+      bhR    = h(<'Bundle', coreR>)
+      offerR = <pid, nR, mR, rtR, bhR, nameR>
+  in
+  [ I1(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI)
+  , !VChat(PB, PA, <'1', '6', pid, h(<'Offer', offerR>)>)
+  , In(<offerR, coreR>) ]
+--[ Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
+  , NameCheck(PB, nameR) ]->
+  [ I1b(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
+        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, 'RemotePolicy') ]
+#endif
+
+#ifdef not ADMISSION
+
+/* ---------------------------------------------------------------- */
+/* Pairing: signed messages 13, 14 and 12 in capsules                */
+/* ---------------------------------------------------------------- */
+
+// Step 5 and 6 of the initiator (file 3 of the remote path): the pairing
+// confirmation with a fresh secret challenge, and the possession message.
+rule I2_confirm:
+  let tr    = <L, pid, nI, nR, bhI, bhR, mI, mR, nameI, nameR, ~rel, rtI, rtR,
+               'profiles', h(<'Policy', pol>)>
+      th    = h(tr)
+      info  = h(<'HPKE', bhR>)
+      i13   = <'SignedObject', '13', '1', h(<'SigningBundle', bhI, '1', pk(skMI)>),
+               dI, mR, ~rel, <<~rel, th>, pol, '1', ~chI>>
+      i14   = <'SignedObject', '14', '3', h(<'SigningBundle', bhI, '2', pk(skAI)>),
+               dI, mR, ~rel, <pid, th, bhI>>
+  in
+  [ I1b(dI, PA, L, PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
+        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, pol)
+  , Fr(~rel), Fr(~chI)
+  // The rule reads again the public values that it puts in a capsule (see README).
+  , In(<mR, rtR, pol>) ]
+--[ PolicyCheck(L, pol), SentChal(~chI)
+  , RunningI(dI, PA, L, PB, tr), Sent(dI, tr, '13', '1')
+  , SignedM(dI, '13', tr), SignedA(dI, tr), Challenge(dI, PA, bhR, ~chI) ]->
+  [ I2(dI, PA, L, PB, tr, pid, th, mI, mR, bhI, bhR, dR, kMR, kAR, kER, rtI, rtR,
+       ~rel, ~chI, pol, skMI, skEI)
+  , Out(aenc(<'Capsule', rtR, info, <i13, sign(i13, skMI)>>, pk(kER)))
+  , Out(aenc(<'Capsule', rtR, info, <i14, sign(i14, skAI)>>, pk(kER)))
+  // The registries do not make relationship_id a secret: the attacker gets it.
+  , Out(~rel) ]
+
+// The responder decrypts and checks the two messages of the initiator,
+// builds the transcript from its own copies of the offers, and answers
+// with 13, 14 and 12 (file 4 of the remote path).
+rule R2:
+  let tr    = <L, pid, nI, nR, bhI, bhR, mI, mR, nameI, nameR, ~rel, rtI, rtR,
+               'profiles', h(<'Policy', $pol>)>
+      th    = h(tr)
+      info  = h(<'HPKE', bhR>)
+      i13   = <'SignedObject', '13', '1', h(<'SigningBundle', bhI, '1', pk(kMI)>),
+               dI, mR, ~rel, <<~rel, th>, $pol, '1', ~chI>>
+      i14   = <'SignedObject', '14', '3', h(<'SigningBundle', bhI, '2', pk(kAI)>),
+               dI, mR, ~rel, <pid, th, bhI>>
+      infoI = h(<'HPKE', bhI>)
+      r13   = <'SignedObject', '13', '1', h(<'SigningBundle', bhR, '1', pk(skMR)>),
+               dR, mI, ~rel, <<~rel, th>, $pol, '2', ~chR>>
+      r14   = <'SignedObject', '14', '3', h(<'SigningBundle', bhR, '2', pk(skAR)>),
+               dR, mI, ~rel, <pid, th, bhR>>
+      r12   = <'SignedObject', '12', '1', h(<'SigningBundle', bhR, '1', pk(skMR)>),
+               dR, mI, ~rel, <pid, th, bhI, bhR, '2', ~chI>>
+  in
+  [ R1(dR, PB, L, PA, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
+       nR, mR, rtR, nameR, bhR, skMR, skAR, skER)
+  , In(aenc(<'Capsule', rtR, info, <i13, sign(i13, kMI)>>, pk(skER)))
+  , In(aenc(<'Capsule', rtR, info, <i14, sign(i14, kAI)>>, pk(skER)))
+  , Fr(~chR)
+  // The rule reads again the public values that it puts in a capsule (see README).
+  , In(<pid, mI, rtI, ~rel>) ]
+--[ Neq(~rel, 'zero'), PolicyCheck(L, $pol), RecvChal(~chI), SentChal(~chR)
+  , Accepted(dR, tr, '13', '1'), Decrypted(dR, ~chI)
+  , RunningR(dR, PB, L, PA, tr), Sent(dR, tr, '13', '2'), Sent(dR, tr, '12', '2')
+  , SignedM(dR, '13', tr), SignedM(dR, '12', tr), SignedA(dR, tr)
+  , Challenge(dR, PB, bhI, ~chR) ]->
+  [ R2(dR, PB, L, PA, tr, pid, th, mI, mR, bhI, bhR, dI, kMI, rtR, ~rel, ~chR, skER)
+  , Out(aenc(<'Capsule', rtI, infoI, <r13, sign(r13, skMR)>>, pk(kEI)))
+  , Out(aenc(<'Capsule', rtI, infoI, <r14, sign(r14, skAR)>>, pk(kEI)))
+  , Out(aenc(<'Capsule', rtI, infoI, <r12, sign(r12, skMR)>>, pk(kEI))) ]
+
+// The initiator checks 13, 14 and 12 of the responder, stores the contact,
+// and sends its acknowledgment (file 5 of the remote path).
+rule I3:
+  let info  = h(<'HPKE', bhI>)
+      r13   = <'SignedObject', '13', '1', h(<'SigningBundle', bhR, '1', pk(kMR)>),
+               dR, mI, rel, <<rel, th>, pol, '2', ~chR>>
+      r14   = <'SignedObject', '14', '3', h(<'SigningBundle', bhR, '2', pk(kAR)>),
+               dR, mI, rel, <pid, th, bhR>>
+      r12   = <'SignedObject', '12', '1', h(<'SigningBundle', bhR, '1', pk(kMR)>),
+               dR, mI, rel, <pid, th, bhI, bhR, '2', chI>>
+      i12   = <'SignedObject', '12', '1', h(<'SigningBundle', bhI, '1', pk(skMI)>),
+               dI, mR, rel, <pid, th, bhI, bhR, '1', ~chR>>
+  in
+  [ I2(dI, PA, L, PB, tr, pid, th, mI, mR, bhI, bhR, dR, kMR, kAR, kER, rtI, rtR,
+       rel, chI, pol, skMI, skEI)
+  , In(aenc(<'Capsule', rtI, info, <r13, sign(r13, kMR)>>, pk(skEI)))
+  , In(aenc(<'Capsule', rtI, info, <r14, sign(r14, kAR)>>, pk(skEI)))
+  , In(aenc(<'Capsule', rtI, info, <r12, sign(r12, kMR)>>, pk(skEI)))
+  // The rule reads again the public values that it puts in a capsule (see README).
+  , In(<pid, mR, rtR>) ]
+--[ RecvChal(~chR), Accepted(dI, tr, '13', '2'), Accepted(dI, tr, '12', '2'), Decrypted(dI, ~chR)
+  , CommitI(dI, PA, L, PB, bhR, tr), Proven(dI, bhR, tr, chI)
+  , Paired(dI, PA, mI, '1', L, PB, dR, mR, bhR, rel, tr)
+  , Sent(dI, tr, '12', '1'), SignedM(dI, '12', tr) ]->
+  [ Out(aenc(<'Capsule', rtR, h(<'HPKE', bhR>), <i12, sign(i12, skMI)>>, pk(kER))) ]
+
+// The responder checks the acknowledgment and stores the contact.
+rule R3:
+  let i12 = <'SignedObject', '12', '1', h(<'SigningBundle', bhI, '1', pk(kMI)>),
+             dI, mR, rel, <pid, th, bhI, bhR, '1', chR>>
+  in
+  [ R2(dR, PB, L, PA, tr, pid, th, mI, mR, bhI, bhR, dI, kMI, rtR, rel, chR, skER)
+  , In(aenc(<'Capsule', rtR, h(<'HPKE', bhR>), <i12, sign(i12, kMI)>>, pk(skER))) ]
+--[ Accepted(dR, tr, '12', '1')
+  , CommitR(dR, PB, L, PA, bhI, tr), Proven(dR, bhI, tr, chR)
+  , Paired(dR, PB, mR, '2', L, PA, dI, mI, bhI, rel, tr) ]->
+  [ ]
+
+/* ---------------------------------------------------------------- */
+/* Lemmas: the protocol can run                                      */
+/* ---------------------------------------------------------------- */
+
+lemma executable_in_person [heuristic={pact}, hide_lemma=challenge_sources]:
+  exists-trace
+  "Ex dI dR PA PB bhI bhR tr #i #j.
+     CommitI(dI, PA, 'Pairing', PB, bhR, tr) @ #i
+   & CommitR(dR, PB, 'Pairing', PA, bhI, tr) @ #j
+   & not(Ex P #c. Corrupt(P) @ #c)
+   & not(Ex d #r. RevealM(d) @ #r)
+   & not(Ex d #r. RevealA(d) @ #r)
+   & not(Ex d #r. RevealE(d) @ #r)"
+
+#endif
+
+#ifdef REMOTE
+lemma executable_remote [heuristic={pact}, hide_lemma=challenge_sources]:
+  exists-trace
+  "Ex dI dR PA PB bhI bhR tr #i #j.
+     CommitI(dI, PA, 'RemotePairing', PB, bhR, tr) @ #i
+   & CommitR(dR, PB, 'RemotePairing', PA, bhI, tr) @ #j
+   & not(Ex P #c. Corrupt(P) @ #c)
+   & not(Ex d #r. RevealM(d) @ #r)
+   & not(Ex d #r. RevealA(d) @ #r)
+   & not(Ex d #r. RevealE(d) @ #r)"
+#endif
+
+#ifdef not ADMISSION
+
+/* ---------------------------------------------------------------- */
+/* Lemmas: pairing                                                   */
+/* ---------------------------------------------------------------- */
+
+// The scan in person (or the text in the verified chat) binds the stored
+// bundle to the person that the user selected, if that person is honest.
+lemma channel_binding_initiator:
+  "All dI PA L Y bhR tr #i.
+     CommitI(dI, PA, L, Y, bhR, tr) @ #i
+   & not(Ex #c. Corrupt(Y) @ #c)
+   ==> Ex dR #g. Register(Y, dR, bhR) @ #g"
+
+lemma channel_binding_responder:
+  "All dR PB L X bhI tr #i.
+     CommitR(dR, PB, L, X, bhI, tr) @ #i
+   & not(Ex #c. Corrupt(X) @ #c)
+   ==> Ex dI #g. Register(X, dI, bhI) @ #g"
+
+// Agreement on the transcript, which contains the label of the path. The
+// peer is the honest device of the stored bundle hash. With the two lemmas
+// on unique commits below, the agreement is injective.
+lemma agreement_initiator [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dI PA L Y bhR tr Q dR #i #g.
+     CommitI(dI, PA, L, Y, bhR, tr) @ #i
+   & Register(Q, dR, bhR) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dR) @ #r)
+   ==> Ex X #j. RunningR(dR, Q, L, X, tr) @ #j & #j < #i"
+
+lemma agreement_responder [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dR PB L X bhI tr Q dI #i #g.
+     CommitR(dR, PB, L, X, bhI, tr) @ #i
+   & Register(Q, dI, bhI) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dI) @ #r)
+   ==> Ex Y bhR #j. CommitI(dI, Q, L, Y, bhR, tr) @ #j & #j < #i"
+
+// One transcript has at most one commit on each side: the transcript
+// contains the fresh relationship_id of the initiator and the fresh nonce of
+// the responder, and the state of a session is linear.
+lemma unique_commit_initiator:
+  "All d1 d2 P1 P2 L Y1 Y2 bh tr #i #j.
+     CommitI(d1, P1, L, Y1, bh, tr) @ #i & CommitI(d2, P2, L, Y2, bh, tr) @ #j
+   ==> #i = #j"
+
+lemma unique_commit_responder:
+  "All d1 d2 P1 P2 L X1 X2 bh tr #i #j.
+     CommitR(d1, P1, L, X1, bh, tr) @ #i & CommitR(d2, P2, L, X2, bh, tr) @ #j
+   ==> #i = #j"
+
+// Possession of each key of the peer (CRYPTOGRAPHY.md 4.5). Each lemma
+// assumes only the secrecy of the key that it is about.
+lemma possession_management [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All d bh tr ch Q dP #i #g.
+     Proven(d, bh, tr, ch) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dP) @ #r)
+   ==> (Ex #s. SignedM(dP, '13', tr) @ #s & #s < #i)
+     & (Ex #s. SignedM(dP, '12', tr) @ #s & #s < #i)"
+
+lemma possession_approval [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All d bh tr ch Q dP #i #g.
+     Proven(d, bh, tr, ch) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealA(dP) @ #r)
+   ==> Ex #s. SignedA(dP, tr) @ #s & #s < #i"
+
+lemma possession_encryption [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All d bh tr ch Q dP #i #g.
+     Proven(d, bh, tr, ch) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealE(dP) @ #r)
+   ==> Ex #s. Decrypted(dP, ch) @ #s & #s < #i"
+
+// The challenge stays secret between the two honest devices.
+lemma challenge_secrecy [heuristic={pact}]:
+  "All d P bh ch Q dP #i #g.
+     Challenge(d, P, bh, ch) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(P) @ #c)
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealE(d) @ #r)
+   & not(Ex #r. RevealE(dP) @ #r)
+   ==> not(Ex #k. K(ch) @ #k)"
+
+// A device never accepts a message that it signed itself.
+lemma no_reflection:
+  "All d tr ty r #i #j.
+     Accepted(d, tr, ty, r) @ #i & Sent(d, tr, ty, r) @ #j ==> F"
+
+// No unknown key share: if honest device a stores honest device b, then
+// the contact that b stores for this relationship_id is a, with the member
+// of a, the same path, the other role and the same transcript.
+lemma no_unknown_key_share [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All a Pa ma ra La Ya b mb bhb rel tra Pb mb2 rb Lb Yb x mx bhx trb #i #j.
+     Paired(a, Pa, ma, ra, La, Ya, b, mb, bhb, rel, tra) @ #i
+   & Paired(b, Pb, mb2, rb, Lb, Yb, x, mx, bhx, rel, trb) @ #j
+   & not(Ex #c. Corrupt(Pa) @ #c) & not(Ex #c. Corrupt(Pb) @ #c)
+   & not(Ex #r. RevealM(a) @ #r) & not(Ex #r. RevealM(b) @ #r)
+   & not(Ex #r. RevealA(a) @ #r) & not(Ex #r. RevealA(b) @ #r)
+   & not(Ex #r. RevealE(a) @ #r) & not(Ex #r. RevealE(b) @ #r)
+   ==> x = a & mx = ma & mb = mb2 & La = Lb & not(ra = rb) & tra = trb"
+
+// Agreement on the persons: the person that the user of the initiator met
+// (or wrote to) owns the peer device, and that device paired with the
+// person of the initiator. Only honest devices are assumed. A dishonest
+// third person is not excluded.
+lemma peer_view_agreement [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dI PA L Y bhR tr Q dR #i #g.
+     CommitI(dI, PA, L, Y, bhR, tr) @ #i
+   & Register(Q, dR, bhR) @ #g
+   & not(Ex #c. Corrupt(PA) @ #c) & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dI) @ #r) & not(Ex #r. RevealM(dR) @ #r)
+   ==> Y = Q & (Ex #j. RunningR(dR, Q, L, PA, tr) @ #j)"
+
+#endif
+
+#ifdef REMOTE
+// ADR-053 row 9: the honest peer signed the confirmation of this transcript,
+// and its first element is the label of the path. Thus a remote pairing and
+// a pairing in person cannot pass as each other.
+lemma path_agreement [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All d P m r L Y pd pm pbh rel tr Q #i #g.
+     Paired(d, P, m, r, L, Y, pd, pm, pbh, rel, tr) @ #i
+   & Register(Q, pd, pbh) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #x. RevealM(pd) @ #x)
+   ==> Ex #j. SignedM(pd, '13', tr) @ #j & #j < #i"
+#endif
+
+end

@@ -2,9 +2,9 @@
 
 # Pairing and key confirmation: candidate registry
 
-This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives an encoding to the in-person pairing of [ARCHITECTURE.md §6](../../docs/ARCHITECTURE.md#6-device-pairing) and to the proofs of [CRYPTOGRAPHY.md §4.5](../../docs/CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose). The crates `pact-trust` and `pact-protocol` implement the encoding and the checks. Only the [trial](../../docs/adr/0038-candidate-decisions-and-trial-path.md#pairing-sequence) runs the sequence, with its own labels, and no release build has it. The Tamarin model of this transcript does not exist yet, and it is a [condition of the freeze](../../docs/ARCHITECTURE.md#172-protocol-attacks). A result of the model can change this page.
+This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives an encoding to the in-person pairing of [ARCHITECTURE.md §6](../../docs/ARCHITECTURE.md#6-device-pairing) and to the proofs of [CRYPTOGRAPHY.md §4.5](../../docs/CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose). The crates `pact-trust` and `pact-protocol` implement the encoding and the checks. Only the [trial](../../docs/adr/0038-candidate-decisions-and-trial-path.md#pairing-sequence) runs the sequence, with its own labels, and no release build has it. The [Tamarin model](../models/README.md) of this transcript is a [condition of the freeze](../../docs/ARCHITECTURE.md#172-protocol-attacks), and some of its properties have no result yet. It found a relay of the QR codes, and the [check of the name](#check-of-the-name) is the answer to it. A result of the model can change this page.
 
-Use the [encoding rules of the signed object](signed-object.md#encoding-rules). The initiator is the device that shows the first QR code. Role 1 is the initiator and role 2 is the responder.
+Use the [encoding rules of the signed object](signed-object.md#encoding-rules). The initiator is the device that shows the first QR code. Role 1 is the initiator and role 2 is the responder. The [remote pairing](remote-pairing.md) uses the offer and the messages of this page with other commitment codes and a different transcript label.
 
 ## Sequence
 
@@ -27,6 +27,14 @@ The carrier in steps 2 and 4 can read the names, members, routes and public keys
 A QR code that arrives as a forwarded image does not satisfy steps 1 and 3. Rust cannot detect this, so the screen text must tell the user to scan the other phone directly.
 
 A device stores the contact as trusted only after it verified steps 5, 6 and 7 of the peer. Before that, the routes are provisional and carry only types 12, 13 and 14. A lost message leaves the state "waiting for completion", and a resend uses the stored bytes.
+
+### Check of the name
+
+Two dishonest people can each show the QR code of an honest person on their own phones. Each honest user then scans a phone directly, but the two honest phones pair with each other under wrong names ([trace](../models/README.md#falsified-peer_view_agreement)).
+
+Thus, before its first signed message, the application MUST show the `device_name` from the offer of the peer and ask the user if this is the name of the person in front of the user. If the user says no, the exchange ends and the device stores no contact. The screen must not show the name as verified. Before the first pairing, the application MUST ask the user for a name that the contacts recognize.
+
+With this check, the [model](../models/README.md#with-the-check-of-the-name) verifies that each user stores the phone of the selected person, if the peer phone belongs to an honest person. The check depends on the names. A name such as `iPhone`, or two people with the same name, defeats it. The name is a claim, so it proves nothing about a dishonest person.
 
 ## Offer
 
