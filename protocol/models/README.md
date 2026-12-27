@@ -102,8 +102,10 @@ The flag `NAMES` adds the rule of the registry: the user confirms that the name 
 | `peer_view_agreement` | in person | verified | 68 | 33 s |
 | `executable_in_person` | in person | verified | 28 | 115 s |
 | `peer_view_agreement` | remote | verified | 150 | 92 s |
+| `executable_in_person` | remote | verified | 28 | 410 s |
+| `executable_remote` | remote | verified | 28 | 405 s |
 
-`peer_view_agreement` shows that the check stops the relay. `executable_in_person` shows that honest devices can still complete the pairing in person. The flag only removes traces, so each verified lemma of the first table that is about all traces stays verified. The properties with no result stay without a result.
+`peer_view_agreement` shows that the check stops the relay. `executable_in_person` and `executable_remote` show that honest devices can still complete both pairings. The flag only removes traces, so each verified lemma of the first table that is about all traces stays verified. The properties with no result stay without a result.
 
 The result depends on the assumption about the names. If the honest device has a generic name, or if two persons have the same name, the relay stays possible.
 
