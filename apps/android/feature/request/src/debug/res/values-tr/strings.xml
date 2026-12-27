@@ -294,7 +294,6 @@
     <string name="radio_timeout">Bluetooth zaman aşımına uğradı. Telefonları yakın tutun ve yeni bir kodla yeniden deneyin.</string>
     <string name="radio_mismatch">Bu kod aktarımla eşleşmiyor. Bir telefon göndermeli, diğeri almalı. Yeni bir Bluetooth kodu kullanın.</string>
     <string name="device_manage">Cihazları ve kurtarmayı yönet</string>
-    <string name="device_hide">Cihaz ve kurtarma araçlarını gizle</string>
     <string name="policy_update">İmzalı güncellemeyi uygula</string>
     <string name="policy_limit">Yalnızca kişi kontrollerine izin ver</string>
     <string name="policy_permit">Eşleşmenin tüm işlemlerine izin ver</string>

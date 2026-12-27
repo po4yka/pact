@@ -150,6 +150,7 @@ private fun InboxRoute(
         LockedDirectory(state, model::unlock, directory, modifier)
         return
     }
+    if (book != null) tools?.notice?.invoke()
     val list = rememberLazyListState()
     NewContactArrival(book, list)
     val kept = if (book == null) null else retainRetainedValuesStoreRegistry()

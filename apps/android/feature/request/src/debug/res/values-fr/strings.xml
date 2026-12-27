@@ -294,7 +294,6 @@
     <string name="radio_timeout">Le délai Bluetooth a expiré. Gardez les téléphones à proximité et réessayez avec un nouveau code.</string>
     <string name="radio_mismatch">Ce code ne correspond pas au transfert. Un téléphone doit envoyer et l’autre recevoir. Utilisez un nouveau code Bluetooth.</string>
     <string name="device_manage">Gérer les appareils et la récupération</string>
-    <string name="device_hide">Masquer les outils d’appareils et de récupération</string>
     <string name="policy_update">Appliquer la mise à jour signée</string>
     <string name="policy_limit">Autoriser uniquement les vérifications de contact</string>
     <string name="policy_permit">Autoriser toutes les actions de l’appairage</string>

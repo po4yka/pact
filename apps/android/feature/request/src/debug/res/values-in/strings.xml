@@ -294,7 +294,6 @@
     <string name="radio_timeout">Waktu Bluetooth habis. Dekatkan ponsel dan coba lagi dengan kode baru.</string>
     <string name="radio_mismatch">Kode ini tidak cocok dengan transfer. Satu ponsel harus mengirim dan yang lain harus menerima. Gunakan kode Bluetooth baru.</string>
     <string name="device_manage">Kelola perangkat dan pemulihan</string>
-    <string name="device_hide">Sembunyikan alat perangkat dan pemulihan</string>
     <string name="policy_update">Terapkan pembaruan bertanda tangan</string>
     <string name="policy_limit">Izinkan hanya pemeriksaan kontak</string>
     <string name="policy_permit">Izinkan semua tindakan yang diizinkan pemasangan</string>

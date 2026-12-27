@@ -294,7 +294,6 @@
     <string name="radio_timeout">บลูทูธหมดเวลา วางโทรศัพท์ให้อยู่ใกล้กันแล้วลองอีกครั้งด้วยรหัสใหม่</string>
     <string name="radio_mismatch">รหัสนี้ไม่ตรงกับการถ่ายโอน โทรศัพท์เครื่องหนึ่งต้องส่งและอีกเครื่องต้องรับ ใช้รหัสบลูทูธใหม่</string>
     <string name="device_manage">จัดการอุปกรณ์และการกู้คืน</string>
-    <string name="device_hide">ซ่อนเครื่องมืออุปกรณ์และการกู้คืน</string>
     <string name="policy_update">ใช้การอัปเดตที่ลงนามแล้ว</string>
     <string name="policy_limit">อนุญาตเฉพาะการตรวจสอบผู้ติดต่อ</string>
     <string name="policy_permit">อนุญาตทุกการดำเนินการที่การจับคู่อนุญาต</string>

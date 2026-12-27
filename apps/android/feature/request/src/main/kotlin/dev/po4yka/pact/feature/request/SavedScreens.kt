@@ -59,13 +59,20 @@ internal fun RevocationDialog(target: RevocationPreview, model: InboxModel) {
 }
 
 @Composable
-internal fun ConfirmAction(label: Int, body: String, target: String? = null, action: () -> Unit) {
+internal fun ConfirmAction(
+    label: Int,
+    body: String,
+    target: String? = null,
+    icon: Int? = null,
+    action: () -> Unit,
+) {
     var showing by remember(body) { mutableStateOf(false) }
     val title = stringResource(label)
     val button =
         if (target == null) Modifier
         else Modifier.sensitiveData().semantics { contentDescription = "$title · $target" }
-    TextButton({ showing = true }, button) { Text(title) }
+    if (icon == null) TextButton({ showing = true }, button) { Text(title) }
+    else DirectoryRow(label, icon, target) { showing = true }
     if (showing)
         AlertDialog(
             onDismissRequest = { showing = false },

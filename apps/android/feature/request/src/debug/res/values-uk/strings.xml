@@ -294,7 +294,6 @@
     <string name="radio_timeout">Час очікування Bluetooth минув. Тримайте телефони поруч і спробуйте ще раз із новим кодом.</string>
     <string name="radio_mismatch">Цей код не відповідає передаванню. Один телефон має надсилати, а інший — отримувати. Використайте новий код Bluetooth.</string>
     <string name="device_manage">Керування пристроями та відновлення</string>
-    <string name="device_hide">Сховати інструменти пристроїв і відновлення</string>
     <string name="policy_update">Застосувати підписане оновлення</string>
     <string name="policy_limit">Дозволити лише перевірки контакту</string>
     <string name="policy_permit">Дозволити всі дії пари</string>

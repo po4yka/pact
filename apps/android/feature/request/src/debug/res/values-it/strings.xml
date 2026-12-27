@@ -294,7 +294,6 @@
     <string name="radio_timeout">Tempo Bluetooth scaduto. Tenete vicini i telefoni e riprovate con un nuovo codice.</string>
     <string name="radio_mismatch">Questo codice non corrisponde al trasferimento. Un telefono deve inviare e l’altro ricevere. Usa un nuovo codice Bluetooth.</string>
     <string name="device_manage">Gestisci dispositivi e recupero</string>
-    <string name="device_hide">Nascondi strumenti per dispositivi e recupero</string>
     <string name="policy_update">Applica aggiornamento firmato</string>
     <string name="policy_limit">Consenti solo controlli del contatto</string>
     <string name="policy_permit">Consenti tutte le azioni permesse dall’abbinamento</string>

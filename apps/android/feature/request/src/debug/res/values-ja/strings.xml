@@ -293,7 +293,6 @@
     <string name="radio_timeout">Bluetoothがタイムアウトしました。端末どうしを近くに置き、新しいコードでもう一度お試しください。</string>
     <string name="radio_mismatch">このコードは転送と一致しません。一方の端末が送信し、もう一方が受信する必要があります。新しいBluetoothコードを使ってください。</string>
     <string name="device_manage">端末と復旧を管理</string>
-    <string name="device_hide">端末と復旧のツールを非表示</string>
     <string name="policy_update">署名付き更新を適用</string>
     <string name="policy_limit">連絡先確認のみを許可</string>
     <string name="policy_permit">ペアリング済みの全操作を許可</string>

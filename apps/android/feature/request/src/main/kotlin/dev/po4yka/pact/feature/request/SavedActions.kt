@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -37,8 +38,8 @@ private fun KeptTools(
 }
 
 @Composable
-private fun DirectoryTools(actions: SavedActions, book: ContactBook) {
-    KeptTools(actions, "tools") { it.receive(book, actions.directory) }
+private fun Tools(actions: SavedActions, book: ContactBook, place: TransferPlace) {
+    KeptTools(actions, place.name) { it.tools(book, place) }
 }
 
 internal fun LazyListScope.savedActions(
@@ -49,8 +50,12 @@ internal fun LazyListScope.savedActions(
     filter: DirectoryFilter,
 ) {
     if (actions.directory) directoryItems(model, book, actions, filter)
-    else contactItems(model, book, state, actions)
-    item { JournalActions(model, book) }
+    else {
+        contactItems(model, book, state, actions)
+        item {
+            Column(Modifier.padding(horizontal = 16.dp)) { JournalActions(model, book) }
+        }
+    }
 }
 
 private fun LazyListScope.directoryItems(
@@ -61,14 +66,41 @@ private fun LazyListScope.directoryItems(
 ) {
     val empty = book.devices.isEmpty()
     if (empty) item { EmptyDirectory(if (actions.canPair) model::startPairing else null) }
-    if (!empty && actions.tools != null) {
-        item { KeptTools(actions, "resume") { it.resume(book, actions.openRequests) } }
+    if (actions.tools != null) {
+        item {
+            Tools(actions, book, TransferPlace.Arrival)
+            if (!empty) KeptTools(actions, "resume") { it.resume(book, actions.openRequests) }
+        }
     }
-    if (actions.canPair && !empty) pairItem(model)
-    if (actions.tools != null) item { DirectoryTools(actions, book) }
-    if (empty) item { PhoneLossGuide(true, Modifier.padding(horizontal = 16.dp)) }
     directoryContacts(model, book, actions, filter)
+    val pair = actions.canPair && !empty
+    if (pair || actions.tools != null) {
+        item(TransferPlace.Remote.name) {
+            ToolCard {
+                if (pair) {
+                    DirectoryRow(
+                        R.string.pairing_start_title,
+                        R.drawable.request_pair,
+                        onClick = model::startPairing,
+                    )
+                }
+                Tools(actions, book, TransferPlace.Remote)
+            }
+        }
+    }
     blockedDevices(model, book)
+    item(TransferPlace.Management.name) {
+        ToolCard {
+            Tools(actions, book, TransferPlace.Management)
+            PhoneLossRow()
+            JournalActions(model, book, rows = true)
+        }
+    }
+}
+
+@Composable
+private fun ToolCard(content: @Composable ColumnScope.() -> Unit) {
+    OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp), content = content)
 }
 
 private fun LazyListScope.contactItems(
@@ -77,7 +109,7 @@ private fun LazyListScope.contactItems(
     state: InboxState,
     actions: SavedActions,
 ) {
-    if (actions.tools != null) item { DirectoryTools(actions, book) }
+    if (actions.tools != null) item { Tools(actions, book, TransferPlace.Requests) }
     if (state.hasContact) {
         item { key(book) { SelectedContactActions(model, book, state) } }
         if (actions.canPair) pairItem(model)
@@ -204,22 +236,26 @@ internal fun historyTitle(count: Int?): String =
     if (count == null) stringResource(R.string.book_history)
     else stringResource(R.string.book_count, count)
 
+/** The two uses of a revocation code. A code can also name a device that is blocked already. */
 @Composable
-private fun JournalActions(model: InboxModel, book: ContactBook) {
+private fun JournalActions(model: InboxModel, book: ContactBook, rows: Boolean = false) {
     val context = LocalContext.current
-    Column(Modifier.padding(horizontal = 16.dp)) {
-        if (book.hasIdentity) {
-            ConfirmAction(
-                R.string.book_export,
-                stringResource(R.string.book_export_body),
-                action = model::exportRevocation,
-            )
-        }
-        if (book.devices.isNotEmpty()) {
-            ConfirmAction(R.string.book_import, stringResource(R.string.book_import_body)) {
-                model.withSelection(book) {
-                    model.previewRevocation(RevocationText.decode(readClipboardText(context)))
-                }
+    if (book.hasIdentity) {
+        ConfirmAction(
+            R.string.book_export,
+            stringResource(R.string.book_export_body),
+            icon = R.drawable.request_prepare.takeIf { rows },
+            action = model::exportRevocation,
+        )
+    }
+    if (book.saved.isNotEmpty()) {
+        ConfirmAction(
+            R.string.book_import,
+            stringResource(R.string.book_import_body),
+            icon = R.drawable.request_check.takeIf { rows },
+        ) {
+            model.withSelection(book) {
+                model.previewRevocation(RevocationText.decode(readClipboardText(context)))
             }
         }
     }

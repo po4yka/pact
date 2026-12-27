@@ -294,7 +294,6 @@
     <string name="radio_timeout">Time-out van Bluetooth. Houd de telefoons dicht bij elkaar en probeer het opnieuw met een nieuwe code.</string>
     <string name="radio_mismatch">Deze code past niet bij de overdracht. De ene telefoon moet versturen en de andere ontvangen. Gebruik een nieuwe Bluetooth-code.</string>
     <string name="device_manage">Apparaten en herstel beheren</string>
-    <string name="device_hide">Apparaat- en herstelopties verbergen</string>
     <string name="policy_update">Ondertekende update toepassen</string>
     <string name="policy_limit">Alleen contactcontroles toestaan</string>
     <string name="policy_permit">Alle handelingen van de koppeling toestaan</string>

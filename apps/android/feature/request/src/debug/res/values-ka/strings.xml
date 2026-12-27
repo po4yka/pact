@@ -294,7 +294,6 @@
     <string name="radio_timeout">Bluetooth-ის დრო ამოიწურა. ტელეფონები ახლოს იქონიეთ და სცადეთ ხელახლა ახალი კოდით.</string>
     <string name="radio_mismatch">ეს კოდი გადაცემას არ ემთხვევა. ერთმა ტელეფონმა უნდა გააგზავნოს, მეორემ კი მიიღოს. გამოიყენეთ ახალი Bluetooth-კოდი.</string>
     <string name="device_manage">მოწყობილობების მართვა და აღდგენა</string>
-    <string name="device_hide">მოწყობილობისა და აღდგენის ხელსაწყოების დამალვა</string>
     <string name="policy_update">ხელმოწერილი განახლების გამოყენება</string>
     <string name="policy_limit">მხოლოდ კონტაქტის შემოწმებების დაშვება</string>
     <string name="policy_permit">ყველა დაწყვილებული მოქმედების დაშვება</string>

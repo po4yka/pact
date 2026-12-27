@@ -291,7 +291,6 @@
     <string name="radio_timeout">蓝牙超时。让两部手机保持靠近，并使用新代码重试。</string>
     <string name="radio_mismatch">此代码与本次传输不匹配。一部手机必须发送，另一部必须接收。使用新的蓝牙代码。</string>
     <string name="device_manage">管理设备和恢复</string>
-    <string name="device_hide">隐藏设备和恢复工具</string>
     <string name="policy_update">应用已签名的更新</string>
     <string name="policy_limit">仅允许联系人核查</string>
     <string name="policy_permit">允许现有配对的全部操作</string>
