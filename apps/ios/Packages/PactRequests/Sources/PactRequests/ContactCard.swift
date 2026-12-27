@@ -80,6 +80,35 @@ struct SymbolRow<Content: View>: View {
     }
 }
 
+/// A row of the directory that opens a screen or starts a task.
+struct DirectoryRow: View {
+    let title: LocalizedStringResource
+    let symbol: String
+    var details: [LocalizedStringResource] = []
+    var count: Int?
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                SymbolRow(symbol: symbol) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title)
+                        ForEach(details.indices, id: \.self) { index in
+                            Text(details[index]).font(.subheadline)
+                        }
+                    }
+                }
+                Spacer()
+                if let count { Text(count, format: .number) }
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+}
+
 /// The status of a contact below its card, with the edges of the card.
 struct ContactStatus<Trust: View>: View {
     let contact: SavedContact

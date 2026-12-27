@@ -297,8 +297,8 @@
     <string name="directory_checks">Jen ověřování kontaktu</string>
     <string name="directory_paused">Žádosti pozastavené</string>
     <string name="directory_query">Jméno nebo otisk</string>
-    <string name="directory_search">Hledat a filtrovat</string>
-    <string name="directory_applied">Vybráno: %1$s</string>
+    <string name="directory_access">Přístup</string>
+    <string name="directory_all">Všechny kontakty</string>
     <string name="directory_empty">Žádné odpovídající kontakty.</string>
     <string name="directory_reset">Vymazat hledání a filtry</string>
     <string name="directory_details">Podrobnosti a historie kontaktu</string>

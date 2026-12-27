@@ -10,26 +10,35 @@
         let snapshot: JournalSnapshot
         let open: () -> Void
 
-        var body: some View {
-            Section {
-                Button(action: open) { label }
-            } footer: {
-                Text(requestsText("Contact checks only until you meet in person."))
-                    .foregroundStyle(Color(uiColor: .label))
-            }
+        static let invitation = "directory.invitation"
+
+        private var stage: LocalizedStringResource? {
+            model.invitation == nil && !snapshot.remoteStage.isEmpty
+                ? RemoteStep(snapshot.remoteStage).title : nil
         }
 
-        @ViewBuilder private var label: some View {
-            if model.invitation != nil {
-                Text(requestsText("Review received file"))
-            } else if !snapshot.remoteStage.isEmpty {
-                VStack(alignment: .leading) {
-                    Text(requestsText("Continue exchange"))
-                    Text(RemoteStep(snapshot.remoteStage).title).font(.caption)
+        var body: some View {
+            let title =
+                if model.invitation != nil {
+                    requestsText("Review received file")
+                } else if stage != nil {
+                    requestsText("Continue exchange")
+                } else {
+                    requestsText("Add a contact remotely")
                 }
-            } else {
-                Text(requestsText("Add a contact remotely"))
-            }
+            let details =
+                [stage, requestsText("Contact checks only until you meet in person.")]
+                .compactMap(\.self)
+            DirectoryRow(
+                title: title,
+                symbol: model.invitation == nil ? "person.badge.plus" : "doc",
+                details: details,
+                action: open
+            )
+            .accessibilityLabel(Text(title))
+            .accessibilityValue(
+                Text(verbatim: details.map { String(localized: $0) }.joined(separator: " "))
+            )
         }
     }
 #endif

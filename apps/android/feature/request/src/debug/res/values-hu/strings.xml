@@ -136,6 +136,7 @@
     <string name="intro_last">Névjegy hozzáadva. Ezt az utolsó fájlt küldje az összekapcsolt telefonra, hogy befejezze az ellenőrzést.</string>
     <string name="intro_done">A névjegy a közvetlen kulcsmegerősítés után hozzáadva.</string>
     <string name="rotation_title">Fogadókulcs cseréje</string>
+    <string name="rotation_resume">Kulcscsere folytatása</string>
     <string name="rotation_start">Kulcsajánlat létrehozása</string>
     <string name="rotation_open">Kulcscserefájl megnyitása</string>
     <string name="rotation_start_note">Aláírja a kulcsajánlatot ennek a névjegynek? A minden névjegyet érintő csere ugyanazt az új kulcsverziót használja. A befejezéshez küldje el a bizonyítékot. Mielőtt újrakezdi, ellenőrizze, hogy a korábbi bizonyítékok megérkeztek-e.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Ezt a lépést nem sikerült ellenőrizni. Ellenőrizze a fájlt, a lépést és a kiválasztott névjegyet. Ha a másik személy kódja nem felel meg az ellenőrzésen, álljon meg, és keresse meg őt más úton.</string>
     <string name="remote_short">Távoli névjegy</string>
     <string name="remote_resume">Csere folytatása</string>
+    <string name="remote_resume_pairing">Távoli párosítás folytatása</string>
     <string name="remote_plan">Válasszon két külön csatornát, vagy kérjen meg egy közös ismerőst. A Pact nem tudja ellenőrizni a csevegést és a kézbesítést.</string>
     <string name="remote_files">Privát csevegés a fájlokhoz</string>
     <string name="remote_checks">Korábban ellenőrzött csevegés a kódokhoz</string>

@@ -135,6 +135,7 @@
     <string name="intro_last">연락처를 추가했어요. 이 마지막 파일을 연동한 휴대전화로 보내 확인을 마치세요.</string>
     <string name="intro_done">기기 간 키 확인 후 연락처를 추가했어요.</string>
     <string name="rotation_title">수신 키 변경</string>
+    <string name="rotation_resume">키 변경 이어서 하기</string>
     <string name="rotation_start">키 제안 만들기</string>
     <string name="rotation_open">키 변경 파일 열기</string>
     <string name="rotation_start_note">이 연락처에 대한 키 제안에 서명할까요? 모든 연락처의 변경에는 같은 새 키 버전이 사용돼요. 마치려면 증명을 보내세요. 다시 시작하기 전에 이전 증명이 도착했는지 확인하세요.</string>
@@ -185,6 +186,7 @@
     <string name="remote_failed">이 단계를 확인할 수 없어요. 파일, 단계, 선택한 연락처를 확인하세요. 상대방의 코드가 확인을 통과하지 못하면 중단하고 별도 경로로 그 사람에게 연락하세요.</string>
     <string name="remote_short">원격 연락처</string>
     <string name="remote_resume">교환 계속</string>
+    <string name="remote_resume_pairing">원격 페어링 이어서 하기</string>
     <string name="remote_plan">서로 다른 채널 두 개를 선택하거나 서로 아는 연락처에게 요청하세요. Pact는 채팅이나 전달을 확인할 수 없어요.</string>
     <string name="remote_files">파일용 비공개 채팅</string>
     <string name="remote_checks">코드용으로 이전에 확인해 둔 채팅</string>

@@ -17,6 +17,14 @@ Run the script from the repository root before you open the project. Both comman
 
 After a trial, rebuild the framework without `--trial` before a release build. Keep the two phones on the same trial version. An older build can reject an updated journal or archive.
 
+A Debug build has the icon `AppIconDebug`. A Release build has `AppIcon`. For a beta or a release candidate, add `PACT_ICON_VARIANT=Beta` or `PACT_ICON_VARIANT=RC`:
+
+```bash
+xcodebuild archive -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'generic/platform=iOS' -archivePath apps/ios/build/Pact-RC.xcarchive PACT_ICON_VARIANT=RC
+```
+
+Do not submit an archive with a beta or RC icon to the App Store. The icon is part of the binary, so make a new archive without `PACT_ICON_VARIANT`.
+
 ## Open the app
 
 Pact checks the local store without an authentication prompt. An empty store starts the welcome guide. Select **Go to vault** to continue to setup. An existing vault opens the entry screen. If the check fails, select **Check again**. Pact offers **Create vault** only for an empty store. If iOS kept the keys of a deleted vault, Pact shows **Vault unavailable**. Select **Delete old keys** and confirm. Then you can create a new vault. You cannot recover the earlier vault.
@@ -106,6 +114,7 @@ Build the trial framework again before you return to the trial tests.
 - Add a test to `ui-test-variants.json` only if the rule above is true. The separate job makes the other test jobs shorter. CI stops a test job after 120 minutes. `compare` fails when the variants mode did not pass each test of the file, ran another test, or when another mode also ran a test of the file.
 - When a test job fails, CI keeps its result bundles and the crash reports of the application (`crash-reports.sh`) for 3 days in the artifact `ios-failed-results-<job>-<attempt>`.
 - `format.sh --check` (the default) fails when a source is not formatted. `format.sh --write` formats the sources. The generated UniFFI file is not formatted.
+- `build-icons.sh` draws the debug, beta and RC icons from `Pact/AppIcon.icon` with [blueprint](https://github.com/Mustafa-s-projects/blueprint). It needs blueprint 1.5.0: `brew install mustafanatur/tap/blueprint`. Run it after each change of the artwork, and commit the result. The build does not run it. The script puts the groups of the mark into one group, because Xcode accepts at most four groups and the mark, the badge and the paper have five. It draws the icons in sequence, because parallel runs of blueprint can fill a layer with white and report no error.
 - `lint.sh` runs SwiftLint 0.65.1 with the command plugin of the package `Tools/`. `analyze.sh` runs the analyzer rules of SwiftLint on the compiler log of a clean build for the simulator.
 - `check-enhanced-security.sh` runs `tools/check_enhanced_security.py` (the entitlements and the build settings of Debug and Release: enforced memory tagging, no soft mode). Then it builds Release for a generic iOS device without signing, to show that the application links with the Rust XCFramework, and it checks that the executable has only the arm64 slice.
 - `voiceover.sh` runs the VoiceOver UI tests (see "Tests").
@@ -156,7 +165,7 @@ On the send screen, share a `.pact` attachment or save it in Files. The same opt
 
 For a request or answer, select **Show QR codes** on the send screen. On the other phone, select the sending device in **Requests**. Use **Scan the reply QR code** for an outstanding request or **Scan the request QR code** for a new request. Keep the camera on the animation until the scan finishes. Use **Restart scan** to clear partial data. Verify the displayed terms or result. A scan cannot approve a request.
 
-For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
+For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. In **Contacts**, it is under **Receive a request or an answer**. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
 
 ### Deferred requests and device changes in trial builds
 
@@ -213,3 +222,9 @@ Review the recipient and all terms before you sign. On the other phone, check th
 The normal build uses no iCloud entitlement. To build the [optional trial](../../docs/adr/0044-request-alerts.md), use the trial XCFramework and a development profile for `dev.po4yka.pact` with push notifications and the CloudKit container `iCloud.dev.po4yka.pact`. The development public database needs a `PactAlert` record type with one queryable string field named `tag`. Allow authenticated creation, public read and deletion by the creator. Do not provision a production database for this trial.
 
 From `apps/ios`, build the app for a provisioned device with `xcodebuild -project Pact.xcodeproj -scheme Pact -configuration Debug -destination 'generic/platform=iOS' CODE_SIGN_ENTITLEMENTS=Trial-Cloud.entitlements build`. In the unlocked directory, open **Notifications** → **iCloud alerts between iPhones**. Follow the instructions on both devices. To stop, turn off each enabled direction on both phones. Keep the original iCloud account available until removal succeeds.
+
+### Optional caller advice trial
+
+The [Trust Insights research note](../../docs/research/2026-12-26-trust-insights.md) gives the limits of this trial. It needs the trial XCFramework, a provisioned iPhone and a team in the Apple Developer Program. From `apps/ios`, run `xcodebuild -project Pact.xcodeproj -scheme Pact -configuration Debug -destination 'generic/platform=iOS' CODE_SIGN_ENTITLEMENTS="$PWD/Trial-Insights.entitlements" build`. The path must be absolute: a command-line setting applies to the package targets too, and they do not find a relative path. On the iPhone, open **Settings** → **Privacy & Security** → **Impersonation Risk Detection** and turn on **Share with App Developers**. Then open the requests of Pact and answer the system question.
+
+Pact asks for a level only when you review a payment claim that you can approve. For `medium` or `high`, the review and the confirmation show advice. Approval and decline work as before. A development build gets sandbox answers. The simulator gets no answer. This build has no iCloud alerts, because the two trials use different entitlement files.

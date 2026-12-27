@@ -144,6 +144,7 @@
                 let text = strings.first
                 Task { @MainActor in nothingPasted = !directory.receive(text: text) }
             }
+            .systemAccent()
             .accessibilityIdentifier("directory.paste")
             Text(requestsText("Paste from a message"))
             if nothingPasted {

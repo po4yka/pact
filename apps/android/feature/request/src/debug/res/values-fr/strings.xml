@@ -136,6 +136,7 @@
     <string name="intro_last">Contact ajouté. Envoyez ce dernier fichier au téléphone lié pour terminer sa vérification.</string>
     <string name="intro_done">Contact ajouté après confirmation directe des clés.</string>
     <string name="rotation_title">Changer la clé de réception</string>
+    <string name="rotation_resume">Reprendre le changement de clé</string>
     <string name="rotation_start">Créer une offre de clé</string>
     <string name="rotation_open">Ouvrir un fichier de changement de clé</string>
     <string name="rotation_start_note">Signer l’offre de clé pour ce contact ? Un changement pour tous les contacts utilise la même nouvelle version de clé. Envoyez la preuve pour terminer. Vérifiez que toute preuve antérieure est bien arrivée avant de recommencer.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Impossible de vérifier cette étape. Vérifiez le fichier, l’étape et le contact sélectionné. Si le code de l’autre personne ne passe pas la vérification, arrêtez-vous et contactez-la par un moyen indépendant.</string>
     <string name="remote_short">Contact à distance</string>
     <string name="remote_resume">Continuer l’échange</string>
+    <string name="remote_resume_pairing">Reprendre l’appairage à distance</string>
     <string name="remote_plan">Choisissez deux canaux différents ou demandez à un contact commun. Pact ne peut pas vérifier la discussion ni la remise.</string>
     <string name="remote_files">Discussion privée pour les fichiers</string>
     <string name="remote_checks">Discussion déjà vérifiée pour les codes</string>

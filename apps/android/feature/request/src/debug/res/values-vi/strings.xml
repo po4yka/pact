@@ -135,6 +135,7 @@
     <string name="intro_last">Đã thêm liên hệ. Gửi tệp cuối này đến điện thoại đã liên kết để hoàn tất việc kiểm tra.</string>
     <string name="intro_done">Đã thêm liên hệ sau khi hai thiết bị xác nhận khóa với nhau.</string>
     <string name="rotation_title">Đổi khóa nhận</string>
+    <string name="rotation_resume">Tiếp tục đổi khóa</string>
     <string name="rotation_start">Tạo đề nghị khóa</string>
     <string name="rotation_open">Mở tệp đổi khóa</string>
     <string name="rotation_start_note">Ký đề nghị khóa cho liên hệ này? Đổi khóa cho mọi liên hệ sẽ dùng cùng một phiên bản khóa mới. Gửi bằng chứng để hoàn tất. Trước khi bắt đầu lại, kiểm tra rằng mọi bằng chứng trước đó đã đến.</string>
@@ -185,6 +186,7 @@
     <string name="remote_failed">Không xác minh được bước này. Kiểm tra tệp, bước và liên hệ đã chọn. Nếu mã từ người kia không vượt qua bước kiểm tra, hãy dừng lại và liên lạc với người đó bằng cách độc lập.</string>
     <string name="remote_short">Liên hệ từ xa</string>
     <string name="remote_resume">Tiếp tục trao đổi</string>
+    <string name="remote_resume_pairing">Tiếp tục ghép đôi từ xa</string>
     <string name="remote_plan">Chọn hai kênh khác nhau hoặc nhờ một liên hệ chung. Pact không thể xác minh cuộc trò chuyện hay việc gửi đến.</string>
     <string name="remote_files">Cuộc trò chuyện riêng để gửi tệp</string>
     <string name="remote_checks">Cuộc trò chuyện đã xác minh trước đó để gửi mã</string>

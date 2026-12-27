@@ -13,6 +13,12 @@
         case contact(Data)
     }
 
+    struct Arrival: Equatable {
+        var file: Data?
+        var invalid = false
+        var second = false
+    }
+
     extension SavedInbox {
         /// The saved contact that the route names. Only the core can verify that this contact sent
         /// the capsule.
@@ -54,10 +60,23 @@
             )
         }
 
+        /// What the list shows at its top: a file, a message, or the reason why a file did not open.
+        var arrival: Arrival? {
+            let arrival = Arrival(
+                file: pending?.packet ?? invitation,
+                invalid: invalidFile,
+                second: fileWaiting
+            )
+            return arrival == Arrival() ? nil : arrival
+        }
+
         /// The row that the user must see while a file or a message waits. A change of the value
         /// scrolls the list.
         var waitingRow: String? {
-            guard let pending else { return nil }
+            guard let pending else {
+                if invitation == nil { return nil }
+                return fileWaiting ? FileWaitingNote.row : RemoteEntry.invitation
+            }
             if fileWaiting { return FileWaitingNote.row }
             if pending.revocation { return FileActions.revocation }
             if senderNotice != nil { return SenderRows.notice }

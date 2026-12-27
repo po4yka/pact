@@ -32,9 +32,7 @@ public struct SavedRequestsHost: View {
                 RequestsHost(model: inbox, onEndSession: nil, scanner: scanner, directory: model)
                     .id(ObjectIdentifier(inbox))
             } else {
-                NavigationStack {
-                    DirectoryScreen(model: model, showRequests: showRequests)
-                }
+                DirectoryScreen(model: model, showRequests: showRequests)
             }
         }
         #if DEBUG
@@ -71,12 +69,68 @@ private struct DirectoryScreen: View {
         @State private var circle = false
         @State private var devices = false
         @State private var route: DirectoryRoute?
+        @State private var tasks = false
+        @State private var details: Data?
         @State private var remote: RemoteEditor?
         @State private var archive = false
         @State private var search = DirectorySearch()
     #endif
 
+    /// The sheets and the refresh are outside the stack, because a pushed screen covers its root.
     var body: some View {
+        NavigationStack { root }
+            .task(id: model.needsRefresh && model.canSwitch) {
+                guard !Task.isCancelled else { return }
+                await model.refreshDirectory()
+            }
+            .sheet(item: $revoking) { contact in
+                if model.snapshot != nil {
+                    RevokeContactSheet(contact: contact) {
+                        guard model.canSwitch else { return }
+                        Task { await model.update(.revoke(contact.id)) }
+                    }
+                }
+            }
+            .sheet(item: $enlarged) { open in
+                if model.snapshot != nil { FingerprintSheet(open: open) { enlarged = nil } }
+            }
+            #if DEBUG
+                .sheet(isPresented: $archive) {
+                    if model.snapshot != nil {
+                        ArchivePanel(model: model, showRequests: showRequests)
+                    }
+                }
+                .sheet(isPresented: $circle) {
+                    if model.snapshot != nil { CirclePanel(model: model) }
+                }
+                .sheet(
+                    item: $remote,
+                    onDismiss: {
+                        if model.snapshot != nil { Task { await model.update(.list) } }
+                    }
+                ) { editor in
+                    if model.snapshot != nil {
+                        RemotePanel(editor: editor, model: model) {
+                            if remote === editor { remote = nil }
+                        }
+                    }
+                }
+                .sheet(isPresented: $devices) {
+                    if model.snapshot != nil { DevicePanel(model: model) }
+                }
+            #endif
+            .onChange(of: model.snapshot == nil) { _, locked in
+                guard locked else { return }
+                #if DEBUG
+                    remote = nil; devices = false; archive = false; circle = false
+                    tasks = false; details = nil
+                #endif
+                revoking = nil; confirmCreate = false; history = false; lookup = nil
+                notifications = false; enlarged = nil
+            }
+    }
+
+    private var root: some View {
         Group {
             if model.snapshot == nil {
                 LockedDirectory(model: model) {
@@ -92,40 +146,39 @@ private struct DirectoryScreen: View {
             Text(showRequests == nil ? requestsText("Requests") : requestsText("Contacts"))
         )
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { LockJournal(model: model) }
+        .toolbar {
+            OpenHistory(model: model) {
+                lookup = nil; history = true
+            }
+            LockJournal(model: model)
+        }
         .disabled(!model.canSwitch)
         .navigationDestination(isPresented: $history) {
             RequestHistory(model: model, lookup: lookup)
         }
         #if DEBUG
             .navigationDestination(isPresented: $notifications) {
-                List {
-                    if model.snapshot != nil {
-                        RequestNotificationSettings()
-                        PendingBadgeSetting(model: model)
-                        CloudAlertsButton(model: model)
-                    }
-                }
-                .navigationTitle(Text(requestsText("Notifications")))
-                .toolbar { LockJournal(model: model) }
-                .disabled(!model.canSwitch)
+                NotificationsScreen(model: model)
+            }
+            .navigationDestination(isPresented: $tasks) {
+                RecoveryTasks(
+                    model: model,
+                    showRequests: showRequests,
+                    openRemote: openRemote,
+                    openDevices: { devices = true },
+                    close: { tasks = false }
+                )
+            }
+            .navigationDestination(item: $details) { id in
+                ContactDetails(
+                    model: model,
+                    id: id,
+                    enlarge: { enlarged = OpenFingerprint($0) },
+                    revoke: { revoking = $0 },
+                    close: { details = nil }
+                )
             }
         #endif
-        .task(id: model.needsRefresh && model.canSwitch) {
-            guard !Task.isCancelled else { return }
-            await model.refreshDirectory()
-        }
-        .sheet(item: $revoking) { contact in
-            if model.snapshot != nil {
-                RevokeContactSheet(contact: contact) {
-                    guard model.canSwitch else { return }
-                    Task { await model.update(.revoke(contact.id)) }
-                }
-            }
-        }
-        .sheet(item: $enlarged) { open in
-            if model.snapshot != nil { FingerprintSheet(open: open) { enlarged = nil } }
-        }
         .confirmationDialog(
             Text(requestsText("Create a signed revocation for this device?")),
             isPresented: $confirmCreate
@@ -146,37 +199,7 @@ private struct DirectoryScreen: View {
             .modifier(WaitingRowScroll(directory: model))
             .modifier(DirectoryRoutes(model: model, route: $route))
             .onChange(of: model.pairing == nil) { search = DirectorySearch() }
-            .sheet(isPresented: $archive) {
-                if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
-            }
-            .sheet(isPresented: $circle) {
-                if model.snapshot != nil { CirclePanel(model: model) }
-            }
-            .sheet(
-                item: $remote,
-                onDismiss: {
-                    if model.snapshot != nil { Task { await model.update(.list) } }
-                }
-            ) { editor in
-                if model.snapshot != nil {
-                    RemotePanel(editor: editor, model: model) {
-                        if remote === editor { remote = nil }
-                    }
-                }
-            }
-            .sheet(isPresented: $devices) {
-                if model.snapshot != nil { DevicePanel(model: model) }
-            }
         #endif
-        .onChange(of: model.snapshot == nil) { _, locked in
-            #if DEBUG
-                if locked { remote = nil; devices = false; archive = false; circle = false }
-            #endif
-            if locked {
-                revoking = nil; confirmCreate = false; history = false; lookup = nil;
-                notifications = false; enlarged = nil
-            }
-        }
     }
 
     private func pair() {
@@ -191,48 +214,32 @@ private struct DirectoryScreen: View {
             } else if let snapshot = model.snapshot {
                 if let failure = model.failure { DirectoryFailure(text: failure) }
                 #if DEBUG
-                    if model.pending != nil || model.readingFile || model.invalidFile {
+                    if model.pending != nil || model.readingFile || model.invalidFile
+                        || model.fileWaiting
+                    {
                         FileActions(directory: model)
                     }
                 #endif
-                if snapshot.contacts.isEmpty { EmptyDirectory(pair: pair) }
-                contactActions(snapshot)
                 #if DEBUG
-                    RemoteEntry(model: model, snapshot: snapshot, open: openRemote)
+                    if model.invitation != nil {
+                        Section { remoteEntry(snapshot).id(RemoteEntry.invitation) }
+                    }
+                    RecoveryCenter(model: model, snapshot: snapshot) { tasks = true }
                 #endif
-                if snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
+                if snapshot.contacts.isEmpty { EmptyDirectory(pair: pair) }
                 #if DEBUG
-                    savedContacts(snapshot)
+                    FilteredContacts(model: model, snapshot: snapshot, search: $search) {
+                        contactSection($0, in: snapshot)
+                    }
                 #else
                     ForEach(snapshot.contacts) { contact in contactSection(contact, in: snapshot) }
                 #endif
+                contactActions(snapshot)
                 #if DEBUG
-                    if model.pending == nil && !model.readingFile && !model.invalidFile {
-                        FileActions(directory: model)
-                    }
                     directoryActions(snapshot)
                 #endif
+                Section { PhoneLossGuide(trial: true) }
                 lostDevice(snapshot)
-            }
-        }
-    }
-
-    private func contactActions(_ snapshot: JournalSnapshot) -> some View {
-        Section {
-            Button {
-                lookup = nil
-                history = true
-            } label: {
-                Label {
-                    Text(requestsText("History"))
-                } icon: {
-                    Image(systemName: "clock.arrow.circlepath")
-                }
-                .badge(snapshot.records.count)
-            }
-            .accessibilityIdentifier("directory.history")
-            if !snapshot.contacts.isEmpty {
-                Button(requestsText("Pair with a contact"), action: pair)
             }
         }
     }
@@ -310,9 +317,12 @@ private struct DirectoryScreen: View {
         Section {
             requestAction(contact, in: snapshot)
             #if DEBUG
-                ContactDetails(contact: contact, model: model, snapshot: snapshot) {
-                    revoking = contact
-                }
+                DirectoryRow(
+                    title: requestsText("Contact details and history"),
+                    symbol: "info.circle"
+                ) { details = contact.id }
+                .accessibilityValue(Text(verbatim: contact.localAlias ?? contact.name))
+                .accessibilityIdentifier("directory.details")
             #else
                 DisclosureGroup {
                     Button(requestsText("Block this device"), role: .destructive) {
@@ -327,6 +337,35 @@ private struct DirectoryScreen: View {
 }
 
 extension DirectoryScreen {
+    private func contactActions(_ snapshot: JournalSnapshot) -> some View {
+        Section {
+            if !snapshot.contacts.isEmpty {
+                DirectoryRow(
+                    title: requestsText("Pair with a contact"),
+                    symbol: "qrcode",
+                    action: pair
+                )
+            }
+            #if DEBUG
+                if model.invitation == nil { remoteEntry(snapshot) }
+                DirectoryRow(
+                    title: requestsText("Receive a request or an answer"),
+                    symbol: "square.and.arrow.down"
+                ) { route = .receive }
+                .accessibilityIdentifier("directory.receive")
+                let blocked = snapshot.devices.count(where: \.blocked)
+                if blocked > 0 {
+                    DirectoryRow(
+                        title: requestsText("Blocked devices"),
+                        symbol: "nosign",
+                        count: blocked
+                    ) { route = .blocked }
+                    .accessibilityIdentifier("directory.blocked")
+                }
+            #endif
+        }
+    }
+
     private func lostDevice(_ snapshot: JournalSnapshot) -> some View {
         Section {
             if let data = snapshot.revocation {
@@ -341,7 +380,6 @@ extension DirectoryScreen {
                 Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
             }
             #if DEBUG
-                if !snapshot.contacts.isEmpty { PhoneLossGuide(trial: true) }
                 if let scanner { EmergencyRecovery(scanner: scanner) }
             #endif
             if model.invalidEvent {
@@ -362,29 +400,8 @@ extension DirectoryScreen {
             if remote == nil { remote = RemoteEditor() }
         }
 
-        @ViewBuilder private func savedContacts(_ snapshot: JournalSnapshot) -> some View {
-            RecoveryCenter(
-                model: model,
-                snapshot: snapshot,
-                showRequests: showRequests,
-                openRemote: openRemote,
-                openDevices: { devices = true },
-                openRoute: { route = $0 }
-            )
-            FilteredContacts(model: model, snapshot: snapshot, search: $search) { contact in
-                contactSection(contact, in: snapshot)
-            }
-            let blocked = snapshot.devices.count(where: \.blocked)
-            if blocked > 0 {
-                Section {
-                    DirectoryRow(
-                        title: requestsText("Blocked devices"),
-                        symbol: "nosign",
-                        count: blocked
-                    ) { route = .blocked }
-                    .accessibilityIdentifier("directory.blocked")
-                }
-            }
+        private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
+            RemoteEntry(model: model, snapshot: snapshot, open: openRemote)
         }
 
         @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {

@@ -21,11 +21,16 @@ import dev.po4yka.pact.core.ffi.RecoveryTask
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
-internal fun RecoveryActions(model: InboxModel, book: ContactBook) {
+internal fun RecoveryActions(
+    model: InboxModel,
+    book: ContactBook,
+    opened: (() -> Unit)? = null,
+    row: @Composable (Int, () -> Unit) -> Unit = { label, open -> TransferButton(label, open) },
+) {
     val journal = model.persistent as? RecoveryJournal ?: return
     val operation = retain(model, book) { DirectoryOperation(model, book) }
     var tasks by retain(book) { mutableStateOf<ImmutableList<RecoveryTask>?>(null) }
-    TransferButton(R.string.remote_resume) {
+    row(R.string.remote_resume) {
         operation.run(R.string.pending_failure) { tasks = journal.recoveryTasks(book.devices) }
     }
     tasks?.let { list ->
@@ -38,7 +43,7 @@ internal fun RecoveryActions(model: InboxModel, book: ContactBook) {
             list.forEach { task ->
                 key(task) {
                     HorizontalDivider()
-                    RecoveryItem(model, book, operation, task)
+                    RecoveryItem(model, book, operation, task, opened)
                 }
             }
         }
@@ -63,6 +68,7 @@ private fun RecoveryItem(
     book: ContactBook,
     operation: DirectoryOperation,
     task: RecoveryTask,
+    opened: (() -> Unit)?,
 ) {
     val contact = task.contact
     if (contact != null) Text(contact.label, Modifier.sensitiveData())
@@ -77,14 +83,14 @@ private fun RecoveryItem(
             if (task.action == RecoveryAction.Introduction)
                 IntroductionActions(book, devices, operation) { output = it }
             else if (contact != null)
-                RotationActions(book, devices, operation, contact) { output = it }
+                RotationActions(book, devices, operation, contact, output = { output = it })
             output?.let { document ->
                 DeliverDeviceDocument(document, operation) { output = null }
             }
         }
         contact != null ->
             TransferButton(R.string.pending_open) {
-                model.withSelection(book) { model.select(contact) }
+                model.withSelection(book) { model.select(contact, opened) }
             }
     }
 }

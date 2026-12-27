@@ -25,6 +25,7 @@ path = [
   "**/*.png",
   "**/*.xcstrings",
   "apps/ios/.swift-format",
+  "apps/ios/Pact/*.icon/Assets/*.svg",
   "apps/ios/Pact.xcodeproj/project.pbxproj",
   "apps/ios/Pact.xcodeproj/xcshareddata/xcschemes/*.xcscheme",
   "apps/ios/PactPackages.xcworkspace/contents.xcworkspacedata",

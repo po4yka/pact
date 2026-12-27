@@ -61,6 +61,27 @@ class MobileDiscTest(unittest.TestCase):
             for layer in group["layers"]:
                 self.assertEqual(tint(layer), black if layer["image-name"].endswith("Ink.png") else white)
 
+    def test_each_build_icon_shows_the_same_outlines(self) -> None:
+        project = (IOS / "Pact.xcodeproj/project.pbxproj").read_text()
+        self.assertEqual(
+            re.findall("ASSETCATALOG_COMPILER_APPICON_NAME = (.+);", project),
+            ["AppIconDebug", '"AppIcon$(PACT_ICON_VARIANT)"'],
+        )
+        marks = set()
+        for variant in ("Debug", "Beta", "RC"):
+            icon = IOS / f"Pact/AppIcon{variant}.icon"
+            groups = json.loads((icon / "icon.json").read_text())["groups"]
+            self.assertLessEqual(len(groups), 4, "Xcode accepts at most four groups")
+            for layer in (layer for group in groups for layer in group["layers"]):
+                self.assertTrue((icon / "Assets" / layer["image-name"]).is_file())
+            marks.add(
+                tuple(
+                    (icon / "Assets" / f"{name}.svg").read_bytes()
+                    for name in ("North", "South", "North Ink", "South Ink")
+                )
+            )
+        self.assertEqual(len(marks), 1)
+
     def check_rgba(self, path: Path, size: int) -> None:
         header = path.read_bytes()[:26]
         self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")

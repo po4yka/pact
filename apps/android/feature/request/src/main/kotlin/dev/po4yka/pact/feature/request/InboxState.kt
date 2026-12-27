@@ -133,7 +133,8 @@ sealed interface RequestRoute {
  * The actions of the inbox. [paste] gets the text of the primary clip, or null. [endSession] ends
  * the trial session of the process. It is null in a build that has no such action (ADR-038). [pair]
  * opens the pairing flow. It is null in a build that has no QR scanner, and then the inbox without
- * a contact shows no pairing action.
+ * a contact shows no pairing action. [history] opens the request history from the bar of the
+ * directory.
  */
 @Immutable
 data class InboxActions(
@@ -144,6 +145,7 @@ data class InboxActions(
     val paste: (String?) -> Unit,
     val endSession: (() -> Unit)? = null,
     val pair: (() -> Unit)? = null,
+    val history: (() -> Unit)? = null,
 )
 
 internal class SavedActions(

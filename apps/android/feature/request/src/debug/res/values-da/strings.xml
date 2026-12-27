@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakten er tilføjet. Send denne sidste fil til den tilknyttede telefon, så tjekket der bliver afsluttet.</string>
     <string name="intro_done">Kontakten er tilføjet efter direkte nøglebekræftelse.</string>
     <string name="rotation_title">Skift modtagernøgle</string>
+    <string name="rotation_resume">Genoptag nøgleskiftet</string>
     <string name="rotation_start">Opret et nøgletilbud</string>
     <string name="rotation_open">Åbn en fil til nøgleskift</string>
     <string name="rotation_start_note">Vil du signere nøgletilbuddet til denne kontakt? Et skift for alle kontakter bruger den samme nye nøgleversion. Send beviset for at afslutte. Tjek, at et eventuelt tidligere bevis er nået frem, før du starter igen.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Dette trin kan ikke verificeres. Tjek filen, trinnet og den valgte kontakt. Består koden fra den anden person ikke kontrollen, så stop, og kontakt personen uafhængigt.</string>
     <string name="remote_short">Kontakt på afstand</string>
     <string name="remote_resume">Fortsæt udvekslingen</string>
+    <string name="remote_resume_pairing">Genoptag parring på afstand</string>
     <string name="remote_plan">Vælg to forskellige kanaler, eller spørg en fælles kontakt. Pact kan ikke verificere chatten eller leveringen.</string>
     <string name="remote_files">Privat chat til filer</string>
     <string name="remote_checks">Tidligere verificeret chat til koder</string>

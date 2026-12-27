@@ -136,6 +136,7 @@
     <string name="intro_last">Contact adăugat. Trimite acest ultim fișier pe telefonul legat pentru a-i încheia verificarea.</string>
     <string name="intro_done">Contact adăugat după confirmarea directă a cheilor.</string>
     <string name="rotation_title">Schimbă cheia de primire</string>
+    <string name="rotation_resume">Reia schimbarea cheii</string>
     <string name="rotation_start">Creează o ofertă de cheie</string>
     <string name="rotation_open">Deschide un fișier de schimbare a cheii</string>
     <string name="rotation_start_note">Semnezi oferta de cheie pentru acest contact? O schimbare pentru toate contactele folosește aceeași versiune nouă a cheii. Trimite dovada pentru a termina. Înainte de a o lua de la început, verifică dacă dovezile anterioare au ajuns.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Acest pas nu poate fi verificat. Verifică fișierul, pasul și contactul selectat. Dacă codul celeilalte persoane nu trece verificarea, oprește-te și contacteaz-o în mod independent.</string>
     <string name="remote_short">Contact la distanță</string>
     <string name="remote_resume">Continuă schimbul</string>
+    <string name="remote_resume_pairing">Reia asocierea la distanță</string>
     <string name="remote_plan">Alege două canale diferite sau apelează la un contact comun. Pact nu poate verifica conversația și nici livrarea.</string>
     <string name="remote_files">Conversație privată pentru fișiere</string>
     <string name="remote_checks">Conversație verificată anterior pentru coduri</string>

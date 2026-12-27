@@ -136,6 +136,7 @@
     <string name="intro_last">Контакт добавлен. Передайте последний файл связанному телефону для завершения проверки.</string>
     <string name="intro_done">Контакт добавлен после прямого подтверждения ключей.</string>
     <string name="rotation_title">Сменить ключ получения</string>
+    <string name="rotation_resume">Продолжить смену ключа</string>
     <string name="rotation_start">Создать предложение о смене ключа</string>
     <string name="rotation_open">Открыть файл смены ключа</string>
     <string name="rotation_start_note">Подписать предложение ключа для этого контакта? При общей смене все контакты получают одну новую версию ключа. Для завершения отправьте доказательство. Перед повторной сменой проверьте доставку прежнего доказательства.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Не удалось проверить этот шаг. Проверьте файл, этап и контакт. Если код собеседника не проходит проверку, остановитесь и свяжитесь с ним другим, надёжным способом.</string>
     <string name="remote_short">Контакт на расстоянии</string>
     <string name="remote_resume">Продолжить обмен</string>
+    <string name="remote_resume_pairing">Продолжить сопряжение на расстоянии</string>
     <string name="remote_plan">Выберите два разных канала или попросите общего знакомого. Pact не видит чат и не может подтвердить доставку.</string>
     <string name="remote_files">Личный чат для файлов</string>
     <string name="remote_checks">Заранее проверенный чат для кодов</string>

@@ -120,6 +120,7 @@ The B4 mark (“Взмах”) shows a sheet of paper with a split seal. The sea
 
 - Use muted blue only in the artwork. Keep the system controls and status colors of [§2.1](#21-color).
 - On iOS, use the Icon Composer document `apps/ios/Pact/AppIcon.icon`. The paper and ink have separate layers. The upper and lower pieces in `PactDesign/Mark.xcassets` have light and dark variants. The paper tilts 8 degrees. In the tinted appearance, use white for the paper and black for the ink and background before the system applies the tint. Check both strokes at 20 pt at 2× and 3×.
+- On iOS, the debug, beta and release candidate builds show the outlines of the mark on graph paper: blue for debug, orange with the badge BETA, and violet with the badge RC. The App Store build uses only `AppIcon.icon`. When the artwork changes, draw these icons again with `apps/ios/build-icons.sh`.
 - On Android, the paper tilts 5 degrees. The adaptive icon has a white background, two paper colors (`#C0D4EB` and `#A6C2E0`), and a blue seal (`#476F9E`). Keep the artwork inside the 66 dp circle on the 108 dp grid. Use the monochrome cut for themed icons, the open shortcut, and the request notification.
 - During code comparison, show the active half at full opacity and the other half at 52% opacity. At rest, show both halves at full opacity.
 - Keep the cut open at rest and in motion. Use a narrower gap on dark screens. Move the paper and its ink together. On Android, start the horizontal movement more slowly than the vertical movement.
@@ -437,7 +438,7 @@ This section maps the design to iOS 27 with Liquid Glass and to Android with Mat
 
 ### 9.1. Rules for both platforms
 
-- The two applications have the same screens, the same order of content, the same states, and the same text. The components, the bars, and the motion follow each platform.
+- The two applications have the same screens, the same order of content, the same states, and the same text. The components, the bars, and the motion follow each platform. A platform can thus put an action in a bar or on a pushed screen: on iOS, the history of the contact list is a button in the navigation bar without a count, and the exchanges to continue, the details of a contact and the rows that receive a file are pushed screens.
 - The status colors are a static color set on each platform. Material 3 permits static custom colors next to the scheme. Each such color has four roles: the color, the color on it, the container, and the content on the container. Pact uses the container and content pair of each status role ([§2.1](#21-color)). The status colors change only with the light or the dark appearance. They do not change with the wallpaper or the accent color ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)).
 - The terms block and the fact list are always in the content layer. They are never on Liquid Glass and never in an app bar. A compact status view of the trust state of the contact can show in the navigation bar or the top app bar of a screen.
 - Request terms and payment details show only on a pushed destination, or on iOS in a sheet or a full-screen cover that has the privacy cover on its root, or on Android in a sheet or a dialog whose window inherits `FLAG_SECURE` ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)).

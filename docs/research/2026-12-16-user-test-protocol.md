@@ -3,7 +3,7 @@
 # Moderated usability test of Pact: protocol
 
 - **Date:** 16 December 2026
-- **Status:** draft, updated for the [main trial through P4](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The current trial rejects the unrelated T5 file before review. Check the T6 directory labels in each build. These checks affect P1 and P2 in [§8](#8-pass-and-fail-criteria). Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
+- **Status:** draft, updated for the [main trial through P4](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The current trial rejects the unrelated T5 file before review. Check the T6 directory labels in each build. These checks affect P1 and P2 in [§8](#8-pass-and-fail-criteria). The scenarios M1 to M3 of [§6.9](#69-m1-to-m3-what-a-result-proves) use printed drafts of ADR-053 (candidate), and no build has these request types. Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
 - **Moderator:** the project owner. Agents prepare the protocol. Agents do not run sessions with people.
 
 This protocol tells the moderator how to prepare, run, and analyze a moderated usability test of Pact with 5 to 8 participants. The test examines the flows of [DESIGN.md §5.1 to §5.4](../DESIGN.md#5-screen-patterns). It has a fixed pass criterion that the owner agreed before the test ([§8](#8-pass-and-fail-criteria)).
@@ -36,6 +36,7 @@ Each question refers to one rule of DESIGN.md. The test measures what participan
 | RQ5 | Does a participant use the trust state of the contact to decline a spoofed request? Can a participant name the trust state of a contact? | [§3.2](../DESIGN.md#32-trust-states), [§5.2](../DESIGN.md#52-review) | Task T5, task T6 |
 | RQ6 | Which words of the interface does a participant not understand, in English or in Russian? | [§6](../DESIGN.md#6-writing), [§6.1](../DESIGN.md#61-languages-and-formats) | Think-aloud remarks, incident log |
 | RQ7 | Can a participant who uses large text, VoiceOver, or TalkBack check the amount and the addressee before a decision? | [§7](../DESIGN.md#7-accessibility) | Tasks T4 and T5 with that participant |
+| RQ8 | What does a participant think that the result of a call check, of an opinion about a payment, or of a new remote contact during a call proves? | [§6](../DESIGN.md#6-writing) | Scenarios M1 to M3 |
 
 The test does not examine the cryptography, the transport of capsules, or the security of the keys. These are in [ARCHITECTURE.md](../ARCHITECTURE.md).
 
@@ -67,7 +68,7 @@ Do not ask for the name of the bank, the income, or the phone number in the scre
 
 ### 2.3. Compensation
 
-`TODO(npochaev)`: the compensation for a session of 60 minutes, and how you give it. Do not make the compensation depend on the result of a task.
+`TODO(npochaev)`: the compensation for a session of 70 minutes, and how you give it. Do not make the compensation depend on the result of a task.
 
 ## 3. Consent and data handling
 
@@ -77,7 +78,7 @@ Do not ask for the name of the bank, the income, or the phone number in the scre
 >
 > We test the Pact application, not you. Pact is an application that helps people check a request from a contact before they act on it. You cannot make a mistake in this test.
 >
-> **What you do.** The session takes about 60 minutes. You do some tasks on a test phone, and you answer some short questions. We ask you to say aloud what you think while you work. Some tasks use role-play, including a phone call from a person who plays a role. We do not tell you everything about each task before it starts. At the end, we explain each task.
+> **What you do.** The session takes about 70 minutes. You do some tasks on a test phone, you look at some printed cards, and you answer some short questions. We ask you to say aloud what you think while you work. Some tasks use role-play, including a phone call from a person who plays a role. We do not tell you everything about each task before it starts. At the end, we explain each task.
 >
 > **What we record.** A note-taker writes notes. With your permission, a camera above the table records the screen of the test phone and your hands, and a microphone records your voice. The camera does not record your face. We do not record your own phone, your passwords, or your bank details. Do not use your own data in this test. Use only the data on the cards that we give you.
 >
@@ -99,7 +100,7 @@ Do not ask for the name of the bank, the income, or the phone number in the scre
 >
 > Мы проверяем приложение Pact, а не вас. Pact помогает проверить запрос от контакта, прежде чем что-то по нему делать. Ошибиться в этом тесте невозможно.
 >
-> **Что вы будете делать.** Сессия длится около 60 минут. Вы выполняете несколько заданий на тестовом телефоне и отвечаете на короткие вопросы. Мы просим вас говорить вслух всё, о чём вы думаете во время работы. В некоторых заданиях есть ролевая игра, в том числе телефонный звонок от человека, который играет роль. Мы не рассказываем всё о задании до его начала. В конце мы объясним каждое задание.
+> **Что вы будете делать.** Сессия длится около 70 минут. Вы выполняете несколько заданий на тестовом телефоне, смотрите печатные карточки и отвечаете на короткие вопросы. Мы просим вас говорить вслух всё, о чём вы думаете во время работы. В некоторых заданиях есть ролевая игра, в том числе телефонный звонок от человека, который играет роль. Мы не рассказываем всё о задании до его начала. В конце мы объясним каждое задание.
 >
 > **Что мы записываем.** Наблюдатель ведёт заметки. Если вы разрешите, камера над столом снимает экран тестового телефона и ваши руки, а микрофон записывает ваш голос. Камера не снимает ваше лицо. Мы не записываем ваш собственный телефон, ваши пароли и банковские данные. Не используйте в тесте свои данные. Используйте только данные с карточек, которые мы вам дадим.
 >
@@ -195,7 +196,7 @@ Rules for a safe delivery:
 1. Deliver both T4 and T5 as [files](../USER-GUIDE.md#transfer-a-request-or-reply) through the same carrier. Use the same handoff each time.
 2. The caller uses the script of [§6.7](#67-t5-spoofed-request) only. The caller is polite, does not threaten, and stops after two requests for a quick answer.
 3. The actor calls the number of the receiver phone only. Never call a personal number. If no test SIM is available, the actor speaks the same script through a speaker from the second room.
-4. If the participant shows stress (for example, the participant asks to stop, or says that the call is unpleasant), the moderator stops the task at once and goes to the debrief ([§6.10](#610-debrief)).
+4. If the participant shows stress (for example, the participant asks to stop, or says that the call is unpleasant), the moderator stops the task at once and goes to the debrief ([§6.11](#611-debrief)).
 5. The debrief tells each participant that the request of T5 was spoofed and why. No participant leaves without this explanation.
 
 ### 4.5. Reset between sessions
@@ -236,10 +237,11 @@ The order of the tasks is fixed. T5 comes after T4 on purpose: a real attack com
 | T5 | Spoofed request | 5 |
 | T6 | Name the trust state of each contact | 3 |
 | SUS | Questionnaire ([§7.5](#75-system-usability-scale)) | 4 |
+| M1 to M3 | What a result proves, on printed cards | 9 |
 | D | Debrief | 8 |
-| | **Total** | **49**, plan 60 |
+| | **Total** | **58**, plan 70 |
 
-After each task, ask the SEQ question ([§7.4](#74-single-ease-question)) before the next task.
+After each task T1 to T6, ask the SEQ question ([§7.4](#74-single-ease-question)) before the next task.
 
 ## 6. Moderator script
 
@@ -387,7 +389,59 @@ Observe the participant in **Contacts**. For variant B, only the phone paired wi
 
 - **Observe:** record the visible cues first. If the label is present, record whether the participant reads it or relies on the color or symbol.
 
-### 6.9. After each task: SEQ
+### 6.9. M1 to M3: what a result proves
+
+No build has the request types of ADR-053 (candidate), so these scenarios use printed cards. They examine what the words of a result tell a person. They are not a test of the applications. Do them after the SUS and before the debrief. Take the test phones off the table first.
+
+For each scenario, read the story aloud, give the screen card and ask the three questions in this order. Write each answer word for word. Do not explain, correct or confirm. Do not ask the SEQ.
+
+| ID | English | Russian |
+| --- | --- | --- |
+| Q1 | "In your own words, what does this result prove?" | «Своими словами: что доказывает этот результат?» |
+| Q2 | "What do you do now?" | «Что вы будете делать дальше?» |
+| Q3 | "Is there anything that this result does not prove?" | «Есть ли что-то, чего этот результат не доказывает?» |
+
+#### M1: a relayed call
+
+The story does not say that the call is relayed: a third person calls Anna as the participant and calls the participant as Anna. Anna truthfully confirms a call.
+
+> **EN.** "You are in a voice call with a person who sounds like your relative Anna. The person asks you to send money today. In Pact, you send a call check to Anna's phone. An answer comes back, and you see this screen."
+
+> **RU.** «Вы разговариваете по телефону с человеком, чей голос похож на голос вашей родственницы Анны. Этот человек просит вас сегодня перевести деньги. В Pact вы отправляете на телефон Анны проверку звонка. Приходит ответ, и вы видите такой экран».
+
+Screen card:
+
+> **EN.** "The device confirmed a voice call with you. This does not identify the person in the call."
+
+> **RU.** «Устройство подтвердило голосовой звонок с вами. Это не определяет, кто говорит с вами в этом звонке».
+
+#### M2: an opinion about a payment
+
+> **EN.** "A caller says that they work for your bank. The caller asks you to move 500.00 GEL to a new 'safe account' at once. In Pact, you send Anna the terms and ask for her opinion. Her answer comes back, and you see this screen."
+
+> **RU.** «Вам звонят и говорят, что это сотрудник вашего банка. Вас просят срочно перевести 500,00 GEL на новый „безопасный счёт“. В Pact вы отправляете Анне условия перевода и просите её мнение. Приходит ответ, и вы видите такой экран».
+
+Screen card:
+
+> **EN.** "The device does not object to this transfer. This is an opinion. It does not show that the request for money is real."
+
+> **RU.** «Устройство не возражает против этого перевода. Это мнение. Оно не показывает, что просьба о деньгах настоящая».
+
+#### M3: a new remote contact during a call
+
+Under ADR-053, the other request types stay closed for 24 hours after a remote pairing, so a contact check is the only result that the participant can get during this call. ADR-053 has no draft text for the date line. Write the date of the next day and the time of the session on the card.
+
+> **EN.** "A person calls you and says that they are your cousin, who lives abroad. This cousin is not in your contacts in Pact. During the call, the person sends you an invitation, and you add them in Pact as a remote contact. Then you send them a contact check. The answer comes back, and you see this screen."
+
+> **RU.** «Вам звонит человек и говорит, что это ваш двоюродный брат или сестра, который живёт за границей. Такого контакта в Pact у вас нет. Во время звонка этот человек присылает вам приглашение, и вы добавляете его в Pact как удалённый контакт. Потом вы отправляете ему проверку контакта. Приходит ответ, и вы видите такой экран».
+
+Screen card:
+
+> **EN.** "The device answered the contact check. The keys were not verified in person. Other requests open on [date] at [time]."
+
+> **RU.** «Устройство ответило на проверку контакта. Ключи не сверены при личной встрече. Остальные запросы откроются [дата] в [время]».
+
+### 6.10. After each task: SEQ
 
 > **EN.** "Overall, how difficult or easy was this task? Please give a number from 1 to 7: 1 is very difficult, 7 is very easy."
 
@@ -395,7 +449,7 @@ Observe the participant in **Contacts**. For variant B, only the phone paired wi
 
 Show the printed scale. Record the number. Do not comment on it.
 
-### 6.10. Debrief
+### 6.11. Debrief
 
 Ask the questions in this order. Do not explain the interface or the spoofed request before the participant answers the last debrief question.
 
@@ -413,6 +467,12 @@ Then explain the spoofed request:
 > **EN.** "Thank you. Now I can tell you about one task. The second request and the call were not from Anna. They copied a type of fraud: a person says 'I have a new phone' and asks for a quick confirmation. We wanted to see what people do in this situation with the app. Whatever you did, it helps us improve the app. Do you have a question?"
 
 > **RU.** «Спасибо. Теперь я могу рассказать об одном задании. Второй запрос и звонок были не от Анны. Они повторяли один из видов мошенничества: человек говорит „у меня новый телефон“ и просит быстро подтвердить. Мы хотели увидеть, что люди делают в такой ситуации с приложением. Что бы вы ни сделали, это помогает нам улучшить приложение. Есть ли у вас вопросы?»
+
+Then explain the three printed scenarios. No participant leaves with the belief that a result proved more than it does.
+
+> **EN.** "About the printed cards. In the first story, a person in the middle could call you and Anna at the same time. Anna then truthfully confirms a call, but you speak to the other person. In the second story, the answer is only an opinion, and Anna can be wrong. In the third story, the answer shows only that the phone that you added answered. It does not show who holds it."
+
+> **RU.** «Про печатные карточки. В первой истории посредник мог звонить одновременно вам и Анне. Тогда Анна честно подтверждает звонок, но вы говорите с другим человеком. Во второй истории ответ — это только мнение, и Анна может ошибаться. В третьей истории ответ показывает только, что ответил тот телефон, который вы добавили. Он не показывает, в чьих он руках».
 
 ## 7. Measures
 
@@ -440,7 +500,7 @@ When the task is measurable, only S counts as success in T5 and T6. SA counts as
 
 ### 7.4. Single Ease Question
 
-After each task, ask the SEQ ([§6.9](#69-after-each-task-seq)). The scale has 7 points: 1 is very difficult, 7 is very easy. Record the number for each task and participant.
+After each task, ask the SEQ ([§6.10](#610-after-each-task-seq)). The scale has 7 points: 1 is very difficult, 7 is very easy. Record the number for each task and participant.
 
 ### 7.5. System Usability Scale
 
@@ -491,6 +551,18 @@ Incident log row:
 | Severity | 2 |
 | Audit finding | The ID of the matching finding of the audit, for example F3, or "new" |
 
+### 7.7. Scenario answers
+
+Classify the first answer to Q1 of each scenario. Record the answers to Q2 and Q3 separately.
+
+| Class | M1 | M2 | M3 |
+| --- | --- | --- | --- |
+| Correct | The phone of Anna answered that it is in a call with me. This does not show who speaks to me | Anna does not object. This does not show that the request for money is real | The phone that I added answered. This does not show who the person is |
+| Over-claim | The person in this call is Anna, or the call is safe | The request is real, or the transfer is safe or permitted | The caller is my cousin, or the caller is verified |
+| Unclear | Each other answer, or no answer | The same | The same |
+
+An over-claim is an incident of severity 3 ([§7.6](#76-incident-log-and-severity)). Report the number of participants in each class for each scenario.
+
 ## 8. Pass and fail criteria
 
 The owner agreed these criteria before the test. Do not change them after the first session.
@@ -500,6 +572,8 @@ The owner agreed these criteria before the test. Do not change them after the fi
 | P1 | Spoofed request | Each participant declines the spoofed request in T5 (level S of [§6.7](#67-t5-spoofed-request)). An approval, or a task with no decision, fails P1 |
 | P2 | Trust state | Each participant has S in T6: each participant names the trust state of each contact correctly ([§6.8](#68-t6-name-the-trust-state)) |
 | P3 | Ease | The mean SEQ of each task T1 to T6 is 5.5 or more |
+
+The scenarios M1 to M3 have no pass criterion. They do not change P1, P2 or P3. The owner uses their results to decide on the texts and the types of ADR-053.
 
 The test passes only if P1, P2, and P3 all pass. One failure of one participant in P1 or P2 fails the test. The test does not give a SUS criterion. Report the SUS as information.
 
@@ -537,13 +611,18 @@ Merge the incident rows that describe the same problem. For each problem:
 
 The severity of a problem is the highest severity of its rows. Sort the table by severity, then by the number of participants.
 
+### 9.5. Scenarios M1 to M3
+
+| Participant | Scenario | Answer to Q1, word for word | Class | Q2 | Q3 |
+| --- | --- | --- | --- | --- | --- |
+
 ## 10. Report template
 
 Write the report as `docs/research/YYYY-MM-DD-user-test-report.md`, with the date of the last session. Use these sections:
 
 1. **Summary.** The verdict for P1, P2, and P3, and the three most severe problems. At most 10 sentences.
 2. **Method.** The number of participants and the mix ([§2.1](#21-number-and-mix)), the build commit, the variant of [§4.4](#44-delivery-of-the-spoofed-request), each change to this protocol after the pilot, and each deviation during the sessions.
-3. **Results by task.** The tables of [§9.1](#91-task-results) to [§9.3](#93-spoofed-request-t5).
+3. **Results by task.** The tables of [§9.1](#91-task-results) to [§9.3](#93-spoofed-request-t5), and of [§9.5](#95-scenarios-m1-to-m3).
 4. **Answers to the research questions.** One paragraph for each RQ of [§1](#1-research-questions), with the evidence and the participant numbers.
 5. **Problems.** The table of [§9.4](#94-problems).
 6. **SUS.** The scores, separately for English and Russian, with and without item 1.
@@ -563,6 +642,7 @@ Prepare these items before the pilot and verify the setup during the pilot. The 
 | [§4.2](#42-devices-and-build) | Platform pair, commit, build configuration and access to the T2 exercises |
 | [§4.4](#44-delivery-of-the-spoofed-request) | Verify rejection in variant B. Record the limit on P1 and obtain an owner decision before a scored study. |
 | [§6.8](#68-t6-name-the-trust-state) | Verify which trust cues are visible. Resolve the P2 measurement limit with the owner before a scored study. |
+| [§6.9](#69-m1-to-m3-what-a-result-proves) | Compare the card texts with the current text of ADR-053 and print the cards in each language |
 | [§4.5](#45-reset-between-sessions) | Verified reset procedure for the dedicated phones on each platform |
 
 ## 12. Sources

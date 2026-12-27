@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakt přidán. Pošlete tento poslední soubor na propojený telefon, aby dokončil kontrolu.</string>
     <string name="intro_done">Kontakt přidán po přímém potvrzení klíčů.</string>
     <string name="rotation_title">Změnit přijímací klíč</string>
+    <string name="rotation_resume">Pokračovat ve změně klíče</string>
     <string name="rotation_start">Vytvořit nabídku klíče</string>
     <string name="rotation_open">Otevřít soubor změny klíče</string>
     <string name="rotation_start_note">Podepsat nabídku klíče pro tento kontakt? Změna pro všechny kontakty používá stejnou novou verzi klíče. Změnu dokončíte odesláním důkazu. Než začnete znovu, zkontrolujte, že všechny dřívější důkazy dorazily.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Tento krok nelze ověřit. Zkontrolujte soubor, krok a vybraný kontakt. Pokud kód od druhé osoby neprojde kontrolou, nepokračujte a kontaktujte ji nezávislou cestou.</string>
     <string name="remote_short">Vzdálený kontakt</string>
     <string name="remote_resume">Pokračovat ve výměně</string>
+    <string name="remote_resume_pairing">Pokračovat v párování na dálku</string>
     <string name="remote_plan">Zvolte dva různé kanály nebo požádejte společný kontakt. Pact nemůže ověřit chat ani doručení.</string>
     <string name="remote_files">Soukromý chat pro soubory</string>
     <string name="remote_checks">Dříve ověřený chat pro kódy</string>

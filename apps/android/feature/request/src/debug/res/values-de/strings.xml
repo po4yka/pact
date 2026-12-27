@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakt hinzugefügt. Senden Sie diese letzte Datei an das verknüpfte Telefon, damit es seine Prüfung abschließt.</string>
     <string name="intro_done">Kontakt nach direkter Schlüsselbestätigung hinzugefügt.</string>
     <string name="rotation_title">Empfangsschlüssel ändern</string>
+    <string name="rotation_resume">Schlüsselwechsel fortsetzen</string>
     <string name="rotation_start">Schlüsselangebot erstellen</string>
     <string name="rotation_open">Datei zum Schlüsselwechsel öffnen</string>
     <string name="rotation_start_note">Das Schlüsselangebot für diesen Kontakt signieren? Ein Wechsel für alle Kontakte verwendet dieselbe neue Schlüsselversion. Senden Sie zum Abschluss den Nachweis. Prüfen Sie vor einem neuen Start, ob frühere Nachweise angekommen sind.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Dieser Schritt kann nicht verifiziert werden. Prüfen Sie Datei, Schritt und ausgewählten Kontakt. Wenn der Code der anderen Person die Prüfung nicht besteht, brechen Sie ab und wenden Sie sich auf unabhängigem Weg an sie.</string>
     <string name="remote_short">Kontakt auf Distanz</string>
     <string name="remote_resume">Austausch fortsetzen</string>
+    <string name="remote_resume_pairing">Kopplung auf Distanz fortsetzen</string>
     <string name="remote_plan">Wählen Sie zwei verschiedene Kanäle oder fragen Sie einen gemeinsamen Kontakt. Pact kann den Chat und die Zustellung nicht verifizieren.</string>
     <string name="remote_files">Privater Chat für Dateien</string>
     <string name="remote_checks">Früher verifizierter Chat für Codes</string>

@@ -136,6 +136,7 @@
     <string name="intro_last">איש הקשר נוסף. יש לשלוח את הקובץ האחרון הזה לטלפון המקושר כדי להשלים את הבדיקה שלו.</string>
     <string name="intro_done">איש הקשר נוסף אחרי אישור ישיר של המפתח.</string>
     <string name="rotation_title">החלפת מפתח הקבלה</string>
+    <string name="rotation_resume">המשך החלפת המפתח</string>
     <string name="rotation_start">יצירת הצעת מפתח</string>
     <string name="rotation_open">פתיחת קובץ החלפת מפתח</string>
     <string name="rotation_start_note">לחתום על הצעת המפתח עבור איש הקשר הזה? החלפה עבור כל אנשי הקשר משתמשת באותה גרסת מפתח חדשה. כדי לסיים יש לשלוח את ההוכחה. לפני שמתחילים מחדש, יש לוודא שכל הוכחה קודמת הגיעה.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">לא ניתן לאמת את השלב הזה. יש לבדוק את הקובץ, את השלב ואת איש הקשר שנבחר. אם הקוד מהצד השני לא עובר את הבדיקה, יש לעצור וליצור איתו קשר בדרך עצמאית.</string>
     <string name="remote_short">איש קשר מרוחק</string>
     <string name="remote_resume">המשך החלפת הנתונים</string>
+    <string name="remote_resume_pairing">המשך צימוד מרוחק</string>
     <string name="remote_plan">יש לבחור שני ערוצים שונים או לפנות לאיש קשר משותף. Pact לא יכול לאמת את הצ׳אט או את המסירה.</string>
     <string name="remote_files">צ׳אט פרטי לקבצים</string>
     <string name="remote_checks">צ׳אט לקודים, שאומת בעבר</string>

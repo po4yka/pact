@@ -297,8 +297,8 @@
     <string name="directory_checks">Только проверки контакта</string>
     <string name="directory_paused">Запросы приостановлены</string>
     <string name="directory_query">Имя или отпечаток</string>
-    <string name="directory_search">Поиск и фильтры</string>
-    <string name="directory_applied">Выбрано — %1$s</string>
+    <string name="directory_access">Доступ</string>
+    <string name="directory_all">Все контакты</string>
     <string name="directory_empty">Подходящих контактов нет.</string>
     <string name="directory_reset">Сбросить поиск и фильтры</string>
     <string name="directory_details">Сведения о контакте и история</string>

@@ -287,8 +287,8 @@
     <string name="directory_checks">仅联系人核查</string>
     <string name="directory_paused">请求已暂停</string>
     <string name="directory_query">名称或指纹</string>
-    <string name="directory_search">搜索和筛选</string>
-    <string name="directory_applied">已选择 — %1$s</string>
+    <string name="directory_access">访问权限</string>
+    <string name="directory_all">全部联系人</string>
     <string name="directory_empty">没有匹配的联系人。</string>
     <string name="directory_reset">清除搜索和筛选条件</string>
     <string name="directory_details">联系人详情和历史记录</string>
