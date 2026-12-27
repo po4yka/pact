@@ -187,6 +187,7 @@
     <string name="remote_failed">Dieser Schritt kann nicht verifiziert werden. Prüfen Sie Datei, Schritt und ausgewählten Kontakt. Wenn der Code der anderen Person die Prüfung nicht besteht, brechen Sie ab und wenden Sie sich auf unabhängigem Weg an sie.</string>
     <string name="remote_short">Kontakt auf Distanz</string>
     <string name="remote_resume">Austausch fortsetzen</string>
+    <string name="remote_resume_pairing">Kopplung auf Distanz fortsetzen</string>
     <string name="remote_plan">Wählen Sie zwei verschiedene Kanäle oder fragen Sie einen gemeinsamen Kontakt. Pact kann den Chat und die Zustellung nicht verifizieren.</string>
     <string name="remote_files">Privater Chat für Dateien</string>
     <string name="remote_checks">Früher verifizierter Chat für Codes</string>

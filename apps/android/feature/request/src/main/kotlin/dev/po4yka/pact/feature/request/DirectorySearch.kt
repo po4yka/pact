@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
 
@@ -63,7 +64,7 @@ private fun SearchField(filter: DirectoryFilter) {
             Icon(painterResource(R.drawable.request_search), contentDescription = null)
         },
         singleLine = true,
-        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
+        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Done),
         colors =
             TextFieldDefaults.colors(
                 focusedContainerColor = Color.Transparent,
@@ -100,6 +101,14 @@ private fun AccessFilter(filter: DirectoryFilter) {
                         open = false
                     },
                     modifier = Modifier.semantics { selected = filter.access == access },
+                    trailingIcon = {
+                        if (filter.access == access) {
+                            Icon(
+                                painterResource(DesignR.drawable.symbol_check),
+                                contentDescription = null,
+                            )
+                        }
+                    },
                 )
             }
         }

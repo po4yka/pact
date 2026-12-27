@@ -12,7 +12,7 @@ class IncomingTransfer(val uri: Uri?, val text: String?, val invitation: Boolean
 class TransferSlots
 internal constructor(
     internal val receive: @Composable (ContactBook, Boolean) -> Unit,
-    internal val resume: @Composable (ContactBook) -> Unit,
+    internal val resume: @Composable (ContactBook, (() -> Unit)?) -> Unit,
     internal val trust: @Composable (ContactBook, SavedContact) -> Unit,
     internal val send: @Composable (RequestRoute.Send) -> Unit,
     internal val revoke: @Composable (String) -> Unit,

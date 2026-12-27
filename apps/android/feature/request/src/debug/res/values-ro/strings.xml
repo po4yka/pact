@@ -187,6 +187,7 @@
     <string name="remote_failed">Acest pas nu poate fi verificat. Verifică fișierul, pasul și contactul selectat. Dacă codul celeilalte persoane nu trece verificarea, oprește-te și contacteaz-o în mod independent.</string>
     <string name="remote_short">Contact la distanță</string>
     <string name="remote_resume">Continuă schimbul</string>
+    <string name="remote_resume_pairing">Reia asocierea la distanță</string>
     <string name="remote_plan">Alege două canale diferite sau apelează la un contact comun. Pact nu poate verifica conversația și nici livrarea.</string>
     <string name="remote_files">Conversație privată pentru fișiere</string>
     <string name="remote_checks">Conversație verificată anterior pentru coduri</string>

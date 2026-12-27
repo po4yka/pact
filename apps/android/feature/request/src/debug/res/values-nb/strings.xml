@@ -187,6 +187,7 @@
     <string name="remote_failed">Kan ikke verifisere dette trinnet. Kontroller filen, trinnet og den valgte kontakten. Hvis koden fra den andre personen ikke består kontrollen, stopp og kontakt personen på en annen måte.</string>
     <string name="remote_short">Kontakt på avstand</string>
     <string name="remote_resume">Fortsett utvekslingen</string>
+    <string name="remote_resume_pairing">Gjenoppta parkobling på avstand</string>
     <string name="remote_plan">Velg to forskjellige kanaler eller spør en felles kontakt. Pact kan ikke verifisere chatten eller leveringen.</string>
     <string name="remote_files">Privat chat for filer</string>
     <string name="remote_checks">Tidligere verifisert chat for koder</string>

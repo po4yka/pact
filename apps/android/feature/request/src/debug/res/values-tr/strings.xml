@@ -187,6 +187,7 @@
     <string name="remote_failed">Bu adım doğrulanamıyor. Dosyayı, adımı ve seçilen kişiyi kontrol edin. Diğer kişiden gelen kod kontrolden geçmiyorsa durun ve ona bağımsız bir yoldan ulaşın.</string>
     <string name="remote_short">Uzaktan eklenen kişi</string>
     <string name="remote_resume">Veri alışverişini sürdür</string>
+    <string name="remote_resume_pairing">Uzaktan eşleştirmeyi sürdür</string>
     <string name="remote_plan">İki farklı kanal seçin veya ortak bir kişiye başvurun. Pact sohbeti veya teslimatı doğrulayamaz.</string>
     <string name="remote_files">Dosyalar için özel sohbet</string>
     <string name="remote_checks">Kodlar için daha önce doğrulanmış sohbet</string>

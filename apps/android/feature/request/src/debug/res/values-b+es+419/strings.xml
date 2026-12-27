@@ -187,6 +187,7 @@
     <string name="remote_failed">No se puede verificar este paso. Comprueba el archivo, el paso y el contacto seleccionado. Si el código de la otra persona no pasa la comprobación, detente y contáctala de forma independiente.</string>
     <string name="remote_short">Contacto a distancia</string>
     <string name="remote_resume">Continuar el intercambio</string>
+    <string name="remote_resume_pairing">Reanudar el emparejamiento a distancia</string>
     <string name="remote_plan">Elige dos canales distintos o pide ayuda a un contacto en común. Pact no puede verificar el chat ni la entrega.</string>
     <string name="remote_files">Chat privado para archivos</string>
     <string name="remote_checks">Chat verificado previamente para códigos</string>

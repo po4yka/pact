@@ -86,7 +86,7 @@ fun transferSlots(
                 }
             }
         },
-        resume = { book -> ResumeExchange(model, book) },
+        resume = { book, opened -> ResumeExchange(model, book, opened) },
         trust = { book, contact -> EndPause(model, book, contact) },
         send = { screen ->
             key(screen) {
@@ -106,46 +106,38 @@ fun transferSlots(
 }
 
 @Composable
-private fun ResumeExchange(model: InboxModel, book: ContactBook) {
+private fun ResumeExchange(model: InboxModel, book: ContactBook, opened: (() -> Unit)?) {
     if (model.persistent !is RecoveryJournal) return
     OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        RecoveryActions(model, book) { label, open ->
+        RecoveryActions(model, book, opened) { label, open ->
             DirectoryRow(label, DesignR.drawable.symbol_sync, onClick = open)
         }
     }
 }
 
-/** The history of trust ends its own pause. An unfinished key change has its own task. */
+/**
+ * The history of trust ends its own pause. An unfinished key change has its own task.
+ *
+ * shortcut: an open task shows only while its card is on the screen, so after a rotation the user
+ * may have to scroll back to it. Move the task out of the list if this happens in practice.
+ */
 @Composable
 private fun EndPause(model: InboxModel, book: ContactBook, contact: SavedContact) {
     val devices = model.persistent as? DeviceEnrollment ?: return
     val operation = retain(model, book) { DirectoryOperation(model, book) }
     var output by retain(book) { mutableStateOf<DeviceDocument?>(null) }
     if (contact.access == ContactAccess.Paused) {
-        TrustActions(
-            devices,
-            operation,
-            model::refresh,
-            { label, open -> DirectoryRow(label, R.drawable.request_trust, contact.label, open) },
-        ) {
-            output = it
+        TrustActions(devices, operation, model::refresh, output = { output = it }) { label, open ->
+            DirectoryRow(label, R.drawable.request_trust, contact.label, open)
         }
     } else {
-        RotationActions(
-            book,
-            devices,
-            operation,
-            contact,
-            { _, open ->
-                DirectoryRow(
-                    R.string.rotation_resume,
-                    DesignR.drawable.symbol_sync,
-                    contact.label,
-                    open,
-                )
-            },
-        ) {
-            output = it
+        RotationActions(book, devices, operation, contact, output = { output = it }) { _, open ->
+            DirectoryRow(
+                R.string.rotation_resume,
+                DesignR.drawable.symbol_sync,
+                contact.label,
+                open,
+            )
         }
     }
     operation.Status()

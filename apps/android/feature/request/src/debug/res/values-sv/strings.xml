@@ -187,6 +187,7 @@
     <string name="remote_failed">Steget kan inte verifieras. Kontrollera filen, steget och den valda kontakten. Om koden från den andra personen inte klarar kontrollen, avbryt och kontakta personen på annat sätt.</string>
     <string name="remote_short">Kontakt på distans</string>
     <string name="remote_resume">Fortsätt utbytet</string>
+    <string name="remote_resume_pairing">Återuppta parkoppling på distans</string>
     <string name="remote_plan">Välj två olika kanaler eller be en gemensam kontakt. Pact kan inte verifiera chatten eller leveransen.</string>
     <string name="remote_files">Privat chatt för filer</string>
     <string name="remote_checks">Tidigare verifierad chatt för koder</string>

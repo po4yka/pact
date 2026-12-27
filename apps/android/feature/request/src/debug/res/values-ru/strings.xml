@@ -187,6 +187,7 @@
     <string name="remote_failed">Не удалось проверить этот шаг. Проверьте файл, этап и контакт. Если код собеседника не проходит проверку, остановитесь и свяжитесь с ним другим, надёжным способом.</string>
     <string name="remote_short">Контакт на расстоянии</string>
     <string name="remote_resume">Продолжить обмен</string>
+    <string name="remote_resume_pairing">Продолжить сопряжение на расстоянии</string>
     <string name="remote_plan">Выберите два разных канала или попросите общего знакомого. Pact не видит чат и не может подтвердить доставку.</string>
     <string name="remote_files">Личный чат для файлов</string>
     <string name="remote_checks">Заранее проверенный чат для кодов</string>

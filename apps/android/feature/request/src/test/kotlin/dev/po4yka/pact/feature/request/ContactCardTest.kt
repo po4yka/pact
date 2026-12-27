@@ -37,59 +37,58 @@ private const val CODE = "2abb36f1 76f54a93 9dff487d 7f9d6ac1 52d0a354 a0cad884 
 private const val PAUSED = "Paused on this device"
 private const val VERIFIED = "Verified in person"
 
+private val verified = SavedContact(byteArrayOf(1), "Nino Beridze iPhone", CODE, introduced = false)
+private val remote =
+    SavedContact(byteArrayOf(2), "Boris Ivanov", CODE, remote = "Telegram", localAlias = "Dad")
+
+private fun paused(rotation: Boolean) =
+    SavedContact(
+        byteArrayOf(3),
+        "Test phone",
+        CODE,
+        introduced = false,
+        access = if (rotation) ContactAccess.Ordinary else ContactAccess.Paused,
+        rotationPending = rotation,
+    )
+
+@Composable
+private fun Cards(filter: DirectoryFilter = DirectoryFilter()) {
+    Surface {
+        Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
+            SearchDevices(filter, false)
+            listOf(verified, remote, paused(false)).forEach { device ->
+                val open = device.effectiveAccess != ContactAccess.Paused
+                ContactCard(
+                    device,
+                    null,
+                    openRequests = if (open) ({}) else null,
+                    trust =
+                        if (open) null
+                        else
+                            ({
+                                DirectoryRow(
+                                    R.string.book_history,
+                                    R.drawable.request_trust,
+                                    device.label,
+                                ) {}
+                            }),
+                ) {
+                    DirectoryRow(
+                        R.string.directory_details,
+                        R.drawable.request_info,
+                        device.label,
+                    ) {}
+                }
+            }
+        }
+    }
+}
+
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w390dp-h1700dp-xxhdpi")
 class ContactCardTest {
     @get:Rule val compose = createComposeRule()
-
-    private val verified =
-        SavedContact(byteArrayOf(1), "Nino Beridze iPhone", CODE, introduced = false)
-    private val remote =
-        SavedContact(byteArrayOf(2), "Boris Ivanov", CODE, remote = "Telegram", localAlias = "Dad")
-
-    private fun paused(rotation: Boolean) =
-        SavedContact(
-            byteArrayOf(3),
-            "Test phone",
-            CODE,
-            introduced = false,
-            access = if (rotation) ContactAccess.Ordinary else ContactAccess.Paused,
-            rotationPending = rotation,
-        )
-
-    @Composable
-    private fun Cards(filter: DirectoryFilter = DirectoryFilter()) {
-        Surface {
-            Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                SearchDevices(filter, false)
-                listOf(verified, remote, paused(false)).forEach { device ->
-                    val open = device.effectiveAccess != ContactAccess.Paused
-                    ContactCard(
-                        device,
-                        null,
-                        openRequests = if (open) ({}) else null,
-                        trust =
-                            if (open) null
-                            else
-                                ({
-                                    DirectoryRow(
-                                        R.string.book_history,
-                                        R.drawable.request_trust,
-                                        device.label,
-                                    ) {}
-                                }),
-                    ) {
-                        DirectoryRow(
-                            R.string.directory_details,
-                            R.drawable.request_info,
-                            device.label,
-                        ) {}
-                    }
-                }
-            }
-        }
-    }
 
     private fun capture(name: String, dark: Boolean = false) {
         compose.setContent { Themed(dark = dark) { Cards() } }
@@ -125,10 +124,14 @@ class ContactCardTest {
     fun aContactWithoutAnOriginHasNoVerifiedStatus() {
         val unknown = SavedContact(byteArrayOf(4), "Phone", CODE)
         val introduced = SavedContact(byteArrayOf(5), "Tablet", CODE, introduced = true)
+        val checked =
+            SavedContact(byteArrayOf(6), "Remote", CODE, remote = "Telegram", introduced = false)
         compose.setContent {
             Themed {
                 Column {
-                    listOf(unknown, introduced).forEach { ContactCard(it, null, {}, null) {} }
+                    listOf(unknown, introduced, checked).forEach {
+                        ContactCard(it, null, {}, null) {}
+                    }
                 }
             }
         }
