@@ -354,6 +354,7 @@
     <string name="pairing_start_scan">สแกนรหัสแรก</string>
     <string name="pairing_name">โทรศัพท์อีกเครื่องแจ้งชื่อว่า “%1$s” Pact ยังไม่ได้ตรวจสอบคีย์ของเครื่องนี้</string>
     <string name="pairing_name_verified">Pact ตรวจสอบคีย์ของโทรศัพท์ “%1$s” แล้ว</string>
+    <string name="pairing_name_question">นี่คือชื่อของคนที่อยู่ตรงหน้าคุณหรือไม่ หากไม่ใช่ ให้ปิดการจับคู่</string>
     <string name="pairing_rights">คุณทั้งสองส่งคำขอเหล่านี้ถึงกันได้ ทุกคำตอบต้องยืนยันบนโทรศัพท์ที่ตอบ</string>
     <string name="pairing_deferred">ตอบได้ภายใน 24 ชั่วโมง</string>
     <string name="pairing_person">ดำเนินการต่อเฉพาะเมื่อคุณสแกนรหัสโดยตรงจากโทรศัพท์ของคนที่อยู่ตรงหน้าคุณ</string>

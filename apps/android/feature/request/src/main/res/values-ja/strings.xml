@@ -354,6 +354,7 @@
     <string name="pairing_start_scan">最初のコードをスキャン</string>
     <string name="pairing_name">相手の端末は「%1$s」と名乗っています。Pactはまだこの端末の鍵を確認していません。</string>
     <string name="pairing_name_verified">Pactは端末「%1$s」の鍵を確認しました。</string>
+    <string name="pairing_name_question">これは目の前にいる相手の名前ですか？違う場合は、ペアリングを閉じてください。</string>
     <string name="pairing_rights">お互いに次のリクエストを送れます。回答するたびに、回答する端末での確認が必要です。</string>
     <string name="pairing_deferred">24時間以内の回答が可能</string>
     <string name="pairing_person">目の前にいる相手の端末からコードを直接スキャンした場合にのみ続けてください。</string>

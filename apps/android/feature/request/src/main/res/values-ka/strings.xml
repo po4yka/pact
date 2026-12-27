@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">პირველი კოდის დასკანერება</string>
     <string name="pairing_name">მეორე ტელეფონმა მიუთითა სახელი „%1$s“. Pact-ს მისი გასაღებები ჯერ არ შეუმოწმებია.</string>
     <string name="pairing_name_verified">Pact-მა შეამოწმა ტელეფონის „%1$s“ გასაღებები.</string>
+    <string name="pairing_name_question">ეს თქვენ წინ მყოფი ადამიანის სახელია? თუ არა, დახურეთ დაწყვილება.</string>
     <string name="pairing_rights">შეგიძლიათ ერთმანეთს გაუგზავნოთ ეს მოთხოვნები. ყოველი პასუხი საჭიროებს დადასტურებას იმ ტელეფონზე, რომელიც პასუხობს.</string>
     <string name="pairing_deferred">პასუხი შესაძლებელია 24 საათის განმავლობაში</string>
     <string name="pairing_person">გააგრძელეთ მხოლოდ მაშინ, თუ კოდები უშუალოდ თქვენ წინ მყოფი ადამიანის ტელეფონიდან დაასკანერეთ.</string>

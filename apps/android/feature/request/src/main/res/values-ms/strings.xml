@@ -354,6 +354,7 @@
     <string name="pairing_start_scan">Imbas kod pertama</string>
     <string name="pairing_name">Telefon yang satu lagi memberikan nama “%1$s”. Pact belum menyemak kuncinya.</string>
     <string name="pairing_name_verified">Pact telah menyemak kunci telefon “%1$s”.</string>
+    <string name="pairing_name_question">Adakah ini nama orang di hadapan anda? Jika bukan, tutup gandingan.</string>
     <string name="pairing_rights">Anda berdua boleh saling menghantar permintaan ini. Setiap jawapan memerlukan pengesahan pada telefon yang menjawab.</string>
     <string name="pairing_deferred">Jawapan boleh diberikan dalam masa 24 jam</string>
     <string name="pairing_person">Teruskan hanya jika anda mengimbas kod terus daripada telefon orang di hadapan anda.</string>
