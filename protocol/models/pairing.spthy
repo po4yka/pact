@@ -743,6 +743,25 @@ lemma no_unknown_key_share [heuristic={pact}, hide_lemma=challenge_sources]:
    & not(Ex #r. RevealE(a) @ #r) & not(Ex #r. RevealE(b) @ #r)
    ==> x = a & mx = ma & mb = mb2 & La = Lb & not(ra = rb) & tra = trb"
 
+// A trace against no_unknown_key_share: honest device b answers the honest
+// initiator a, and a stores b. Then the device x of a dishonest person starts
+// a new pairing with b and sends the same relationship_id, and b stores x for
+// it. The search permits one honest initiator run, and responder runs of b
+// only.
+lemma relationship_id_relay [heuristic={pact}, hide_lemma=challenge_sources]:
+  exists-trace
+  "Ex a Pa ma b Pb mb bhb rel tra Px x mx bhx trb #i #j #c #s1 #s2 #s3.
+     Paired(a, Pa, ma, '1', 'Pairing', Pb, b, mb, bhb, rel, tra) @ #i
+   & Paired(b, Pb, mb, '2', 'Pairing', Px, x, mx, bhx, rel, trb) @ #j
+   & Corrupt(Px) @ #c
+   & not(x = a) & not(Pa = Pb) & not(Pa = Px) & not(Pb = Px)
+   & Start(a, 'Pairing', '1') @ #s1
+   & Start(b, 'Pairing', '2') @ #s2 & Start(b, 'Pairing', '2') @ #s3 & #s2 < #s3
+   & (All d l r #y. Start(d, l, r) @ #y ==> #y = #s1 | #y = #s2 | #y = #s3)
+   & (All P #y. Corrupt(P) @ #y ==> #y = #c)
+   & not(Ex d #r. RevealM(d) @ #r) & not(Ex d #r. RevealA(d) @ #r)
+   & not(Ex d #r. RevealE(d) @ #r)"
+
 // Agreement on the persons: the person that the user of the initiator met
 // (or wrote to) owns the peer device, and that device paired with the
 // person of the initiator. Only honest devices are assumed. A dishonest
@@ -768,6 +787,21 @@ lemma path_agreement [heuristic={pact}, hide_lemma=challenge_sources]:
    & not(Ex #c. Corrupt(Q) @ #c)
    & not(Ex #x. RevealM(pd) @ #x)
    ==> Ex #j. SignedM(pd, '13', tr) @ #j & #j < #i"
+
+// The trace of relationship_id_relay through the remote path.
+lemma relationship_id_relay_remote [heuristic={pact}, hide_lemma=challenge_sources]:
+  exists-trace
+  "Ex a Pa ma b Pb mb bhb rel tra Px x mx bhx trb #i #j #c #s1 #s2 #s3.
+     Paired(a, Pa, ma, '1', 'RemotePairing', Pb, b, mb, bhb, rel, tra) @ #i
+   & Paired(b, Pb, mb, '2', 'RemotePairing', Px, x, mx, bhx, rel, trb) @ #j
+   & Corrupt(Px) @ #c
+   & not(x = a) & not(Pa = Pb) & not(Pa = Px) & not(Pb = Px)
+   & Start(a, 'RemotePairing', '1') @ #s1
+   & Start(b, 'RemotePairing', '2') @ #s2 & Start(b, 'RemotePairing', '2') @ #s3 & #s2 < #s3
+   & (All d l r #y. Start(d, l, r) @ #y ==> #y = #s1 | #y = #s2 | #y = #s3)
+   & (All P #y. Corrupt(P) @ #y ==> #y = #c)
+   & not(Ex d #r. RevealM(d) @ #r) & not(Ex d #r. RevealA(d) @ #r)
+   & not(Ex d #r. RevealE(d) @ #r)"
 #endif
 
 end
