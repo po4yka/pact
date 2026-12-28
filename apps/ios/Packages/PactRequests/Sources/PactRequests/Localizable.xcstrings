@@ -75669,197 +75669,6 @@
         }
       }
     },
-    "Delete restored data" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حذف البيانات المستعادة"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Smazat obnovená data"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slet gendannede data"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiederhergestellte Daten löschen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Διαγραφή των δεδομένων που επαναφέρθηκαν"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete restored data"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eliminar los datos restaurados"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poista palautetut tiedot"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Supprimer les données restaurées"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "מחיקת הנתונים ששוחזרו"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रीस्टोर किया गया डेटा मिटाएँ"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visszaállított adatok törlése"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hapus data yang dipulihkan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elimina dati ripristinati"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "復元したデータを削除"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "აღდგენილი მონაცემების წაშლა"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "복원된 데이터 삭제"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Padam data yang dipulihkan"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slett gjenopprettede data"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teruggezette gegevens wissen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usuń przywrócone dane"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apagar dados restaurados"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Șterge datele restaurate"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить восстановленные данные"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Radera återställda data"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ลบข้อมูลที่กู้คืน"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geri yüklenen veriyi sil"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Видалити відновлені дані"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xóa dữ liệu đã khôi phục"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "删除已恢复的数据"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "刪除還原的資料"
-          }
-        }
-      }
-    },
     "Could not open or save the archive. Check the file and key." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -78339,197 +78148,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "套用此設定直到重新啟動"
-          }
-        }
-      }
-    },
-    "Restored data" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "البيانات المستعادة"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obnovená data"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gendannede data"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiederhergestellte Daten"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Δεδομένα που επαναφέρθηκαν"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restored data"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datos restaurados"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Palautetut tiedot"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Données restaurées"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "נתונים ששוחזרו"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "रीस्टोर किया गया डेटा"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visszaállított adatok"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data yang dipulihkan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dati ripristinati"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "復元されたデータ"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "აღდგენილი მონაცემები"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "복원된 데이터"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data dipulihkan"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gjenopprettede data"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teruggezette gegevens"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przywrócone dane"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dados restaurados"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date restaurate"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Восстановленные данные"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Återställda data"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ข้อมูลที่กู้คืน"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geri yüklenen veri"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Відновлені дані"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dữ liệu đã khôi phục"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已恢复的数据"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已還原的資料"
           }
         }
       }
@@ -126093,197 +125711,6 @@
         }
       }
     },
-    "Pact deletes the device below with its requests, history and local name on this phone. The contact gets no message. To use the device again, block this phone on the other device and remove it from Blocked devices there, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in Encrypted archive stay." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يحذف Pact الجهاز أدناه مع طلباته وسجلّه واسمه المحلي من هذا الهاتف. لا تصل أي رسالة إلى جهة الاتصال. لاستخدام الجهاز مرة أخرى، يجب حظر هذا الهاتف على الجهاز الآخر وإزالته من «الأجهزة المحظورة» هناك، ثم الإقران مرة أخرى. إذا تعذّر على الجهاز الآخر إزالة هذا الهاتف، فلن يمكن الإقران مرة أخرى. تبقى السجلات في «الأرشيف المشفّر»."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact na tomto telefonu smaže níže uvedené zařízení s jeho žádostmi, historií a místním názvem. Kontakt nedostane žádnou zprávu. Chcete-li zařízení znovu používat, zablokujte na druhém zařízení tento telefon, odeberte ho tam ze Zablokovaných zařízení a potom se spárujte znovu. Pokud druhé zařízení tento telefon odebrat nemůže, nelze se znovu spárovat. Záznamy v šifrovaném archivu zůstanou."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact sletter enheden nedenfor med dens anmodninger, historik og lokale navn på denne telefon. Kontakten får ingen besked. Vil du bruge enheden igen, så bloker denne telefon på den anden enhed, fjern den fra Blokerede enheder dér, og par derefter igen. Kan den anden enhed ikke fjerne denne telefon, kan I ikke parre igen. Poster i Krypteret arkiv bevares."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact löscht das folgende Gerät mit seinen Anfragen, dem Verlauf und dem lokalen Namen auf diesem Telefon. Der Kontakt erhält keine Nachricht. Um das Gerät wieder zu verwenden, blockieren Sie dieses Telefon auf dem anderen Gerät, entfernen Sie es dort aus „Blockierte Geräte“ und koppeln Sie dann neu. Wenn das andere Gerät dieses Telefon nicht entfernen kann, ist keine neue Kopplung möglich. Einträge in „Verschlüsseltes Archiv“ bleiben erhalten."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το Pact διαγράφει από αυτό το τηλέφωνο την παρακάτω συσκευή με τα αιτήματα, το ιστορικό και το τοπικό της όνομα. Η επαφή δεν λαμβάνει μήνυμα. Για να χρησιμοποιήσετε ξανά τη συσκευή, αποκλείστε αυτό το τηλέφωνο στην άλλη συσκευή και αφαιρέστε το εκεί από τις Αποκλεισμένες συσκευές και μετά κάντε ξανά σύζευξη. Αν η άλλη συσκευή δεν μπορεί να αφαιρέσει αυτό το τηλέφωνο, δεν μπορείτε να κάνετε ξανά σύζευξη. Οι εγγραφές στην Κρυπτογραφημένη αρχειοθήκη παραμένουν."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact deletes the device below with its requests, history and local name on this phone. The contact gets no message. To use the device again, block this phone on the other device and remove it from Blocked devices there, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in Encrypted archive stay."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact elimina de este teléfono el dispositivo de abajo con sus solicitudes, su historial y su nombre local. El contacto no recibe ningún mensaje. Para volver a usar el dispositivo, bloquea este teléfono en el otro dispositivo y quítalo allí de “Dispositivos bloqueados”; después vuelvan a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Los registros de Archivo de respaldo cifrado se conservan."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact poistaa alla olevan laitteen sekä sen pyynnöt, historian ja paikallisen nimen tästä puhelimesta. Yhteyshenkilö ei saa viestiä. Jos haluat käyttää laitetta uudelleen, estä tämä puhelin toisella laitteella, poista se siellä kohdasta Estetyt laitteet ja muodosta sitten pari uudelleen. Jos toinen laite ei voi poistaa tätä puhelinta, et voi muodostaa paria uudelleen. Salatun arkiston merkinnät säilyvät."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact supprime de ce téléphone l’appareil ci-dessous avec ses demandes, son historique et son nom local. Le contact ne reçoit aucun message. Pour réutiliser l’appareil, bloquez ce téléphone sur l’autre appareil et supprimez-le des Appareils bloqués sur cet autre appareil, puis refaites l’appairage. Si l’autre appareil ne peut pas supprimer ce téléphone, vous ne pourrez pas refaire l’appairage. Les enregistrements de l’Archive chiffrée sont conservés."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "‏Pact מוחק מהטלפון הזה את המכשיר שלהלן עם הבקשות, ההיסטוריה והשם המקומי שלו. איש הקשר לא מקבל הודעה. כדי להשתמש במכשיר שוב, יש לחסום במכשיר השני את הטלפון הזה ולהסיר אותו שם מהרשימה ״מכשירים חסומים״, ואז לבצע צימוד מחדש. אם המכשיר השני לא יכול להסיר את הטלפון הזה, לא יהיה אפשר לבצע צימוד מחדש. רשומות ב״ארכיון מוצפן״ נשארות."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact इस फ़ोन से नीचे वाला डिवाइस, उसके अनुरोध, इतिहास और लोकल नाम मिटा देगा। संपर्क को कोई संदेश नहीं मिलता। डिवाइस को फिर इस्तेमाल करने के लिए, दूसरे डिवाइस पर इस फ़ोन को ब्लॉक करें और वहाँ “ब्लॉक किए गए डिवाइस” से इसे हटाएँ, फिर दोबारा पेयर करें। अगर दूसरा डिवाइस इस फ़ोन को नहीं हटा सकता, तो आप फिर पेयर नहीं कर सकते। “एन्क्रिप्टेड आर्काइव” के रिकॉर्ड बने रहते हैं।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A Pact törli erről a telefonról az alábbi eszközt a kéréseivel, előzményeivel és helyi nevével együtt. A névjegy nem kap üzenetet. Az eszköz újbóli használatához tiltsa le ezt a telefont a másik eszközön, ott távolítsa el a Letiltott eszközök közül, majd párosítson újra. Ha a másik eszköz nem tudja eltávolítani ezt a telefont, nem párosíthat újra. A Titkosított archívumban lévő bejegyzések megmaradnak."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact menghapus perangkat di bawah beserta permintaan, riwayat, dan nama lokalnya di ponsel ini. Kontak tidak mendapat pesan. Untuk memakai perangkat itu lagi, blokir ponsel ini di perangkat lain tersebut dan hapus dari Perangkat yang diblokir di sana, lalu pasangkan lagi. Jika perangkat lain itu tidak dapat menghapus ponsel ini, Anda tidak dapat memasangkannya lagi. Catatan di Arsip terenkripsi tetap ada."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact elimina da questo telefono il dispositivo qui sotto con le sue richieste, la cronologia e il nome locale. Il contatto non riceve alcun messaggio. Per usare di nuovo il dispositivo, blocca questo telefono sull’altro dispositivo e rimuovilo lì da “Dispositivi bloccati”, poi rifai l’abbinamento. Se l’altro dispositivo non può rimuovere questo telefono, non potrai rifare l’abbinamento. I dati in Archivio cifrato restano."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "下の端末と、そのリクエスト、履歴、ローカル名をこの端末から削除します。連絡先にメッセージは届きません。相手の端末をもう一度使うには、相手の端末でこの端末をブロックし、そこの「ブロックした端末」から削除してから、もう一度ペアリングしてください。相手の端末でこの端末を削除できない場合、もう一度ペアリングすることはできません。「暗号化アーカイブ」の記録は残ります。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact ქვემოთ მოცემულ მოწყობილობას ამ ტელეფონზე მისი მოთხოვნებით, ისტორიითა და ლოკალური სახელით წაშლის. კონტაქტი შეტყობინებას არ იღებს. მოწყობილობის ხელახლა გამოსაყენებლად მეორე მოწყობილობაზე დაბლოკეთ ეს ტელეფონი და იქ „დაბლოკილი მოწყობილობებიდან“ ამოიღეთ, შემდეგ კი ხელახლა დაწყვილდით. თუ მეორე მოწყობილობა ამ ტელეფონს ვერ ამოიღებს, ხელახლა დაწყვილებას ვერ შეძლებთ. „დაშიფრული არქივის“ ჩანაწერები რჩება."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아래 기기와 그 요청, 기록, 로컬 이름을 이 휴대전화에서 삭제해요. 연락처에는 메시지가 가지 않아요. 기기를 다시 사용하려면 상대 기기에서 이 휴대전화를 차단하고 그 기기의 “차단한 기기”에서 삭제한 다음 다시 페어링하세요. 상대 기기에서 이 휴대전화를 삭제할 수 없으면 다시 페어링할 수 없어요. 암호화한 아카이브의 기록은 남아요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact memadamkan peranti di bawah berserta permintaan, sejarah dan nama setempatnya pada telefon ini. Kenalan itu tidak menerima mesej. Untuk menggunakan peranti itu lagi, sekat telefon ini pada peranti yang satu lagi dan alih keluarnya daripada Peranti disekat di situ, kemudian bergandingan semula. Jika peranti yang satu lagi tidak dapat mengalih keluar telefon ini, anda tidak boleh bergandingan semula. Rekod dalam Arkib yang disulitkan akan kekal."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact sletter enheten nedenfor med forespørsler, historikk og lokalt navn på denne telefonen. Kontakten får ingen melding. For å bruke enheten igjen må du blokkere denne telefonen på den andre enheten og fjerne den fra Blokkerte enheter der, og deretter parkoble på nytt. Hvis den andre enheten ikke kan fjerne denne telefonen, kan dere ikke parkoble igjen. Oppføringer i Kryptert arkiv blir værende."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact verwijdert het apparaat hieronder met de verzoeken, geschiedenis en lokale naam ervan van deze telefoon. Het contact krijgt geen bericht. Wil je het apparaat weer gebruiken, blokkeer deze telefoon dan op het andere apparaat, verwijder hem daar uit Geblokkeerde apparaten en koppel daarna opnieuw. Als het andere apparaat deze telefoon niet kan verwijderen, kun je niet opnieuw koppelen. Gegevens in Versleuteld archief blijven bestaan."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact usunie z tego telefonu poniższe urządzenie wraz z jego prośbami, historią i nazwą lokalną. Kontakt nie dostanie wiadomości. Aby znów używać urządzenia, zablokuj ten telefon na drugim urządzeniu i usuń go tam z listy „Zablokowane urządzenia”, a potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Wpisy w sekcji „Zaszyfrowane archiwum” pozostaną."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Pact apaga deste celular o dispositivo abaixo com as solicitações, o histórico e o nome local dele. O contato não recebe nenhuma mensagem. Para usar o dispositivo de novo, bloqueie este celular no outro dispositivo e remova-o de “Dispositivos bloqueados” lá; depois emparelhe de novo. Se o outro dispositivo não puder remover este celular, não será possível emparelhar de novo. Os registros em Backup criptografado permanecem."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact șterge de pe acest telefon dispozitivul de mai jos împreună cu cererile, istoricul și numele lui local. Contactul nu primește niciun mesaj. Pentru a folosi din nou dispozitivul, blochează acest telefon pe celălalt dispozitiv și elimină-l acolo din Dispozitive blocate, apoi faceți din nou asocierea. Dacă celălalt dispozitiv nu poate elimina acest telefon, nu puteți face din nou asocierea. Înregistrările din Arhiva criptată rămân."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact удалит с этого телефона указанное ниже устройство, его запросы, историю и локальное имя. Контакт не получит сообщения. Чтобы снова использовать устройство, на другом устройстве заблокируйте этот телефон и удалите его из раздела «Заблокированные устройства», затем выполните сопряжение заново. Если другое устройство не может удалить этот телефон, повторное сопряжение невозможно. Записи в разделе «Зашифрованный архив» останутся."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact raderar enheten nedan med förfrågningar, historik och lokalt namn på den här telefonen. Kontakten får inget meddelande. För att använda enheten igen, blockera den här telefonen på den andra enheten och ta bort den från Blockerade enheter där, och parkoppla sedan på nytt. Om den andra enheten inte kan ta bort telefonen kan du inte parkoppla igen. Posterna i Krypterat arkiv finns kvar."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact จะลบอุปกรณ์ด้านล่างพร้อมคำขอ ประวัติ และชื่อในเครื่องของอุปกรณ์นั้นออกจากโทรศัพท์เครื่องนี้ ผู้ติดต่อจะไม่ได้รับข้อความ หากต้องการใช้อุปกรณ์นี้อีก ให้บล็อกโทรศัพท์เครื่องนี้บนอุปกรณ์อีกเครื่อง แล้วนำออกจาก “อุปกรณ์ที่บล็อก” บนเครื่องนั้น แล้วจับคู่อีกครั้ง หากอุปกรณ์อีกเครื่องนำโทรศัพท์เครื่องนี้ออกไม่ได้ คุณจะจับคู่อีกครั้งไม่ได้ ข้อมูลใน “ไฟล์เก็บถาวรที่เข้ารหัส” จะยังอยู่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact aşağıdaki cihazı istekleri, geçmişi ve yerel adıyla birlikte bu telefondan siler. Kişiye mesaj gitmez. Cihazı yeniden kullanmak için diğer cihazda bu telefonu engelleyin ve oradaki Engellenen cihazlar bölümünden kaldırın, ardından yeniden eşleşin. Diğer cihaz bu telefonu kaldıramıyorsa yeniden eşleşemezsiniz. Şifreli arşiv bölümündeki kayıtlar kalır."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact видалить із цього телефона наведений нижче пристрій, його запити, історію та локальне ім’я. Контакт не отримає повідомлення. Щоб знову користуватися пристроєм, заблокуйте цей телефон на іншому пристрої, видаліть його там із розділу «Заблоковані пристрої», а потім створіть пару ще раз. Якщо інший пристрій не може видалити цей телефон, створити пару ще раз неможливо. Записи в розділі «Зашифрований архів» залишаться."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact xóa thiết bị dưới đây cùng các yêu cầu, lịch sử và tên trên máy của nó khỏi điện thoại này. Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy chặn điện thoại này trên thiết bị kia và xóa nó khỏi Thiết bị đã chặn ở đó, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong Bản lưu trữ mã hóa vẫn còn."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact 将从此手机删除下面的设备及其请求、历史记录和本地名称。联系人不会收到消息。如需再次使用该设备，请在对方设备上屏蔽此手机，并在那里从“已屏蔽的设备”中移除，然后重新配对。如果对方设备无法移除此手机，则无法重新配对。“加密归档”中的记录会保留。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact 會從此手機刪除下列裝置及其請求、歷史紀錄和本機名稱。聯絡人不會收到訊息。如要再次使用該裝置，請在對方裝置上封鎖此手機，並在該裝置的「已封鎖的裝置」中移除，然後重新配對。如果對方裝置無法移除此手機，則無法重新配對。「加密封存檔」中的紀錄會保留。"
-          }
-        }
-      }
-    },
     "Pact keeps this device because a link between two phones needs it." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -135070,193 +134497,1530 @@
         }
       }
     },
-    "If an update removed your contacts, open “Manage devices and recovery”, then “Encrypted archive”, to see their names and old decisions. Pair again with each contact that you did not block." : {
+    "Old, unverified records and steps to replace a lost phone." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إذا أزال تحديث جهات اتصالك، يمكن فتح «إدارة الأجهزة والاستعادة»، ثم «الأرشيف المشفّر»، للاطلاع على أسمائها وقراراتها القديمة. يجب الإقران مرة أخرى مع كل جهة اتصال لم يسبق لك حظرها."
+            "value" : "سجلات قديمة لم يتم التحقق منها وخطوات استبدال هاتف مفقود."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokud aktualizace odstranila vaše kontakty, otevřete „Správa zařízení a obnovení“ a potom „Šifrovaný archiv“, kde uvidíte jejich jména a stará rozhodnutí. S každým kontaktem, který nemáte zablokovaný, se spárujte znovu."
+            "value" : "Staré neověřené záznamy a kroky k nahrazení ztraceného telefonu."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Har en opdatering fjernet dine kontakter, så åbn “Administrér enheder og gendannelse” og derefter “Krypteret arkiv” for at se deres navne og gamle beslutninger. Par igen med hver kontakt, du ikke har blokeret."
+            "value" : "Gamle, ubekræftede poster og trin til at erstatte en mistet telefon."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Falls ein Update Ihre Kontakte entfernt hat, öffnen Sie „Geräte und Wiederherstellung verwalten“ und dann „Verschlüsseltes Archiv“, um die Namen und alten Entscheidungen zu sehen. Koppeln Sie sich mit jedem Kontakt, den Sie nicht blockiert haben, neu."
+            "value" : "Alte, nicht verifizierte Einträge und Schritte zum Ersetzen eines verlorenen Telefons."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αν μια ενημέρωση αφαίρεσε τις επαφές σας, ανοίξτε «Διαχείριση συσκευών και ανάκτησης» και μετά «Κρυπτογραφημένη αρχειοθήκη» για να δείτε τα ονόματά τους και τις παλιές αποφάσεις. Κάντε ξανά σύζευξη με κάθε επαφή που δεν αποκλείσατε."
+            "value" : "Παλιές, μη επαληθευμένες εγγραφές και βήματα για την αντικατάσταση χαμένου τηλεφώνου."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If an update removed your contacts, open “Manage devices and recovery”, then “Encrypted archive”, to see their names and old decisions. Pair again with each contact that you did not block."
+            "value" : "Old, unverified records and steps to replace a lost phone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si una actualización quitó tus contactos, abre “Administrar dispositivos y recuperación” y después “Archivo de respaldo cifrado” para ver sus nombres y decisiones anteriores. Vuelve a emparejar con cada contacto que no hayas bloqueado."
+            "value" : "Registros antiguos sin verificar y pasos para reemplazar un teléfono perdido."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jos päivitys poisti yhteyshenkilösi, avaa ”Hallitse laitteita ja palautusta” ja sitten ”Salattu arkisto”, niin näet heidän nimensä ja vanhat päätökset. Muodosta pari uudelleen jokaisen yhteyshenkilön kanssa, jota et estänyt."
+            "value" : "Vanhat, vahvistamattomat tiedot ja ohjeet kadonneen puhelimen korvaamiseen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si une mise à jour a supprimé vos contacts, ouvrez « Gérer les appareils et la récupération », puis « Archive chiffrée », pour voir leurs noms et les anciennes décisions. Refaites l’appairage avec chaque contact que vous n’avez pas bloqué."
+            "value" : "Anciennes données non vérifiées et étapes pour remplacer un téléphone perdu."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אם עדכון הסיר את אנשי הקשר שלך, יש לפתוח את ״ניהול מכשירים ושחזור״ ואז את ״ארכיון מוצפן״ כדי לראות את השמות שלהם ואת ההחלטות הקודמות. יש לבצע שוב צימוד עם כל איש קשר שלא חסמת."
+            "value" : "רשומות ישנות שלא אומתו ושלבים להחלפת טלפון שאבד."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अगर किसी अपडेट ने आपके संपर्क हटा दिए, तो उनके नाम और पुराने फ़ैसले देखने के लिए “डिवाइस और रिकवरी प्रबंधित करें” खोलें, फिर “एन्क्रिप्टेड आर्काइव”। जिन संपर्कों को ब्लॉक नहीं किया था, उनमें से हर एक के साथ फिर पेयर करें।"
+            "value" : "पुराने, असत्यापित रिकॉर्ड और खोए हुए फ़ोन को बदलने के चरण।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ha egy frissítés eltávolította a névjegyeit, a nevüket és a régi döntéseket itt találja: „Eszközök és helyreállítás kezelése”, majd „Titkosított archívum”. Párosítson újra minden névjeggyel, akit nem tiltott le."
+            "value" : "Régi, ellenőrizetlen bejegyzések és az elveszett telefon cseréjének lépései."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jika suatu pembaruan menghapus kontak Anda, buka “Kelola perangkat dan pemulihan”, lalu “Arsip terenkripsi”, untuk melihat nama dan keputusan lama mereka. Pasangkan lagi dengan tiap kontak yang tidak Anda blokir."
+            "value" : "Catatan lama yang belum diverifikasi dan langkah untuk mengganti ponsel yang hilang."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Gestisci dispositivi e recupero”, poi “Archivio cifrato”, per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
+            "value" : "Vecchi dati non verificati e passaggi per sostituire un telefono smarrito."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更新で連絡先が削除された場合は、「端末と復旧を管理」の「暗号化アーカイブ」を開くと、その名前と以前の判断を確認できます。ブロックしていない各連絡先と、もう一度ペアリングしてください。"
+            "value" : "未検証の古い記録と、紛失した電話を置き換える手順。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "თუ განახლებამ თქვენი კონტაქტები წაშალა, გახსენით „მოწყობილობების მართვა და აღდგენა“, შემდეგ „დაშიფრული არქივი“, რომ ნახოთ მათი სახელები და ძველი გადაწყვეტილებები. ხელახლა დაწყვილდით ყველა კონტაქტთან, რომელიც არ დაგიბლოკავთ."
+            "value" : "ძველი, დაუდასტურებელი ჩანაწერები და დაკარგული ტელეფონის შეცვლის ნაბიჯები."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "업데이트 후 연락처가 사라졌다면 ‘기기 관리 및 복구’, ‘암호화한 아카이브’를 차례로 열어 이름과 이전 결정을 확인하세요. 차단하지 않은 각 연락처와 다시 페어링하세요."
+            "value" : "확인되지 않은 이전 기록과 분실한 휴대폰을 교체하는 단계예요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jika kemas kini telah mengalih keluar kenalan anda, buka “Urus peranti dan pemulihan”, kemudian “Arkib yang disulitkan”, untuk melihat nama dan keputusan lama mereka. Bergandingan semula dengan setiap kenalan yang tidak anda sekat."
+            "value" : "Rekod lama yang tidak disahkan dan langkah untuk menggantikan telefon yang hilang."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hvis en oppdatering fjernet kontaktene dine, åpne «Administrer enheter og gjenoppretting» og deretter «Kryptert arkiv» for å se navnene og de gamle avgjørelsene. Parkoble igjen med hver kontakt du ikke har blokkert."
+            "value" : "Gamle, ubekreftede oppføringer og trinn for å erstatte en mistet telefon."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als een update je contacten heeft verwijderd, open dan “Apparaten en herstel beheren” en daarna “Versleuteld archief” om hun namen en oude beslissingen te zien. Koppel opnieuw met elk contact dat je niet hebt geblokkeerd."
+            "value" : "Oude, niet-geverifieerde gegevens en stappen om een verloren telefoon te vervangen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeśli aktualizacja usunęła Twoje kontakty, otwórz „Zarządzaj urządzeniami i odzyskiwaniem”, a potem „Zaszyfrowane archiwum”, aby zobaczyć ich nazwy i dawne decyzje. Sparuj się ponownie z każdym kontaktem, który nie jest przez Ciebie zablokowany."
+            "value" : "Stare, niezweryfikowane wpisy i kroki wymiany utraconego telefonu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se uma atualização removeu seus contatos, abra “Gerenciar dispositivos e recuperação” e depois “Backup criptografado” para ver os nomes deles e as decisões antigas. Emparelhe de novo com cada contato que você não bloqueou."
+            "value" : "Registros antigos não verificados e etapas para substituir um celular perdido."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dacă o actualizare ți-a eliminat contactele, deschide „Gestionează dispozitivele și recuperarea”, apoi „Arhiva criptată”, pentru a vedea numele lor și deciziile vechi. Fă din nou asocierea cu fiecare contact pe care nu l-ai blocat."
+            "value" : "Înregistrări vechi, neverificate, și pași pentru înlocuirea unui telefon pierdut."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если после обновления контакты исчезли, откройте «Устройства и восстановление», затем «Зашифрованный архив»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
+            "value" : "Старые непроверенные записи и шаги по замене потерянного телефона."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Om en uppdatering tog bort dina kontakter, öppna ”Hantera enheter och återställning” och sedan ”Krypterat arkiv” för att se deras namn och tidigare beslut. Parkoppla på nytt med varje kontakt som du inte har blockerat."
+            "value" : "Gamla, overifierade poster och steg för att ersätta en borttappad telefon."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "หากการอัปเดตนำผู้ติดต่อของคุณออก ให้เปิด “จัดการอุปกรณ์และการกู้คืน” แล้วเปิด “ไฟล์เก็บถาวรที่เข้ารหัส” เพื่อดูชื่อและการตัดสินใจเก่า จับคู่อีกครั้งกับผู้ติดต่อแต่ละคนที่คุณไม่ได้บล็อก"
+            "value" : "ระเบียนเก่าที่ยังไม่ได้ตรวจสอบและขั้นตอนการเปลี่ยนโทรศัพท์ที่สูญหาย"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bir güncelleme kişilerinizi kaldırdıysa adlarını ve eski kararları görmek için önce “Cihazları ve kurtarmayı yönet”, ardından “Şifreli arşiv” bölümünü açın. Engellemediğiniz her kişiyle yeniden eşleşin."
+            "value" : "Eski, doğrulanmamış kayıtlar ve kayıp telefonu değiştirme adımları."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо після оновлення зникли контакти, відкрийте «Керування пристроями та відновлення», а потім «Зашифрований архів», щоб побачити їхні імена та давні рішення. Створіть пару ще раз із кожним контактом, якого ви не заблокували."
+            "value" : "Старі неперевірені записи та кроки для заміни втраченого телефону."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nếu một bản cập nhật đã xóa liên hệ của bạn, hãy mở “Quản lý thiết bị và khôi phục”, rồi “Bản lưu trữ mã hóa” để xem tên và các quyết định cũ của họ. Ghép đôi lại với từng liên hệ mà bạn chưa chặn."
+            "value" : "Bản ghi cũ chưa được xác minh và các bước để thay thế điện thoại bị mất."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果某次更新移除了你的联系人，请打开“管理设备和恢复”，然后打开“加密归档”，查看其中的名称和旧决定。请与每位你没有屏蔽的联系人重新配对。"
+            "value" : "未经验证的旧记录，以及更换丢失手机的步骤。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果某次更新移除了你的聯絡人，請開啟「管理裝置和復原」，再開啟「加密封存檔」，查看他們的名稱和先前的決定。請與每位未被你封鎖的聯絡人重新配對。"
+            "value" : "未經驗證的舊記錄，以及更換遺失手機的步驟。"
+          }
+        }
+      }
+    },
+    "Restore an archive before you start to pair on this phone. Restore creates a new identity." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب استعادة الأرشيف قبل بدء الإقران على هذا الهاتف. تنشئ الاستعادة هوية جديدة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obnovte archiv dříve, než na tomto telefonu začnete s párováním. Obnovením vznikne nová identita."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gendan et arkiv, før du begynder at parre på denne telefon. Gendannelse opretter en ny identitet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stellen Sie ein Archiv wieder her, bevor Sie auf diesem Telefon mit dem Koppeln beginnen. Die Wiederherstellung erstellt eine neue Identität."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επαναφέρετε μια αρχειοθήκη πριν ξεκινήσετε τη σύζευξη σε αυτό το τηλέφωνο. Η επαναφορά δημιουργεί νέα ταυτότητα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore an archive before you start to pair on this phone. Restore creates a new identity."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaura un archivo de respaldo antes de empezar a emparejar en este teléfono. Restaurar crea una identidad nueva."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palauta arkisto, ennen kuin aloitat pariliitoksen tällä puhelimella. Palautus luo uuden identiteetin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurez une archive avant de commencer l’appairage sur ce téléphone. La restauration crée une nouvelle identité."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לשחזר ארכיון לפני שמתחילים בצימוד בטלפון הזה. השחזור יוצר זהות חדשה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ोन पर पेयर करना शुरू करने से पहले आर्काइव रीस्टोर करें। रीस्टोर से नई पहचान बनती है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Állítsa vissza az archívumot, mielőtt párosítani kezd ezen a telefonon. A visszaállítás új identitást hoz létre."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulihkan arsip sebelum Anda mulai melakukan pemasangan di ponsel ini. Pemulihan membuat identitas baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina un archivio prima di iniziare l’abbinamento su questo telefono. Il ripristino crea una nuova identità."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この電話でペアリングを始める前に、アーカイブを復元してください。復元すると新しいアイデンティティが作成されます。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "აღადგინეთ არქივი, სანამ ამ ტელეფონზე დაწყვილებას დაიწყებთ. აღდგენა ახალ იდენტობას ქმნის."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대폰에서 페어링을 시작하기 전에 아카이브를 복원하세요. 복원하면 새 신원이 만들어져요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulihkan arkib sebelum anda mula bergandingan pada telefon ini. Pemulihan mencipta identiti baharu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjenopprett et arkiv før du begynner å parkoble på denne telefonen. Gjenoppretting lager en ny identitet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zet een archief terug voordat je op deze telefoon begint te koppelen. Terugzetten maakt een nieuwe identiteit."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywróć archiwum, zanim zaczniesz parowanie na tym telefonie. Przywrócenie tworzy nową tożsamość."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaure um backup antes de começar a emparelhar neste celular. A restauração cria uma nova identidade."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurează o arhivă înainte de a începe asocierea pe acest telefon. Restaurarea creează o identitate nouă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановите архив до первого сопряжения на этом телефоне. При восстановлении создаётся новая идентичность."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återställ ett arkiv innan du börjar parkoppla på den här telefonen. Återställningen skapar en ny identitet."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กู้คืนไฟล์เก็บถาวรก่อนเริ่มจับคู่บนโทรศัพท์เครื่องนี้ การกู้คืนจะสร้างตัวตนใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefonda eşleşmeye başlamadan önce arşivi geri yükleyin. Geri yükleme yeni bir kimlik oluşturur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновіть архів, перш ніж створювати пару на цьому телефоні. Відновлення створює нову ідентичність."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy khôi phục bản lưu trữ trước khi bắt đầu ghép đôi trên điện thoại này. Khôi phục sẽ tạo danh tính mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先恢复归档，再在这部手机上开始配对。恢复会创建新身份。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先還原封存檔，再於這部手機開始配對。還原會建立新身分。"
+          }
+        }
+      }
+    },
+    "Restore archive" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استعادة أرشيف"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obnovit archiv"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gendan arkiv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiv wiederherstellen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επαναφορά αρχειοθήκης"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore archive"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar un archivo de respaldo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palauta arkisto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer une archive"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שחזור ארכיון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आर्काइव रीस्टोर करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archívum visszaállítása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulihkan arsip"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina archivio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アーカイブを復元"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "არქივის აღდგენა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아카이브 복원"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulihkan arkib"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjenopprett arkiv"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archief terugzetten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przywróć archiwum"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar backup"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurează arhiva"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить архив"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återställ arkiv"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กู้คืนไฟล์เก็บถาวร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arşivi geri yükle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновити архів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khôi phục bản lưu trữ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复归档"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還原封存檔"
+          }
+        }
+      }
+    },
+    "Recovered data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البيانات المستعادة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obnovená data"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gendannede data"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederhergestellte Daten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανακτημένα δεδομένα"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovered data"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos recuperados"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palautetut tiedot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données récupérées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נתונים ששוחזרו"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकवर किया गया डेटा"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helyreállított adatok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data yang dipulihkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati recuperati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復元されたデータ"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "აღდგენილი მონაცემები"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구한 데이터"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data dipulihkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gjenopprettede data"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstelde gegevens"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odzyskane dane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados recuperados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date recuperate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановленные данные"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Återställda data"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลที่กู้คืน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurtarılan veri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновлені дані"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu đã khôi phục"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复出的数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已復原的資料"
+          }
+        }
+      }
+    },
+    "If an update removed your contacts, open “Manage devices and recovery”, then “Recovered data”, to see their names and old decisions. Pair again with each contact that you did not block." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا أزال تحديث جهات اتصالك، يمكن فتح «إدارة الأجهزة والاستعادة»، ثم «البيانات المستعادة»، للاطلاع على أسمائها وقراراتها القديمة. يجب الإقران مرة أخرى مع كل جهة اتصال لم يسبق لك حظرها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokud aktualizace odstranila vaše kontakty, otevřete „Správa zařízení a obnovení“ a potom „Obnovená data“, kde uvidíte jejich jména a stará rozhodnutí. S každým kontaktem, který nemáte zablokovaný, se spárujte znovu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Har en opdatering fjernet dine kontakter, så åbn “Administrér enheder og gendannelse” og derefter “Gendannede data” for at se deres navne og gamle beslutninger. Par igen med hver kontakt, du ikke har blokeret."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falls ein Update Ihre Kontakte entfernt hat, öffnen Sie „Geräte und Wiederherstellung verwalten“ und dann „Wiederhergestellte Daten“, um die Namen und alten Entscheidungen zu sehen. Koppeln Sie sich mit jedem Kontakt, den Sie nicht blockiert haben, neu."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν μια ενημέρωση αφαίρεσε τις επαφές σας, ανοίξτε «Διαχείριση συσκευών και ανάκτησης» και μετά «Ανακτημένα δεδομένα» για να δείτε τα ονόματά τους και τις παλιές αποφάσεις. Κάντε ξανά σύζευξη με κάθε επαφή που δεν αποκλείσατε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If an update removed your contacts, open “Manage devices and recovery”, then “Recovered data”, to see their names and old decisions. Pair again with each contact that you did not block."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si una actualización quitó tus contactos, abre “Administrar dispositivos y recuperación” y después “Datos recuperados” para ver sus nombres y decisiones anteriores. Vuelve a emparejar con cada contacto que no hayas bloqueado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos päivitys poisti yhteyshenkilösi, avaa ”Hallitse laitteita ja palautusta” ja sitten ”Palautetut tiedot”, niin näet heidän nimensä ja vanhat päätökset. Muodosta pari uudelleen jokaisen yhteyshenkilön kanssa, jota et estänyt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si une mise à jour a supprimé vos contacts, ouvrez « Gérer les appareils et la récupération », puis « Données récupérées », pour voir leurs noms et les anciennes décisions. Refaites l’appairage avec chaque contact que vous n’avez pas bloqué."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אם עדכון הסיר את אנשי הקשר שלך, יש לפתוח את ״ניהול מכשירים ושחזור״ ואז את ״נתונים ששוחזרו״ כדי לראות את השמות שלהם ואת ההחלטות הקודמות. יש לבצע שוב צימוד עם כל איש קשר שלא חסמת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर किसी अपडेट ने आपके संपर्क हटा दिए, तो उनके नाम और पुराने फ़ैसले देखने के लिए “डिवाइस और रिकवरी प्रबंधित करें” खोलें, फिर “रिकवर किया गया डेटा”। जिन संपर्कों को ब्लॉक नहीं किया था, उनमें से हर एक के साथ फिर पेयर करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha egy frissítés eltávolította a névjegyeit, a nevüket és a régi döntéseket itt találja: „Eszközök és helyreállítás kezelése”, majd „Helyreállított adatok”. Párosítson újra minden névjeggyel, akit nem tiltott le."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika suatu pembaruan menghapus kontak Anda, buka “Kelola perangkat dan pemulihan”, lalu “Data yang dipulihkan”, untuk melihat nama dan keputusan lama mereka. Pasangkan lagi dengan tiap kontak yang tidak Anda blokir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Gestisci dispositivi e recupero”, poi “Dati recuperati”, per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新で連絡先が削除された場合は、「端末と復旧を管理」の「復元されたデータ」を開くと、その名前と以前の判断を確認できます。ブロックしていない各連絡先と、もう一度ペアリングしてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "თუ განახლებამ თქვენი კონტაქტები წაშალა, გახსენით „მოწყობილობების მართვა და აღდგენა“, შემდეგ „აღდგენილი მონაცემები“, რომ ნახოთ მათი სახელები და ძველი გადაწყვეტილებები. ხელახლა დაწყვილდით ყველა კონტაქტთან, რომელიც არ დაგიბლოკავთ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 후 연락처가 사라졌다면 ‘기기 관리 및 복구’, ‘복구한 데이터’를 차례로 열어 이름과 이전 결정을 확인하세요. 차단하지 않은 각 연락처와 다시 페어링하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika kemas kini telah mengalih keluar kenalan anda, buka “Urus peranti dan pemulihan”, kemudian “Data dipulihkan”, untuk melihat nama dan keputusan lama mereka. Bergandingan semula dengan setiap kenalan yang tidak anda sekat."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis en oppdatering fjernet kontaktene dine, åpne «Administrer enheter og gjenoppretting» og deretter «Gjenopprettede data» for å se navnene og de gamle avgjørelsene. Parkoble igjen med hver kontakt du ikke har blokkert."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als een update je contacten heeft verwijderd, open dan “Apparaten en herstel beheren” en daarna “Herstelde gegevens” om hun namen en oude beslissingen te zien. Koppel opnieuw met elk contact dat je niet hebt geblokkeerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli aktualizacja usunęła Twoje kontakty, otwórz „Zarządzaj urządzeniami i odzyskiwaniem”, a potem „Odzyskane dane”, aby zobaczyć ich nazwy i dawne decyzje. Sparuj się ponownie z każdym kontaktem, który nie jest przez Ciebie zablokowany."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se uma atualização removeu seus contatos, abra “Gerenciar dispositivos e recuperação” e depois “Dados recuperados” para ver os nomes deles e as decisões antigas. Emparelhe de novo com cada contato que você não bloqueou."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dacă o actualizare ți-a eliminat contactele, deschide „Gestionează dispozitivele și recuperarea”, apoi „Date recuperate”, pentru a vedea numele lor și deciziile vechi. Fă din nou asocierea cu fiecare contact pe care nu l-ai blocat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если после обновления контакты исчезли, откройте «Устройства и восстановление», затем «Восстановленные данные»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om en uppdatering tog bort dina kontakter, öppna ”Hantera enheter och återställning” och sedan ”Återställda data” för att se deras namn och tidigare beslut. Parkoppla på nytt med varje kontakt som du inte har blockerat."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากการอัปเดตนำผู้ติดต่อของคุณออก ให้เปิด “จัดการอุปกรณ์และการกู้คืน” แล้วเปิด “ข้อมูลที่กู้คืน” เพื่อดูชื่อและการตัดสินใจเก่า จับคู่อีกครั้งกับผู้ติดต่อแต่ละคนที่คุณไม่ได้บล็อก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir güncelleme kişilerinizi kaldırdıysa adlarını ve eski kararları görmek için önce “Cihazları ve kurtarmayı yönet”, ardından “Kurtarılan veri” bölümünü açın. Engellemediğiniz her kişiyle yeniden eşleşin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо після оновлення зникли контакти, відкрийте «Керування пристроями та відновлення», а потім «Відновлені дані», щоб побачити їхні імена та давні рішення. Створіть пару ще раз із кожним контактом, якого ви не заблокували."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu một bản cập nhật đã xóa liên hệ của bạn, hãy mở “Quản lý thiết bị và khôi phục”, rồi “Dữ liệu đã khôi phục” để xem tên và các quyết định cũ của họ. Ghép đôi lại với từng liên hệ mà bạn chưa chặn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果某次更新移除了你的联系人，请打开“管理设备和恢复”，然后打开“恢复出的数据”，查看其中的名称和旧决定。请与每位你没有屏蔽的联系人重新配对。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果某次更新移除了你的聯絡人，請開啟「管理裝置和復原」，再開啟「已復原的資料」，查看他們的名稱和先前的決定。請與每位未被你封鎖的聯絡人重新配對。"
+          }
+        }
+      }
+    },
+    "No recovered data on this phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد بيانات مستعادة على هذا الهاتف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto telefonu nejsou žádná obnovená data."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen gendannede data på denne telefon."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine wiederhergestellten Daten auf diesem Telefon."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν υπάρχουν ανακτημένα δεδομένα σε αυτό το τηλέφωνο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recovered data on this phone."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay datos recuperados en este teléfono."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tässä puhelimessa ei ole palautettuja tietoja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune donnée récupérée sur ce téléphone."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין בטלפון הזה נתונים ששוחזרו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ोन पर कोई रिकवर किया गया डेटा नहीं है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ezen a telefonon nincsenek helyreállított adatok."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada data yang dipulihkan di ponsel ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun dato recuperato su questo telefono."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末に復元されたデータはありません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ ტელეფონში აღდგენილი მონაცემები არ არის."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대전화에 복구한 데이터가 없어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada data dipulihkan pada telefon ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen gjenopprettede data på denne telefonen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen herstelde gegevens op deze telefoon."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak odzyskanych danych na tym telefonie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há dados recuperados neste celular."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu există date recuperate pe acest telefon."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этом телефоне нет восстановленных данных."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga återställda data på den här telefonen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่มีข้อมูลที่กู้คืนบนโทรศัพท์เครื่องนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefonda kurtarılan veri yok."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На цьому телефоні немає відновлених даних."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điện thoại này không có dữ liệu đã khôi phục."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这部手机上没有恢复出的数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此手機上沒有復原的資料。"
+          }
+        }
+      }
+    },
+    "Delete recovered data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حذف البيانات المستعادة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smazat obnovená data"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slet gendannede data"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederhergestellte Daten löschen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαγραφή ανακτημένων δεδομένων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete recovered data"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar los datos recuperados"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista palautetut tiedot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer les données récupérées"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקת הנתונים ששוחזרו"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिकवर किया गया डेटा मिटाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helyreállított adatok törlése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus data yang dipulihkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina dati recuperati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復元したデータを削除"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "აღდგენილი მონაცემების წაშლა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복구한 데이터 삭제"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Padam data yang dipulihkan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slett gjenopprettede data"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herstelde gegevens wissen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń odzyskane dane"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar dados recuperados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Șterge datele recuperate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить восстановленные данные"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radera återställda data"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลบข้อมูลที่กู้คืน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurtarılan veriyi sil"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити відновлені дані"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa dữ liệu đã khôi phục"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除恢复出的数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除已復原的資料"
+          }
+        }
+      }
+    },
+    "Pact deletes the device below with its requests, history and local name on this phone. The contact gets no message. To use the device again, block this phone on the other device and remove it from Blocked devices there, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in encrypted archive files and in “Recovered data” stay." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحذف Pact الجهاز أدناه مع طلباته وسجلّه واسمه المحلي من هذا الهاتف. لا تصل أي رسالة إلى جهة الاتصال. لاستخدام الجهاز مرة أخرى، يجب حظر هذا الهاتف على الجهاز الآخر وإزالته من «الأجهزة المحظورة» هناك، ثم الإقران مرة أخرى. إذا تعذّر على الجهاز الآخر إزالة هذا الهاتف، فلن يمكن الإقران مرة أخرى. تبقى السجلات الموجودة في ملفات الأرشيف المشفّر وفي «البيانات المستعادة»."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact na tomto telefonu smaže níže uvedené zařízení s jeho žádostmi, historií a místním názvem. Kontakt nedostane žádnou zprávu. Chcete-li zařízení znovu používat, zablokujte na druhém zařízení tento telefon, odeberte ho tam ze Zablokovaných zařízení a potom se spárujte znovu. Pokud druhé zařízení tento telefon odebrat nemůže, nelze se znovu spárovat. Záznamy v souborech šifrovaných archivů a v sekci „Obnovená data“ zůstanou."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact sletter enheden nedenfor med dens anmodninger, historik og lokale navn på denne telefon. Kontakten får ingen besked. Vil du bruge enheden igen, så bloker denne telefon på den anden enhed, fjern den fra Blokerede enheder dér, og par derefter igen. Kan den anden enhed ikke fjerne denne telefon, kan I ikke parre igen. Poster i krypterede arkivfiler og i “Gendannede data” bevares."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact löscht das folgende Gerät mit seinen Anfragen, dem Verlauf und dem lokalen Namen auf diesem Telefon. Der Kontakt erhält keine Nachricht. Um das Gerät wieder zu verwenden, blockieren Sie dieses Telefon auf dem anderen Gerät, entfernen Sie es dort aus „Blockierte Geräte“ und koppeln Sie dann neu. Wenn das andere Gerät dieses Telefon nicht entfernen kann, ist keine neue Kopplung möglich. Einträge in verschlüsselten Archivdateien und in „Wiederhergestellte Daten“ bleiben erhalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact διαγράφει από αυτό το τηλέφωνο την παρακάτω συσκευή με τα αιτήματα, το ιστορικό και το τοπικό της όνομα. Η επαφή δεν λαμβάνει μήνυμα. Για να χρησιμοποιήσετε ξανά τη συσκευή, αποκλείστε αυτό το τηλέφωνο στην άλλη συσκευή και αφαιρέστε το εκεί από τις Αποκλεισμένες συσκευές και μετά κάντε ξανά σύζευξη. Αν η άλλη συσκευή δεν μπορεί να αφαιρέσει αυτό το τηλέφωνο, δεν μπορείτε να κάνετε ξανά σύζευξη. Οι εγγραφές στα αρχεία κρυπτογραφημένης αρχειοθήκης και στα «Ανακτημένα δεδομένα» παραμένουν."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact deletes the device below with its requests, history and local name on this phone. The contact gets no message. To use the device again, block this phone on the other device and remove it from Blocked devices there, then pair again. If the other device cannot remove this phone, you cannot pair again. Records in encrypted archive files and in “Recovered data” stay."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact elimina de este teléfono el dispositivo de abajo con sus solicitudes, su historial y su nombre local. El contacto no recibe ningún mensaje. Para volver a usar el dispositivo, bloquea este teléfono en el otro dispositivo y quítalo allí de “Dispositivos bloqueados”; después vuelvan a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Los registros de los archivos de respaldo cifrados y de “Datos recuperados” se conservan."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact poistaa alla olevan laitteen sekä sen pyynnöt, historian ja paikallisen nimen tästä puhelimesta. Yhteyshenkilö ei saa viestiä. Jos haluat käyttää laitetta uudelleen, estä tämä puhelin toisella laitteella, poista se siellä kohdasta Estetyt laitteet ja muodosta sitten pari uudelleen. Jos toinen laite ei voi poistaa tätä puhelinta, et voi muodostaa paria uudelleen. Merkinnät salatuissa arkistotiedostoissa ja kohdassa ”Palautetut tiedot” säilyvät."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact supprime de ce téléphone l’appareil ci-dessous avec ses demandes, son historique et son nom local. Le contact ne reçoit aucun message. Pour réutiliser l’appareil, bloquez ce téléphone sur l’autre appareil et supprimez-le des Appareils bloqués sur cet autre appareil, puis refaites l’appairage. Si l’autre appareil ne peut pas supprimer ce téléphone, vous ne pourrez pas refaire l’appairage. Les enregistrements dans les fichiers d’archive chiffrée et dans « Données récupérées » sont conservés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact מוחק מהטלפון הזה את המכשיר שלהלן עם הבקשות, ההיסטוריה והשם המקומי שלו. איש הקשר לא מקבל הודעה. כדי להשתמש במכשיר שוב, יש לחסום במכשיר השני את הטלפון הזה ולהסיר אותו שם מהרשימה ״מכשירים חסומים״, ואז לבצע צימוד מחדש. אם המכשיר השני לא יכול להסיר את הטלפון הזה, לא יהיה אפשר לבצע צימוד מחדש. רשומות בקובצי ארכיון מוצפן וב״נתונים ששוחזרו״ נשארות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact इस फ़ोन से नीचे वाला डिवाइस, उसके अनुरोध, इतिहास और लोकल नाम मिटा देगा। संपर्क को कोई संदेश नहीं मिलता। डिवाइस को फिर इस्तेमाल करने के लिए, दूसरे डिवाइस पर इस फ़ोन को ब्लॉक करें और वहाँ “ब्लॉक किए गए डिवाइस” से इसे हटाएँ, फिर दोबारा पेयर करें। अगर दूसरा डिवाइस इस फ़ोन को नहीं हटा सकता, तो आप फिर पेयर नहीं कर सकते। एन्क्रिप्टेड आर्काइव फ़ाइलों और “रिकवर किया गया डेटा” के रिकॉर्ड बने रहते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact törli erről a telefonról az alábbi eszközt a kéréseivel, előzményeivel és helyi nevével együtt. A névjegy nem kap üzenetet. Az eszköz újbóli használatához tiltsa le ezt a telefont a másik eszközön, ott távolítsa el a Letiltott eszközök közül, majd párosítson újra. Ha a másik eszköz nem tudja eltávolítani ezt a telefont, nem párosíthat újra. A titkosított archívumfájlokban és a „Helyreállított adatok” részben lévő bejegyzések megmaradnak."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menghapus perangkat di bawah beserta permintaan, riwayat, dan nama lokalnya di ponsel ini. Kontak tidak mendapat pesan. Untuk memakai perangkat itu lagi, blokir ponsel ini di perangkat lain tersebut dan hapus dari Perangkat yang diblokir di sana, lalu pasangkan lagi. Jika perangkat lain itu tidak dapat menghapus ponsel ini, Anda tidak dapat memasangkannya lagi. Catatan di file arsip terenkripsi dan di “Data yang dipulihkan” tetap ada."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact elimina da questo telefono il dispositivo qui sotto con le sue richieste, la cronologia e il nome locale. Il contatto non riceve alcun messaggio. Per usare di nuovo il dispositivo, blocca questo telefono sull’altro dispositivo e rimuovilo lì da “Dispositivi bloccati”, poi rifai l’abbinamento. Se l’altro dispositivo non può rimuovere questo telefono, non potrai rifare l’abbinamento. I dati nei file di archivio cifrato e in “Dati recuperati” restano."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下の端末と、そのリクエスト、履歴、ローカル名をこの端末から削除します。連絡先にメッセージは届きません。相手の端末をもう一度使うには、相手の端末でこの端末をブロックし、そこの「ブロックした端末」から削除してから、もう一度ペアリングしてください。相手の端末でこの端末を削除できない場合、もう一度ペアリングすることはできません。暗号化アーカイブのファイルと「復元されたデータ」にある記録は残ります。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ქვემოთ მოცემულ მოწყობილობას ამ ტელეფონზე მისი მოთხოვნებით, ისტორიითა და ლოკალური სახელით წაშლის. კონტაქტი შეტყობინებას არ იღებს. მოწყობილობის ხელახლა გამოსაყენებლად მეორე მოწყობილობაზე დაბლოკეთ ეს ტელეფონი და იქ „დაბლოკილი მოწყობილობებიდან“ ამოიღეთ, შემდეგ კი ხელახლა დაწყვილდით. თუ მეორე მოწყობილობა ამ ტელეფონს ვერ ამოიღებს, ხელახლა დაწყვილებას ვერ შეძლებთ. ჩანაწერები დაშიფრული არქივის ფაილებსა და „აღდგენილ მონაცემებში“ რჩება."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래 기기와 그 요청, 기록, 로컬 이름을 이 휴대전화에서 삭제해요. 연락처에는 메시지가 가지 않아요. 기기를 다시 사용하려면 상대 기기에서 이 휴대전화를 차단하고 그 기기의 “차단한 기기”에서 삭제한 다음 다시 페어링하세요. 상대 기기에서 이 휴대전화를 삭제할 수 없으면 다시 페어링할 수 없어요. 암호화한 아카이브 파일과 “복구한 데이터”에 있는 기록은 남아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memadamkan peranti di bawah berserta permintaan, sejarah dan nama setempatnya pada telefon ini. Kenalan itu tidak menerima mesej. Untuk menggunakan peranti itu lagi, sekat telefon ini pada peranti yang satu lagi dan alih keluarnya daripada Peranti disekat di situ, kemudian bergandingan semula. Jika peranti yang satu lagi tidak dapat mengalih keluar telefon ini, anda tidak boleh bergandingan semula. Rekod dalam fail arkib yang disulitkan dan dalam “Data dipulihkan” akan kekal."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact sletter enheten nedenfor med forespørsler, historikk og lokalt navn på denne telefonen. Kontakten får ingen melding. For å bruke enheten igjen må du blokkere denne telefonen på den andre enheten og fjerne den fra Blokkerte enheter der, og deretter parkoble på nytt. Hvis den andre enheten ikke kan fjerne denne telefonen, kan dere ikke parkoble igjen. Oppføringer i krypterte arkivfiler og i «Gjenopprettede data» blir værende."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verwijdert het apparaat hieronder met de verzoeken, geschiedenis en lokale naam ervan van deze telefoon. Het contact krijgt geen bericht. Wil je het apparaat weer gebruiken, blokkeer deze telefoon dan op het andere apparaat, verwijder hem daar uit Geblokkeerde apparaten en koppel daarna opnieuw. Als het andere apparaat deze telefoon niet kan verwijderen, kun je niet opnieuw koppelen. Gegevens in versleutelde archiefbestanden en in “Herstelde gegevens” blijven bestaan."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact usunie z tego telefonu poniższe urządzenie wraz z jego prośbami, historią i nazwą lokalną. Kontakt nie dostanie wiadomości. Aby znów używać urządzenia, zablokuj ten telefon na drugim urządzeniu i usuń go tam z listy „Zablokowane urządzenia”, a potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Wpisy w zaszyfrowanych plikach archiwum i w sekcji „Odzyskane dane” pozostaną."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact apaga deste celular o dispositivo abaixo com as solicitações, o histórico e o nome local dele. O contato não recebe nenhuma mensagem. Para usar o dispositivo de novo, bloqueie este celular no outro dispositivo e remova-o de “Dispositivos bloqueados” lá; depois emparelhe de novo. Se o outro dispositivo não puder remover este celular, não será possível emparelhar de novo. Os registros nos arquivos de backup criptografado e em “Dados recuperados” permanecem."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact șterge de pe acest telefon dispozitivul de mai jos împreună cu cererile, istoricul și numele lui local. Contactul nu primește niciun mesaj. Pentru a folosi din nou dispozitivul, blochează acest telefon pe celălalt dispozitiv și elimină-l acolo din Dispozitive blocate, apoi faceți din nou asocierea. Dacă celălalt dispozitiv nu poate elimina acest telefon, nu puteți face din nou asocierea. Înregistrările din fișierele de arhivă criptată și din „Date recuperate” rămân."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact удалит с этого телефона указанное ниже устройство, его запросы, историю и локальное имя. Контакт не получит сообщения. Чтобы снова использовать устройство, на другом устройстве заблокируйте этот телефон и удалите его из раздела «Заблокированные устройства», затем выполните сопряжение заново. Если другое устройство не может удалить этот телефон, повторное сопряжение невозможно. Записи в файлах зашифрованного архива и в разделе «Восстановленные данные» останутся."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact raderar enheten nedan med förfrågningar, historik och lokalt namn på den här telefonen. Kontakten får inget meddelande. För att använda enheten igen, blockera den här telefonen på den andra enheten och ta bort den från Blockerade enheter där, och parkoppla sedan på nytt. Om den andra enheten inte kan ta bort telefonen kan du inte parkoppla igen. Poster i krypterade arkivfiler och i ”Återställda data” finns kvar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact จะลบอุปกรณ์ด้านล่างพร้อมคำขอ ประวัติ และชื่อในเครื่องของอุปกรณ์นั้นออกจากโทรศัพท์เครื่องนี้ ผู้ติดต่อจะไม่ได้รับข้อความ หากต้องการใช้อุปกรณ์นี้อีก ให้บล็อกโทรศัพท์เครื่องนี้บนอุปกรณ์อีกเครื่อง แล้วนำออกจาก “อุปกรณ์ที่บล็อก” บนเครื่องนั้น แล้วจับคู่อีกครั้ง หากอุปกรณ์อีกเครื่องนำโทรศัพท์เครื่องนี้ออกไม่ได้ คุณจะจับคู่อีกครั้งไม่ได้ ข้อมูลในไฟล์เก็บถาวรที่เข้ารหัสและใน “ข้อมูลที่กู้คืน” จะยังอยู่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact aşağıdaki cihazı istekleri, geçmişi ve yerel adıyla birlikte bu telefondan siler. Kişiye mesaj gitmez. Cihazı yeniden kullanmak için diğer cihazda bu telefonu engelleyin ve oradaki Engellenen cihazlar bölümünden kaldırın, ardından yeniden eşleşin. Diğer cihaz bu telefonu kaldıramıyorsa yeniden eşleşemezsiniz. Şifreli arşiv dosyalarındaki ve “Kurtarılan veri” bölümündeki kayıtlar kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact видалить із цього телефона наведений нижче пристрій, його запити, історію та локальне ім’я. Контакт не отримає повідомлення. Щоб знову користуватися пристроєм, заблокуйте цей телефон на іншому пристрої, видаліть його там із розділу «Заблоковані пристрої», а потім створіть пару ще раз. Якщо інший пристрій не може видалити цей телефон, створити пару ще раз неможливо. Записи у файлах зашифрованих архівів і в розділі «Відновлені дані» залишаться."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact xóa thiết bị dưới đây cùng các yêu cầu, lịch sử và tên trên máy của nó khỏi điện thoại này. Liên hệ đó không nhận được thông báo. Để dùng lại thiết bị, hãy chặn điện thoại này trên thiết bị kia và xóa nó khỏi Thiết bị đã chặn ở đó, rồi ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Các bản ghi trong các tệp lưu trữ mã hóa và trong “Dữ liệu đã khôi phục” vẫn còn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 将从此手机删除下面的设备及其请求、历史记录和本地名称。联系人不会收到消息。如需再次使用该设备，请在对方设备上屏蔽此手机，并在那里从“已屏蔽的设备”中移除，然后重新配对。如果对方设备无法移除此手机，则无法重新配对。加密归档文件和“恢复出的数据”中的记录会保留。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 會從此手機刪除下列裝置及其請求、歷史紀錄和本機名稱。聯絡人不會收到訊息。如要再次使用該裝置，請在對方裝置上封鎖此手機，並在該裝置的「已封鎖的裝置」中移除，然後重新配對。如果對方裝置無法移除此手機，則無法重新配對。加密封存檔檔案和「已復原的資料」中的紀錄會保留。"
           }
         }
       }

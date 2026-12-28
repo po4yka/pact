@@ -6,6 +6,12 @@
     import PactDesign
     import SwiftUI
 
+    extension ArchivedData {
+        var isEmpty: Bool {
+            replacement == nil && contacts.isEmpty && history.isEmpty && haptics == nil
+        }
+    }
+
     /// The restored records: unverified and read-only.
     struct ArchivedRows: View {
         let data: ArchivedData
@@ -13,46 +19,42 @@
         @Environment(\.archiveHaptics) private var preference
 
         var body: some View {
-            if data.replacement != nil || !data.contacts.isEmpty || !data.history.isEmpty
-                || data.haptics != nil
-            {
-                Section {
-                    Text(
-                        requestsText(
-                            "These entries are unverified and read-only. They cannot authorize requests."
-                        )
+            Section {
+                Text(
+                    requestsText(
+                        "These entries are unverified and read-only. They cannot authorize requests."
                     )
-                    if let setting = data.haptics {
-                        Text(
-                            setting == .enabled
-                                ? requestsText("Haptics were on.")
-                                : requestsText("Haptics were off.")
-                        )
-                        if let preference, preference.wrappedValue != (setting == .enabled) {
-                            Button(requestsText("Apply this setting until restart")) {
-                                preference.wrappedValue = setting == .enabled
-                            }
+                )
+                if let setting = data.haptics {
+                    Text(
+                        setting == .enabled
+                            ? requestsText("Haptics were on.")
+                            : requestsText("Haptics were off.")
+                    )
+                    if let preference, preference.wrappedValue != (setting == .enabled) {
+                        Button(requestsText("Apply this setting until restart")) {
+                            preference.wrappedValue = setting == .enabled
                         }
                     }
-                    ForEach(data.contacts.indices, id: \.self) { index in
-                        let contact = data.contacts[index]
-                        VStack(alignment: .leading) {
-                            Text(verbatim: contact.name)
-                            Text(verbatim: contact.fingerprint.inValueOrder()).font(
-                                .caption.monospaced()
-                            )
-                            if contact.revoked { Text(requestsText("Device revoked")) }
-                        }
-                    }
-                    ForEach(data.history.indices, id: \.self) { index in
-                        archivedRecord(data.history[index])
-                    }
-                    Button(requestsText("Delete restored data"), role: .destructive) {
-                        requestDeletion()
-                    }
-                } header: {
-                    Text(requestsText("Restored data"))
                 }
+                ForEach(data.contacts.indices, id: \.self) { index in
+                    let contact = data.contacts[index]
+                    VStack(alignment: .leading) {
+                        Text(verbatim: contact.name)
+                        Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                            .caption.monospaced()
+                        )
+                        if contact.revoked { Text(requestsText("Device revoked")) }
+                    }
+                }
+                ForEach(data.history.indices, id: \.self) { index in
+                    archivedRecord(data.history[index])
+                }
+                Button(requestsText("Delete recovered data"), role: .destructive) {
+                    requestDeletion()
+                }
+            } header: {
+                Text(requestsText("Recovered data"))
             }
         }
 

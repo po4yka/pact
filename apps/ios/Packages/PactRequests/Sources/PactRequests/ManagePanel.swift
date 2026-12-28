@@ -9,6 +9,7 @@
     /// it shows only the tools that work before the first pairing.
     struct ManagePanel: View {
         let model: SavedInbox
+        let showRequests: (() -> Void)?
         let openDevices: () -> Void
         let openCircle: () -> Void
         let openArchive: () -> Void
@@ -24,19 +25,7 @@
                         phones(snapshot)
                         contacts(snapshot)
                     }
-                    Section {
-                        DirectoryRow(
-                            title: requestsText("Encrypted archive"),
-                            symbol: "archivebox",
-                            details: [
-                                requestsText(
-                                    "Contacts, history and settings. Signing keys are not included."
-                                )
-                            ],
-                            action: openArchive
-                        )
-                        .accessibilityIdentifier("manage.archive")
-                    }
+                    archive(snapshot)
                     if let scanner { emergencyCopy(scanner) }
                     Section {
                         DirectoryRow(title: requestsText("Notifications"), symbol: "bell") {
@@ -51,8 +40,56 @@
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { LockJournal(model: model) }
             .disabled(!model.canSwitch)
-            .modifier(DirectoryRoutes(model: model, route: $route))
+            .modifier(DirectoryRoutes(model: model, showRequests: showRequests, route: $route))
             .modifier(LeavesForFile(arrival: model.arrival, stays: route != nil, close: close))
+        }
+
+        /// An archive restores only on a phone with no identity, and only a phone with one can have
+        /// data for a new archive.
+        private func archive(_ snapshot: JournalSnapshot) -> some View {
+            Section {
+                if snapshot.hasIdentity {
+                    DirectoryRow(
+                        title: requestsText("Create encrypted archive"),
+                        symbol: "archivebox",
+                        details: [
+                            requestsText(
+                                "Contacts, history and settings. Signing keys are not included."
+                            )
+                        ],
+                        action: openArchive
+                    )
+                    .accessibilityIdentifier("manage.archive")
+                    DirectoryRow(
+                        title: requestsText("Recovered data"),
+                        symbol: "clock.arrow.circlepath",
+                        details: [
+                            requestsText(
+                                "Old, unverified records and steps to replace a lost phone."
+                            )
+                        ]
+                    ) { route = .recovered }
+                    .accessibilityIdentifier("manage.recovered")
+                } else {
+                    DirectoryRow(
+                        title: requestsText("Restore archive"),
+                        symbol: "arrow.down.doc",
+                        action: openArchive
+                    )
+                    .accessibilityIdentifier("manage.archive")
+                }
+            } header: {
+                header(requestsText("Encrypted archive"))
+            } footer: {
+                if !snapshot.hasIdentity {
+                    Text(
+                        requestsText(
+                            "Restore an archive before you start to pair on this phone. Restore creates a new identity."
+                        )
+                    )
+                    .foregroundStyle(Color(uiColor: .label))
+                }
+            }
         }
 
         private func phones(_ snapshot: JournalSnapshot) -> some View {

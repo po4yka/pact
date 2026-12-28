@@ -33,6 +33,13 @@
             var tasks: [RecoveryTask] = []
             var devices: [SavedDevice] = []
             var history: [TrustHistory] = []
+            /// The data that a restore leaves on this phone.
+            var recovered = ArchivedData(
+                replacement: nil,
+                contacts: [],
+                history: [],
+                haptics: nil
+            )
             /// The next portable calls fail.
             var fails = false
             var unlockFailure: ApprovalError?
@@ -89,6 +96,7 @@
             case .sender: return .sender(state.withLock { $0.sender })
             case .circle: return .circle([])
             case .trustHistory: return .trustHistory(state.withLock { $0.history })
+            case .recovered: return .recovered(state.withLock { $0.recovered })
             case .restore, .remote:
                 state.withLock {
                     $0.names.append(deviceName)

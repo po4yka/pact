@@ -160,6 +160,7 @@ private struct DirectoryScreen: View {
             .navigationDestination(isPresented: $manage) {
                 ManagePanel(
                     model: model,
+                    showRequests: showRequests,
                     openDevices: { devices = true },
                     openCircle: { circle = true },
                     openArchive: { archive = true },
@@ -202,7 +203,7 @@ private struct DirectoryScreen: View {
         .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
             .modifier(WaitingRowScroll(directory: model))
-            .modifier(DirectoryRoutes(model: model, route: $route))
+            .modifier(DirectoryRoutes(model: model, showRequests: showRequests, route: $route))
             .onChange(of: model.pairing == nil) { search = DirectorySearch() }
         #endif
     }

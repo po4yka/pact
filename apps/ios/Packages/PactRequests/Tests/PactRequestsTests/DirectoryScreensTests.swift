@@ -74,6 +74,7 @@
         private func manage(_ model: SavedInbox, close: @escaping () -> Void = {}) -> some View {
             ManagePanel(
                 model: model,
+                showRequests: nil,
                 openDevices: {},
                 openCircle: {},
                 openArchive: {},
@@ -102,17 +103,20 @@
             let tools = [
                 "Link my devices", "Trust history", "Receive keys", "Introduce", "Trust circle",
             ]
-            let always = ["Encrypted archive", "Scan emergency copy", "Notifications"]
+            let archive = ["Create encrypted archive", "Recovered data"]
+            let always = ["Scan emergency copy", "Notifications"]
+            let every = tools + archive + ["Restore archive"] + always
             func shown(_ model: SavedInbox) throws -> [String] {
                 let labels = try accessibilityLabels(of: manage(model), height: 1400)
-                return (tools + always).filter { tool in labels.contains { $0.hasPrefix(tool) } }
+                return every.filter { tool in labels.contains { $0.hasPrefix(tool) } }
             }
-            #expect(try shown(await model()) == tools + always)
-            #expect(try shown(await newPhone()) == always)
+            #expect(try shown(await model()) == tools + archive + always)
+            #expect(try shown(await newPhone()) == ["Restore archive"] + always)
             let blocked = SavedInbox(session: FakeJournalSession(hasIdentity: true))
             await blocked.update(.list)
             #expect(
-                try shown(blocked) == ["Link my devices", "Trust history", "Trust circle"] + always
+                try shown(blocked) == ["Link my devices", "Trust history", "Trust circle"]
+                    + archive + always
             )
         }
 
@@ -148,7 +152,7 @@
             model.lock()
             #expect(
                 try !accessibilityLabels(of: manage(model), height: 900)
-                    .contains { $0.hasPrefix("Encrypted archive") }
+                    .contains { $0.hasPrefix("Create encrypted archive") }
             )
         }
 

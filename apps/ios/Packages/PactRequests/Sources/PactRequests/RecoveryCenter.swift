@@ -74,7 +74,7 @@
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { LockJournal(model: model) }
             .disabled(!model.canSwitch || phase != .active)
-            .modifier(DirectoryRoutes(model: model, route: $route))
+            .modifier(DirectoryRoutes(model: model, showRequests: showRequests, route: $route))
             .modifier(LeavesForFile(arrival: model.arrival, stays: route != nil, close: close))
             .onChange(of: tasks.isEmpty && blocked.isEmpty && route == nil) { _, done in
                 if done { close() }

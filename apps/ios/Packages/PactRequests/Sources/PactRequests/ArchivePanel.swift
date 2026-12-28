@@ -40,29 +40,31 @@
         @Environment(\.dismiss) private var dismiss
         @Environment(\.scenePhase) private var phase
         @State private var importing = false
-        @State private var importType = TransferType.archive
-        @State private var checkedFile: TransferFile?
-        @State private var wrongFile = false
         @State private var exportConsent = false
-        @State private var clearConsent = false
         @State private var document: TransferFile?
         @State private var output: TransferFile?
         @State private var file: Data?
         @State private var key = ""
-        @State private var recovered: ArchivedData?
+        /// Fixed while the panel is open, because a restore creates the identity.
+        @State private var restores: Bool
+        @State private var restored = false
         @State private var reading = false
         @State private var failed = false
         @State private var retired = false
         @State private var storedConsent = false
+
+        init(model: SavedInbox, showRequests: (() -> Void)?) {
+            self.model = model
+            self.showRequests = showRequests
+            _restores = State(initialValue: model.snapshot?.hasIdentity == false)
+        }
 
         /// Nobody can open the archive without this key, and Pact cannot show it again.
         private var keyOnScreen: Bool { output != nil }
 
         var body: some View {
             NavigationStack {
-                contents
-                    .scrollsToRefusedDeviceName(model.deviceName)
-                    .navigationTitle(Text(requestsText("Encrypted archive")))
+                screen
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
@@ -76,17 +78,7 @@
             .privacyCover()
             .interactiveDismissDisabled(model.busy || keyOnScreen)
             .keepsScreenOn(keyOnScreen)
-            .task {
-                if model.snapshot?.hasIdentity == true { await perform(.recovered) }
-            }
             .modifier(TransferExport(document: $document))
-            .fileImporter(
-                isPresented: $importing,
-                allowedContentTypes: [importType.content]
-            ) { result in
-                guard let url = try? result.get() else { return }
-                read(url, type: importType)
-            }
             .onChange(of: phase) { _, next in
                 if next == .background, !keyOnScreen, file == nil { close() }
             }
@@ -102,133 +94,43 @@
                     )
                 )
             }
-            .confirmationDialog(
-                Text(requestsText("Delete the restored copy here?")),
-                isPresented: $clearConsent
-            ) {
-                Button(requestsText("Delete restored data"), role: .destructive) {
-                    Task { await perform(.clear) }
-                }
-            }
             .alert(
                 Text(requestsText("Could not open or save the archive. Check the file and key.")),
                 isPresented: $failed
             ) {}
-            .alert(
-                Text(
-                    requestsText(
-                        "Pact could not verify this file for the phone that created the archive. Choose the .pact revocation file of that phone. If you do not have it, ask each contact to block that phone."
-                    )
-                ),
-                isPresented: $wrongFile
-            ) {}
         }
 
-        private var contents: some View {
-            List {
-                if let snapshot = model.snapshot {
-                    if reading || model.busy {
-                        ProgressView()
-                    } else if snapshot.hasIdentity {
-                        export
-                        if let recovered {
-                            if let plan = recovered.replacement {
-                                replacement(plan, records: recovered)
-                            } else if !recovered.contacts.isEmpty || !recovered.history.isEmpty
-                                || recovered.haptics != nil
-                            {
-                                Text(
-                                    requestsText(
-                                        "Pair again in person with each contact. If these records come from a phone that you lost, also ask each contact to block that phone."
-                                    )
-                                )
-                                pairAgain
-                            }
-                            ArchivedRows(data: recovered) { clearConsent = true }
-                        }
-                    } else {
-                        restore
-                    }
-                }
-            }
-        }
-
-        private func replacement(_ plan: ReplacementPlan, records: ArchivedData) -> some View {
-            Section {
-                Text(requestsText("Phone that created this archive"))
-                Text(verbatim: plan.sourceName)
-                Text(verbatim: plan.sourceID.inValueOrder()).font(.caption.monospaced())
-                Text(
-                    requestsText(
-                        "Select the .pact revocation file you saved separately for the old phone. If you printed an emergency copy instead, close this screen, tap “Scan emergency copy” under “Manage devices and recovery”, save the Pact file and select it here. If you have neither, ask each contact to block that phone."
-                    )
-                )
-                Button(requestsText("Check the old revocation file")) {
-                    checkedFile = nil
-                    importType = .capsule
-                    importing = true
-                }
-                if let checkedFile {
-                    Text(
-                        requestsText(
-                            "The file matches the old phone. Send it only to the contacts of the old phone. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block."
-                        )
-                    )
-                    Button(requestsText("Share the verified file")) {
-                        guard !retired, phase == .active, model.snapshot != nil else { return }
-                        checkedFile.share()
-                    }
-                }
-                remainingContacts(plan, records: records)
-            } header: {
-                Text(requestsText("Replace a lost phone"))
-            }
-            .privacySensitive()
-        }
-
-        @ViewBuilder private func remainingContacts(
-            _ plan: ReplacementPlan,
-            records: ArchivedData
-        ) -> some View {
-            Text(requestsText("New device ID"))
-            Text(verbatim: plan.replacementID.inValueOrder()).font(.caption.monospaced())
-            if plan.remainingIDs.isEmpty {
-                Text(
-                    requestsText(
-                        "No more contacts from this archive need pairing. This does not confirm a block of the old phone."
-                    )
-                )
+        @ViewBuilder private var screen: some View {
+            if restored {
+                RecoveredData(model: model, showRequests: showRequests, close: close)
             } else {
-                Text(requestsText("Contacts to pair again")).font(.headline)
-                ForEach(plan.remainingIDs, id: \.self) { id in
-                    if let contact = records.contacts.first(where: {
-                        $0.fingerprint == id && !$0.revoked
-                    }) {
-                        Text(verbatim: contact.name)
-                        Text(verbatim: id.inValueOrder()).font(.caption.monospaced())
+                List {
+                    if model.snapshot != nil {
+                        if reading || model.busy {
+                            ProgressView()
+                        } else if restores {
+                            restore
+                        } else {
+                            export
+                        }
                     }
                 }
-                Text(
-                    requestsText(
-                        "Meet each contact in person. Show your new device ID and pair the two phones again. The archive cannot verify a new pairing."
+                .scrollsToRefusedDeviceName(model.deviceName)
+                .navigationTitle(
+                    Text(
+                        restores
+                            ? requestsText("Restore archive")
+                            : requestsText("Create encrypted archive")
                     )
                 )
-                pairAgain
-            }
-        }
-
-        private var pairAgain: some View {
-            Button(requestsText("Pair with a contact")) {
-                guard model.canSwitch, model.snapshot != nil else { return }
-                let generation = model.transferGeneration
-                close()
-                showRequests?()
-                Task {
-                    guard generation == model.transferGeneration else { return }
-                    await model.update(.pair)
+                .fileImporter(
+                    isPresented: $importing,
+                    allowedContentTypes: [TransferType.archive.content]
+                ) { result in
+                    guard let url = try? result.get() else { return }
+                    read(url)
                 }
             }
-            .disabled(keyOnScreen)
         }
 
         private var export: some View {
@@ -280,10 +182,7 @@
                         "Restore creates a new identity. Pair again with every contact before you exchange requests."
                     )
                 )
-                Button(requestsText("Open encrypted archive")) {
-                    importType = .archive
-                    importing = true
-                }
+                Button(requestsText("Open encrypted archive")) { importing = true }
                 if let file {
                     DeviceNameField(draft: model.deviceName)
                     recoveryKeyInput
@@ -299,31 +198,22 @@
             }
         }
 
-        private func read(_ url: URL, type: TransferType) {
-            if type == .archive { forget() } else { checkedFile = nil }
+        private func read(_ url: URL) {
+            forget()
             reading = true
             let generation = model.transferGeneration
             Task {
                 defer { reading = false }
                 do {
                     let data = try await Task.detached {
-                        let bytes = try type.read(url)
-                        if type == .archive { try TrialTransfer.checkArchive(bytes) }
+                        let bytes = try TransferType.archive.read(url)
+                        try TrialTransfer.checkArchive(bytes)
                         return bytes
                     }.value
                     guard !retired, generation == model.transferGeneration else { return }
-                    if type == .archive {
-                        file = data
-                    } else if case .checkedLostDevice(true) = await model.portable(
-                        .checkLostDevice(data)
-                    ) {
-                        guard !retired, generation == model.transferGeneration else { return }
-                        checkedFile = TransferFile(data, type: .capsule)
-                    } else {
-                        wrongFile = true
-                    }
+                    file = data
                 } catch {
-                    if type == .archive { failed = true } else { wrongFile = true }
+                    failed = true
                 }
             }
         }
@@ -331,22 +221,22 @@
         private func perform(_ action: PortableAction) async {
             guard !retired, !Task.isCancelled else { return }
             let result = await model.portable(action)
-            guard !retired, model.snapshot != nil else { return }
-            switch result {
-            case .recovered(let data):
-                if !keyOnScreen { forget() }
-                recovered = data
-            case .archive(let bytes, let recoveryKey):
+            guard !retired, let snapshot = model.snapshot else { return }
+            if restores, snapshot.hasIdentity {
+                forget()
+                restored = true
+                failed = result == nil
+            } else if case .archive(let bytes, let recoveryKey) = result {
                 output = TransferFile(bytes, type: .archive)
                 key = recoveryKey
                 model.archiveKeyPending = true
-            default: failed = true
+            } else {
+                failed = true
             }
         }
 
         private func forget() {
             model.archiveKeyPending = false
-            checkedFile = nil
             key = ""
             document = nil
             output = nil
@@ -356,7 +246,6 @@
         private func close() {
             retired = true
             forget()
-            recovered = nil
             dismiss()
         }
     }

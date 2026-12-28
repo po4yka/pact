@@ -113,10 +113,13 @@
                 (.keyChange(rotating.id), "Change receive key"),
                 (.blocked, "Blocked devices"),
                 (.receive, "Receive a request or an answer"),
+                (.recovered, "Recovered data"),
             ]
             for (route, title) in screens {
                 let root = NavigationStack {
-                    Color.clear.modifier(DirectoryRoutes(model: model, route: .constant(route)))
+                    Color.clear.modifier(
+                        DirectoryRoutes(model: model, showRequests: nil, route: .constant(route))
+                    )
                 }
                 let host = UIHostingController(
                     rootView: root.environment(\.locale, Locale(identifier: "en"))

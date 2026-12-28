@@ -15,6 +15,7 @@
         case receiveKeys
         case introduction
         case notifications
+        case recovered
 
         /// The screen with the reason of a pause, or nil for a contact that accepts requests.
         /// A key change cannot continue before the trust history permits it.
@@ -30,12 +31,15 @@
 
     struct DirectoryRoutes: ViewModifier {
         let model: SavedInbox
+        let showRequests: (() -> Void)?
         @Binding var route: DirectoryRoute?
 
         func body(content: Content) -> some View {
             content
                 .navigationDestination(item: $route) {
-                    DirectoryRouteScreen(model: model, route: $0) { route = nil }
+                    DirectoryRouteScreen(model: model, showRequests: showRequests, route: $0) {
+                        route = nil
+                    }
                 }
                 .onChange(of: model.snapshot == nil) { _, locked in
                     if locked { route = nil }
@@ -47,6 +51,7 @@
     /// follow the changes of the model, and the screen then stays disabled after an operation.
     private struct DirectoryRouteScreen: View {
         let model: SavedInbox
+        let showRequests: (() -> Void)?
         let route: DirectoryRoute
         let close: () -> Void
 
@@ -88,6 +93,9 @@
                 IntroductionPanel(model: model).systemAccent()
             case .notifications:
                 NotificationsScreen(model: model)
+            case .recovered:
+                RecoveredData(model: model, showRequests: showRequests, close: close)
+                    .systemAccent()
             }
         }
     }
