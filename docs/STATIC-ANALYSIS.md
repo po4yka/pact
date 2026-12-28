@@ -229,7 +229,7 @@ The user selected SwiftLint. It adds rules that `swift format` and the compiler 
 - The plans `Pact.xctestplan` and `PactPackages.xctestplan` in `apps/ios/` each have a default configuration and one configuration per sanitizer. `apps/ios/sanitize.sh` runs both plans with the selected sanitizer.
 - The sanitizer configurations do not run the tests in `apps/ios/ui-test-variants.json`. A separate CI job runs them in the Default configuration. These tests repeat the screens of other UI tests in another language, appearance or text size, or they test the audit helper with the audit probe screen of a debug build. Thus the sanitizer jobs still run all application code, except the audit probe screen of a debug build ([apps/ios/README.md](../apps/ios/README.md), "Scripts").
 - The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI and the Rust tests of the slot ABI ([§3.6](#36-dynamic-analysis-in-ci)).
-- The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
+- The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code. The application has only one inline C function, a call of `shm_open` ([ADR-055](adr/0055-ios-boot-identifier.md)).
 
 ### 5.6. Enhanced Security
 
@@ -408,7 +408,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | markdownlint-cli2, rumdl | markdownlint-cli2 needs Node.js for one check; rumdl is a 0.x release. The documents follow the review standard of the project |
 | `gitleaks-action` | License is not open source; GitHub secret scanning replaces it |
 | prek, pre-commit | The user selected lefthook |
-| Clang static analyzer | No C or Objective-C code in the applications |
+| Clang static analyzer | One inline C function in the applications, and no Objective-C code |
 
 ## 10. Open items
 
