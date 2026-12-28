@@ -16,7 +16,8 @@
             event: Data([7]),
             relationship: Data([1]),
             name: "Peer iPhone",
-            fingerprint: "0000 0001"
+            fingerprint:
+                "2abb 36f1 76f5 4a93 9dff 487d 7f9d 6ac1 52da a354 a0ca d884 8b69 6dce 99ee 1186"
         )
 
         private let failed = RevocationProblem.notVerified(
@@ -30,9 +31,17 @@
             return (model, session)
         }
 
-        private func screen(_ problem: RevocationProblem? = nil) async -> some View {
-            RevocationCheck(model: await modelAndSession().0, close: {}, problem: problem)
-                .environment(\.nearbyScanner, PairingScanner { _ in EmptyView() })
+        private func screen(
+            _ problem: RevocationProblem? = nil,
+            blocked: RevocationPreview? = nil
+        ) async -> some View {
+            RevocationCheck(
+                model: await modelAndSession().0,
+                close: {},
+                problem: problem,
+                blocked: blocked
+            )
+            .environment(\.nearbyScanner, PairingScanner { _ in EmptyView() })
         }
 
         @Test(arguments: SnapshotVariant.all)
@@ -43,6 +52,27 @@
         @Test(arguments: SnapshotVariant.all)
         func aCodeOfAnUnknownDevice(variant: SnapshotVariant) async {
             assertScreen(await screen(failed), variant, named: "revocation-check-failed")
+        }
+
+        @Test(arguments: SnapshotVariant.all)
+        func theConfirmationNamesTheDevice(variant: SnapshotVariant) {
+            assertScreen(RevocationSheet(preview: target) {}, variant, named: "revocation-confirm")
+        }
+
+        @Test(arguments: SnapshotVariant.all)
+        func theBlockedDevice(variant: SnapshotVariant) async {
+            assertScreen(await screen(blocked: target), variant, named: "revocation-result")
+        }
+
+        @Test func anUpdateReportsOnlyACompletedAction() async {
+            let (model, session) = await modelAndSession()
+            #expect(await model.update(.applyRevocation(target)))
+            session.state.withLock { $0.failsRevocation = true }
+            #expect(await !model.update(.applyRevocation(target)))
+            #expect(model.snapshot != nil)
+            #expect(model.failure != nil)
+            model.lock()
+            #expect(await !model.update(.applyRevocation(target)))
         }
 
         @Test func aFileThatDoesNotOpenIsNotTheFaultOfTheContact() async throws {

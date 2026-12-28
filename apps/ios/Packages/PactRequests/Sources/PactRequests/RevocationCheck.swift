@@ -18,6 +18,8 @@ struct RevocationCheck: View {
     @State var problem: RevocationProblem?
     @State private var attempt = 0
     @State private var preview: RevocationPreview?
+    /// The device that this screen blocked. The result replaces the ways to give a code.
+    @State var blocked: RevocationPreview?
     @Environment(\.dynamicTypeSize) private var typeSize
     #if DEBUG
         @Environment(\.nearbyScanner) private var scanner
@@ -28,26 +30,11 @@ struct RevocationCheck: View {
     var body: some View {
         List {
             if model.snapshot != nil {
-                Section {
-                    SymbolRow(symbol: "iphone.slash") {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(requestsText("For a lost phone of a contact"))
-                                .font(.headline)
-                                .accessibilityAddTraits(.isHeader)
-                            Text(
-                                requestsText(
-                                    "Use the revocation code that your contact saved for the lost phone. Pact checks the signature and shows you the device."
-                                )
-                            )
-                            .font(.subheadline)
-                        }
-                    }
-                    .listRowBackground(Color.clear)
+                if let blocked {
+                    RevocationResult(preview: blocked, close: close)
+                } else {
+                    entry
                 }
-                code
-                #if DEBUG
-                    if let scanner { emergencyCopy(scanner) }
-                #endif
             }
         }
         .tint(Color(uiColor: .label))
@@ -55,7 +42,23 @@ struct RevocationCheck: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { LockJournal(model: model) }
         .disabled(!model.canSwitch)
-        .modifier(RevocationConfirmation(model: model, preview: $preview, onConfirm: close))
+        .modifier(
+            RevocationConfirmation(
+                model: model,
+                preview: $preview,
+                onFinish: { device in
+                    blocked = device
+                    guard device != nil else { return close() }
+                    Task {
+                        try? await Task.sleep(for: NewContact.announcementDelay)
+                        AccessibilityNotification.Announcement(
+                            String(localized: requestsText("Pact blocked the device on this phone"))
+                        )
+                        .post()
+                    }
+                }
+            )
+        )
         #if DEBUG
             .modifier(LeavesForFile(arrival: model.arrival, stays: preview != nil, close: close))
             .fileImporter(
@@ -66,6 +69,23 @@ struct RevocationCheck: View {
                 read(url)
             }
             .onDisappear { reading?.cancel() }
+        #endif
+    }
+
+    @ViewBuilder private var entry: some View {
+        Section {
+            RevocationNote(
+                symbol: "iphone.slash",
+                title: requestsText("For a lost phone of a contact"),
+                text: requestsText(
+                    "Use the revocation code that your contact saved for the lost phone. Pact checks the signature and shows you the device."
+                )
+            )
+            .listRowBackground(Color.clear)
+        }
+        code
+        #if DEBUG
+            if let scanner { emergencyCopy(scanner) }
         #endif
     }
 

@@ -14,8 +14,11 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     static let pairingTimeout: TimeInterval = 30
 
     @MainActor
-    func openDirectory(_ configuration: FlowConfiguration) -> XCUIApplication {
-        let app = launch(configuration, extra: ["-PactUITestTrial", "savedPairing"])
+    func openDirectory(
+        _ configuration: FlowConfiguration,
+        extra: [String] = []
+    ) -> XCUIApplication {
+        let app = launch(configuration, extra: ["-PactUITestTrial", "savedPairing"] + extra)
         tapButton(
             app,
             configuration.russian
@@ -101,9 +104,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         scrollTo(app.buttons[revocation].firstMatch, in: app)
         app.swipeUp()
         capture(app, name: "directory-end-\(configuration.name)")
-        if configuration.russian { Self.dragCopyButtonOutOfBlur(page) }
-        try auditInPlace(app, for: .contrast)
-        if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
+        try auditTheEnd(app, configuration)
         try checkTheRevocationScreen(app, configuration)
         try checkTheManageScreen(app, configuration)
         scrollTo(element(app, "directory.receive"), in: app)
@@ -169,6 +170,13 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
             }
             return frame.minY < top || frame.maxY > bottom
         }
+    }
+
+    @MainActor
+    private func auditTheEnd(_ app: XCUIApplication, _ configuration: FlowConfiguration) throws {
+        if configuration.russian { Self.dragCopyButtonOutOfBlur(app.windows.firstMatch) }
+        try auditInPlace(app, for: .contrast)
+        if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
     }
 
     /// At the end of the Russian page, the Copy button of the fingerprint is in the blur of the
