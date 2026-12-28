@@ -20,7 +20,7 @@ extension SavedPairingUITests {
         pair(app, configuration)
         tap(app, "directory.manage")
         openPushed(app, "manage.trust", "Trust history and permissions")
-        openPushed(app, "manage.keys", "Receive keys")
+        openPushed(app, "manage.keys", "Change receive key")
         openPushed(app, "manage.introduction", "Introduce a linked phone") {
             XCTAssertFalse(app.buttons["Open introduction file"].exists)
             app.buttons.matching(NSPredicate(format: "label CONTAINS 'Test iPhone'"))

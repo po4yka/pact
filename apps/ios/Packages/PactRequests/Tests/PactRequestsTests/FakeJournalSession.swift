@@ -40,6 +40,9 @@
                 history: [],
                 haptics: nil
             )
+            var keys = ReceiveGeneration(generation: 1, pending: [], overlap: false)
+            /// The contacts whose key change a screen loaded.
+            var rotations: [Data] = []
             /// The next portable calls fail.
             var fails = false
             var unlockFailure: ApprovalError?
@@ -97,6 +100,11 @@
             case .circle: return .circle([])
             case .trustHistory: return .trustHistory(state.withLock { $0.history })
             case .recovered: return .recovered(state.withLock { $0.recovered })
+            case .deviceKeys:
+                return .deviceKeys(state.withLock { $0.keys })
+            case .rotation(let id):
+                state.withLock { $0.rotations.append(id) }
+                return .rotation(DeviceRotation(phase: .idle, packet: Data()))
             case .restore, .remote:
                 state.withLock {
                     $0.names.append(deviceName)

@@ -67,7 +67,6 @@
                             Text(requestsText("Select a phone"))
                         }
                         operations
-                        keyChange
                         if let output { delivery(output, proof: true) }
                         forEachLink
                     }
@@ -132,16 +131,6 @@
                 Task { await perform(action) }
             }
             .privacyCover()
-        }
-
-        @ViewBuilder private var keyChange: some View {
-            if let selected {
-                NavigationLink {
-                    RotationPanel(model: model, contact: selected)
-                } label: {
-                    Text(requestsText("Change receive key"))
-                }
-            }
         }
 
         private var operations: some View {

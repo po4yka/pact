@@ -207,13 +207,13 @@ The recipient opens the update from the selected sender, checks the affected pho
 
 ### Change a receive key
 
-Finish outstanding requests first. Open **Manage devices and recovery**. On iPhone, open **Link my devices**, select the contact, then select **Change receive key**. On Android, open **Change receive key**, then select the contact. Check the fingerprint. Create and send an offer. The contact opens it and returns a challenge. Open the challenge and send the proof back. The contact opens the proof to finish.
+Finish outstanding requests first. Open **Manage devices and recovery** → **Change receive key**, then select the contact. Check the fingerprint. Create and send an offer. The contact opens it and returns a challenge. Open the challenge and send the proof back. The contact opens the proof to finish.
 
 When the other phone accepts the offer, it cancels open requests for that contact and stops sending saved replies. It cannot recall a reply that has already left the phone. If requests pause, reopen the key change for that contact. Send the saved file again or reopen the same offer if Pact asks for it. Check that the contact got the proof before you start another change. You can still send requests to other contacts.
 
 ### Change the receive key for all contacts
 
-Finish outstanding requests and incoming key changes before a planned change. Open **Manage devices and recovery**. Select **Receive keys** on iPhone or **Change receive key** on Android. Choose the change for all contacts. For an emergency, select **Stop previous keys now** on iPhone or **Emergency key change** on Android. Emergency closure ends open exchanges without a grace period.
+Finish outstanding requests and incoming key changes before a planned change. Open **Manage devices and recovery** → **Change receive key**. Choose the change for all contacts. For an emergency, select **Stop previous keys now** on iPhone or **Emergency key change** on Android. Emergency closure ends open exchanges without a grace period.
 
 Complete the offer, challenge and proof separately with each waiting contact. If you are waiting for a reply after a planned change, you can still scan or open it before the cutoff and the original deadline. You can also cancel the request. You cannot send its old file again. Deliver the proof even after a phone leaves the waiting list. Use the same steps for new contacts after a device-wide change. Complete the change on one phone before changing the other. If both phones discard the old route before the exchange, they can lose the channel.
 
