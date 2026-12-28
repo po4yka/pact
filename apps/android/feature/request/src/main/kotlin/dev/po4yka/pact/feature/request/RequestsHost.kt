@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.retain.RetainedEffect
+import androidx.compose.runtime.retain.RetainedValuesStoreRegistry
 import androidx.compose.runtime.retain.retainRetainedValuesStoreRegistry
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -62,6 +63,8 @@ fun RequestsHost(
     }
     LaunchedEffect(task) { report(task) }
     DisposableEffect(Unit) { onDispose { report(false) } }
+    val book by model.book.collectAsState()
+    val managed = if (book == null) null else retainRetainedValuesStoreRegistry()
     when (val current = route) {
         RequestRoute.Inbox ->
             InboxRoute(
@@ -93,6 +96,14 @@ fun RequestsHost(
                 transfers,
             )
         RequestRoute.Blocked -> BlockedDevicesScreen(model, modifier.backPreview(backProgress))
+        RequestRoute.Manage ->
+            ManageRoute(
+                model,
+                directory,
+                transfers,
+                managed,
+                modifier.backPreview(backProgress),
+            )
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
             ResultRoute(model, current, haptics, modifier.backPreview(backProgress))
@@ -125,8 +136,33 @@ private val RequestRoute.isTask: Boolean
             is RequestRoute.Payment,
             is RequestRoute.History,
             is RequestRoute.Export,
-            RequestRoute.Blocked -> true
+            RequestRoute.Blocked,
+            RequestRoute.Manage -> true
         }
+
+/**
+ * The tools keep their state until the directory locks, also while another screen is open. The
+ * Requests destination shows the inbox instead, because only the inbox shows a received file.
+ */
+@Composable
+private fun ManageRoute(
+    model: InboxModel,
+    directory: Boolean,
+    transfers: TransferSlots?,
+    managed: RetainedValuesStoreRegistry?,
+    modifier: Modifier,
+) {
+    if (!directory) {
+        LaunchedEffect(model) { model.back() }
+        return
+    }
+    val current by model.book.collectAsState()
+    val book = current ?: return
+    transfers?.notice?.invoke()
+    managed?.LocalRetainedValuesStoreProvider(RequestRoute.Manage) {
+        transfers?.manage?.invoke(book, modifier)
+    }
+}
 
 @Composable
 private fun InboxRoute(

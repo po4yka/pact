@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import android.net.Uri
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import dev.po4yka.pact.core.ffi.SavedContact
 
 /** A transient reference. No carrier bytes go to the navigation state. */
@@ -23,6 +24,7 @@ internal enum class TransferPlace {
 class TransferSlots
 internal constructor(
     internal val tools: @Composable (ContactBook, TransferPlace) -> Unit,
+    internal val manage: @Composable (ContactBook, Modifier) -> Unit,
     internal val notice: @Composable () -> Unit,
     internal val resume: @Composable (ContactBook, (() -> Unit)?) -> Unit,
     internal val trust: @Composable (ContactBook, SavedContact) -> Unit,

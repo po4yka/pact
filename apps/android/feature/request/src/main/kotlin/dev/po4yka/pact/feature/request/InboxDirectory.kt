@@ -157,6 +157,8 @@ internal class InboxDirectory(
         mutableRoute.value = RequestRoute.Blocked
     }
 
+    fun openManage() = withBook { mutableRoute.value = RequestRoute.Manage }
+
     /** The screen of the blocked devices stays open while it has a device to show. */
     fun remove(device: SavedDevice) = withBook {
         it.remove(device)

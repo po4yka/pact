@@ -34,7 +34,7 @@ private class ReceivedUpdate(val report: CircleReport, val packet: ByteArray)
 internal fun CircleActions(model: InboxModel, book: ContactBook) {
     val devices = model.persistent as? DeviceEnrollment ?: return
     if (!book.hasIdentity) return
-    val operation = retain(model, book) { DirectoryOperation(model, book) }
+    val operation = retain(model, book) { DirectoryOperation(model, book, RequestRoute.Manage) }
     var members by retain { mutableStateOf<ImmutableList<CircleMember>?>(null) }
     TransferButton(R.string.circle_title) {
         operation.run(R.string.circle_failed) {

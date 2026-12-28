@@ -76,9 +76,12 @@ fun transferSlots(
                         }
                     TransferPlace.Remote ->
                         RemoteActions(model, book, null, {}, directory = invitation == null)
-                    TransferPlace.Management -> ManagementTools(model, book, radio, haptics)
+                    TransferPlace.Management -> ManageDevicesRow(model, book)
                 }
             }
+        },
+        manage = { book, modifier ->
+            ManageDevicesScreen(model, book, radio, haptics, modifier)
         },
         notice = { RecoveryKeyNotice(model) },
         resume = { book, opened -> ResumeExchange(model, book, opened) },
@@ -153,27 +156,6 @@ private fun EndPause(model: InboxModel, book: ContactBook, contact: SavedContact
     }
     operation.Status()
     output?.let { document -> DeliverDeviceDocument(document, operation) { output = null } }
-}
-
-@Composable
-private fun ManagementTools(
-    model: InboxModel,
-    book: ContactBook,
-    radio: RadioUi,
-    haptics: TransferHaptics,
-) {
-    var managing by retain { mutableStateOf(false) }
-    DirectoryRow(R.string.device_manage, R.drawable.request_devices, expanded = managing) {
-        managing = !managing
-    }
-    if (managing) {
-        Column(Modifier.padding(horizontal = 16.dp)) {
-            DeviceActions(model, book)
-            CircleActions(model, book)
-            ArchiveActions(model, book, haptics.enabled, haptics.apply)
-            ScanEmergency(model, radio)
-        }
-    }
 }
 
 @Composable

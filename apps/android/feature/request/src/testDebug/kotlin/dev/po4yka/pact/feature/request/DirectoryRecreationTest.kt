@@ -18,20 +18,24 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.ArchiveOperations
+import dev.po4yka.pact.core.ffi.CircleMember
+import dev.po4yka.pact.core.ffi.DeviceEnrollment
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PortableArchive
 import java.lang.reflect.Proxy
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -117,9 +121,9 @@ class DirectoryRecreationTest {
         compose.onNodeWithText("Scan emergency copy").assertIsDisplayed()
     }
 
-    /** The low window keeps the row of the tools off the screen after the rotation. */
+    /** The provider does not exist, so the error shows that the archive waited for the picker. */
     @Test
-    fun aRotationKeepsTheToolsThatItMovesOffTheScreen() {
+    fun aRotationKeepsTheArchiveUntilThePickerReturns() {
         val engine =
             object :
                 PersistentRequests by directory,
@@ -142,11 +146,9 @@ class DirectoryRecreationTest {
             .performClick()
         compose.waitForIdle()
         val picker = shadowOf(controller.get()).nextStartedActivityForResult
-        compose.onNode(hasScrollToNodeAction()).performScrollToIndex(0)
         RuntimeEnvironment.setQualifiers("w880dp-h120dp-land")
         controller.recreate()
         compose.waitForIdle()
-        compose.onNodeWithText("Create encrypted archive").assertDoesNotExist()
         val result = Intent().setData(Uri.parse("content://missing/1"))
         compose.runOnIdle {
             controller
@@ -157,6 +159,71 @@ class DirectoryRecreationTest {
         scrollTo("Create encrypted archive")
         val error = controller.get().getString(R.string.archive_failed)
         compose.waitUntil { compose.onAllNodes(hasText(error)).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    fun aLockClosesTheArchiveThatWaitsForThePicker() {
+        val archive = archive()
+        val engine =
+            object :
+                PersistentRequests by directory,
+                ArchiveOperations by unexpected<ArchiveOperations>() {
+                override suspend fun exportArchive(haptics: Boolean) = archive
+            }
+        show(directory = true, InboxModel(engine, scope, authorizeDirectory = { true }))
+        Robolectric.buildActivity(RecreatedActivity::class.java).setup()
+        compose.runOnIdle { shown.unlock() }
+        compose.runOnIdle { shown.directory.openManage() }
+        compose.onNodeWithText("Create encrypted archive").performClick()
+        compose
+            .onNode(
+                hasAnyAncestor(isDialog()) and
+                    hasText("Create encrypted archive") and
+                    hasClickAction(),
+            )
+            .performClick()
+        compose.runOnIdle { assertFalse(archive.closed()) }
+        compose.runOnIdle { shown.lock() }
+        compose.runOnIdle { assertTrue(archive.closed()) }
+    }
+
+    /** The flag that the generated class sets when it releases its handle. */
+    private fun PortableArchive.closed(): Boolean {
+        val handle = javaClass.getDeclaredField("archive").apply { isAccessible = true }.get(this)
+        val flag = handle.javaClass.getDeclaredField("wasDestroyed").apply { isAccessible = true }
+        return (flag.get(handle) as AtomicBoolean).get()
+    }
+
+    /** Only a lock ends an unfinished operation. */
+    @Test
+    fun anOpenOperationSurvivesANewActivityAndAnotherScreen() {
+        val engine =
+            object :
+                PersistentRequests by directory,
+                DeviceEnrollment by unexpected<DeviceEnrollment>() {
+                override suspend fun circleMembers() = emptyList<CircleMember>()
+            }
+        show(directory = true, InboxModel(engine, scope, authorizeDirectory = { true }))
+        val controller = Robolectric.buildActivity(RecreatedActivity::class.java).setup()
+        compose.runOnIdle { shown.unlock() }
+        val empty = "Pair with your contacts first."
+        scrollTo("Manage devices and recovery")
+        compose.onNodeWithText("Manage devices and recovery").performClick()
+        scrollTo("Trust circle")
+        compose.onNodeWithText("Trust circle").performClick()
+        compose.onNodeWithText(empty).assertIsDisplayed()
+        controller.recreate()
+        compose.onNodeWithText(empty).assertIsDisplayed()
+        compose.runOnIdle { shown.back() }
+        compose.onNodeWithText(empty).assertDoesNotExist()
+        compose.runOnIdle { assertEquals(RequestRoute.Inbox, shown.route.value) }
+        compose.runOnIdle { shown.directory.openManage() }
+        compose.onNodeWithText(empty).assertIsDisplayed()
+        compose.runOnIdle { shown.lock() }
+        compose.runOnIdle { shown.unlock() }
+        compose.runOnIdle { shown.directory.openManage() }
+        compose.onNodeWithText("Trust circle").assertIsDisplayed()
+        compose.onNodeWithText(empty).assertDoesNotExist()
     }
 
     /** The generated class has a constructor without a native handle, for tests. */

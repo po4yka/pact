@@ -21,9 +21,16 @@ import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 
-/** Keep the confirmation tied to the displayed directory and to the lifetime of the session. */
+/**
+ * Keep the confirmation tied to the displayed directory and to the lifetime of the session.
+ * [screen] is the screen with the task. An action does nothing after the user leaves it.
+ */
 @Stable
-internal class DirectoryOperation(private val model: InboxModel, private val book: ContactBook) {
+internal class DirectoryOperation(
+    private val model: InboxModel,
+    private val book: ContactBook,
+    private val screen: RequestRoute = RequestRoute.Inbox,
+) {
     var notice by mutableStateOf<Int?>(null)
     private var busy by mutableStateOf(false)
 
@@ -31,7 +38,7 @@ internal class DirectoryOperation(private val model: InboxModel, private val boo
 
     /** Reopen the same pairing after a rejection. A failure to resume must lock the inbox. */
     fun run(failure: Int, block: suspend () -> Unit) {
-        model.withSelection(book) {
+        model.withSelection(book, screen) {
             model.launchExclusive {
                 busy = true
                 try {
