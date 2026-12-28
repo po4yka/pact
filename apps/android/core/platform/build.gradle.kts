@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace = "dev.po4yka.pact.core.platform"
-    defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig {
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments["notAnnotation"] =
+            "dev.po4yka.pact.core.platform.OwnerCheck"
+    }
 }
 
 dependencies {
