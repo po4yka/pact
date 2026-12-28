@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.ffi.ArchiveOperations
 import dev.po4yka.pact.core.ffi.PortableArchive
 import dev.po4yka.pact.core.ffi.RecoveredData
@@ -54,7 +55,8 @@ internal fun ArchiveActions(
 ) {
     val archive = model.persistent as? ArchiveOperations ?: return
     val operation = retain { DirectoryOperation(model, book, RequestRoute.Manage) }
-    Column {
+    val note = if (book.hasIdentity) null else R.string.archive_restore_hint
+    ToolGroup(R.string.manage_archive, note) {
         if (book.hasIdentity) {
             ExportArchive(model, archive, operation, haptics)
             HistoricalData(archive, operation, applyHaptics) {
@@ -100,7 +102,13 @@ private fun ExportArchive(
                     key
                 }
         }
-    TransferButton(R.string.archive_export) { if (pending == null) confirm = true }
+    DirectoryRow(
+        R.string.archive_export,
+        R.drawable.request_archive,
+        supporting = stringResource(R.string.archive_export_hint),
+    ) {
+        if (pending == null) confirm = true
+    }
     if (confirm)
         TransferConfirm(
             R.string.archive_export,
@@ -174,7 +182,7 @@ private fun RestoreArchive(
             }
         }
     }
-    TransferButton(R.string.archive_restore, open)
+    DirectoryRow(R.string.archive_restore, R.drawable.request_restore, onClick = open)
     input?.let { file ->
         RecoveryKeyDialog(name, { input = null }) { key ->
             input = null
@@ -250,7 +258,11 @@ private fun HistoricalData(
 ) {
     var data by retain { mutableStateOf<RecoveryGuide?>(null) }
     var clear by remember { mutableStateOf(false) }
-    TransferButton(R.string.archive_records) {
+    DirectoryRow(
+        R.string.archive_records,
+        DesignR.drawable.symbol_history,
+        supporting = stringResource(R.string.archive_records_hint),
+    ) {
         operation.run(R.string.archive_failed) {
             val guide = RecoveryGuide(archive.recoveredData(), archive.replacementPlan())
             if (guide.empty) operation.notice = R.string.archive_empty else data = guide

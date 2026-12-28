@@ -46,7 +46,34 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
     fun show() {
         operation.run(R.string.device_failed) { links = devices.deviceLinks() }
     }
-    TransferButton(R.string.device_links, ::show)
+    ToolGroup(R.string.manage_phones) {
+        DirectoryRow(
+            R.string.device_links,
+            R.drawable.request_devices,
+            supporting = stringResource(R.string.device_links_hint),
+            onClick = ::show,
+        )
+        val hint = stringResource(R.string.policy_hint)
+        TrustActions(devices, operation, model::refresh, output = { output = it }) { label, open ->
+            DirectoryRow(label, R.drawable.request_trust, supporting = hint, onClick = open)
+        }
+        if (book.devices.isNotEmpty()) {
+            val warning = stringResource(R.string.rotation_hint)
+            RotationActions(book, devices, operation, output = { output = it }) { label, open ->
+                DirectoryRow(label, R.drawable.request_key, supporting = warning, onClick = open)
+            }
+        }
+    }
+    ToolGroup(R.string.manage_contacts) {
+        if (book.devices.any { it.remote == null }) {
+            val hint = stringResource(R.string.intro_hint)
+            IntroductionActions(book, devices, operation, output = { output = it }) { label, open ->
+                val icon = R.drawable.request_person_add
+                DirectoryRow(label, icon, supporting = hint, onClick = open)
+            }
+        }
+        CircleActions(model, book)
+    }
     links?.let { current ->
         DeviceDialog(
             current.toImmutableList(),
@@ -61,10 +88,6 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
             }
         }
     }
-    TrustActions(devices, operation, model::refresh, output = { output = it })
-    if (book.devices.isNotEmpty())
-        RotationActions(book, devices, operation, output = { output = it })
-    IntroductionActions(book, devices, operation) { output = it }
     operation.Status()
     output?.let { document ->
         DeliverDeviceDocument(document, operation) { output = null }

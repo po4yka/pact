@@ -70,11 +70,12 @@ internal fun ScanPacket(
     kind: QrKind,
     action: Int,
     qrContext: CoroutineContext = Dispatchers.Default,
+    row: @Composable (Int, () -> Unit) -> Unit = { label, open -> TransferButton(label, open) },
     complete: (ByteArray) -> Unit,
 ) {
     var scanning by remember(kind) { mutableStateOf(false) }
     var notice by remember { mutableStateOf<Int?>(null) }
-    TransferButton(action) { scanning = true }
+    row(action) { scanning = true }
     if (notice == R.string.pairing_camera_denied) {
         CameraSettingsDialog({ notice = null }) { notice = R.string.qr_failed }
     } else TransferNotice(notice) { notice = null }
