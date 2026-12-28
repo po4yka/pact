@@ -3,11 +3,13 @@
 //! The comparison spike of the signature backends (docs/CRYPTOGRAPHY.md §14.1).
 //! It runs the Wycheproof vectors, the key encoding checks, the interop matrix
 //! and a short timing for each backend, and prints a report. The exit code is 1
-//! if a backend gives a wrong result.
+//! if a backend gives a wrong result. With the path of a log as the argument, it
+//! verifies only the signatures that a phone printed to that log.
 
 mod backend;
 mod vectors;
 
+use std::ffi::OsStr;
 use std::process::ExitCode;
 use std::time::Instant;
 
@@ -24,6 +26,9 @@ const MESSAGE: &[u8] = b"Pact signature backend spike";
 const CONTEXTS: [&[u8]; 2] = [b"", b"Pact-Sign-1"];
 
 fn main() -> ExitCode {
+    if let Some(log) = std::env::args_os().nth(1) {
+        return device(&log);
+    }
     let mldsa = vectors::mldsa87();
     let p256 = vectors::p256();
     println!(
@@ -34,7 +39,7 @@ fn main() -> ExitCode {
     let mut failures = 0;
     for b in &ALL {
         println!("\n== {}", b.name);
-        failures += wycheproof_mldsa(b, &mldsa);
+        failures += check_mldsa(b, &mldsa);
         failures += wycheproof_p256(b, &p256);
         key_formats(b, &mldsa, &p256);
         timing(b, &mldsa, &p256);
@@ -49,7 +54,34 @@ fn main() -> ExitCode {
     }
 }
 
-fn wycheproof_mldsa(b: &Backend, groups: &[Group<MlDsaCase>]) -> usize {
+/// Case B5 of docs/DEVICE-TEST-PLAN.md.
+fn device(path: &OsStr) -> ExitCode {
+    let log = match std::fs::read_to_string(path) {
+        Ok(log) => log,
+        Err(error) => {
+            eprintln!("{}: {error}", path.display());
+            return ExitCode::FAILURE;
+        }
+    };
+    for line in log.lines().filter(|line| vectors::is_device_note(line)) {
+        println!("{}", line.trim_end());
+    }
+    let groups = vectors::device(&log);
+    let cases: usize = groups.iter().map(|g| g.cases.len()).sum();
+    println!("signatures in the log: {cases}");
+    let mut failures = 0;
+    for b in &ALL {
+        println!("\n== {}", b.name);
+        failures += check_mldsa(b, &groups);
+    }
+    if cases > 0 && failures == 0 {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    }
+}
+
+fn check_mldsa(b: &Backend, groups: &[Group<MlDsaCase>]) -> usize {
     let (mut pass, mut unsupported, mut wrong) = (0, 0, Vec::new());
     for g in groups {
         for c in &g.cases {
@@ -60,7 +92,7 @@ fn wycheproof_mldsa(b: &Backend, groups: &[Group<MlDsaCase>]) -> usize {
             }
         }
     }
-    println!("ML-DSA-87 Wycheproof: {pass} pass, {unsupported} unsupported, wrong {wrong:?}");
+    println!("ML-DSA-87 vectors: {pass} pass, {unsupported} unsupported, wrong {wrong:?}");
     wrong.len()
 }
 

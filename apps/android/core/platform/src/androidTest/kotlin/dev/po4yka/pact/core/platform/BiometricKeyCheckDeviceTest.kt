@@ -159,25 +159,26 @@ class BiometricKeyCheckDeviceTest {
             }
         }
     }
+}
 
-    private fun attempt(step: String, body: () -> String) {
-        val line =
-            runCatching(body)
-                .fold(
-                    { "$step: $it" },
-                    { failure ->
-                        val causes =
-                            generateSequence(failure) { it.cause }
-                                .joinToString(" <- ") { "${it.javaClass.name}: ${it.message}" }
-                        "$step: FAILED, $causes"
-                    },
-                )
-        say(line)
-    }
+/** Prints the result of [body], or the full failure. */
+internal fun attempt(step: String, body: () -> String) {
+    val line =
+        runCatching(body)
+            .fold(
+                { "$step: $it" },
+                { failure ->
+                    val causes =
+                        generateSequence(failure) { it.cause }
+                            .joinToString(" <- ") { "${it.javaClass.name}: ${it.message}" }
+                    "$step: FAILED, $causes"
+                },
+            )
+    say(line)
+}
 
-    private fun say(line: String) {
-        val status = Bundle()
-        status.putString(Instrumentation.REPORT_KEY_STREAMRESULT, "PACT-CHECK $line\n")
-        instrumentation.sendStatus(2, status)
-    }
+internal fun say(line: String) {
+    val status = Bundle()
+    status.putString(Instrumentation.REPORT_KEY_STREAMRESULT, "PACT-CHECK $line\n")
+    InstrumentationRegistry.getInstrumentation().sendStatus(2, status)
 }

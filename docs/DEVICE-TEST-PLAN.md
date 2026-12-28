@@ -56,7 +56,7 @@ Use the [simulator follow-up](ROADMAP.md#follow-up-to-the-simulator-checks) for 
 | B2 | With a supported Android responder and iOS verifier, follow [Protected Confirmation](../tools/compatibility/approval-exchange/ATTESTATION.md). Repeat with unavailable or stale evidence. | Record the proof status. A failed required proof cannot yield a trusted decision. Record a run without enrollment separately. |
 | B3 | Hold a signed reply on the host. Follow the [recipient key change](../tools/compatibility/approval-exchange/README.md#change-a-recipient-key). | The sender stops exports to the old route. A previously exported reply can pass only within its original deadline and the permitted overlap. |
 | B4 | Run [admission](../tools/compatibility/approval-exchange/ADMISSION.md) with three installations. Restart before direct confirmation and resume. Run [quorum](../tools/compatibility/approval-exchange/QUORUM.md) separately with four participants. | D2 cannot send an ordinary request before direct confirmation. One vote cannot complete the two-vote change. A duplicate cannot count twice. Record these separate experiments independently of the main app. |
-| B5 | Blocked: the test application has no step for it. On each phone, sign one message twice with ML-DSA-87, sign with a non-empty context, and read the boot identifier before and after a restart. | Record whether the two signatures are different and valid in Rust, whether the provider accepts the context, and whether the identifier changes only at a restart. |
+| B5 | On each phone, run the [signing and boot check](#signing-and-boot-check-b5): two ML-DSA-87 signatures of one message, a signature with a non-empty context, and the boot identifier before and after a restart. | Record whether the two signatures are different and valid in Rust, whether the provider accepts the context, and whether the identifier changes only at a restart. |
 
 ## Main app trial
 
@@ -104,6 +104,58 @@ Use [ADR-052](adr/0052-trust-and-offline-recovery.md) and the [user guide](USER-
 | P4.4 | Print on a trusted printer. Scan on a fresh installation. Mix pages, omit one code and retry with the complete original. Compare the device ID and test the exported file with an existing contact. | No incomplete or mixed data yields a new verified event. Scanning changes no trust. Only the pinned device can be revoked after confirmation. Remove the test copies. |
 | P4.5 | Check directory labels for in-person, introduced and remote contacts. Open the shortcut while locked. Test the count off, on, after a reply, on expiry and on lock. Check notification denial, a dismissed alert and launcher behavior. | No shortcut signs or selects a contact. Only incoming reviews contribute to the count. Record number, dot or no badge. Verify that the option resets on lock. |
 | P4.6 | Send a payment and a signed refusal by animated QR. Repeat with camera denial, interrupted and repeated frames, the wrong message type and replay by file. | A wrong frame cannot change the decoded message. Restarting the scanner clears the partial set. The reply matches the terms and a replay gives no second decision. |
+
+## Signing and boot check (B5)
+
+This check answers three questions about each phone. Does the hardware sign with the hedged or the deterministic variant of ML-DSA-87? Does the provider accept a non-empty context? Does the boot identifier change only at a restart? The answers can change [decision 2 of ADR-049](adr/0049-protocol-freeze.md#decisions) and the [hybrid signature and freshness rows](ARCHITECTURE.md#19-decisions-to-finalize-before-production), so run the check before the protocol freeze. A simulator or an emulator is not a result. The check makes its own ML-DSA-87 key in the hardware of the phone, with no access rule for the user, so no prompt appears. It does not read or change the vault or the keys of Pact.
+
+### Run the check on an iPhone
+
+The check is the test [SigningBehaviorCheck](../apps/ios/PactTests/SigningBehaviorCheck.swift). Turn on Developer Mode and set a passcode. Do the build steps of the [biometric key check](#iphone-with-face-id). One build serves both checks. Then run this command from the repository root for each case, with the phone unlocked:
+
+```bash
+TEST_RUNNER_PACT_SIGNING_CHECK=1 xcodebuild test-without-building -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'platform=iOS,id=DEVICE_ID' -derivedDataPath apps/ios/build/biometric-check -only-testing:PactTests/SigningBehaviorCheck -only-test-configuration Default -parallel-testing-enabled NO > apps/ios/build/b5.log
+```
+
+```bash
+cargo run --release --locked --manifest-path tools/compatibility/signature-backends/Cargo.toml -- apps/ios/build/b5.log
+```
+
+### Run the check on an Android phone
+
+The check is the test [SigningBehaviorCheckDeviceTest](../apps/android/core/platform/src/androidTest/kotlin/dev/po4yka/pact/core/platform/SigningBehaviorCheckDeviceTest.kt). The Gradle connected tests leave it out. Use Android 17 or later with USB debugging and a screen lock. ML-DSA-87 in hardware needs KeyMint 5: `adb shell pm list features | grep hardware_keystore` must show 500 or more. Without it, the test fails at the key generation, and the case is **Blocked**. Build and install the test package as for the [biometric key check](#android-phone). One package serves both checks. Then run this command from the repository root for each case, with the phone unlocked:
+
+```bash
+adb shell am instrument -w -e class dev.po4yka.pact.core.platform.SigningBehaviorCheckDeviceTest dev.po4yka.pact.core.platform.test/androidx.test.runner.AndroidJUnitRunner > apps/android/core/platform/build/b5.log
+```
+
+```bash
+cargo run --release --locked --manifest-path tools/compatibility/signature-backends/Cargo.toml -- apps/android/core/platform/build/b5.log
+```
+
+### Cases and results
+
+Run the cases in this order on each phone. The second command verifies the signatures in Rust and shows the `PACT-CHECK` lines. Write down the `boot` line of each case, because the next run replaces the log.
+
+| Case | Before the run | Expected |
+| --- | --- | --- |
+| B5.1 | None | Rust accepts signatures 1 and 2. The `boot` line has an identifier. Record the other lines |
+| B5.2 | Lock the phone for at least 10 minutes. Set the clock one hour forward by hand, then set it back to automatic. | The same identifier. The seconds increase by the real time since B5.1 |
+| B5.3 | Restart the phone | A different identifier. The seconds start again |
+| B5.4 | Turn the phone off, then on | An identifier different from B5.1 and B5.3 |
+
+| Line | Meaning |
+| --- | --- |
+| `two signatures differ: true` | The provider does not use the deterministic variant. This does not show the quality of its random values |
+| `two signatures differ: false` | The provider signs deterministically. The owner decides the reaction ([CRYPTOGRAPHY.md §3.4](CRYPTOGRAPHY.md#34-ml-dsa-role-and-use)) |
+| `context: REFUSED` or `context: FAILED` | The provider does not sign with a context. The empty context of decision 2 stays |
+| `context: ACCEPTED`, and Rust shows `wrong []` | The provider signs with the context. Decision 2 can stay |
+| `context: ACCEPTED`, and Rust shows `wrong [3]` | The provider ignores the context. The empty context of decision 2 stays |
+| `boot: not available` | Fail. The time limit of an interactive request needs this identifier |
+
+One Rust backend has no function for a context and shows signature 3 as `unsupported`. The Android SDK has no parameter class for an ML-DSA context, so the check tries `EdDSAParameterSpec`, its only class with a context.
+
+Record one line for each case with the [table below](#evidence-for-each-run). For the boot identifier, record only **same** or **different**. Then delete both logs.
 
 ## Biometric key check (ADR-054, check 1)
 
