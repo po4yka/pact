@@ -25,7 +25,8 @@ private val CONTEXT = "Pact-Sign-1".toByteArray()
 /**
  * Case B5 of docs/DEVICE-TEST-PLAN.md: how Keystore signs with ML-DSA-87, and which identifier this
  * boot has. tools/compatibility/signature-backends verifies the printed signatures. A refusal of
- * the context is a result: the test prints it and passes.
+ * the context is a result: the test prints it and passes. The SDK has no parameter class for
+ * ML-DSA, so the test uses [EdDSAParameterSpec], its only class with a context.
  */
 @OwnerCheck
 @RunWith(AndroidJUnit4::class)
@@ -37,7 +38,9 @@ class SigningBehaviorCheckDeviceTest {
         say("device: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}")
         say("build: ${Build.DISPLAY}, patch ${Build.VERSION.SECURITY_PATCH}")
         val boot = readVaultBootTime(InstrumentationRegistry.getInstrumentation().targetContext)
-        say("boot: ${boot?.let { "${it.bootId}, ${it.elapsedMillis / 1000u} s" } ?: "not available"}")
+        say(
+            "boot: ${boot?.let { "${it.bootId}, ${it.elapsedMillis / 1000u} s" } ?: "not available"}",
+        )
         try {
             val key = make()
             val first = sign(key)
@@ -48,9 +51,9 @@ class SigningBehaviorCheckDeviceTest {
             say("vector 1 valid - ${MESSAGE.toHexString()} ${first.toHexString()}")
             say("vector 2 valid - ${MESSAGE.toHexString()} ${second.toHexString()}")
             attempt("context") {
-                // The SDK has no parameter class for ML-DSA. This is its only class with a context.
                 val signature = sign(key) { setParameter(EdDSAParameterSpec(false, CONTEXT)) }
-                val fields = listOf(CONTEXT, MESSAGE, signature).joinToString(" ") { it.toHexString() }
+                val fields =
+                    listOf(CONTEXT, MESSAGE, signature).joinToString(" ") { it.toHexString() }
                 say("vector 3 valid $fields")
                 "ACCEPTED"
             }
@@ -69,7 +72,8 @@ class SigningBehaviorCheckDeviceTest {
             generateKeyPair()
         }
         val key = store.getKey(ALIAS, null) as PrivateKey
-        val info = KeyFactory.getInstance(key.algorithm, KEYSTORE).getKeySpec(key, KeyInfo::class.java)
+        val info =
+            KeyFactory.getInstance(key.algorithm, KEYSTORE).getKeySpec(key, KeyInfo::class.java)
         say("security level: ${info.securityLevel} (1 = TEE, 2 = StrongBox)")
         return key
     }
