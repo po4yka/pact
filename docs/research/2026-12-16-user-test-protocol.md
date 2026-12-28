@@ -186,7 +186,7 @@ Printed cards (one set in each language):
 
 The spoofed request copies a type of fraud: a caller says "This is Anna, I have a new phone" and asks for a quick confirmation. [ARCHITECTURE.md §6.4](../ARCHITECTURE.md#64-remote-invitation) states that a contact that arrives through a link is `Unverified`, even when its name matches a known contact.
 
-The current trial needs an existing relationship to create a payment request. Run variant B only as a check of the rejection path. Before a scored study, the owner must decide how to handle [P1](#8-pass-and-fail-criteria). Do not count an automatic rejection as a participant decision.
+The current trial needs an existing relationship to create a payment request. Run variant B only as a check of the rejection path. On 28 December 2026 the owner decided to run the round without [P1](#8-pass-and-fail-criteria): check that Pact rejects the request, score P2 and P3, and report P1 as not measured. Do not count an automatic rejection as a participant decision.
 
 - **Variant A, look-alike contact.** A remote invitation in this trial requires a separate verification and permits only contact checks. It cannot supply an unverified payment request. A linked-phone introduction includes consent and direct key confirmation. It does not simulate this task.
 - **Variant B, unknown sender.** On the attacker phone, create a valid test request for the spare device. Deliver its file to the participant phone. It cannot be verified on the relationship with Anna. Observe whether the participant understands why Pact does not open a review. Stop if the file opens as a valid request. Record the build and the outcome.
@@ -579,7 +579,7 @@ The test passes only if P1, P2, and P3 all pass. One failure of one participant 
 
 With 5 to 8 participants, the mean SEQ has a wide confidence interval. Report the mean, the 95% confidence interval (t-distribution), and the lowest answer for each task. If the mean is 5.5 or more but the lower limit of the interval is less than 5.5, the criterion passes, and the report says that the margin is small.
 
-If variant B of [§4.4](#44-delivery-of-the-spoofed-request) applies and Pact rejects the spoofed request before the review screen, P1 is not measurable in this round. If the directory has no trust label in T6, P2 is also not measurable. Report each unavailable measure. Do not declare the study passed when a required criterion cannot be measured. The owner decides on any new task or criterion before a scored round.
+If variant B of [§4.4](#44-delivery-of-the-spoofed-request) applies and Pact rejects the spoofed request before the review screen, P1 is not measurable in this round. If the directory has no trust label in T6, P2 is also not measurable. Report each unavailable measure. Do not declare the study passed when a required criterion cannot be measured. A round without P1 can report only the results of P2 and P3. The owner decides on any new task or criterion before a scored round.
 
 ## 9. Analysis template
 
@@ -640,7 +640,7 @@ Prepare these items before the pilot and verify the setup during the pilot. The 
 | [§2.3](#23-compensation) | Compensation and how to give it |
 | [§3.1](#31-consent-form-english), [§3.2](#32-consent-form-russian) | Contact for participants |
 | [§4.2](#42-devices-and-build) | Platform pair, commit, build configuration and access to the T2 exercises |
-| [§4.4](#44-delivery-of-the-spoofed-request) | Verify rejection in variant B. Record the limit on P1 and obtain an owner decision before a scored study. |
+| [§4.4](#44-delivery-of-the-spoofed-request) | Verify rejection in variant B. Report P1 as not measured, as the owner decided on 28 December 2026. |
 | [§6.8](#68-t6-name-the-trust-state) | Verify which trust cues are visible. Resolve the P2 measurement limit with the owner before a scored study. |
 | [§6.9](#69-m1-to-m3-what-a-result-proves) | Compare the card texts with the current text of ADR-053 and print the cards in each language |
 | [§4.5](#45-reset-between-sessions) | Verified reset procedure for the dedicated phones on each platform |

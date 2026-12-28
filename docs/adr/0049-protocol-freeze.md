@@ -79,7 +79,7 @@ The review of the accepted decisions found four more questions. The owner accept
 | Request types 7, 8 and 9. The owner added this scope on 26 December 2026. The request registry, the relationship policy and the vectors have them since 27 December 2026. The other [checks of ADR-053](0053-new-request-types.md#checks-before-acceptance) are open | Engineering, and the owner for the test on two phones | The delivery time of a call check, which the project measures first |
 | Add the biometric key of [ADR-054](0054-biometric-approval-key.md): key usage 4, the pairing field and the two transcript elements of both paths, vectors, the model, and check 1 of ADR-054 on phones. The owner added this scope on 26 December 2026 | Engineering, and the owner for the test on phones | Check 1 needs both phones. The remote path needs the remote pairing of ADR-053 |
 | Implement the new registries in the release crates, with decoders and negative vectors | Engineering | None. The label change of decision 1 is done. The codecs and the checks of the pairing are done. The other registries, which include the admission and the trust events, stay open |
-| Select a reviewer for the [analysis of the frozen profile](../ARCHITECTURE.md#177-external-review) | Owner | None. The review itself starts after the freeze |
+| Done on 28 December 2026. The owner selected no external reviewer: Claude Code and Codex do the [analysis of the frozen profile](../ARCHITECTURE.md#177-external-review) in separate sessions. The cost is that no independent cryptographer checks the composition, and Pact must say so | Owner | None. The analysis itself starts after the freeze |
 
 ## How to freeze
 
@@ -87,6 +87,6 @@ The review of the accepted decisions found four more questions. The owner accept
 2. Done on 23 December 2026: the trial and Stage B use only `Pact/Trial/…` labels for their own content. [ADR-043](0043-trial-data-recovery.md#upgrade-from-production-labels) gives the effect on stored data.
 3. Complete the conditions above. Change the registries when a phone or the model gives a different result.
 4. In one change, remove the word "candidate" from the registries and the profiles, and record the SHA-256 hash of each vector file here. Then the owner tags that commit.
-5. Send the tagged commit to the reviewer. The [profile registry](../../crates/pact-types/src/profile.rs) stays closed until the [release conditions](../RELEASE-READINESS.md) are met.
+5. Do the [analysis of the tagged commit](../ARCHITECTURE.md#177-external-review) with both agents. The [profile registry](../../crates/pact-types/src/profile.rs) stays closed until the [release conditions](../RELEASE-READINESS.md) are met.
 
 After step 4, a change of a frozen byte is a new profile ([invariant 4](../INVARIANTS.md#invariants)).
