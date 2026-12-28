@@ -136,6 +136,7 @@
     <string name="intro_last">Kişi eklendi. Kontrolünü tamamlaması için bu son dosyayı bağlı telefona gönderin.</string>
     <string name="intro_done">Kişi, doğrudan anahtar teyidinden sonra eklendi.</string>
     <string name="rotation_title">Alım anahtarını değiştir</string>
+    <string name="rotation_resume">Anahtar değişikliğini sürdür</string>
     <string name="rotation_start">Anahtar teklifi oluştur</string>
     <string name="rotation_open">Anahtar değişikliği dosyası aç</string>
     <string name="rotation_start_note">Bu kişi için anahtar teklifi imzalansın mı? Tüm kişiler için yapılan bir değişiklik aynı yeni anahtar sürümünü kullanır. Bitirmek için kanıtı gönderin. Yeniden başlamadan önce önceki kanıtların ulaştığını kontrol edin.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Bu adım doğrulanamıyor. Dosyayı, adımı ve seçilen kişiyi kontrol edin. Diğer kişiden gelen kod kontrolden geçmiyorsa durun ve ona bağımsız bir yoldan ulaşın.</string>
     <string name="remote_short">Uzaktan eklenen kişi</string>
     <string name="remote_resume">Veri alışverişini sürdür</string>
+    <string name="remote_resume_pairing">Uzaktan eşleştirmeyi sürdür</string>
     <string name="remote_plan">İki farklı kanal seçin veya ortak bir kişiye başvurun. Pact sohbeti veya teslimatı doğrulayamaz.</string>
     <string name="remote_files">Dosyalar için özel sohbet</string>
     <string name="remote_checks">Kodlar için daha önce doğrulanmış sohbet</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">Bluetooth zaman aşımına uğradı. Telefonları yakın tutun ve yeni bir kodla yeniden deneyin.</string>
     <string name="radio_mismatch">Bu kod aktarımla eşleşmiyor. Bir telefon göndermeli, diğeri almalı. Yeni bir Bluetooth kodu kullanın.</string>
     <string name="device_manage">Cihazları ve kurtarmayı yönet</string>
-    <string name="device_hide">Cihaz ve kurtarma araçlarını gizle</string>
     <string name="policy_update">İmzalı güncellemeyi uygula</string>
     <string name="policy_limit">Yalnızca kişi kontrollerine izin ver</string>
     <string name="policy_permit">Eşleşmenin tüm işlemlerine izin ver</string>

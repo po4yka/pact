@@ -297,8 +297,8 @@
     <string name="directory_checks">Только проверки контакта</string>
     <string name="directory_paused">Запросы приостановлены</string>
     <string name="directory_query">Имя или отпечаток</string>
-    <string name="directory_search">Поиск и фильтры</string>
-    <string name="directory_applied">Выбрано — %1$s</string>
+    <string name="directory_access">Доступ</string>
+    <string name="directory_all">Все контакты</string>
     <string name="directory_empty">Подходящих контактов нет.</string>
     <string name="directory_reset">Сбросить поиск и фильтры</string>
     <string name="directory_details">Сведения о контакте и история</string>
@@ -357,6 +357,7 @@
     <string name="pairing_start_scan">Сканировать первый код</string>
     <string name="pairing_name">Другой телефон назвал себя «%1$s». Pact ещё не проверил его ключи.</string>
     <string name="pairing_name_verified">Pact проверил ключи телефона «%1$s».</string>
+    <string name="pairing_name_question">Это имя человека, который сейчас рядом с вами? Если нет, закройте сопряжение.</string>
     <string name="pairing_rights">Вы сможете отправлять друг другу эти запросы. Каждый ответ нужно подтвердить на телефоне, который отвечает.</string>
     <string name="pairing_deferred">Можно ответить в течение 24 часов</string>
     <string name="pairing_person">Продолжайте, только если вы отсканировали коды прямо с телефона человека, который сейчас рядом с вами.</string>

@@ -294,8 +294,8 @@
     <string name="directory_checks">僅限聯絡人查核</string>
     <string name="directory_paused">請求已暫停</string>
     <string name="directory_query">名稱或指紋</string>
-    <string name="directory_search">搜尋和篩選</string>
-    <string name="directory_applied">已選取：%1$s</string>
+    <string name="directory_access">存取權</string>
+    <string name="directory_all">所有聯絡人</string>
     <string name="directory_empty">沒有相符的聯絡人。</string>
     <string name="directory_reset">清除搜尋和篩選條件</string>
     <string name="directory_details">聯絡人詳細資料和紀錄</string>
@@ -354,6 +354,7 @@
     <string name="pairing_start_scan">掃描第一個代碼</string>
     <string name="pairing_name">對方手機提供的名稱是「%1$s」。Pact 尚未檢查它的金鑰。</string>
     <string name="pairing_name_verified">Pact 已檢查手機「%1$s」的金鑰。</string>
+    <string name="pairing_name_question">這是你面前這個人的名字嗎？如果不是，請關閉配對。</string>
     <string name="pairing_rights">你們可以互相傳送下列請求。每次回答都需要在回答的手機上確認。</string>
     <string name="pairing_deferred">可在 24 小時內回答</string>
     <string name="pairing_person">只有在你直接從面前這個人的手機掃描代碼時才繼續。</string>

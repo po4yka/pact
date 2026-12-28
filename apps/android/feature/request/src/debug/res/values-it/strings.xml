@@ -136,6 +136,7 @@
     <string name="intro_last">Contatto aggiunto. Invia quest’ultimo file al telefono collegato per completare il suo controllo.</string>
     <string name="intro_done">Contatto aggiunto dopo la conferma diretta delle chiavi.</string>
     <string name="rotation_title">Cambia chiave di ricezione</string>
+    <string name="rotation_resume">Riprendi cambio di chiave</string>
     <string name="rotation_start">Crea un’offerta di chiave</string>
     <string name="rotation_open">Apri un file di cambio chiave</string>
     <string name="rotation_start_note">Vuoi firmare l’offerta di chiave per questo contatto? Un cambio per tutti i contatti usa la stessa nuova versione della chiave. Invia la prova per completare. Controlla che un’eventuale prova precedente sia arrivata prima di ricominciare.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Impossibile verificare questo passaggio. Controlla il file, il passaggio e il contatto selezionato. Se il codice dell’altra persona non supera il controllo, fermati e contattala in modo indipendente.</string>
     <string name="remote_short">Contatto a distanza</string>
     <string name="remote_resume">Continua lo scambio</string>
+    <string name="remote_resume_pairing">Riprendi abbinamento a distanza</string>
     <string name="remote_plan">Scegli due canali diversi o chiedi a un contatto in comune. Pact non può verificare la chat o la consegna.</string>
     <string name="remote_files">Chat privata per i file</string>
     <string name="remote_checks">Chat verificata in precedenza per i codici</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">Tempo Bluetooth scaduto. Tenete vicini i telefoni e riprovate con un nuovo codice.</string>
     <string name="radio_mismatch">Questo codice non corrisponde al trasferimento. Un telefono deve inviare e l’altro ricevere. Usa un nuovo codice Bluetooth.</string>
     <string name="device_manage">Gestisci dispositivi e recupero</string>
-    <string name="device_hide">Nascondi strumenti per dispositivi e recupero</string>
     <string name="policy_update">Applica aggiornamento firmato</string>
     <string name="policy_limit">Consenti solo controlli del contatto</string>
     <string name="policy_permit">Consenti tutte le azioni permesse dall’abbinamento</string>

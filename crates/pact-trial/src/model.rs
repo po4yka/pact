@@ -303,25 +303,34 @@ impl From<protocol::ContactLink> for TrialContactLink {
     }
 }
 
-impl From<protocol::IntentKind> for TrialIntentKind {
-    fn from(kind: protocol::IntentKind) -> Self {
-        match kind {
+impl TryFrom<protocol::IntentKind> for TrialIntentKind {
+    type Error = TrialError;
+
+    fn try_from(kind: protocol::IntentKind) -> Result<Self> {
+        Ok(match kind {
             protocol::IntentKind::ContactCheck => Self::ContactCheck,
             protocol::IntentKind::ClaimConfirmation => Self::ClaimConfirmation,
             protocol::IntentKind::ActionApproval => Self::ActionApproval,
             protocol::IntentKind::DeviceAdmission => Self::DeviceAdmission,
             protocol::IntentKind::DeviceRevocation => Self::DeviceRevocation,
-        }
+            protocol::IntentKind::CallCheck
+            | protocol::IntentKind::DetailsConfirmation
+            | protocol::IntentKind::PaymentOpinion => {
+                return Err(Rejected);
+            }
+        })
     }
 }
 
-impl From<protocol::Fact> for TrialFactSubject {
-    fn from(fact: protocol::Fact) -> Self {
-        match fact {
+impl TryFrom<protocol::Fact> for TrialFactSubject {
+    type Error = TrialError;
+
+    fn try_from(fact: protocol::Fact) -> Result<Self> {
+        Ok(match fact {
             protocol::Fact::ContactLink(link) => Self::ContactLink { link: link.into() },
             protocol::Fact::ResponseOwner => Self::ResponseOwner,
             protocol::Fact::Meaning { intent, decision } => Self::Meaning {
-                intent: intent.into(),
+                intent: intent.try_into()?,
                 decision: decision.map(Into::into),
             },
             protocol::Fact::Freshness { profile, delay } => Self::Freshness {
@@ -332,26 +341,34 @@ impl From<protocol::Fact> for TrialFactSubject {
                 status: status.into(),
             },
             protocol::Fact::TrustedDisplay => Self::TrustedDisplay,
-        }
+        })
     }
 }
 
-impl From<&protocol::ResultFact> for TrialResultFact {
-    fn from(fact: &protocol::ResultFact) -> Self {
-        Self {
-            subject: fact.fact.into(),
+impl TryFrom<&protocol::ResultFact> for TrialResultFact {
+    type Error = TrialError;
+
+    fn try_from(fact: &protocol::ResultFact) -> Result<Self> {
+        Ok(Self {
+            subject: fact.fact.try_into()?,
             status: fact.status.into(),
-        }
+        })
     }
 }
 
-impl From<&protocol::ResponseResult> for TrialResult {
-    fn from(result: &protocol::ResponseResult) -> Self {
-        Self {
-            facts: result.facts().iter().map(Into::into).collect(),
+impl TryFrom<&protocol::ResponseResult> for TrialResult {
+    type Error = TrialError;
+
+    fn try_from(result: &protocol::ResponseResult) -> Result<Self> {
+        Ok(Self {
+            facts: result
+                .facts()
+                .iter()
+                .map(TryInto::try_into)
+                .collect::<Result<_>>()?,
             headline: result.headline().and_then(|i| u32::try_from(i).ok()),
             decision: result.accepted().map(Into::into),
-        }
+        })
     }
 }
 
@@ -365,6 +382,11 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
             .ok_or(Rejected)?;
         let terms = match &review.terms {
             protocol::ReviewTerms::ContactCheck => TrialReviewTerms::ContactCheck,
+            protocol::ReviewTerms::CallCheck(_)
+            | protocol::ReviewTerms::DetailsConfirmation(_)
+            | protocol::ReviewTerms::PaymentOpinion(_) => {
+                return Err(Rejected);
+            }
             protocol::ReviewTerms::ActionApproval(action) => TrialReviewTerms::ActionApproval {
                 action: action.into(),
             },

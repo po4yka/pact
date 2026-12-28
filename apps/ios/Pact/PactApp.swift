@@ -85,6 +85,7 @@ final class PactAppDelegate: NSObject, UIApplicationDelegate {
                 UNUserNotificationCenter.current().delegate = self
                 Task { try? await UNUserNotificationCenter.current().setBadgeCount(0) }
                 TrialCloudAlerts.install()
+                TrialCallerAdvice.install()
                 watch(trial)
             }
         #endif

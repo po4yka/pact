@@ -136,6 +136,7 @@
     <string name="intro_last">เพิ่มผู้ติดต่อแล้ว ส่งไฟล์สุดท้ายนี้ไปยังโทรศัพท์ที่เชื่อมโยงเพื่อให้ตรวจสอบเสร็จ</string>
     <string name="intro_done">เพิ่มผู้ติดต่อแล้วหลังการยืนยันคีย์โดยตรง</string>
     <string name="rotation_title">เปลี่ยนคีย์รับ</string>
+    <string name="rotation_resume">ดำเนินการเปลี่ยนคีย์ต่อ</string>
     <string name="rotation_start">สร้างข้อเสนอคีย์</string>
     <string name="rotation_open">เปิดไฟล์เปลี่ยนคีย์</string>
     <string name="rotation_start_note">ลงนามข้อเสนอคีย์สำหรับผู้ติดต่อนี้หรือไม่ การเปลี่ยนสำหรับผู้ติดต่อทั้งหมดใช้คีย์เวอร์ชันใหม่เดียวกัน ส่งหลักฐานเพื่อให้เสร็จสิ้น ตรวจสอบว่าหลักฐานก่อนหน้าส่งถึงแล้วก่อนเริ่มใหม่</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">ตรวจสอบขั้นตอนนี้ไม่ได้ ตรวจสอบไฟล์ ขั้นตอน และผู้ติดต่อที่เลือก หากรหัสจากอีกฝ่ายไม่ผ่านการตรวจสอบ ให้หยุดและติดต่ออีกฝ่ายด้วยช่องทางอื่น</string>
     <string name="remote_short">ผู้ติดต่อระยะไกล</string>
     <string name="remote_resume">ดำเนินการแลกเปลี่ยนต่อ</string>
+    <string name="remote_resume_pairing">ดำเนินการจับคู่ระยะไกลต่อ</string>
     <string name="remote_plan">เลือกสองช่องทางที่ต่างกันหรือถามผู้ติดต่อที่รู้จักทั้งสองฝ่าย Pact ตรวจสอบแชตหรือการส่งถึงไม่ได้</string>
     <string name="remote_files">แชตส่วนตัวสำหรับไฟล์</string>
     <string name="remote_checks">แชตที่ตรวจสอบไว้ก่อนแล้วสำหรับรหัส</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">บลูทูธหมดเวลา วางโทรศัพท์ให้อยู่ใกล้กันแล้วลองอีกครั้งด้วยรหัสใหม่</string>
     <string name="radio_mismatch">รหัสนี้ไม่ตรงกับการถ่ายโอน โทรศัพท์เครื่องหนึ่งต้องส่งและอีกเครื่องต้องรับ ใช้รหัสบลูทูธใหม่</string>
     <string name="device_manage">จัดการอุปกรณ์และการกู้คืน</string>
-    <string name="device_hide">ซ่อนเครื่องมืออุปกรณ์และการกู้คืน</string>
     <string name="policy_update">ใช้การอัปเดตที่ลงนามแล้ว</string>
     <string name="policy_limit">อนุญาตเฉพาะการตรวจสอบผู้ติดต่อ</string>
     <string name="policy_permit">อนุญาตทุกการดำเนินการที่การจับคู่อนุญาต</string>

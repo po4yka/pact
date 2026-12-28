@@ -295,8 +295,8 @@
     <string name="directory_checks">Bare kontaktkontroller</string>
     <string name="directory_paused">Forespørsler er satt på pause</string>
     <string name="directory_query">Navn eller fingeravtrykk</string>
-    <string name="directory_search">Søk og filtrer</string>
-    <string name="directory_applied">Valgt: %1$s</string>
+    <string name="directory_access">Tilgang</string>
+    <string name="directory_all">Alle kontakter</string>
     <string name="directory_empty">Ingen kontakter samsvarer.</string>
     <string name="directory_reset">Fjern søk og filtre</string>
     <string name="directory_details">Kontaktdetaljer og historikk</string>
@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Skann den første koden</string>
     <string name="pairing_name">Den andre telefonen oppga navnet «%1$s». Pact har ikke kontrollert nøklene ennå.</string>
     <string name="pairing_name_verified">Pact har kontrollert nøklene til telefonen «%1$s».</string>
+    <string name="pairing_name_question">Er dette navnet til personen foran deg? Hvis ikke, lukker du parkoblingen.</string>
     <string name="pairing_rights">Dere kan sende hverandre disse forespørslene. Hvert svar krever en bekreftelse på telefonen som svarer.</string>
     <string name="pairing_deferred">Det er mulig å svare innen 24 timer</string>
     <string name="pairing_person">Fortsett bare hvis du skannet kodene direkte fra telefonen til personen foran deg.</string>

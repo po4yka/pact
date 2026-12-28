@@ -295,8 +295,8 @@
     <string name="directory_checks">Contact checks only</string>
     <string name="directory_paused">Requests paused</string>
     <string name="directory_query">Name or fingerprint</string>
-    <string name="directory_search">Search and filter</string>
-    <string name="directory_applied">Selected — %1$s</string>
+    <string name="directory_access">Access</string>
+    <string name="directory_all">All contacts</string>
     <string name="directory_empty">No matching contacts.</string>
     <string name="directory_reset">Clear search and filters</string>
     <string name="directory_details">Contact details and history</string>
@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Scan the first code</string>
     <string name="pairing_name">The other phone gave the name “%1$s”. Pact has not checked its keys yet.</string>
     <string name="pairing_name_verified">Pact checked the keys of the phone “%1$s”.</string>
+    <string name="pairing_name_question">Is this the name of the person in front of you? If not, close the pairing.</string>
     <string name="pairing_rights">You can send each other these requests. Each answer needs a confirmation on the phone that answers.</string>
     <string name="pairing_deferred">An answer within 24 hours is possible</string>
     <string name="pairing_person">Continue only if you scanned the codes directly from the phone of the person in front of you.</string>

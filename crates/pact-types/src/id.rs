@@ -85,8 +85,9 @@ byte_identifier!(
 );
 
 byte_identifier!(
-    /// The random identifier of a device
-    /// (`docs/CRYPTOGRAPHY.md` §6, `device_id: Bytes32`).
+    /// The identifier of a device: a hash of the public keys of its bundle,
+    /// or a random value in the trial (`docs/CRYPTOGRAPHY.md` §6,
+    /// `device_id: Bytes32`).
     DeviceId,
     32
 );

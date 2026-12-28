@@ -11,10 +11,10 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         continueAfterFailure = false
     }
 
-    private static let pairingTimeout: TimeInterval = 30
+    static let pairingTimeout: TimeInterval = 30
 
     @MainActor
-    private func openDirectory(_ configuration: FlowConfiguration) -> XCUIApplication {
+    func openDirectory(_ configuration: FlowConfiguration) -> XCUIApplication {
         let app = launch(configuration, extra: ["-PactUITestTrial", "savedPairing"])
         tapButton(
             app,
@@ -34,7 +34,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     }
 
     @MainActor
-    private func tap(_ app: XCUIApplication, _ identifier: String) {
+    func tap(_ app: XCUIApplication, _ identifier: String) {
         let target = element(app, identifier)
         XCTAssertTrue(target.waitForExistence(timeout: Self.pairingTimeout), identifier)
         scrollTo(target, in: app)
@@ -46,7 +46,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     }
 
     @MainActor
-    private func pair(_ app: XCUIApplication, _ configuration: FlowConfiguration) {
+    func pair(_ app: XCUIApplication, _ configuration: FlowConfiguration) {
         tapButton(
             app,
             configuration.russian ? "Выполнить сопряжение с контактом" : "Pair with a contact"
@@ -103,6 +103,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         capture(app, name: "directory-end-\(configuration.name)")
         try auditInPlace(app, for: .contrast)
         if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
+        try checkTheManageScreen(app, configuration)
         scrollTo(element(app, "directory.receive"), in: app)
         tap(app, "directory.receive")
         XCTAssertTrue(element(app, "directory.paste").waitForExistence(timeout: Self.timeout))
@@ -144,9 +145,8 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         "Access", "New contact", "Verified in person",
     ]
     private static let lowerRows = [
-        "Devices and settings", "Trust circle",
-        "Link devices", "Encrypted archive", "Notifications", "Lost device",
-        "Create a revocation for this device", "If you lose your phone", "Scan emergency copy",
+        "Manage devices and recovery", "If you lose your phone", "Lost device",
+        "Create a revocation for this device",
     ]
 
     /// Audits the page without a scroll. The page is longer than two screens, so a scroll of
@@ -157,8 +157,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     /// to the new contact can move `upperRows` below the navigation bar, so the test first drags
     /// the page to its start.
     @MainActor
-    private func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws
-    {
+    func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws {
         Self.waitUntilDrawn(app.windows.firstMatch)
         let top = Self.fadedArea(of: app.navigationBars.firstMatch).maxY
         let bottom = Self.fadedArea(of: app.tabBars.firstMatch).minY
@@ -223,9 +222,9 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
                 timeout: Self.pairingTimeout
             )
         )
-        let link = app.buttons["Link devices"]
-        scrollTo(link, in: app)
-        XCTAssertTrue(link.isHittable)
+        let manage = element(app, "directory.manage")
+        scrollTo(manage, in: app)
+        XCTAssertTrue(manage.isHittable)
         XCTAssertFalse(element(app, "directory.blocked").exists)
     }
 

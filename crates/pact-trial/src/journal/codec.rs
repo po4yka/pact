@@ -3,15 +3,18 @@
 mod aliases;
 mod clock;
 mod history;
+mod layout;
 mod pin;
+mod used;
 
 use super::{
-    Card, CriticalText, Journal, LIMIT, Live, MAX_PINS, MAX_ROWS, MAX_SEEN, Pin, Profile, Reader,
-    Rejected, Result, Secret, TrialHistory, TrialPayment, TrialStatus, Unavailable, Writer,
+    Card, CriticalText, Journal, LIMIT, Live, MAX_PINS, MAX_ROWS, MAX_SEEN, MAX_USED, Pin, Profile,
+    Reader, Rejected, Result, Secret, TrialHistory, TrialPayment, TrialStatus, Unavailable, Writer,
     Zeroizing,
 };
 use super::{TrialIntentKind, TrialReviewTerms, Window};
 use crate::meeting::Pending;
+use layout::{PAIRING_IN_PERSON, fields, read_layout};
 use pact_protocol::{DeviceTarget, FamilyAction};
 
 const STATES: [TrialStatus; 8] = [
@@ -127,7 +130,10 @@ impl Journal {
             self.read_events(r, version)?;
         }
         if version >= 7 {
-            self.read_aliases(r)?;
+            self.read_aliases(r, version)?;
+        }
+        if version >= 8 {
+            self.read_used(r)?;
         }
         Ok(())
     }
@@ -171,7 +177,9 @@ impl Journal {
         let continuity = !self.introductions.is_empty()
             || !self.circle.is_empty()
             || self.pins.iter().any(|p| !p.rotation.is_empty());
-        if !self.aliases.is_empty() {
+        if !self.used.is_empty() {
+            8
+        } else if !self.aliases.is_empty() {
             7
         } else if self.has_events() {
             6
@@ -282,6 +290,9 @@ impl Journal {
         if version >= 7 {
             self.write_aliases(w)?;
         }
+        if version >= 8 {
+            self.write_used(w)?;
+        }
         Ok(growth)
     }
 }
@@ -387,40 +398,4 @@ impl TrialHistory {
         }
         Ok(())
     }
-}
-
-/// Added to the layout version since the signatures use only trial labels.
-const TRIAL_LABELS: u64 = 8;
-/// Added to the layout version since the pairing in person of ADR-049. This
-/// journal has one more field, the unfinished pairing.
-const PAIRING_IN_PERSON: u64 = 16;
-
-/// The fields of a layout without the unfinished pairing.
-fn fields(version: u64) -> Result<u64> {
-    Ok(match version {
-        1 => 7,
-        2 => 9,
-        3 => 11,
-        4 => 12,
-        5 => 13,
-        6 => 14,
-        7 => 15,
-        _ => return Err(Rejected),
-    })
-}
-
-/// Returns the layout version, and true for a journal from before the
-/// pairing in person of ADR-049.
-fn read_layout(r: &mut Reader<'_>) -> Result<(u64, bool)> {
-    let found = r.array_in(7..=16)?;
-    let number = r.uint()?;
-    let version = [PAIRING_IN_PERSON, TRIAL_LABELS, 0]
-        .into_iter()
-        .find_map(|offset| number.checked_sub(offset).filter(|v| *v > 0))
-        .ok_or(Rejected)?;
-    let outdated = number <= PAIRING_IN_PERSON;
-    if found != fields(version)?.saturating_add(u64::from(!outdated)) {
-        return Err(Rejected);
-    }
-    Ok((version, outdated))
 }

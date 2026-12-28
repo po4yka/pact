@@ -296,8 +296,8 @@
     <string name="directory_checks">Doar verificări de contact</string>
     <string name="directory_paused">Cereri în pauză</string>
     <string name="directory_query">Nume sau amprentă</string>
-    <string name="directory_search">Caută și filtrează</string>
-    <string name="directory_applied">Selectat — %1$s</string>
+    <string name="directory_access">Acces</string>
+    <string name="directory_all">Toate contactele</string>
     <string name="directory_empty">Niciun contact găsit.</string>
     <string name="directory_reset">Șterge căutarea și filtrele</string>
     <string name="directory_details">Detaliile și istoricul contactului</string>
@@ -356,6 +356,7 @@
     <string name="pairing_start_scan">Scanează primul cod</string>
     <string name="pairing_name">Celălalt telefon a dat numele „%1$s”. Pact nu i-a verificat încă cheile.</string>
     <string name="pairing_name_verified">Pact a verificat cheile telefonului „%1$s”.</string>
+    <string name="pairing_name_question">Acesta este numele persoanei din fața ta? Dacă nu, închide asocierea.</string>
     <string name="pairing_rights">Vă puteți trimite reciproc aceste cereri. Fiecare răspuns are nevoie de o confirmare pe telefonul care răspunde.</string>
     <string name="pairing_deferred">Se poate răspunde în 24 de ore</string>
     <string name="pairing_person">Continuă numai dacă ai scanat codurile direct de pe telefonul persoanei din fața ta.</string>

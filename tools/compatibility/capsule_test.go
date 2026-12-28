@@ -153,7 +153,7 @@ func TestCapsule(t *testing.T) {
 	const expected = "22d98c37571454a929be3bb703f02280ef8bec3fa3bbcdb656e5321d701e8a97"
 	fingerprint := fmt.Sprintf("%x", sha256.Sum256(capsule))
 	if fingerprint != expected {
-		t.Fatalf("reference capsule SHA-256: got %s, want %s (generator: Go 1.27.4)", fingerprint, expected)
+		t.Fatalf("reference capsule SHA-256: got %s, want %s (generator: Go 1.27.5)", fingerprint, expected)
 	}
 	t.Logf("%d bytes, SHA-256 %s", len(capsule), fingerprint)
 	if *emit {

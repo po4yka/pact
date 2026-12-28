@@ -133,6 +133,7 @@
     <string name="intro_last">联系人已添加。将最后这个文件发送到已关联手机以完成它的核查。</string>
     <string name="intro_done">直接确认密钥后，联系人已添加。</string>
     <string name="rotation_title">更换接收密钥</string>
+    <string name="rotation_resume">继续密钥更改</string>
     <string name="rotation_start">创建密钥邀约</string>
     <string name="rotation_open">打开密钥更改文件</string>
     <string name="rotation_start_note">要为此联系人签署密钥邀约吗？对所有联系人的更改使用同一个新密钥版本。发送证明即可完成。重新开始前，先确认之前的证明已送达。</string>
@@ -183,6 +184,7 @@
     <string name="remote_failed">无法验证此步骤。检查文件、步骤和所选联系人。如果对方发来的代码未通过核查，请停止，并独立联系对方。</string>
     <string name="remote_short">远程联系人</string>
     <string name="remote_resume">继续交换</string>
+    <string name="remote_resume_pairing">继续远程配对</string>
     <string name="remote_plan">选择两个不同的渠道，或请共同联系人协助。Pact 无法验证聊天或送达情况。</string>
     <string name="remote_files">用于发送文件的私聊</string>
     <string name="remote_checks">用于发送代码的聊天（此前已验证）</string>
@@ -289,7 +291,6 @@
     <string name="radio_timeout">蓝牙超时。让两部手机保持靠近，并使用新代码重试。</string>
     <string name="radio_mismatch">此代码与本次传输不匹配。一部手机必须发送，另一部必须接收。使用新的蓝牙代码。</string>
     <string name="device_manage">管理设备和恢复</string>
-    <string name="device_hide">隐藏设备和恢复工具</string>
     <string name="policy_update">应用已签名的更新</string>
     <string name="policy_limit">仅允许联系人核查</string>
     <string name="policy_permit">允许现有配对的全部操作</string>

@@ -8,11 +8,14 @@ use pact_types::{
     RelationshipId, RequestId, ResponderSetHash, UtcTime,
 };
 
-use super::{ApprovalRequest, ClaimIntent, Intent};
+use super::{ApprovalRequest, ClaimIntent, Intent, PaymentOpinion};
+use crate::details::{ContactDetail, PhoneNumber};
 use crate::money::{Amount, Currency, FormattingRules};
 use crate::payment::{BankAccount, PaymentDetails};
 use crate::review::{Decision, FreshnessProfile, PaymentClaim, PermittedDecisions};
 use crate::text::CriticalText;
+
+mod types;
 
 pub(crate) const CONTACT_CHECK: &str = concat!(
     "b301010258201111111111111111111111111111111111111111111111111111",
@@ -76,6 +79,17 @@ pub(crate) fn claim_intent() -> ClaimIntent {
             ),
             purpose: CriticalText::new("Rent for December".to_owned()).unwrap(),
         },
+    }
+}
+
+pub(crate) fn phone() -> ContactDetail {
+    ContactDetail::PhoneNumber(PhoneNumber::new("+995555000111".to_owned()).unwrap())
+}
+
+pub(crate) fn opinion() -> PaymentOpinion {
+    PaymentOpinion {
+        claim: claim_intent().claim,
+        claimed_requester: CriticalText::new("Caller from the bank".to_owned()).unwrap(),
     }
 }
 

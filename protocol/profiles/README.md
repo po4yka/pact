@@ -17,7 +17,7 @@ These are the candidate definitions of the wire profiles. None is frozen. A chan
 | Rule | Both signatures are valid for one pinned composite bundle |
 | Public keys | P-256 uncompressed, 65 bytes. ML-DSA-87 raw, 2,592 bytes |
 | Hash of the object | SHA-512, all 64 bytes, without the signatures |
-| Labels | `Pact/SignedObject/1`, `Pact/SigningBundle/1`, `Pact/DeviceKeyBundle/1` |
+| Labels | `Pact/SignedObject/1`, `Pact/SigningBundle/1`, `Pact/DeviceKeyBundle/1`, `Pact/DeviceId/1` |
 
 The specification is [CRYPTOGRAPHY.md §7](../../docs/CRYPTOGRAPHY.md#7-pact-sign-1-signed-objects).
 

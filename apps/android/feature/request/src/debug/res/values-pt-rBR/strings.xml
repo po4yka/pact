@@ -136,6 +136,7 @@
     <string name="intro_last">Contato adicionado. Envie este último arquivo ao celular vinculado para concluir a verificação dele.</string>
     <string name="intro_done">Contato adicionado após a confirmação direta das chaves.</string>
     <string name="rotation_title">Trocar chave de recebimento</string>
+    <string name="rotation_resume">Retomar a troca de chave</string>
     <string name="rotation_start">Criar uma oferta de chave</string>
     <string name="rotation_open">Abrir um arquivo de troca de chave</string>
     <string name="rotation_start_note">Assinar a oferta de chave para este contato? Uma troca para todos os contatos usa a mesma nova versão de chave. Envie o comprovante para concluir. Confira se qualquer comprovante anterior chegou antes de começar de novo.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Não é possível verificar esta etapa. Confira o arquivo, a etapa e o contato selecionado. Se o código da outra pessoa não passar na conferência, pare e fale com ela por um meio independente.</string>
     <string name="remote_short">Contato à distância</string>
     <string name="remote_resume">Continuar troca</string>
+    <string name="remote_resume_pairing">Retomar o emparelhamento à distância</string>
     <string name="remote_plan">Escolha dois canais diferentes ou peça a um contato em comum. O Pact não pode verificar a conversa nem a entrega.</string>
     <string name="remote_files">Conversa privada para os arquivos</string>
     <string name="remote_checks">Conversa já verificada para os códigos</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">O tempo do Bluetooth se esgotou. Mantenha os celulares próximos e tente de novo com um novo código.</string>
     <string name="radio_mismatch">Este código não corresponde à transferência. Um celular precisa enviar e o outro receber. Use um novo código Bluetooth.</string>
     <string name="device_manage">Gerenciar dispositivos e recuperação</string>
-    <string name="device_hide">Ocultar ferramentas de dispositivos e recuperação</string>
     <string name="policy_update">Aplicar atualização assinada</string>
     <string name="policy_limit">Permitir somente verificações de contato</string>
     <string name="policy_permit">Permitir todas as ações do emparelhamento</string>

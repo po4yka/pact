@@ -295,8 +295,8 @@
     <string name="directory_checks">Μόνο έλεγχοι επαφής</string>
     <string name="directory_paused">Αιτήματα σε παύση</string>
     <string name="directory_query">Όνομα ή αποτύπωμα</string>
-    <string name="directory_search">Αναζήτηση και φίλτρο</string>
-    <string name="directory_applied">Ενεργό φίλτρο — %1$s</string>
+    <string name="directory_access">Πρόσβαση</string>
+    <string name="directory_all">Όλες οι επαφές</string>
     <string name="directory_empty">Καμία επαφή που να ταιριάζει.</string>
     <string name="directory_reset">Απαλοιφή αναζήτησης και φίλτρων</string>
     <string name="directory_details">Στοιχεία και ιστορικό επαφής</string>
@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Σάρωση πρώτου κωδικού</string>
     <string name="pairing_name">Το άλλο τηλέφωνο έδωσε το όνομα «%1$s». Το Pact δεν έχει ελέγξει ακόμη τα κλειδιά του.</string>
     <string name="pairing_name_verified">Το Pact έλεγξε τα κλειδιά του τηλεφώνου «%1$s».</string>
+    <string name="pairing_name_question">Είναι αυτό το όνομα του ατόμου που βρίσκεται μπροστά σας; Αν όχι, κλείστε τη σύζευξη.</string>
     <string name="pairing_rights">Μπορείτε να στέλνετε ο ένας στον άλλον αυτά τα αιτήματα. Κάθε απάντηση χρειάζεται επιβεβαίωση στο τηλέφωνο που απαντά.</string>
     <string name="pairing_deferred">Είναι δυνατή η απάντηση εντός 24 ωρών</string>
     <string name="pairing_person">Συνεχίστε μόνο αν σαρώσατε τους κωδικούς απευθείας από το τηλέφωνο του ατόμου που βρίσκεται μπροστά σας.</string>

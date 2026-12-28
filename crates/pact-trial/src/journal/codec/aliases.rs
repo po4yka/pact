@@ -3,8 +3,10 @@
 use super::{Journal, MAX_PINS, Reader, Rejected, Result, Writer, size};
 
 impl Journal {
-    pub(super) fn read_aliases(&mut self, r: &mut Reader<'_>) -> Result<()> {
-        for _ in 0..r.array_in(1..=MAX_PINS)? {
+    /// The list is nonempty only in layout 7, the first layout with it.
+    pub(super) fn read_aliases(&mut self, r: &mut Reader<'_>, version: u64) -> Result<()> {
+        let minimum = u64::from(version == 7);
+        for _ in 0..r.array_in(minimum..=MAX_PINS)? {
             r.array(2)?;
             let id = r.fixed()?;
             let alias = r.text(crate::name::MAX_DEVICE_NAME)?;

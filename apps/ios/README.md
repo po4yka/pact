@@ -171,32 +171,32 @@ For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** o
 
 In **Requests**, select a saved contact. Use the [24-hour option](../../docs/USER-GUIDE.md#send-a-question-and-check-the-answer) for a contact check or a payment question. Family and device proposals keep the five-minute deadline.
 
-In **Contacts**, open **Link devices** to [introduce a linked phone](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone) or [change a receive key](../../docs/USER-GUIDE.md#change-a-receive-key) for one contact. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
+In **Contacts**, open **Manage devices and recovery**. Select **Introduce a linked phone** to [introduce one contact](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone). Select **Link my devices** to [change a receive key](../../docs/USER-GUIDE.md#change-a-receive-key) for one contact. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
 
-After a restore, open **Contacts** → **Encrypted archive**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
+After a restore, open **Contacts** → **Manage devices and recovery** → **Encrypted archive**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
 
-Open **Link devices** → **Receive keys** to change the receive key for all contacts. Finish outstanding requests first. A planned change cannot start until each incoming key challenge has its proof. Select **Change key for all contacts**, then select each waiting phone. Exchange an offer, challenge and proof. Send the proof even if the contact leaves the waiting list. New contacts also need the current key. The previous generation can remain available for less than 24 hours on the same boot. **Stop previous keys now** stops old traffic immediately and requires a new exchange with each contact.
+Open **Manage devices and recovery** → **Receive keys** to change the receive key for all contacts. Finish outstanding requests first. A planned change cannot start until each incoming key challenge has its proof. Select **Change key for all contacts**, then select each waiting phone. Exchange an offer, challenge and proof. Send the proof even if the contact leaves the waiting list. New contacts also need the current key. The previous generation can remain available for less than 24 hours on the same boot. **Stop previous keys now** stops old traffic immediately and requires a new exchange with each contact.
 
 ### Second device and archive in trial builds
 
-1. Pair your two phones in person. Open **Link devices** and select your other phone by fingerprint.
+1. Pair your two phones in person. Open **Manage devices and recovery** → **Link my devices** and select your other phone by fingerprint.
 2. On the new phone, create a proof and send the `.pactdevice` file to your primary phone.
 3. On the primary phone, open the proof. Check the selected device and sign the link. Send the signed link back.
 4. On the new phone, select **Open a signed link**. Verify both device names and IDs before you accept. Another contact can also verify it after separate pairings with both phones. The primary phone can sign changes to the permissions of the linked phone. Each phone keeps its own keys.
 
-Open **Link devices** → **Trust history and permissions**. On the primary phone, select **Contact checks only**, **Allow requests on existing pairings** or **Revoke linked phone**. Verify the affected phone before you sign. Revocation is permanent. On the primary phone, open a version to share its signed file. Send it only to contacts who know both devices. Both linked phones can share version 2. Other contacts can inspect the history but cannot export it.
+Open **Manage devices and recovery** → **Trust history and permissions**. On the primary phone, select **Contact checks only**, **Allow requests on existing pairings** or **Revoke linked phone**. Verify the affected phone before you sign. Revocation is permanent. On the primary phone, open a version to share its signed file. Send it only to contacts who know both devices. Both linked phones can share version 2. Other contacts can inspect the history but cannot export it.
 
 On each receiving phone, accept the signed link (version 2) first. Use **Open a trust update** for subsequent files. Check the IDs, version and proposed change before you apply it. Ask for any missing version. Filling a gap can activate later updates already on the phone. Stop if Pact reports a conflict or possible rollback. Local history cannot establish that all changes have arrived.
 
-After pairing, open **Encrypted archive** and confirm export. Write down the key before you close the screen. Save the `.pactarchive` file separately. Anyone with both items can read the archived history. The file does not contain the key.
+After pairing, open **Manage devices and recovery** → **Encrypted archive** and confirm export. Write down the key before you close the screen. Save the `.pactarchive` file separately. Anyone with both items can read the archived history. The file does not contain the key.
 
-On a new installation, open **Encrypted archive** before pairing. Select the file, enter its key and confirm restore. Pact creates a new identity. Reopen the directory and select **Encrypted archive** to see the restored records and any replacement steps. The restored contact descriptions and history are read-only and unverified. You can delete them or apply the old haptics setting until restart. Pair each contact again to exchange requests.
+On a new installation, open **Manage devices and recovery** → **Encrypted archive** before pairing. Select the file, enter its key and confirm restore. Pact creates a new identity. Reopen the directory and open the same screen to see the restored records and any replacement steps. The restored contact descriptions and history are read-only and unverified. You can delete them or apply the old haptics setting until restart. Pair each contact again to exchange requests.
 
 ### Paper emergency copy in the trial
 
 After pairing, create a signed revocation in **Contacts**. Select **Save printable emergency copy**. Anyone with the PDF or printed pages can distribute the revocation. Use a private printer and keep the pages separate from the archive and its key.
 
-To check the printout, unlock **Contacts** and select **Scan emergency copy** under **Lost device**. This also works before pairing on a new phone. Scan all codes from one set and compare the verified ID with the printed ID. Close the result after the check. Only after loss, select **Share recovered revocation** to distribute the signed file. Each recipient must verify and apply it.
+To check the printout, unlock **Contacts** and select **Manage devices and recovery** → **Scan emergency copy**. This also works before pairing on a new phone. Scan all codes from one set and compare the verified ID with the printed ID. Close the result after the check. Only after loss, select **Share recovered revocation** to distribute the signed file. Each recipient must verify and apply it.
 
 ### Release builds
 
@@ -204,7 +204,7 @@ In **Examples**, select **Draft** to check a local draft. The release core check
 
 ### Request notifications in the trial
 
-Open the saved directory. Under **Devices and settings**, select **Notifications**, then **Allow request notifications**. The system permission controls local alerts. Change it in **Open notification settings**. A new request that passes verification and commits to the journal can show one fixed alert. A reply, failed import, restored session or repeat review does not send an alert. The alert contains no contact, terms, identifier of the request, badge or decision action. Opening it follows the usual app access checks. The exchange works without notification permission.
+Open the saved directory. Select **Manage devices and recovery** → **Notifications**, then **Allow request notifications**. The system permission controls local alerts. Change it in **Open notification settings**. A new request that passes verification and commits to the journal can show one fixed alert. A reply, failed import, restored session or repeat review does not send an alert. The alert contains no contact, terms, identifier of the request, badge or decision action. Opening it follows the usual app access checks. The exchange works without notification permission.
 
 On the same screen, **Show requests awaiting review on the app icon** is off by default. When enabled, the badge shows the number of incoming requests that still need review. The journal lock clears it and ends the opt-in. The **Prepare request** shortcut opens the Requests tab in the trial. It passes no contact or terms and cannot bypass the journal lock.
 
@@ -222,3 +222,9 @@ Review the recipient and all terms before you sign. On the other phone, check th
 The normal build uses no iCloud entitlement. To build the [optional trial](../../docs/adr/0044-request-alerts.md), use the trial XCFramework and a development profile for `dev.po4yka.pact` with push notifications and the CloudKit container `iCloud.dev.po4yka.pact`. The development public database needs a `PactAlert` record type with one queryable string field named `tag`. Allow authenticated creation, public read and deletion by the creator. Do not provision a production database for this trial.
 
 From `apps/ios`, build the app for a provisioned device with `xcodebuild -project Pact.xcodeproj -scheme Pact -configuration Debug -destination 'generic/platform=iOS' CODE_SIGN_ENTITLEMENTS=Trial-Cloud.entitlements build`. In the unlocked directory, open **Notifications** → **iCloud alerts between iPhones**. Follow the instructions on both devices. To stop, turn off each enabled direction on both phones. Keep the original iCloud account available until removal succeeds.
+
+### Optional caller advice trial
+
+The [Trust Insights research note](../../docs/research/2026-12-26-trust-insights.md) gives the limits of this trial. It needs the trial XCFramework, a provisioned iPhone and a team in the Apple Developer Program. From `apps/ios`, run `xcodebuild -project Pact.xcodeproj -scheme Pact -configuration Debug -destination 'generic/platform=iOS' CODE_SIGN_ENTITLEMENTS="$PWD/Trial-Insights.entitlements" build`. The path must be absolute: a command-line setting applies to the package targets too, and they do not find a relative path. On the iPhone, open **Settings** → **Privacy & Security** → **Impersonation Risk Detection** and turn on **Share with App Developers**. Then open the requests of Pact and answer the system question.
+
+Pact asks for a level only when you review a payment claim that you can approve. For `medium` or `high`, the review and the confirmation show advice. Approval and decline work as before. A development build gets sandbox answers. The simulator gets no answer. This build has no iCloud alerts, because the two trials use different entitlement files.

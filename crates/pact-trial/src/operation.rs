@@ -264,7 +264,7 @@ impl Session {
             return Err(Stale);
         };
         let result = pins.verify_result(request, now, &received, facts)?;
-        let mut outcome = TrialResult::from(&result);
+        let mut outcome = TrialResult::try_from(&result)?;
         if introduced {
             for fact in &mut outcome.facts {
                 if let TrialFactSubject::ContactLink { link } = &mut fact.subject {

@@ -129,12 +129,12 @@ pub struct TrialResume {
 impl TrialHistory {
     fn from_intent(
         intent: &Intent,
-    ) -> (
+    ) -> Result<(
         TrialIntentKind,
         Option<TrialPayment>,
         Option<TrialReviewTerms>,
-    ) {
-        match intent {
+    )> {
+        Ok(match intent {
             Intent::ContactCheck => (TrialIntentKind::ContactCheck, None, None),
             Intent::ClaimConfirmation(c) => (
                 TrialIntentKind::ClaimConfirmation,
@@ -162,7 +162,10 @@ impl TrialHistory {
                     device: (*device).into(),
                 }),
             ),
-        }
+            Intent::CallCheck(_) | Intent::DetailsConfirmation(_) | Intent::PaymentOpinion(_) => {
+                return Err(Rejected);
+            }
+        })
     }
 
     pub(crate) fn expire_terms(&mut self, now: u64) -> bool {
@@ -183,6 +186,8 @@ pub(crate) const LIMIT: usize = 4 * 1024 * 1024;
 const MAX_PINS: u64 = 64;
 const MAX_ROWS: u64 = 4096;
 const MAX_SEEN: u64 = 32768;
+/// A full list stops new pairings in person: the phone cannot forget a value.
+const MAX_USED: u64 = 4096;
 
 pub(crate) struct Profile {
     pub(crate) card: Vec<u8>,
@@ -242,6 +247,10 @@ pub(crate) struct Journal {
     pub(crate) circle: std::collections::BTreeSet<Id>,
     pub(crate) rows: Vec<TrialHistory>,
     pub(crate) seen: std::collections::BTreeSet<(Id, Id)>,
+    /// Each relationship that a pairing in person made as initiator or
+    /// accepted as responder. It stays after the pairing failed or ended, and
+    /// after the contact was removed (pairing registry, Transcript).
+    pub(crate) used: std::collections::BTreeSet<Id>,
     pub(crate) approved: bool,
     pub(crate) original: Secret,
 }
@@ -301,7 +310,7 @@ impl Journal {
         if !self.seen.insert((id, *req.request_id.as_bytes())) {
             return Err(Rejected);
         }
-        let (kind, payment, extra) = TrialHistory::from_intent(&req.intent);
+        let (kind, payment, extra) = TrialHistory::from_intent(&req.intent)?;
         let status = if incoming {
             TrialStatus::Reviewing
         } else {

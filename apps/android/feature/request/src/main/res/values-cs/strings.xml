@@ -297,8 +297,8 @@
     <string name="directory_checks">Jen ověřování kontaktu</string>
     <string name="directory_paused">Žádosti pozastavené</string>
     <string name="directory_query">Jméno nebo otisk</string>
-    <string name="directory_search">Hledat a filtrovat</string>
-    <string name="directory_applied">Vybráno: %1$s</string>
+    <string name="directory_access">Přístup</string>
+    <string name="directory_all">Všechny kontakty</string>
     <string name="directory_empty">Žádné odpovídající kontakty.</string>
     <string name="directory_reset">Vymazat hledání a filtry</string>
     <string name="directory_details">Podrobnosti a historie kontaktu</string>
@@ -357,6 +357,7 @@
     <string name="pairing_start_scan">Naskenovat první kód</string>
     <string name="pairing_name">Druhý telefon uvedl název „%1$s“. Pact zatím nezkontroloval jeho klíče.</string>
     <string name="pairing_name_verified">Pact zkontroloval klíče telefonu „%1$s“.</string>
+    <string name="pairing_name_question">Je to jméno člověka, který je před vámi? Pokud ne, zavřete párování.</string>
     <string name="pairing_rights">Můžete si navzájem posílat tyto žádosti. Každá odpověď vyžaduje potvrzení na telefonu, který odpovídá.</string>
     <string name="pairing_deferred">Odpovědět lze do 24 hodin</string>
     <string name="pairing_person">Pokračujte jen tehdy, když jste kódy naskenovali přímo z telefonu člověka, který je před vámi.</string>

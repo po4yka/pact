@@ -34,8 +34,19 @@ public struct ReviewScreen: View {
             review: model.review,
             now: nil,
             onApprove: { model.requestApproval() },
-            onDecline: { Task { await model.decline() } }
+            onDecline: { Task { await model.decline() } },
+            callerAdvice: model.callerAdvice
         )
+        #if DEBUG
+            .task { await model.lookForCaller(CallerAdvice.check) }
+            .onAppear { CallerAdvice.openReviews += 1 }
+            .onDisappear { CallerAdvice.openReviews -= 1 }
+        #endif
+        .onChange(of: model.callerAdvice) { _, advised in
+            if advised {
+                AccessibilityNotification.Announcement(CallerAdviceSection.announcement).post()
+            }
+        }
         .task(id: model.review.expiresAt) {
             let deadline = model.review.expiresAt
             await ClockSchedule.run(
@@ -49,7 +60,8 @@ public struct ReviewScreen: View {
                 review: model.review,
                 inputProtection: inputProtection,
                 onApprove: { Task { await model.confirmApproval() } },
-                onCancel: { model.cancelConfirmation() }
+                onCancel: { model.cancelConfirmation() },
+                callerAdvice: model.callerAdvice
             )
         }
     }
@@ -72,6 +84,7 @@ struct ReviewContent: View {
     let now: Date?
     let onApprove: () -> Void
     let onDecline: () -> Void
+    var callerAdvice = false
 
     @State private var place = ReadingPlace()
     @AccessibilityFocusState private var headerFocused: Bool
@@ -116,6 +129,9 @@ struct ReviewContent: View {
             }
             TermsSection(terms: review.terms, place: place)
             beforeYouDecide
+            if callerAdvice {
+                CallerAdviceSection()
+            }
             Section {
                 DecisionBar(review: review, onApprove: onApprove, onDecline: onDecline)
                     .readingRow(.decision, in: place)

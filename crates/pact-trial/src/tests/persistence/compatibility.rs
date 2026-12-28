@@ -232,15 +232,30 @@ pub(super) fn age(phone: &Phone) -> Vec<u8> {
     age_to(phone, Format::TrialLabels)
 }
 
+/// No build before the pairing in person kept the used relationships.
 fn age_to(phone: &Phone, format: Format) -> Vec<u8> {
     let current = phone.store.load().unwrap();
-    let version = u64::from(current[1]).checked_sub(16).unwrap();
-    let journal = Journal::read(Zeroizing::new(current)).unwrap();
+    let mut journal = Journal::read(Zeroizing::new(current)).unwrap();
+    journal.used.clear();
+    let version = u64::from(journal.encode().unwrap()[1])
+        .checked_sub(16)
+        .unwrap();
     let bytes = historical(&journal, version, format, write_rows)
         .unwrap()
         .to_vec();
     phone.store.bytes.lock().unwrap().clone_from(&bytes);
     bytes
+}
+
+#[test]
+fn a_pairing_in_person_keeps_its_relationship_in_layout_8() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id: [u8; 32] = a.link(&b).unwrap().try_into().unwrap();
+    let current = a.store.load().unwrap();
+    assert!(current.starts_with(&[0x91, 0x18, 24]));
+    let journal = Journal::read(Zeroizing::new(current.clone())).unwrap();
+    assert!(journal.used.contains(&id));
+    check_upgrade(&a);
 }
 
 #[test]

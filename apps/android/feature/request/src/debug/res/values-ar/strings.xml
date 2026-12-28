@@ -134,6 +134,7 @@
     <string name="intro_last">تمت إضافة جهة الاتصال. يجب إرسال هذا الملف الأخير إلى الهاتف المرتبط لإكمال فحصه.</string>
     <string name="intro_done">تمت إضافة جهة الاتصال بعد التأكيد المباشر للمفتاح.</string>
     <string name="rotation_title">تغيير مفتاح الاستلام</string>
+    <string name="rotation_resume">استئناف تغيير المفتاح</string>
     <string name="rotation_start">إنشاء عرض مفتاح</string>
     <string name="rotation_open">فتح ملف تغيير المفتاح</string>
     <string name="rotation_start_note">هل يتم توقيع عرض المفتاح لجهة الاتصال هذه؟ يستخدم التغيير لجميع جهات الاتصال إصدار المفتاح الجديد نفسه. يجب إرسال الإثبات لإكمال العملية. يجب التأكد من وصول أي إثبات سابق قبل البدء من جديد.</string>
@@ -184,6 +185,7 @@
     <string name="remote_failed">تعذر التحقق من هذه الخطوة. يجب فحص الملف والخطوة وجهة الاتصال المحددة. إذا لم يجتز الرمز الوارد من الشخص الآخر الفحص، فيجب التوقف والتواصل معه بشكل مستقل.</string>
     <string name="remote_short">جهة اتصال عن بُعد</string>
     <string name="remote_resume">استئناف التبادل</string>
+    <string name="remote_resume_pairing">استئناف الإقران عن بُعد</string>
     <string name="remote_plan">يجب اختيار قناتين مختلفتين أو الاستعانة بجهة اتصال مشتركة. لا يمكن لـ Pact التحقق من المحادثة أو التسليم.</string>
     <string name="remote_files">محادثة خاصة للملفات</string>
     <string name="remote_checks">محادثة تم التحقق منها سابقًا للرموز</string>
@@ -290,7 +292,6 @@
     <string name="radio_timeout">انتهت مهلة Bluetooth. يجب إبقاء الهاتفين متقاربين والمحاولة مرة أخرى برمز جديد.</string>
     <string name="radio_mismatch">هذا الرمز لا يطابق عملية النقل. يجب أن يرسل أحد الهاتفين وأن يستلم الآخر. يجب استخدام رمز Bluetooth جديد.</string>
     <string name="device_manage">إدارة الأجهزة والاستعادة</string>
-    <string name="device_hide">إخفاء أدوات الأجهزة والاستعادة</string>
     <string name="policy_update">تطبيق التحديث الموقّع</string>
     <string name="policy_limit">السماح بفحوص جهة الاتصال فقط</string>
     <string name="policy_permit">السماح بجميع الإجراءات المسموح بها في الإقران</string>

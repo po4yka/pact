@@ -31,6 +31,7 @@ internal fun ColumnScope.ReviewStep(
     StepTitle(stringResource(R.string.pairing_confirm_title))
     PairingNoticeText(notice)
     PairingPeerName(progress)
+    StepText(stringResource(R.string.pairing_name_question))
     progress.replacedName?.let { PairingEffect(it, progress.blocksReplaced) }
     StepText(stringResource(R.string.pairing_person))
     StepText(stringResource(R.string.pairing_rights))

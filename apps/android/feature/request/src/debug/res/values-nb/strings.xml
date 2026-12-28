@@ -136,6 +136,7 @@
     <string name="intro_last">Kontakten er lagt til. Send denne siste filen til den tilknyttede telefonen for å fullføre kontrollen der.</string>
     <string name="intro_done">Kontakten er lagt til etter direkte nøkkelbekreftelse.</string>
     <string name="rotation_title">Bytt mottaksnøkkel</string>
+    <string name="rotation_resume">Gjenoppta nøkkelbyttet</string>
     <string name="rotation_start">Opprett et nøkkeltilbud</string>
     <string name="rotation_open">Åpne en fil for nøkkelbytte</string>
     <string name="rotation_start_note">Signere nøkkeltilbudet til denne kontakten? Et bytte for alle kontakter bruker den samme nye nøkkelversjonen. Send beviset for å fullføre. Kontroller at et eventuelt tidligere bevis har kommet fram før du starter på nytt.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Kan ikke verifisere dette trinnet. Kontroller filen, trinnet og den valgte kontakten. Hvis koden fra den andre personen ikke består kontrollen, stopp og kontakt personen på en annen måte.</string>
     <string name="remote_short">Kontakt på avstand</string>
     <string name="remote_resume">Fortsett utvekslingen</string>
+    <string name="remote_resume_pairing">Gjenoppta parkobling på avstand</string>
     <string name="remote_plan">Velg to forskjellige kanaler eller spør en felles kontakt. Pact kan ikke verifisere chatten eller leveringen.</string>
     <string name="remote_files">Privat chat for filer</string>
     <string name="remote_checks">Tidligere verifisert chat for koder</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">Bluetooth fikk tidsavbrudd. Hold telefonene nær hverandre og prøv igjen med en ny kode.</string>
     <string name="radio_mismatch">Denne koden passer ikke til overføringen. Én telefon må sende og den andre må motta. Bruk en ny Bluetooth-kode.</string>
     <string name="device_manage">Administrer enheter og gjenoppretting</string>
-    <string name="device_hide">Skjul verktøy for enheter og gjenoppretting</string>
     <string name="policy_update">Bruk signert oppdatering</string>
     <string name="policy_limit">Tillat bare kontaktkontroller</string>
     <string name="policy_permit">Tillat alle handlinger fra parkoblingen</string>

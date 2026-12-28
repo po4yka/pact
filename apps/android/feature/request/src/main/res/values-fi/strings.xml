@@ -295,8 +295,8 @@
     <string name="directory_checks">Vain tarkistukset</string>
     <string name="directory_paused">Pyynnöt keskeytetty</string>
     <string name="directory_query">Nimi tai sormenjälki</string>
-    <string name="directory_search">Haku ja suodatus</string>
-    <string name="directory_applied">Valittu — %1$s</string>
+    <string name="directory_access">Käyttöoikeus</string>
+    <string name="directory_all">Kaikki yhteyshenkilöt</string>
     <string name="directory_empty">Ei vastaavia yhteyshenkilöitä.</string>
     <string name="directory_reset">Tyhjennä haku ja suodattimet</string>
     <string name="directory_details">Yhteyshenkilön tiedot ja historia</string>
@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Skannaa ensimmäinen koodi</string>
     <string name="pairing_name">Toinen puhelin ilmoitti nimen ”%1$s”. Pact ei ole vielä tarkistanut sen avaimia.</string>
     <string name="pairing_name_verified">Pact tarkisti puhelimen ”%1$s” avaimet.</string>
+    <string name="pairing_name_question">Onko tämä edessäsi olevan henkilön nimi? Jos ei ole, sulje parin muodostaminen.</string>
     <string name="pairing_rights">Voitte lähettää toisillenne näitä pyyntöjä. Jokainen vastaus on vahvistettava vastaavassa puhelimessa.</string>
     <string name="pairing_deferred">Vastata voi 24 tunnin kuluessa</string>
     <string name="pairing_person">Jatka vain, jos skannasit koodit suoraan edessäsi olevan henkilön puhelimesta.</string>

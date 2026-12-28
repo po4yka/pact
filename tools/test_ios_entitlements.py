@@ -50,6 +50,13 @@ class EntitlementsFileTest(unittest.TestCase):
         info = plistlib.loads((IOS / "Trial-Info.plist").read_bytes())
         self.assertEqual(info["PactTrialEntitlements"], "$(CODE_SIGN_ENTITLEMENTS)")
 
+    def test_insights_trial_adds_only_the_trust_insights_capability(self) -> None:
+        base = plistlib.loads((IOS / ENTITLEMENTS_SETTING).read_bytes())
+        trial = plistlib.loads((IOS / "Trial-Insights.entitlements").read_bytes())
+        additions = {"com.apple.developer.trustinsights.base": ["InsightSuiteStandard"]}
+        self.assertTrue(base.keys().isdisjoint(additions))
+        self.assertEqual(trial, {**base, **additions})
+
     def test_default_data_protection_is_complete(self) -> None:
         with (IOS / ENTITLEMENTS_SETTING).open("rb") as handle:
             entitlements = plistlib.load(handle)

@@ -130,8 +130,43 @@ fn a_relationship_policy_permits_only_its_lists() {
 }
 
 #[test]
+fn a_relationship_policy_permits_a_type_of_adr_0053_only_when_it_lists_it() {
+    let policy = |intents: &[u64], deferred: &[u64]| {
+        let policy =
+            RelationshipPolicy::new(PolicyVersion::new(1), intents, deferred, false).unwrap();
+        let bytes = policy.encode(DOMAIN).unwrap();
+        assert_eq!(
+            RelationshipPolicy::decode(DOMAIN, &bytes),
+            Ok(policy.clone())
+        );
+        policy
+    };
+    let without = policy(&[1, 2, 3, 4, 5], &[1, 2]);
+    let with = policy(&[1, 2, 3, 4, 5, 7, 8, 9], &[1, 2, 8, 9]);
+    for (intent, deferred, permitted) in [
+        (7, false, true),
+        (7, true, false),
+        (8, false, true),
+        (8, true, true),
+        (9, false, true),
+        (9, true, true),
+    ] {
+        assert!(!without.permits(intent, deferred), "{intent}");
+        assert_eq!(with.permits(intent, deferred), permitted, "{intent}");
+    }
+}
+
+#[test]
+fn only_types_1_2_8_and_9_can_be_deferred() {
+    for intent in 1..=9 {
+        let policy = RelationshipPolicy::new(PolicyVersion::new(1), &[intent], &[intent], false);
+        assert_eq!(policy.is_ok(), [1, 2, 8, 9].contains(&intent), "{intent}");
+    }
+}
+
+#[test]
 fn a_relationship_policy_refuses_a_wrong_list() {
-    let cases: [(u64, &[u64], &[u64]); 9] = [
+    let cases: [(u64, &[u64], &[u64]); 11] = [
         (0, &[1], &[]),
         (1, &[], &[]),
         (1, &[0, 1], &[]),
@@ -141,6 +176,8 @@ fn a_relationship_policy_refuses_a_wrong_list() {
         (1, &[1], &[2]),
         (1, &[1, 3], &[3]),
         (1, &[1, 2], &[2, 1]),
+        (1, &[7], &[7]),
+        (1, &[10], &[]),
     ];
     for (version, intents, deferred) in cases {
         assert_eq!(

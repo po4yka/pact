@@ -13,6 +13,7 @@ struct ApprovalConfirmationSheet: View {
     let inputProtection: Duration
     let onApprove: () -> Void
     let onCancel: () -> Void
+    var callerAdvice = false
 
     @State private var isCovered = true
 
@@ -22,7 +23,8 @@ struct ApprovalConfirmationSheet: View {
             inputProtection: inputProtection,
             isCovered: isCovered,
             onApprove: onApprove,
-            onCancel: onCancel
+            onCancel: onCancel,
+            callerAdvice: callerAdvice
         )
         .privacyCover { capture in isCovered = capture != .notCaptured }
     }
@@ -45,6 +47,7 @@ struct ApprovalConfirmationContent: View {
     let onCancel: () -> Void
 
     @Environment(\.scenePhase) private var scenePhase
+    private let callerAdvice: Bool
     private let now: Date?
     @State private var isProtected: Bool
     @State private var activations = 0
@@ -55,8 +58,10 @@ struct ApprovalConfirmationContent: View {
         isCovered: Bool = false,
         now: Date? = nil,
         onApprove: @escaping () -> Void,
-        onCancel: @escaping () -> Void
+        onCancel: @escaping () -> Void,
+        callerAdvice: Bool = false
     ) {
+        self.callerAdvice = callerAdvice
         self.now = now
         self.review = review
         self.inputProtection = inputProtection
@@ -120,6 +125,9 @@ struct ApprovalConfirmationContent: View {
             List {
                 summary
                 TermsSection(terms: review.terms)
+                if callerAdvice {
+                    CallerAdviceSection()
+                }
                 Section {
                     VStack(spacing: 12) {
                         Button(action: onApprove) {

@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -58,20 +57,22 @@ internal fun RemoteActions(
         model.refresh()
     }
 
-    if (directory || input != null) {
-        if (input == null) Text(stringResource(R.string.remote_limit))
-        val label =
-            when {
-                input != null -> stringResource(R.string.remote_shared)
-                book.remoteStage.isNotEmpty() ->
-                    stringResource(R.string.remote_resume) +
-                        " · " +
-                        stringResource(remoteTitle(book.remoteStage))
-                else -> stringResource(R.string.remote_title)
-            }
-        TextButton({ exchange.run(RemoteCommand.RESUME) }) { Text(label) }
+    if (input != null) {
+        TransferButton(R.string.remote_shared) { exchange.run(RemoteCommand.RESUME) }
+        TransferButton(R.string.confirm_cancel, consumed)
+    } else if (directory) {
+        val limit = stringResource(R.string.remote_limit)
+        val resuming = book.remoteStage.isNotEmpty()
+        DirectoryRow(
+            if (resuming) R.string.remote_resume_pairing else R.string.remote_title,
+            R.drawable.request_person_add,
+            supporting =
+                if (resuming) stringResource(remoteTitle(book.remoteStage)) + "\n" + limit
+                else limit,
+        ) {
+            exchange.run(RemoteCommand.RESUME)
+        }
     }
-    if (input != null) TransferButton(R.string.confirm_cancel, consumed)
     if (state != null)
         RemoteDialog(state, ::close) {
             if (state.stage.isEmpty() && !book.hasIdentity) DeviceNameField(model.deviceName)

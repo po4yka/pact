@@ -61,8 +61,9 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
             }
         }
     }
-    TrustActions(devices, operation, model::refresh) { output = it }
-    if (book.devices.isNotEmpty()) RotationActions(book, devices, operation) { output = it }
+    TrustActions(devices, operation, model::refresh, output = { output = it })
+    if (book.devices.isNotEmpty())
+        RotationActions(book, devices, operation, output = { output = it })
     IntroductionActions(book, devices, operation) { output = it }
     operation.Status()
     output?.let { document ->

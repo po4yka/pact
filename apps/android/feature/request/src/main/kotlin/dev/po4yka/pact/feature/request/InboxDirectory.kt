@@ -152,9 +152,19 @@ internal class InboxDirectory(
         mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
     }
 
+    fun openBlocked() = withBook {
+        mutableState.update { state -> state.copy(message = null) }
+        mutableRoute.value = RequestRoute.Blocked
+    }
+
+    /** The screen of the blocked devices stays open while it has a device to show. */
     fun remove(device: SavedDevice) = withBook {
         it.remove(device)
         contents.reload(it)
+        val left = book.value?.saved.orEmpty().any(SavedDevice::blocked)
+        if (mutableRoute.value == RequestRoute.Blocked && !left) {
+            mutableRoute.value = RequestRoute.Inbox
+        }
         refreshHistory()
         mutableState.update { state -> state.copy(message = InboxMessage.Removed) }
     }

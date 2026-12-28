@@ -227,6 +227,9 @@ impl Session {
         pending: Pending,
         completed: Option<Pin>,
     ) -> Result<TrialPairing> {
+        if let Some(id) = pending.relationship {
+            self.journal.used.insert(*id.as_bytes());
+        }
         let mut route = None;
         if let Some(pin) = completed {
             let id = pin.id;
@@ -264,7 +267,8 @@ impl TrialExchange {
     /// `Rejected` for a name without a valid normal form: this error does not
     /// close the exchange. `Stale` while another pairing is not closed, or
     /// for a contact that is not active. `Rejected` for a linked device.
-    /// `Unavailable` when the contact list is full.
+    /// `Unavailable` when the contact list or the list of used relationships
+    /// is full.
     #[expect(
         clippy::needless_pass_by_value,
         reason = "UniFFI passes an owned value"
@@ -326,8 +330,10 @@ impl TrialExchange {
     ///
     /// # Errors
     ///
-    /// `Rejected` for a code that does not verify. The saved pairing stays
-    /// as it was. `Stale` when this step expects no code.
+    /// `Rejected` for a code that does not verify, or for a relationship that
+    /// this phone made or accepted before. The saved pairing stays as it was.
+    /// `Stale` when this step expects no code. `Unavailable` when the list of
+    /// used relationships is full.
     pub fn receive_pairing(&self, packet: Vec<u8>) -> Result<TrialPairing> {
         self.run(move |s| {
             let mut pending = s.journal.meeting.take().ok_or(Stale)?;

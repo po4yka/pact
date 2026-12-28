@@ -41,7 +41,6 @@
         let model: SavedInbox
         let showRequests: (() -> Void)?
         let openRemote: () -> Void
-        let openDevices: () -> Void
         let close: () -> Void
         @State private var route: DirectoryRoute?
         @Environment(\.scenePhase) private var phase
@@ -96,7 +95,7 @@
             case .remotePairing:
                 row(task, action: openRemote)
             case .introduction:
-                row(task, action: openDevices)
+                row(task) { route = .introduction }
             default:
                 if let contact = snapshot.contacts.first(where: { $0.id == task.relationship }) {
                     DeviceIdentity(

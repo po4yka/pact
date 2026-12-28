@@ -295,8 +295,8 @@
     <string name="directory_checks">Yalnızca kişi kontrolleri</string>
     <string name="directory_paused">İstekler duraklatıldı</string>
     <string name="directory_query">Ad veya parmak izi</string>
-    <string name="directory_search">Ara ve filtrele</string>
-    <string name="directory_applied">Seçilen: %1$s</string>
+    <string name="directory_access">Erişim</string>
+    <string name="directory_all">Tüm kişiler</string>
     <string name="directory_empty">Eşleşen kişi yok.</string>
     <string name="directory_reset">Aramayı ve filtreleri temizle</string>
     <string name="directory_details">Kişi ayrıntıları ve geçmiş</string>
@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">İlk kodu tara</string>
     <string name="pairing_name">Diğer telefon “%1$s” adını bildirdi. Pact bu telefonun anahtarlarını henüz kontrol etmedi.</string>
     <string name="pairing_name_verified">Pact, “%1$s” adlı telefonun anahtarlarını kontrol etti.</string>
+    <string name="pairing_name_question">Bu, karşınızdaki kişinin adı mı? Değilse eşleştirmeyi kapatın.</string>
     <string name="pairing_rights">Birbirinize bu istekleri gönderebilirsiniz. Her yanıt, yanıt veren telefonda onay gerektirir.</string>
     <string name="pairing_deferred">24 saat içinde yanıt verilebilir</string>
     <string name="pairing_person">Yalnızca kodları karşınızdaki kişinin telefonundan doğrudan taradıysanız devam edin.</string>

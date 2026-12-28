@@ -10,6 +10,7 @@ The protocol is a candidate. [Stage A](../docs/ARCHITECTURE.md#181-stage-a-freez
 | [Profiles](profiles/README.md) | Candidate definitions of `Pact-Sign-1` and `Pact-Seal-2`. None is frozen |
 | [Vectors](vectors/README.md) | Candidate bytes that Go and Rust produce or check independently, and the missing cases |
 | [Threat model](threat-model/README.md) | Threats, mechanisms, evidence and gaps of the candidate |
+| [Models](models/README.md) | Tamarin model of the pairing, the remote pairing and the device admission, with the results and the open properties |
 
 The [Rust registry](../crates/pact-types/src/profile.rs) lists all three profiles. The [release policy](../docs/adr/0040-release-payment-preview.md) blocks production exchange even when the core implements a profile for local use.
 

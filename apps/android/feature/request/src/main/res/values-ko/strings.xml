@@ -294,8 +294,8 @@
     <string name="directory_checks">연락 확인만</string>
     <string name="directory_paused">요청 일시 중지됨</string>
     <string name="directory_query">이름 또는 지문</string>
-    <string name="directory_search">검색 및 필터</string>
-    <string name="directory_applied">선택됨 — %1$s</string>
+    <string name="directory_access">접근 권한</string>
+    <string name="directory_all">모든 연락처</string>
     <string name="directory_empty">일치하는 연락처가 없어요.</string>
     <string name="directory_reset">검색 및 필터 지우기</string>
     <string name="directory_details">연락처 세부 정보 및 기록</string>
@@ -354,6 +354,7 @@
     <string name="pairing_start_scan">첫 번째 코드 스캔</string>
     <string name="pairing_name">상대 휴대전화가 알려 준 이름은 ‘%1$s’이에요. Pact가 아직 이 휴대전화의 키를 확인하지 않았어요.</string>
     <string name="pairing_name_verified">Pact가 휴대전화 ‘%1$s’의 키를 확인했어요.</string>
+    <string name="pairing_name_question">앞에 있는 사람의 이름이 맞나요? 아니라면 페어링을 닫으세요.</string>
     <string name="pairing_rights">서로 다음 요청을 보낼 수 있어요. 답할 때마다 답하는 휴대전화에서 확인이 필요해요.</string>
     <string name="pairing_deferred">24시간 안에 답할 수 있음</string>
     <string name="pairing_person">앞에 있는 사람의 휴대전화에서 코드를 직접 스캔한 경우에만 계속하세요.</string>

@@ -256,7 +256,7 @@ class FingerprintSheetTest {
                 LocalTextContextMenuToolbarProvider provides menus,
             ) {
                 Themed(dark) {
-                    if (shown) ContactChoice(contact, false, opensRequests = true) { selections++ }
+                    if (shown) ContactChoice(contact, false) { selections++ }
                 }
             }
         }

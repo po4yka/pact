@@ -413,6 +413,69 @@ fn a_meeting_that_completes_a_remote_contact_needs_new_values() {
     assert_eq!((a.count(), b.count()), (1, 1));
 }
 
+/// The modified phone sends the relationship in its confirmation. The other
+/// phone refuses it and keeps the step before it.
+fn refuses_relationship(modified: &Phone, phone: &Phone, relationship: [u8; 32]) {
+    let first = forge(modified, relationship, None);
+    modified
+        .scan(&phone.join(Choice::NewContact, &first).unwrap())
+        .unwrap();
+    let third = modified.confirm().unwrap();
+    let before = phone.store.load().unwrap();
+    assert_eq!(phone.scan(&third).unwrap_err(), TrialError::Rejected);
+    assert_eq!(phone.store.load().unwrap(), before);
+    assert_eq!(phone.count(), 0);
+}
+
+#[test]
+fn a_relationship_of_a_failed_pairing_is_refused_in_a_later_pairing() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let last = until_last(&a, &b, [Choice::NewContact, Choice::NewContact]).unwrap();
+    let id = last.contact.unwrap().relationship_id;
+    b.open().close_pairing().unwrap();
+    refuses_relationship(&c, &b, id.try_into().unwrap());
+}
+
+#[test]
+fn a_relationship_that_the_phone_made_as_initiator_is_refused_after_the_contact_is_removed() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = b.link(&a).unwrap();
+    b.open().remove_device(id.clone()).unwrap();
+    assert_eq!(b.count(), 0);
+    refuses_relationship(&c, &b, id.try_into().unwrap());
+}
+
+/// A journal of an earlier build has no used relationships.
+#[test]
+fn a_removed_contact_from_an_earlier_build_keeps_its_relationship_used() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = a.link(&b).unwrap();
+    let forget = |s: &mut crate::session::Session| {
+        s.journal.used.clear();
+        Ok(())
+    };
+    b.open().run(forget).unwrap();
+    b.open().remove_device(id.clone()).unwrap();
+    refuses_relationship(&c, &b, id.try_into().unwrap());
+}
+
+#[test]
+fn an_exact_copy_of_the_accepted_confirmation_is_a_resend() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let first = a.start(Choice::NewContact).unwrap();
+    a.scan(&b.join(Choice::NewContact, &first).unwrap())
+        .unwrap();
+    let third = a.confirm().unwrap();
+    let review = b.scan(&third).unwrap();
+    let before = b.store.load().unwrap();
+    assert_eq!(b.scan(&third).unwrap(), review);
+    assert_eq!(b.store.load().unwrap(), before);
+    a.scan(&b.confirm().unwrap()).unwrap();
+    let done = b.scan(&a.confirm().unwrap()).unwrap();
+    let own = a.open().contacts().unwrap()[0].relationship_id.clone();
+    assert_eq!(done.contact.unwrap().relationship_id, own);
+}
+
 #[test]
 fn a_new_relationship_after_a_key_change_ends_the_selection_and_keeps_the_used_values() {
     let (a, b) = (Phone::new(1), Phone::new(2));

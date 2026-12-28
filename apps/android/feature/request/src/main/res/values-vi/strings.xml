@@ -289,8 +289,8 @@
     <string name="directory_checks">Chỉ kiểm tra liên hệ</string>
     <string name="directory_paused">Yêu cầu đang tạm dừng</string>
     <string name="directory_query">Tên hoặc mã băm</string>
-    <string name="directory_search">Tìm kiếm và lọc</string>
-    <string name="directory_applied">Đang chọn — %1$s</string>
+    <string name="directory_access">Quyền truy cập</string>
+    <string name="directory_all">Mọi liên hệ</string>
     <string name="directory_empty">Không có liên hệ phù hợp.</string>
     <string name="directory_reset">Xóa tìm kiếm và bộ lọc</string>
     <string name="directory_details">Chi tiết liên hệ và lịch sử</string>
@@ -349,6 +349,7 @@
     <string name="pairing_start_scan">Quét mã đầu tiên</string>
     <string name="pairing_name">Điện thoại kia cho biết tên là “%1$s”. Pact chưa kiểm tra khóa của điện thoại đó.</string>
     <string name="pairing_name_verified">Pact đã kiểm tra khóa của điện thoại “%1$s”.</string>
+    <string name="pairing_name_question">Đây có phải là tên của người đang ở trước mặt bạn không? Nếu không phải, hãy đóng ghép đôi.</string>
     <string name="pairing_rights">Hai bạn có thể gửi cho nhau các yêu cầu này. Mỗi câu trả lời cần được xác nhận trên điện thoại trả lời.</string>
     <string name="pairing_deferred">Có thể trả lời trong vòng 24 giờ</string>
     <string name="pairing_person">Chỉ tiếp tục nếu bạn đã quét mã trực tiếp từ điện thoại của người đang ở trước mặt bạn.</string>

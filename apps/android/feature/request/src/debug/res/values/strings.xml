@@ -136,6 +136,7 @@
     <string name="intro_last">Contact added. Send this last file to the linked phone to finish its check.</string>
     <string name="intro_done">Contact added after direct key confirmation.</string>
     <string name="rotation_title">Change receive key</string>
+    <string name="rotation_resume">Resume key change</string>
     <string name="rotation_start">Create a key offer</string>
     <string name="rotation_open">Open a key change file</string>
     <string name="rotation_start_note">Sign the key offer for this contact? A change for all contacts uses the same new key version. Send the proof to finish. Check that any earlier proof arrived before you start again.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Cannot verify this step. Check the file, step, and selected contact. If the code from the other person does not pass the check, stop and contact them independently.</string>
     <string name="remote_short">Remote contact</string>
     <string name="remote_resume">Continue exchange</string>
+    <string name="remote_resume_pairing">Resume remote pairing</string>
     <string name="remote_plan">Choose two different channels or ask a mutual contact. Pact cannot verify the chat or delivery.</string>
     <string name="remote_files">Private chat for files</string>
     <string name="remote_checks">Previously verified chat for codes</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">Bluetooth timed out. Keep the phones nearby and try again with a new code.</string>
     <string name="radio_mismatch">This code does not match the transfer. One phone must send and the other must receive. Use a new Bluetooth code.</string>
     <string name="device_manage">Manage devices and recovery</string>
-    <string name="device_hide">Hide device and recovery tools</string>
     <string name="policy_update">Apply signed update</string>
     <string name="policy_limit">Allow contact checks only</string>
     <string name="policy_permit">Allow all paired actions</string>

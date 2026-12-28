@@ -294,8 +294,8 @@
     <string name="directory_checks">Semakan kenalan sahaja</string>
     <string name="directory_paused">Permintaan dijeda</string>
     <string name="directory_query">Nama atau cap jari</string>
-    <string name="directory_search">Cari dan tapis</string>
-    <string name="directory_applied">Dipilih — %1$s</string>
+    <string name="directory_access">Akses</string>
+    <string name="directory_all">Semua kenalan</string>
     <string name="directory_empty">Tiada kenalan yang sepadan.</string>
     <string name="directory_reset">Kosongkan carian dan penapis</string>
     <string name="directory_details">Butiran dan sejarah kenalan</string>
@@ -354,6 +354,7 @@
     <string name="pairing_start_scan">Imbas kod pertama</string>
     <string name="pairing_name">Telefon yang satu lagi memberikan nama “%1$s”. Pact belum menyemak kuncinya.</string>
     <string name="pairing_name_verified">Pact telah menyemak kunci telefon “%1$s”.</string>
+    <string name="pairing_name_question">Adakah ini nama orang di hadapan anda? Jika bukan, tutup gandingan.</string>
     <string name="pairing_rights">Anda berdua boleh saling menghantar permintaan ini. Setiap jawapan memerlukan pengesahan pada telefon yang menjawab.</string>
     <string name="pairing_deferred">Jawapan boleh diberikan dalam masa 24 jam</string>
     <string name="pairing_person">Teruskan hanya jika anda mengimbas kod terus daripada telefon orang di hadapan anda.</string>

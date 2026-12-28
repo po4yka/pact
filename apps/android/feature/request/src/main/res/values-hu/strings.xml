@@ -295,8 +295,8 @@
     <string name="directory_checks">Csak névjegy-ellenőrzés</string>
     <string name="directory_paused">A kérések szünetelnek</string>
     <string name="directory_query">Név vagy ujjlenyomat</string>
-    <string name="directory_search">Keresés és szűrés</string>
-    <string name="directory_applied">Kiválasztva: %1$s</string>
+    <string name="directory_access">Hozzáférés</string>
+    <string name="directory_all">Minden névjegy</string>
     <string name="directory_empty">Nincs egyező névjegy.</string>
     <string name="directory_reset">Keresés és szűrők törlése</string>
     <string name="directory_details">Névjegy adatai és előzményei</string>
@@ -355,6 +355,7 @@
     <string name="pairing_start_scan">Az első kód beolvasása</string>
     <string name="pairing_name">A másik telefon ezt a nevet adta meg: „%1$s”. A Pact még nem ellenőrizte a kulcsait.</string>
     <string name="pairing_name_verified">A Pact ellenőrizte a(z) „%1$s” telefon kulcsait.</string>
+    <string name="pairing_name_question">Ez az Ön előtt álló személy neve? Ha nem, zárja be a párosítást.</string>
     <string name="pairing_rights">Ezeket a kéréseket küldhetik egymásnak. Minden választ meg kell erősíteni azon a telefonon, amelyik válaszol.</string>
     <string name="pairing_deferred">24 órán belül lehet válaszolni</string>
     <string name="pairing_person">Csak akkor folytassa, ha a kódokat közvetlenül az Ön előtt álló személy telefonjáról olvasta be.</string>

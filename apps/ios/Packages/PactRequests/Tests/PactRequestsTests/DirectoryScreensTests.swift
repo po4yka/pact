@@ -55,7 +55,6 @@
                 model: model,
                 showRequests: {},
                 openRemote: {},
-                openDevices: {},
                 close: close
             )
         }
@@ -70,6 +69,87 @@
         func theExchangesToContinue(variant: SnapshotVariant) async {
             let screen = tasks(await model()).environment(\.scenePhase, .active)
             assertScreen(screen, variant, named: "continue-exchange")
+        }
+
+        private func manage(_ model: SavedInbox, close: @escaping () -> Void = {}) -> some View {
+            ManagePanel(
+                model: model,
+                openDevices: {},
+                openCircle: {},
+                openArchive: {},
+                close: close
+            )
+            .environment(\.nearbyScanner, PairingScanner { _ in EmptyView() })
+        }
+
+        private func newPhone() async -> SavedInbox {
+            let model = SavedInbox(session: FakeJournalSession())
+            await model.update(.list)
+            return model
+        }
+
+        @Test(arguments: SnapshotVariant.all)
+        func theToolsForDevicesAndRecovery(variant: SnapshotVariant) async {
+            assertScreen(manage(await model()), variant, named: "manage-devices")
+        }
+
+        @Test(arguments: SnapshotVariant.all)
+        func theToolsOnANewPhone(variant: SnapshotVariant) async {
+            assertScreen(manage(await newPhone()), variant, named: "manage-new-phone")
+        }
+
+        @Test func aNewPhoneShowsOnlyTheToolsThatWorkBeforeThePairing() async throws {
+            let tools = [
+                "Link my devices", "Trust history", "Receive keys", "Introduce", "Trust circle",
+            ]
+            let always = ["Encrypted archive", "Scan emergency copy", "Notifications"]
+            func shown(_ model: SavedInbox) throws -> [String] {
+                let labels = try accessibilityLabels(of: manage(model), height: 1400)
+                return (tools + always).filter { tool in labels.contains { $0.hasPrefix(tool) } }
+            }
+            #expect(try shown(await model()) == tools + always)
+            #expect(try shown(await newPhone()) == always)
+            let blocked = SavedInbox(session: FakeJournalSession(hasIdentity: true))
+            await blocked.update(.list)
+            #expect(
+                try shown(blocked) == ["Link my devices", "Trust history", "Trust circle"] + always
+            )
+        }
+
+        @Test func aLockClosesTheShareSheet() async throws {
+            let model = await model()
+            let host = UIHostingController(
+                rootView: SavedRequestsHost(
+                    model: model,
+                    scanner: PairingScanner { _ in EmptyView() },
+                    openSettings: {},
+                    showRequests: {}
+                )
+            )
+            let window = windowWithoutScene(frame: CGRect(x: 0, y: 0, width: 440, height: 900))
+            window.rootViewController = host
+            window.isHidden = false
+            defer { window.isHidden = true }
+            window.layoutIfNeeded()
+            let presenter = SharePresenterSpy()
+            let sheet = PresentedShareSheet(activityItems: ["file"], applicationActivities: nil)
+            sheet.presenter = presenter
+            SharePresenter.present(sheet, above: presenter)
+            #expect(presenter.sheet === sheet)
+            model.lock()
+            for _ in 0..<40 where presenter.sheet != nil {
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            #expect(presenter.sheet == nil)
+        }
+
+        @Test func aLockEmptiesTheToolsForDevices() async throws {
+            let model = await model()
+            model.lock()
+            #expect(
+                try !accessibilityLabels(of: manage(model), height: 900)
+                    .contains { $0.hasPrefix("Encrypted archive") }
+            )
         }
 
         @Test func aLockRemovesTheNamesFromTheScreens() async throws {
@@ -131,6 +211,8 @@
                 #expect(try await closes({ details(first, close: $0) }) { change(first) })
                 let second = await model()
                 #expect(try await closes({ tasks(second, close: $0) }) { change(second) })
+                let third = await model()
+                #expect(try await closes({ manage(third, close: $0) }) { change(third) })
             }
         }
 
@@ -189,6 +271,29 @@
                 }
             }
         }
+    }
+
+    /// A test window has no scene, so UIKit shows no sheet in it. This controller records the calls.
+    private final class SharePresenterSpy: UIViewController {
+        var sheet: UIViewController?
+
+        override func present(
+            _ controller: UIViewController,
+            animated: Bool,
+            completion: (() -> Void)? = nil
+        ) {
+            sheet = controller
+        }
+
+        override func dismiss(animated: Bool, completion: (() -> Void)? = nil) {
+            sheet = nil
+        }
+    }
+
+    private final class PresentedShareSheet: UIActivityViewController {
+        var presenter: UIViewController?
+
+        override var presentingViewController: UIViewController? { presenter }
     }
 
     @MainActor

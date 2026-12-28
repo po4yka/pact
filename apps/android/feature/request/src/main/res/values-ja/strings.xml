@@ -294,8 +294,8 @@
     <string name="directory_checks">連絡先確認のみ</string>
     <string name="directory_paused">リクエストは一時停止中</string>
     <string name="directory_query">名前またはフィンガープリント</string>
-    <string name="directory_search">検索と絞り込み</string>
-    <string name="directory_applied">選択中：%1$s</string>
+    <string name="directory_access">アクセス</string>
+    <string name="directory_all">すべての連絡先</string>
     <string name="directory_empty">該当する連絡先はありません。</string>
     <string name="directory_reset">検索と絞り込みを解除</string>
     <string name="directory_details">連絡先の詳細と履歴</string>
@@ -354,6 +354,7 @@
     <string name="pairing_start_scan">最初のコードをスキャン</string>
     <string name="pairing_name">相手の端末は「%1$s」と名乗っています。Pactはまだこの端末の鍵を確認していません。</string>
     <string name="pairing_name_verified">Pactは端末「%1$s」の鍵を確認しました。</string>
+    <string name="pairing_name_question">これは目の前にいる相手の名前ですか？違う場合は、ペアリングを閉じてください。</string>
     <string name="pairing_rights">お互いに次のリクエストを送れます。回答するたびに、回答する端末での確認が必要です。</string>
     <string name="pairing_deferred">24時間以内の回答が可能</string>
     <string name="pairing_person">目の前にいる相手の端末からコードを直接スキャンした場合にのみ続けてください。</string>

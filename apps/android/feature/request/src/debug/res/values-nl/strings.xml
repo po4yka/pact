@@ -136,6 +136,7 @@
     <string name="intro_last">Contact toegevoegd. Stuur dit laatste bestand naar de gelinkte telefoon om de controle daar af te ronden.</string>
     <string name="intro_done">Contact toegevoegd na rechtstreekse bevestiging van de sleutel.</string>
     <string name="rotation_title">Ontvangstsleutel wijzigen</string>
+    <string name="rotation_resume">Sleutelwijziging hervatten</string>
     <string name="rotation_start">Een sleutelaanbod maken</string>
     <string name="rotation_open">Een sleutelwijzigingsbestand openen</string>
     <string name="rotation_start_note">Het sleutelaanbod voor dit contact ondertekenen? Een wijziging voor alle contacten gebruikt dezelfde nieuwe sleutelversie. Stuur het bewijs om af te ronden. Controleer of een eerder bewijs is aangekomen voordat je opnieuw begint.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Deze stap kan niet worden geverifieerd. Controleer het bestand, de stap en het geselecteerde contact. Komt de code van de andere persoon niet door de controle, stop dan en neem onafhankelijk contact met die persoon op.</string>
     <string name="remote_short">Contact op afstand</string>
     <string name="remote_resume">Uitwisseling hervatten</string>
+    <string name="remote_resume_pairing">Koppelen op afstand hervatten</string>
     <string name="remote_plan">Kies twee verschillende kanalen of vraag een gemeenschappelijk contact. Pact kan de chat of de aflevering niet verifiëren.</string>
     <string name="remote_files">Privéchat voor bestanden</string>
     <string name="remote_checks">Eerder geverifieerde chat voor codes</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">Time-out van Bluetooth. Houd de telefoons dicht bij elkaar en probeer het opnieuw met een nieuwe code.</string>
     <string name="radio_mismatch">Deze code past niet bij de overdracht. De ene telefoon moet versturen en de andere ontvangen. Gebruik een nieuwe Bluetooth-code.</string>
     <string name="device_manage">Apparaten en herstel beheren</string>
-    <string name="device_hide">Apparaat- en herstelopties verbergen</string>
     <string name="policy_update">Ondertekende update toepassen</string>
     <string name="policy_limit">Alleen contactcontroles toestaan</string>
     <string name="policy_permit">Alle handelingen van de koppeling toestaan</string>

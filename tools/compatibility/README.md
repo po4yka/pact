@@ -13,7 +13,7 @@ For a device experiment, use the [Stage B exchange](approval-exchange/README.md)
 
 ## Host checks
 
-The [Pact-Seal-2 capsule check](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) checks the candidate format with the Go standard library and Apple CryptoKit. Run the host check with Go 1.27.4 from the repository root:
+The [Pact-Seal-2 capsule check](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) checks the candidate format with the Go standard library and Apple CryptoKit. Run the host check with Go 1.27.5 from the repository root:
 
 ```sh
 go test -count=1 -v tools/compatibility/*_test.go

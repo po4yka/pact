@@ -158,6 +158,7 @@ pub(crate) fn retire(
         approved: old.approved,
         restored: records.fit(crate::journal::LIMIT.saturating_sub(reserved))?,
         original: std::mem::take(&mut old.original),
+        used: std::mem::take(&mut old.used),
         ..Journal::default()
     })
 }

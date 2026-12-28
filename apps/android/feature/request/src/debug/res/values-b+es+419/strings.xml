@@ -136,6 +136,7 @@
     <string name="intro_last">Se agregó el contacto. Envía este último archivo al teléfono vinculado para terminar su comprobación.</string>
     <string name="intro_done">Se agregó el contacto después de la confirmación directa de claves.</string>
     <string name="rotation_title">Cambiar la clave de recepción</string>
+    <string name="rotation_resume">Reanudar el cambio de clave</string>
     <string name="rotation_start">Crear una oferta de clave</string>
     <string name="rotation_open">Abrir un archivo de cambio de clave</string>
     <string name="rotation_start_note">¿Firmar la oferta de clave para este contacto? Un cambio para todos los contactos usa la misma versión nueva de la clave. Envía la prueba para terminar. Antes de comenzar de nuevo, comprueba que las pruebas anteriores hayan llegado.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">No se puede verificar este paso. Comprueba el archivo, el paso y el contacto seleccionado. Si el código de la otra persona no pasa la comprobación, detente y contáctala de forma independiente.</string>
     <string name="remote_short">Contacto a distancia</string>
     <string name="remote_resume">Continuar el intercambio</string>
+    <string name="remote_resume_pairing">Reanudar el emparejamiento a distancia</string>
     <string name="remote_plan">Elige dos canales distintos o pide ayuda a un contacto en común. Pact no puede verificar el chat ni la entrega.</string>
     <string name="remote_files">Chat privado para archivos</string>
     <string name="remote_checks">Chat verificado previamente para códigos</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">Se agotó el tiempo de espera de Bluetooth. Mantén cerca los teléfonos e intenta de nuevo con un código nuevo.</string>
     <string name="radio_mismatch">Este código no corresponde a la transferencia. Un teléfono debe enviar y el otro debe recibir. Usa un código Bluetooth nuevo.</string>
     <string name="device_manage">Administrar dispositivos y recuperación</string>
-    <string name="device_hide">Ocultar las herramientas de dispositivos y recuperación</string>
     <string name="policy_update">Aplicar la actualización firmada</string>
     <string name="policy_limit">Permitir solo comprobaciones de contacto</string>
     <string name="policy_permit">Permitir todas las acciones del emparejamiento</string>

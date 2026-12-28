@@ -6,12 +6,13 @@ These files are the candidate vectors of [CRYPTOGRAPHY.md §15](../../docs/CRYPT
 
 | File | Content | Rust check |
 | --- | --- | --- |
-| [signed-request.txt](signed-request.txt) | 6 valid requests, 1 unsupported request and 33 malformed requests | The [request decoder](../../crates/pact-protocol/src/signed.rs) gives the same outcome |
+| [signed-request.txt](signed-request.txt) | 12 valid requests, 1 unsupported request and 45 malformed requests | The [request decoder](../../crates/pact-protocol/src/signed.rs) gives the same outcome |
 | [signed-response.txt](signed-response.txt) | An approval and a decline of the first request | The [response encoder](../../crates/pact-protocol/src/signed/response.rs) gives the same bytes |
 | [signatures.txt](signatures.txt) | Named keys and signatures, then 1 valid and 11 invalid combinations | The [verifier](../../crates/pact-crypto/src/signature.rs) gives the same outcome |
 | [items.txt](items.txt) | The [key bundle](../schemas/key-bundle.md), [pairing](../schemas/pairing.md), [admission](../schemas/admission.md) and [trust](../schemas/trust.md) items with their SHA-512 hashes | The [codec](../../crates/pact-codec/src/lib.rs) builds the same bytes in a test. In the [pairing tests](../../crates/pact-protocol/src/pairing/tests/vectors.rs), the release decoders read the core of the device key bundle, the two offers, the trust states, the identity policy and the relationship policy. The release code also builds the same pairing transcript and the same messages of the initiator. No release decoder exists for the revocation, self-revocation and admission items. The signing bundles, the responder set and the capsule `info` are only inputs of a hash or of HPKE |
+| [key-bundle.txt](key-bundle.txt) | Two cores of the [key bundle](../schemas/key-bundle.md) with a confirmation key: one with the correct device ID, and one with the device ID of the bundle in `items.txt`, which has the same other keys but no confirmation key | In the [pairing tests](../../crates/pact-protocol/src/pairing/tests/vectors.rs), the [release code](../../crates/pact-trust/src/bundle.rs) accepts the first device ID and rejects the second |
 
-[A Go test](../../tools/compatibility/vectors_test.go) builds each file from the schema tables with the Go standard library. It does not use Pact code. It writes the expected outcome of each request, but it has no request decoder, so only Rust checks the rejections. The [Rust tests](../../crates/pact-protocol/src/signed/tests/vectors.rs) read the files. A row has three fields with the separator `|`. Lines that start with `#` are comments.
+[A Go test](../../tools/compatibility/vectors_test.go) builds each file from the schema tables with the Go standard library. It does not use Pact code. It writes the expected outcome of each request and key bundle, but it has no decoder, so only Rust checks the rejections. The [Rust tests](../../crates/pact-protocol/src/signed/tests/vectors.rs) read the files. A row has three fields with the separator `|`. Lines that start with `#` are comments.
 
 ```sh
 go test -count=1 tools/compatibility/*_test.go

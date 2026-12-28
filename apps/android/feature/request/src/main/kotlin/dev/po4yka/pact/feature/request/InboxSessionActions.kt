@@ -7,6 +7,8 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -15,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
@@ -31,8 +34,14 @@ internal fun LazyListScope.endSessionAction(
 @Composable
 internal fun EndSessionAction(endSession: () -> Unit, durable: Boolean) {
     var confirming by remember { mutableStateOf(false) }
-    TextButton({ confirming = true }, Modifier.padding(horizontal = if (durable) 0.dp else 16.dp)) {
-        Text(stringResource(if (durable) R.string.book_lock else R.string.inbox_end_session))
+    if (durable) {
+        IconButton({ confirming = true }) {
+            Icon(painterResource(R.drawable.request_lock), stringResource(R.string.book_lock))
+        }
+    } else {
+        TextButton({ confirming = true }, Modifier.padding(horizontal = 16.dp)) {
+            Text(stringResource(R.string.inbox_end_session))
+        }
     }
     if (confirming) {
         EndSessionDialog(

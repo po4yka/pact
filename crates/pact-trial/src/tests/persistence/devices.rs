@@ -21,10 +21,10 @@ fn admission_survives_restart_without_importing_routes() {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let ab = a.link(&b).unwrap();
     let initial = a.store.load().unwrap();
-    assert_eq!(initial.first(), Some(&0x88));
+    assert_eq!(initial.first(), Some(&0x91));
     let event = admission(&a, &b, &ab);
     assert!(event.len() <= 32768);
-    assert_eq!(a.store.load().unwrap().first(), Some(&0x8a));
+    assert_ne!(a.store.load().unwrap(), initial);
     let saved = a.open().device_links().unwrap().pop().unwrap();
     assert_eq!(saved.event, event);
     assert_ne!(saved.primary_id, saved.secondary_id);

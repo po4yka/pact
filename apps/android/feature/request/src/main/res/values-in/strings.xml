@@ -294,8 +294,8 @@
     <string name="directory_checks">Hanya pemeriksaan kontak</string>
     <string name="directory_paused">Permintaan dijeda</string>
     <string name="directory_query">Nama atau sidik jari</string>
-    <string name="directory_search">Cari dan filter</string>
-    <string name="directory_applied">Dipilih — %1$s</string>
+    <string name="directory_access">Akses</string>
+    <string name="directory_all">Semua kontak</string>
     <string name="directory_empty">Tidak ada kontak yang cocok.</string>
     <string name="directory_reset">Hapus pencarian dan filter</string>
     <string name="directory_details">Detail dan riwayat kontak</string>
@@ -354,6 +354,7 @@
     <string name="pairing_start_scan">Pindai kode pertama</string>
     <string name="pairing_name">Ponsel lain memberikan nama “%1$s”. Pact belum memeriksa kuncinya.</string>
     <string name="pairing_name_verified">Pact telah memeriksa kunci ponsel “%1$s”.</string>
+    <string name="pairing_name_question">Apakah ini nama orang di depan Anda? Jika bukan, tutup pemasangan.</string>
     <string name="pairing_rights">Anda berdua dapat saling mengirim permintaan ini. Setiap jawaban memerlukan konfirmasi di ponsel yang menjawab.</string>
     <string name="pairing_deferred">Jawaban dalam 24 jam dimungkinkan</string>
     <string name="pairing_person">Lanjutkan hanya jika Anda memindai kode langsung dari ponsel orang di depan Anda.</string>

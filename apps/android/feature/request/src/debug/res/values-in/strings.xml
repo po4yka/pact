@@ -136,6 +136,7 @@
     <string name="intro_last">Kontak ditambahkan. Kirim file terakhir ini ke ponsel tertaut untuk menyelesaikan pemeriksaannya.</string>
     <string name="intro_done">Kontak ditambahkan setelah konfirmasi kunci langsung.</string>
     <string name="rotation_title">Ganti kunci penerima</string>
+    <string name="rotation_resume">Lanjutkan perubahan kunci</string>
     <string name="rotation_start">Buat tawaran kunci</string>
     <string name="rotation_open">Buka file perubahan kunci</string>
     <string name="rotation_start_note">Tandatangani tawaran kunci untuk kontak ini? Perubahan untuk semua kontak memakai versi kunci baru yang sama. Kirim bukti untuk menyelesaikan. Pastikan bukti sebelumnya sudah sampai sebelum Anda memulai lagi.</string>
@@ -186,6 +187,7 @@
     <string name="remote_failed">Tidak dapat memverifikasi langkah ini. Periksa file, langkah, dan kontak yang dipilih. Jika kode dari orang itu tidak lolos pemeriksaan, berhenti dan hubungi dia lewat jalur lain yang terpisah.</string>
     <string name="remote_short">Kontak jarak jauh</string>
     <string name="remote_resume">Lanjutkan pertukaran</string>
+    <string name="remote_resume_pairing">Lanjutkan pemasangan jarak jauh</string>
     <string name="remote_plan">Pilih dua saluran berbeda atau minta bantuan kontak bersama. Pact tidak dapat memverifikasi obrolan atau pengiriman.</string>
     <string name="remote_files">Obrolan privat untuk file</string>
     <string name="remote_checks">Obrolan yang sudah diverifikasi untuk kode</string>
@@ -292,7 +294,6 @@
     <string name="radio_timeout">Waktu Bluetooth habis. Dekatkan ponsel dan coba lagi dengan kode baru.</string>
     <string name="radio_mismatch">Kode ini tidak cocok dengan transfer. Satu ponsel harus mengirim dan yang lain harus menerima. Gunakan kode Bluetooth baru.</string>
     <string name="device_manage">Kelola perangkat dan pemulihan</string>
-    <string name="device_hide">Sembunyikan alat perangkat dan pemulihan</string>
     <string name="policy_update">Terapkan pembaruan bertanda tangan</string>
     <string name="policy_limit">Izinkan hanya pemeriksaan kontak</string>
     <string name="policy_permit">Izinkan semua tindakan yang diizinkan pemasangan</string>

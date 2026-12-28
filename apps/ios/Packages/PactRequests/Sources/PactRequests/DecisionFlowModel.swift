@@ -33,6 +33,8 @@ public final class DecisionFlowModel {
     public let review: ApprovalReview
     /// The current state of the flow.
     public private(set) var state: DecisionFlowState = .reviewing
+    /// `true` after the platform saw a sign that a caller guides the user.
+    private(set) var callerAdvice = false
 
     @ObservationIgnored private let service: any ApprovalService
 
@@ -41,6 +43,18 @@ public final class DecisionFlowModel {
     public init(review: ApprovalReview, service: any ApprovalService) {
         self.review = review
         self.service = service
+    }
+
+    /// Asks for the caller sign for a payment claim that permits an approval.
+    /// The answer changes no decision and delays none. Advice on screen stays:
+    /// a later check without the sign does not remove it.
+    func lookForCaller(_ check: (() async -> Bool)?) async {
+        guard case .claimConfirmation = review.terms,
+            review.permittedDecisions.contains(.approve),
+            !callerAdvice,
+            let check
+        else { return }
+        if await check() { callerAdvice = true }
     }
 
     /// Expiration ends an idle review, never an authorization or a commit.

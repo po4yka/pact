@@ -135,6 +135,7 @@
     <string name="intro_last">連絡先を追加しました。この最後のファイルを連携した端末に送って、その端末側の確認を完了してください。</string>
     <string name="intro_done">直接の鍵確認の後、連絡先を追加しました。</string>
     <string name="rotation_title">受信鍵を変更</string>
+    <string name="rotation_resume">鍵の変更を再開</string>
     <string name="rotation_start">鍵のオファーを作成</string>
     <string name="rotation_open">鍵の変更ファイルを開く</string>
     <string name="rotation_start_note">この連絡先向けの鍵のオファーに署名しますか。すべての連絡先への変更では、同じ新しい鍵バージョンを使います。完了するには証明を送ってください。もう一度始める前に、以前の証明が届いたことを確認してください。</string>
@@ -185,6 +186,7 @@
     <string name="remote_failed">この手順を検証できません。ファイル、手順、選択した連絡先を確認してください。相手からのコードが確認を通らない場合は中止して、相手に別の方法で連絡してください。</string>
     <string name="remote_short">遠隔の連絡先</string>
     <string name="remote_resume">やり取りを続ける</string>
+    <string name="remote_resume_pairing">遠隔ペアリングを再開</string>
     <string name="remote_plan">2つの異なる手段を選ぶか、共通の連絡先に依頼してください。Pactはチャットや配信を検証できません。</string>
     <string name="remote_files">ファイル用の非公開チャット</string>
     <string name="remote_checks">コード用の検証済みチャット</string>
@@ -291,7 +293,6 @@
     <string name="radio_timeout">Bluetoothがタイムアウトしました。端末どうしを近くに置き、新しいコードでもう一度お試しください。</string>
     <string name="radio_mismatch">このコードは転送と一致しません。一方の端末が送信し、もう一方が受信する必要があります。新しいBluetoothコードを使ってください。</string>
     <string name="device_manage">端末と復旧を管理</string>
-    <string name="device_hide">端末と復旧のツールを非表示</string>
     <string name="policy_update">署名付き更新を適用</string>
     <string name="policy_limit">連絡先確認のみを許可</string>
     <string name="policy_permit">ペアリング済みの全操作を許可</string>

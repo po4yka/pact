@@ -88,6 +88,7 @@ internal fun TrustActions(
     operation: DirectoryOperation,
     close: () -> Unit,
     output: (DeviceDocument) -> Unit,
+    row: @Composable (Int, () -> Unit) -> Unit = { label, open -> TransferButton(label, open) },
 ) {
     var history by retain { mutableStateOf<ImmutableList<TrustHistory>?>(null) }
     var preview by remember { mutableStateOf<ProposedChange?>(null) }
@@ -106,7 +107,7 @@ internal fun TrustActions(
             }
         }
     }
-    TransferButton(R.string.policy_history) {
+    row(R.string.policy_history) {
         operation.run(R.string.policy_failed) { history = devices.trustHistory().toImmutableList() }
     }
     val links = history ?: return

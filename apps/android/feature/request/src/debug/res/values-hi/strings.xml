@@ -134,6 +134,7 @@
     <string name="intro_last">संपर्क जुड़ गया। जाँच पूरी करने के लिए यह आखिरी फ़ाइल लिंक किए गए फ़ोन पर भेजें।</string>
     <string name="intro_done">सीधी कुंजी पुष्टि के बाद संपर्क जुड़ गया।</string>
     <string name="rotation_title">प्राप्त करने की कुंजी बदलें</string>
+    <string name="rotation_resume">कुंजी बदलाव फिर शुरू करें</string>
     <string name="rotation_start">कुंजी ऑफ़र बनाएँ</string>
     <string name="rotation_open">कुंजी बदलाव फ़ाइल खोलें</string>
     <string name="rotation_start_note">इस संपर्क के लिए कुंजी ऑफ़र पर हस्ताक्षर करें? सभी संपर्कों के लिए बदलाव में एक ही नया कुंजी वर्ज़न इस्तेमाल होता है। पूरा करने के लिए प्रमाण भेजें। फिर से शुरू करने से पहले जाँचें कि पहले वाला प्रमाण पहुँचा या नहीं।</string>
@@ -184,6 +185,7 @@
     <string name="remote_failed">यह चरण सत्यापित नहीं हो सकता। फ़ाइल, चरण और चुना हुआ संपर्क जाँचें। अगर दूसरे व्यक्ति का कोड जाँच में पास नहीं होता, तो रुकें और उनसे किसी अलग तरीके से संपर्क करें।</string>
     <string name="remote_short">रिमोट संपर्क</string>
     <string name="remote_resume">एक्सचेंज जारी रखें</string>
+    <string name="remote_resume_pairing">रिमोट पेयरिंग फिर शुरू करें</string>
     <string name="remote_plan">दो अलग चैनल चुनें या साझा संपर्क से पूछें। Pact चैट या डिलीवरी को सत्यापित नहीं कर सकता।</string>
     <string name="remote_files">फ़ाइलों के लिए निजी चैट</string>
     <string name="remote_checks">कोड के लिए पहले से सत्यापित चैट</string>
@@ -290,7 +292,6 @@
     <string name="radio_timeout">Bluetooth का समय खत्म हो गया। फ़ोन पास रखें और नए कोड से फिर कोशिश करें।</string>
     <string name="radio_mismatch">यह कोड इस ट्रांसफ़र से मेल नहीं खाता। एक फ़ोन को भेजना और दूसरे को पाना होगा। नया Bluetooth कोड इस्तेमाल करें।</string>
     <string name="device_manage">डिवाइस और रिकवरी प्रबंधित करें</string>
-    <string name="device_hide">डिवाइस और रिकवरी टूल छिपाएँ</string>
     <string name="policy_update">साइन किया गया अपडेट लागू करें</string>
     <string name="policy_limit">सिर्फ़ संपर्क जाँच की अनुमति दें</string>
     <string name="policy_permit">पेयरिंग की सभी कार्रवाइयों की अनुमति दें</string>

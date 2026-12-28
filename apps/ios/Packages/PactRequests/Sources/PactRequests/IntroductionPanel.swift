@@ -83,7 +83,7 @@
 
     struct IntroductionPanel: View {
         let model: SavedInbox
-        let contact: SavedContact
+        @State private var selected: SavedContact?
         @State private var pending: IntroductionReview?
         @State private var output: ContactIntroduction?
         @State private var document: TransferFile?
@@ -101,22 +101,9 @@
                                 "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check each fingerprint. Resume opens the saved introduction even if you selected a different phone. Check the recipient before sharing."
                             )
                         )
-                        Text(verbatim: label(contact)).font(.body.monospaced())
-                        Button(requestsText("Open introduction file")) { importing = true }
-                        Button(requestsText("Resume introduction")) {
-                            Task { await perform(.currentIntroduction) }
-                        }
-                        Button(requestsText("End introduction"), role: .destructive) {
-                            pending = IntroductionReview(
-                                action: .cancelIntroduction,
-                                question: requestsText(
-                                    "Discard the current exchange and its saved file? Contacts already added will remain."
-                                ),
-                                peer: nil,
-                                confirmation: requestsText("End introduction")
-                            )
-                        }
                     }
+                    phones(snapshot.contacts)
+                    operations
                     if let output { delivery(output) }
                     if empty {
                         Text(
@@ -125,18 +112,26 @@
                             )
                         )
                     }
-                    if snapshot.contacts.count > 1 { selection(snapshot.contacts) }
+                    if let selected, snapshot.contacts.count > 1 {
+                        selection(snapshot.contacts, linked: selected)
+                    }
                 }
                 if reading || model.busy { ProgressView() }
             }
             .navigationTitle(Text(requestsText("Introduce a linked phone")))
             .disabled(reading || model.busy)
+            .onChange(of: model.snapshot?.contacts) { _, contacts in
+                guard let selected, contacts?.contains(selected) != true else { return }
+                self.selected = nil
+                pending = nil
+                output = nil
+            }
             .modifier(TransferExport(document: $document))
             .fileImporter(
                 isPresented: $importing,
                 allowedContentTypes: [TransferType.device.content]
             ) { result in
-                if let url = try? result.get() { read(url) }
+                if let url = try? result.get(), let selected { read(url, from: selected) }
             }
             .sheet(isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }))
             {
@@ -145,16 +140,51 @@
             .alert(Text(DeviceFileFailure.introduction.message), isPresented: $failed) {}
         }
 
+        private func phones(_ contacts: [SavedContact]) -> some View {
+            Section {
+                PhoneChoice(contacts: contacts, selected: selected) {
+                    selected = $0
+                    output = nil
+                    empty = false
+                }
+            } header: {
+                Text(requestsText("Select a phone"))
+            }
+        }
+
+        private var operations: some View {
+            Section {
+                if selected != nil {
+                    Button(requestsText("Open introduction file")) { importing = true }
+                }
+                Button(requestsText("Resume introduction")) {
+                    Task { await perform(.currentIntroduction) }
+                }
+                Button(requestsText("End introduction"), role: .destructive) {
+                    pending = IntroductionReview(
+                        action: .cancelIntroduction,
+                        question: requestsText(
+                            "Discard the current exchange and its saved file? Contacts already added will remain."
+                        ),
+                        peer: nil,
+                        confirmation: requestsText("End introduction")
+                    )
+                }
+            }
+        }
+
         private func label(_ device: SavedContact) -> String {
             device.name + "\n" + device.fingerprint
         }
 
-        private func selection(_ contacts: [SavedContact]) -> some View {
+        private func selection(_ contacts: [SavedContact], linked: SavedContact)
+            -> some View
+        {
             Section {
-                ForEach(contacts.filter { $0.id != contact.id }) { peer in
+                ForEach(contacts.filter { $0.id != linked.id }) { peer in
                     Button {
                         pending = IntroductionReview(
-                            action: .introduceContact(contact.id, peer.id),
+                            action: .introduceContact(linked.id, peer.id),
                             question: requestsText(
                                 "Ask this contact to share their device card with the linked phone? The contact will see the link between your phones."
                             ),
@@ -174,7 +204,9 @@
             ConfirmationSheet(
                 title: requestsText("Introduce a linked phone"),
                 message: review.question,
-                detail: review.peer.map { label(contact) + "\n\n" + $0 },
+                detail: review.peer.map { peer in
+                    [selected.map(label), peer].compactMap(\.self).joined(separator: "\n\n")
+                },
                 action: review.confirmation,
                 destructive: review.peer == nil,
                 identifier: "introduction.confirm"
@@ -212,7 +244,7 @@
             if share { file.share() } else { document = file }
         }
 
-        private func read(_ url: URL) {
+        private func read(_ url: URL, from contact: SavedContact) {
             let generation = model.transferGeneration
             reading = true
             output = nil

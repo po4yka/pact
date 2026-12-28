@@ -296,8 +296,8 @@
     <string name="directory_checks">Solo controlli del contatto</string>
     <string name="directory_paused">Richieste in pausa</string>
     <string name="directory_query">Nome o impronta</string>
-    <string name="directory_search">Cerca e filtra</string>
-    <string name="directory_applied">Selezionato — %1$s</string>
+    <string name="directory_access">Accesso</string>
+    <string name="directory_all">Tutti i contatti</string>
     <string name="directory_empty">Nessun contatto corrispondente.</string>
     <string name="directory_reset">Cancella ricerca e filtri</string>
     <string name="directory_details">Dettagli e cronologia del contatto</string>
@@ -356,6 +356,7 @@
     <string name="pairing_start_scan">Scansiona il primo codice</string>
     <string name="pairing_name">L’altro telefono ha indicato il nome “%1$s”. Pact non ha ancora controllato le sue chiavi.</string>
     <string name="pairing_name_verified">Pact ha controllato le chiavi del telefono “%1$s”.</string>
+    <string name="pairing_name_question">È questo il nome della persona davanti a te? Se non lo è, chiudi l’abbinamento.</string>
     <string name="pairing_rights">Potete inviarvi queste richieste. Ogni risposta richiede una conferma sul telefono che risponde.</string>
     <string name="pairing_deferred">È possibile rispondere entro 24 ore</string>
     <string name="pairing_person">Continua solo se hai scansionato i codici direttamente dal telefono della persona davanti a te.</string>
