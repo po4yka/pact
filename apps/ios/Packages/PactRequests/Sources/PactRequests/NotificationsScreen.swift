@@ -15,8 +15,6 @@
                 }
             }
             .navigationTitle(Text(requestsText("Notifications")))
-            .toolbar { LockJournal(model: model) }
-            .disabled(!model.canSwitch)
         }
     }
 #endif

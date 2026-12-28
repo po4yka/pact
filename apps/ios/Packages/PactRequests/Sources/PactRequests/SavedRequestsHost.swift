@@ -61,15 +61,14 @@ private struct DirectoryScreen: View {
     @State private var confirmCreate = false
     @State private var history = false
     @State private var lookup: HistoryLookup?
-    @State private var notifications = false
     @State private var preview: RevocationPreview?
     @State private var highlighted: Data?
     #if DEBUG
-        @Environment(\.nearbyScanner) private var scanner
         @State private var circle = false
         @State private var devices = false
         @State private var route: DirectoryRoute?
         @State private var tasks = false
+        @State private var manage = false
         @State private var details: Data?
         @State private var remote: RemoteEditor?
         @State private var archive = false
@@ -121,12 +120,13 @@ private struct DirectoryScreen: View {
             #endif
             .onChange(of: model.snapshot == nil) { _, locked in
                 guard locked else { return }
+                SharePresenter.dismiss()
                 #if DEBUG
                     remote = nil; devices = false; archive = false; circle = false
-                    tasks = false; details = nil
+                    tasks = false; details = nil; manage = false
                 #endif
                 revoking = nil; confirmCreate = false; history = false; lookup = nil
-                notifications = false; enlarged = nil
+                enlarged = nil
             }
     }
 
@@ -157,15 +157,20 @@ private struct DirectoryScreen: View {
             RequestHistory(model: model, lookup: lookup)
         }
         #if DEBUG
-            .navigationDestination(isPresented: $notifications) {
-                NotificationsScreen(model: model)
+            .navigationDestination(isPresented: $manage) {
+                ManagePanel(
+                    model: model,
+                    openDevices: { devices = true },
+                    openCircle: { circle = true },
+                    openArchive: { archive = true },
+                    close: { manage = false }
+                )
             }
             .navigationDestination(isPresented: $tasks) {
                 RecoveryTasks(
                     model: model,
                     showRequests: showRequests,
                     openRemote: openRemote,
-                    openDevices: { devices = true },
                     close: { tasks = false }
                 )
             }
@@ -235,9 +240,6 @@ private struct DirectoryScreen: View {
                     ForEach(snapshot.contacts) { contact in contactSection(contact, in: snapshot) }
                 #endif
                 contactActions(snapshot)
-                #if DEBUG
-                    directoryActions(snapshot)
-                #endif
                 Section { PhoneLossGuide(trial: true) }
                 lostDevice(snapshot)
             }
@@ -362,6 +364,11 @@ extension DirectoryScreen {
                     ) { route = .blocked }
                     .accessibilityIdentifier("directory.blocked")
                 }
+                DirectoryRow(
+                    title: requestsText("Manage devices and recovery"),
+                    symbol: "iphone.gen3"
+                ) { manage = true }
+                .accessibilityIdentifier("directory.manage")
             #endif
         }
     }
@@ -379,9 +386,6 @@ extension DirectoryScreen {
             } else if snapshot.hasIdentity {
                 Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
             }
-            #if DEBUG
-                if let scanner { EmergencyRecovery(scanner: scanner) }
-            #endif
             if model.invalidEvent {
                 Text(requestsText("This is not a Pact revocation code."))
             }
@@ -402,20 +406,6 @@ extension DirectoryScreen {
 
         private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
             RemoteEntry(model: model, snapshot: snapshot, open: openRemote)
-        }
-
-        @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
-            Section {
-                if snapshot.hasIdentity {
-                    Button(requestsText("Trust circle")) { circle = true }
-                }
-                Button(requestsText("Link devices")) { devices = true }
-                Button(requestsText("Encrypted archive")) { archive = true }
-                Button(requestsText("Notifications")) { notifications = true }
-            } header: {
-                Text(requestsText("Devices and settings"))
-                    .foregroundStyle(Color(uiColor: .label))
-            }
         }
     }
 #endif

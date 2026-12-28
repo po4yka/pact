@@ -26,11 +26,11 @@
         /// Tells the reader of the paper where Pact scans it.
         private static func instruction() -> String {
             let contacts = String(localized: requestsText("Contacts"))
-            let lost = String(localized: requestsText("Lost device"))
+            let manage = String(localized: requestsText("Manage devices and recovery"))
             let scan = String(localized: requestsText("Scan emergency copy"))
             return String(
                 localized: requestsText(
-                    "To use this copy, open Pact → \(contacts) → \(lost) → \(scan)."
+                    "To use this copy, open Pact → \(contacts) → \(manage) → \(scan)."
                 )
             )
         }
@@ -166,21 +166,24 @@
                 Button(requestsText("Close")) { self.record = nil }
                     .onChange(of: phase) { _, next in if next == .background { self.record = nil } }
             } else {
-                Button(requestsText("Scan emergency copy")) { scanning = true }
-                    .sheet(isPresented: $scanning) {
-                        QrScan(
-                            scanner: scanner,
-                            kind: .emergency,
-                            instruction: requestsText(
-                                "Scan each printed code once. Scanning does not revoke a device."
-                            )
-                        ) { bytes in
-                            guard let verified = try? EmergencyRecord(bytes) else { return false }
-                            record = verified
-                            return true
-                        }
-                        .systemAccent()
+                DirectoryRow(
+                    title: requestsText("Scan emergency copy"),
+                    symbol: "qrcode.viewfinder"
+                ) { scanning = true }
+                .sheet(isPresented: $scanning) {
+                    QrScan(
+                        scanner: scanner,
+                        kind: .emergency,
+                        instruction: requestsText(
+                            "Scan each printed code once. Scanning does not revoke a device."
+                        )
+                    ) { bytes in
+                        guard let verified = try? EmergencyRecord(bytes) else { return false }
+                        record = verified
+                        return true
                     }
+                    .systemAccent()
+                }
             }
         }
     }

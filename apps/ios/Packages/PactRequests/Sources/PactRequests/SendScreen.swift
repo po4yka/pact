@@ -218,6 +218,8 @@ struct SendScreen: View {
 /// Presents the system share sheet with plain text over the top view
 /// controller of the active scene.
 enum SharePresenter {
+    private weak static var shown: UIActivityViewController?
+
     static func present(_ text: String) {
         present(UIActivityViewController(activityItems: [text], applicationActivities: nil))
     }
@@ -238,6 +240,17 @@ enum SharePresenter {
             )
             popover.permittedArrowDirections = []
         }
+        present(sheet, above: top)
+    }
+
+    static func present(_ sheet: UIActivityViewController, above top: UIViewController) {
+        shown = sheet
         top.present(sheet, animated: true)
+    }
+
+    /// Closes the open share sheet. SwiftUI does not close it with the screen that opened it.
+    static func dismiss() {
+        shown?.presentingViewController?.dismiss(animated: false)
+        shown = nil
     }
 }

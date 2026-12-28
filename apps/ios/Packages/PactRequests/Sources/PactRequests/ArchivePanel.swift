@@ -160,7 +160,7 @@
                 Text(verbatim: plan.sourceID.inValueOrder()).font(.caption.monospaced())
                 Text(
                     requestsText(
-                        "Select the .pact revocation file you saved separately for the old phone. If you printed an emergency copy instead, close this screen, tap “Scan emergency copy” under “Lost device”, save the Pact file and select it here. If you have neither, ask each contact to block that phone."
+                        "Select the .pact revocation file you saved separately for the old phone. If you printed an emergency copy instead, close this screen, tap “Scan emergency copy” under “Manage devices and recovery”, save the Pact file and select it here. If you have neither, ask each contact to block that phone."
                     )
                 )
                 Button(requestsText("Check the old revocation file")) {

@@ -41,7 +41,7 @@
                     .replacing(/\s+/, with: " ")
                 #expect(
                     text.contains(
-                        "To use this copy, open Pact → Contacts → Lost device → Scan emergency copy."
+                        "To use this copy, open Pact → Contacts → Manage devices and recovery → Scan emergency copy."
                     )
                 )
             }
