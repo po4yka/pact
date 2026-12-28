@@ -18,6 +18,10 @@
         private var parts: [PairingMessage: any TrialQrParts] = [:]
         private var began = false
 
+        /// With this argument, the peer puts its own signed revocation on the pasteboard after the
+        /// pairing, as a contact who lost this phone would send it.
+        static let revocationArgument = "-PactUITestRevocation"
+
         /// The device name of the peer.
         static let deviceName = "Test iPhone"
 
@@ -61,11 +65,22 @@
                     ) : try await engine.receivePairing(received)
                 switch next.stage {
                 case .review, .finish: show(try await engine.confirmPairing())
-                case .offer, .confirmation, .complete: show(next)
+                case .offer, .confirmation: show(next)
+                case .complete:
+                    show(next)
+                    await copyRevocation()
                 }
             } catch {
                 parts = [:]
             }
+        }
+
+        private func copyRevocation() async {
+            guard ProcessInfo.processInfo.arguments.contains(Self.revocationArgument),
+                let engine = engine as? any SavedTrialEngine,
+                let event = try? await engine.perform(.createRevocation).revocation
+            else { return }
+            UIPasteboard.general.string = RevocationText.encode(event)
         }
 
         private func show(_ progress: PairingProgress) {

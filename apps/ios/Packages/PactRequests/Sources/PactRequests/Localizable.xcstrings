@@ -95724,197 +95724,6 @@
         }
       }
     },
-    "Pact verified the signature. This phone will block the device below and cancel open requests with it. You cannot undo this. This phone will not pair with this device ID again." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تحقق Pact من التوقيع. سيحظر هذا الهاتف الجهاز أدناه ويلغي الطلبات المفتوحة معه. لا يمكنك التراجع عن هذا. لن يقترن هذا الهاتف بمعرّف هذا الجهاز مرة أخرى."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact ověřil podpis. Tento telefon zablokuje níže uvedené zařízení a zruší otevřené žádosti s ním. Tuto akci nelze vrátit zpět. Tento telefon se s tímto ID zařízení už znovu nespáruje."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact har verificeret signaturen. Denne telefon blokerer enheden nedenfor og annullerer åbne anmodninger med den. Du kan ikke fortryde det. Denne telefon vil ikke parre med dette enheds-id igen."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact hat die Signatur verifiziert. Dieses Telefon blockiert dann das folgende Gerät und bricht offene Anfragen mit dem blockierten Gerät ab. Sie können das nicht rückgängig machen. Dieses Telefon koppelt sich nicht wieder mit dieser Geräte-ID."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το Pact επαλήθευσε την υπογραφή. Αυτό το τηλέφωνο θα αποκλείσει την παρακάτω συσκευή και θα ακυρώσει τα ανοιχτά αιτήματα με αυτήν. Αυτό δεν αναιρείται. Αυτό το τηλέφωνο δεν θα κάνει ξανά σύζευξη με αυτό το αναγνωριστικό συσκευής."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact verified the signature. This phone will block the device below and cancel open requests with it. You cannot undo this. This phone will not pair with this device ID again."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact verificó la firma. Este teléfono bloqueará el dispositivo de abajo y cancelará las solicitudes abiertas con él. No se puede deshacer. Este teléfono no volverá a emparejarse con este ID de dispositivo."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact varmensi allekirjoituksen. Tämä puhelin estää alla olevan laitteen ja peruuttaa sen avoimet pyynnöt. Tätä ei voi perua. Tämä puhelin ei enää muodosta paria tämän laitetunnuksen kanssa."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact a vérifié la signature. Ce téléphone bloquera l’appareil ci-dessous et annulera les demandes ouvertes avec lui. Cette action est irréversible. Ce téléphone ne s’appairera plus avec cet identifiant d’appareil."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "‏Pact אימת את החתימה. הטלפון הזה יחסום את המכשיר שלהלן ויבטל בקשות פתוחות איתו. אי אפשר לבטל את הפעולה הזו. הטלפון הזה לא יבצע שוב צימוד עם מזהה המכשיר הזה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact ने हस्ताक्षर सत्यापित किया। यह फ़ोन नीचे वाले डिवाइस को ब्लॉक करेगा और उसके साथ खुले अनुरोध रद्द करेगा। इसे पलटा नहीं जा सकता। यह फ़ोन इस डिवाइस आईडी के साथ फिर कभी पेयर नहीं करेगा।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A Pact ellenőrizte az aláírást. Ez a telefon letiltja az alábbi eszközt, és megszakítja a vele nyitott kéréseket. Ez nem vonható vissza. Ez a telefon többé nem párosít ezzel az eszközazonosítóval."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact memverifikasi tanda tangan. Ponsel ini akan memblokir perangkat di bawah dan membatalkan permintaan terbuka dengannya. Anda tidak dapat mengurungkannya. Ponsel ini tidak akan berpasangan dengan ID perangkat ini lagi."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact ha verificato la firma. Questo telefono bloccherà il dispositivo qui sotto e annullerà le richieste aperte con esso. Non puoi annullare questa azione. Questo telefono non rifarà più l’abbinamento con questo ID dispositivo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pactは署名を検証しました。この端末は、下の端末をブロックし、その端末との未完了のリクエストをキャンセルします。この操作は元に戻せません。この端末は、この端末IDと二度とペアリングしません。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact-მა ხელმოწერა შეამოწმა. ეს ტელეფონი ქვემოთ მოცემულ მოწყობილობას დაბლოკავს და მასთან ღია მოთხოვნებს გააუქმებს. ამის გაუქმება შეუძლებელია. ეს ტელეფონი ამ მოწყობილობის ID-სთან აღარ დაწყვილდება."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact가 서명을 확인했어요. 이 휴대전화는 아래 기기를 차단하고 해당 기기와의 열린 요청을 취소해요. 되돌릴 수 없어요. 이 휴대전화는 이 기기 ID와 다시 페어링하지 않아요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact telah menentusahkan tandatangan. Telefon ini akan menyekat peranti di bawah dan membatalkan permintaan terbuka dengannya. Anda tidak boleh membuat asal tindakan ini. Telefon ini tidak akan bergandingan dengan ID peranti ini lagi."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact verifiserte signaturen. Denne telefonen kommer til å blokkere enheten nedenfor og avbryte åpne forespørsler med den. Du kan ikke angre dette. Denne telefonen vil ikke parkoble med denne enhets-ID-en igjen."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact heeft de handtekening geverifieerd. Deze telefoon blokkeert het apparaat hieronder en annuleert openstaande verzoeken ermee. Je kunt dit niet ongedaan maken. Deze telefoon koppelt niet meer met deze apparaat-ID."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact zweryfikował podpis. Ten telefon zablokuje poniższe urządzenie i anuluje otwarte prośby z nim związane. Tego nie można cofnąć. Ten telefon nie sparuje się ponownie z tym identyfikatorem urządzenia."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Pact verificou a assinatura. Este celular vai bloquear o dispositivo abaixo e cancelar as solicitações abertas com ele. Não é possível desfazer. Este celular não vai mais emparelhar com este ID de dispositivo."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact a verificat semnătura. Acest telefon va bloca dispozitivul de mai jos și va anula cererile deschise cu el. Această acțiune nu poate fi anulată. Acest telefon nu se va mai asocia cu acest ID de dispozitiv."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact проверил подпись. Этот телефон заблокирует указанное ниже устройство и отменит все открытые запросы с ним. Это действие нельзя отменить. Этот телефон больше не выполнит сопряжение с этим идентификатором устройства."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact verifierade signaturen. Den här telefonen blockerar enheten nedan och avbryter öppna förfrågningar med den. Det kan inte ångras. Den här telefonen kommer inte att parkoppla med detta enhets-ID igen."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact ตรวจสอบลายเซ็นแล้ว โทรศัพท์เครื่องนี้จะบล็อกอุปกรณ์ด้านล่างและยกเลิกคำขอที่เปิดอยู่กับอุปกรณ์นั้น คุณเลิกทำไม่ได้ โทรศัพท์เครื่องนี้จะจับคู่กับ ID อุปกรณ์นี้อีกไม่ได้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact imzayı doğruladı. Bu telefon aşağıdaki cihazı engelleyecek ve onunla olan açık istekleri iptal edecek. Bu işlem geri alınamaz. Bu telefon bu cihaz kimliğiyle bir daha eşleşmez."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact перевірив підпис. Цей телефон заблокує пристрій нижче й скасує відкриті запити з ним. Це неможливо скасувати. Цей телефон більше не створить пару з цим ідентифікатором пристрою."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact đã xác minh chữ ký. Điện thoại này sẽ chặn thiết bị dưới đây và hủy các yêu cầu đang mở với nó. Bạn không thể hoàn tác. Điện thoại này sẽ không ghép đôi với ID thiết bị này nữa."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact 已验证签名。此手机将屏蔽下面的设备，并取消与它的进行中请求。此操作无法撤销。此手机不会再与此设备 ID 配对。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact 已驗證簽章。此手機將封鎖下列裝置，並取消與它的未結束請求。此操作無法復原。此手機不會再與此裝置 ID 配對。"
-          }
-        }
-      }
-    },
     "Open requests" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -136976,6 +136785,1152 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "檢查撤銷代碼"
+          }
+        }
+      }
+    },
+    "Pact verified the signature" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحقق Pact من التوقيع"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ověřil podpis"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact har verificeret signaturen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact hat die Signatur verifiziert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact επαλήθευσε την υπογραφή"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verified the signature"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verificó la firma"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact varmensi allekirjoituksen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact a vérifié la signature"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact אימת את החתימה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ने हस्ताक्षर सत्यापित किया"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact ellenőrizte az aláírást"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memverifikasi tanda tangan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ha verificato la firma"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactは署名を検証しました"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-მა ხელმოწერა შეამოწმა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 서명을 확인했어요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact telah menentusahkan tandatangan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verifiserte signaturen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact heeft de handtekening geverifieerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zweryfikował podpis"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact verificou a assinatura"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact a verificat semnătura"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact проверил подпись"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verifierade signaturen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ตรวจสอบลายเซ็นแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact imzayı doğruladı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact перевірив підпис"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact đã xác minh chữ ký"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已验证签名"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已驗證簽章"
+          }
+        }
+      }
+    },
+    "The signature belongs to this device. It does not show who sent you the code." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التوقيع يخص هذا الجهاز. ولا يبيّن من أرسل إليك الرمز."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpis patří tomuto zařízení. Neukazuje, kdo vám kód poslal."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaturen tilhører denne enhed. Den viser ikke, hvem der sendte dig koden."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Signatur gehört zu diesem Gerät. Sie zeigt nicht, wer Ihnen den Code gesendet hat."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η υπογραφή ανήκει σε αυτή τη συσκευή. Δεν δείχνει ποιος σας έστειλε τον κωδικό."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The signature belongs to this device. It does not show who sent you the code."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La firma pertenece a este dispositivo. No muestra quién te envió el código."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allekirjoitus kuuluu tälle laitteelle. Se ei kerro, kuka lähetti sinulle koodin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La signature appartient à cet appareil. Elle ne montre pas qui vous a envoyé le code."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החתימה שייכת למכשיר הזה. היא לא מראה מי שלח לך את הקוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह हस्ताक्षर इस डिवाइस का है। इससे यह पता नहीं चलता कि आपको कोड किसने भेजा।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az aláírás ehhez az eszközhöz tartozik. Nem mutatja meg, ki küldte Önnek a kódot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanda tangan ini milik perangkat ini. Tanda tangan tidak menunjukkan siapa yang mengirim kode kepada Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La firma appartiene a questo dispositivo. Non mostra chi ti ha inviato il codice."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この署名はこの端末のものです。誰がコードを送ったかは示しません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ხელმოწერა ამ მოწყობილობას ეკუთვნის. ის არ აჩვენებს, ვინ გამოგიგზავნათ კოდი."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 서명은 이 기기의 서명이에요. 누가 코드를 보냈는지는 보여 주지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tandatangan ini milik peranti ini. Tandatangan tidak menunjukkan siapa yang menghantar kod kepada anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaturen tilhører denne enheten. Den viser ikke hvem som sendte deg koden."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De handtekening hoort bij dit apparaat. Ze laat niet zien wie je de code heeft gestuurd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podpis należy do tego urządzenia. Nie pokazuje, kto wysłał Ci kod."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A assinatura pertence a este dispositivo. Ela não mostra quem enviou o código para você."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semnătura aparține acestui dispozitiv. Ea nu arată cine ți-a trimis codul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подпись принадлежит этому устройству. Она не показывает, кто отправил вам код."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaturen tillhör den här enheten. Den visar inte vem som skickade koden till dig."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลายเซ็นนี้เป็นของอุปกรณ์นี้ แต่ไม่ได้แสดงว่าใครส่งรหัสให้คุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmza bu cihaza ait. Kodu size kimin gönderdiğini göstermez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підпис належить цьому пристрою. Він не показує, хто надіслав вам код."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chữ ký thuộc về thiết bị này. Chữ ký không cho biết ai đã gửi mã cho bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此签名属于这台设备。它不会显示是谁把代码发给您的。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此簽章屬於這部裝置。它不會顯示是誰把代碼傳給您的。"
+          }
+        }
+      }
+    },
+    "This phone will block the device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيحظر هذا الهاتف الجهاز"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento telefon zařízení zablokuje"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne telefon blokerer enheden"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Telefon blockiert dann das Gerät"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αυτό το τηλέφωνο θα αποκλείσει τη συσκευή"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This phone will block the device"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este teléfono bloqueará el dispositivo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä puhelin estää laitteen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce téléphone bloquera l’appareil"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הטלפון הזה יחסום את המכשיר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "यह फ़ोन डिवाइस को ब्लॉक करेगा"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ez a telefon letiltja az eszközt"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponsel ini akan memblokir perangkat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo telefono bloccherà il dispositivo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この端末は相手の端末をブロックします"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ეს ტელეფონი მოწყობილობას დაბლოკავს"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대전화가 기기를 차단해요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon ini akan menyekat peranti"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Denne telefonen kommer til å blokkere enheten"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze telefoon blokkeert het apparaat"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten telefon zablokuje urządzenie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este celular vai bloquear o dispositivo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acest telefon va bloca dispozitivul"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот телефон заблокирует устройство"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den här telefonen blockerar enheten"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โทรศัพท์เครื่องนี้จะบล็อกอุปกรณ์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefon cihazı engelleyecek"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей телефон заблокує пристрій"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điện thoại này sẽ chặn thiết bị"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此手机将屏蔽该设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此手機將封鎖該裝置"
+          }
+        }
+      }
+    },
+    "Pact will cancel open requests with it. Other phones will not receive this change. You cannot undo this. This phone will not pair with this device again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيلغي Pact الطلبات المفتوحة معه. لن تتلقى الهواتف الأخرى هذا التغيير. لا يمكنك التراجع عن هذا. لن يقترن هذا الهاتف بهذا الجهاز مرة أخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zruší otevřené žádosti s ním. Ostatní telefony tuto změnu nedostanou. Tuto akci nelze vrátit zpět. Tento telefon se s tímto zařízením už znovu nespáruje."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact annullerer åbne anmodninger med den. Andre telefoner modtager ikke denne ændring. Du kan ikke fortryde det. Denne telefon vil ikke parre med denne enhed igen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bricht offene Anfragen mit diesem Gerät ab. Andere Telefone erhalten diese Änderung nicht. Sie können das nicht rückgängig machen. Dieses Telefon koppelt sich nicht wieder mit diesem Gerät."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact θα ακυρώσει τα ανοιχτά αιτήματα με αυτήν. Τα άλλα τηλέφωνα δεν θα λάβουν αυτή την αλλαγή. Αυτό δεν αναιρείται. Αυτό το τηλέφωνο δεν θα κάνει ξανά σύζευξη με αυτή τη συσκευή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact will cancel open requests with it. Other phones will not receive this change. You cannot undo this. This phone will not pair with this device again."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cancelará las solicitudes abiertas con él. Los demás teléfonos no recibirán este cambio. No se puede deshacer. Este teléfono no volverá a emparejarse con este dispositivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact peruuttaa sen avoimet pyynnöt. Muut puhelimet eivät saa tätä muutosta. Tätä ei voi perua. Tämä puhelin ei enää muodosta paria tämän laitteen kanssa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact annulera les demandes ouvertes avec lui. Les autres téléphones ne recevront pas cette modification. Cette action est irréversible. Ce téléphone ne s’appairera plus avec cet appareil."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact יבטל בקשות פתוחות איתו. טלפונים אחרים לא יקבלו את השינוי הזה. אי אפשר לבטל את הפעולה הזו. הטלפון הזה לא יבצע שוב צימוד עם המכשיר הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact उसके साथ खुले अनुरोध रद्द करेगा। दूसरे फ़ोन को यह बदलाव नहीं मिलेगा। इसे पलटा नहीं जा सकता। यह फ़ोन इस डिवाइस के साथ फिर कभी पेयर नहीं करेगा।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact megszakítja a vele nyitott kéréseket. Más telefonok nem kapják meg ezt a módosítást. Ez nem vonható vissza. Ez a telefon többé nem párosít ezzel az eszközzel."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact akan membatalkan permintaan terbuka dengannya. Ponsel lain tidak akan menerima perubahan ini. Anda tidak dapat mengurungkannya. Ponsel ini tidak akan berpasangan dengan perangkat ini lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact annullerà le richieste aperte con esso. Gli altri telefoni non riceveranno questa modifica. Non puoi annullare questa azione. Questo telefono non rifarà più l’abbinamento con questo dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはその端末との未完了のリクエストをキャンセルします。ほかの端末にはこの変更は届きません。この操作は元に戻せません。この端末は、その端末と二度とペアリングしません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact მასთან ღია მოთხოვნებს გააუქმებს. სხვა ტელეფონები ამ ცვლილებას არ მიიღებენ. ამის გაუქმება შეუძლებელია. ეს ტელეფონი ამ მოწყობილობასთან აღარ დაწყვილდება."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 해당 기기와의 열린 요청을 취소해요. 다른 휴대전화는 이 변경을 받지 않아요. 되돌릴 수 없어요. 이 휴대전화는 이 기기와 다시 페어링하지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact akan membatalkan permintaan terbuka dengannya. Telefon lain tidak akan menerima perubahan ini. Anda tidak boleh membuat asal tindakan ini. Telefon ini tidak akan bergandingan dengan peranti ini lagi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact avbryter åpne forespørsler med den. Andre telefoner får ikke denne endringen. Du kan ikke angre dette. Denne telefonen vil ikke parkoble med denne enheten igjen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact annuleert openstaande verzoeken ermee. Andere telefoons ontvangen deze wijziging niet. Je kunt dit niet ongedaan maken. Deze telefoon koppelt niet meer met dit apparaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact anuluje otwarte prośby z nim związane. Inne telefony nie otrzymają tej zmiany. Tego nie można cofnąć. Ten telefon nie sparuje się ponownie z tym urządzeniem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact vai cancelar as solicitações abertas com ele. Outros celulares não vão receber esta alteração. Não é possível desfazer. Este celular não vai mais emparelhar com este dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact va anula cererile deschise cu el. Alte telefoane nu vor primi această modificare. Această acțiune nu poate fi anulată. Acest telefon nu se va mai asocia cu acest dispozitiv."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact отменит все открытые запросы с ним. Другие телефоны не получат это изменение. Это действие нельзя отменить. Этот телефон больше не выполнит сопряжение с этим устройством."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact avbryter öppna förfrågningar med den. Andra telefoner får inte den här ändringen. Det kan inte ångras. Den här telefonen kommer inte att parkoppla med den här enheten igen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact จะยกเลิกคำขอที่เปิดอยู่กับอุปกรณ์นั้น โทรศัพท์เครื่องอื่นจะไม่ได้รับการเปลี่ยนแปลงนี้ คุณเลิกทำไม่ได้ โทรศัพท์เครื่องนี้จะจับคู่กับอุปกรณ์นี้อีกไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact onunla olan açık istekleri iptal edecek. Diğer telefonlar bu değişikliği almayacak. Bu işlem geri alınamaz. Bu telefon bu cihazla bir daha eşleşmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact скасує відкриті запити з ним. Інші телефони не отримають цю зміну. Це неможливо скасувати. Цей телефон більше не створить пару з цим пристроєм."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact sẽ hủy các yêu cầu đang mở với nó. Các điện thoại khác sẽ không nhận được thay đổi này. Bạn không thể hoàn tác. Điện thoại này sẽ không ghép đôi với thiết bị này nữa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 将取消与它的进行中请求。其他手机不会收到此更改。此操作无法撤销。此手机不会再与此设备配对。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 將取消與它的未結束請求。其他手機不會收到此變更。此操作無法復原。此手機不會再與此裝置配對。"
+          }
+        }
+      }
+    },
+    "Pact blocked the device on this phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حظر Pact الجهاز على هذا الهاتف"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zablokoval zařízení na tomto telefonu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact har blokeret enheden på denne telefon"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact hat das Gerät auf diesem Telefon blockiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact απέκλεισε τη συσκευή σε αυτό το τηλέφωνο"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact blocked the device on this phone"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bloqueó el dispositivo en este teléfono"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact esti laitteen tässä puhelimessa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact a bloqué l’appareil sur ce téléphone"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact חסם את המכשיר בטלפון הזה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ने इस फ़ोन पर डिवाइस को ब्लॉक किया"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact letiltotta az eszközt ezen a telefonon"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memblokir perangkat di ponsel ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ha bloccato il dispositivo su questo telefono"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはこの端末で相手の端末をブロックしました"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-მა მოწყობილობა ამ ტელეფონზე დაბლოკა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 이 휴대전화에서 기기를 차단했어요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact telah menyekat peranti pada telefon ini"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact blokkerte enheten på denne telefonen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact heeft het apparaat op deze telefoon geblokkeerd"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zablokował urządzenie na tym telefonie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact bloqueou o dispositivo neste celular"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact a blocat dispozitivul pe acest telefon"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact заблокировал устройство на этом телефоне"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact blockerade enheten på den här telefonen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact บล็อกอุปกรณ์บนโทรศัพท์เครื่องนี้แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cihazı bu telefonda engelledi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact заблокував пристрій на цьому телефоні"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact đã chặn thiết bị trên điện thoại này"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已在此手机上屏蔽该设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已在此手機上封鎖該裝置"
+          }
+        }
+      }
+    },
+    "Pact canceled open requests with it. Other phones did not receive this change. Other people who saved this device, and your other phones, must check the code themselves." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ألغى Pact الطلبات المفتوحة معه. لم تتلقَّ الهواتف الأخرى هذا التغيير. يجب على الأشخاص الآخرين الذين حفظوا هذا الجهاز التحقق من الرمز بأنفسهم، ويجب التحقق منه أيضًا على هواتفك الأخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact zrušil otevřené žádosti s ním. Ostatní telefony tuto změnu nedostaly. Další lidé, kteří si toto zařízení uložili, musí kód zkontrolovat sami. Zkontrolujte ho i na svých ostatních telefonech."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact har annulleret åbne anmodninger med den. Andre telefoner har ikke modtaget denne ændring. Andre personer, der har gemt denne enhed, skal selv kontrollere koden. Kontrollér den også på dine andre telefoner."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact hat offene Anfragen mit diesem Gerät abgebrochen. Andere Telefone haben diese Änderung nicht erhalten. Andere Personen, die dieses Gerät gespeichert haben, müssen den Code selbst prüfen. Prüfen Sie ihn auch auf Ihren anderen Telefonen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact ακύρωσε τα ανοιχτά αιτήματα με αυτήν. Τα άλλα τηλέφωνα δεν έλαβαν αυτή την αλλαγή. Άλλα άτομα που αποθήκευσαν αυτή τη συσκευή πρέπει να ελέγξουν μόνα τους τον κωδικό. Ελέγξτε τον και στα άλλα τηλέφωνά σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact canceled open requests with it. Other phones did not receive this change. Other people who saved this device, and your other phones, must check the code themselves."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact canceló las solicitudes abiertas con él. Los demás teléfonos no recibieron este cambio. Las demás personas que guardaron este dispositivo deben comprobar el código por su cuenta. Compruébalo también en tus otros teléfonos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact peruutti sen avoimet pyynnöt. Muut puhelimet eivät saaneet tätä muutosta. Muiden, jotka ovat tallentaneet tämän laitteen, on tarkistettava koodi itse. Tarkista se myös muissa puhelimissasi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact a annulé les demandes ouvertes avec lui. Les autres téléphones n’ont pas reçu cette modification. Les autres personnes qui ont enregistré cet appareil doivent vérifier le code elles-mêmes. Vérifiez-le aussi sur vos autres téléphones."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact ביטל בקשות פתוחות איתו. טלפונים אחרים לא קיבלו את השינוי הזה. אנשים אחרים ששמרו את המכשיר הזה צריכים לבדוק את הקוד בעצמם. צריך לבדוק אותו גם בטלפונים האחרים שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ने उसके साथ खुले अनुरोध रद्द किए। दूसरे फ़ोन को यह बदलाव नहीं मिला। जिन अन्य लोगों ने यह डिवाइस सहेजा है, उन्हें कोड खुद जाँचना होगा। इसे अपने दूसरे फ़ोन पर भी जाँचें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact megszakította a vele nyitott kéréseket. Más telefonok nem kapták meg ezt a módosítást. Másoknak, akik mentették ezt az eszközt, maguknak kell ellenőrizniük a kódot. Ellenőrizze a többi telefonján is."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact membatalkan permintaan terbuka dengannya. Ponsel lain tidak menerima perubahan ini. Orang lain yang menyimpan perangkat ini harus memeriksa kode sendiri. Periksa juga di ponsel Anda yang lain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ha annullato le richieste aperte con esso. Gli altri telefoni non hanno ricevuto questa modifica. Le altre persone che hanno salvato questo dispositivo devono controllare il codice da sole. Controllalo anche sugli altri tuoi telefoni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはその端末との未完了のリクエストをキャンセルしました。ほかの端末にはこの変更は届いていません。その端末を保存しているほかの人は、自分でコードを確認する必要があります。あなたのほかの端末でも確認してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-მა მასთან ღია მოთხოვნები გააუქმა. სხვა ტელეფონებმა ეს ცვლილება არ მიიღეს. სხვა ადამიანებმა, რომლებმაც ეს მოწყობილობა შეინახეს, კოდი თავად უნდა შეამოწმონ. შეამოწმეთ ის თქვენს სხვა ტელეფონებზეც."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 해당 기기와의 열린 요청을 취소했어요. 다른 휴대전화는 이 변경을 받지 않았어요. 이 기기를 저장한 다른 사람은 코드를 직접 확인해야 해요. 내 다른 휴대전화에서도 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact telah membatalkan permintaan terbuka dengannya. Telefon lain tidak menerima perubahan ini. Orang lain yang menyimpan peranti ini mesti menyemak kod sendiri. Semak juga pada telefon anda yang lain."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact avbrøt åpne forespørsler med den. Andre telefoner fikk ikke denne endringen. Andre personer som har lagret denne enheten, må kontrollere koden selv. Kontroller den også på de andre telefonene dine."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact heeft openstaande verzoeken ermee geannuleerd. Andere telefoons hebben deze wijziging niet ontvangen. Andere mensen die dit apparaat hebben opgeslagen, moeten de code zelf controleren. Controleer de code ook op je andere telefoons."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact anulował otwarte prośby z nim związane. Inne telefony nie otrzymały tej zmiany. Inne osoby, które zapisały to urządzenie, muszą same sprawdzić kod. Sprawdź go też na swoich pozostałych telefonach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact cancelou as solicitações abertas com ele. Outros celulares não receberam esta alteração. Outras pessoas que salvaram este dispositivo precisam verificar o código por conta própria. Verifique também nos seus outros celulares."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact a anulat cererile deschise cu el. Alte telefoane nu au primit această modificare. Alte persoane care au salvat acest dispozitiv trebuie să verifice singure codul. Verifică-l și pe celelalte telefoane ale tale."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact отменил все открытые запросы с ним. Другие телефоны не получили это изменение. Другие люди, которые сохранили это устройство, должны проверить код сами. Проверьте его и на других своих телефонах."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact avbröt öppna förfrågningar med den. Andra telefoner fick inte den här ändringen. Andra personer som har sparat den här enheten måste kontrollera koden själva. Kontrollera den även på dina andra telefoner."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ยกเลิกคำขอที่เปิดอยู่กับอุปกรณ์นั้นแล้ว โทรศัพท์เครื่องอื่นไม่ได้รับการเปลี่ยนแปลงนี้ คนอื่นที่บันทึกอุปกรณ์นี้ไว้ต้องตรวจสอบรหัสด้วยตนเอง และคุณต้องตรวจสอบบนโทรศัพท์เครื่องอื่นของคุณด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact onunla olan açık istekleri iptal etti. Diğer telefonlar bu değişikliği almadı. Bu cihazı kaydeden diğer kişiler kodu kendileri kontrol etmelidir. Kodu diğer telefonlarınızda da kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact скасував відкриті запити з ним. Інші телефони не отримали цю зміну. Інші люди, які зберегли цей пристрій, мають перевірити код самостійно. Перевірте його й на інших своїх телефонах."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact đã hủy các yêu cầu đang mở với nó. Các điện thoại khác không nhận được thay đổi này. Những người khác đã lưu thiết bị này phải tự kiểm tra mã. Hãy kiểm tra cả trên các điện thoại khác của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已取消与它的进行中请求。其他手机没有收到此更改。保存了此设备的其他人必须自行检查代码。也请在您的其他手机上检查。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 已取消與它的未結束請求。其他手機沒有收到此變更。儲存了此裝置的其他人必須自行檢查代碼。也請在您的其他手機上檢查。"
           }
         }
       }
