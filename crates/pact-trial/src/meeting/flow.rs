@@ -146,7 +146,8 @@ impl Pending {
         Ok(completed)
     }
 
-    /// Steps 5 and 6 of the initiator, on the responder.
+    /// Steps 5 and 6 of the initiator, on the responder. An exact copy of the
+    /// accepted packet does not get here, so it stays a resend.
     fn open_confirmation(&mut self, local: &Local<'_>, packet: &[u8]) -> Result<()> {
         let own = self.own_party(&local.card)?;
         let (_, peer) = self.other_party()?;
@@ -154,6 +155,13 @@ impl Pending {
         let (exchange, challenge) = Exchange::respond(own, peer, &capsule::parse(&confirmation)?)?;
         exchange.verify_possession(&capsule::parse(&possession)?)?;
         if !supported(exchange.policy()) {
+            return Err(Rejected);
+        }
+        if local
+            .journal
+            .used
+            .contains(exchange.relationship().as_bytes())
+        {
             return Err(Rejected);
         }
         self.relationship = Some(exchange.relationship());
