@@ -17,6 +17,10 @@ The line format separates the fields with one space and writes `-` for empty byt
 
 The P-256 key is the uncompressed point. A test without a context in Wycheproof has the empty context.
 
+## Verify the signatures of a phone
+
+With the path of a log as its argument, the program verifies only the ML-DSA-87 signatures that a phone printed to that log. The [signing and boot check](../../../docs/DEVICE-TEST-PLAN.md#signing-and-boot-check-b5) prints them in the line format of `mldsa87.txt`, with `PACT-CHECK vector` before each line. The exit code is 1 if a backend rejects a signature or if the log has no signature.
+
 ## Run
 
 Run each command in this directory. The aws-lc-rs build needs a C compiler. Each command uses its own target directory.
