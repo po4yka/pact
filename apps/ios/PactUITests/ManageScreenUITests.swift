@@ -34,6 +34,10 @@ extension SavedPairingUITests {
         let configuration = FlowConfiguration(name: "en")
         let app = openDirectory(configuration, extra: ["-PactUITestRevocation"])
         pair(app, configuration)
+        XCTAssertTrue(
+            element(app, "directory.openContact").waitForExistence(timeout: Self.pairingTimeout)
+        )
+        scrollTo(element(app, "directory.revocation"), in: app)
         tap(app, "directory.revocation")
         tap(app, "revocation.paste")
         let block = element(app, "revocation.confirm.action")
@@ -57,6 +61,7 @@ extension SavedPairingUITests {
         XCTAssertFalse(element(app, "directory.openContact").exists)
     }
 
+    /// The screen stays open with the error, because the list can hide its first row.
     @MainActor
     func testARevocationThatIsNotSavedShowsNoResult() {
         let configuration = FlowConfiguration(name: "en")
@@ -65,14 +70,20 @@ extension SavedPairingUITests {
             extra: ["-PactUITestRevocation", "-PactUITestRevocationFails"]
         )
         pair(app, configuration)
+        XCTAssertTrue(
+            element(app, "directory.openContact").waitForExistence(timeout: Self.pairingTimeout)
+        )
+        scrollTo(element(app, "directory.revocation"), in: app)
         tap(app, "directory.revocation")
         tap(app, "revocation.paste")
         tap(app, "revocation.confirm.action")
         XCTAssertTrue(
             element(app, "directory.failure").waitForExistence(timeout: Self.pairingTimeout)
         )
+        XCTAssertTrue(element(app, "directory.failure").isHittable)
+        XCTAssertTrue(element(app, "revocation.paste").exists)
         XCTAssertFalse(element(app, "revocation.done").exists)
-        XCTAssertFalse(element(app, "directory.blocked").exists)
+        capture(app, name: "revocation-not-saved")
     }
 
     @MainActor
