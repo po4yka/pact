@@ -150,7 +150,7 @@ private fun ManageRoute(
     directory: Boolean,
     transfers: TransferSlots?,
     managed: RetainedValuesStoreRegistry?,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
 ) {
     if (!directory) {
         LaunchedEffect(model) { model.back() }
