@@ -48,10 +48,6 @@ func hash(b byte) []byte { return bstr(fill(b, 64)) }
 
 var null = []byte{0xf6}
 
-type deviceKeys struct {
-	management, approval deviceSigner
-}
-
 type deviceSigner struct {
 	classic *ecdsa.PrivateKey
 	quantum *mldsa.PrivateKey
@@ -292,16 +288,38 @@ func responseVectors() []vector {
 	return []vector{{"approve", "ok", reply(1)}, {"decline", "ok", reply(2)}}
 }
 
+func bundleKeys(t *testing.T, confirmation []byte) [][]byte {
+	t.Helper()
+	return [][]byte{
+		compositeBundle(t, newDeviceSigner(t, 1, 2), 1), compositeBundle(t, newDeviceSigner(t, 3, 4), 2),
+		array(cborUint(2), cborUint(1), bstr(fill(5, 1216))), confirmation,
+	}
+}
+
+func deviceID(keys [][]byte) []byte {
+	return bstr(digest512(array(slices.Concat([][]byte{tstr("Pact/DeviceId/1")}, keys)...))[:32])
+}
+
+func bundleCore(device []byte, keys [][]byte) []byte {
+	return array(slices.Concat([][]byte{cborUint(1), device, cborUint(7)}, keys,
+		[][]byte{array(cborUint(1), cborUint(2)), cborUint(1)})...)
+}
+
+func bundleVectors(t *testing.T) []vector {
+	t.Helper()
+	confirmation, _ := newDeviceSigner(t, 5, 6).publicKeys(t)
+	keys := bundleKeys(t, bstr(confirmation))
+	return []vector{
+		{"confirmation key", "ok", bundleCore(deviceID(keys), keys)},
+		{"device ID of another bundle", "malformed", bundleCore(deviceID(bundleKeys(t, null)), keys)},
+	}
+}
+
 func itemVectors(t *testing.T) []vector {
 	t.Helper()
-	keys := deviceKeys{newDeviceSigner(t, 1, 2), newDeviceSigner(t, 3, 4)}
-	management := compositeBundle(t, keys.management, 1)
-	approval := compositeBundle(t, keys.approval, 2)
-	encryption := array(cborUint(2), cborUint(1), bstr(fill(5, 1216)))
-	device := bstr(digest512(array(tstr("Pact/DeviceId/1"), management, approval, encryption, null))[:32])
-	core := array(
-		cborUint(1), device, cborUint(7), management, approval, encryption,
-		null, array(cborUint(1), cborUint(2)), cborUint(1))
+	keys := bundleKeys(t, null)
+	management, approval, device := keys[0], keys[1], deviceID(keys)
+	core := bundleCore(device, keys)
 	bundle := array(tstr("Pact/DeviceKeyBundle/1"), core)
 	bundleHash := bstr(digest512(bundle))
 	managementHash := array(tstr("Pact/SigningBundle/1"), bundleHash, cborUint(1), management)
@@ -499,14 +517,15 @@ func checkFile(t *testing.T, name, header, content string) {
 }
 
 func TestProtocolVectors(t *testing.T) {
-	requests, responses, items := requestVectors(), responseVectors(), itemVectors(t)
-	for _, v := range slices.Concat(requests[:6], responses, items) {
+	requests, responses, bundles, items := requestVectors(), responseVectors(), bundleVectors(t), itemVectors(t)
+	for _, v := range slices.Concat(requests[:6], responses, bundles, items) {
 		if !canonicalItem(v.bytes) {
 			t.Fatalf("%s is not canonical", v.name)
 		}
 	}
 	checkFile(t, "signed-request.txt", "Name, decoder outcome and ToBeSigned.", render(requests))
 	checkFile(t, "signed-response.txt", "Name, decoder outcome and ToBeSigned.", render(responses))
+	checkFile(t, "key-bundle.txt", "Name, verifier outcome and DeviceKeyBundleCore.", render(bundles))
 	checkFile(t, "items.txt", "Name, SHA-512 of the item and exact canonical item.", render(items))
 	checkFile(t, "signatures.txt", "Named values, then cases: name, outcome and message, P-256 and ML-DSA-87 values.",
 		signatureVectors(t))

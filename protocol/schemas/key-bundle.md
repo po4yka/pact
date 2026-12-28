@@ -49,4 +49,4 @@ signing_bundle_hash = SHA512(C(["Pact/SigningBundle/1", device_bundle_hash, key_
 
 The [trial card](../../crates/pact-trial/src/identity.rs) has the device name and a nonce, and has no epoch, profile list or policy version. Its device ID comes from the CSPRNG and not from the keys. The trial puts `[card_hash, null]` in the position of the core. Thus a trial hash and a hash of this registry are different for the same keys. The trial also uses the separate label `Pact/Trial/DeviceKeyBundle/1` ([decision 1](../../docs/adr/0049-protocol-freeze.md#decisions)).
 
-The [vectors](../vectors/README.md) `device key bundle`, `management signing bundle` and `approval signing bundle` give the exact bytes.
+The [vectors](../vectors/README.md) `device key bundle`, `management signing bundle` and `approval signing bundle` give the exact bytes. The file [key-bundle.txt](../vectors/key-bundle.txt) has a core with a confirmation key, and a core that a verifier rejects because of its device ID.

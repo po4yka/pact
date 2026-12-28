@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! The pairing items of `protocol/vectors/items.txt` through the release
-//! codecs.
+//! The pairing items of `protocol/vectors/items.txt` and the key bundles of
+//! `protocol/vectors/key-bundle.txt` through the release codecs.
 
 use pact_codec::Writer;
 
@@ -9,6 +9,7 @@ use super::*;
 use crate::request::tests::hex;
 
 const ITEMS: &str = include_str!("../../../../../protocol/vectors/items.txt");
+const BUNDLES: &str = include_str!("../../../../../protocol/vectors/key-bundle.txt");
 
 fn item(name: &str) -> Vec<u8> {
     let row = ITEMS
@@ -66,6 +67,25 @@ fn the_items_decode_and_encode_to_the_same_bytes() {
         let bytes = item(name);
         let state = TrustState::decode(DOMAIN, &bytes).unwrap();
         assert_eq!(state.encode(DOMAIN).unwrap(), bytes, "{name}");
+    }
+}
+
+#[test]
+fn the_verifier_gives_the_outcome_of_each_key_bundle() {
+    let rows: Vec<_> = BUNDLES.lines().filter(|l| !l.starts_with('#')).collect();
+    assert_eq!(rows.len(), 2);
+    for row in rows {
+        let [name, outcome, core] = row.split('|').collect::<Vec<_>>().try_into().unwrap();
+        let core = hex(core);
+        let bundle = DeviceKeyBundle::decode(&core).unwrap();
+        assert!(bundle.confirmation.is_some(), "{name}");
+        assert_eq!(bundle.encode().unwrap(), core, "{name}");
+        let expected = match outcome {
+            "ok" => Ok(()),
+            "malformed" => Err(MALFORMED),
+            _ => unreachable!("unknown outcome"),
+        };
+        assert_eq!(bundle.hash(DOMAIN).map(|_| ()), expected, "{name}");
     }
 }
 
