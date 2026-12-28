@@ -53,12 +53,15 @@ internal fun ArchiveActions(
     applyHaptics: (Boolean) -> Unit,
 ) {
     val archive = model.persistent as? ArchiveOperations ?: return
-    val operation = retain { DirectoryOperation(model, book) }
+    val operation = retain { DirectoryOperation(model, book, RequestRoute.Manage) }
     Column {
         if (book.hasIdentity) {
             ExportArchive(model, archive, operation, haptics)
             HistoricalData(archive, operation, applyHaptics) {
-                model.withSelection(book, action = model::startPairing)
+                model.withSelection(book, RequestRoute.Manage) {
+                    model.back()
+                    model.startPairing()
+                }
             }
         } else RestoreArchive(archive, operation, model.deviceName, model::restored)
     }

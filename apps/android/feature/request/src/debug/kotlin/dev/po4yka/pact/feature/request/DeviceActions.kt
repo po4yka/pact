@@ -40,7 +40,7 @@ import kotlinx.coroutines.launch
 internal fun DeviceActions(model: InboxModel, book: ContactBook) {
     val devices = model.persistent as? DeviceEnrollment ?: return
     if (!book.hasIdentity) return
-    val operation = retain { DirectoryOperation(model, book) }
+    val operation = retain { DirectoryOperation(model, book, RequestRoute.Manage) }
     var links by retain { mutableStateOf<List<DeviceAssociation>?>(null) }
     var output by retain { mutableStateOf<DeviceDocument?>(null) }
     fun show() {

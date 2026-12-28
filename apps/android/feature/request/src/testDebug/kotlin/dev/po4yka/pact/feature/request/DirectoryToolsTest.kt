@@ -9,12 +9,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -125,12 +122,12 @@ class DirectoryToolsTest {
     fun eachRowKeepsItsAction() {
         directory.saved = persistentListOf(saved(blocked = false))
         show()
-        val open = SemanticsMatcher.keyIsDefined(SemanticsActions.Collapse)
-        compose.onNode(hasText(MANAGE) and open).assertDoesNotExist()
+        compose.onNodeWithText("Scan emergency copy").assertDoesNotExist()
         compose.onNodeWithText(MANAGE).performClick()
-        compose.onNode(hasText(MANAGE) and open).assertIsDisplayed()
+        compose.runOnIdle { assertEquals(RequestRoute.Manage, model.route.value) }
         compose.onNodeWithText("Scan emergency copy").assertIsDisplayed()
-        compose.onNodeWithText(MANAGE).performClick()
+        compose.onNodeWithText(PAIR).assertDoesNotExist()
+        compose.runOnIdle { model.back() }
         compose.onNodeWithText("Scan emergency copy").assertDoesNotExist()
         compose.onNodeWithText(LOSS).performClick()
         compose.onNodeWithText("My phone is lost").assertIsDisplayed()
@@ -154,6 +151,9 @@ class DirectoryToolsTest {
         show()
         compose.onNodeWithText(MANAGE).assertDoesNotExist()
         compose.runOnIdle { model.recoveryKey.value = "0123456789abcdef" }
+        compose.onNodeWithText("01234567 89abcdef").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { model.directory.openManage() }
+        compose.runOnIdle { assertEquals(RequestRoute.Manage, model.route.value) }
         compose.onNodeWithText("01234567 89abcdef").performScrollTo().assertIsDisplayed()
     }
 

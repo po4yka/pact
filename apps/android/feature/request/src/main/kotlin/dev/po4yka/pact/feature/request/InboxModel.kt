@@ -100,7 +100,7 @@ class InboxModel(
     internal fun refreshAfterTask(displayed: ContactBook, notice: InboxMessage? = null) {
         scope.launch {
             task?.join()
-            withSelection(displayed) { refresh(notice) }
+            if (route.value.hasTools && book.value === displayed) refresh(notice)
         }
     }
 
@@ -112,7 +112,7 @@ class InboxModel(
         if (persistent != null && book.value == null) return
         launchExclusive {
             if (persistent == null) sync()
-            else if (mutableRoute.value == RequestRoute.Inbox) {
+            else if (mutableRoute.value.hasTools) {
                 contents.reload(persistent, kept = book.value?.added)
             }
             if (notice != null) mutableState.update { it.copy(message = notice) }
@@ -320,6 +320,7 @@ class InboxModel(
             is RequestRoute.History,
             is RequestRoute.Export,
             RequestRoute.Blocked,
+            RequestRoute.Manage,
             is RequestRoute.Result,
             is RequestRoute.Send -> mutableRoute.value = RequestRoute.Inbox
         }
@@ -505,7 +506,7 @@ class InboxModel(
         task = scope.launch {
             try {
                 block()
-                if (route.value == RequestRoute.Inbox) directory.refreshHistory()
+                if (route.value.hasTools) directory.refreshHistory()
             } catch (_: RequestException) {
                 if (isActive) storageFailed()
             } finally {

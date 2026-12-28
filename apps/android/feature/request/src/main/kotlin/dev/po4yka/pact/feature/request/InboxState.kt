@@ -115,6 +115,13 @@ sealed interface RequestRoute {
     /** The blocked devices of the current directory. */
     data object Blocked : RequestRoute
 
+    /** The tools for the devices of the user and for recovery. */
+    data object Manage : RequestRoute
+
+    /** The tools of these screens change the directory, so the model loads it again after them. */
+    val hasTools: Boolean
+        get() = this == Inbox || this == Manage
+
     /** The review of [request] and its decision [flow]. */
     class Review(val request: PreparedRequest, val flow: DecisionFlow) : RequestRoute
 
