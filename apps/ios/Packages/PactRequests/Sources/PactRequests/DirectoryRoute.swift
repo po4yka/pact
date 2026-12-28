@@ -12,6 +12,9 @@
         case keyChange(Data)
         case blocked
         case receive
+        case receiveKeys
+        case introduction
+        case notifications
 
         /// The screen with the reason of a pause, or nil for a contact that accepts requests.
         /// A key change cannot continue before the trust history permits it.
@@ -79,6 +82,12 @@
                 )
                 .navigationTitle(Text(requestsText("Receive a request or an answer")))
                 .navigationBarTitleDisplayMode(.inline)
+            case .receiveKeys:
+                DeviceKeysPanel(model: model).systemAccent()
+            case .introduction:
+                IntroductionPanel(model: model).systemAccent()
+            case .notifications:
+                NotificationsScreen(model: model)
             }
         }
     }

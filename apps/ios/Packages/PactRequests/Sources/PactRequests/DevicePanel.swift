@@ -10,6 +10,31 @@
         var participants: [String] { [primary, secondary] }
     }
 
+    /// The rows to select one phone by its name and fingerprint. A remote contact cannot be a phone
+    /// of the user, because it was not paired in person.
+    struct PhoneChoice: View {
+        let contacts: [SavedContact]
+        let selected: SavedContact?
+        let select: (SavedContact) -> Void
+
+        var body: some View {
+            ForEach(contacts.filter { $0.remote == nil }) { contact in
+                Button {
+                    select(contact)
+                } label: {
+                    VStack(alignment: .leading) {
+                        Text(verbatim: contact.name)
+                        Text(verbatim: contact.fingerprint.inValueOrder()).font(
+                            .caption.monospaced()
+                        )
+                    }
+                }
+                .accessibilityAddTraits(selected == contact ? .isSelected : [])
+                .badge(selected == contact ? Text(requestsText("Selected")) : nil)
+            }
+        }
+    }
+
     struct DevicePanel: View {
         let model: SavedInbox
         @Environment(\.dismiss) private var dismiss
@@ -28,15 +53,27 @@
             NavigationStack {
                 List {
                     if let snapshot = model.snapshot {
-                        selection(snapshot.contacts)
+                        Section {
+                            Text(
+                                requestsText(
+                                    "Pair both phones in person first. Linking does not copy contacts or permissions."
+                                )
+                            )
+                            PhoneChoice(contacts: snapshot.contacts, selected: selected) {
+                                selected = $0
+                                output = nil
+                            }
+                        } header: {
+                            Text(requestsText("Select a phone"))
+                        }
                         operations
-                        destinations(snapshot)
+                        keyChange
                         if let output { delivery(output, proof: true) }
                         forEachLink
                     }
                     if reading || model.busy { ProgressView() }
                 }
-                .navigationTitle(Text(requestsText("Link devices")))
+                .navigationTitle(Text(requestsText("Link my devices")))
                 .navigationBarTitleDisplayMode(.inline)
                 .disabled(model.busy || reading)
                 .toolbar {
@@ -97,56 +134,12 @@
             .privacyCover()
         }
 
-        private func selection(_ contacts: [SavedContact]) -> some View {
-            Section {
-                Text(
-                    requestsText(
-                        "Pair both phones in person first. Linking does not copy contacts or permissions."
-                    )
-                )
-                ForEach(contacts.filter { $0.remote == nil }) { contact in
-                    Button {
-                        selected = contact
-                        output = nil
-                    } label: {
-                        VStack(alignment: .leading) {
-                            Text(verbatim: contact.name)
-                            Text(verbatim: contact.fingerprint.inValueOrder()).font(
-                                .caption.monospaced()
-                            )
-                        }
-                    }
-                    .accessibilityAddTraits(selected == contact ? .isSelected : [])
-                    .badge(selected == contact ? Text(requestsText("Selected")) : nil)
-                }
-            } header: {
-                Text(requestsText("Select a phone"))
-            }
-        }
-
-        @ViewBuilder private func destinations(_ snapshot: JournalSnapshot) -> some View {
-            NavigationLink {
-                TrustPanel(model: model)
-            } label: {
-                Text(requestsText("Trust history and permissions"))
-            }
-            if !snapshot.contacts.isEmpty {
-                NavigationLink {
-                    DeviceKeysPanel(model: model)
-                } label: {
-                    Text(requestsText("Receive keys"))
-                }
-            }
+        @ViewBuilder private var keyChange: some View {
             if let selected {
                 NavigationLink {
                     RotationPanel(model: model, contact: selected)
                 } label: {
                     Text(requestsText("Change receive key"))
-                }
-                NavigationLink {
-                    IntroductionPanel(model: model, contact: selected)
-                } label: {
-                    Text(requestsText("Introduce a linked phone"))
                 }
             }
         }

@@ -30561,388 +30561,6 @@
         }
       }
     },
-    "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إذا أزال تحديث جهات اتصالك، يمكن فتح الأرشيف المشفّر للاطلاع على أسمائها وقراراتها القديمة. يجب الإقران مرة أخرى مع كل جهة اتصال لم يسبق لك حظرها."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokud aktualizace odstranila vaše kontakty, otevřete Šifrovaný archiv, kde uvidíte jejich jména a stará rozhodnutí. S každým kontaktem, který nemáte zablokovaný, se spárujte znovu."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Har en opdatering fjernet dine kontakter, så åbn Krypteret arkiv for at se deres navne og gamle beslutninger. Par igen med hver kontakt, du ikke har blokeret."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falls ein Update Ihre Kontakte entfernt hat, öffnen Sie „Verschlüsseltes Archiv“, um die Namen und alten Entscheidungen zu sehen. Koppeln Sie sich mit jedem Kontakt, den Sie nicht blockiert haben, neu."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αν μια ενημέρωση αφαίρεσε τις επαφές σας, ανοίξτε την Κρυπτογραφημένη αρχειοθήκη για να δείτε τα ονόματά τους και τις παλιές αποφάσεις. Κάντε ξανά σύζευξη με κάθε επαφή που δεν αποκλείσατε."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If an update removed your contacts, open Encrypted archive to see their names and old decisions. Pair again with each contact that you did not block."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si una actualización quitó tus contactos, abre Archivo de respaldo cifrado para ver sus nombres y decisiones anteriores. Vuelve a emparejar con cada contacto que no hayas bloqueado."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jos päivitys poisti yhteyshenkilösi, avaa Salattu arkisto, niin näet heidän nimensä ja vanhat päätökset. Muodosta pari uudelleen jokaisen yhteyshenkilön kanssa, jota et estänyt."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si une mise à jour a supprimé vos contacts, ouvrez « Archive chiffrée » pour voir leurs noms et les anciennes décisions. Refaites l’appairage avec chaque contact que vous n’avez pas bloqué."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אם עדכון הסיר את אנשי הקשר שלך, יש לפתוח את הארכיון המוצפן כדי לראות את השמות שלהם ואת ההחלטות הקודמות. יש לבצע שוב צימוד עם כל איש קשר שלא חסמת."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अगर किसी अपडेट ने आपके संपर्क हटा दिए, तो उनके नाम और पुराने फ़ैसले देखने के लिए “एन्क्रिप्टेड आर्काइव” खोलें। जिन संपर्कों को ब्लॉक नहीं किया था, उनमें से हर एक के साथ फिर पेयर करें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ha egy frissítés eltávolította a névjegyeit, a nevüket és a régi döntéseket a Titkosított archívumban találja. Párosítson újra minden névjeggyel, akit nem tiltott le."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jika suatu pembaruan menghapus kontak Anda, buka Arsip terenkripsi untuk melihat nama dan keputusan lama mereka. Pasangkan lagi dengan tiap kontak yang tidak Anda blokir."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Archivio cifrato” per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "更新で連絡先が削除された場合は、「暗号化アーカイブ」を開くと、その名前と以前の判断を確認できます。ブロックしていない各連絡先と、もう一度ペアリングしてください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "თუ განახლებამ თქვენი კონტაქტები წაშალა, გახსენით „დაშიფრული არქივი“ მათი სახელებისა და ძველი გადაწყვეტილებების სანახავად. ხელახლა დაწყვილდით ყველა კონტაქტთან, რომელიც არ დაგიბლოკავთ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "업데이트 후 연락처가 사라졌다면 ‘암호화한 아카이브’를 열어 이름과 이전 결정을 확인하세요. 차단하지 않은 각 연락처와 다시 페어링하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jika kemas kini telah mengalih keluar kenalan anda, buka Arkib yang disulitkan untuk melihat nama dan keputusan lama mereka. Bergandingan semula dengan setiap kenalan yang tidak anda sekat."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hvis en oppdatering fjernet kontaktene dine, åpne Kryptert arkiv for å se navnene og de gamle avgjørelsene. Parkoble igjen med hver kontakt du ikke har blokkert."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Als een update je contacten heeft verwijderd, open dan Versleuteld archief om hun namen en oude beslissingen te zien. Koppel opnieuw met elk contact dat je niet hebt geblokkeerd."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jeśli aktualizacja usunęła Twoje kontakty, otwórz „Zaszyfrowane archiwum”, aby zobaczyć ich nazwy i dawne decyzje. Sparuj się ponownie z każdym kontaktem, który nie jest przez Ciebie zablokowany."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se uma atualização removeu seus contatos, abra Backup criptografado para ver os nomes deles e as decisões antigas. Emparelhe de novo com cada contato que você não bloqueou."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dacă o actualizare ți-a eliminat contactele, deschide Arhiva criptată pentru a vedea numele lor și deciziile vechi. Fă din nou asocierea cu fiecare contact pe care nu l-ai blocat."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Если после обновления контакты исчезли, откройте раздел «Зашифрованный архив»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Om en uppdatering tog bort dina kontakter, öppna Krypterat arkiv för att se deras namn och tidigare beslut. Parkoppla på nytt med varje kontakt som du inte har blockerat."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "หากการอัปเดตนำผู้ติดต่อของคุณออก ให้เปิด “ไฟล์เก็บถาวรที่เข้ารหัส” เพื่อดูชื่อและการตัดสินใจเก่า จับคู่อีกครั้งกับผู้ติดต่อแต่ละคนที่คุณไม่ได้บล็อก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir güncelleme kişilerinizi kaldırdıysa adlarını ve eski kararları görmek için “Şifreli arşiv” bölümünü açın. Engellemediğiniz her kişiyle yeniden eşleşin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Якщо після оновлення зникли контакти, відкрийте «Зашифрований архів», щоб побачити їхні імена та давні рішення. Створіть пару ще раз із кожним контактом, якого ви не заблокували."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nếu một bản cập nhật đã xóa liên hệ của bạn, hãy mở Bản lưu trữ mã hóa để xem tên và các quyết định cũ của họ. Ghép đôi lại với từng liên hệ mà bạn chưa chặn."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果某次更新移除了你的联系人，请打开“加密归档”，查看其中的名称和旧决定。请与每位你没有屏蔽的联系人重新配对。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "如果某次更新移除了你的聯絡人，請開啟「加密封存檔」查看他們的名稱和先前的決定。請與每位未被你封鎖的聯絡人重新配對。"
-          }
-        }
-      }
-    },
-    "Select the .pact revocation file you saved separately for the old phone. If you printed an emergency copy instead, close this screen, tap “Scan emergency copy” under “Lost device”, save the Pact file and select it here. If you have neither, ask each contact to block that phone." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يجب اختيار ملف إلغاء الثقة ⁦.pact⁩ الذي حفظته على حدة للهاتف القديم. وإذا كانت لديك نسخة طوارئ مطبوعة بدلًا من ذلك، فيجب إغلاق هذه الشاشة، والضغط على «مسح نسخة الطوارئ» ضمن «جهاز مفقود»، وحفظ ملف Pact، ثم اختياره هنا. وإذا لم يكن لديك أي منهما، فيجب الطلب من كل جهة اتصال حظر ذلك الهاتف."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vyberte odvolávací soubor .pact uložený zvlášť pro starý telefon. Pokud místo něj máte vytištěnou nouzovou kopii, zavřete tuto obrazovku, v sekci „Ztracené zařízení“ klepněte na „Naskenovat nouzovou kopii“, uložte soubor Pact a vyberte ho zde. Pokud nemáte ani jedno, požádejte každý kontakt, aby starý telefon zablokoval."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vælg den .pact-tilbagekaldelsesfil, du har gemt særskilt til den gamle telefon. Har du i stedet udskrevet en nødkopi, så luk denne skærm, tryk på “Scan nødkopi” under “Mistet enhed”, gem Pact-filen, og vælg den her. Har du ingen af delene, så bed hver kontakt om at blokere den telefon."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wählen Sie die .pact-Widerrufsdatei, die Sie separat für das alte Telefon gespeichert haben. Wenn Sie stattdessen eine Notfallkopie ausgedruckt haben, schließen Sie diese Ansicht, tippen Sie unter „Verlorenes Gerät“ auf „Notfallkopie scannen“, speichern Sie die Pact-Datei und wählen Sie sie hier aus. Wenn Sie keines von beiden haben, bitten Sie jeden Kontakt, das alte Telefon zu blockieren."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιλέξτε το αρχείο ανάκλησης .pact που αποθηκεύσατε χωριστά για το παλιό τηλέφωνο. Αν αντί γι’ αυτό έχετε εκτυπώσει αντίγραφο έκτακτης ανάγκης, κλείστε αυτή την οθόνη, πατήστε «Σάρωση αντιγράφου έκτακτης ανάγκης» στη «Χαμένη συσκευή», αποθηκεύστε το αρχείο Pact και επιλέξτε το εδώ. Αν δεν έχετε κανένα από τα δύο, ζητήστε από κάθε επαφή να αποκλείσει εκείνο το τηλέφωνο."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select the .pact revocation file you saved separately for the old phone. If you printed an emergency copy instead, close this screen, tap “Scan emergency copy” under “Lost device”, save the Pact file and select it here. If you have neither, ask each contact to block that phone."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecciona el archivo de revocación .pact que guardaste por separado para el teléfono anterior. Si en su lugar imprimiste una copia de emergencia, cierra esta pantalla, toca “Escanear la copia de emergencia” en “Dispositivo perdido”, guarda el archivo de Pact y selecciónalo aquí. Si no tienes ninguno de los dos, pide a cada contacto que bloquee ese teléfono."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valitse .pact-mitätöintitiedosto, jonka tallensit erikseen vanhalle puhelimelle. Jos tulostit sen sijaan hätäkopion, sulje tämä näkymä, napauta ”Skannaa hätäkopio” kohdassa ”Kadonnut laite”, tallenna Pact-tiedosto ja valitse se tässä. Jos sinulla ei ole kumpaakaan, pyydä jokaista yhteyshenkilöä estämään kyseinen puhelin."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sélectionnez le fichier de révocation .pact que vous avez enregistré séparément pour l’ancien téléphone. Si vous avez plutôt imprimé une copie d’urgence, fermez cet écran, touchez « Scanner la copie d’urgence » sous « Appareil perdu », enregistrez le fichier Pact et sélectionnez-le ici. Si vous n’avez ni l’un ni l’autre, demandez à chaque contact de bloquer ce téléphone."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש לבחור את הקובץ של ביטול האמון בפורמט ‎.pact ששמרת בנפרד עבור הטלפון הישן. אם במקום זאת הדפסת עותק חירום, יש לסגור את המסך הזה, להקיש על ״סריקת עותק חירום״ תחת ״מכשיר שאבד״, לשמור את קובץ Pact ולבחור אותו כאן. אם אין לך אף אחד מהם, יש לבקש מכל איש קשר לחסום את אותו טלפון."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पुराने फ़ोन के लिए अलग से सेव की गई .pact रिवोकेशन फ़ाइल चुनें। अगर आपने इसके बजाय इमरजेंसी कॉपी प्रिंट की थी, तो यह स्क्रीन बंद करें, “खोया हुआ डिवाइस” के नीचे “इमरजेंसी कॉपी स्कैन करें” पर टैप करें, Pact फ़ाइल सेव करें और उसे यहाँ चुनें। अगर आपके पास दोनों में से कुछ नहीं है, तो हर संपर्क से उस फ़ोन को ब्लॉक करने के लिए कहें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Válassza ki a régi telefonhoz külön mentett .pact visszavonási fájlt. Ha helyette vészhelyzeti példányt nyomtatott, zárja be ezt a képernyőt, az „Elveszett eszköz” részben koppintson a „Vészhelyzeti példány beolvasása” gombra, mentse a Pact-fájlt, és válassza ki itt. Ha egyik sincs meg, kérje meg a névjegyeket, hogy tiltsák le azt a telefont."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih file pencabutan .pact yang Anda simpan terpisah untuk ponsel lama. Jika sebagai gantinya Anda mencetak salinan darurat, tutup layar ini, ketuk “Pindai salinan darurat” di bawah “Perangkat hilang”, simpan file Pact, lalu pilih file itu di sini. Jika keduanya tidak Anda miliki, minta tiap kontak memblokir ponsel tersebut."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seleziona il file di revoca .pact che hai salvato separatamente per il vecchio telefono. Se invece hai stampato una copia di emergenza, chiudi questa schermata, tocca “Scansiona copia di emergenza” in “Dispositivo perso”, salva il file Pact e selezionalo qui. Se non hai né l’uno né l’altra, chiedi a ogni contatto di bloccare quel telefono."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "古い端末用に別に保存した.pact取り消しファイルを選択してください。代わりに緊急用コピーを印刷していた場合は、この画面を閉じ、「紛失した端末」の「緊急用コピーをスキャン」をタップして、Pactファイルを保存し、ここで選択してください。どちらもない場合は、各連絡先にその端末のブロックを依頼してください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "აირჩიეთ ნდობის გაუქმების .pact ფაილი, რომელიც ძველი ტელეფონისთვის ცალკე შეინახეთ. თუ ამის ნაცვლად საგანგებო ასლი დაბეჭდეთ, დახურეთ ეს ეკრანი, განყოფილებაში „დაკარგული მოწყობილობა“ შეეხეთ „საგანგებო ასლის სკანირება“-ს, შეინახეთ Pact-ის ფაილი და აირჩიეთ ის აქ. თუ არცერთი არ გაქვთ, სთხოვეთ თითოეულ კონტაქტს ის ტელეფონი დაბლოკოს."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이전 휴대전화를 위해 따로 저장해 둔 .pact 철회 파일을 선택하세요. 대신 비상용 사본을 인쇄해 두었다면 이 화면을 닫고 “분실한 기기”에서 “비상용 사본 스캔”을 탭한 다음 Pact 파일을 저장해 여기에서 선택하세요. 둘 다 없으면 각 연락처에게 그 휴대전화를 차단해 달라고 요청하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih fail penarikan balik .pact yang anda simpan secara berasingan untuk telefon lama. Jika sebaliknya anda telah mencetak salinan kecemasan, tutup skrin ini, ketik “Imbas salinan kecemasan” di bawah “Peranti hilang”, simpan fail Pact itu dan pilihnya di sini. Jika anda tiada kedua-duanya, minta setiap kenalan menyekat telefon itu."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Velg .pact-tilbakekallingsfilen du lagret separat for den gamle telefonen. Hvis du i stedet har skrevet ut en nødkopi, lukk denne skjermen, trykk på «Skann nødkopi» under «Mistet enhet», lagre Pact-filen og velg den her. Hvis du ikke har noen av delene, be hver kontakt om å blokkere telefonen."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecteer het .pact-intrekkingsbestand dat je apart voor de oude telefoon hebt opgeslagen. Heb je in plaats daarvan een noodkopie afgedrukt, sluit dan dit scherm, tik onder “Verloren apparaat” op “Noodkopie scannen”, sla het Pact-bestand op en selecteer het hier. Heb je geen van beide, vraag dan elk contact die telefoon te blokkeren."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wybierz plik .pact z cofnięciem zaufania zapisany osobno dla starego telefonu. Jeśli zamiast niego masz wydrukowaną kopię awaryjną, zamknij ten ekran, dotknij „Zeskanuj kopię awaryjną” w sekcji „Utracone urządzenie”, zapisz plik Pact i wybierz go tutaj. Jeśli nie masz ani jednego, ani drugiego, poproś każdy kontakt o zablokowanie tego telefonu."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecione o arquivo de revogação .pact que você salvou separadamente para o celular antigo. Se, em vez disso, você imprimiu uma cópia de emergência, feche esta tela, toque em “Escanear cópia de emergência” em “Dispositivo perdido”, salve o arquivo do Pact e selecione-o aqui. Se não tiver nenhum dos dois, peça a cada contato que bloqueie aquele celular."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selectează fișierul de revocare .pact pe care l-ai salvat separat pentru vechiul telefon. Dacă în schimb ai tipărit o copie de urgență, închide acest ecran, atinge „Scanează copia de urgență” în „Dispozitiv pierdut”, salvează fișierul Pact și selectează-l aici. Dacă nu ai niciuna dintre ele, cere fiecărui contact să blocheze acel telefon."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите отдельно сохранённый файл .pact с кодом отзыва для старого телефона. Если вместо него у вас есть распечатка аварийной копии, закройте этот экран, нажмите «Сканировать аварийную копию» в разделе «Потерянное устройство», сохраните файл Pact и выберите его здесь. Если нет ни того, ни другого, попросите каждого контакта заблокировать тот телефон."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Välj .pact-filen för återkallelse som du sparade separat för den gamla telefonen. Om du i stället skrev ut en nödkopia, stäng den här skärmen, tryck på ”Skanna nödkopia” under ”Förlorad enhet”, spara Pact-filen och välj den här. Om du har ingetdera, be varje kontakt att blockera den telefonen."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เลือกไฟล์เพิกถอน .pact ของโทรศัพท์เครื่องเก่าที่คุณบันทึกแยกไว้ หากคุณพิมพ์สำเนาฉุกเฉินไว้แทน ให้ปิดหน้าจอนี้ แตะ “สแกนสำเนาฉุกเฉิน” ใน “อุปกรณ์ที่หาย” บันทึกไฟล์ Pact แล้วเลือกไฟล์นั้นที่นี่ หากไม่มีทั้งสองอย่าง ให้ขอผู้ติดต่อแต่ละคนบล็อกโทรศัพท์เครื่องนั้น"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eski telefon için ayrı olarak kaydettiğiniz .pact güven iptali dosyasını seçin. Bunun yerine acil durum kopyası yazdırdıysanız bu ekranı kapatın, “Kayıp cihaz” altında “Acil durum kopyasını tara” düğmesine dokunun, Pact dosyasını kaydedin ve burada seçin. İkisi de yoksa her kişiden o telefonu engellemesini isteyin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Виберіть файл відкликання .pact, який ви окремо зберегли для старого телефона. Якщо натомість ви роздрукували аварійну копію, закрийте цей екран, натисніть «Сканувати аварійну копію» в розділі «Втрачений пристрій», збережіть файл Pact і виберіть його тут. Якщо немає ні того, ні іншого, попросіть кожен контакт заблокувати той телефон."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chọn tệp thu hồi .pact bạn đã lưu riêng cho điện thoại cũ. Nếu thay vào đó bạn đã in bản sao khẩn cấp, hãy đóng màn hình này, chạm “Quét bản sao khẩn cấp” trong mục “Thiết bị đã mất”, lưu tệp Pact rồi chọn tệp đó tại đây. Nếu không có cả hai, đề nghị từng liên hệ chặn điện thoại đó."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择你为旧手机单独保存的 .pact 撤销文件。如果你打印的是紧急副本，请关闭此界面，在“丢失的设备”下点按“扫描紧急副本”，保存 Pact 文件，然后在此处选择它。如果两者都没有，请每位联系人屏蔽该手机。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選取你為舊手機另外儲存的 .pact 撤銷檔案。如果你改為列印了緊急副本，請關閉此畫面，在「遺失的裝置」下點一下「掃描緊急副本」，儲存 Pact 檔案，再於此處選取。如果兩者都沒有，請每位聯絡人封鎖該手機。"
-          }
-        }
-      }
-    },
     "Check the old revocation file" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -72040,197 +71658,6 @@
         }
       }
     },
-    "Link devices" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ربط الأجهزة"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Propojit zařízení"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tilknyt enheder"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geräte verknüpfen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Σύνδεση συσκευών"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Link devices"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vincular dispositivos"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Linkitä laitteet"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lier des appareils"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "קישור מכשירים"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "डिवाइस लिंक करें"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eszközök összekapcsolása"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tautkan perangkat"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collega dispositivi"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "端末を連携"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "მოწყობილობების მიბმა"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기기 연동"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pautkan peranti"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Knytt sammen enheter"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apparaten linken"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Powiąż urządzenia"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vincular dispositivos"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leagă dispozitivele"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Связать устройства"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Länka enheter"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เชื่อมโยงอุปกรณ์"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cihazları bağla"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Прив’язати пристрої"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Liên kết thiết bị"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "关联设备"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "連結裝置"
-          }
-        }
-      }
-    },
     "Confirm device link" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -97630,197 +97057,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟請求"
-          }
-        }
-      }
-    },
-    "Devices and settings" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الأجهزة والإعدادات"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zařízení a nastavení"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enheder og indstillinger"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geräte und Einstellungen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Συσκευές και ρυθμίσεις"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Devices and settings"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispositivos y configuración"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Laitteet ja asetukset"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appareils et réglages"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "מכשירים והגדרות"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "डिवाइस और सेटिंग"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eszközök és beállítások"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perangkat dan pengaturan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispositivi e impostazioni"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "端末と設定"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "მოწყობილობები და პარამეტრები"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기기 및 설정"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Peranti dan tetapan"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enheter og innstillinger"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apparaten en instellingen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Urządzenia i ustawienia"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispositivos e ajustes"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispozitive și setări"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Устройства и настройки"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enheter och inställningar"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "อุปกรณ์และการตั้งค่า"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cihazlar ve ayarlar"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пристрої та налаштування"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thiết bị và cài đặt"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设备和设置"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "裝置和設定"
           }
         }
       }
@@ -133347,6 +132583,2680 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "點一下列號以標記位置。標記不代表該列已驗證。按住代碼可選取其中一部分。"
+          }
+        }
+      }
+    },
+    "My phones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هواتفي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moje telefony"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mine telefoner"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Telefone"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα τηλέφωνά μου"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My phones"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis teléfonos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omat puhelimet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes téléphones"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הטלפונים שלי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरे फ़ोन"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saját telefonjaim"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponsel saya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I miei telefoni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の端末"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჩემი ტელეფონები"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 휴대전화"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefon saya"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mine telefoner"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mijn telefoons"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moje telefony"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meus celulares"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefoanele mele"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мои телефоны"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mina telefoner"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โทรศัพท์ของฉัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonlarım"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мої телефони"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điện thoại của tôi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的手机"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的手機"
+          }
+        }
+      }
+    },
+    "My contacts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهات اتصالي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moje kontakty"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mine kontakter"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Kontakte"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι επαφές μου"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My contacts"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis contactos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omat yhteystiedot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes contacts"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אנשי הקשר שלי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरे संपर्क"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Névjegyeim"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontak saya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I miei contatti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の連絡先"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჩემი კონტაქტები"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 연락처"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kenalan saya"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mine kontakter"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mijn contacten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moje kontakty"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meus contatos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contactele mele"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мои контакты"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mina kontakter"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ผู้ติดต่อของฉัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişilerim"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мої контакти"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Người liên hệ của tôi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的联系人"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的聯絡人"
+          }
+        }
+      }
+    },
+    "Connect two phones that you own." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربط هاتفين تملكهما."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Propojte dva telefony, které vlastníte."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forbind to telefoner, som du ejer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden Sie zwei Telefone, die Ihnen gehören."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συνδέστε δύο τηλέφωνα που σας ανήκουν."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect two phones that you own."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta dos teléfonos que sean tuyos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdistä kaksi omistamaasi puhelinta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez deux téléphones qui vous appartiennent."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חיבור שני טלפונים שבבעלותך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने दो फ़ोन कनेक्ट करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapcsoljon össze két saját telefont."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hubungkan dua ponsel milik Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega due telefoni di tua proprietà."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分が所有する2台の端末を接続します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დააკავშირეთ თქვენი ორი ტელეფონი."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내가 소유한 휴대전화 두 대를 연결하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sambungkan dua telefon milik anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koble sammen to telefoner som du eier."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbind twee telefoons die van jou zijn."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz dwa telefony, które należą do Ciebie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte dois celulares que são seus."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectează două telefoane care îți aparțin."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Соедините два своих телефона."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anslut två telefoner som du äger."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เชื่อมต่อโทรศัพท์สองเครื่องที่คุณเป็นเจ้าของ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size ait iki telefonu bağlayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З’єднайте два свої телефони."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết nối hai điện thoại của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接您拥有的两部手机。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連接您擁有的兩部手機。"
+          }
+        }
+      }
+    },
+    "Limit or revoke a linked phone. Check updates from contacts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقييد هاتف مرتبط أو إلغاء الثقة به. التحقق من التحديثات الواردة من جهات الاتصال."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omezte nebo odvolejte propojený telefon. Zkontrolujte aktualizace od kontaktů."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begræns eller tilbagekald en tilknyttet telefon. Kontrollér opdateringer fra kontakter."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schränken Sie ein verknüpftes Telefon ein oder widerrufen Sie es. Prüfen Sie Aktualisierungen von Kontakten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Περιορίστε ή ανακαλέστε ένα συνδεδεμένο τηλέφωνο. Ελέγξτε ενημερώσεις από επαφές."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit or revoke a linked phone. Check updates from contacts."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limita o revoca un teléfono vinculado. Revisa las actualizaciones de los contactos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rajoita linkitettyä puhelinta tai mitätöi se. Tarkista yhteystietojen päivitykset."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limitez ou révoquez un téléphone lié. Vérifiez les mises à jour des contacts."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגבלת טלפון מקושר או ביטול האמון בו. בדיקת עדכונים מאנשי קשר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लिंक किए गए फ़ोन को सीमित करें या उसका भरोसा रद्द करें। संपर्कों से मिले अपडेट जाँचें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korlátozza vagy vonja vissza az összekapcsolt telefont. Ellenőrizze a névjegyektől kapott frissítéseket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batasi atau cabut ponsel tertaut. Periksa pembaruan dari kontak."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limita o revoca un telefono collegato. Controlla gli aggiornamenti dei contatti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連携した端末を制限または取り消します。連絡先からの更新を確認します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეზღუდეთ მიბმული ტელეფონი ან გაუუქმეთ ნდობა. შეამოწმეთ კონტაქტების განახლებები."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연동한 휴대전화를 제한하거나 신뢰를 철회하세요. 연락처의 업데이트를 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hadkan atau tarik balik kepercayaan terhadap telefon terpaut. Semak kemas kini daripada kenalan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begrens eller tilbakekall en tilknyttet telefon. Kontroller oppdateringer fra kontakter."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beperk een gelinkte telefoon of trek die in. Controleer updates van contacten."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogranicz powiązany telefon lub cofnij zaufanie do niego. Sprawdź aktualizacje od kontaktów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite ou revogue um celular vinculado. Confira as atualizações dos contatos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limitează sau revocă un telefon legat. Verifică actualizările de la contacte."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ограничьте связанный телефон или отзовите доверие к нему. Проверьте обновления от контактов."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begränsa eller återkalla en länkad telefon. Kontrollera uppdateringar från kontakter."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จำกัดหรือเพิกถอนโทรศัพท์ที่เชื่อมโยง ตรวจสอบการอัปเดตจากผู้ติดต่อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlı bir telefonu kısıtlayın veya güvenini geri alın. Kişilerden gelen güncellemeleri kontrol edin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обмежте або відкличте прив’язаний телефон. Перевірте оновлення від контактів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới hạn hoặc thu hồi điện thoại đã liên kết. Kiểm tra cập nhật từ người liên hệ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限制或撤销已关联手机。检查来自联系人的更新。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限制或撤銷已連結的手機。檢查來自聯絡人的更新。"
+          }
+        }
+      }
+    },
+    "Confirm the new key with every contact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تأكيد المفتاح الجديد مع كل جهة اتصال."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potvrďte nový klíč s každým kontaktem."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekræft den nye nøgle med hver kontakt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestätigen Sie den neuen Schlüssel mit jedem Kontakt."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιβεβαιώστε το νέο κλειδί με κάθε επαφή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm the new key with every contact."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirma la nueva clave con cada contacto."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vahvista uusi avain jokaisen yhteystiedon kanssa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmez la nouvelle clé avec chaque contact."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אישור המפתח החדש עם כל איש קשר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हर संपर्क के साथ नई कुंजी की पुष्टि करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erősítse meg az új kulcsot minden névjeggyel."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfirmasikan kunci baru dengan setiap kontak."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferma la nuova chiave con ogni contatto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての連絡先と新しい鍵を確認します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაადასტურეთ ახალი გასაღები ყველა კონტაქტთან."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 연락처와 새 키를 확인하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sahkan kunci baharu dengan setiap kenalan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekreft den nye nøkkelen med hver kontakt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevestig de nieuwe sleutel met elk contact."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potwierdź nowy klucz z każdym kontaktem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirme a nova chave com cada contato."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmă noua cheie cu fiecare contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердите новый ключ с каждым контактом."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekräfta den nya nyckeln med varje kontakt."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยืนยันคีย์ใหม่กับผู้ติดต่อทุกคน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni anahtarı her kişiyle doğrulayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підтвердьте новий ключ із кожним контактом."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xác nhận khóa mới với từng người liên hệ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与每位联系人确认新密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "與每位聯絡人確認新金鑰。"
+          }
+        }
+      }
+    },
+    "Introduce your linked phone or answer an introduction." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التعريف بهاتفك المرتبط أو الرد على تعريف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Představte svůj propojený telefon nebo odpovězte na představení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introducér din tilknyttede telefon, eller besvar en introduktion."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stellen Sie Ihr verknüpftes Telefon vor oder beantworten Sie eine Vorstellung."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συστήστε το συνδεδεμένο τηλέφωνό σας ή απαντήστε σε μια σύσταση."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce your linked phone or answer an introduction."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presenta tu teléfono vinculado o responde a una presentación."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esittele linkitetty puhelimesi tai vastaa esittelyyn."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettez en relation votre téléphone lié ou répondez à une mise en relation."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עריכת היכרות לטלפון המקושר שלך או מענה להיכרות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने लिंक किए गए फ़ोन का परिचय कराएँ या किसी परिचय का जवाब दें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mutassa be összekapcsolt telefonját, vagy válaszoljon egy bemutatásra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkenalkan ponsel tertaut Anda atau jawab perkenalan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presenta il tuo telefono collegato o rispondi a una presentazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連携した端末を紹介するか、紹介に応答します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გააცანით თქვენი მიბმული ტელეფონი ან უპასუხეთ გაცნობას."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연동한 휴대전화를 소개하거나 소개에 응답하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkenalkan telefon terpaut anda atau jawab pengenalan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduser den tilknyttede telefonen din, eller svar på en introduksjon."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduceer je gelinkte telefoon of beantwoord een introductie."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przedstaw swój powiązany telefon lub odpowiedz na przedstawienie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apresente seu celular vinculado ou responda a uma apresentação."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prezintă telefonul tău legat sau răspunde la o prezentare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Познакомьте контакт со своим связанным телефоном или ответьте на знакомство."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presentera din länkade telefon eller svara på en presentation."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แนะนำโทรศัพท์ที่เชื่อมโยงของคุณให้รู้จัก หรือตอบรับการแนะนำ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlı telefonunuzu tanıştırın veya bir tanıştırmayı yanıtlayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Познайомте контакт зі своїм прив’язаним телефоном або дайте відповідь на знайомство."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu điện thoại đã liên kết của bạn hoặc trả lời một lời giới thiệu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引荐您的已关联手机，或回应引荐。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "引介您已連結的手機，或回應引介。"
+          }
+        }
+      }
+    },
+    "Exchange signed revocations with people who know one another." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبادل إلغاءات الثقة الموقّعة مع أشخاص يعرف بعضهم بعضًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyměňujte si podepsaná odvolání s lidmi, kteří se navzájem znají."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udveksl signerede tilbagekaldelser med personer, der kender hinanden."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tauschen Sie signierte Widerrufe mit Personen aus, die einander kennen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανταλλάξτε υπογεγραμμένες ανακλήσεις με άτομα που γνωρίζονται μεταξύ τους."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exchange signed revocations with people who know one another."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intercambia revocaciones firmadas con personas que se conocen entre sí."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaihda allekirjoitettuja mitätöintejä toisensa tuntevien ihmisten kanssa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échangez des révocations signées avec des personnes qui se connaissent."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החלפת ביטולי אמון חתומים עם אנשים שמכירים זה את זה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक-दूसरे को जानने वाले लोगों के साथ साइन किए गए रिवोकेशन साझा करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cseréljen aláírt visszavonásokat egymást ismerő emberekkel."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bertukar pencabutan bertanda tangan dengan orang-orang yang saling mengenal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scambia revoche firmate con persone che si conoscono tra loro."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "互いに知り合いの人たちと署名付きの取り消しを交換します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გაცვალეთ ნდობის ხელმოწერილი გაუქმებები ადამიანებთან, რომლებიც ერთმანეთს იცნობენ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서로 아는 사람들과 서명된 철회를 교환하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bertukar penarikan balik yang ditandatangani dengan orang yang saling mengenali."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utveksle signerte tilbakekallinger med personer som kjenner hverandre."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wissel ondertekende intrekkingen uit met mensen die elkaar kennen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymieniaj podpisane cofnięcia zaufania z osobami, które znają się nawzajem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Troque revogações assinadas com pessoas que se conhecem."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fă schimb de revocări semnate cu persoane care se cunosc între ele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обменивайтесь подписанными кодами отзыва с людьми, которые знают друг друга."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utbyt signerade återkallelser med personer som känner varandra."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แลกเปลี่ยนการเพิกถอนที่ลงนามแล้วกับคนที่รู้จักกัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birbirini tanıyan kişilerle imzalı güven iptallerini paylaşın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обмінюйтеся підписаними відкликаннями з людьми, які знають одне одного."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trao đổi bản thu hồi có chữ ký với những người quen biết nhau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与彼此认识的人交换已签名的撤销。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "與彼此認識的人交換已簽署的撤銷資料。"
+          }
+        }
+      }
+    },
+    "Contacts, history and settings. Signing keys are not included." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جهات الاتصال والسجل والإعدادات. مفاتيح التوقيع غير مضمّنة."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakty, historie a nastavení. Podpisové klíče nejsou zahrnuty."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakter, historik og indstillinger. Signeringsnøgler er ikke inkluderet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakte, Verlauf und Einstellungen. Signaturschlüssel sind nicht enthalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επαφές, ιστορικό και ρυθμίσεις. Τα κλειδιά υπογραφής δεν περιλαμβάνονται."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacts, history and settings. Signing keys are not included."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contactos, historial y configuración. Las claves de firma no se incluyen."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhteystiedot, historia ja asetukset. Allekirjoitusavaimet eivät sisälly."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacts, historique et réglages. Les clés de signature ne sont pas incluses."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אנשי קשר, היסטוריה והגדרות. מפתחות החתימה אינם כלולים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "संपर्क, इतिहास और सेटिंग। साइन करने वाली कुंजियाँ शामिल नहीं हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Névjegyek, előzmények és beállítások. Az aláírókulcsokat nem tartalmazza."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontak, riwayat, dan pengaturan. Kunci penanda tangan tidak disertakan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contatti, cronologia e impostazioni. Le chiavi di firma non sono incluse."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連絡先、履歴、設定。署名鍵は含まれません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კონტაქტები, ისტორია და პარამეტრები. ხელმოწერის გასაღებები არ შედის."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연락처, 기록, 설정이 포함돼요. 서명 키는 포함되지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kenalan, sejarah dan tetapan. Kunci tandatangan tidak disertakan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakter, historikk og innstillinger. Signeringsnøkler er ikke inkludert."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacten, geschiedenis en instellingen. Ondertekeningssleutels zijn niet inbegrepen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakty, historia i ustawienia. Klucze podpisu nie są dołączone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contatos, histórico e ajustes. As chaves de assinatura não são incluídas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacte, istoric și setări. Cheile de semnare nu sunt incluse."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакты, история и настройки. Ключи подписи не входят."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakter, historik och inställningar. Signeringsnycklar ingår inte."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ผู้ติดต่อ ประวัติ และการตั้งค่า ไม่รวมคีย์ลงนาม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişiler, geçmiş ve ayarlar. İmza anahtarları dahil değildir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакти, історія та налаштування. Ключі підпису не входять."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Người liên hệ, lịch sử và cài đặt. Không bao gồm khóa ký."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "联系人、历史记录和设置。不包含签名密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聯絡人、歷史記錄和設定。不包含簽署金鑰。"
+          }
+        }
+      }
+    },
+    "Printed emergency copy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخة الطوارئ المطبوعة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytištěná nouzová kopie"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udskrevet nødkopi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gedruckte Notfallkopie"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εκτυπωμένο αντίγραφο έκτακτης ανάγκης"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Printed emergency copy"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia de emergencia impresa"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tulostettu hätäkopio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie d’urgence imprimée"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עותק חירום מודפס"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रिंट की गई इमरजेंसी कॉपी"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyomtatott vészhelyzeti példány"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salinan darurat cetak"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia di emergenza stampata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "印刷した緊急用コピー"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაბეჭდილი საგანგებო ასლი"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인쇄한 비상용 사본"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salinan kecemasan bercetak"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utskrevet nødkopi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afgedrukte noodkopie"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wydrukowana kopia awaryjna"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cópia de emergência impressa"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copie de urgență tipărită"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напечатанная аварийная копия"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utskriven nödkopia"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สำเนาฉุกเฉินที่พิมพ์ไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basılı acil durum kopyası"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надрукована аварійна копія"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản sao khẩn cấp đã in"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打印的紧急副本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "列印的緊急副本"
+          }
+        }
+      }
+    },
+    "Check a printed copy or report a lost phone. Scanning does not revoke a device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التحقق من نسخة مطبوعة أو الإبلاغ عن هاتف مفقود. لا يؤدي المسح إلى إلغاء الثقة بجهاز."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolujte vytištěnou kopii nebo nahlaste ztracený telefon. Naskenováním se zařízení neodvolá."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollér en udskrevet kopi, eller rapportér en mistet telefon. Scanning tilbagekalder ikke en enhed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfen Sie eine gedruckte Kopie oder melden Sie ein verlorenes Telefon. Das Scannen widerruft kein Gerät."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ελέγξτε ένα εκτυπωμένο αντίγραφο ή αναφέρετε ένα χαμένο τηλέφωνο. Η σάρωση δεν ανακαλεί συσκευή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check a printed copy or report a lost phone. Scanning does not revoke a device."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa una copia impresa o informa la pérdida de un teléfono. Escanear no revoca ningún dispositivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista tulostettu kopio tai ilmoita kadonneesta puhelimesta. Skannaaminen ei mitätöi laitetta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez une copie imprimée ou signalez un téléphone perdu. Le scan ne révoque aucun appareil."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקת עותק מודפס או דיווח על טלפון שאבד. הסריקה אינה מבטלת את האמון במכשיר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रिंट की गई कॉपी जाँचें या खोए हुए फ़ोन की सूचना दें। स्कैन करने से किसी डिवाइस का भरोसा रद्द नहीं होता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellenőrizzen egy nyomtatott példányt, vagy jelentsen be egy elveszett telefont. A beolvasás nem von vissza eszközt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa salinan cetak atau laporkan ponsel yang hilang. Memindai tidak mencabut perangkat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla una copia stampata o segnala un telefono smarrito. La scansione non revoca un dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "印刷したコピーを確認するか、紛失した端末を報告します。スキャンしても端末は取り消されません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "შეამოწმეთ დაბეჭდილი ასლი ან შეატყობინეთ დაკარგული ტელეფონის შესახებ. სკანირება მოწყობილობას ნდობას არ უქმებს."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인쇄한 사본을 확인하거나 분실한 휴대전화를 신고하세요. 스캔해도 기기의 신뢰는 철회되지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semak salinan bercetak atau laporkan telefon yang hilang. Pengimbasan tidak menarik balik kepercayaan terhadap peranti."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller en utskrevet kopi, eller rapporter en mistet telefon. Skanning tilbakekaller ikke en enhet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer een afgedrukte kopie of meld een verloren telefoon. Scannen trekt geen apparaat in."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź wydrukowaną kopię lub zgłoś utracony telefon. Skanowanie nie cofa zaufania do urządzenia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira uma cópia impressa ou informe a perda de um celular. Escanear não revoga um dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică o copie tipărită sau raportează un telefon pierdut. Scanarea nu revocă un dispozitiv."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте напечатанную копию или сообщите о потерянном телефоне. Сканирование не отзывает доверие к устройству."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollera en utskriven kopia eller rapportera en förlorad telefon. Skanningen återkallar ingen enhet."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตรวจสอบสำเนาที่พิมพ์ไว้หรือแจ้งโทรศัพท์หาย การสแกนไม่ได้เพิกถอนอุปกรณ์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basılı bir kopyayı kontrol edin veya kayıp bir telefonu bildirin. Taramak bir cihazın güvenini geri almaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірте надруковану копію або повідомте про втрачений телефон. Сканування не відкликає пристрій."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra bản sao đã in hoặc báo mất điện thoại. Việc quét không thu hồi thiết bị."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查打印的副本或报告丢失的手机。扫描不会撤销设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查列印的副本或回報遺失的手機。掃描並不會撤銷裝置。"
+          }
+        }
+      }
+    },
+    "Manage devices and recovery" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إدارة الأجهزة والاستعادة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Správa zařízení a obnovení"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Administrér enheder og gendannelse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräte und Wiederherstellung verwalten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διαχείριση συσκευών και ανάκτησης"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage devices and recovery"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Administrar dispositivos y recuperación"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallitse laitteita ja palautusta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer les appareils et la récupération"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניהול מכשירים ושחזור"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस और रिकवरी प्रबंधित करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eszközök és helyreállítás kezelése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelola perangkat dan pemulihan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestisci dispositivi e recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端末と復旧を管理"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "მოწყობილობების მართვა და აღდგენა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 관리 및 복구"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urus peranti dan pemulihan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Administrer enheter og gjenoppretting"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apparaten en herstel beheren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zarządzaj urządzeniami i odzyskiwaniem"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerenciar dispositivos e recuperação"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionează dispozitivele și recuperarea"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройства и восстановление"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hantera enheter och återställning"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จัดการอุปกรณ์และการกู้คืน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihazları ve kurtarmayı yönet"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Керування пристроями та відновлення"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quản lý thiết bị và khôi phục"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理设备和恢复"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理裝置和復原"
+          }
+        }
+      }
+    },
+    "Link my devices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ربط أجهزتي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Propojit svá zařízení"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilknyt mine enheder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Geräte verknüpfen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σύνδεση των συσκευών μου"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link my devices"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vincular mis dispositivos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkitä omat laitteet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lier mes appareils"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קישור המכשירים שלי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरे डिवाइस लिंक करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saját eszközeim összekapcsolása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tautkan perangkat saya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega i miei dispositivi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自分の端末を連携"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჩემი მოწყობილობების მიბმა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내 기기 연동"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pautkan peranti saya"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knytt sammen enhetene mine"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mijn apparaten linken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Powiąż moje urządzenia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vincular meus dispositivos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leagă dispozitivele mele"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связать мои устройства"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Länka mina enheter"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เชื่อมโยงอุปกรณ์ของฉัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihazlarımı bağla"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прив’язати мої пристрої"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liên kết thiết bị của tôi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关联我的设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連結我的裝置"
+          }
+        }
+      }
+    },
+    "Select the .pact revocation file you saved separately for the old phone. If you printed an emergency copy instead, close this screen, tap “Scan emergency copy” under “Manage devices and recovery”, save the Pact file and select it here. If you have neither, ask each contact to block that phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب اختيار ملف إلغاء الثقة ⁦.pact⁩ الذي حفظته على حدة للهاتف القديم. وإذا كانت لديك نسخة طوارئ مطبوعة بدلًا من ذلك، فيجب إغلاق هذه الشاشة، والضغط على «مسح نسخة الطوارئ» ضمن «إدارة الأجهزة والاستعادة»، وحفظ ملف Pact، ثم اختياره هنا. وإذا لم يكن لديك أي منهما، فيجب الطلب من كل جهة اتصال حظر ذلك الهاتف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyberte odvolávací soubor .pact uložený zvlášť pro starý telefon. Pokud místo něj máte vytištěnou nouzovou kopii, zavřete tuto obrazovku, v sekci „Správa zařízení a obnovení“ klepněte na „Naskenovat nouzovou kopii“, uložte soubor Pact a vyberte ho zde. Pokud nemáte ani jedno, požádejte každý kontakt, aby starý telefon zablokoval."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg den .pact-tilbagekaldelsesfil, du har gemt særskilt til den gamle telefon. Har du i stedet udskrevet en nødkopi, så luk denne skærm, tryk på “Scan nødkopi” under “Administrér enheder og gendannelse”, gem Pact-filen, og vælg den her. Har du ingen af delene, så bed hver kontakt om at blokere den telefon."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wählen Sie die .pact-Widerrufsdatei, die Sie separat für das alte Telefon gespeichert haben. Wenn Sie stattdessen eine Notfallkopie ausgedruckt haben, schließen Sie diese Ansicht, tippen Sie unter „Geräte und Wiederherstellung verwalten“ auf „Notfallkopie scannen“, speichern Sie die Pact-Datei und wählen Sie sie hier aus. Wenn Sie keines von beiden haben, bitten Sie jeden Kontakt, das alte Telefon zu blockieren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιλέξτε το αρχείο ανάκλησης .pact που αποθηκεύσατε χωριστά για το παλιό τηλέφωνο. Αν αντί γι’ αυτό έχετε εκτυπώσει αντίγραφο έκτακτης ανάγκης, κλείστε αυτή την οθόνη, πατήστε «Σάρωση αντιγράφου έκτακτης ανάγκης» στη «Διαχείριση συσκευών και ανάκτησης», αποθηκεύστε το αρχείο Pact και επιλέξτε το εδώ. Αν δεν έχετε κανένα από τα δύο, ζητήστε από κάθε επαφή να αποκλείσει εκείνο το τηλέφωνο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select the .pact revocation file you saved separately for the old phone. If you printed an emergency copy instead, close this screen, tap “Scan emergency copy” under “Manage devices and recovery”, save the Pact file and select it here. If you have neither, ask each contact to block that phone."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona el archivo de revocación .pact que guardaste por separado para el teléfono anterior. Si en su lugar imprimiste una copia de emergencia, cierra esta pantalla, toca “Escanear la copia de emergencia” en “Administrar dispositivos y recuperación”, guarda el archivo de Pact y selecciónalo aquí. Si no tienes ninguno de los dos, pide a cada contacto que bloquee ese teléfono."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse .pact-mitätöintitiedosto, jonka tallensit erikseen vanhalle puhelimelle. Jos tulostit sen sijaan hätäkopion, sulje tämä näkymä, napauta ”Skannaa hätäkopio” kohdassa ”Hallitse laitteita ja palautusta”, tallenna Pact-tiedosto ja valitse se tässä. Jos sinulla ei ole kumpaakaan, pyydä jokaista yhteyshenkilöä estämään kyseinen puhelin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez le fichier de révocation .pact que vous avez enregistré séparément pour l’ancien téléphone. Si vous avez plutôt imprimé une copie d’urgence, fermez cet écran, touchez « Scanner la copie d’urgence » sous « Gérer les appareils et la récupération », enregistrez le fichier Pact et sélectionnez-le ici. Si vous n’avez ni l’un ni l’autre, demandez à chaque contact de bloquer ce téléphone."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבחור את הקובץ של ביטול האמון בפורמט ‎.pact ששמרת בנפרד עבור הטלפון הישן. אם במקום זאת הדפסת עותק חירום, יש לסגור את המסך הזה, להקיש על ״סריקת עותק חירום״ תחת ״ניהול מכשירים ושחזור״, לשמור את קובץ Pact ולבחור אותו כאן. אם אין לך אף אחד מהם, יש לבקש מכל איש קשר לחסום את אותו טלפון."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पुराने फ़ोन के लिए अलग से सेव की गई .pact रिवोकेशन फ़ाइल चुनें। अगर आपने इसके बजाय इमरजेंसी कॉपी प्रिंट की थी, तो यह स्क्रीन बंद करें, “डिवाइस और रिकवरी प्रबंधित करें” के नीचे “इमरजेंसी कॉपी स्कैन करें” पर टैप करें, Pact फ़ाइल सेव करें और उसे यहाँ चुनें। अगर आपके पास दोनों में से कुछ नहीं है, तो हर संपर्क से उस फ़ोन को ब्लॉक करने के लिए कहें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Válassza ki a régi telefonhoz külön mentett .pact visszavonási fájlt. Ha helyette vészhelyzeti példányt nyomtatott, zárja be ezt a képernyőt, az „Eszközök és helyreállítás kezelése” részben koppintson a „Vészhelyzeti példány beolvasása” gombra, mentse a Pact-fájlt, és válassza ki itt. Ha egyik sincs meg, kérje meg a névjegyeket, hogy tiltsák le azt a telefont."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih file pencabutan .pact yang Anda simpan terpisah untuk ponsel lama. Jika sebagai gantinya Anda mencetak salinan darurat, tutup layar ini, ketuk “Pindai salinan darurat” di bawah “Kelola perangkat dan pemulihan”, simpan file Pact, lalu pilih file itu di sini. Jika keduanya tidak Anda miliki, minta tiap kontak memblokir ponsel tersebut."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona il file di revoca .pact che hai salvato separatamente per il vecchio telefono. Se invece hai stampato una copia di emergenza, chiudi questa schermata, tocca “Scansiona copia di emergenza” in “Gestisci dispositivi e recupero”, salva il file Pact e selezionalo qui. Se non hai né l’uno né l’altra, chiedi a ogni contatto di bloccare quel telefono."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "古い端末用に別に保存した.pact取り消しファイルを選択してください。代わりに緊急用コピーを印刷していた場合は、この画面を閉じ、「端末と復旧を管理」の「緊急用コピーをスキャン」をタップして、Pactファイルを保存し、ここで選択してください。どちらもない場合は、各連絡先にその端末のブロックを依頼してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "აირჩიეთ ნდობის გაუქმების .pact ფაილი, რომელიც ძველი ტელეფონისთვის ცალკე შეინახეთ. თუ ამის ნაცვლად საგანგებო ასლი დაბეჭდეთ, დახურეთ ეს ეკრანი, განყოფილებაში „მოწყობილობების მართვა და აღდგენა“ შეეხეთ „საგანგებო ასლის სკანირება“-ს, შეინახეთ Pact-ის ფაილი და აირჩიეთ ის აქ. თუ არცერთი არ გაქვთ, სთხოვეთ თითოეულ კონტაქტს ის ტელეფონი დაბლოკოს."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 휴대전화를 위해 따로 저장해 둔 .pact 철회 파일을 선택하세요. 대신 비상용 사본을 인쇄해 두었다면 이 화면을 닫고 “기기 관리 및 복구”에서 “비상용 사본 스캔”을 탭한 다음 Pact 파일을 저장해 여기에서 선택하세요. 둘 다 없으면 각 연락처에게 그 휴대전화를 차단해 달라고 요청하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih fail penarikan balik .pact yang anda simpan secara berasingan untuk telefon lama. Jika sebaliknya anda telah mencetak salinan kecemasan, tutup skrin ini, ketik “Imbas salinan kecemasan” di bawah “Urus peranti dan pemulihan”, simpan fail Pact itu dan pilihnya di sini. Jika anda tiada kedua-duanya, minta setiap kenalan menyekat telefon itu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg .pact-tilbakekallingsfilen du lagret separat for den gamle telefonen. Hvis du i stedet har skrevet ut en nødkopi, lukk denne skjermen, trykk på «Skann nødkopi» under «Administrer enheter og gjenoppretting», lagre Pact-filen og velg den her. Hvis du ikke har noen av delene, be hver kontakt om å blokkere telefonen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecteer het .pact-intrekkingsbestand dat je apart voor de oude telefoon hebt opgeslagen. Heb je in plaats daarvan een noodkopie afgedrukt, sluit dan dit scherm, tik onder “Apparaten en herstel beheren” op “Noodkopie scannen”, sla het Pact-bestand op en selecteer het hier. Heb je geen van beide, vraag dan elk contact die telefoon te blokkeren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz plik .pact z cofnięciem zaufania zapisany osobno dla starego telefonu. Jeśli zamiast niego masz wydrukowaną kopię awaryjną, zamknij ten ekran, dotknij „Zeskanuj kopię awaryjną” w sekcji „Zarządzaj urządzeniami i odzyskiwaniem”, zapisz plik Pact i wybierz go tutaj. Jeśli nie masz ani jednego, ani drugiego, poproś każdy kontakt o zablokowanie tego telefonu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione o arquivo de revogação .pact que você salvou separadamente para o celular antigo. Se, em vez disso, você imprimiu uma cópia de emergência, feche esta tela, toque em “Escanear cópia de emergência” em “Gerenciar dispositivos e recuperação”, salve o arquivo do Pact e selecione-o aqui. Se não tiver nenhum dos dois, peça a cada contato que bloqueie aquele celular."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selectează fișierul de revocare .pact pe care l-ai salvat separat pentru vechiul telefon. Dacă în schimb ai tipărit o copie de urgență, închide acest ecran, atinge „Scanează copia de urgență” în „Gestionează dispozitivele și recuperarea”, salvează fișierul Pact și selectează-l aici. Dacă nu ai niciuna dintre ele, cere fiecărui contact să blocheze acel telefon."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите отдельно сохранённый файл .pact с кодом отзыва для старого телефона. Если вместо него у вас есть распечатка аварийной копии, закройте этот экран, нажмите «Сканировать аварийную копию» в разделе «Устройства и восстановление», сохраните файл Pact и выберите его здесь. Если нет ни того, ни другого, попросите каждого контакта заблокировать тот телефон."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj .pact-filen för återkallelse som du sparade separat för den gamla telefonen. Om du i stället skrev ut en nödkopia, stäng den här skärmen, tryck på ”Skanna nödkopia” under ”Hantera enheter och återställning”, spara Pact-filen och välj den här. Om du har ingetdera, be varje kontakt att blockera den telefonen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลือกไฟล์เพิกถอน .pact ของโทรศัพท์เครื่องเก่าที่คุณบันทึกแยกไว้ หากคุณพิมพ์สำเนาฉุกเฉินไว้แทน ให้ปิดหน้าจอนี้ แตะ “สแกนสำเนาฉุกเฉิน” ใน “จัดการอุปกรณ์และการกู้คืน” บันทึกไฟล์ Pact แล้วเลือกไฟล์นั้นที่นี่ หากไม่มีทั้งสองอย่าง ให้ขอผู้ติดต่อแต่ละคนบล็อกโทรศัพท์เครื่องนั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski telefon için ayrı olarak kaydettiğiniz .pact güven iptali dosyasını seçin. Bunun yerine acil durum kopyası yazdırdıysanız bu ekranı kapatın, “Cihazları ve kurtarmayı yönet” altında “Acil durum kopyasını tara” düğmesine dokunun, Pact dosyasını kaydedin ve burada seçin. İkisi de yoksa her kişiden o telefonu engellemesini isteyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть файл відкликання .pact, який ви окремо зберегли для старого телефона. Якщо натомість ви роздрукували аварійну копію, закрийте цей екран, натисніть «Сканувати аварійну копію» в розділі «Керування пристроями та відновлення», збережіть файл Pact і виберіть його тут. Якщо немає ні того, ні іншого, попросіть кожен контакт заблокувати той телефон."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn tệp thu hồi .pact bạn đã lưu riêng cho điện thoại cũ. Nếu thay vào đó bạn đã in bản sao khẩn cấp, hãy đóng màn hình này, chạm “Quét bản sao khẩn cấp” trong mục “Quản lý thiết bị và khôi phục”, lưu tệp Pact rồi chọn tệp đó tại đây. Nếu không có cả hai, đề nghị từng liên hệ chặn điện thoại đó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择你为旧手机单独保存的 .pact 撤销文件。如果你打印的是紧急副本，请关闭此界面，在“管理设备和恢复”下点按“扫描紧急副本”，保存 Pact 文件，然后在此处选择它。如果两者都没有，请每位联系人屏蔽该手机。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選取你為舊手機另外儲存的 .pact 撤銷檔案。如果你改為列印了緊急副本，請關閉此畫面，在「管理裝置和復原」下點一下「掃描緊急副本」，儲存 Pact 檔案，再於此處選取。如果兩者都沒有，請每位聯絡人封鎖該手機。"
+          }
+        }
+      }
+    },
+    "If an update removed your contacts, open “Manage devices and recovery”, then “Encrypted archive”, to see their names and old decisions. Pair again with each contact that you did not block." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا أزال تحديث جهات اتصالك، يمكن فتح «إدارة الأجهزة والاستعادة»، ثم «الأرشيف المشفّر»، للاطلاع على أسمائها وقراراتها القديمة. يجب الإقران مرة أخرى مع كل جهة اتصال لم يسبق لك حظرها."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokud aktualizace odstranila vaše kontakty, otevřete „Správa zařízení a obnovení“ a potom „Šifrovaný archiv“, kde uvidíte jejich jména a stará rozhodnutí. S každým kontaktem, který nemáte zablokovaný, se spárujte znovu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Har en opdatering fjernet dine kontakter, så åbn “Administrér enheder og gendannelse” og derefter “Krypteret arkiv” for at se deres navne og gamle beslutninger. Par igen med hver kontakt, du ikke har blokeret."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falls ein Update Ihre Kontakte entfernt hat, öffnen Sie „Geräte und Wiederherstellung verwalten“ und dann „Verschlüsseltes Archiv“, um die Namen und alten Entscheidungen zu sehen. Koppeln Sie sich mit jedem Kontakt, den Sie nicht blockiert haben, neu."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν μια ενημέρωση αφαίρεσε τις επαφές σας, ανοίξτε «Διαχείριση συσκευών και ανάκτησης» και μετά «Κρυπτογραφημένη αρχειοθήκη» για να δείτε τα ονόματά τους και τις παλιές αποφάσεις. Κάντε ξανά σύζευξη με κάθε επαφή που δεν αποκλείσατε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If an update removed your contacts, open “Manage devices and recovery”, then “Encrypted archive”, to see their names and old decisions. Pair again with each contact that you did not block."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si una actualización quitó tus contactos, abre “Administrar dispositivos y recuperación” y después “Archivo de respaldo cifrado” para ver sus nombres y decisiones anteriores. Vuelve a emparejar con cada contacto que no hayas bloqueado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos päivitys poisti yhteyshenkilösi, avaa ”Hallitse laitteita ja palautusta” ja sitten ”Salattu arkisto”, niin näet heidän nimensä ja vanhat päätökset. Muodosta pari uudelleen jokaisen yhteyshenkilön kanssa, jota et estänyt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si une mise à jour a supprimé vos contacts, ouvrez « Gérer les appareils et la récupération », puis « Archive chiffrée », pour voir leurs noms et les anciennes décisions. Refaites l’appairage avec chaque contact que vous n’avez pas bloqué."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אם עדכון הסיר את אנשי הקשר שלך, יש לפתוח את ״ניהול מכשירים ושחזור״ ואז את ״ארכיון מוצפן״ כדי לראות את השמות שלהם ואת ההחלטות הקודמות. יש לבצע שוב צימוד עם כל איש קשר שלא חסמת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर किसी अपडेट ने आपके संपर्क हटा दिए, तो उनके नाम और पुराने फ़ैसले देखने के लिए “डिवाइस और रिकवरी प्रबंधित करें” खोलें, फिर “एन्क्रिप्टेड आर्काइव”। जिन संपर्कों को ब्लॉक नहीं किया था, उनमें से हर एक के साथ फिर पेयर करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha egy frissítés eltávolította a névjegyeit, a nevüket és a régi döntéseket itt találja: „Eszközök és helyreállítás kezelése”, majd „Titkosított archívum”. Párosítson újra minden névjeggyel, akit nem tiltott le."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika suatu pembaruan menghapus kontak Anda, buka “Kelola perangkat dan pemulihan”, lalu “Arsip terenkripsi”, untuk melihat nama dan keputusan lama mereka. Pasangkan lagi dengan tiap kontak yang tidak Anda blokir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se un aggiornamento ha rimosso i tuoi contatti, apri “Gestisci dispositivi e recupero”, poi “Archivio cifrato”, per vedere i nomi e le decisioni precedenti. Rifai l’abbinamento con ogni contatto che non hai bloccato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新で連絡先が削除された場合は、「端末と復旧を管理」の「暗号化アーカイブ」を開くと、その名前と以前の判断を確認できます。ブロックしていない各連絡先と、もう一度ペアリングしてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "თუ განახლებამ თქვენი კონტაქტები წაშალა, გახსენით „მოწყობილობების მართვა და აღდგენა“, შემდეგ „დაშიფრული არქივი“, რომ ნახოთ მათი სახელები და ძველი გადაწყვეტილებები. ხელახლა დაწყვილდით ყველა კონტაქტთან, რომელიც არ დაგიბლოკავთ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "업데이트 후 연락처가 사라졌다면 ‘기기 관리 및 복구’, ‘암호화한 아카이브’를 차례로 열어 이름과 이전 결정을 확인하세요. 차단하지 않은 각 연락처와 다시 페어링하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika kemas kini telah mengalih keluar kenalan anda, buka “Urus peranti dan pemulihan”, kemudian “Arkib yang disulitkan”, untuk melihat nama dan keputusan lama mereka. Bergandingan semula dengan setiap kenalan yang tidak anda sekat."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis en oppdatering fjernet kontaktene dine, åpne «Administrer enheter og gjenoppretting» og deretter «Kryptert arkiv» for å se navnene og de gamle avgjørelsene. Parkoble igjen med hver kontakt du ikke har blokkert."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als een update je contacten heeft verwijderd, open dan “Apparaten en herstel beheren” en daarna “Versleuteld archief” om hun namen en oude beslissingen te zien. Koppel opnieuw met elk contact dat je niet hebt geblokkeerd."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli aktualizacja usunęła Twoje kontakty, otwórz „Zarządzaj urządzeniami i odzyskiwaniem”, a potem „Zaszyfrowane archiwum”, aby zobaczyć ich nazwy i dawne decyzje. Sparuj się ponownie z każdym kontaktem, który nie jest przez Ciebie zablokowany."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se uma atualização removeu seus contatos, abra “Gerenciar dispositivos e recuperação” e depois “Backup criptografado” para ver os nomes deles e as decisões antigas. Emparelhe de novo com cada contato que você não bloqueou."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dacă o actualizare ți-a eliminat contactele, deschide „Gestionează dispozitivele și recuperarea”, apoi „Arhiva criptată”, pentru a vedea numele lor și deciziile vechi. Fă din nou asocierea cu fiecare contact pe care nu l-ai blocat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если после обновления контакты исчезли, откройте «Устройства и восстановление», затем «Зашифрованный архив»: там сохранились их имена и прежние решения. Снова выполните сопряжение с каждым контактом, которого вы не блокировали."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om en uppdatering tog bort dina kontakter, öppna ”Hantera enheter och återställning” och sedan ”Krypterat arkiv” för att se deras namn och tidigare beslut. Parkoppla på nytt med varje kontakt som du inte har blockerat."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากการอัปเดตนำผู้ติดต่อของคุณออก ให้เปิด “จัดการอุปกรณ์และการกู้คืน” แล้วเปิด “ไฟล์เก็บถาวรที่เข้ารหัส” เพื่อดูชื่อและการตัดสินใจเก่า จับคู่อีกครั้งกับผู้ติดต่อแต่ละคนที่คุณไม่ได้บล็อก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir güncelleme kişilerinizi kaldırdıysa adlarını ve eski kararları görmek için önce “Cihazları ve kurtarmayı yönet”, ardından “Şifreli arşiv” bölümünü açın. Engellemediğiniz her kişiyle yeniden eşleşin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо після оновлення зникли контакти, відкрийте «Керування пристроями та відновлення», а потім «Зашифрований архів», щоб побачити їхні імена та давні рішення. Створіть пару ще раз із кожним контактом, якого ви не заблокували."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu một bản cập nhật đã xóa liên hệ của bạn, hãy mở “Quản lý thiết bị và khôi phục”, rồi “Bản lưu trữ mã hóa” để xem tên và các quyết định cũ của họ. Ghép đôi lại với từng liên hệ mà bạn chưa chặn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果某次更新移除了你的联系人，请打开“管理设备和恢复”，然后打开“加密归档”，查看其中的名称和旧决定。请与每位你没有屏蔽的联系人重新配对。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果某次更新移除了你的聯絡人，請開啟「管理裝置和復原」，再開啟「加密封存檔」，查看他們的名稱和先前的決定。請與每位未被你封鎖的聯絡人重新配對。"
           }
         }
       }
