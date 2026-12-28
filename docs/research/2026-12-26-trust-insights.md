@@ -103,7 +103,7 @@ The trial is in the iOS Debug build with the trial XCFramework, at point 1 of se
 
 | Question | State |
 | --- | --- |
-| Can the team add the capability? | Open. The capability needs the Apple Developer Program (Xcode 27.3). The owner must build for a provisioned iPhone with the team of the project. |
+| Can the team add the capability? | Yes. On 28 December 2026 Xcode added it to `dev.po4yka.pact`, and the signed trial build started on an iPhone 17 Pro Max with iOS 27.2.1. The authorization status was `notDetermined`, so no evaluation ran. |
 | What state do real devices give in the regions of the users? | Open. Needs physical devices. |
 | How long does an evaluation take, and does approval work as before? | Latency: open, needs a device. In the code, the evaluation is a separate task that no decision waits for, and each failure gives no advice. |
 | Which environment answers a TestFlight build? | Open. The trial code is in Debug builds only, and a usual TestFlight build is a Release build. |
