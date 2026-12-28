@@ -70,7 +70,7 @@
                 if snapshot.hasIdentity {
                     Text(
                         requestsText(
-                            "If an update removed your contacts, open “Manage devices and recovery”, then “Encrypted archive”, to see their names and old decisions. Pair again with each contact that you did not block."
+                            "If an update removed your contacts, open “Manage devices and recovery”, then “Recovered data”, to see their names and old decisions. Pair again with each contact that you did not block."
                         )
                     )
                 }

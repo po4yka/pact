@@ -22,7 +22,7 @@ extension SavedPairingUITests {
         for (row, title) in [
             ("manage.trust", "Trust history and permissions"), ("manage.keys", "Receive keys"),
             ("manage.introduction", "Introduce a linked phone"),
-            ("manage.notifications", "Notifications"),
+            ("manage.notifications", "Notifications"), ("manage.recovered", "Recovered data"),
         ] {
             tap(app, row)
             let bar = app.navigationBars[title]
@@ -41,7 +41,7 @@ extension SavedPairingUITests {
         }
         for (row, title) in [
             ("manage.devices", "Link my devices"), ("manage.circle", "Trust circle"),
-            ("manage.archive", "Encrypted archive"),
+            ("manage.archive", "Create encrypted archive"),
         ] {
             tap(app, row)
             let bar = app.navigationBars[title]

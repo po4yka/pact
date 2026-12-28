@@ -81,7 +81,7 @@ Check the pairing method in the contact list. On iPhone, the trust status and th
 
 A blocked device leaves the contact list and moves to **Blocked devices** in **Contacts**. Select **Blocked devices** to open the list. On Android, **Copy** is there too. There is no direct unblock action. If you blocked a device by mistake, select **Remove from this phone** there. Do the same with your phone on the other device. Then [pair again in person](#pair-two-phones-in-person).
 
-To delete a contact that you did not block, open its details and select **Remove from this phone**. Removal deletes the device with its requests, history and local name on this phone. It ends open requests. The other person gets no message. **Encrypted archive** and exported files can still contain the old records. Each phone keeps up to 64 devices, and blocked devices count until you remove them.
+To delete a contact that you did not block, open its details and select **Remove from this phone**. Removal deletes the device with its requests, history and local name on this phone. It ends open requests. The other person gets no message. **Recovered data** and exported files can still contain the old records. Each phone keeps up to 64 devices, and blocked devices count until you remove them.
 
 Pact does not remove a device with a signed revocation, because the record keeps that device out. It also keeps a device that is part of a [link between two phones](#link-your-phones), and a device that you blocked before an update replaced your contacts. The other phone follows the same rules. If it cannot remove your phone, you cannot pair again.
 
@@ -155,7 +155,7 @@ After pairing, keep three items in separate safe places away from your phone. Us
 | Item | How to make it | Why to keep it separate |
 | --- | --- | --- |
 | Signed revocation for this phone | Select **Create a revocation for this device** on iPhone or **Prepare a revocation code** on Android. Sign and save the `.pact` file. | Anyone with this file can cause contacts to revoke this phone. The archive does not contain the file. |
-| Encrypted archive | Open **Manage devices and recovery**. On iPhone, open **Encrypted archive** and create an archive. On Android, select **Create encrypted archive**. Save the `.pactarchive` file. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
+| Encrypted archive | Open **Manage devices and recovery** and select **Create encrypted archive**. Save the `.pactarchive` file. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
 | Recovery key | Write down all 64 characters before you close the export screen. You can use another app to store the key. If Pact locks before you store it, create a new archive. | Anyone with both the key and the archive can read the data. |
 
 ### Keep and check a paper copy
@@ -168,7 +168,7 @@ After pairing, keep three items in separate safe places away from your phone. Us
 ### Replace a lost phone
 
 1. Tell your contacts about the loss through a known channel. If you cannot supply the signed revocation, ask them to block the old phone locally. In **Contacts**, check the name and identifier of the lost phone. Open **Contact details and history** and select **Block this device**. Confirm only for that phone.
-2. On a fresh installation, open the saved contacts **before you pair**. Open **Manage devices and recovery**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Restore archive** on Android. Select the file, enter the key and confirm. On iPhone Duo, keep the same display open while you enter the key. Changing displays can clear the field. Pact creates a new identity. Reopen **Contacts** and authenticate. Open **Manage devices and recovery** and select **Encrypted archive** on iPhone or **Recovered data** on Android to see the historical records and the replacement steps.
+2. On a fresh installation, open the saved contacts **before you pair**. Open **Manage devices and recovery**. Select **Restore archive**. On iPhone, select **Open encrypted archive**. Select the file, enter the key and confirm. On iPhone Duo, keep the same display open while you enter the key. Changing displays can clear the field. Pact creates a new identity. An iPhone then shows the recovered data. On Android, reopen **Contacts** and authenticate. Later, open **Manage devices and recovery** and select **Recovered data** to see the historical records and the replacement steps.
 3. If the archive contains the old device card, compare the old and new device identifiers under **Replace a lost phone**. Select **Check the old revocation file** and open the separate `.pact` file. Share the verified file with the old phone's contacts. Each contact must receive, verify and apply it. Older archives without a device card cannot guide this check.
 4. Pair again in person. If you have no usable archive, you can still pair the new phone in person. The list of contacts to pair again cannot tell you who blocked the old phone.
 

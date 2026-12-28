@@ -173,7 +173,7 @@ In **Requests**, select a saved contact. Use the [24-hour option](../../docs/USE
 
 In **Contacts**, open **Manage devices and recovery**. Select **Introduce a linked phone** to [introduce one contact](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone). Select **Link my devices** to [change a receive key](../../docs/USER-GUIDE.md#change-a-receive-key) for one contact. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
 
-After a restore, open **Contacts** → **Manage devices and recovery** → **Encrypted archive**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
+After a restore, open **Contacts** → **Manage devices and recovery** → **Recovered data**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
 
 Open **Manage devices and recovery** → **Receive keys** to change the receive key for all contacts. Finish outstanding requests first. A planned change cannot start until each incoming key challenge has its proof. Select **Change key for all contacts**, then select each waiting phone. Exchange an offer, challenge and proof. Send the proof even if the contact leaves the waiting list. New contacts also need the current key. The previous generation can remain available for less than 24 hours on the same boot. **Stop previous keys now** stops old traffic immediately and requires a new exchange with each contact.
 
@@ -188,9 +188,9 @@ Open **Manage devices and recovery** → **Trust history and permissions**. On t
 
 On each receiving phone, accept the signed link (version 2) first. Use **Open a trust update** for subsequent files. Check the IDs, version and proposed change before you apply it. Ask for any missing version. Filling a gap can activate later updates already on the phone. Stop if Pact reports a conflict or possible rollback. Local history cannot establish that all changes have arrived.
 
-After pairing, open **Manage devices and recovery** → **Encrypted archive** and confirm export. Write down the key before you close the screen. Save the `.pactarchive` file separately. Anyone with both items can read the archived history. The file does not contain the key.
+After pairing, open **Manage devices and recovery** → **Create encrypted archive** and confirm export. Write down the key before you close the screen. Save the `.pactarchive` file separately. Anyone with both items can read the archived history. The file does not contain the key.
 
-On a new installation, open **Manage devices and recovery** → **Encrypted archive** before pairing. Select the file, enter its key and confirm restore. Pact creates a new identity. Reopen the directory and open the same screen to see the restored records and any replacement steps. The restored contact descriptions and history are read-only and unverified. You can delete them or apply the old haptics setting until restart. Pair each contact again to exchange requests.
+On a new installation, open **Manage devices and recovery** → **Restore archive** before pairing. Select the file, enter its key and confirm restore. Pact creates a new identity. The screen then shows the recovered records and any replacement steps. To see them later, open **Recovered data**. The restored contact descriptions and history are read-only and unverified. You can delete them or apply the old haptics setting until restart. Pair each contact again to exchange requests.
 
 ### Paper emergency copy in the trial
 
