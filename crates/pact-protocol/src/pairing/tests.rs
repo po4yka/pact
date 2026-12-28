@@ -76,7 +76,7 @@ struct Device {
 }
 
 fn bundle(seed: u8) -> DeviceKeyBundle {
-    DeviceKeyBundle {
+    let mut bundle = DeviceKeyBundle {
         device: DeviceId::from_bytes([seed; 32]),
         epoch: DeviceEpoch::new(1),
         management: Keys(seed).public(),
@@ -85,7 +85,9 @@ fn bundle(seed: u8) -> DeviceKeyBundle {
         encryption: vec![seed; DeviceKeyBundle::ENCRYPTION_KEY_LEN],
         confirmation: None,
         policy: PolicyVersion::new(1),
-    }
+    };
+    bundle.device = bundle.derived_device(DOMAIN).unwrap().unwrap();
+    bundle
 }
 
 fn offer(seed: u8, bundle: &DeviceKeyBundle) -> Offer {
@@ -112,7 +114,10 @@ fn entry(bundle: &DeviceKeyBundle) -> DeviceEntry {
     }
 }
 
-fn state(devices: Vec<DeviceEntry>) -> TrustState {
+/// A state with the devices in the order of their device IDs, which come from
+/// the keys.
+fn state(mut devices: Vec<DeviceEntry>) -> TrustState {
+    devices.sort_by_key(|entry| *entry.device.as_bytes());
     TrustState {
         version: TrustStateVersion::new(1).unwrap(),
         policy: POLICY.hash(DOMAIN).unwrap(),

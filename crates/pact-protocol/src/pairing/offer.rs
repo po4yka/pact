@@ -168,9 +168,12 @@ impl Party {
     ///
     /// # Errors
     ///
-    /// [`ErrorCategory::InvalidEvidence`] if the bundle does not have the hash
-    /// in the offer, if the state does not contain the policy hash, or if the
-    /// state does not list the device with its bundle and a permission.
+    /// - [`ErrorCategory::InvalidEvidence`] if the bundle does not have the
+    ///   hash in the offer, if the state does not contain the policy hash, or
+    ///   if the state does not list the device with its bundle and a
+    ///   permission.
+    /// - [`ErrorCategory::MalformedInput`] if the device ID of the bundle is
+    ///   not the one that its keys give in `domain` (`key-bundle.md`).
     pub fn new(
         domain: Domain,
         offer: Offer,

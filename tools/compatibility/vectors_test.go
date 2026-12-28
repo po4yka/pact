@@ -297,9 +297,10 @@ func itemVectors(t *testing.T) []vector {
 	keys := deviceKeys{newDeviceSigner(t, 1, 2), newDeviceSigner(t, 3, 4)}
 	management := compositeBundle(t, keys.management, 1)
 	approval := compositeBundle(t, keys.approval, 2)
+	encryption := array(cborUint(2), cborUint(1), bstr(fill(5, 1216)))
+	device := bstr(digest512(array(tstr("Pact/DeviceId/1"), management, approval, encryption, null))[:32])
 	core := array(
-		cborUint(1), id(0x33), cborUint(7), management, approval,
-		array(cborUint(2), cborUint(1), bstr(fill(5, 1216))),
+		cborUint(1), device, cborUint(7), management, approval, encryption,
 		null, array(cborUint(1), cborUint(2)), cborUint(1))
 	bundle := array(tstr("Pact/DeviceKeyBundle/1"), core)
 	bundleHash := bstr(digest512(bundle))
@@ -314,15 +315,15 @@ func itemVectors(t *testing.T) []vector {
 		return array(tstr("Pact/TrustState/1"), array(
 			cborUint(version), bstr(digest512(identityPolicy)), id(0),
 			array(
-				array(id(0x33), bundleHash, cborUint(1), cborUint(1)),
-				array(id(0x34), hash(0x35), cborUint(0), cborUint(approvalRight)))))
+				array(id(0x34), hash(0x35), cborUint(0), cborUint(approvalRight)),
+				array(device, bundleHash, cborUint(1), cborUint(1)))))
 	}
 	before := bstr(digest512(state(2, 1)))
 	event := array(tstr("Pact/TrustEvent/1"), array(array(
 		cborUint(3), cborUint(0), before, cborUint(3), id(0x36), hash(0x35),
 		array(cborUint(0), cborUint(0)), bstr(digest512(identityPolicy))), null))
 	endorse := func(head, event []byte) []byte {
-		return signedObject(4, 1, bstr(digest512(managementHash)), id(0x33), id(0), id(0),
+		return signedObject(4, 1, bstr(digest512(managementHash)), device, id(0), id(0),
 			head, array(cborUint(1), bstr(digest512(event))))
 	}
 	selfRevocation := array(tstr("Pact/SelfRevocation/1"), array(bundleHash))
@@ -336,10 +337,10 @@ func itemVectors(t *testing.T) []vector {
 	transcriptHash := bstr(digest512(transcript))
 	initialState := array(tstr("Pact/TrustState/1"), array(
 		cborUint(1), bstr(digest512(identityPolicy)), id(0),
-		array(array(id(0x33), bundleHash, cborUint(1), cborUint(1)))))
+		array(array(device, bundleHash, cborUint(1), cborUint(1)))))
 	initial := array(cborUint(1), bstr(digest512(initialState)))
 	pairing := func(kind, usage uint64, signer, body []byte) []byte {
-		return signedObject(kind, usage, signer, id(0x33), id(0x27), id(0x66), initial, messagePayload(body))
+		return signedObject(kind, usage, signer, device, id(0x27), id(0x66), initial, messagePayload(body))
 	}
 	items := []vector{
 		{"device key bundle", "", bundle},
@@ -367,12 +368,12 @@ func itemVectors(t *testing.T) []vector {
 			array(id(0x21), transcriptHash, bundleHash, hash(0x25), cborUint(1), id(0x2b)))},
 	}
 	return append(items, admissionVectors(admissionInput{
-		core, bundleHash, bstr(digest512(managementHash)), bstr(digest512(approvalHash)), bstr(digest512(identityPolicy)),
+		core, device, bundleHash, bstr(digest512(managementHash)), bstr(digest512(approvalHash)), bstr(digest512(identityPolicy)),
 	})...)
 }
 
 type admissionInput struct {
-	core, bundleHash, managementHash, approvalHash, policyHash []byte
+	core, device, bundleHash, managementHash, approvalHash, policyHash []byte
 }
 
 func admissionVectors(in admissionInput) []vector {
@@ -391,8 +392,8 @@ func admissionVectors(in admissionInput) []vector {
 		return signedObject(kind, usage, signer, device, id(0x26), id(0), head, messagePayload(body))
 	}
 	challenge := message(13, 1, hash(0x37), id(0x34), array(bstr(transcript), id(0x42)))
-	possession := message(14, 3, in.approvalHash, id(0x33), array(id(0x41), transcriptHash, in.bundleHash))
-	acknowledgment := message(12, 1, in.managementHash, id(0x33),
+	possession := message(14, 3, in.approvalHash, in.device, array(id(0x41), transcriptHash, in.bundleHash))
+	acknowledgment := message(12, 1, in.managementHash, in.device,
 		array(id(0x41), transcriptHash, hash(0x35), in.bundleHash, cborUint(2), id(0x42)))
 	payload := func(message []byte) []byte {
 		return bstr(numbered0(bstr(message), bstr(fill(0x61, 64)), bstr(fill(0x62, 4627))))
@@ -412,7 +413,7 @@ func admissionVectors(in admissionInput) []vector {
 		{"admission evidence", "", evidence},
 		{"admission event", "", event},
 		{"admission endorsement", "", endorsement},
-		{"trust state after admission", "", state(2, array(id(0x33), in.bundleHash, cborUint(0), cborUint(1)), admitting)},
+		{"trust state after admission", "", state(2, admitting, array(in.device, in.bundleHash, cborUint(0), cborUint(1)))},
 	}
 }
 

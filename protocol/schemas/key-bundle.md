@@ -2,7 +2,7 @@
 
 # Key bundle: candidate registry
 
-This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives an encoding to the logical structure of [CRYPTOGRAPHY.md §6](../../docs/CRYPTOGRAPHY.md#6-key-bundle). No release crate implements it. The trial uses a [different content](#difference-from-the-trial) under a separate label.
+This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives an encoding to the logical structure of [CRYPTOGRAPHY.md §6](../../docs/CRYPTOGRAPHY.md#6-key-bundle). The crate `pact-trust` implements the encoding and the checks, and no release build makes a bundle yet. The trial uses a [different content](#difference-from-the-trial) under a separate label.
 
 Use the [encoding rules of the signed object](signed-object.md#encoding-rules). Each array has exactly the given elements in this order. `C(x)` is the deterministic encoding of `x`.
 
@@ -13,7 +13,7 @@ An array of 9 elements.
 | Index | Field | Type | Rule |
 | ---: | --- | --- | --- |
 | 0 | `bundle_format_version` | unsigned integer | Exactly 1 |
-| 1 | `device_id` | 32 bytes | `DeviceId`, from the system CSPRNG at setup |
+| 1 | `device_id` | 32 bytes | `DeviceId`, the hash of the public keys in fields 3 to 6. Section [Device ID](#device-id) gives the rule |
 | 2 | `device_epoch` | unsigned integer | `DeviceEpoch`, at least 1 |
 | 3 | `device_signing_bundle` | array | A composite bundle with purpose 1 |
 | 4 | `approval_signing_bundle` | array | A composite bundle with purpose 2 |
@@ -28,6 +28,14 @@ A verifier MUST reject a core in which one P-256 key or one ML-DSA-87 key occurs
 
 The bundle has no `key_usage_constraints` field. The position and the `purpose` value already set the use of each key, and no other constraint has a definition. The owner accepted this ([decision 7](../../docs/adr/0049-protocol-freeze.md#decisions)).
 
+## Device ID
+
+```text
+device_id = first 32 bytes of SHA512(C(["Pact/DeviceId/1", device_signing_bundle, approval_signing_bundle, encryption_key, trusted_confirmation_key]))
+```
+
+The four items are fields 3 to 6 of the core, with the same encoding. A verifier MUST reject a core with a different `device_id`. Thus a person cannot put the device ID of another device in a bundle with other keys ([trace](../models/README.md#copy-of-a-device-id)). A device that changes one key also gets a new device ID, as [pairing](pairing.md#offer) already requires in version 1.
+
 ## Hashes
 
 ```text
@@ -39,6 +47,6 @@ signing_bundle_hash = SHA512(C(["Pact/SigningBundle/1", device_bundle_hash, key_
 
 ## Difference from the trial
 
-The [trial card](../../crates/pact-trial/src/identity.rs) has the device name and a nonce, and has no epoch, profile list or policy version. The trial puts `[card_hash, null]` in the position of the core. Thus a trial hash and a hash of this registry are different for the same keys. The trial also uses the separate label `Pact/Trial/DeviceKeyBundle/1` ([decision 1](../../docs/adr/0049-protocol-freeze.md#decisions)).
+The [trial card](../../crates/pact-trial/src/identity.rs) has the device name and a nonce, and has no epoch, profile list or policy version. Its device ID comes from the CSPRNG and not from the keys. The trial puts `[card_hash, null]` in the position of the core. Thus a trial hash and a hash of this registry are different for the same keys. The trial also uses the separate label `Pact/Trial/DeviceKeyBundle/1` ([decision 1](../../docs/adr/0049-protocol-freeze.md#decisions)).
 
 The [vectors](../vectors/README.md) `device key bundle`, `management signing bundle` and `approval signing bundle` give the exact bytes.

@@ -51,7 +51,7 @@ offer_hash = SHA512(C(["Pact/PairingOffer/1", pairing_id, nonce, member, route, 
 | `device_bundle_hash` | 64 bytes | The [bundle hash](key-bundle.md#hashes) of this device |
 | `device_name` | text | [Critical text](approval-request.md#encoding-rules) of at most 64 bytes |
 
-A device MUST reject an offer that repeats its own nonce, member, route, device ID or any of its public keys. It MUST reject a device ID, a route or a public key that it already stores for a contact, except as the three actions below permit. The [transcript](#transcript) gives the rules for `relationship_id`.
+A device MUST reject an offer that repeats its own nonce, member, route, device ID or any of its public keys. It MUST reject a device ID, a route or a public key that it already stores for a contact, except as the three actions below permit. The device ID is the hash of the keys in the core ([key bundle](key-bundle.md#device-id)), so another person cannot use it with other keys to block a pairing with that device. The [transcript](#transcript) gives the rules for `relationship_id`.
 
 The `member` value is a claim of the peer. Each contact of a person knows it, so another person can copy it. If the value is already stored for a contact, the device MUST stop, unless the user first selected that contact and one of these actions. A person who lost the last device has a new identity and a new value ([additional decision 2](../../docs/adr/0049-protocol-freeze.md#additional-decisions)). Thus at each pairing the application asks if this person replaces an existing contact, also for an unknown value. The screen then names the contact.
 

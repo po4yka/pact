@@ -31,8 +31,9 @@ fn keys(classic: usize, quantum: u8) -> SigningKeys {
     SigningKeys::new(&point(classic), &[quantum; 2592], 1).unwrap()
 }
 
+/// A bundle with the device ID that its keys give in production.
 fn bundle() -> DeviceKeyBundle {
-    DeviceKeyBundle {
+    let mut bundle = DeviceKeyBundle {
         device: DeviceId::from_bytes([1; 32]),
         epoch: DeviceEpoch::new(1),
         management: keys(0, 1),
@@ -41,7 +42,9 @@ fn bundle() -> DeviceKeyBundle {
         encryption: vec![3; 1216],
         confirmation: None,
         policy: PolicyVersion::new(1),
-    }
+    };
+    bundle.device = bundle.derived_device(Domain::PRODUCTION).unwrap().unwrap();
+    bundle
 }
 
 fn changed(change: impl FnOnce(&mut DeviceKeyBundle)) -> DeviceKeyBundle {
@@ -137,6 +140,38 @@ fn a_hash_covers_the_purpose_and_the_core() {
         approval,
         second.signing_hash(domain, KeyPurpose::ApprovalSigning)
     );
+}
+
+#[test]
+fn the_device_id_is_the_hash_of_the_keys() {
+    let domain = Domain::PRODUCTION;
+    let first = bundle();
+    assert!(first.hash(domain).is_ok());
+    let other_keys = [
+        changed(|b| b.management = keys(2, 7)),
+        changed(|b| b.approval = keys(2, 8)),
+        changed(|b| b.encryption = vec![4; 1216]),
+        changed(|b| b.encryption_version = 2),
+        changed(|b| b.confirmation = Some(point(2))),
+    ];
+    for copy in other_keys {
+        assert_ne!(copy.derived_device(domain).unwrap(), Some(first.device));
+        assert_eq!(copy.hash(domain), Err(ErrorCategory::MalformedInput));
+        assert_eq!(
+            copy.signing_hash(domain, KeyPurpose::DeviceManagementSigning),
+            Err(ErrorCategory::MalformedInput)
+        );
+    }
+    let epoch = changed(|b| b.epoch = DeviceEpoch::new(2));
+    assert_eq!(epoch.derived_device(domain), Ok(Some(first.device)));
+}
+
+#[cfg(feature = "trial")]
+#[test]
+fn the_device_id_of_the_trial_does_not_come_from_the_keys() {
+    let random = changed(|b| b.device = DeviceId::from_bytes([1; 32]));
+    assert_eq!(random.derived_device(Domain::TRIAL), Ok(None));
+    assert!(random.hash(Domain::TRIAL).is_ok());
 }
 
 #[test]

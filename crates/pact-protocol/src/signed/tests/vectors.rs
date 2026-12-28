@@ -150,9 +150,11 @@ fn public_keys(
     )
 }
 
-/// The hashes of the device bundle and of its two signing bundles.
+/// The device ID, and the hashes of the device bundle and of its two signing
+/// bundles.
 struct Bundles {
     items: [Vec<u8>; 3],
+    id: [u8; 32],
     device: [u8; 64],
     management: [u8; 64],
     approval: [u8; 64],
@@ -165,17 +167,25 @@ fn bundles() -> Bundles {
         &p256::ecdsa::SigningKey::from_slice(&[0x03; 32]).unwrap(),
         &SigningKey::<MlDsa87>::from_seed(&[0x04; 32].into()),
     );
-    let core = labelled("Pact/DeviceKeyBundle/1", |w| {
-        w.array(9)?;
-        w.uint(1)?;
-        w.bytes(&SENDER)?;
-        w.uint(7)?;
+    let key_fields = |w: &mut Writer| -> Written {
         composite(w, &first.0, &first.1, 1)?;
         composite(w, &second.0, &second.1, 2)?;
         w.array(3)?;
         uints(w, [2, 1])?;
         w.bytes(&[5; 1216])?;
-        w.null()?;
+        w.null()
+    };
+    let mut derivation = Writer::default();
+    derivation.array(5).unwrap();
+    derivation.text("Pact/DeviceId/1").unwrap();
+    key_fields(&mut derivation).unwrap();
+    let id = *digest(&derivation.finish()).first_chunk().unwrap();
+    let core = labelled("Pact/DeviceKeyBundle/1", |w| {
+        w.array(9)?;
+        w.uint(1)?;
+        w.bytes(&id)?;
+        w.uint(7)?;
+        key_fields(w)?;
         w.array(2)?;
         uints(w, [1, 2])?;
         w.uint(1)
@@ -193,6 +203,7 @@ fn bundles() -> Bundles {
     let management = signing(&first, 1);
     let approval = signing(&second, 2);
     Bundles {
+        id,
         device,
         management: digest(&management),
         approval: digest(&approval),
@@ -201,23 +212,24 @@ fn bundles() -> Bundles {
 }
 
 /// The state of the admitting device, and of the new device after its admission.
-fn admission_state(added: Option<&[u8; 64]>) -> Vec<u8> {
+fn admission_state(added: Option<&Bundles>) -> Vec<u8> {
     labelled("Pact/TrustState/1", |w| {
         w.array(4)?;
         w.uint(if added.is_some() { 2 } else { 1 })?;
         w.bytes(&digest(&identity_policy()))?;
         w.bytes(&[0; 32])?;
         w.array(if added.is_some() { 2 } else { 1 })?;
-        if let Some(bundle) = added {
-            w.array(4)?;
-            w.bytes(&SENDER)?;
-            w.bytes(bundle)?;
-            uints(w, [0, 1])?;
-        }
         w.array(4)?;
         w.bytes(&[0x34; 32])?;
         w.bytes(&[0x35; 64])?;
-        uints(w, [1, 1])
+        uints(w, [1, 1])?;
+        if let Some(bundles) = added {
+            w.array(4)?;
+            w.bytes(&bundles.id)?;
+            w.bytes(&bundles.device)?;
+            uints(w, [0, 1])?;
+        }
+        Ok(())
     })
 }
 
@@ -274,8 +286,8 @@ fn admission_messages(
     acknowledgment.bytes(&[0x42; 32])?;
     Ok([
         message([13, 1], [0x34; 32], &[0x37; 64], challenge),
-        message([14, 3], SENDER, &bundles.approval, possession),
-        message([12, 1], SENDER, &bundles.management, acknowledgment),
+        message([14, 3], bundles.id, &bundles.approval, possession),
+        message([12, 1], bundles.id, &bundles.management, acknowledgment),
     ])
 }
 
@@ -330,7 +342,7 @@ fn admission_items(bundles: &Bundles) -> Result<Vec<Vec<u8>>, ErrorCategory> {
         evidence,
         event,
         vote,
-        admission_state(Some(&bundles.device)),
+        admission_state(Some(bundles)),
     ])
 }
 
@@ -367,7 +379,7 @@ fn identity_policy() -> Vec<u8> {
     })
 }
 
-fn initial_state(device: &[u8; 64]) -> Vec<u8> {
+fn initial_state(bundles: &Bundles) -> Vec<u8> {
     labelled("Pact/TrustState/1", |w| {
         w.array(4)?;
         w.uint(1)?;
@@ -375,8 +387,8 @@ fn initial_state(device: &[u8; 64]) -> Vec<u8> {
         w.bytes(&[0; 32])?;
         w.array(1)?;
         w.array(4)?;
-        w.bytes(&SENDER)?;
-        w.bytes(device)?;
+        w.bytes(&bundles.id)?;
+        w.bytes(&bundles.device)?;
         uints(w, [1, 1])
     })
 }
@@ -392,13 +404,13 @@ fn trust_items(bundles: &Bundles) -> Vec<Vec<u8>> {
             w.bytes(&[0; 32])?;
             w.array(2)?;
             w.array(4)?;
-            w.bytes(&SENDER)?;
-            w.bytes(&bundles.device)?;
-            uints(w, [1, 1])?;
-            w.array(4)?;
             w.bytes(&[0x34; 32])?;
             w.bytes(&[0x35; 64])?;
-            uints(w, [0, approval])
+            uints(w, [0, approval])?;
+            w.array(4)?;
+            w.bytes(&bundles.id)?;
+            w.bytes(&bundles.device)?;
+            uints(w, [1, 1])
         })
     };
     let before = state(2, 1);
@@ -416,7 +428,7 @@ fn trust_items(bundles: &Bundles) -> Vec<Vec<u8>> {
         w.bytes(&policy_hash)?;
         w.null()
     });
-    let vote = endorsement(SENDER, &bundles.management, (2, head), &event);
+    let vote = endorsement(bundles.id, &bundles.management, (2, head), &event);
     vec![
         policy,
         relationship_policy(),
@@ -504,18 +516,18 @@ fn transcript(bundles: &Bundles) -> Result<Vec<u8>, ErrorCategory> {
 }
 
 fn self_revocation_items(bundles: &Bundles) -> [Vec<u8>; 3] {
-    let state = initial_state(&bundles.device);
+    let state = initial_state(bundles);
     let revocation = labelled("Pact/SelfRevocation/1", |w| {
         w.array(1)?;
         w.bytes(&bundles.device)
     });
     let head = (1, digest(&state));
-    let vote = endorsement(SENDER, &bundles.management, head, &revocation);
+    let vote = endorsement(bundles.id, &bundles.management, head, &revocation);
     [state, revocation, vote]
 }
 
 fn pairing_items(bundles: &Bundles) -> Result<Vec<Vec<u8>>, ErrorCategory> {
-    let state = initial_state(&bundles.device);
+    let state = initial_state(bundles);
     let head = (1, digest(&state));
     let transcript = transcript(bundles)?;
     let hash = digest(&transcript);
@@ -523,7 +535,7 @@ fn pairing_items(bundles: &Bundles) -> Result<Vec<Vec<u8>>, ErrorCategory> {
         let object = Object {
             kind,
             signer,
-            sender: SENDER,
+            sender: bundles.id,
             recipient: [0x27; 32],
             relationship: [0x66; 32],
             head,
