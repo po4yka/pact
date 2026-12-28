@@ -13,11 +13,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.core.app.ActivityOptionsCompat
 import androidx.test.core.app.ApplicationProvider
@@ -71,8 +71,9 @@ class ManageDevicesTest {
         compose.runOnIdle { model.directory.openManage() }
     }
 
-    private fun assertAbsent(vararg rows: String) =
-        rows.forEach { compose.onNodeWithText(it).assertDoesNotExist() }
+    private fun assertAbsent(vararg rows: String) = rows.forEach {
+        compose.onNodeWithText(it).assertDoesNotExist()
+    }
 
     @Test
     fun aNewPhoneOffersOnlyRecovery() {
@@ -160,9 +161,7 @@ class ManageDevicesTest {
                 SendEmergencyCopy("A", { error("No file") }, { notices += it }) { closed++ }
             }
         }
-        compose
-            .onNode(hasText("Share revocation") and hasClickAction())
-            .performClick()
+        compose.onNode(hasText("Share revocation") and hasClickAction()).performClick()
         compose.runOnIdle {
             assertEquals(0, closed)
             assertEquals(listOf(R.string.transfer_error), notices)

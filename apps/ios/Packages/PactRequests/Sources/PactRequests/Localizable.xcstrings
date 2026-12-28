@@ -53895,197 +53895,6 @@
         }
       }
     },
-    "The clipboard has no Pact request or answer. If it is a revocation code, use the paste button under “Lost device” in Contacts." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا تحتوي الحافظة على أي طلب أو رد من Pact. إذا كان رمز إلغاء ثقة، فيجب استخدام زر اللصق ضمن «جهاز مفقود» في جهات الاتصال."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ve schránce není žádná žádost ani odpověď z aplikace Pact. Pokud jde o kód odvolání, použijte tlačítko pro vložení v sekci „Ztracené zařízení“ v Kontaktech."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Udklipsholderen indeholder hverken en Pact-anmodning eller et Pact-svar. Er det en tilbagekaldelseskode, så brug indsæt-knappen under “Mistet enhed” i Kontakter."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Zwischenablage enthält keine Pact-Anfrage oder -Antwort. Wenn es ein Widerrufscode ist, verwenden Sie unter Kontakte die Einsetzen-Taste bei „Verlorenes Gerät“."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το πρόχειρο δεν έχει αίτημα ή απάντηση Pact. Αν είναι κωδικός ανάκλησης, χρησιμοποιήστε το κουμπί επικόλλησης στη «Χαμένη συσκευή» στις Επαφές."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The clipboard has no Pact request or answer. If it is a revocation code, use the paste button under “Lost device” in Contacts."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El portapapeles no tiene una solicitud ni una respuesta de Pact. Si es un código de revocación, usa el botón de pegar en “Dispositivo perdido”, en Contactos."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leikepöydällä ei ole Pact-pyyntöä eikä -vastausta. Jos se on mitätöintikoodi, käytä Yhteystiedoissa liittämispainiketta kohdassa ”Kadonnut laite”."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le presse-papiers ne contient ni demande ni réponse Pact. S’il s’agit d’un code de révocation, utilisez le bouton de collage sous « Appareil perdu » dans Contacts."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "בלוח ההעתקה אין בקשה או תשובה של Pact. אם זה קוד לביטול אמון, יש להשתמש בכפתור ההדבקה תחת ״מכשיר שאבד״ באנשי הקשר."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "क्लिपबोर्ड में कोई Pact अनुरोध या जवाब नहीं है। अगर यह रिवोकेशन कोड है, तो “संपर्क” में “खोया हुआ डिवाइस” के नीचे दिया पेस्ट बटन इस्तेमाल करें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A vágólapon nincs Pact-kérés vagy -válasz. Ha visszavonási kódról van szó, használja a Névjegyek lapon az „Elveszett eszköz” alatti beillesztés gombot."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Papan klip tidak berisi permintaan atau jawaban Pact. Jika itu kode pencabutan, gunakan tombol tempel di bawah “Perangkat hilang” di Kontak."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gli appunti non contengono richieste o risposte di Pact. Se è un codice di revoca, usa il pulsante per incollare in “Dispositivo perso”, in Contatti."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "クリップボードにPactのリクエストや回答はありません。取り消しコードの場合は、「連絡先」の「紛失した端末」にある貼り付けボタンを使ってください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "გაცვლის ბუფერში Pact-ის მოთხოვნა ან პასუხი არ არის. თუ ეს ნდობის გაუქმების კოდია, გამოიყენეთ ჩასმის ღილაკი „კონტაქტების“ განყოფილებაში „დაკარგული მოწყობილობა“."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "클립보드에 Pact 요청이나 응답이 없어요. 철회 코드라면 연락처의 “분실한 기기”에 있는 붙여넣기 버튼을 사용하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Papan keratan tiada permintaan atau jawapan Pact. Jika itu kod penarikan balik, gunakan butang tampal di bawah “Peranti hilang” dalam Kenalan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utklippstavlen inneholder verken en Pact-forespørsel eller et Pact-svar. Hvis det er en tilbakekallingskode, bruk lim inn-knappen under «Mistet enhet» i Kontakter."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Het klembord bevat geen Pact-verzoek of -antwoord. Is het een intrekkingscode, gebruik dan de plakknop onder “Verloren apparaat” in Contacten."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "W schowku nie ma prośby ani odpowiedzi Pact. Jeśli to kod cofnięcia zaufania, użyj przycisku wklejania w sekcji „Utracone urządzenie” w Kontaktach."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A área de transferência não tem nenhuma solicitação nem resposta do Pact. Se for um código de revogação, use o botão de colar em “Dispositivo perdido”, em Contatos."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clipboardul nu conține nicio cerere și niciun răspuns Pact. Dacă este un cod de revocare, folosește butonul de lipire din „Dispozitiv pierdut” în Contacte."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В буфере обмена нет запроса или ответа Pact. Если это код отзыва, используйте кнопку вставки в разделе «Потерянное устройство» в контактах."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Urklipp innehåller ingen Pact-förfrågan och inget Pact-svar. Om det är en återkallelsekod, använd klistra in-knappen under ”Förlorad enhet” i Kontakter."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "คลิปบอร์ดไม่มีคำขอหรือคำตอบของ Pact หากเป็นรหัสเพิกถอน ให้ใช้ปุ่มวางใน “อุปกรณ์ที่หาย” ในหน้า “ผู้ติดต่อ”"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Panoda Pact isteği veya yanıtı yok. Bu bir güven iptali koduysa Kişiler’de “Kayıp cihaz” altındaki yapıştır düğmesini kullanın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У буфері обміну немає запиту чи відповіді Pact. Якщо це код відкликання, скористайтеся кнопкою вставлення в розділі «Втрачений пристрій» у «Контактах»."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bảng nhớ tạm không có yêu cầu hay câu trả lời Pact. Nếu đó là mã thu hồi, hãy dùng nút dán trong mục “Thiết bị đã mất” ở Liên hệ."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "剪贴板中没有 Pact 请求或答复。如果它是撤销代码，请使用“联系人”中“丢失的设备”下的粘贴按钮。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "剪貼簿中沒有 Pact 請求或回覆。如果是撤銷代碼，請使用「聯絡人」中「遺失的裝置」下方的貼上按鈕。"
-          }
-        }
-      }
-    },
     "Pact could not open this message. The session with %@ ended." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -63823,197 +63632,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這不是 Pact 撤銷代碼。"
-          }
-        }
-      }
-    },
-    "Paste a signed revocation for a lost device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يجب لصق إلغاء ثقة موقّع لجهاز مفقود."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vložte podepsané odvolání ztraceného zařízení."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indsæt en signeret tilbagekaldelse af en mistet enhed."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fügen Sie einen signierten Widerruf für ein verlorenes Gerät ein."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επικολλήστε την υπογεγραμμένη ανάκληση μιας χαμένης συσκευής."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paste a signed revocation for a lost device."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pega una revocación firmada de un dispositivo perdido."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Liitä kadonneen laitteen allekirjoitettu mitätöinti."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collez une révocation signée pour un appareil perdu."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש להדביק ביטול אמון חתום למכשיר שאבד."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "खोए हुए डिवाइस का साइन किया गया रिवोकेशन पेस्ट करें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Illessze be egy elveszett eszköz aláírt visszavonását."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tempel pencabutan bertanda tangan untuk perangkat yang hilang."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Incolla una revoca firmata di un dispositivo perso."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "紛失した端末の署名付き取り消しを貼り付けてください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ჩასვით დაკარგული მოწყობილობის ნდობის ხელმოწერილი გაუქმება."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "분실한 기기의 서명된 철회를 붙여넣으세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tampal penarikan balik yang ditandatangani untuk peranti yang hilang."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lim inn en signert tilbakekalling av en mistet enhet."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plak een ondertekende intrekking voor een verloren apparaat."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wklej podpisane cofnięcie zaufania do utraconego urządzenia."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cole uma revogação assinada de um dispositivo perdido."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lipește o revocare semnată pentru un dispozitiv pierdut."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вставьте подписанный код отзыва потерянного устройства."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klistra in en signerad återkallelse för en förlorad enhet."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "วางการเพิกถอนที่ลงนามแล้วของอุปกรณ์ที่หาย"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kayıp bir cihaz için imzalı bir güven iptali yapıştırın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вставте підписане відкликання для втраченого пристрою."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dán bản thu hồi có chữ ký của thiết bị đã mất."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "粘贴丢失设备的已签名撤销。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "貼上遺失裝置的已簽署撤銷資料。"
           }
         }
       }
@@ -135830,6 +135448,1534 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact 會從此手機刪除下列裝置及其請求、歷史紀錄和本機名稱。聯絡人不會收到訊息。如要再次使用該裝置，請在對方裝置上封鎖此手機，並在該裝置的「已封鎖的裝置」中移除，然後重新配對。如果對方裝置無法移除此手機，則無法重新配對。加密封存檔檔案和「已復原的資料」中的紀錄會保留。"
+          }
+        }
+      }
+    },
+    "For a lost phone of a contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لهاتف مفقود يخص إحدى جهات الاتصال"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro ztracený telefon kontaktu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Til en kontakts mistede telefon"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für das verlorene Telefon eines Kontakts"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Για το χαμένο τηλέφωνο μιας επαφής"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For a lost phone of a contact"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para el teléfono perdido de un contacto"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhteyshenkilön kadonneelle puhelimelle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour le téléphone perdu d’un contact"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לטלפון שאבד לאיש קשר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "किसी संपर्क के खोए हुए फ़ोन के लिए"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egy kapcsolat elveszett telefonjához"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk ponsel kontak yang hilang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per il telefono smarrito di un contatto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連絡先の相手が紛失した電話向け"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კონტაქტის დაკარგული ტელეფონისთვის"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연락처의 분실한 휴대전화용"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk telefon kenalan yang hilang"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For en kontakts mistede telefon"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor een verloren telefoon van een contact"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dla utraconego telefonu kontaktu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para o celular perdido de um contato"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pentru telefonul pierdut al unui contact"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для потерянного телефона контакта"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "För en kontakts förlorade telefon"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สำหรับโทรศัพท์ที่หายของผู้ติดต่อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir kişinin kayıp telefonu için"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для втраченого телефону контакту"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dành cho điện thoại bị mất của một liên hệ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于联系人丢失的手机"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適用於聯絡人遺失的手機"
+          }
+        }
+      }
+    },
+    "Use the revocation code that your contact saved for the lost phone. Pact checks the signature and shows you the device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب استخدام رمز إلغاء الثقة الذي حفظته جهة الاتصال للهاتف المفقود. يتحقق Pact من التوقيع ويعرض لك الجهاز."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Použijte kód odvolání, který si váš kontakt uložil pro ztracený telefon. Pact zkontroluje podpis a zobrazí vám zařízení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brug den tilbagekaldelseskode, din kontakt gemte til den mistede telefon. Pact tjekker signaturen og viser dig enheden."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwenden Sie den Widerrufscode, den Ihr Kontakt für das verlorene Telefon gespeichert hat. Pact prüft die Signatur und zeigt Ihnen das Gerät."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρησιμοποιήστε τον κωδικό ανάκλησης που αποθήκευσε η επαφή σας για το χαμένο τηλέφωνο. Το Pact ελέγχει την υπογραφή και σας δείχνει τη συσκευή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the revocation code that your contact saved for the lost phone. Pact checks the signature and shows you the device."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa el código de revocación que tu contacto guardó para el teléfono perdido. Pact comprueba la firma y te muestra el dispositivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytä mitätöintikoodia, jonka yhteyshenkilösi tallensi kadonnutta puhelinta varten. Pact tarkistaa allekirjoituksen ja näyttää sinulle laitteen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez le code de révocation que votre contact a enregistré pour le téléphone perdu. Pact vérifie la signature et vous montre l’appareil."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להשתמש בקוד לביטול אמון שאיש הקשר שמר עבור הטלפון שאבד. ‏Pact בודק את החתימה ומציג את המכשיר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वह रिवोकेशन कोड इस्तेमाल करें जो आपके संपर्क ने खोए हुए फ़ोन के लिए सेव किया था। Pact हस्ताक्षर जाँचता है और आपको डिवाइस दिखाता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Használja azt a visszavonási kódot, amelyet a kapcsolata az elveszett telefonhoz mentett. A Pact ellenőrzi az aláírást, és megmutatja Önnek az eszközt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan kode pencabutan yang disimpan kontak Anda untuk ponsel yang hilang. Pact memeriksa tanda tangan dan menampilkan perangkatnya kepada Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa il codice di revoca che il tuo contatto ha salvato per il telefono smarrito. Pact controlla la firma e ti mostra il dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連絡先の相手が紛失した電話用に保存した取り消しコードを使用してください。Pactが署名を確認し、端末を表示します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გამოიყენეთ ნდობის გაუქმების კოდი, რომელიც თქვენმა კონტაქტმა დაკარგული ტელეფონისთვის შეინახა. Pact ამოწმებს ხელმოწერას და გაჩვენებთ მოწყობილობას."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연락처가 분실한 휴대전화를 위해 저장해 둔 철회 코드를 사용하세요. Pact가 서명을 확인하고 기기를 보여줘요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan kod penarikan balik yang disimpan oleh kenalan anda untuk telefon yang hilang. Pact menyemak tandatangan dan menunjukkan peranti itu kepada anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruk tilbakekallingskoden som kontakten din lagret for den mistede telefonen. Pact kontrollerer signaturen og viser deg enheten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebruik de intrekkingscode die je contact voor de verloren telefoon heeft opgeslagen. Pact controleert de handtekening en toont je het apparaat."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Użyj kodu cofnięcia zaufania, który Twój kontakt zapisał dla utraconego telefonu. Pact sprawdzi podpis i pokaże Ci urządzenie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use o código de revogação que seu contato salvou para o celular perdido. O Pact verifica a assinatura e mostra o dispositivo a você."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folosește codul de revocare pe care contactul tău l-a salvat pentru telefonul pierdut. Pact verifică semnătura și îți arată dispozitivul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте код отзыва, который ваш контакт сохранил для потерянного телефона. Pact проверит подпись и покажет вам устройство."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd återkallelsekoden som din kontakt sparade för den förlorade telefonen. Pact kontrollerar signaturen och visar dig enheten."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้รหัสเพิกถอนที่ผู้ติดต่อของคุณบันทึกไว้สำหรับโทรศัพท์ที่หาย Pact จะตรวจสอบลายเซ็นและแสดงอุปกรณ์ให้คุณดู"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişinizin kayıp telefon için kaydettiği güven iptali kodunu kullanın. Pact imzayı kontrol eder ve size cihazı gösterir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скористайтеся кодом відкликання, який ваш контакт зберіг для втраченого телефону. Pact перевірить підпис і покаже вам пристрій."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng mã thu hồi mà liên hệ của bạn đã lưu cho điện thoại bị mất. Pact kiểm tra chữ ký và cho bạn xem thiết bị."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用联系人为丢失的手机保存的撤销代码。Pact 会检查签名并向你显示该设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用聯絡人為遺失手機儲存的撤銷代碼。Pact 會檢查簽章，並向你顯示該裝置。"
+          }
+        }
+      }
+    },
+    "Paste the code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لصق الرمز"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vložit kód"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indsæt koden"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code einfügen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επικόλληση του κωδικού"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste the code"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegar el código"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liitä koodi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coller le code"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הדבקת הקוד"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोड पेस्ट करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód beillesztése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempel kode"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incolla il codice"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コードを貼り付け"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "კოდის ჩასმა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "코드 붙여넣기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampal kod"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lim inn koden"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De code plakken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wklej kod"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colar o código"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lipește codul"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставить код"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klistra in koden"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "วางรหัส"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodu yapıştır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставити код"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dán mã"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粘贴代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貼上代碼"
+          }
+        }
+      }
+    },
+    "Pact changes nothing until you confirm." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يغيّر Pact أي شيء قبل أن تؤكد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokud nic nepotvrdíte, Pact nic nezmění."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ændrer intet, før du bekræfter."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ändert nichts, bis Sie bestätigen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν αλλάζει τίποτα μέχρι να επιβεβαιώσετε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact changes nothing until you confirm."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no cambia nada hasta que confirmes."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei muuta mitään ennen kuin vahvistat."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne modifie rien tant que vous n’avez pas confirmé."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא משנה דבר עד לאישור שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपके पुष्टि करने तक Pact कुछ नहीं बदलता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact semmit sem módosít, amíg Ön meg nem erősíti."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak mengubah apa pun sampai Anda mengonfirmasi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non modifica nulla finché non confermi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確定するまで、Pactは何も変更しません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "სანამ არ დაადასტურებთ, Pact არაფერს ცვლის."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인하기 전까지 Pact는 아무것도 변경하지 않아요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak mengubah apa-apa sehingga anda mengesahkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact endrer ingenting før du bekrefter."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact wijzigt niets totdat je bevestigt."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact niczego nie zmieni, dopóki nie potwierdzisz."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não muda nada até você confirmar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu modifică nimic până nu confirmi."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ничего не изменит, пока вы не подтвердите."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ändrar ingenting förrän du bekräftar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact จะไม่เปลี่ยนแปลงสิ่งใดจนกว่าคุณจะยืนยัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siz onaylayana kadar Pact hiçbir şeyi değiştirmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact нічого не змінить, доки ви не підтвердите."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không thay đổi gì cho đến khi bạn xác nhận."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你确认之前，Pact 不会做任何更改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在你確認之前，Pact 不會做任何變更。"
+          }
+        }
+      }
+    },
+    "Scan all codes, save the .pact file, then open it here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب مسح جميع الرموز وحفظ ملف ⁦.pact⁩ ثم فتحه هنا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naskenujte všechny kódy, uložte soubor .pact a potom ho otevřete tady."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan alle koder, gem .pact-filen, og åbn den derefter her."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannen Sie alle Codes, speichern Sie die .pact-Datei und öffnen Sie sie dann hier."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σαρώστε όλους τους κωδικούς, αποθηκεύστε το αρχείο .pact και, στη συνέχεια, ανοίξτε το εδώ."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan all codes, save the .pact file, then open it here."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanea todos los códigos, guarda el archivo .pact y después ábrelo aquí."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skannaa kaikki koodit, tallenna .pact-tiedosto ja avaa se sitten täällä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannez tous les codes, enregistrez le fichier .pact, puis ouvrez-le ici."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לסרוק את כל הקודים, לשמור את קובץ ‎.pact ואז לפתוח אותו כאן."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी कोड स्कैन करें, .pact फ़ाइल सेव करें, फिर उसे यहाँ खोलें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olvassa be az összes kódot, mentse a .pact fájlt, majd nyissa meg itt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pindai semua kode, simpan file .pact, lalu buka di sini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona tutti i codici, salva il file .pact e poi aprilo qui."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのコードをスキャンして.pactファイルを保存してから、ここで開いてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დაასკანერეთ ყველა კოდი, შეინახეთ .pact ფაილი და შემდეგ გახსენით აქ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 코드를 스캔해 .pact 파일을 저장한 다음 여기에서 여세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imbas semua kod, simpan fail .pact, kemudian buka di sini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skann alle kodene, lagre .pact-filen og åpne den deretter her."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan alle codes, sla het .pact-bestand op en open het daarna hier."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeskanuj wszystkie kody, zapisz plik .pact, a potem otwórz go tutaj."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escaneie todos os códigos, salve o arquivo .pact e depois abra-o aqui."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanează toate codurile, salvează fișierul .pact, apoi deschide-l aici."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсканируйте все коды, сохраните файл .pact, затем откройте его здесь."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skanna alla koder, spara .pact-filen och öppna den sedan här."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สแกนรหัสทั้งหมด บันทึกไฟล์ .pact แล้วเปิดไฟล์ที่นี่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm kodları tarayın, .pact dosyasını kaydedin, ardından burada açın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відскануйте всі коди, збережіть файл .pact, а потім відкрийте його тут."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quét mọi mã, lưu tệp .pact rồi mở tệp tại đây."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描所有代码，保存 .pact 文件，然后在此处打开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掃描所有代碼，儲存 .pact 檔案，然後在此開啟。"
+          }
+        }
+      }
+    },
+    "Ask your contact for the full code." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب طلب الرمز الكامل من جهة الاتصال."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Požádejte svůj kontakt o celý kód."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bed din kontakt om den fulde kode."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitten Sie Ihren Kontakt um den vollständigen Code."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ζητήστε από την επαφή σας τον πλήρη κωδικό."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask your contact for the full code."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pídele a tu contacto el código completo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyydä yhteyshenkilöltäsi koko koodi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demandez le code complet à votre contact."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבקש מאיש הקשר את הקוד המלא."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने संपर्क से पूरा कोड माँगें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kérje el a teljes kódot a kapcsolatától."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minta kode lengkap kepada kontak Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiedi al tuo contatto il codice completo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連絡先の相手に完全なコードを送ってもらってください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "სთხოვეთ თქვენს კონტაქტს სრული კოდი."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연락처에 전체 코드를 요청하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minta kod penuh daripada kenalan anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Be kontakten din om den fullstendige koden."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag je contact om de volledige code."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poproś swój kontakt o pełny kod."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peça ao seu contato o código completo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cere-i contactului codul complet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попросите у контакта полный код."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Be din kontakt om den fullständiga koden."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ขอรหัสฉบับเต็มจากผู้ติดต่อของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişinizden kodun tamamını isteyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попросіть у контакту повний код."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy hỏi liên hệ của bạn để lấy mã đầy đủ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请向联系人索取完整代码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請向聯絡人索取完整代碼。"
+          }
+        }
+      }
+    },
+    "The clipboard has no Pact request or answer. If it is a revocation code, open Contacts and tap “Check a revocation code”." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تحتوي الحافظة على أي طلب أو رد من Pact. إذا كان رمز إلغاء ثقة، فيجب فتح جهات الاتصال والضغط على «فحص رمز إلغاء الثقة»."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ve schránce není žádná žádost ani odpověď z aplikace Pact. Pokud jde o kód odvolání, otevřete Kontakty a klepněte na „Ověřit kód odvolání“."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udklipsholderen indeholder hverken en Pact-anmodning eller et Pact-svar. Er det en tilbagekaldelseskode, så åbn Kontakter, og tryk på “Tjek en tilbagekaldelseskode”."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zwischenablage enthält keine Pact-Anfrage oder -Antwort. Wenn es ein Widerrufscode ist, öffnen Sie Kontakte und tippen Sie auf „Widerrufscode prüfen“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το πρόχειρο δεν έχει αίτημα ή απάντηση Pact. Αν είναι κωδικός ανάκλησης, ανοίξτε τις Επαφές και πατήστε «Έλεγχος κωδικού ανάκλησης»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clipboard has no Pact request or answer. If it is a revocation code, open Contacts and tap “Check a revocation code”."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El portapapeles no tiene una solicitud ni una respuesta de Pact. Si es un código de revocación, abre Contactos y toca “Comprobar un código de revocación”."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leikepöydällä ei ole Pact-pyyntöä eikä -vastausta. Jos se on mitätöintikoodi, avaa Yhteystiedot ja napauta ”Tarkista mitätöintikoodi”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le presse-papiers ne contient ni demande ni réponse Pact. S’il s’agit d’un code de révocation, ouvrez Contacts et touchez « Vérifier un code de révocation »."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בלוח ההעתקה אין בקשה או תשובה של Pact. אם זה קוד לביטול אמון, יש לפתוח את אנשי הקשר ולהקיש על ״בדיקת קוד לביטול אמון״."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्लिपबोर्ड में कोई Pact अनुरोध या जवाब नहीं है। अगर यह रिवोकेशन कोड है, तो “संपर्क” खोलें और “रिवोकेशन कोड जाँचें” पर टैप करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A vágólapon nincs Pact-kérés vagy -válasz. Ha visszavonási kódról van szó, nyissa meg a Névjegyek lapot, és koppintson a „Visszavonási kód ellenőrzése” gombra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papan klip tidak berisi permintaan atau jawaban Pact. Jika itu kode pencabutan, buka Kontak dan ketuk “Periksa kode pencabutan”."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli appunti non contengono richieste o risposte di Pact. Se è un codice di revoca, apri Contatti e tocca “Controlla un codice di revoca”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリップボードにPactのリクエストや回答はありません。取り消しコードの場合は、「連絡先」を開いて「取り消しコードを確認」をタップしてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გაცვლის ბუფერში Pact-ის მოთხოვნა ან პასუხი არ არის. თუ ეს ნდობის გაუქმების კოდია, გახსენით „კონტაქტები“ და შეეხეთ „ნდობის გაუქმების კოდის შემოწმება“-ს."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클립보드에 Pact 요청이나 응답이 없어요. 철회 코드라면 연락처를 열고 “철회 코드 확인”을 탭하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papan keratan tiada permintaan atau jawapan Pact. Jika itu kod penarikan balik, buka Kenalan dan ketik “Semak kod penarikan balik”."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utklippstavlen inneholder verken en Pact-forespørsel eller et Pact-svar. Hvis det er en tilbakekallingskode, åpne Kontakter og trykk på «Kontroller en tilbakekallingskode»."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het klembord bevat geen Pact-verzoek of -antwoord. Is het een intrekkingscode, open dan Contacten en tik op “Een intrekkingscode controleren”."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W schowku nie ma prośby ani odpowiedzi Pact. Jeśli to kod cofnięcia zaufania, otwórz Kontakty i dotknij „Sprawdź kod cofnięcia zaufania”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A área de transferência não tem nenhuma solicitação nem resposta do Pact. Se for um código de revogação, abra Contatos e toque em “Conferir um código de revogação”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipboardul nu conține nicio cerere și niciun răspuns Pact. Dacă este un cod de revocare, deschide Contacte și atinge „Verifică un cod de revocare”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В буфере обмена нет запроса или ответа Pact. Если это код отзыва, откройте контакты и нажмите «Проверить код отзыва»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urklipp innehåller ingen Pact-förfrågan och inget Pact-svar. Om det är en återkallelsekod, öppna Kontakter och tryck på ”Kontrollera en återkallelsekod”."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คลิปบอร์ดไม่มีคำขอหรือคำตอบของ Pact หากเป็นรหัสเพิกถอน ให้เปิด “ผู้ติดต่อ” แล้วแตะ “ตรวจสอบรหัสเพิกถอน”"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panoda Pact isteği veya yanıtı yok. Bu bir güven iptali koduysa Kişiler’i açın ve “Güven iptali kodunu kontrol et” düğmesine dokunun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У буфері обміну немає запиту чи відповіді Pact. Якщо це код відкликання, відкрийте «Контакти» та натисніть «Перевірити код відкликання»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bảng nhớ tạm không có yêu cầu hay câu trả lời Pact. Nếu đó là mã thu hồi, hãy mở Liên hệ và chạm “Kiểm tra mã thu hồi”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剪贴板中没有 Pact 请求或答复。如果它是撤销代码，请打开“联系人”并点按“检查撤销代码”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剪貼簿中沒有 Pact 請求或回覆。如果是撤銷代碼，請開啟「聯絡人」並點一下「檢查撤銷代碼」。"
+          }
+        }
+      }
+    },
+    "Check a revocation code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فحص رمز إلغاء الثقة"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ověřit kód odvolání"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjek en tilbagekaldelseskode"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widerrufscode prüfen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχος κωδικού ανάκλησης"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check a revocation code"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobar un código de revocación"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista mitätöintikoodi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier un code de révocation"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקת קוד לביטול אמון"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रिवोकेशन कोड जाँचें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visszavonási kód ellenőrzése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periksa kode pencabutan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla un codice di revoca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取り消しコードを確認"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნდობის გაუქმების კოდის შემოწმება"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "철회 코드 확인"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semak kod penarikan balik"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontroller en tilbakekallingskode"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een intrekkingscode controleren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź kod cofnięcia zaufania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferir um código de revogação"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică un cod de revocare"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить код отзыва"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollera en återkallelsekod"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตรวจสอบรหัสเพิกถอน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güven iptali kodunu kontrol et"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірити код відкликання"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra mã thu hồi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查撤销代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢查撤銷代碼"
           }
         }
       }

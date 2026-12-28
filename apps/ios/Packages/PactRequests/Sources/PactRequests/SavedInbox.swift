@@ -53,7 +53,6 @@ public final class SavedInbox {
         checkHistoryAfterUnlock = true
     }
     private(set) var failure: LocalizedStringResource?
-    private(set) var invalidEvent = false
 
     #if DEBUG
         let badge = PendingBadge()
@@ -229,7 +228,6 @@ public final class SavedInbox {
         newContact = nil
         sent = [:]
         failure = nil
-        invalidEvent = false
         busy = false
     }
 
@@ -250,7 +248,6 @@ public final class SavedInbox {
         busy = true
         newContact = nil
         failure = nil
-        invalidEvent = false
         defer { if generation == start { busy = false } }
         do {
             if inbox?.hasContact == false {
@@ -408,10 +405,9 @@ extension SavedInbox {
     }
 
     /// Keep the selected inbox in place until the user confirms the verified target.
-    func previewRevocation(_ bytes: Data?) async -> RevocationPreview? {
+    func previewRevocation(_ bytes: Data) async -> RevocationPreview? {
         guard snapshot != nil, canSwitch else { return nil }
-        invalidEvent = bytes == nil
-        guard let bytes else { return nil }
+        failure = nil
         let start = generation
         busy = true
         defer { if generation == start { busy = false } }
