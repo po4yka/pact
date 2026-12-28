@@ -19,25 +19,16 @@ extension SavedPairingUITests {
         let app = openDirectory(configuration)
         pair(app, configuration)
         tap(app, "directory.manage")
-        for (row, title) in [
-            ("manage.trust", "Trust history and permissions"), ("manage.keys", "Receive keys"),
-            ("manage.introduction", "Introduce a linked phone"),
-            ("manage.notifications", "Notifications"), ("manage.recovered", "Recovered data"),
-        ] {
-            tap(app, row)
-            let bar = app.navigationBars[title]
-            XCTAssertTrue(bar.waitForExistence(timeout: Self.timeout), title)
-            if row == "manage.introduction" {
-                XCTAssertFalse(app.buttons["Open introduction file"].exists)
-                app.buttons.matching(NSPredicate(format: "label CONTAINS 'Test iPhone'"))
-                    .firstMatch.tap()
-                XCTAssertTrue(
-                    app.buttons["Open introduction file"].waitForExistence(timeout: Self.timeout)
-                )
-                capture(app, name: "introduction-selected")
-            }
-            bar.buttons.element(boundBy: 0).tap()
-            XCTAssertTrue(bar.waitForNonExistence(timeout: Self.timeout), title)
+        openPushed(app, "manage.trust", "Trust history and permissions")
+        openPushed(app, "manage.keys", "Receive keys")
+        openPushed(app, "manage.introduction", "Introduce a linked phone") {
+            XCTAssertFalse(app.buttons["Open introduction file"].exists)
+            app.buttons.matching(NSPredicate(format: "label CONTAINS 'Test iPhone'"))
+                .firstMatch.tap()
+            XCTAssertTrue(
+                app.buttons["Open introduction file"].waitForExistence(timeout: Self.timeout)
+            )
+            capture(app, name: "introduction-selected")
         }
         for (row, title) in [
             ("manage.devices", "Link my devices"), ("manage.circle", "Trust circle"),
@@ -51,6 +42,13 @@ extension SavedPairingUITests {
             close.tap()
             XCTAssertTrue(bar.waitForNonExistence(timeout: Self.timeout), title)
         }
+        openPushed(app, "manage.recovered", "Recovered data") {
+            XCTAssertTrue(
+                app.staticTexts["No recovered data on this phone."]
+                    .waitForExistence(timeout: Self.timeout)
+            )
+        }
+        openPushed(app, "manage.notifications", "Notifications")
         tap(app, "directory.lock")
         XCTAssertTrue(
             app.navigationBars["Manage devices and recovery"].waitForNonExistence(
@@ -62,5 +60,22 @@ extension SavedPairingUITests {
                 timeout: Self.timeout
             )
         )
+    }
+
+    /// Opens a row that can be below the visible part of the list, then goes back.
+    @MainActor
+    private func openPushed(
+        _ app: XCUIApplication,
+        _ row: String,
+        _ title: String,
+        check: () -> Void = {}
+    ) {
+        scrollTo(element(app, row), in: app)
+        tap(app, row)
+        let bar = app.navigationBars[title]
+        XCTAssertTrue(bar.waitForExistence(timeout: Self.timeout), title)
+        check()
+        bar.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(bar.waitForNonExistence(timeout: Self.timeout), title)
     }
 }
