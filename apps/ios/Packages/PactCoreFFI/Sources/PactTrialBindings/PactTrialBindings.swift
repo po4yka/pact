@@ -1218,8 +1218,10 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      *
      * # Errors
      *
-     * `Rejected` for a code that does not verify. The saved pairing stays
-     * as it was. `Stale` when this step expects no code.
+     * `Rejected` for a code that does not verify, or for a relationship that
+     * this phone made or accepted before. The saved pairing stays as it was.
+     * `Stale` when this step expects no code. `Unavailable` when the list of
+     * used relationships is full.
      */
     func receivePairing(packet: Data) throws  -> TrialPairing
 
@@ -1232,7 +1234,8 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      * `Rejected` for a name without a valid normal form: this error does not
      * close the exchange. `Stale` while another pairing is not closed, or
      * for a contact that is not active. `Rejected` for a linked device.
-     * `Unavailable` when the contact list is full.
+     * `Unavailable` when the contact list or the list of used relationships
+     * is full.
      */
     func startPairing(deviceName: String, choice: TrialPairingChoice) throws  -> TrialPairing
 
@@ -1354,11 +1357,12 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
 
     /**
      * Removes the device with its routes, requests, history and private label.
-     * A new pairing makes a new relationship, so no old packet can return.
+     * A new pairing makes a new relationship, so no old packet can return. The
+     * relationships of the device stay in the list of used relationships.
      *
      * # Errors
      *
-     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
+     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit. `Unavailable` when the list of used relationships is full.
      */
     func removeDevice(relationshipId: Data) throws
 
@@ -2274,8 +2278,10 @@ open func joinPairing(deviceName: String, choice: TrialPairingChoice, packet: Da
      *
      * # Errors
      *
-     * `Rejected` for a code that does not verify. The saved pairing stays
-     * as it was. `Stale` when this step expects no code.
+     * `Rejected` for a code that does not verify, or for a relationship that
+     * this phone made or accepted before. The saved pairing stays as it was.
+     * `Stale` when this step expects no code. `Unavailable` when the list of
+     * used relationships is full.
      */
 open func receivePairing(packet: Data)throws  -> TrialPairing  {
     return try  FfiConverterTypeTrialPairing_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -2296,7 +2302,8 @@ open func receivePairing(packet: Data)throws  -> TrialPairing  {
      * `Rejected` for a name without a valid normal form: this error does not
      * close the exchange. `Stale` while another pairing is not closed, or
      * for a contact that is not active. `Rejected` for a linked device.
-     * `Unavailable` when the contact list is full.
+     * `Unavailable` when the contact list or the list of used relationships
+     * is full.
      */
 open func startPairing(deviceName: String, choice: TrialPairingChoice)throws  -> TrialPairing  {
     return try  FfiConverterTypeTrialPairing_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -2526,11 +2533,12 @@ open func remoteStage()throws  -> String  {
 
     /**
      * Removes the device with its routes, requests, history and private label.
-     * A new pairing makes a new relationship, so no old packet can return.
+     * A new pairing makes a new relationship, so no old packet can return. The
+     * relationships of the device stay in the list of used relationships.
      *
      * # Errors
      *
-     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit.
+     * Rejects a signed revocation, a linked device, a block from before an upgrade, an unknown device and a failed commit. `Unavailable` when the list of used relationships is full.
      */
 open func removeDevice(relationshipId: Data)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
@@ -10502,10 +10510,10 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_join_pairing() != 36234) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_receive_pairing() != 45902) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_receive_pairing() != 13741) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_start_pairing() != 46004) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_start_pairing() != 21409) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_notification_invitation() != 8154) {
@@ -10547,7 +10555,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_remote_stage() != 29271) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_remove_device() != 2628) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_remove_device() != 1482) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_saved_devices() != 63614) {

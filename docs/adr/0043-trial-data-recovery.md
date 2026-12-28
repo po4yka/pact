@@ -53,6 +53,6 @@ Until 24 December 2026, two people compared two codes. A contact from such a bui
 | --- | --- | --- |
 | 1 through 7 | Production | Two compared codes |
 | 9 through 15 | Trial | Two compared codes |
-| 17 through 23 | Trial | The [sequence of the pairing registry](0038-candidate-decisions-and-trial-path.md#pairing-sequence) |
+| 17 through 24 | Trial | The [sequence of the pairing registry](0038-candidate-decisions-and-trial-path.md#pairing-sequence) |
 
-Each version is the layout number from 1 through 7, plus 0, 8 or 16.
+Each version is the layout number from 1 through 7, plus 0, 8 or 16. Layout 8 occurs only plus 16, as version 24.

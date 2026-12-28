@@ -186,6 +186,8 @@ pub(crate) const LIMIT: usize = 4 * 1024 * 1024;
 const MAX_PINS: u64 = 64;
 const MAX_ROWS: u64 = 4096;
 const MAX_SEEN: u64 = 32768;
+/// A full list stops new pairings in person: the phone cannot forget a value.
+const MAX_USED: u64 = 4096;
 
 pub(crate) struct Profile {
     pub(crate) card: Vec<u8>,
@@ -245,6 +247,10 @@ pub(crate) struct Journal {
     pub(crate) circle: std::collections::BTreeSet<Id>,
     pub(crate) rows: Vec<TrialHistory>,
     pub(crate) seen: std::collections::BTreeSet<(Id, Id)>,
+    /// Each relationship that a pairing in person made as initiator or
+    /// accepted as responder. It stays after the pairing failed or ended, and
+    /// after the contact was removed (pairing registry, Transcript).
+    pub(crate) used: std::collections::BTreeSet<Id>,
     pub(crate) approved: bool,
     pub(crate) original: Secret,
 }
