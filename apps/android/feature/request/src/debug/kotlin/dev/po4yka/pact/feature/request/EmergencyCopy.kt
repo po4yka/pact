@@ -17,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.EmergencyCopy
 import dev.po4yka.pact.core.ffi.EmergencyExport
 import dev.po4yka.pact.core.ffi.QrKind
