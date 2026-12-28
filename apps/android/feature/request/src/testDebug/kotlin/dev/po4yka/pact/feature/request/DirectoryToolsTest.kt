@@ -47,7 +47,7 @@ private const val CHECK = "Check a revocation code"
 private fun saved(blocked: Boolean) =
     SavedDevice(byteArrayOf(1), "Phone", "A", blocked, DeviceRemoval.Allowed)
 
-private fun ComposeContentTestRule.assertOrder(vararg rows: String) {
+internal fun ComposeContentTestRule.assertOrder(vararg rows: String) {
     val tops = rows.map { onNodeWithText(it).getUnclippedBoundsInRoot().top }
     assertEquals(tops.sorted().distinct(), tops)
 }

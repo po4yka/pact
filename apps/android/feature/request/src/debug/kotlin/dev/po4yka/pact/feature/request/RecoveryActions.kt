@@ -81,7 +81,7 @@ private fun RecoveryItem(
             val devices = model.persistent as? DeviceEnrollment ?: return
             var output by retain { mutableStateOf<DeviceDocument?>(null) }
             if (task.action == RecoveryAction.Introduction)
-                IntroductionActions(book, devices, operation) { output = it }
+                IntroductionActions(book, devices, operation, output = { output = it })
             else if (contact != null)
                 RotationActions(book, devices, operation, contact, output = { output = it })
             output?.let { document ->

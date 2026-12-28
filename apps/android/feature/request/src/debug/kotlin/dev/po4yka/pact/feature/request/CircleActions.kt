@@ -36,7 +36,11 @@ internal fun CircleActions(model: InboxModel, book: ContactBook) {
     if (!book.hasIdentity) return
     val operation = retain(model, book) { DirectoryOperation(model, book, RequestRoute.Manage) }
     var members by retain { mutableStateOf<ImmutableList<CircleMember>?>(null) }
-    TransferButton(R.string.circle_title) {
+    DirectoryRow(
+        R.string.circle_title,
+        R.drawable.request_circle,
+        supporting = stringResource(R.string.circle_hint),
+    ) {
         operation.run(R.string.circle_failed) {
             members = devices.circleMembers().toImmutableList()
         }

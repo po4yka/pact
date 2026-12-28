@@ -3,13 +3,18 @@
 package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.ffi.EmergencyCopy
@@ -72,12 +77,13 @@ internal fun ScanEmergency(
     qrContext: CoroutineContext = Dispatchers.Default,
 ) {
     val session = model.persistent ?: return
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var checked by remember { mutableStateOf<EmergencyCopy?>(null) }
+    var checked by retain { mutableStateOf<EmergencyCopy?>(null) }
     var notice by remember { mutableStateOf<Int?>(null) }
-    Text(stringResource(R.string.paper_help))
-    ScanPacket(session, radio, QrKind.Emergency, R.string.paper_scan, qrContext) { bytes ->
+    val row: @Composable (Int, () -> Unit) -> Unit = { label, open ->
+        DirectoryRow(label, R.drawable.request_pair, onClick = open)
+    }
+    ScanPacket(session, radio, QrKind.Emergency, R.string.paper_scan, qrContext, row) { bytes ->
         scope.launch {
             attemptTransfer({ notice = R.string.paper_invalid }) {
                 checked = withContext(qrContext) { readEmergencyCopy(bytes) }
@@ -85,19 +91,57 @@ internal fun ScanEmergency(
         }
     }
     checked?.let { copy ->
-        TransferConfirm(
-            R.string.confirm_share_revocation,
-            stringResource(R.string.paper_confirm, copy.deviceId),
-            {
-                checked = null
-                scope.launch {
-                    attemptTransfer({ notice = R.string.transfer_error }) {
-                        context.shareDocument(Document.Packet, encodeFile(copy.event, true))
-                    }
-                }
-            },
+        SendEmergencyCopy(
+            copy.deviceId,
+            { encodeFile(copy.event, true) },
+            { notice = it },
             { checked = null },
         )
     }
     TransferNotice(notice) { notice = null }
+}
+
+/** The question stays open behind the file picker, so a cancelled save does not lose the copy. */
+@Composable
+internal fun SendEmergencyCopy(
+    deviceId: String,
+    file: () -> ByteArray,
+    notify: (Int) -> Unit,
+    close: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    fun send(action: suspend (ByteArray) -> Unit) {
+        scope.launch {
+            attemptTransfer({ notify(R.string.transfer_error) }) {
+                action(file())
+                close()
+            }
+        }
+    }
+    val save =
+        savePicker(Document.Packet) { uri ->
+            send { bytes ->
+                context.writeDocument(uri, Document.Packet) { bytes }
+                notify(R.string.transfer_saved)
+            }
+        }
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(R.string.confirm_share_revocation)) },
+        text = {
+            Text(
+                stringResource(R.string.paper_confirm, deviceId),
+                Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
+            )
+        },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.transfer_save, save)
+            TransferButton(R.string.confirm_share_revocation) {
+                send { bytes -> context.shareDocument(Document.Packet, bytes) }
+            }
+        },
+        dismissButton = { TransferButton(R.string.confirm_cancel, close) },
+    )
 }

@@ -72,9 +72,10 @@ internal fun IntroductionActions(
     devices: DeviceEnrollment,
     operation: DirectoryOperation,
     output: (DeviceDocument) -> Unit,
+    row: @Composable (Int, () -> Unit) -> Unit = { label, open -> TransferButton(label, open) },
 ) {
     var expanded by retain { mutableStateOf(false) }
-    TransferButton(R.string.intro_title) { expanded = !expanded }
+    row(R.string.intro_title) { expanded = !expanded }
     fun close() {
         expanded = false
         operation.refreshOnClose()
