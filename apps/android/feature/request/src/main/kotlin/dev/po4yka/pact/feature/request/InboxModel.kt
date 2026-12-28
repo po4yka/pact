@@ -11,7 +11,6 @@ import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
-import dev.po4yka.pact.core.ffi.SavedDevice
 import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -320,6 +319,7 @@ class InboxModel(
             is RequestRoute.Payment -> if (!sending.value) mutableRoute.value = RequestRoute.Inbox
             is RequestRoute.History,
             is RequestRoute.Export,
+            RequestRoute.Blocked,
             is RequestRoute.Result,
             is RequestRoute.Send -> mutableRoute.value = RequestRoute.Inbox
         }
@@ -457,8 +457,6 @@ class InboxModel(
         directory.resumeDirectory(selected)
 
     internal fun revoke(contact: SavedContact) = directory.revoke(contact)
-
-    internal fun remove(device: SavedDevice) = directory.remove(device)
 
     internal fun cancel() = directory.cancel()
 

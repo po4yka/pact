@@ -58,7 +58,7 @@ internal fun ArchiveActions(
         if (book.hasIdentity) {
             ExportArchive(model, archive, operation, haptics)
             HistoricalData(archive, operation, applyHaptics) {
-                model.withSelection(book, model::startPairing)
+                model.withSelection(book, action = model::startPairing)
             }
         } else RestoreArchive(archive, operation, model.deviceName, model::restored)
     }

@@ -112,6 +112,9 @@ sealed interface RequestRoute {
 
     class Export(val text: String) : RequestRoute
 
+    /** The blocked devices of the current directory. */
+    data object Blocked : RequestRoute
+
     /** The review of [request] and its decision [flow]. */
     class Review(val request: PreparedRequest, val flow: DecisionFlow) : RequestRoute
 

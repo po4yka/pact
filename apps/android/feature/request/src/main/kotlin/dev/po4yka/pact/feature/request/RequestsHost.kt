@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -50,6 +51,7 @@ fun RequestsHost(
     openRequests: (() -> Unit)? = null,
 ) {
     val route by model.route.collectAsState()
+    val list = rememberLazyListState()
     val backProgress = rememberBackProgress()
     val report by rememberUpdatedState(onTask)
     val task = route.isTask
@@ -70,6 +72,7 @@ fun RequestsHost(
                 directory,
                 transfers,
                 openRequests,
+                list,
             )
         is RequestRoute.Proposal ->
             ConsentScreen(current, model, modifier.backPreview(backProgress))
@@ -89,6 +92,7 @@ fun RequestsHost(
                 modifier.backPreview(backProgress),
                 transfers,
             )
+        RequestRoute.Blocked -> BlockedDevicesScreen(model, modifier.backPreview(backProgress))
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
             ResultRoute(model, current, haptics, modifier.backPreview(backProgress))
@@ -120,7 +124,8 @@ private val RequestRoute.isTask: Boolean
             is RequestRoute.Proposal,
             is RequestRoute.Payment,
             is RequestRoute.History,
-            is RequestRoute.Export -> true
+            is RequestRoute.Export,
+            RequestRoute.Blocked -> true
         }
 
 @Composable
@@ -132,6 +137,7 @@ private fun InboxRoute(
     directory: Boolean = false,
     tools: TransferSlots? = null,
     openRequests: (() -> Unit)? = null,
+    list: LazyListState = rememberLazyListState(),
 ) {
     val state by model.state.collectAsState()
     val book by model.book.collectAsState()
@@ -151,7 +157,6 @@ private fun InboxRoute(
         return
     }
     if (book != null) tools?.notice?.invoke()
-    val list = rememberLazyListState()
     NewContactArrival(book, list)
     val kept = if (book == null) null else retainRetainedValuesStoreRegistry()
     InboxScreen(
@@ -193,8 +198,12 @@ internal fun InboxModel.inboxActions(
         history = if (displayed == null) null else ({ journal() }),
     )
 
-internal fun InboxModel.withSelection(displayed: ContactBook?, action: () -> Unit) {
-    if (route.value == RequestRoute.Inbox && book.value === displayed) action()
+internal fun InboxModel.withSelection(
+    displayed: ContactBook?,
+    screen: RequestRoute = RequestRoute.Inbox,
+    action: () -> Unit,
+) {
+    if (route.value == screen && book.value === displayed) action()
 }
 
 /** The two debug-only slots of the pairing flow. */
