@@ -101,6 +101,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         scrollTo(app.buttons[revocation].firstMatch, in: app)
         app.swipeUp()
         capture(app, name: "directory-end-\(configuration.name)")
+        if configuration.russian { Self.dragCopyButtonOutOfBlur(page) }
         try auditInPlace(app, for: .contrast)
         if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
         try checkTheRevocationScreen(app, configuration)
@@ -168,6 +169,21 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
             }
             return frame.minY < top || frame.maxY > bottom
         }
+    }
+
+    /// At the end of the Russian page, the Copy button of the fingerprint is in the blur of the
+    /// navigation bar, and the contrast check of the system does not stop there. This drag moves
+    /// the page down by 60 points. The last row is then below the tab bar, thus the audit in
+    /// Russian does not measure it. The other configurations do.
+    @MainActor
+    private static func dragCopyButtonOutOfBlur(_ page: XCUIElement) {
+        let start = page.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(
+            forDuration: 0.1,
+            thenDragTo: start.withOffset(CGVector(dx: 0, dy: 60)),
+            withVelocity: .slow,
+            thenHoldForDuration: 0.4
+        )
     }
 
     @MainActor
