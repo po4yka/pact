@@ -218,6 +218,12 @@
                 #expect(try await closes({ tasks(second, close: $0) }) { change(second) })
                 let third = await model()
                 #expect(try await closes({ manage(third, close: $0) }) { change(third) })
+                let fourth = await model()
+                #expect(
+                    try await closes({ RevocationCheck(model: fourth, close: $0) }) {
+                        change(fourth)
+                    }
+                )
             }
         }
 

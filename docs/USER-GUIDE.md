@@ -120,7 +120,7 @@ Pact finds the saved contact for a pasted message or an opened file and shows th
 
 A messenger can see who exchanged a message and when. Keep signed answers private. A recipient can share them with others. Cancelling a request stops acceptance on your phone. It cannot recall a copy you sent. If you close a request that you received without an answer, the other person gets no reply. You cannot open that request again. History keeps a record.
 
-Before you apply a signed revocation, compare the device name and full identifier on the confirmation screen with the device you want to block. Cancel if they differ. Pact checks the signed data and the saved contact again when you confirm. A preview alone does not change trust.
+To check the revocation code of a contact who lost a phone, open **Contacts** and select **Check a revocation code**. On iPhone, paste the code or select **Open a .pact file**. The row is there when Pact has a saved device. Before you apply a signed revocation, compare the device name and full identifier on the confirmation screen with the device you want to block. Cancel if they differ. Pact checks the signed data and the saved contact again when you confirm. A preview alone does not change trust.
 
 ### Identify a trial file
 

@@ -61,7 +61,7 @@ private struct DirectoryScreen: View {
     @State private var confirmCreate = false
     @State private var history = false
     @State private var lookup: HistoryLookup?
-    @State private var preview: RevocationPreview?
+    @State private var checking = false
     @State private var highlighted: Data?
     #if DEBUG
         @State private var circle = false
@@ -126,7 +126,7 @@ private struct DirectoryScreen: View {
                     tasks = false; details = nil; manage = false
                 #endif
                 revoking = nil; confirmCreate = false; history = false; lookup = nil
-                enlarged = nil
+                enlarged = nil; checking = false
             }
     }
 
@@ -155,6 +155,9 @@ private struct DirectoryScreen: View {
         .disabled(!model.canSwitch)
         .navigationDestination(isPresented: $history) {
             RequestHistory(model: model, lookup: lookup)
+        }
+        .navigationDestination(isPresented: $checking) {
+            RevocationCheck(model: model) { checking = false }
         }
         #if DEBUG
             .navigationDestination(isPresented: $manage) {
@@ -199,7 +202,6 @@ private struct DirectoryScreen: View {
                 )
             )
         }
-        .modifier(RevocationConfirmation(model: model, preview: $preview))
         .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
             .modifier(WaitingRowScroll(directory: model))
@@ -242,7 +244,7 @@ private struct DirectoryScreen: View {
                 #endif
                 contactActions(snapshot)
                 Section { PhoneLossGuide(trial: true) }
-                lostDevice(snapshot)
+                if snapshot.hasIdentity { lostDevice(snapshot) }
             }
         }
     }
@@ -374,6 +376,13 @@ extension DirectoryScreen {
         }
     }
 
+    private func hasSavedDevice(_ snapshot: JournalSnapshot) -> Bool {
+        #if DEBUG
+            if !snapshot.devices.isEmpty { return true }
+        #endif
+        return !snapshot.contacts.isEmpty
+    }
+
     private func lostDevice(_ snapshot: JournalSnapshot) -> some View {
         Section {
             if let data = snapshot.revocation {
@@ -384,14 +393,16 @@ extension DirectoryScreen {
                 Button(requestsText("Save revocation elsewhere")) {
                     SharePresenter.present(RevocationText.encode(data))
                 }
-            } else if snapshot.hasIdentity {
+            } else {
                 Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
             }
-            if model.invalidEvent {
-                Text(requestsText("This is not a Pact revocation code."))
+            if hasSavedDevice(snapshot) {
+                DirectoryRow(
+                    title: requestsText("Check a revocation code"),
+                    symbol: "checkmark.shield"
+                ) { checking = true }
+                .accessibilityIdentifier("directory.revocation")
             }
-            Text(requestsText("Paste a signed revocation for a lost device."))
-            RevocationPaste(model: model) { preview = $0 }
         } header: {
             Text(requestsText("Lost device"))
                 .foregroundStyle(Color(uiColor: .label))

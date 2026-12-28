@@ -39,7 +39,7 @@ extension InboxMessage {
             )
         case .nothingUsable:
             requestsText(
-                "The clipboard has no Pact request or answer. If it is a revocation code, use the paste button under “Lost device” in Contacts."
+                "The clipboard has no Pact request or answer. If it is a revocation code, open Contacts and tap “Check a revocation code”."
             )
         case .couldNotOpen where selected:
             requestsText(

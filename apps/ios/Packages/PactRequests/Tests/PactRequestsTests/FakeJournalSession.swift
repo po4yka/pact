@@ -43,6 +43,8 @@
             var keys = ReceiveGeneration(generation: 1, pending: [], overlap: false)
             /// The contacts whose key change a screen loaded.
             var rotations: [Data] = []
+            /// The device of each signed revocation. Without it, the check fails.
+            var preview: RevocationPreview?
             /// The next portable calls fail.
             var fails = false
             var unlockFailure: ApprovalError?
@@ -62,7 +64,10 @@
         }
 
         func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot {
-            state.withLock {
+            if case .previewRevocation = action, state.withLock({ $0.preview == nil }) {
+                throw ApprovalError.internalFailure
+            }
+            return state.withLock {
                 $0.actions.append(action)
                 if case .select(let id) = action, $0.selected?.contact.id != id,
                     let contact = $0.contacts.first(where: { $0.id == id })
@@ -84,7 +89,7 @@
                     recoveryTasks: $0.tasks,
                     devices: $0.devices,
                     revocation: nil,
-                    revocationPreview: nil
+                    revocationPreview: $0.preview
                 )
             }
         }

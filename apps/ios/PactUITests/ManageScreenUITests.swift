@@ -14,6 +14,20 @@ extension SavedPairingUITests {
     }
 
     @MainActor
+    func checkTheRevocationScreen(
+        _ app: XCUIApplication,
+        _ configuration: FlowConfiguration
+    ) throws {
+        tap(app, "directory.revocation")
+        XCTAssertTrue(element(app, "revocation.paste").waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(element(app, "revocation.file").exists)
+        capture(app, name: "revocation-check-\(configuration.name)")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(element(app, "directory.manage").waitForExistence(timeout: Self.timeout))
+    }
+
+    @MainActor
     func testEachToolForDevicesOpensFromTheManageScreen() throws {
         let configuration = FlowConfiguration(name: "en")
         let app = openDirectory(configuration)

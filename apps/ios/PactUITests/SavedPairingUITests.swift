@@ -103,6 +103,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         capture(app, name: "directory-end-\(configuration.name)")
         try auditInPlace(app, for: .contrast)
         if configuration.isEnglishAtDefaultSize { checkInClearView(app, Self.lowerRows) }
+        try checkTheRevocationScreen(app, configuration)
         try checkTheManageScreen(app, configuration)
         scrollTo(element(app, "directory.receive"), in: app)
         tap(app, "directory.receive")
@@ -146,7 +147,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     ]
     private static let lowerRows = [
         "Manage devices and recovery", "If you lose your phone", "Lost device",
-        "Create a revocation for this device",
+        "Create a revocation for this device", "Check a revocation code",
     ]
 
     /// Audits the page without a scroll. The page is longer than two screens, so a scroll of
