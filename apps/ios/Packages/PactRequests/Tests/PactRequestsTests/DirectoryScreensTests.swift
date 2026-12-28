@@ -101,7 +101,8 @@
 
         @Test func aNewPhoneShowsOnlyTheToolsThatWorkBeforeThePairing() async throws {
             let tools = [
-                "Link my devices", "Trust history", "Receive keys", "Introduce", "Trust circle",
+                "Link my devices", "Trust history", "Change receive key", "Introduce",
+                "Trust circle",
             ]
             let archive = ["Create encrypted archive", "Recovered data"]
             let always = ["Scan emergency copy", "Notifications"]

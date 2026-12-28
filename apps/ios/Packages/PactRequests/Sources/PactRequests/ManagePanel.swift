@@ -113,7 +113,7 @@
                 .accessibilityIdentifier("manage.trust")
                 if !snapshot.contacts.isEmpty {
                     DirectoryRow(
-                        title: requestsText("Receive keys"),
+                        title: requestsText("Change receive key"),
                         symbol: "key",
                         details: [requestsText("Confirm the new key with every contact.")]
                     ) { route = .receiveKeys }

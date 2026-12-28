@@ -7,7 +7,7 @@
 
     struct DeviceKeysPanel: View {
         let model: SavedInbox
-        @State private var progress: ReceiveGeneration?
+        @State var progress: ReceiveGeneration?
         @State private var confirm = false
         @State private var emergency = false
 
@@ -32,7 +32,6 @@
                             )
                         )
                     }
-                    contacts(progress)
                     Section {
                         Button(requestsText("Change key for all contacts")) { ask(false) }
                         Button(requestsText("Stop previous keys now"), role: .destructive) {
@@ -42,9 +41,10 @@
                 }
                 if let failure = model.failure { Text(failure) }
                 if model.busy { ProgressView() }
+                contacts
             }
             .disabled(model.busy)
-            .navigationTitle(Text(requestsText("Receive keys")))
+            .navigationTitle(Text(requestsText("Change receive key")))
             .navigationBarTitleDisplayMode(.inline)
             .task { await load(.deviceKeys) }
             .confirmationDialog(
@@ -67,7 +67,7 @@
             }
         }
 
-        private func contacts(_ progress: ReceiveGeneration) -> some View {
+        private var contacts: some View {
             Section {
                 ForEach(model.snapshot?.contacts ?? []) { contact in
                     NavigationLink {
@@ -78,7 +78,9 @@
                             Text(verbatim: contact.fingerprint.inValueOrder()).font(
                                 .caption.monospaced()
                             )
-                            if progress.pending.contains(contact.id) {
+                            if model.trust.paused(contact) {
+                                Text(TrustStatePresentation.suspended.content.label).font(.headline)
+                            } else if progress?.pending.contains(contact.id) == true {
                                 Text(requestsText("Key exchange required")).font(.headline)
                             }
                         }
