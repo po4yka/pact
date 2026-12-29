@@ -369,8 +369,8 @@ extension PresentationTests {
         @Test func archiveEntryKeepsDisplaySeparatorsOutOfTheSubmittedKey() {
             let key = String(repeating: "0a23b45f", count: 8)
             #expect(ArchiveKeyEntry.canSubmit(key))
-            let grouped = ArchiveKeyEntry.grouped(key)
-            #expect(grouped.split(separator: " ").count == 8)
+            let grouped = key.fingerprintLines(of: 4)
+            #expect(grouped.split(separator: "\n").count == 4)
             #expect(ArchiveKeyEntry.compact(grouped) == key)
             #expect(ArchiveKeyEntry.compact(" \(grouped)\n") == key)
             for invalid in [

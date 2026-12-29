@@ -3248,6 +3248,197 @@
         }
       }
     },
+    "File saved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم حفظ الملف"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soubor uložen"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filen er gemt"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei gespeichert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το αρχείο αποθηκεύτηκε"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File saved"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivo guardado"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiedosto tallennettu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichier enregistré"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הקובץ נשמר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल सेव हो गई"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fájl mentve"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File tersimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File salvato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルを保存しました"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ფაილი შენახულია"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일을 저장했어요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fail disimpan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filen er lagret"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestand opgeslagen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plik zapisany"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arquivo salvo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fișier salvat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл сохранён"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filen sparades"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกไฟล์แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dosya kaydedildi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл збережено"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã lưu tệp"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件已保存"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檔案已儲存"
+          }
+        }
+      }
+    },
     "If you are on a call, end it. Then call your contact on a number that you know." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4199,6 +4390,579 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "還沒有聯絡人"
+          }
+        }
+      }
+    },
+    "Nobody can open the archive without this key, and Pact cannot show it again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لأحد فتح الأرشيف دون هذا المفتاح، ولا يمكن لـ Pact إظهاره مرة أخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez tohoto klíče archiv nikdo neotevře a Pact ho už znovu nezobrazí."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen kan åbne arkivet uden denne nøgle, og Pact kan ikke vise den igen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne diesen Schlüssel kann niemand das Archiv öffnen, und Pact kann ihn nicht erneut anzeigen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χωρίς αυτό το κλειδί κανείς δεν μπορεί να ανοίξει την αρχειοθήκη και το Pact δεν μπορεί να το δείξει ξανά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody can open the archive without this key, and Pact cannot show it again."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie puede abrir el archivo de respaldo sin esta clave, y Pact no puede mostrarla de nuevo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kukaan ei voi avata arkistoa ilman tätä avainta, eikä Pact voi näyttää sitä uudelleen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne ne peut ouvrir l’archive sans cette clé, et Pact ne peut pas l’afficher de nouveau."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אף אחד לא יוכל לפתוח את הארכיון בלי המפתח הזה, ו-Pact לא יוכל להציג אותו שוב."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस कुंजी के बिना यह आर्काइव कोई भी नहीं खोल सकता, और Pact इसे दोबारा नहीं दिखा सकता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E kulcs nélkül az archívumot senki sem tudja megnyitni, és a Pact nem tudja újra megjeleníteni."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada yang dapat membuka arsip tanpa kunci ini, dan Pact tidak dapat menampilkannya lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuno può aprire l’archivio senza questa chiave, e Pact non può mostrarla di nuovo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この鍵がないと誰もアーカイブを開けず、Pactは鍵を二度と表示できません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ გასაღების გარეშე არქივს ვერავინ გახსნის და Pact მას ხელახლა ვერ აჩვენებს."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 키가 없으면 누구도 아카이브를 열 수 없고, Pact는 키를 다시 보여 줄 수 없어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada sesiapa dapat membuka arkib tanpa kunci ini, dan Pact tidak dapat menunjukkannya lagi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen kan åpne arkivet uten denne nøkkelen, og Pact kan ikke vise den igjen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand kan het archief openen zonder deze sleutel, en Pact kan hem niet opnieuw tonen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez tego klucza nikt nie otworzy archiwum, a Pact nie może pokazać go ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguém pode abrir o backup sem esta chave, e o Pact não pode mostrá-la de novo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeni nu poate deschide arhiva fără această cheie, iar Pact nu o poate arăta din nou."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без этого ключа никто не откроет архив, и Pact не сможет показать его снова."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utan nyckeln kan ingen öppna arkivet, och Pact kan inte visa den igen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากไม่มีคีย์นี้ จะไม่มีใครเปิดไฟล์เก็บถาวรได้ และ Pact แสดงคีย์นี้อีกไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu anahtar olmadan arşivi kimse açamaz ve Pact onu yeniden gösteremez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без цього ключа архів не відкрити нікому, і Pact не зможе показати його ще раз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không ai mở được bản lưu trữ nếu không có khóa này, và Pact không thể hiện lại khóa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有此密钥，任何人都无法打开归档，Pact 也无法再次显示它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有此金鑰，任何人都無法開啟封存檔，Pact 也無法再次顯示它。"
+          }
+        }
+      }
+    },
+    "Nobody can open the archive without this key. If Pact locks before you store the key, create a new archive." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لأحد فتح الأرشيف دون هذا المفتاح. إذا قُفل Pact قبل تخزين المفتاح، فيجب إنشاء أرشيف جديد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez tohoto klíče archiv nikdo neotevře. Pokud se Pact zamkne dřív, než klíč uložíte, vytvořte nový archiv."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen kan åbne arkivet uden denne nøgle. Låses Pact, før du har gemt nøglen, så opret et nyt arkiv."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne diesen Schlüssel kann niemand das Archiv öffnen. Wird Pact gesperrt, bevor Sie den Schlüssel aufbewahrt haben, erstellen Sie ein neues Archiv."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χωρίς αυτό το κλειδί κανείς δεν μπορεί να ανοίξει την αρχειοθήκη. Αν το Pact κλειδώσει πριν φυλάξετε το κλειδί, δημιουργήστε νέα αρχειοθήκη."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody can open the archive without this key. If Pact locks before you store the key, create a new archive."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie puede abrir el archivo de respaldo sin esta clave. Si Pact se bloquea antes de que guardes la clave, crea un archivo de respaldo nuevo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kukaan ei voi avata arkistoa ilman tätä avainta. Jos Pact lukittuu ennen kuin tallennat avaimen, luo uusi arkisto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne ne peut ouvrir l’archive sans cette clé. Si Pact se verrouille avant que vous ne conserviez la clé, créez une nouvelle archive."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אף אחד לא יוכל לפתוח את הארכיון בלי המפתח הזה. אם Pact ננעל לפני ששמרת את המפתח, יש ליצור ארכיון חדש."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस कुंजी के बिना यह आर्काइव कोई भी नहीं खोल सकता। कुंजी रखने से पहले Pact लॉक हो जाए तो नया आर्काइव बनाएँ।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E kulcs nélkül az archívumot senki sem tudja megnyitni. Ha a Pact a kulcs eltárolása előtt zárolódik, készítsen új archívumot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada yang dapat membuka arsip tanpa kunci ini. Jika Pact terkunci sebelum Anda menyimpan kunci, buat arsip baru."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuno può aprire l’archivio senza questa chiave. Se il blocco di Pact si attiva prima che tu abbia conservato la chiave, crea un nuovo archivio."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この鍵がないと誰もアーカイブを開けません。鍵を保管する前にPactがロックされた場合は、新しいアーカイブを作成してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ გასაღების გარეშე არქივს ვერავინ გახსნის. თუ Pact გასაღების შენახვამდე ჩაიკეტა, შექმენით ახალი არქივი."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 키가 없으면 누구도 아카이브를 열 수 없어요. 키를 따로 보관하기 전에 Pact가 잠기면 새 아카이브를 만드세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada sesiapa dapat membuka arkib tanpa kunci ini. Jika Pact terkunci sebelum anda menyimpan kunci, cipta arkib baharu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen kan åpne arkivet uten denne nøkkelen. Hvis Pact låses før du har lagret nøkkelen, må du opprette et nytt arkiv."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand kan het archief openen zonder deze sleutel. Als Pact wordt vergrendeld voordat je de sleutel hebt bewaard, maak dan een nieuw archief."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez tego klucza nikt nie otworzy archiwum. Jeśli Pact się zablokuje, zanim klucz zostanie zapisany, utwórz nowe archiwum."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguém pode abrir o backup sem esta chave. Se o Pact for trancado antes de você guardar a chave, crie um novo backup."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeni nu poate deschide arhiva fără această cheie. Dacă Pact se încuie înainte să păstrezi cheia, creează o arhivă nouă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без этого ключа никто не откроет архив. Если Pact заблокируется до того, как вы сохраните ключ, создайте новый архив."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utan nyckeln kan ingen öppna arkivet. Om Pact låses innan du har sparat nyckeln, skapa ett nytt arkiv."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากไม่มีคีย์นี้ จะไม่มีใครเปิดไฟล์เก็บถาวรได้ หาก Pact ล็อกก่อนที่คุณจะเก็บคีย์ ให้สร้างไฟล์เก็บถาวรใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu anahtar olmadan arşivi kimse açamaz. Anahtarı saklamadan Pact kilitlenirse yeni bir arşiv oluşturun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без цього ключа архів не відкрити нікому. Якщо Pact замкнеться, перш ніж ви збережете ключ, створіть новий архів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không ai mở được bản lưu trữ nếu không có khóa này. Nếu Pact khóa trước khi bạn cất khóa, hãy tạo bản lưu trữ mới."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有此密钥，任何人都无法打开归档。如果在你保存密钥之前 Pact 已锁定，请创建新的归档。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有此金鑰，任何人都無法開啟封存檔。如果在你保存金鑰前 Pact 已鎖定，請建立新的封存檔。"
+          }
+        }
+      }
+    },
+    "Pact cannot show this key again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact إظهار هذا المفتاح مرة أخرى"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tento klíč už znovu nezobrazí"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke vise denne nøgle igen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kann diesen Schlüssel nicht erneut anzeigen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπορεί να δείξει ξανά αυτό το κλειδί"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cannot show this key again"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no puede mostrar esta clave de nuevo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voi näyttää tätä avainta uudelleen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne peut pas afficher cette clé de nouveau"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא יוכל להציג שוב את המפתח הזה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact यह कुंजी दोबारा नहीं दिखा सकता"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact nem tudja újra megjeleníteni ezt a kulcsot"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menampilkan kunci ini lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non può mostrare di nuovo questa chiave"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pactはこの鍵を二度と表示できません"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ამ გასაღებს ხელახლა ვერ აჩვენებს"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact는 이 키를 다시 보여 줄 수 없어요"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menunjukkan kunci ini lagi"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke vise denne nøkkelen igjen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan deze sleutel niet opnieuw tonen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może ponownie pokazać tego klucza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não pode mostrar esta chave de novo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu poate arăta din nou această cheie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не сможет показать этот ключ снова"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan inte visa den här nyckeln igen"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact แสดงคีย์นี้อีกไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bu anahtarı yeniden gösteremez"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не зможе показати цей ключ ще раз"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không thể hiện lại khóa này"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 无法再次显示此密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法再次顯示此金鑰"
           }
         }
       }
@@ -5727,6 +6491,197 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請保存在此手機以外的地方。"
+          }
+        }
+      }
+    },
+    "Store the key separately from the file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب تخزين المفتاح منفصلًا عن الملف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klíč uložte odděleně od souboru."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opbevar nøglen adskilt fra filen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewahren Sie den Schlüssel getrennt von der Datei auf."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Φυλάξτε το κλειδί χωριστά από το αρχείο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store the key separately from the file."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda la clave separada del archivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä avain erillään tiedostosta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservez la clé séparément du fichier."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לשמור את המפתח בנפרד מהקובץ."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी को फ़ाइल से अलग रखें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kulcsot a fájltól külön tárolja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan kunci terpisah dari file."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conserva la chiave separatamente dal file."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鍵はファイルとは別に保管してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღები ფაილისგან ცალკე შეინახეთ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키를 파일과 따로 보관하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan kunci berasingan daripada fail."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppbevar nøkkelen atskilt fra filen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar de sleutel apart van het bestand."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przechowuj klucz oddzielnie od pliku."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarde a chave separada do arquivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Păstrează cheia separat de fișier."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Храните ключ отдельно от файла."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förvara nyckeln skild från filen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เก็บคีย์แยกจากไฟล์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtarı dosyadan ayrı saklayın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зберігайте ключ окремо від файлу."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cất khóa riêng khỏi tệp."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请将密钥与文件分开存放。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請將金鑰與檔案分開保存。"
           }
         }
       }
@@ -41448,6 +42403,197 @@
         }
       }
     },
+    "Write down the four rows. The numbers show their order. Do not enter the numbers when you restore. Tap a row to mark your place." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجب تدوين الصفوف الأربعة. تُظهر الأرقام ترتيبها. لا يجب إدخال هذه الأرقام عند الاستعادة. يمكن الضغط على صف لتحديد الموضع."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapište si všechny čtyři řádky. Čísla ukazují jejich pořadí. Při obnovení čísla nezadávejte. Klepnutím na řádek si označíte místo."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skriv de fire rækker ned. Tallene viser rækkefølgen. Indtast ikke tallene, når du gendanner. Tryk på en række for at markere, hvor du er."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreiben Sie die vier Zeilen auf. Die Nummern zeigen die Reihenfolge. Geben Sie die Nummern bei der Wiederherstellung nicht ein. Tippen Sie auf eine Zeile, um die Stelle zu markieren."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σημειώστε τις τέσσερις σειρές. Οι αριθμοί δείχνουν τη σειρά τους. Μην εισαγάγετε τους αριθμούς κατά την επαναφορά. Πατήστε μια σειρά για να σημειώσετε τη θέση σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write down the four rows. The numbers show their order. Do not enter the numbers when you restore. Tap a row to mark your place."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anota las cuatro filas. Los números muestran el orden. No ingreses los números al restaurar. Toca una fila para marcar dónde vas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjoita neljä riviä muistiin. Numerot osoittavat rivien järjestyksen. Älä syötä numeroita, kun palautat arkiston. Merkitse kohtasi napauttamalla riviä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notez les quatre lignes. Les numéros indiquent leur ordre. Ne saisissez pas les numéros lors de la restauration. Touchez une ligne pour vous repérer."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לרשום את ארבע השורות. המספרים מציינים את הסדר שלהן. אין להזין את המספרים בעת השחזור. אפשר להקיש על שורה כדי לסמן את המקום."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चारों पंक्तियाँ लिख लें। नंबर उनका क्रम दिखाते हैं। रीस्टोर करते समय ये नंबर न डालें। अपनी जगह याद रखने के लिए पंक्ति पर टैप करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Írja le a négy sort. A számok a sorrendet mutatják. Visszaállításkor ne írja be a számokat. Koppintson egy sorra a helye megjelöléséhez."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catat keempat baris. Nomor menunjukkan urutannya. Jangan masukkan nomor saat memulihkan. Ketuk baris untuk menandai posisi Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annota le quattro righe. I numeri indicano il loro ordine. Non inserire i numeri durante il ripristino. Tocca una riga per tenere il segno."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4行すべてを書き留めてください。番号は行の順序を示します。復元するときに番号は入力しないでください。行をタップすると、読んでいる位置に印が付きます。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ჩაიწერეთ ოთხივე რიგი. ნომრები მათ თანმიმდევრობას აჩვენებს. აღდგენისას ნომრები არ შეიყვანოთ. ადგილის მოსანიშნად შეეხეთ რიგს."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네 줄을 모두 적어 두세요. 번호는 줄의 순서예요. 복원할 때 번호는 입력하지 마세요. 줄을 탭해 위치를 표시하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tulis keempat-empat baris. Nombor menunjukkan susunannya. Jangan masukkan nombor semasa memulihkan. Ketik baris untuk menandakan tempat anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skriv ned de fire radene. Tallene viser rekkefølgen. Ikke skriv inn tallene når du gjenoppretter. Trykk på en rad for å markere hvor du er."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schrijf de vier rijen op. De nummers geven de volgorde aan. Voer de nummers niet in bij het herstellen. Tik op een rij om je plaats te markeren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zanotuj cztery wiersze. Numery wskazują ich kolejność. Nie wpisuj numerów podczas przywracania. Dotknij wiersza, aby zaznaczyć swoje miejsce."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anote as quatro linhas. Os números mostram a ordem. Não digite os números ao restaurar. Toque em uma linha para marcar onde você está."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notează cele patru rânduri. Numerele arată ordinea lor. Nu introduce numerele la restaurare. Atinge un rând pentru a-ți marca locul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запишите все четыре строки. Номера показывают их порядок. Не вводите номера при восстановлении. Коснитесь строки, чтобы не потерять место."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skriv ner de fyra raderna. Numren visar ordningen. Ange inte numren när du återställer. Tryck på en rad för att markera var du är."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จดทั้งสี่แถวไว้ หมายเลขบอกลำดับของแถว อย่าป้อนหมายเลขเมื่อกู้คืน แตะแถวเพื่อจำตำแหน่ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dört satırı bir yere yazın. Numaralar satırların sırasını gösterir. Geri yüklerken numaraları girmeyin. Kaldığınız yeri işaretlemek için bir satıra dokunun."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запишіть усі чотири рядки. Номери показують їхній порядок. Не вводьте номери під час відновлення. Торкніться рядка, щоб позначити місце."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi lại cả bốn hàng. Các số cho biết thứ tự của hàng. Không nhập các số này khi khôi phục. Chạm vào một hàng để đánh dấu vị trí."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写下全部四行。编号表示各行的顺序。恢复时请勿输入编号。点按某一行以标记你的位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抄下全部四列。編號表示各列的順序。還原時請勿輸入編號。點一下某一列以標記位置。"
+          }
+        }
+      }
+    },
     "You and your contact must then start again with a new code." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -77002,197 +78148,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法開啟或儲存封存檔。請檢查檔案和金鑰。"
-          }
-        }
-      }
-    },
-    "Save encrypted archive" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حفظ الأرشيف المشفّر"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uložit šifrovaný archiv"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gem krypteret arkiv"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verschlüsseltes Archiv speichern"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αποθήκευση κρυπτογραφημένης αρχειοθήκης"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save encrypted archive"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar el archivo de respaldo cifrado"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tallenna salattu arkisto"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer l’archive chiffrée"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "שמירת הארכיון המוצפן"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एन्क्रिप्टेड आर्काइव सेव करें"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Titkosított archívum mentése"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simpan arsip terenkripsi"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salva archivio cifrato"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暗号化アーカイブを保存"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "დაშიფრული არქივის შენახვა"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "암호화한 아카이브 저장"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simpan arkib yang disulitkan"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lagre kryptert arkiv"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versleuteld archief opslaan"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapisz zaszyfrowane archiwum"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salvar backup criptografado"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salvează arhiva criptată"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сохранить зашифрованный архив"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spara krypterat arkiv"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "บันทึกไฟล์เก็บถาวรที่เข้ารหัส"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Şifreli arşivi kaydet"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Зберегти зашифрований архів"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lưu bản lưu trữ mã hóa"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存加密归档"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "儲存加密封存檔"
           }
         }
       }
@@ -121505,388 +122460,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "我已保存金鑰"
-          }
-        }
-      }
-    },
-    "Nobody can open the archive without this key, and Pact cannot show it again. Did you also save the archive file? If not, close this message and tap “Save encrypted archive”. Pact discards a file that you did not save." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا يمكن لأحد فتح الأرشيف دون هذا المفتاح، ولا يمكن لـ Pact إظهاره مرة أخرى. هل حفظت ملف الأرشيف أيضًا؟ إذا لم تحفظه، فيجب إغلاق هذه الرسالة والضغط على «حفظ الأرشيف المشفّر». يتجاهل Pact الملف الذي لم تحفظه."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez tohoto klíče archiv nikdo neotevře a Pact ho už znovu nezobrazí. Uložili jste také soubor archivu? Pokud ne, zavřete tuto zprávu a klepněte na „Uložit šifrovaný archiv“. Neuložený soubor Pact zahodí."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ingen kan åbne arkivet uden denne nøgle, og Pact kan ikke vise den igen. Har du også gemt arkivfilen? Hvis ikke, så luk denne meddelelse, og tryk på “Gem krypteret arkiv”. Pact kasserer en fil, du ikke har gemt."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ohne diesen Schlüssel kann niemand das Archiv öffnen, und Pact kann ihn nicht erneut anzeigen. Haben Sie auch die Archivdatei gespeichert? Falls nicht, schließen Sie diese Meldung und tippen Sie auf „Verschlüsseltes Archiv speichern“. Pact verwirft eine Datei, die Sie nicht gespeichert haben."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Χωρίς αυτό το κλειδί κανείς δεν μπορεί να ανοίξει την αρχειοθήκη και το Pact δεν μπορεί να το δείξει ξανά. Αποθηκεύσατε και το αρχείο της αρχειοθήκης; Αν όχι, κλείστε αυτό το μήνυμα και πατήστε «Αποθήκευση κρυπτογραφημένης αρχειοθήκης». Το Pact απορρίπτει ένα αρχείο που δεν αποθηκεύσατε."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nobody can open the archive without this key, and Pact cannot show it again. Did you also save the archive file? If not, close this message and tap “Save encrypted archive”. Pact discards a file that you did not save."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nadie puede abrir el archivo de respaldo sin esta clave, y Pact no puede mostrarla de nuevo. ¿También guardaste el archivo? Si no, cierra este mensaje y toca “Guardar el archivo de respaldo cifrado”. Pact descarta un archivo que no guardaste."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kukaan ei voi avata arkistoa ilman tätä avainta, eikä Pact voi näyttää sitä uudelleen. Tallensitko myös arkistotiedoston? Jos et, sulje tämä viesti ja napauta ”Tallenna salattu arkisto”. Pact hylkää tiedoston, jota et ole tallentanut."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personne ne peut ouvrir l’archive sans cette clé, et Pact ne peut pas l’afficher de nouveau. Avez-vous aussi enregistré le fichier d’archive ? Sinon, fermez ce message et touchez « Enregistrer l’archive chiffrée ». Pact supprime un fichier que vous n’avez pas enregistré."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אף אחד לא יוכל לפתוח את הארכיון בלי המפתח הזה, ו-Pact לא יוכל להציג אותו שוב. שמרת גם את קובץ הארכיון? אם לא, יש לסגור את ההודעה הזו ולהקיש על ״שמירת הארכיון המוצפן״. ‏Pact מוחק קובץ שלא שמרת."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इस कुंजी के बिना यह आर्काइव कोई भी नहीं खोल सकता, और Pact इसे दोबारा नहीं दिखा सकता। क्या आपने आर्काइव फ़ाइल भी सेव की? अगर नहीं, तो यह संदेश बंद करें और “एन्क्रिप्टेड आर्काइव सेव करें” पर टैप करें। जो फ़ाइल आपने सेव नहीं की, उसे Pact हटा देता है।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "E kulcs nélkül az archívumot senki sem tudja megnyitni, és a Pact nem tudja újra megjeleníteni. Az archívumfájlt is mentette? Ha nem, zárja be ezt az üzenetet, és koppintson a „Titkosított archívum mentése” gombra. A Pact elveti a nem mentett fájlt."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tidak ada yang dapat membuka arsip tanpa kunci ini, dan Pact tidak dapat menampilkannya lagi. Apakah Anda juga sudah menyimpan file arsipnya? Jika belum, tutup pesan ini dan ketuk “Simpan arsip terenkripsi”. Pact membuang file yang tidak Anda simpan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessuno può aprire l’archivio senza questa chiave, e Pact non può mostrarla di nuovo. Hai salvato anche il file di archivio? Se no, chiudi questo messaggio e tocca “Salva archivio cifrato”. Pact scarta un file che non hai salvato."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "この鍵がないと誰もアーカイブを開けず、Pactは鍵を二度と表示できません。アーカイブファイルも保存しましたか。まだの場合は、このメッセージを閉じて「暗号化アーカイブを保存」をタップしてください。保存しなかったファイルは、Pactが破棄します。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ამ გასაღების გარეშე არქივს ვერავინ გახსნის და Pact მას ხელახლა ვერ აჩვენებს. არქივის ფაილიც შეინახეთ? თუ არა, დახურეთ ეს შეტყობინება და შეეხეთ „დაშიფრული არქივის შენახვა“-ს. შეუნახავ ფაილს Pact აუქმებს."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 키가 없으면 누구도 아카이브를 열 수 없고, Pact는 키를 다시 보여 줄 수 없어요. 아카이브 파일도 저장했나요? 저장하지 않았다면 이 메시지를 닫고 “암호화한 아카이브 저장”을 탭하세요. 저장하지 않은 파일은 Pact가 버려요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiada sesiapa dapat membuka arkib tanpa kunci ini, dan Pact tidak dapat menunjukkannya lagi. Adakah anda juga telah menyimpan fail arkib? Jika belum, tutup mesej ini dan ketik “Simpan arkib yang disulitkan”. Pact membuang fail yang tidak anda simpan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ingen kan åpne arkivet uten denne nøkkelen, og Pact kan ikke vise den igjen. Har du også lagret arkivfilen? Hvis ikke, lukk denne meldingen og trykk på «Lagre kryptert arkiv». Pact forkaster en fil du ikke har lagret."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Niemand kan het archief openen zonder deze sleutel, en Pact kan hem niet opnieuw tonen. Heb je ook het archiefbestand opgeslagen? Zo niet, sluit dit bericht en tik op “Versleuteld archief opslaan”. Pact gooit een bestand dat je niet hebt opgeslagen weg."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez tego klucza nikt nie otworzy archiwum, a Pact nie może pokazać go ponownie. Czy plik archiwum też został zapisany? Jeśli nie, zamknij ten komunikat i dotknij „Zapisz zaszyfrowane archiwum”. Pact odrzuca niezapisany plik."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ninguém pode abrir o backup sem esta chave, e o Pact não pode mostrá-la de novo. Você também salvou o arquivo? Se não, feche esta mensagem e toque em “Salvar backup criptografado”. O Pact descarta um arquivo que você não salvou."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nimeni nu poate deschide arhiva fără această cheie, iar Pact nu o poate arăta din nou. Ai salvat și fișierul arhivei? Dacă nu, închide acest mesaj și atinge „Salvează arhiva criptată”. Pact elimină un fișier pe care nu l-ai salvat."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Без этого ключа никто не откроет архив, и Pact не сможет показать его снова. Вы сохранили и сам файл архива? Если нет, закройте это сообщение и нажмите «Сохранить зашифрованный архив». Pact удалит несохранённый файл."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utan nyckeln kan ingen öppna arkivet, och Pact kan inte visa den igen. Har du också sparat arkivfilen? Om inte, stäng det här meddelandet och tryck på ”Spara krypterat arkiv”. Pact kastar en fil som du inte har sparat."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "หากไม่มีคีย์นี้ จะไม่มีใครเปิดไฟล์เก็บถาวรได้ และ Pact แสดงคีย์นี้อีกไม่ได้ คุณบันทึกไฟล์เก็บถาวรแล้วด้วยหรือยัง หากยัง ให้ปิดข้อความนี้แล้วแตะ “บันทึกไฟล์เก็บถาวรที่เข้ารหัส” Pact จะทิ้งไฟล์ที่คุณไม่ได้บันทึก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu anahtar olmadan arşivi kimse açamaz ve Pact onu yeniden gösteremez. Arşiv dosyasını da kaydettiniz mi? Kaydetmediyseniz bu mesajı kapatıp “Şifreli arşivi kaydet” düğmesine dokunun. Pact, kaydetmediğiniz dosyayı atar."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Без цього ключа архів не відкрити нікому, і Pact не зможе показати його ще раз. Ви зберегли також файл архіву? Якщо ні, закрийте це повідомлення й натисніть «Зберегти зашифрований архів». Незбережений файл Pact відкидає."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không ai mở được bản lưu trữ nếu không có khóa này, và Pact không thể hiện lại khóa. Bạn đã lưu cả tệp lưu trữ chưa? Nếu chưa, hãy đóng thông báo này và chạm “Lưu bản lưu trữ mã hóa”. Pact hủy tệp mà bạn chưa lưu."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "没有此密钥，任何人都无法打开归档，Pact 也无法再次显示它。归档文件也保存了吗？如果没有，请关闭此消息并点按“保存加密归档”。Pact 会丢弃你未保存的文件。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "沒有此金鑰，任何人都無法開啟封存檔，Pact 也無法再次顯示它。封存檔檔案也儲存了嗎？如果沒有，請關閉此訊息並點一下「儲存加密封存檔」。Pact 會捨棄你未儲存的檔案。"
-          }
-        }
-      }
-    },
-    "First tap “Save encrypted archive”. Then write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أولًا، يجب الضغط على «حفظ الأرشيف المشفّر». ثم يجب تدوين هذا المفتاح وتخزينه منفصلًا عن الملف. لا يمكن لـ Pact إظهاره مرة أخرى. إذا قُفل Pact قبل تخزين المفتاح، فيجب إنشاء أرشيف جديد."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nejdřív klepněte na „Uložit šifrovaný archiv“. Potom si tento klíč zapište a uložte odděleně od souboru. Pact ho už znovu nezobrazí. Pokud se Pact zamkne dřív, než klíč uložíte, vytvořte nový archiv."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tryk først på “Gem krypteret arkiv”. Skriv derefter denne nøgle ned, og opbevar den adskilt fra filen. Pact kan ikke vise den igen. Låses Pact, før du har gemt nøglen, så opret et nyt arkiv."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippen Sie zuerst auf „Verschlüsseltes Archiv speichern“. Schreiben Sie dann diesen Schlüssel auf und bewahren Sie ihn getrennt von der Datei auf. Pact kann ihn nicht erneut anzeigen. Wird Pact gesperrt, bevor Sie den Schlüssel aufbewahrt haben, erstellen Sie ein neues Archiv."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Πρώτα πατήστε «Αποθήκευση κρυπτογραφημένης αρχειοθήκης». Έπειτα σημειώστε αυτό το κλειδί και φυλάξτε το χωριστά από το αρχείο. Το Pact δεν μπορεί να το δείξει ξανά. Αν το Pact κλειδώσει πριν φυλάξετε το κλειδί, δημιουργήστε νέα αρχειοθήκη."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "First tap “Save encrypted archive”. Then write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primero toca “Guardar el archivo de respaldo cifrado”. Después anota esta clave y guárdala separada del archivo. Pact no puede mostrarla de nuevo. Si Pact se bloquea antes de que guardes la clave, crea un archivo de respaldo nuevo."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Napauta ensin ”Tallenna salattu arkisto”. Kirjoita sitten tämä avain muistiin ja säilytä se erillään tiedostosta. Pact ei voi näyttää sitä uudelleen. Jos Pact lukittuu ennen kuin tallennat avaimen, luo uusi arkisto."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touchez d’abord « Enregistrer l’archive chiffrée ». Notez ensuite cette clé et conservez-la séparément du fichier. Pact ne peut pas l’afficher de nouveau. Si Pact se verrouille avant que vous ne conserviez la clé, créez une nouvelle archive."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "קודם יש להקיש על ״שמירת הארכיון המוצפן״. לאחר מכן יש לרשום את המפתח הזה ולשמור אותו בנפרד מהקובץ. Pact לא יוכל להציג אותו שוב. אם Pact ננעל לפני ששמרת את המפתח, יש ליצור ארכיון חדש."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पहले “एन्क्रिप्टेड आर्काइव सेव करें” पर टैप करें। फिर यह कुंजी लिख लें और फ़ाइल से अलग रखें। Pact इसे दोबारा नहीं दिखा सकता। कुंजी रखने से पहले Pact लॉक हो जाए तो नया आर्काइव बनाएँ।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Először koppintson a „Titkosított archívum mentése” gombra. Ezután írja le ezt a kulcsot, és tárolja a fájltól külön. A Pact nem tudja újra megjeleníteni. Ha a Pact a kulcs eltárolása előtt zárolódik, készítsen új archívumot."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pertama, ketuk “Simpan arsip terenkripsi”. Lalu catat kunci ini dan simpan terpisah dari file. Pact tidak dapat menampilkannya lagi. Jika Pact terkunci sebelum Anda menyimpan kunci, buat arsip baru."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Per prima cosa tocca “Salva archivio cifrato”. Poi annota questa chiave e conservala separatamente dal file. Pact non può mostrarla di nuovo. Se il blocco di Pact si attiva prima che tu abbia conservato la chiave, crea un nuovo archivio."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "まず「暗号化アーカイブを保存」をタップしてください。次に、この鍵を書き留めて、ファイルとは別に保管してください。Pactは二度と表示できません。鍵を保管する前にPactがロックされた場合は、新しいアーカイブを作成してください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ჯერ შეეხეთ „დაშიფრული არქივის შენახვა“-ს. შემდეგ ჩაიწერეთ ეს გასაღები და ფაილისგან ცალკე შეინახეთ. Pact მას ხელახლა ვერ აჩვენებს. თუ Pact გასაღების შენახვამდე ჩაიკეტა, შექმენით ახალი არქივი."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "먼저 “암호화한 아카이브 저장”을 탭하세요. 그런 다음 이 키를 적어 두고 파일과 따로 보관하세요. Pact는 키를 다시 보여 줄 수 없어요. 키를 따로 보관하기 전에 Pact가 잠기면 새 아카이브를 만드세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mula-mula ketik “Simpan arkib yang disulitkan”. Kemudian tulis kunci ini dan simpannya berasingan daripada fail. Pact tidak dapat menunjukkannya lagi. Jika Pact terkunci sebelum anda menyimpan kunci, cipta arkib baharu."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trykk først på «Lagre kryptert arkiv». Skriv deretter ned denne nøkkelen og oppbevar den atskilt fra filen. Pact kan ikke vise den igjen. Hvis Pact låses før du har lagret nøkkelen, må du opprette et nytt arkiv."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tik eerst op “Versleuteld archief opslaan”. Schrijf daarna deze sleutel op en bewaar hem apart van het bestand. Pact kan hem niet opnieuw tonen. Als Pact wordt vergrendeld voordat je de sleutel hebt bewaard, maak dan een nieuw archief."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Najpierw dotknij „Zapisz zaszyfrowane archiwum”. Potem zanotuj ten klucz i przechowuj go oddzielnie od pliku. Pact nie może pokazać go ponownie. Jeśli Pact się zablokuje, zanim klucz zostanie zapisany, utwórz nowe archiwum."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primeiro toque em “Salvar backup criptografado”. Depois anote esta chave e guarde-a separada do arquivo. O Pact não pode mostrá-la de novo. Se o Pact for trancado antes de você guardar a chave, crie um novo backup."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mai întâi atinge „Salvează arhiva criptată”. Apoi notează această cheie și păstreaz-o separat de fișier. Pact nu o poate arăta din nou. Dacă Pact se încuie înainte să păstrezi cheia, creează o arhivă nouă."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сначала нажмите «Сохранить зашифрованный архив». Затем запишите ключ и храните его отдельно от файла. Pact не сможет показать его снова. Если Pact заблокируется до того, как вы сохраните ключ, создайте новый архив."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tryck först på ”Spara krypterat arkiv”. Skriv sedan ner nyckeln och förvara den skild från filen. Pact kan inte visa den igen. Om Pact låses innan du har sparat nyckeln, skapa ett nytt arkiv."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ก่อนอื่นให้แตะ “บันทึกไฟล์เก็บถาวรที่เข้ารหัส” จากนั้นจดคีย์นี้และเก็บแยกจากไฟล์ ทั้งนี้ Pact แสดงคีย์นี้อีกไม่ได้ หาก Pact ล็อกก่อนที่คุณจะเก็บคีย์ ให้สร้างไฟล์เก็บถาวรใหม่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Önce “Şifreli arşivi kaydet” düğmesine dokunun. Ardından bu anahtarı bir yere yazın ve dosyadan ayrı saklayın. Pact onu yeniden gösteremez. Anahtarı saklamadan Pact kilitlenirse yeni bir arşiv oluşturun."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Спочатку натисніть «Зберегти зашифрований архів». Потім запишіть цей ключ і зберігайте його окремо від файлу. Pact не зможе показати його ще раз. Якщо Pact замкнеться, перш ніж ви збережете ключ, створіть новий архів."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trước tiên chạm “Lưu bản lưu trữ mã hóa”. Sau đó ghi lại khóa này và cất riêng khỏi tệp. Pact không thể hiện lại khóa. Nếu Pact khóa trước khi bạn cất khóa, hãy tạo bản lưu trữ mới."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "先点按“保存加密归档”。然后写下此密钥，并与文件分开存放。Pact 无法再次显示它。如果在你保存密钥之前 Pact 已锁定，请创建新的归档。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請先點一下「儲存加密封存檔」。然後抄下此金鑰，並與檔案分開保存。Pact 無法再次顯示它。如果在你保存金鑰前 Pact 已鎖定，請建立新的封存檔。"
           }
         }
       }

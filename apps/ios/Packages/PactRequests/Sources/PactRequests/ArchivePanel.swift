@@ -22,15 +22,6 @@
         static func canSubmit(_ input: String) -> Bool {
             input.utf8.count == 64 && hasValidCharacters(input)
         }
-
-        static func grouped(_ key: String) -> String {
-            var display = ""
-            for (index, character) in key.enumerated() {
-                if index > 0 && index.isMultiple(of: 8) { display.append(" ") }
-                display.append(character)
-            }
-            return display
-        }
     }
 
     struct ArchivePanel: View {
@@ -42,7 +33,7 @@
         @State private var importing = false
         @State private var exportConsent = false
         @State private var document: TransferFile?
-        @State private var output: TransferFile?
+        @State private var created = NewArchiveKey()
         @State private var file: Data?
         @State private var key = ""
         /// Fixed while the panel is open, because a restore creates the identity.
@@ -60,7 +51,7 @@
         }
 
         /// Nobody can open the archive without this key, and Pact cannot show it again.
-        private var keyOnScreen: Bool { output != nil }
+        private var keyOnScreen: Bool { created.visible != nil }
 
         var body: some View {
             NavigationStack {
@@ -76,11 +67,11 @@
                     }
             }
             .privacyCover()
-            .interactiveDismissDisabled(model.busy || keyOnScreen)
+            .interactiveDismissDisabled(model.busy || created.exists)
             .keepsScreenOn(keyOnScreen)
-            .modifier(TransferExport(document: $document))
+            .modifier(TransferExport(document: $document, finished: finishSave))
             .onChange(of: phase) { _, next in
-                if next == .background, !keyOnScreen, file == nil { close() }
+                if next == .background, !created.exists, file == nil { close() }
             }
             .confirmationDialog(
                 Text(requestsText("Did you store the recovery key?")),
@@ -90,7 +81,7 @@
             } message: {
                 Text(
                     requestsText(
-                        "Nobody can open the archive without this key, and Pact cannot show it again. Did you also save the archive file? If not, close this message and tap “Save encrypted archive”. Pact discards a file that you did not save."
+                        "Nobody can open the archive without this key, and Pact cannot show it again."
                     )
                 )
             }
@@ -120,7 +111,9 @@
                     Text(
                         restores
                             ? requestsText("Restore archive")
-                            : requestsText("Create encrypted archive")
+                            : keyOnScreen
+                                ? requestsText("Recovery key")
+                                : requestsText("Create encrypted archive")
                     )
                 )
                 .fileImporter(
@@ -133,21 +126,12 @@
             }
         }
 
-        private var export: some View {
+        @ViewBuilder private var export: some View {
+            if let key = created.visible {
+                RecoveryKeyRows(key: key) { storedConsent = true }
+            }
             Section {
-                if let output {
-                    Text(
-                        requestsText(
-                            "First tap “Save encrypted archive”. Then write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive."
-                        )
-                    )
-                    Text(verbatim: ArchiveKeyEntry.grouped(key).inValueOrder())
-                        .font(.body.monospaced())
-                        .privacySensitive()
-                        .fixedSize(horizontal: false, vertical: true)
-                    Button(requestsText("Save encrypted archive")) { document = output }
-                    Button(requestsText("I stored the key")) { storedConsent = true }
-                } else {
+                if !keyOnScreen {
                     Button(requestsText("Create encrypted archive")) { exportConsent = true }
                         .confirmationDialog(
                             Text(requestsText("Export contacts, history and settings?")),
@@ -227,19 +211,26 @@
                 restored = true
                 failed = result == nil
             } else if case .archive(let bytes, let recoveryKey) = result {
-                output = TransferFile(bytes, type: .archive)
-                key = recoveryKey
+                created.create(recoveryKey)
+                document = TransferFile(bytes, type: .archive)
                 model.archiveKeyPending = true
             } else {
                 failed = true
             }
         }
 
+        /// Without a saved file the key is useless. The next attempt makes a new archive.
+        private func finishSave(_ success: Bool) {
+            guard !retired else { return }
+            created.finishSave(success)
+            if !created.exists { forget() }
+        }
+
         private func forget() {
             model.archiveKeyPending = false
             key = ""
             document = nil
-            output = nil
+            created = NewArchiveKey()
             file = nil
         }
 

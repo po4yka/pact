@@ -135,6 +135,63 @@ extension SavedPairingUITests {
         capture(app, name: "revocation-not-saved")
     }
 
+    /// The system file picker is real. A canceled save shows no key.
+    @MainActor
+    func testTheRecoveryKeyShowsOnlyAfterTheFileIsSaved() throws {
+        let configuration = FlowConfiguration(name: "en")
+        let app = openDirectory(configuration)
+        pair(app, configuration)
+        tap(app, "directory.manage")
+        tap(app, "manage.archive")
+        let row = element(app, "archive.key.row.1")
+        startArchive(app)
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: Self.pairingTimeout))
+        XCTAssertFalse(row.exists)
+        capture(app, name: "archive-save")
+        cancel.tap()
+        startArchive(app)
+        XCTAssertFalse(row.exists, "A canceled save shows no key")
+        let save = app.buttons["Save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: Self.pairingTimeout))
+        save.tap()
+        let replace = app.buttons["Replace"].firstMatch
+        if !row.waitForExistence(timeout: Self.timeout), replace.exists { replace.tap() }
+        XCTAssertTrue(row.waitForExistence(timeout: Self.timeout))
+        row.tap()
+        XCTAssertTrue(row.isSelected)
+        capture(app, name: "archive-key")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        app.navigationBars.buttons["Close"].firstMatch.tap()
+        let stored = app.buttons.matching(identifier: "I stored the key")
+        XCTAssertTrue(
+            message(app, "Nobody can open the archive without this key, and")
+                .waitForExistence(timeout: Self.timeout)
+        )
+        XCTAssertTrue(row.exists, "Close asks before the key goes away")
+        stored.allElementsBoundByIndex.last?.tap()
+        XCTAssertTrue(row.waitForNonExistence(timeout: Self.timeout))
+    }
+
+    /// The system does not show the title of a confirmation that points to its button.
+    @MainActor
+    private func message(_ app: XCUIApplication, _ start: String) -> XCUIElement {
+        app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", start)).firstMatch
+    }
+
+    @MainActor
+    private func startArchive(_ app: XCUIApplication) {
+        let create = app.buttons["Create encrypted archive"].firstMatch
+        XCTAssertTrue(create.wait(for: \.isHittable, toEqual: true, timeout: Self.pairingTimeout))
+        create.tap()
+        XCTAssertTrue(
+            message(app, "Anyone with the file and key")
+                .waitForExistence(timeout: Self.timeout)
+        )
+        app.buttons.matching(identifier: "Create encrypted archive").allElementsBoundByIndex.last?
+            .tap()
+    }
+
     @MainActor
     func testEachToolForDevicesOpensFromTheManageScreen() throws {
         let configuration = FlowConfiguration(name: "en")

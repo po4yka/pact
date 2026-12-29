@@ -109,6 +109,8 @@
 
     struct TransferExport: ViewModifier {
         @Binding var document: TransferFile?
+        /// Runs when the user leaves the file picker: true only after the system wrote the file.
+        var finished: (Bool) -> Void = { _ in }
         @State private var failed = false
 
         func body(content: Content) -> some View {
@@ -119,11 +121,17 @@
                         set: { if !$0 { document = nil } }
                     ),
                     document: document,
-                    contentType: document?.type.content ?? .data,
+                    contentTypes: document.map { [$0.type.content] } ?? [],
                     defaultFilename: document?.filename ?? "Pact"
                 ) { result in
-                    if case .failure = result { failed = true }
+                    var saved = true
+                    if case .failure = result { saved = false }
+                    failed = !saved
                     document = nil
+                    finished(saved)
+                } onCancellation: {
+                    document = nil
+                    finished(false)
                 }
                 .alert(Text(requestsText("Could not save the file.")), isPresented: $failed) {}
         }
