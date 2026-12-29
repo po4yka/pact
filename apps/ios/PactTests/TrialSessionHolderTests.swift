@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactHandover
     import PactRequests
     import Synchronization
     import Testing
@@ -119,6 +120,20 @@
             trial.setCaptured(false)
             #expect(trial.receive(url) == .unavailable)
             #expect(opened.value == 1)
+        }
+
+        @Test func aSharedCapsuleStaysWhilePactCannotTakeIt() throws {
+            let trial = holder()
+            let file = FileManager.default.temporaryDirectory.appending(path: "\(UUID()).pact")
+            #expect(!trial.receiveShared(file))
+            #expect(try SharedCapsule.save(CapsuleText.encode(Data([1])), to: file))
+            defer { try? FileManager.default.removeItem(at: file) }
+            trial.setCaptured(true)
+            #expect(!trial.receiveShared(file))
+            trial.setCaptured(false)
+            secure.value = false
+            #expect(!trial.receiveShared(file))
+            #expect(FileManager.default.fileExists(atPath: file.path()))
         }
 
         @Test func theLimitIsFiveMinutes() {

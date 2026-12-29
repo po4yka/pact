@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
-import PactDesign
 import SwiftUI
 
 /// Why a check did not give a device, or why the block of the device was not saved.

@@ -712,7 +712,7 @@ A representation adds no meaning. Each import is untrusted input: the bounded pa
 
 A trust event envelope has the same three representations. It can go inside a capsule, or as an open signed object without a capsule. An open envelope contains bundle hashes, permissions, and signatures. It is not confidential ([§16.2](#162-metadata)). Pact accepts it only if its endorsements verify against a pinned bundle and against the policy that was in force before the event ([§11.2](#112-governing-events)).
 
-The design opens a capsule through the file type association and through a URL scheme of Pact. At this time, debug and trial builds register the file types, and the Android debug build also accepts shared text. No build registers a URL scheme ([ADR-051](adr/0051-delivery-hints.md#not-included)), and a release build registers no file type. Universal Links and App Links are not required, because they need a domain, and a domain can be blocked. This has a platform risk: iOS 27 deprecates `canOpenURL:` and recommends universal links in place of custom URL schemes. The scheme itself is not deprecated. [iOS 27 release notes][s-apple-ios27]. Long base64 payloads in URLs are not recommended: a URL can go into history, analytics, the clipboard, and logs. A link is used for a limited invitation, with a mandatory check of the addressee and the content.
+The design opens a capsule through the file type association and through a URL scheme of Pact. At this time, debug and trial builds register the file types, and both debug builds also accept shared text, on iOS through a [share extension](adr/0056-ios-share-extension.md). No build registers a URL scheme ([ADR-051](adr/0051-delivery-hints.md#not-included)), and a release build registers no file type. Universal Links and App Links are not required, because they need a domain, and a domain can be blocked. This has a platform risk: iOS 27 deprecates `canOpenURL:` and recommends universal links in place of custom URL schemes. The scheme itself is not deprecated. [iOS 27 release notes][s-apple-ios27]. Long base64 payloads in URLs are not recommended: a URL can go into history, analytics, the clipboard, and logs. A link is used for a limited invitation, with a mandatory check of the addressee and the content.
 
 ### 8.4. Local channel
 
@@ -1247,7 +1247,7 @@ A privacy overlay and a cancel of an operation are different actions. `scenePhas
 
 ### 13.5. Process protection
 
-The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YES`) in the Debug and the Release configuration. `apps/ios/Pact/Pact.entitlements` is the entitlements file of both configurations. It has these keys:
+The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YES`) in the Debug and the Release configuration. `apps/ios/Pact/Pact.entitlements` is the entitlements file of both configurations. The [share extension](adr/0056-ios-share-extension.md) has its own file with the same keys. They are:
 
 | Entitlement | Value | Effect |
 | --- | --- | --- |
@@ -2102,6 +2102,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-053](adr/0053-new-request-types.md) | Request types for a call, new details and a second opinion | Candidate. The owner decided all eight questions: three new intent types and a remote pairing in the first version, with the full commitment in a verified chat, and more requests for remote contacts after 24 hours. The release crates have the codec and the vectors of the types. No screen offers them. |
 | [ADR-054](adr/0054-biometric-approval-key.md) | Optional biometric approval key | Draft. Version 1 gets a second approval key that works only with the current biometric set, set at a pairing. The result shows which key signed. The checks before acceptance are open. |
 | [ADR-055](adr/0055-ios-boot-identifier.md) | Boot identifier on iOS in shared memory | Accepted. iOS refuses `kern.bootsessionuuid`, so the first reader after a restart puts a random number in shared memory of the App Group. No test on an iPhone covers a clock change or a restart. |
+| [ADR-056](adr/0056-ios-share-extension.md) | Share extension on iOS | Accepted for version 1, candidate for the trial. A separate process without keys gives one encrypted capsule to Pact through the App Group. The checks on an iPhone are open. |
 
 ## 21. Glossary
 

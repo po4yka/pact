@@ -5,6 +5,7 @@
     import Dispatch
     import Foundation
     import PactCoreFFI
+    import PactHandover
     import PactRequests
     import Synchronization
     import SwiftUI

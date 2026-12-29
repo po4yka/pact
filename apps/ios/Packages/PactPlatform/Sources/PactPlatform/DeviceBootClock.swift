@@ -7,19 +7,19 @@ internal import Synchronization
 
 /// Boot evidence used only to limit local use of the previous recipient key.
 public enum DeviceBootClock {
-    /// The sandbox accepts only a name that starts with the App Group of the app.
-    private static let memory = "group.dev.po4yka.pact/boot"
+    #if targetEnvironment(simulator)
+        /// A simulator gets the memory of its host, which survives a simulator restart.
+        private static let memory: String? = nil
+    #else
+        /// The sandbox accepts only a name that starts with the App Group of the app.
+        private static let memory: String? = "group.dev.po4yka.pact/boot"
+    #endif
 
-    /// Returns no sample if the system refuses the shared memory. A simulator gets the memory of
-    /// its host, which survives a simulator restart.
+    /// Returns no sample on a simulator, or if the system refuses the shared memory.
     public static func read() -> VaultBootTime? {
-        #if targetEnvironment(simulator)
-            return nil
-        #else
-            let nanos = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)
-            guard nanos > 0, let id = bootID(memory: memory) else { return nil }
-            return VaultBootTime(bootID: id, elapsedMillis: nanos / 1_000_000)
-        #endif
+        let nanos = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)
+        guard nanos > 0, let memory, let id = bootID(memory: memory) else { return nil }
+        return VaultBootTime(bootID: id, elapsedMillis: nanos / 1_000_000)
     }
 
     /// Two random numbers that the first reader after a restart puts in POSIX shared memory. The

@@ -2,6 +2,7 @@
 
 #if DEBUG
     import Foundation
+    import PactHandover
     import SwiftUI
     import UIKit
     import UniformTypeIdentifiers
@@ -15,7 +16,7 @@
 
         var limit: Int {
             switch self {
-            case .capsule: 68 * 1024
+            case .capsule: SharedCapsule.maximumLength
             case .device: 65_536
             case .invite: 32_768
             case .paper, .archive: 16 * 1024 * 1024

@@ -193,7 +193,10 @@
             ]
         }
 
-        func read() throws -> Data? {
+        func read() throws -> Data? { try find()?.data }
+
+        /// Refuses an item of an App Group, because the share extension can write one (ADR-056).
+        private func find() throws -> (data: Data, reference: Data)? {
             let context = LAContext()
             context.interactionNotAllowed = true
             defer { context.invalidate() }
@@ -201,18 +204,21 @@
             item[kSecUseAuthenticationContext] = context
             item[kSecReturnAttributes] = true
             item[kSecReturnData] = true
+            item[kSecReturnPersistentRef] = true
             item[kSecMatchLimit] = kSecMatchLimitOne
             var result: CFTypeRef?
             let code = unsafe SecItemCopyMatching(item as CFDictionary, &result)
             if code == errSecItemNotFound { return nil }
             guard code == errSecSuccess, let attributes = result as? [CFString: Any],
+                (attributes[kSecAttrAccessGroup] as? String)?.hasPrefix("group.") != true,
+                let reference = attributes[kSecValuePersistentRef] as? Data,
                 attributes[kSecAttrAccessible] as? String
                     == kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly as String,
                 attributes[kSecAttrSynchronizable] as? Bool == false,
                 let data = attributes[kSecValueData] as? Data,
                 (1...(256 * 1024)).contains(data.count)
             else { throw TrialFailure.unavailable }
-            return data
+            return (data, reference)
         }
 
         func add(_ data: Data) throws {
@@ -224,12 +230,18 @@
             }
         }
 
+        /// Changes only the item that `find` accepted. A search would also change an equal item in
+        /// the App Group and give it the new data.
         func replace(_ data: Data) throws {
+            guard let reference = try find()?.reference else { throw TrialFailure.outcomeUnknown }
             let context = LAContext()
             context.interactionNotAllowed = true
             defer { context.invalidate() }
-            var selector = query
-            selector[kSecUseAuthenticationContext] = context
+            let selector: [CFString: Any] = [
+                kSecValuePersistentRef: reference,
+                kSecUseDataProtectionKeychain: true,
+                kSecUseAuthenticationContext: context,
+            ]
             let change = [kSecValueData: data]
             guard SecItemUpdate(selector as CFDictionary, change as CFDictionary) == errSecSuccess
             else {

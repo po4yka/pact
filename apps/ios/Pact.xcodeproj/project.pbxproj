@@ -13,6 +13,9 @@
 		A1C0DE000000000000000013 /* PactPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000023 /* PactPlatform */; };
 		A1C0DE000000000000000014 /* PactVault in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000024 /* PactVault */; };
 		A1C0DE000000000000000015 /* PactRequests in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000025 /* PactRequests */; };
+		A1C0DE000000000000000101 /* PactHandover in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000110 /* PactHandover */; };
+		A1C0DE000000000000000102 /* PactHandover in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000111 /* PactHandover */; };
+		A1C0DE000000000000000103 /* PactShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1C0DE000000000000000107 /* PactShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -30,12 +33,34 @@
 			remoteGlobalIDString = A1C0DE000000000000000080;
 			remoteInfo = Pact;
 		};
+		A1C0DE000000000000000104 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1C0DE0000000000000000A0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1C0DE00000000000000010C;
+			remoteInfo = PactShare;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1C0DE000000000000000106 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1C0DE000000000000000103 /* PactShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A1C0DE000000000000000040 /* Pact.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pact.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1C0DE000000000000000041 /* PactTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PactTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1C0DE000000000000000042 /* PactUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PactUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1C0DE000000000000000107 /* PactShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PactShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -54,6 +79,11 @@
 			path = PactUITests;
 			sourceTree = "<group>";
 		};
+		A1C0DE000000000000000108 /* PactShare */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PactShare;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -67,6 +97,7 @@
 				A1C0DE000000000000000013 /* PactPlatform in Frameworks */,
 				A1C0DE000000000000000014 /* PactVault in Frameworks */,
 				A1C0DE000000000000000015 /* PactRequests in Frameworks */,
+				A1C0DE000000000000000101 /* PactHandover in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +115,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1C0DE000000000000000109 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1C0DE000000000000000102 /* PactHandover in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -91,6 +130,7 @@
 			isa = PBXGroup;
 			children = (
 				A1C0DE000000000000000050 /* Pact */,
+				A1C0DE000000000000000108 /* PactShare */,
 				A1C0DE000000000000000051 /* PactTests */,
 				A1C0DE000000000000000052 /* PactUITests */,
 				A1C0DE000000000000000071 /* Products */,
@@ -101,6 +141,7 @@
 			isa = PBXGroup;
 			children = (
 				A1C0DE000000000000000040 /* Pact.app */,
+				A1C0DE000000000000000107 /* PactShare.appex */,
 				A1C0DE000000000000000041 /* PactTests.xctest */,
 				A1C0DE000000000000000042 /* PactUITests.xctest */,
 			);
@@ -117,10 +158,12 @@
 				A1C0DE0000000000000000C0 /* Sources */,
 				A1C0DE000000000000000060 /* Frameworks */,
 				A1C0DE0000000000000000B0 /* Resources */,
+				A1C0DE000000000000000106 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1C0DE000000000000000105 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A1C0DE000000000000000050 /* Pact */,
@@ -133,6 +176,7 @@
 				A1C0DE000000000000000023 /* PactPlatform */,
 				A1C0DE000000000000000024 /* PactVault */,
 				A1C0DE000000000000000025 /* PactRequests */,
+				A1C0DE000000000000000110 /* PactHandover */,
 			);
 			productName = Pact;
 			productReference = A1C0DE000000000000000040 /* Pact.app */;
@@ -179,6 +223,29 @@
 			productName = PactUITests;
 			productReference = A1C0DE000000000000000042 /* PactUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A1C0DE00000000000000010C /* PactShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1C0DE00000000000000010D /* Build configuration list for PBXNativeTarget "PactShare" */;
+			buildPhases = (
+				A1C0DE00000000000000010A /* Sources */,
+				A1C0DE000000000000000109 /* Frameworks */,
+				A1C0DE00000000000000010B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A1C0DE000000000000000108 /* PactShare */,
+			);
+			name = PactShare;
+			packageProductDependencies = (
+				A1C0DE000000000000000111 /* PactHandover */,
+			);
+			productName = PactShare;
+			productReference = A1C0DE000000000000000107 /* PactShare.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -256,6 +323,7 @@
 			projectRoot = "";
 			targets = (
 				A1C0DE000000000000000080 /* Pact */,
+				A1C0DE00000000000000010C /* PactShare */,
 				A1C0DE000000000000000081 /* PactTests */,
 				A1C0DE000000000000000082 /* PactUITests */,
 			);
@@ -278,6 +346,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A1C0DE0000000000000000B2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1C0DE00000000000000010B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -308,6 +383,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1C0DE00000000000000010A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -320,6 +402,11 @@
 			isa = PBXTargetDependency;
 			target = A1C0DE000000000000000080 /* Pact */;
 			targetProxy = A1C0DE000000000000000092 /* PBXContainerItemProxy */;
+		};
+		A1C0DE000000000000000105 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1C0DE00000000000000010C /* PactShare */;
+			targetProxy = A1C0DE000000000000000104 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -426,6 +513,7 @@
 				ENABLE_ENHANCED_SECURITY = YES;
 				ENABLE_POINTER_AUTHENTICATION = NO;
 				ENABLE_PREVIEWS = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = PactShare.appex;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Pact;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = YES;
@@ -499,6 +587,48 @@
 			};
 			name = Release;
 		};
+		A1C0DE00000000000000010E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PactShare/PactShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_POINTER_AUTHENTICATION = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Share-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Pact;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.po4yka.pact.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		A1C0DE00000000000000010F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = PactShare/PactShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_POINTER_AUTHENTICATION = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Share-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Pact;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.po4yka.pact.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -534,6 +664,15 @@
 			buildConfigurations = (
 				A1C0DE0000000000000000D6 /* Debug */,
 				A1C0DE0000000000000000D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1C0DE00000000000000010D /* Build configuration list for PBXNativeTarget "PactShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1C0DE00000000000000010E /* Debug */,
+				A1C0DE00000000000000010F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -591,6 +730,14 @@
 		A1C0DE000000000000000025 /* PactRequests */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PactRequests;
+		};
+		A1C0DE000000000000000110 /* PactHandover */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PactHandover;
+		};
+		A1C0DE000000000000000111 /* PactHandover */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PactHandover;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
