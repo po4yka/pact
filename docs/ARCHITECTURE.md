@@ -71,7 +71,7 @@ This answer is more useful than a shared family password. It contains individual
 | Shared implementation | Rust: protocol state, verification, policies, serialization, cryptographic providers |
 | iOS | Native SwiftUI, CryptoKit, Secure Enclave, Keychain, LocalAuthentication |
 | Android | Native Compose, Android Keystore / KeyMint, BiometricPrompt, available hardware mechanisms |
-| Action signature | ECDSA P-256/SHA-256 **and** ML-DSA-87; verification of both is mandatory; external analysis before release |
+| Action signature | ECDSA P-256/SHA-256 **and** ML-DSA-87; verification of both is mandatory; analysis of the frozen profile before release ([§17.7](#177-external-review)) |
 | Capsule encryption | Candidate: HPKE Base + X-Wing + HKDF-SHA-256 + AES-256-GCM |
 | Local storage | SQLite with XChaCha20-Poly1305 records and an authenticated manifest; a separate random key that opens only with user presence; explicit session lock |
 | Infrastructure | No backend of its own, in this version and in later versions; capsules go through channels that Pact does not operate; only optional free services of the Apple and Google platforms |
@@ -1944,12 +1944,14 @@ A release in the App Store also needs the export compliance documentation: Apple
 
 Before public claims about properties, these are necessary:
 
-- an independent cryptographic analysis of the full Pact profile, done on the frozen profile after Stage A;
+- a cryptographic analysis of the full Pact profile, done on the frozen profile after Stage A, as the paragraph below states;
 - an audit of the Rust/native implementation, done before Stage D;
 - an analysis of recovery and trust governance;
 - a check of the dependency between the display and the signed object;
 - an evaluation of memory, side channels, and the parser attack surface;
 - a verified process for fixes and for withdrawal of vulnerable versions.
+
+On 28 December 2026 the owner decided who does the cryptographic analysis: two AI coding agents, Claude Code and Codex, and no external reviewer. Each agent analyzes the tagged commit in its own session and does not see the findings of the other agent. The project records the findings of both and fixes or answers each one. This is not an independent external analysis: both agents can miss the same error, and the project itself runs them. Pact MUST NOT call it an audit or an external review. The published documentation MUST say that no external cryptographer analyzed the profile.
 
 An internal review of this document does not replace this work. Some sections name build, simulator and emulator tests as evidence. These tests do not replace the device tests of [§17.4](#174-device-tests).
 
@@ -1968,7 +1970,7 @@ Result of the stage:
 - the model of trust and transitions;
 - a threat analysis.
 
-The independent cryptographic analysis of the frozen profile follows this stage ([§17.7](#177-external-review)).
+The cryptographic analysis of the frozen profile follows this stage ([§17.7](#177-external-review)).
 
 Before this stage is complete, experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
 
@@ -2013,7 +2015,7 @@ The initial decisions date from 1 December 2026. Later decisions and trial imple
 | Portable backend | A comparison spike of RustCrypto, libcrux, and aws-lc-rs against the criteria of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria), on the iOS and Android targets with the official vectors, comes first; no library enters release code before it ([CRYPTOGRAPHY.md §14.2](CRYPTOGRAPHY.md#142-candidates)) | For Pact-Vault-1 the owner selected the RustCrypto pins in [CRYPTOGRAPHY §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies). On 4 December 2026, after [the signature spike](research/2026-12-04-signature-backend-spike.md), the owner selected RustCrypto `ml-dsa` and `p256` for the verification of `Pact-Sign-1` ([CRYPTOGRAPHY §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies)). For capsules, the owner selected RustCrypto `hpke` 0.15.3 on 22 December 2026 ([decision 3](adr/0049-protocol-freeze.md#decisions)). Its evaluation on phones stays a condition. |
 | Hardware X-Wing | The X-Wing decryption key is a portable software key; Keychain or Keystore protects its seed at rest; the key is in process memory during use; the UI does not claim a hardware key ([CRYPTOGRAPHY.md §4.3](CRYPTOGRAPHY.md#43-hardware-and-software-parts)) | The lifecycle of the seed and of the key in memory |
 | Pure ML-DSA | The empty context ([decision 2](adr/0049-protocol-freeze.md#decisions), [CRYPTOGRAPHY.md §3.4](CRYPTOGRAPHY.md#34-ml-dsa-role-and-use)) | The message bytes and the behavior of each API need vectors |
-| Hybrid signature | ECDSA P-256 **and** ML-DSA-87 (AND composition, hardware P-256); the weak non-separability statement stays ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)) | External analysis of the composition and key binding before release; the hedged signing variant of each provider |
+| Hybrid signature | ECDSA P-256 **and** ML-DSA-87 (AND composition, hardware P-256); the weak non-separability statement stays ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)) | Analysis of the composition and key binding before release ([§17.7](#177-external-review)); the hedged signing variant of each provider |
 | Management keys | User presence for each use, the same as the approval keys: biometrics or the device passcode; a biometric change does not destroy the keys ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The exact rules for each management action |
 | Two auth-per-use operations | Two system prompts in a row are accepted when the platform needs them; each key keeps its per-use ACL ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The device spike measures the number of prompts and the UX; [DESIGN.md §5.2.3](DESIGN.md#523-system-authorization-prompts) states the text and the failure rules |
 | Pairing | The pairing transcript and the key confirmation are modeled in Tamarin before the protocol freeze ([§6.2](#62-transcript-binding)) | The open results of the [model](../protocol/models/README.md) and a release implementation. The owner accepted the [pairing registry](../protocol/schemas/pairing.md) ([decision 5](adr/0049-protocol-freeze.md#decisions)). The model can still change it. |
@@ -2035,7 +2037,7 @@ The initial decisions date from 1 December 2026. Later decisions and trial imple
 | Distribution | The first version uses the App Store and Google Play; an APK outside Google Play comes later under developer verification ([§16.8](#168-distribution-of-the-application)) | The plan for a removal from a store; the answers to the export questions of App Store Connect, including whether the X-Wing KEM counts as a standard algorithm, and the annual U.S. self-classification report ([§16.8](#168-distribution-of-the-application)) |
 | Voice code mode | Not in the first version; a feature for version 2 ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)) | Its separate specification and analysis |
 | CBOR codec | The local vault codec in `pact-codec` uses minicbor 2.3.1 with explicit canonical checks. The wire messages use the same codec with a second encoding check ([decision 10](adr/0049-protocol-freeze.md#decisions)) ([CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization)) | Decoders and fuzz targets for the new registries |
-| External review | The cryptographic analysis of the frozen profile after Stage A; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the reviewers |
+| External review | The cryptographic analysis of the frozen profile after Stage A, done with two AI coding agents by decision of the owner on 28 December 2026; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the auditor of the implementation |
 | Zeroization | The `zeroize` crate, exactly version 1.9.2; the core has its own secret buffer type `SecretBytes` ([§15.7](#157-memory)) | The clearing of the session secrets at the vault lock ([§10.3](#103-vault-lock)) |
 | Panic hook | In release builds, one fixed line with the panic location, with no message and no backtrace; debug builds keep the default hook ([§15.6](#156-errors-and-panic-boundaries)) | The [FFI boundary](../crates/pact-ffi/src/boundary.rs) installs the hook. Check the log of each release build. |
 | Infrastructure | Decided on 17 December 2026: Pact uses only local devices and never operates a server; a free, optional service of the Apple or Google platform is permitted, for example for notifications ([§1.4](#14-autonomy-no-backend-of-its-own)). iOS uses CloudKit subscriptions for an opt-in remote push between two iOS devices; Android has no remote push ([§16.3](#163-notifications-widgets-and-shortcuts)) | The record schema and its security roles, the deletion of triggers, the rotation of notification tags, the rate limits, the CloudKit quotas, the privacy text and the App Store privacy label; device tests of delivery |

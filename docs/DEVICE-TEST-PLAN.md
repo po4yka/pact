@@ -107,7 +107,7 @@ Use [ADR-052](adr/0052-trust-and-offline-recovery.md) and the [user guide](USER-
 
 ## Signing and boot check (B5)
 
-This check answers three questions about each phone. Does the hardware sign with the hedged or the deterministic variant of ML-DSA-87? Does the provider accept a non-empty context? Does the boot identifier change only at a restart? The answers can change [decision 2 of ADR-049](adr/0049-protocol-freeze.md#decisions) and the [hybrid signature and freshness rows](ARCHITECTURE.md#19-decisions-to-finalize-before-production), so run the check before the protocol freeze. A simulator or an emulator is not a result. The check makes its own ML-DSA-87 key in the hardware of the phone, with no access rule for the user, so no prompt appears. It does not read or change the vault or the keys of Pact.
+This check answers three questions about each phone. Does the hardware sign with the hedged or the deterministic variant of ML-DSA-87? Does the provider accept a non-empty context? Does the boot identifier change only at a restart? The answers can change [decision 2 of ADR-049](adr/0049-protocol-freeze.md#decisions) and the [hybrid signature and freshness rows](ARCHITECTURE.md#19-decisions-to-finalize-before-production), so run the check before the protocol freeze. A simulator or an emulator is not a result. [ADR-049](adr/0049-protocol-freeze.md#results-of-b5) has the results of 28 December 2026. The check makes its own ML-DSA-87 key in the hardware of the phone, with no access rule for the user, so no prompt appears. It does not read or change the vault or the keys of Pact.
 
 ### Run the check on an iPhone
 
