@@ -125,11 +125,15 @@ jobs:
         run: python3 tools/check_release_features.py
 
   rust-miri:
-    name: rust-miri
+    name: rust-miri-${{ matrix.part }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [signed, pairing, other, ffi]
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -139,12 +143,29 @@ jobs:
       - name: Install the pinned nightly with Miri
         run: rustup toolchain install "${PACT_NIGHTLY}" --profile minimal --component miri,rust-src
 
-      - name: Miri
+      - name: Miri on the signed messages
+        if: matrix.part == 'signed'
         run: >-
           cargo "+${PACT_NIGHTLY}" miri test --locked
           -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy
+          -- signed::
+
+      - name: Miri on the pairing
+        if: matrix.part == 'pairing'
+        run: >-
+          cargo "+${PACT_NIGHTLY}" miri test --locked
+          -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy
+          -- pairing::
+
+      - name: Miri on all other tests
+        if: matrix.part == 'other'
+        run: >-
+          cargo "+${PACT_NIGHTLY}" miri test --locked
+          -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy
+          -- --skip signed:: --skip pairing::
 
       - name: Miri on the Rust slot ABI
+        if: matrix.part == 'ffi'
         run: cargo "+${PACT_NIGHTLY}" miri test --locked -p pact-ffi --lib storage::transfer
 
   rust-fuzz-smoke:

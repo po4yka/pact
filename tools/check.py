@@ -42,6 +42,8 @@ EXCHANGE_GRADLE: tuple[str, ...] = (
     ":exchange:assembleDebugAndroidTest :exchange:testDebugUnitTest :exchange:lintDebug",
 )
 MIRI_PACKAGES = "-p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy"
+MIRI_MODULES = ("signed::", "pairing::")
+MIRI_FILTERS = (*MIRI_MODULES, " ".join(f"--skip {module}" for module in MIRI_MODULES))
 CI_ONLY: dict[str, str] = {
     "nm -D --defined-only --format=just-symbols target/debug/libpact_ffi.so"
     " | grep -E '^uniffi_pact_ffi_fn_.*_(securestorageprovider|vaultfilesprovider)(_|$)'"
@@ -109,11 +111,14 @@ CHECKS: tuple[Check, ...] = (
         "rust", "no test feature or trial path in release", "python3 tools/check_release_features.py",
         ci=_same("python3 tools/check_release_features.py"),
     ),
-    Check(
-        "rust", "Miri",
-        f"cargo +{NIGHTLY} miri test --locked {MIRI_PACKAGES}",
-        slow=True,
-        ci=_same(f'cargo "+${{PACT_NIGHTLY}}" miri test --locked {MIRI_PACKAGES}'),
+    *(
+        Check(
+            "rust", f"Miri ({filters})",
+            f"cargo +{NIGHTLY} miri test --locked {MIRI_PACKAGES} -- {filters}",
+            slow=True,
+            ci=_same(f'cargo "+${{PACT_NIGHTLY}}" miri test --locked {MIRI_PACKAGES} -- {filters}'),
+        )
+        for filters in MIRI_FILTERS
     ),
     Check(
         "rust", "Miri on the slot ABI", f"cargo +{NIGHTLY} miri test --locked -p pact-ffi --lib storage::transfer",

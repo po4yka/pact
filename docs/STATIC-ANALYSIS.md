@@ -131,7 +131,7 @@ Other checks:
 
 These checks are not static, but CI runs them with the static checks. The jobs are in `.github/workflows/rust.yml` and `.github/workflows/scheduled.yml`.
 
-- **Miri** runs the unit tests of the crates that the `rust-miri` job names, and the Rust tests in `storage::transfer` of `pact-ffi`. These tests call the slot ABI from Rust. Miri does not run Swift, Kotlin or SQLite.
+- **Miri** runs the unit tests of the crates that the `rust-miri` job names, and the Rust tests in `storage::transfer` of `pact-ffi`. These tests call the slot ABI from Rust. Miri does not run Swift, Kotlin or SQLite. The job runs in parallel parts, because `pact-protocol` takes most of the time. The parts filter the tests by module name, and one part runs each test that the other filters do not match. `MIRI_MODULES` in `tools/check.py` holds the module names, and `tools/test_check.py` fails when the workflow differs.
 - **Fuzzing** runs on a schedule, not on each pull request. A short run of each target on each pull request checks that the targets build and run. The targets are in `fuzz/fuzz_targets/`, and `tools/fuzz.sh <seconds>` runs each one with its own time budget.
 - Miri and `cargo-fuzz` need a nightly toolchain. CI pins a dated nightly in these jobs only (`PACT_NIGHTLY`). The release build uses the stable toolchain of `rust-toolchain.toml`. The user selected the pin. A change of it changes `.github/workflows/rust.yml`, `.github/workflows/scheduled.yml`, `tools/fuzz.sh`, and `tools/check.py` together, and `tools/test_check.py` fails when they differ.
 - The `signed_request` target calls `SignedRequest::decode_unverified`, which only a build with `--cfg fuzzing` compiles. The release build therefore has no decoder without the signature check.
