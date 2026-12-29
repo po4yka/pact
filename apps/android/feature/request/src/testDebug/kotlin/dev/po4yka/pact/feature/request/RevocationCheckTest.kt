@@ -45,24 +45,22 @@ private const val UNVERIFIED = "Pact could not verify the signed revocation for 
 private const val ASK = "Ask your contact for the full code."
 private const val CONFIRM = "Signed revocation verified"
 
-@RunWith(AndroidJUnit4::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = "w390dp-h880dp-xxhdpi")
-class RevocationCheckTest {
+/** The screen in its host, with a core whose answers a test can change. */
+open class RevocationCheckHost {
     @get:Rule val compose = createComposeRule()
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
-    private val directory =
+    internal val directory =
         Directory().apply {
             saved =
                 persistentListOf(
                     SavedDevice(byteArrayOf(2), "Phone", "B", false, DeviceRemoval.Allowed),
                 )
         }
-    private var verifies = true
-    private var applies = true
-    private var answer: CompletableDeferred<Unit>? = null
-    private var input by mutableStateOf<IncomingTransfer?>(null)
+    internal var verifies = true
+    internal var applies = true
+    internal var answer: CompletableDeferred<Unit>? = null
+    internal var input by mutableStateOf<IncomingTransfer?>(null)
     private val engine =
         object : PersistentRequests by directory {
             override suspend fun previewRevocation(event: ByteArray): RevocationPreview {
@@ -76,11 +74,11 @@ class RevocationCheckTest {
                 directory.applyRevocation(preview)
             }
         }
-    private lateinit var model: InboxModel
+    internal lateinit var model: InboxModel
 
-    private var contacts by mutableStateOf(true)
+    internal var contacts by mutableStateOf(true)
 
-    private fun open(tools: Boolean = true) {
+    internal fun open(tools: Boolean = true) {
         val platform = TransferPlatform(::fakeQrMatrix, PLACEHOLDER_SCANNER, Activity::class.java)
         compose.setContent {
             val scope = rememberCoroutineScope()
@@ -100,11 +98,11 @@ class RevocationCheckTest {
         assertRoute(RequestRoute.Check)
     }
 
-    private fun assertRoute(route: RequestRoute) = compose.runOnIdle {
+    internal fun assertRoute(route: RequestRoute) = compose.runOnIdle {
         assertEquals(route, model.route.value)
     }
 
-    private fun paste(text: String) {
+    internal fun paste(text: String) {
         ApplicationProvider.getApplicationContext<Context>()
             .getSystemService(ClipboardManager::class.java)
             .setPrimaryClip(ClipData.newPlainText("", text))
@@ -112,11 +110,16 @@ class RevocationCheckTest {
         compose.waitForIdle()
     }
 
-    private fun code() = RevocationText.encode(byteArrayOf(1))
+    internal fun code() = RevocationText.encode(byteArrayOf(1))
 
-    private fun block() =
+    internal fun block() =
         compose.onNode(hasText("Block this device") and hasAnyAncestor(isDialog())).performClick()
+}
 
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w390dp-h880dp-xxhdpi")
+class RevocationCheckTest : RevocationCheckHost() {
     @Test
     fun theScreenExplainsTheWaysToGiveACode() {
         open()
