@@ -23,6 +23,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.SecretRows
 
@@ -90,5 +92,6 @@ private fun ConfirmStoredKey(stored: () -> Unit, cancel: () -> Unit) {
             TransferButton(R.string.archive_recorded, stored)
         },
         dismissButton = { TransferButton(R.string.confirm_cancel, cancel) },
+        properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
     )
 }
