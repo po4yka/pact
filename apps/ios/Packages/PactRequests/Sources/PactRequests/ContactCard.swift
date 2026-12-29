@@ -17,10 +17,10 @@ struct ContactCard: View {
             SymbolRow(symbol: "iphone") {
                 VStack(alignment: .leading, spacing: 8) {
                     if let alias = contact.localAlias {
-                        name(alias, source: requestsText("Local name"), isTitle: true)
+                        DeviceName(name: alias, source: requestsText("Local name"))
                     }
-                    name(
-                        contact.name,
+                    DeviceName(
+                        name: contact.name,
                         source: requestsText("Device name (self-reported)"),
                         isTitle: contact.localAlias == nil
                     )
@@ -33,9 +33,7 @@ struct ContactCard: View {
                 copyOwner: contact.name,
                 enlarge: enlarge
             )
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(EdgeInsets(top: 6, leading: 12, bottom: 12, trailing: 8))
-            .background(Color(uiColor: .systemGroupedBackground), in: .rect(cornerRadius: 12))
+            .cardBox()
             if let open {
                 SymbolRow(symbol: "clock") { Text(open.status.text(for: open.intent)) }
                     .accessibilityIdentifier("directory.openRequest")
@@ -45,18 +43,30 @@ struct ContactCard: View {
         .fixedSize(horizontal: false, vertical: true)
         .foregroundStyle(Color(uiColor: .label))
     }
+}
 
-    private func name(
-        _ name: String,
-        source: LocalizedStringResource,
-        isTitle: Bool
-    ) -> some View {
+/// A name with its source below it.
+struct DeviceName: View {
+    let name: String
+    let source: LocalizedStringResource
+    var isTitle = true
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: name)
                 .font(isTitle ? .headline : .body)
                 .accessibilityAddTraits(isTitle ? .isHeader : [])
             Text(source).font(.subheadline)
         }
+    }
+}
+
+extension FingerprintBlock {
+    /// The fingerprint in a box of a device card.
+    func cardBox() -> some View {
+        frame(maxWidth: .infinity, alignment: .leading)
+            .padding(EdgeInsets(top: 6, leading: 12, bottom: 12, trailing: 8))
+            .background(Color(uiColor: .systemGroupedBackground), in: .rect(cornerRadius: 12))
     }
 }
 

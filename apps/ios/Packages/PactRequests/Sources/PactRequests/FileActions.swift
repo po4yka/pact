@@ -198,9 +198,11 @@
             .id(Self.revocation)
             .accessibilityIdentifier(Self.revocation)
             .modifier(
-                RevocationConfirmation(model: directory, preview: $preview) {
-                    directory.finishPending()
-                }
+                RevocationConfirmation(
+                    model: directory,
+                    preview: $preview,
+                    onConfirm: { directory.finishPending() }
+                )
             )
         }
 

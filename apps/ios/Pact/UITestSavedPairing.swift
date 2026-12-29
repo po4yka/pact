@@ -27,6 +27,9 @@
     /// The saved inbox of the UI tests: the engine of the core with a journal in memory, and the
     /// in-process peer, which reads each code that this phone shows.
     nonisolated final class UITestSavedSession: JournalSession {
+        /// With this argument, each revocation that the user confirms fails.
+        private static let failureArgument = "-PactUITestRevocationFails"
+
         private let base: TrialRequestSession
         private let pairing: UITestPairingSession
         private let signer: PromptFreeTrialSigner
@@ -48,7 +51,12 @@
         }
 
         func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot {
-            try await base.perform(action, reason: reason)
+            if case .applyRevocation = action,
+                ProcessInfo.processInfo.arguments.contains(Self.failureArgument)
+            {
+                throw TrialFailure.stale
+            }
+            return try await base.perform(action, reason: reason)
         }
 
         func portable(
