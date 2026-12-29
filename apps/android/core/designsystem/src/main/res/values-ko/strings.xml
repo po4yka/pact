@@ -14,6 +14,7 @@
     <string name="copy">복사</string>
     <string name="fingerprint_copy">기기 지문 복사</string>
     <string name="fingerprint_show_large">기기 지문을 큰 글자로 보기</string>
+    <string name="code_row">%1$s번 줄</string>
     <string name="fingerprint_mark_row">%1$s번 줄에 표시하기</string>
     <string name="fingerprint_copy_row">%1$s번 줄 복사</string>
     <string name="fingerprint_row_copied">%1$s번 줄을 복사했어요.</string>

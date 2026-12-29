@@ -14,6 +14,7 @@
     <string name="copy">Kopieer</string>
     <string name="fingerprint_copy">Kopieer vingerafdruk van het apparaat</string>
     <string name="fingerprint_show_large">Toon vingerafdruk van het apparaat in grote tekst</string>
+    <string name="code_row">Rij %1$s</string>
     <string name="fingerprint_mark_row">Markeer rij %1$s</string>
     <string name="fingerprint_copy_row">Kopieer rij %1$s</string>
     <string name="fingerprint_row_copied">Rij %1$s gekopieerd.</string>

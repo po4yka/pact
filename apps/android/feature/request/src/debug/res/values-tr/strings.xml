@@ -81,7 +81,14 @@
     <string name="archive_restore">Arşivi geri yükle</string>
     <string name="archive_warning">Dosyaya ve kurtarma anahtarına sahip olan herkes, asıllarını silseniz bile kayıtlı kişileri, geçmişi ve geri bildirim ayarlarını okuyabilir. Anahtarı ayrı saklayın.</string>
     <string name="archive_key">Kurtarma anahtarı</string>
-    <string name="archive_store">Dosya kaydedildi. Bu anahtarı bir yere yazın ve dosyadan ayrı saklayın. Pact onu yeniden gösteremez. Anahtarı saklamadan Pact kilitlenirse yeni bir arşiv oluşturun.</string>
+    <string name="key_saved">Dosya kaydedildi</string>
+    <string name="key_apart">Anahtarı dosyadan ayrı saklayın.</string>
+    <string name="key_rows_note">Dört satırı bir yere yazın. Numaralar satırların sırasını gösterir. Geri yüklerken numaraları girmeyin. Kaldığınız yeri işaretlemek için bir satıra dokunun.</string>
+    <string name="key_once">Pact bu anahtarı yeniden gösteremez</string>
+    <string name="key_once_body">Bu anahtar olmadan arşivi kimse açamaz. Anahtarı saklamadan Pact kilitlenirse yeni bir arşiv oluşturun.</string>
+    <string name="key_confirm">Kurtarma anahtarını sakladınız mı?</string>
+    <string name="key_confirm_body">Bu anahtar olmadan arşivi kimse açamaz ve Pact onu yeniden gösteremez.</string>
+    <string name="key_limits">Bir arşiv imzalama anahtarlarını veya izinleri geri yükleyemez. Yalnızca yeni bir kurulumda, eşleşmeden önce geri yükleyin.</string>
     <string name="archive_recorded">Anahtarı sakladım</string>
     <string name="archive_fresh">Salt okunur veriyi yeni bir kimliğe geri yüklemek için anahtarı girin. Her kişiyle yeniden eşleşin. Cihaz anahtarları ve izinler eski telefonda kalır.</string>
     <string name="archive_digits">%1$s/64 karakter. 0–9 ve a–f kullanın. Boşluk ekleyebilirsiniz.</string>

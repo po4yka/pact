@@ -14,6 +14,7 @@
     <string name="copy">Sao chép</string>
     <string name="fingerprint_copy">Sao chép mã băm thiết bị</string>
     <string name="fingerprint_show_large">Hiện mã băm thiết bị bằng chữ lớn</string>
+    <string name="code_row">Hàng %1$s</string>
     <string name="fingerprint_mark_row">Đánh dấu hàng %1$s</string>
     <string name="fingerprint_copy_row">Sao chép hàng %1$s</string>
     <string name="fingerprint_row_copied">Đã sao chép hàng %1$s.</string>

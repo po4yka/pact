@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.retain.retain
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -60,7 +61,7 @@ internal fun ManageDevicesScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by model.state.collectAsState()
-    val list = rememberLazyListState()
+    val list = retain { LazyListState() }
     ShowMessage(state, list)
     RequestScaffold(stringResource(R.string.device_manage), model::back, modifier) { padding ->
         LazyColumn(Modifier.fillMaxSize(), list, contentPadding = padding) {

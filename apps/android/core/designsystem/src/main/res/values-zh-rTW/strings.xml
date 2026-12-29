@@ -14,6 +14,7 @@
     <string name="copy">複製</string>
     <string name="fingerprint_copy">複製裝置指紋</string>
     <string name="fingerprint_show_large">以大型文字顯示裝置指紋</string>
+    <string name="code_row">第 %1$s 列</string>
     <string name="fingerprint_mark_row">標記第 %1$s 列</string>
     <string name="fingerprint_copy_row">複製第 %1$s 列</string>
     <string name="fingerprint_row_copied">已複製第 %1$s 列。</string>

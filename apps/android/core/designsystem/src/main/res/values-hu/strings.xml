@@ -14,6 +14,7 @@
     <string name="copy">Másolás</string>
     <string name="fingerprint_copy">Eszköz ujjlenyomatának másolása</string>
     <string name="fingerprint_show_large">Eszköz ujjlenyomatának megjelenítése nagy betűkkel</string>
+    <string name="code_row">%1$s. sor</string>
     <string name="fingerprint_mark_row">%1$s. sor megjelölése</string>
     <string name="fingerprint_copy_row">%1$s. sor másolása</string>
     <string name="fingerprint_row_copied">%1$s. sor másolva.</string>

@@ -80,7 +80,14 @@
     <string name="archive_restore">Khôi phục bản lưu trữ</string>
     <string name="archive_warning">Bất kỳ ai có tệp và khóa khôi phục của nó đều đọc được liên hệ, lịch sử và cài đặt phản hồi đã lưu, kể cả sau khi bạn xóa bản gốc. Cất khóa ở nơi riêng.</string>
     <string name="archive_key">Khóa khôi phục</string>
-    <string name="archive_store">Đã lưu tệp. Ghi lại khóa này và cất riêng khỏi tệp. Pact không thể hiện lại khóa. Nếu Pact khóa trước khi bạn cất khóa, hãy tạo bản lưu trữ mới.</string>
+    <string name="key_saved">Đã lưu tệp</string>
+    <string name="key_apart">Cất khóa riêng khỏi tệp.</string>
+    <string name="key_rows_note">Ghi lại cả bốn hàng. Các số cho biết thứ tự của hàng. Không nhập các số này khi khôi phục. Chạm vào một hàng để đánh dấu vị trí.</string>
+    <string name="key_once">Pact không thể hiện lại khóa này</string>
+    <string name="key_once_body">Không ai mở được bản lưu trữ nếu không có khóa này. Nếu Pact khóa trước khi bạn cất khóa, hãy tạo bản lưu trữ mới.</string>
+    <string name="key_confirm">Bạn đã cất khóa khôi phục chưa?</string>
+    <string name="key_confirm_body">Không ai mở được bản lưu trữ nếu không có khóa này, và Pact không thể hiện lại khóa.</string>
+    <string name="key_limits">Bản lưu trữ không khôi phục được khóa ký hay quyền. Chỉ khôi phục trên bản cài đặt mới trước khi ghép đôi.</string>
     <string name="archive_recorded">Tôi đã cất khóa</string>
     <string name="archive_fresh">Nhập khóa để khôi phục dữ liệu chỉ đọc vào một danh tính mới. Ghép đôi lại với từng liên hệ. Khóa thiết bị và quyền ở lại trên điện thoại cũ.</string>
     <string name="archive_digits">%1$s trên 64 ký tự. Dùng 0–9 và a–f. Bạn có thể chèn dấu cách.</string>

@@ -81,7 +81,14 @@
     <string name="archive_restore">Archief terugzetten</string>
     <string name="archive_warning">Iedereen met het bestand en de herstelsleutel kan opgeslagen contacten, geschiedenis en feedbackinstellingen lezen, ook nadat je de originelen hebt gewist. Bewaar de sleutel apart.</string>
     <string name="archive_key">Herstelsleutel</string>
-    <string name="archive_store">Bestand opgeslagen. Schrijf deze sleutel op en bewaar hem apart van het bestand. Pact kan hem niet opnieuw tonen. Als Pact wordt vergrendeld voordat je de sleutel hebt bewaard, maak dan een nieuw archief.</string>
+    <string name="key_saved">Bestand opgeslagen</string>
+    <string name="key_apart">Bewaar de sleutel apart van het bestand.</string>
+    <string name="key_rows_note">Schrijf de vier rijen op. De nummers geven de volgorde aan. Voer de nummers niet in bij het herstellen. Tik op een rij om je plaats te markeren.</string>
+    <string name="key_once">Pact kan deze sleutel niet opnieuw tonen</string>
+    <string name="key_once_body">Niemand kan het archief openen zonder deze sleutel. Als Pact wordt vergrendeld voordat je de sleutel hebt bewaard, maak dan een nieuw archief.</string>
+    <string name="key_confirm">Heb je de herstelsleutel bewaard?</string>
+    <string name="key_confirm_body">Niemand kan het archief openen zonder deze sleutel, en Pact kan hem niet opnieuw tonen.</string>
+    <string name="key_limits">Een archief kan geen ondertekeningssleutels of bevoegdheden terugzetten. Zet het alleen terug op een nieuwe installatie, voordat je koppelt.</string>
     <string name="archive_recorded">Ik heb de sleutel bewaard</string>
     <string name="archive_fresh">Voer de sleutel in om alleen-lezengegevens terug te zetten op een nieuwe identiteit. Koppel opnieuw met elk contact. Apparaatsleutels en bevoegdheden blijven op de oude telefoon.</string>
     <string name="archive_digits">%1$s van 64 tekens. Gebruik 0–9 en a–f. Spaties zijn toegestaan.</string>

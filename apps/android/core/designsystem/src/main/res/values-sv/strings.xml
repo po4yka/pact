@@ -14,6 +14,7 @@
     <string name="copy">Kopiera</string>
     <string name="fingerprint_copy">Kopiera enhetens fingeravtryck</string>
     <string name="fingerprint_show_large">Visa enhetens fingeravtryck med stor text</string>
+    <string name="code_row">Rad %1$s</string>
     <string name="fingerprint_mark_row">Markera rad %1$s</string>
     <string name="fingerprint_copy_row">Kopiera rad %1$s</string>
     <string name="fingerprint_row_copied">Rad %1$s har kopierats.</string>

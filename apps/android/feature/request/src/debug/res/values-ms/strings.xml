@@ -81,7 +81,14 @@
     <string name="archive_restore">Pulihkan arkib</string>
     <string name="archive_warning">Sesiapa yang mempunyai fail dan kunci pemulihannya boleh membaca kenalan, sejarah dan tetapan maklum balas yang disimpan, walaupun selepas anda memadamkan yang asal. Simpan kunci itu secara berasingan.</string>
     <string name="archive_key">Kunci pemulihan</string>
-    <string name="archive_store">Fail disimpan. Tulis kunci ini dan simpannya berasingan daripada fail. Pact tidak dapat menunjukkannya lagi. Jika Pact terkunci sebelum anda menyimpan kunci, cipta arkib baharu.</string>
+    <string name="key_saved">Fail disimpan</string>
+    <string name="key_apart">Simpan kunci berasingan daripada fail.</string>
+    <string name="key_rows_note">Tulis keempat-empat baris. Nombor menunjukkan susunannya. Jangan masukkan nombor semasa memulihkan. Ketik baris untuk menandakan tempat anda.</string>
+    <string name="key_once">Pact tidak dapat menunjukkan kunci ini lagi</string>
+    <string name="key_once_body">Tiada sesiapa dapat membuka arkib tanpa kunci ini. Jika Pact terkunci sebelum anda menyimpan kunci, cipta arkib baharu.</string>
+    <string name="key_confirm">Adakah anda telah menyimpan kunci pemulihan?</string>
+    <string name="key_confirm_body">Tiada sesiapa dapat membuka arkib tanpa kunci ini, dan Pact tidak dapat menunjukkannya lagi.</string>
+    <string name="key_limits">Arkib tidak dapat memulihkan kunci tandatangan atau kebenaran. Pulihkan hanya pada pemasangan baharu sebelum anda bergandingan.</string>
     <string name="archive_recorded">Saya telah menyimpan kunci</string>
     <string name="archive_fresh">Masukkan kunci untuk memulihkan data baca sahaja pada identiti baharu. Bergandingan semula dengan setiap kenalan. Kunci dan kebenaran peranti kekal pada telefon lama.</string>
     <string name="archive_digits">%1$s daripada 64 aksara. Gunakan 0–9 dan a–f. Anda boleh memasukkan ruang.</string>

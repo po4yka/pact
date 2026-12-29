@@ -14,6 +14,7 @@
     <string name="copy">Kopírovat</string>
     <string name="fingerprint_copy">Kopírovat otisk zařízení</string>
     <string name="fingerprint_show_large">Zobrazit otisk zařízení velkým písmem</string>
+    <string name="code_row">Řádek %1$s</string>
     <string name="fingerprint_mark_row">Označit řádek %1$s</string>
     <string name="fingerprint_copy_row">Kopírovat řádek %1$s</string>
     <string name="fingerprint_row_copied">Řádek %1$s zkopírován.</string>

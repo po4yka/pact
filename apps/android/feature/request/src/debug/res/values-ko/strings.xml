@@ -81,7 +81,14 @@
     <string name="archive_restore">아카이브 복원</string>
     <string name="archive_warning">파일과 복구 키를 가진 사람은 원본을 삭제한 뒤에도 저장된 연락처, 기록, 피드백 설정을 읽을 수 있어요. 키는 따로 보관하세요.</string>
     <string name="archive_key">복구 키</string>
-    <string name="archive_store">파일을 저장했어요. 이 키를 적어 파일과 따로 보관하세요. Pact는 키를 다시 보여 줄 수 없어요. 키를 보관하기 전에 Pact가 잠기면 새 아카이브를 만드세요.</string>
+    <string name="key_saved">파일을 저장했어요</string>
+    <string name="key_apart">키를 파일과 따로 보관하세요.</string>
+    <string name="key_rows_note">네 줄을 모두 적어 두세요. 번호는 줄의 순서예요. 복원할 때 번호는 입력하지 마세요. 줄을 탭해 위치를 표시하세요.</string>
+    <string name="key_once">Pact는 이 키를 다시 보여 줄 수 없어요</string>
+    <string name="key_once_body">이 키가 없으면 누구도 아카이브를 열 수 없어요. 키를 따로 보관하기 전에 Pact가 잠기면 새 아카이브를 만드세요.</string>
+    <string name="key_confirm">복구 키를 저장했나요?</string>
+    <string name="key_confirm_body">이 키가 없으면 누구도 아카이브를 열 수 없고, Pact는 키를 다시 보여 줄 수 없어요.</string>
+    <string name="key_limits">아카이브로는 서명 키나 권한을 복원할 수 없어요. 새로 설치한 상태에서 페어링하기 전에만 복원하세요.</string>
     <string name="archive_recorded">키를 저장했음</string>
     <string name="archive_fresh">새 신원에 읽기 전용 데이터를 복원하려면 키를 입력하세요. 각 연락처와 다시 페어링하세요. 기기 키와 권한은 이전 휴대전화에 남아요.</string>
     <string name="archive_digits">64자 중 %1$s자. 0–9와 a–f를 사용하세요. 공백을 넣어도 돼요.</string>

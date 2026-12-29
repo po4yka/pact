@@ -14,6 +14,7 @@
     <string name="copy">نسخ</string>
     <string name="fingerprint_copy">نسخ البصمة الرقمية للجهاز</string>
     <string name="fingerprint_show_large">عرض البصمة الرقمية للجهاز بنص كبير</string>
+    <string name="code_row">الصف \u2068%1$s\u2069</string>
     <string name="fingerprint_mark_row">وضع علامة على الصف \u2068%1$s\u2069</string>
     <string name="fingerprint_copy_row">نسخ الصف \u2068%1$s\u2069</string>
     <string name="fingerprint_row_copied">تم نسخ الصف \u2068%1$s\u2069.</string>

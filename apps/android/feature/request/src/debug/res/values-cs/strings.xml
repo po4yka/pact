@@ -81,7 +81,14 @@
     <string name="archive_restore">Obnovit archiv</string>
     <string name="archive_warning">Kdokoli se souborem a jeho obnovovacím klíčem si může přečíst uložené kontakty, historii a nastavení odezvy, a to i po smazání originálů. Klíč uložte zvlášť.</string>
     <string name="archive_key">Obnovovací klíč</string>
-    <string name="archive_store">Soubor uložen. Tento klíč si zapište a uložte odděleně od souboru. Pact ho už znovu nezobrazí. Pokud se Pact zamkne dřív, než klíč uložíte, vytvořte nový archiv.</string>
+    <string name="key_saved">Soubor uložen</string>
+    <string name="key_apart">Klíč uložte odděleně od souboru.</string>
+    <string name="key_rows_note">Zapište si všechny čtyři řádky. Čísla ukazují jejich pořadí. Při obnovení čísla nezadávejte. Klepnutím na řádek si označíte místo.</string>
+    <string name="key_once">Pact tento klíč už znovu nezobrazí</string>
+    <string name="key_once_body">Bez tohoto klíče archiv nikdo neotevře. Pokud se Pact zamkne dřív, než klíč uložíte, vytvořte nový archiv.</string>
+    <string name="key_confirm">Máte obnovovací klíč uložený?</string>
+    <string name="key_confirm_body">Bez tohoto klíče archiv nikdo neotevře a Pact ho už znovu nezobrazí.</string>
+    <string name="key_limits">Archiv nemůže obnovit podpisové klíče ani oprávnění. Obnovujte jen na nové instalaci před párováním.</string>
     <string name="archive_recorded">Klíč mám uložený</string>
     <string name="archive_fresh">Zadejte klíč a obnovte data jen pro čtení pod novou identitou. S každým kontaktem se spárujte znovu. Klíče a oprávnění zařízení zůstávají na starém telefonu.</string>
     <string name="archive_digits">Znaky: %1$s z 64. Použijte číslice 0–9 a písmena a–f. Mezery jsou povoleny.</string>

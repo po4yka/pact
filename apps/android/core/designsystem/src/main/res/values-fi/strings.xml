@@ -14,6 +14,7 @@
     <string name="copy">Kopioi</string>
     <string name="fingerprint_copy">Kopioi laitteen sormenjälki</string>
     <string name="fingerprint_show_large">Näytä laitteen sormenjälki suurella tekstillä</string>
+    <string name="code_row">Rivi %1$s</string>
     <string name="fingerprint_mark_row">Merkitse rivi %1$s</string>
     <string name="fingerprint_copy_row">Kopioi rivi %1$s</string>
     <string name="fingerprint_row_copied">Rivi %1$s kopioitu.</string>

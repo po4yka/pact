@@ -81,7 +81,14 @@
     <string name="archive_restore">Archiv wiederherstellen</string>
     <string name="archive_warning">Wer die Datei und ihren Wiederherstellungsschlüssel hat, kann gespeicherte Kontakte, Verlauf und Feedback-Einstellungen lesen, auch nachdem Sie die Originale gelöscht haben. Bewahren Sie den Schlüssel getrennt auf.</string>
     <string name="archive_key">Wiederherstellungsschlüssel</string>
-    <string name="archive_store">Datei gespeichert. Schreiben Sie diesen Schlüssel auf und bewahren Sie ihn getrennt von der Datei auf. Pact kann ihn nicht erneut anzeigen. Wird Pact gesperrt, bevor Sie den Schlüssel aufbewahrt haben, erstellen Sie ein neues Archiv.</string>
+    <string name="key_saved">Datei gespeichert</string>
+    <string name="key_apart">Bewahren Sie den Schlüssel getrennt von der Datei auf.</string>
+    <string name="key_rows_note">Schreiben Sie die vier Zeilen auf. Die Nummern zeigen die Reihenfolge. Geben Sie die Nummern bei der Wiederherstellung nicht ein. Tippen Sie auf eine Zeile, um die Stelle zu markieren.</string>
+    <string name="key_once">Pact kann diesen Schlüssel nicht erneut anzeigen</string>
+    <string name="key_once_body">Ohne diesen Schlüssel kann niemand das Archiv öffnen. Wird Pact gesperrt, bevor Sie den Schlüssel aufbewahrt haben, erstellen Sie ein neues Archiv.</string>
+    <string name="key_confirm">Haben Sie den Wiederherstellungsschlüssel aufbewahrt?</string>
+    <string name="key_confirm_body">Ohne diesen Schlüssel kann niemand das Archiv öffnen, und Pact kann ihn nicht erneut anzeigen.</string>
+    <string name="key_limits">Ein Archiv kann keine Signaturschlüssel oder Berechtigungen wiederherstellen. Stellen Sie es nur auf einer neuen Installation wieder her, bevor Sie koppeln.</string>
     <string name="archive_recorded">Schlüssel ist aufbewahrt</string>
     <string name="archive_fresh">Geben Sie den Schlüssel ein, um schreibgeschützte Daten auf einer neuen Identität wiederherzustellen. Koppeln Sie sich mit jedem Kontakt neu. Geräteschlüssel und Berechtigungen bleiben auf dem alten Telefon.</string>
     <string name="archive_digits">%1$s von 64 Zeichen. Verwenden Sie 0–9 und a–f. Leerzeichen sind erlaubt.</string>

@@ -81,7 +81,14 @@
     <string name="archive_restore">Restaurar un archivo de respaldo</string>
     <string name="archive_warning">Cualquier persona que tenga el archivo y su clave de recuperación puede leer los contactos guardados, el historial y los ajustes de respuesta háptica, incluso después de que elimines los originales. Guarda la clave por separado.</string>
     <string name="archive_key">Clave de recuperación</string>
-    <string name="archive_store">Se guardó el archivo. Anota esta clave y guárdala separada del archivo. Pact no puede mostrarla de nuevo. Si Pact se bloquea antes de que guardes la clave, crea un archivo de respaldo nuevo.</string>
+    <string name="key_saved">Archivo guardado</string>
+    <string name="key_apart">Guarda la clave separada del archivo.</string>
+    <string name="key_rows_note">Anota las cuatro filas. Los números muestran el orden. No ingreses los números al restaurar. Toca una fila para marcar dónde vas.</string>
+    <string name="key_once">Pact no puede mostrar esta clave de nuevo</string>
+    <string name="key_once_body">Nadie puede abrir el archivo de respaldo sin esta clave. Si Pact se bloquea antes de que guardes la clave, crea un archivo de respaldo nuevo.</string>
+    <string name="key_confirm">¿Guardaste la clave de recuperación?</string>
+    <string name="key_confirm_body">Nadie puede abrir el archivo de respaldo sin esta clave, y Pact no puede mostrarla de nuevo.</string>
+    <string name="key_limits">Un archivo de respaldo no puede restaurar claves de firma ni permisos. Restaura solo en una instalación nueva antes de emparejar.</string>
     <string name="archive_recorded">Guardé la clave</string>
     <string name="archive_fresh">Escribe la clave para restaurar datos de solo lectura en una identidad nueva. Vuelve a emparejar con cada contacto. Las claves del dispositivo y los permisos se quedan en el teléfono anterior.</string>
     <string name="archive_digits">%1$s de 64 caracteres. Usa 0–9 y a–f. Puedes incluir espacios.</string>

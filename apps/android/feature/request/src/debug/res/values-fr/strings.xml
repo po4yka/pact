@@ -81,7 +81,14 @@
     <string name="archive_restore">Restaurer une archive</string>
     <string name="archive_warning">Toute personne qui possède le fichier et sa clé de récupération peut lire les contacts enregistrés, l’historique et les réglages de retour haptique, même après la suppression des originaux. Conservez la clé séparément.</string>
     <string name="archive_key">Clé de récupération</string>
-    <string name="archive_store">Fichier enregistré. Notez cette clé et conservez-la séparément du fichier. Pact ne peut pas l’afficher de nouveau. Si Pact se verrouille avant que vous ne conserviez la clé, créez une nouvelle archive.</string>
+    <string name="key_saved">Fichier enregistré</string>
+    <string name="key_apart">Conservez la clé séparément du fichier.</string>
+    <string name="key_rows_note">Notez les quatre lignes. Les numéros indiquent leur ordre. Ne saisissez pas les numéros lors de la restauration. Touchez une ligne pour vous repérer.</string>
+    <string name="key_once">Pact ne peut pas afficher cette clé de nouveau</string>
+    <string name="key_once_body">Personne ne peut ouvrir l’archive sans cette clé. Si Pact se verrouille avant que vous ne conserviez la clé, créez une nouvelle archive.</string>
+    <string name="key_confirm">Avez-vous conservé la clé de récupération ?</string>
+    <string name="key_confirm_body">Personne ne peut ouvrir l’archive sans cette clé, et Pact ne peut pas l’afficher de nouveau.</string>
+    <string name="key_limits">Une archive ne peut pas restaurer les clés de signature ni les autorisations. Restaurez uniquement sur une nouvelle installation avant l’appairage.</string>
     <string name="archive_recorded">J’ai conservé la clé</string>
     <string name="archive_fresh">Saisissez la clé pour restaurer les données en lecture seule avec une nouvelle identité. Refaites l’appairage avec chaque contact. Les clés et autorisations de l’appareil restent sur l’ancien téléphone.</string>
     <string name="archive_digits">Caractères : %1$s sur 64. Utilisez 0–9 et a–f. Les espaces sont autorisés.</string>

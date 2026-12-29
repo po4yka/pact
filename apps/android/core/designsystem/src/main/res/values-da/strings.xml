@@ -14,6 +14,7 @@
     <string name="copy">Kopiér</string>
     <string name="fingerprint_copy">Kopiér enhedens fingeraftryk</string>
     <string name="fingerprint_show_large">Vis enhedens fingeraftryk med stor tekst</string>
+    <string name="code_row">Række %1$s</string>
     <string name="fingerprint_mark_row">Markér række %1$s</string>
     <string name="fingerprint_copy_row">Kopiér række %1$s</string>
     <string name="fingerprint_row_copied">Række %1$s er kopieret.</string>

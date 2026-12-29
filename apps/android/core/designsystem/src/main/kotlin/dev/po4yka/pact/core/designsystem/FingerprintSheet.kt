@@ -254,12 +254,9 @@ private fun FingerprintRow(
     }
 }
 
-/** A filled badge shows the mark without color. */
 @Composable
 private fun RowNumber(number: Int, marked: Boolean, onMark: (Boolean) -> Unit) {
     val action = stringResource(R.string.fingerprint_mark_row, number.toString())
-    val colors = MaterialTheme.colorScheme
-    val badge = with(LocalDensity.current) { 28.sp.toDp() }
     Box(
         Modifier.toggleable(marked, role = Role.Checkbox, onValueChange = onMark)
             .semantics { contentDescription = action }
@@ -267,19 +264,27 @@ private fun RowNumber(number: Int, marked: Boolean, onMark: (Boolean) -> Unit) {
             .width(NUMBER_WIDTH),
         contentAlignment = Alignment.Center,
     ) {
-        Box(
-            Modifier.size(badge)
-                .background(if (marked) colors.onSurface else Color.Transparent, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                number.toString(),
-                Modifier.clearAndSetSemantics {},
-                color = if (marked) colors.surface else colors.onSurface,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
+        RowBadge(number, marked)
+    }
+}
+
+/** The number of a row without semantics. A filled badge shows the mark without color. */
+@Composable
+internal fun RowBadge(number: Int, marked: Boolean) {
+    val colors = MaterialTheme.colorScheme
+    val badge = with(LocalDensity.current) { 28.sp.toDp() }
+    Box(
+        Modifier.size(badge)
+            .background(if (marked) colors.onSurface else Color.Transparent, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            number.toString(),
+            Modifier.clearAndSetSemantics {},
+            color = if (marked) colors.surface else colors.onSurface,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
     }
 }
 

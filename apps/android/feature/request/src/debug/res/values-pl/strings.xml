@@ -81,7 +81,14 @@
     <string name="archive_restore">Przywróć archiwum</string>
     <string name="archive_warning">Każdy, kto ma plik i jego klucz odzyskiwania, może odczytać zapisane kontakty, historię i ustawienia wibracji, nawet po usunięciu przez Ciebie oryginałów. Przechowuj klucz osobno.</string>
     <string name="archive_key">Klucz odzyskiwania</string>
-    <string name="archive_store">Plik zapisany. Zanotuj ten klucz i przechowuj go oddzielnie od pliku. Pact nie może pokazać go ponownie. Jeśli Pact się zablokuje, zanim klucz zostanie zapisany, utwórz nowe archiwum.</string>
+    <string name="key_saved">Plik zapisany</string>
+    <string name="key_apart">Przechowuj klucz oddzielnie od pliku.</string>
+    <string name="key_rows_note">Zanotuj cztery wiersze. Numery wskazują ich kolejność. Nie wpisuj numerów podczas przywracania. Dotknij wiersza, aby zaznaczyć swoje miejsce.</string>
+    <string name="key_once">Pact nie może ponownie pokazać tego klucza</string>
+    <string name="key_once_body">Bez tego klucza nikt nie otworzy archiwum. Jeśli Pact się zablokuje, zanim klucz zostanie zapisany, utwórz nowe archiwum.</string>
+    <string name="key_confirm">Czy klucz odzyskiwania jest zapisany?</string>
+    <string name="key_confirm_body">Bez tego klucza nikt nie otworzy archiwum, a Pact nie może pokazać go ponownie.</string>
+    <string name="key_limits">Archiwum nie przywraca kluczy podpisu ani uprawnień. Przywracaj tylko w nowej instalacji, przed parowaniem.</string>
     <string name="archive_recorded">Potwierdzam zapisanie klucza</string>
     <string name="archive_fresh">Wpisz klucz, aby przywrócić dane tylko do odczytu w nowej tożsamości. Sparuj się ponownie z każdym kontaktem. Klucze urządzenia i uprawnienia zostają na starym telefonie.</string>
     <string name="archive_digits">%1$s z 64 znaków. Używaj cyfr 0–9 i liter a–f. Możesz wstawiać spacje.</string>

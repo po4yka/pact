@@ -14,6 +14,7 @@
     <string name="copy">คัดลอก</string>
     <string name="fingerprint_copy">คัดลอกลายนิ้วมือคีย์ของอุปกรณ์</string>
     <string name="fingerprint_show_large">แสดงลายนิ้วมือคีย์ของอุปกรณ์ด้วยข้อความขนาดใหญ่</string>
+    <string name="code_row">แถว %1$s</string>
     <string name="fingerprint_mark_row">ทำเครื่องหมายแถว %1$s</string>
     <string name="fingerprint_copy_row">คัดลอกแถว %1$s</string>
     <string name="fingerprint_row_copied">คัดลอกแถว %1$s แล้ว</string>

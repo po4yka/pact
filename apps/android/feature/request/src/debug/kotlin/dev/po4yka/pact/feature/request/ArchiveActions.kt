@@ -15,7 +15,6 @@ import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.isolated
@@ -38,7 +36,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 private const val KEY_LENGTH = 64
-private const val KEY_GROUP_SIZE = 8
 
 /** A key copied in groups can contain spaces and line breaks. */
 internal fun compactKey(text: CharSequence): String = text.filterNot(Char::isWhitespace).toString()
@@ -81,6 +78,7 @@ private fun ExportArchive(
     val scope = rememberCoroutineScope()
     var confirm by remember { mutableStateOf(false) }
     var pending by retain { mutableStateOf<PortableArchive?>(null) }
+    var writing by retain { mutableStateOf(false) }
     fun discard() {
         pending?.close()
         pending = null
@@ -90,7 +88,8 @@ private fun ExportArchive(
         savePicker(Document.Archive, ::discard) { uri ->
             val result = pending
             pending = null
-            if (result != null)
+            if (result != null) {
+                writing = true
                 model.keepRecoveryKey {
                     var key: String? = null
                     result.use {
@@ -99,15 +98,17 @@ private fun ExportArchive(
                             key = result.takeRecoveryKey()
                         }
                     }
+                    writing = false
                     key
                 }
+            }
         }
     DirectoryRow(
         R.string.archive_export,
         R.drawable.request_archive,
         supporting = stringResource(R.string.archive_export_hint),
     ) {
-        if (pending == null) confirm = true
+        if (pending == null && !writing) confirm = true
     }
     if (confirm)
         TransferConfirm(
@@ -132,35 +133,6 @@ private fun ExportArchive(
             },
             { confirm = false },
         )
-}
-
-/**
- * Shows the key until the user confirms that they stored it, also after the user used another
- * application. Only a lock of the session removes it, and then the inbox tells the user.
- */
-@Composable
-internal fun RecoveryKeyNotice(model: InboxModel) {
-    val key by model.recoveryKey.collectAsState()
-    val secret = key ?: return
-    KeepScreenOn()
-    AlertDialog(
-        onDismissRequest = {},
-        title = { Text(stringResource(R.string.archive_key)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.archive_store))
-                Text(
-                    secret.chunked(KEY_GROUP_SIZE).joinToString(" "),
-                    Modifier.sensitiveData(),
-                    fontFamily = FontFamily.Monospace,
-                )
-            }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TransferButton(R.string.archive_recorded) { model.recoveryKey.value = null }
-        },
-    )
 }
 
 @Composable

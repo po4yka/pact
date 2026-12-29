@@ -81,7 +81,14 @@
     <string name="archive_restore">Gjenopprett arkiv</string>
     <string name="archive_warning">Alle som har filen og gjenopprettingsnøkkelen til den, kan lese lagrede kontakter, historikk og innstillinger for tilbakemelding, selv etter at du har slettet originalene. Oppbevar nøkkelen separat.</string>
     <string name="archive_key">Gjenopprettingsnøkkel</string>
-    <string name="archive_store">Filen er lagret. Skriv ned denne nøkkelen og oppbevar den atskilt fra filen. Pact kan ikke vise den igjen. Hvis Pact låses før du har lagret nøkkelen, må du opprette et nytt arkiv.</string>
+    <string name="key_saved">Filen er lagret</string>
+    <string name="key_apart">Oppbevar nøkkelen atskilt fra filen.</string>
+    <string name="key_rows_note">Skriv ned de fire radene. Tallene viser rekkefølgen. Ikke skriv inn tallene når du gjenoppretter. Trykk på en rad for å markere hvor du er.</string>
+    <string name="key_once">Pact kan ikke vise denne nøkkelen igjen</string>
+    <string name="key_once_body">Ingen kan åpne arkivet uten denne nøkkelen. Hvis Pact låses før du har lagret nøkkelen, må du opprette et nytt arkiv.</string>
+    <string name="key_confirm">Har du lagret gjenopprettingsnøkkelen?</string>
+    <string name="key_confirm_body">Ingen kan åpne arkivet uten denne nøkkelen, og Pact kan ikke vise den igjen.</string>
+    <string name="key_limits">Et arkiv kan ikke gjenopprette signeringsnøkler eller tillatelser. Gjenopprett bare på en ny installasjon før du parkobler.</string>
     <string name="archive_recorded">Jeg har lagret nøkkelen</string>
     <string name="archive_fresh">Skriv inn nøkkelen for å gjenopprette skrivebeskyttede data med en ny identitet. Parkoble med hver kontakt igjen. Enhetsnøkler og tillatelser blir værende på den gamle telefonen.</string>
     <string name="archive_digits">%1$s av 64 tegn. Bruk 0–9 og a–f. Du kan ta med mellomrom.</string>

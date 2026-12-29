@@ -14,6 +14,7 @@
     <string name="copy">Copiază</string>
     <string name="fingerprint_copy">Copiază amprenta dispozitivului</string>
     <string name="fingerprint_show_large">Afișează amprenta dispozitivului cu text mare</string>
+    <string name="code_row">Rândul %1$s</string>
     <string name="fingerprint_mark_row">Marchează rândul %1$s</string>
     <string name="fingerprint_copy_row">Copiază rândul %1$s</string>
     <string name="fingerprint_row_copied">Rândul %1$s a fost copiat.</string>

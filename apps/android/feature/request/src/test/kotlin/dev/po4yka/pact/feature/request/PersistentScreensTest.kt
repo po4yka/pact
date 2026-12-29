@@ -359,7 +359,7 @@ class RevocationDialogTest {
             TransferSlots(
                 tools = { _, _ -> },
                 manage = { _, _ -> },
-                notice = {},
+                recoveryKey = { _, _ -> },
                 resume = { _, _ -> },
                 trust = { _, _ -> },
                 send = {},

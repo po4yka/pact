@@ -14,6 +14,7 @@
     <string name="copy">Kopyala</string>
     <string name="fingerprint_copy">Cihaz parmak izini kopyala</string>
     <string name="fingerprint_show_large">Cihaz parmak izini büyük metinle göster</string>
+    <string name="code_row">Satır %1$s</string>
     <string name="fingerprint_mark_row">%1$s. satırı işaretle</string>
     <string name="fingerprint_copy_row">%1$s. satırı kopyala</string>
     <string name="fingerprint_row_copied">%1$s. satır kopyalandı.</string>
