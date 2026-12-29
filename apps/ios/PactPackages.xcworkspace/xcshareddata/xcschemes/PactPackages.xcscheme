@@ -24,6 +24,9 @@
          <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">
             <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="PactRequestsTests" BuildableName="PactRequestsTests.xctest" BlueprintName="PactRequestsTests" ReferencedContainer="container:Packages/PactRequests"/>
          </BuildActionEntry>
+         <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="PactHandoverTests" BuildableName="PactHandoverTests.xctest" BlueprintName="PactHandoverTests" ReferencedContainer="container:Packages/PactRequests"/>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

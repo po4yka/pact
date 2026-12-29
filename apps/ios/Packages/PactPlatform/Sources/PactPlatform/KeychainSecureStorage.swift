@@ -200,12 +200,15 @@ public struct KeychainSecureStorage: SecureStorage {
         return access
     }
 
+    /// The share extension can write to the Keychain through the App Group, so
+    /// an item of an App Group is not an item of Pact (ADR-056).
     static func validate(
         _ attributes: [CFString: Any],
         policy: AccessPolicy,
         access: SecAccessControl
     ) throws(PactCoreError) -> Data {
-        guard attributes[kSecAttrGeneric] as? Data == marker(of: policy),
+        guard (attributes[kSecAttrAccessGroup] as? String)?.hasPrefix("group.") != true,
+            attributes[kSecAttrGeneric] as? Data == marker(of: policy),
             attributes[kSecAttrAccessible] as? String
                 == kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly as String,
             attributes[kSecAttrSynchronizable] as? Bool == false,

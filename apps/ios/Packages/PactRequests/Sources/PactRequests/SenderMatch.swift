@@ -4,6 +4,7 @@
     import Foundation
     import PactCoreFFI
     import PactDesign
+    import PactHandover
     import SwiftUI
 
     /// The contact whose route a received capsule names (ADR-051).

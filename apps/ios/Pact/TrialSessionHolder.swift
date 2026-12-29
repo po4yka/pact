@@ -102,6 +102,15 @@
             case requests, contacts, needsLock, unavailable
         }
 
+        /// Takes the capsule of the share extension (ADR-056). One that Pact cannot take now stays in
+        /// the App Group for the next activation.
+        func receiveShared(_ url: URL) -> Bool {
+            guard !captured, FileManager.default.fileExists(atPath: url.path())
+            else { return false }
+            prepare()
+            return secure && session?.saved?.receiveShared(url) == true
+        }
+
         func receive(_ url: URL) -> ImportRoute {
             guard !captured else { return .unavailable }
             prepare()

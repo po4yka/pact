@@ -17,18 +17,18 @@ import ios_results as results
 class PlanTest(unittest.TestCase):
     def test_workspace_includes_each_local_test_target(self) -> None:
         workspace = results.IOS / "PactPackages.xcworkspace"
-        packages = {p.parent.parent.name: p.name for p in (results.IOS / "Packages").glob("*/Tests/*Tests")}
+        targets = [(p.parent.parent.name, p.name) for p in (results.IOS / "Packages").glob("*/Tests/*Tests")]
         references = ElementTree.parse(workspace / "contents.xcworkspacedata").findall("FileRef")
-        self.assertEqual({r.attrib["location"] for r in references}, {f"group:Packages/{p}" for p in packages})
+        self.assertEqual({r.attrib["location"] for r in references}, {f"group:Packages/{p}" for p, _ in targets})
         scheme = ElementTree.parse(workspace / "xcshareddata/xcschemes/PactPackages.xcscheme")
         ids = {r.attrib["BlueprintIdentifier"] for r in scheme.findall(".//BuildableReference")}
-        self.assertEqual(ids, set(packages.values()))
+        self.assertEqual(ids, {target for _, target in targets})
         plan = json.loads((results.IOS / "PactPackages.xctestplan").read_text())
         expected = [
             {"parallelizable": False, "target": {
                 "name": target, "identifier": target, "containerPath": f"container:Packages/{package}",
             }}
-            for package, target in packages.items()
+            for package, target in targets
         ]
         self.assertCountEqual(plan["testTargets"], expected)
 

@@ -22,7 +22,7 @@ public nonisolated enum CapsuleText {
     /// The message for another app. `note` tells the reader what to do, and
     /// the capsule is the last paragraph. The note must not give the kind,
     /// the terms or the deadline (ADR-051).
-    static func message(note: String, _ bytes: Data) -> String {
+    public static func message(note: String, _ bytes: Data) -> String {
         "\(note)\n\n\(encode(bytes))"
     }
 

@@ -6,17 +6,18 @@ docs/ARCHITECTURE.md §13.5 requires Enhanced Security with enforced hardware
 memory tagging. Soft mode MUST NOT stay in the release configuration by
 accident. The script checks three inputs:
 
-1. The entitlements file `apps/ios/Pact/Pact.entitlements`: each required key
-   has its exact value. A different `com.apple.security.hardened-process`
-   key is a defect, so a key that weakens the protection cannot pass.
+1. The entitlements files of the application target `Pact` and of the share
+   extension `PactShare`: each required key has its exact value. A different
+   `com.apple.security.hardened-process` key is a defect, so a key that
+   weakens the protection cannot pass.
 2. The project file: the checked build settings have no conditional value,
    for example `CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]` or
    `[arch=arm64]`. A conditional value can change the real build without a
    change of the values that `xcodebuild -showBuildSettings` gives.
-3. The build settings of the application target `Pact` in each configuration
-   of the project, for the device SDK and for the simulator SDK, from
-   `xcodebuild -showBuildSettings -json`: Enhanced Security is on, and the
-   target signs with the checked entitlements file.
+3. The build settings of both targets in each configuration of the project,
+   for the device SDK and for the simulator SDK, from
+   `xcodebuild -showBuildSettings -json`: Enhanced Security is on, and each
+   target signs with its checked entitlements file.
 
 `apps/ios/check-enhanced-security.sh` runs this script, then builds the
 Release configuration for a device to show that the application links with
@@ -40,11 +41,9 @@ from pathlib import Path
 REPOSITORY: Path = Path(__file__).resolve().parent.parent
 PROJECT: Path = REPOSITORY / "apps/ios/Pact.xcodeproj"
 PROJECT_FILE: Path = PROJECT / "project.pbxproj"
-TARGET: str = "Pact"
+TARGETS: tuple[str, ...] = ("Pact", "PactShare")
 REQUIRED_CONFIGURATIONS: tuple[str, ...] = ("Debug", "Release")
 SDKS: tuple[str, ...] = ("iphoneos", "iphonesimulator")
-ENTITLEMENTS_SETTING: str = "Pact/Pact.entitlements"
-ENTITLEMENTS_FILE: Path = REPOSITORY / "apps/ios" / ENTITLEMENTS_SETTING
 
 PREFIX: str = "com.apple.security.hardened-process"
 
@@ -67,7 +66,6 @@ FORBIDDEN_REASONS: Mapping[str, str] = {
 
 REQUIRED_SETTINGS: Mapping[str, str] = {
     "ENABLE_ENHANCED_SECURITY": "YES",
-    "CODE_SIGN_ENTITLEMENTS": ENTITLEMENTS_SETTING,
 }
 
 FORBIDDEN_SETTINGS: Mapping[str, str] = {
@@ -75,7 +73,7 @@ FORBIDDEN_SETTINGS: Mapping[str, str] = {
 }
 
 CONDITIONAL_SETTING: re.Pattern[str] = re.compile(
-    r"\b(" + "|".join([*REQUIRED_SETTINGS, *FORBIDDEN_SETTINGS]) + r")\["
+    r"\b(" + "|".join(["CODE_SIGN_ENTITLEMENTS", *REQUIRED_SETTINGS, *FORBIDDEN_SETTINGS]) + r")\["
 )
 
 
@@ -108,10 +106,16 @@ def conditional_setting_defects(project_text: str) -> list[str]:
     return [f"project file: build setting {name} has a conditional value" for name in names]
 
 
-def setting_defects(label: str, settings: Mapping[str, str]) -> list[str]:
+def entitlements_setting(target: str) -> str:
+    """Returns the required CODE_SIGN_ENTITLEMENTS of a target."""
+    return f"{target}/{target}.entitlements"
+
+
+def setting_defects(label: str, settings: Mapping[str, str], target: str) -> list[str]:
     """Returns one line for each defect of the build settings of a configuration."""
     defects = []
-    for name, expected in REQUIRED_SETTINGS.items():
+    required = {**REQUIRED_SETTINGS, "CODE_SIGN_ENTITLEMENTS": entitlements_setting(target)}
+    for name, expected in required.items():
         actual = settings.get(name)
         if actual != expected:
             defects.append(f"{label}: build setting {name} is {actual!r}, not {expected!r}")
@@ -143,7 +147,7 @@ def parse_configurations(text: str) -> list[str]:
     return configurations
 
 
-def parse_build_settings(text: str) -> Mapping[str, str]:
+def parse_build_settings(text: str, target: str) -> Mapping[str, str]:
     """Returns the build settings of the target from `xcodebuild -showBuildSettings -json`."""
     try:
         entries = json.loads(text)
@@ -154,10 +158,10 @@ def parse_build_settings(text: str) -> Mapping[str, str]:
     matches = [
         entry
         for entry in entries
-        if isinstance(entry, dict) and entry.get("target") == TARGET
+        if isinstance(entry, dict) and entry.get("target") == target
     ]
     if len(matches) != 1:
-        raise CheckError(f"xcodebuild gave {len(matches)} entries for the target {TARGET}, not 1")
+        raise CheckError(f"xcodebuild gave {len(matches)} entries for the target {target}, not 1")
     settings = matches[0].get("buildSettings")
     if not isinstance(settings, dict):
         raise CheckError("the entry of the target has no build settings")
@@ -197,10 +201,10 @@ def list_configurations() -> list[str]:
     return parse_configurations(run_xcodebuild(["-list", "-json"]))
 
 
-def show_build_settings(configuration: str, sdk: str) -> Mapping[str, str]:
-    arguments = ["-showBuildSettings", "-json", "-target", TARGET]
+def show_build_settings(target: str, configuration: str, sdk: str) -> Mapping[str, str]:
+    arguments = ["-showBuildSettings", "-json", "-target", target]
     arguments += ["-configuration", configuration, "-sdk", sdk]
-    return parse_build_settings(run_xcodebuild(arguments))
+    return parse_build_settings(run_xcodebuild(arguments), target)
 
 
 def main(argv: Sequence[str]) -> int:
@@ -209,15 +213,20 @@ def main(argv: Sequence[str]) -> int:
         return 2
     checked = 0
     try:
-        defects = entitlement_defects(read_entitlements(ENTITLEMENTS_FILE))
+        defects = []
+        for target in TARGETS:
+            path = REPOSITORY / "apps/ios" / entitlements_setting(target)
+            defects += [f"{target}: {line}" for line in entitlement_defects(read_entitlements(path))]
         defects += conditional_setting_defects(read_text(PROJECT_FILE))
         configurations = list_configurations()
         defects += configuration_defects(configurations)
-        for configuration in configurations:
-            for sdk in SDKS:
-                settings = show_build_settings(configuration, sdk)
-                defects += setting_defects(f"{configuration} ({sdk})", settings)
-                checked += 1
+        for target in TARGETS:
+            for configuration in configurations:
+                for sdk in SDKS:
+                    settings = show_build_settings(target, configuration, sdk)
+                    label = f"{target}, {configuration} ({sdk})"
+                    defects += setting_defects(label, settings, target)
+                    checked += 1
     except CheckError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
@@ -227,7 +236,7 @@ def main(argv: Sequence[str]) -> int:
         return 1
     print(
         f"Enhanced Security: {len(REQUIRED_ENTITLEMENTS)} entitlements and "
-        f"{checked} pairs of configuration and SDK checked."
+        f"{checked} sets of target, configuration and SDK checked."
     )
     return 0
 

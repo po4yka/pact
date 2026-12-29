@@ -28,7 +28,7 @@ The elapsed time still comes from `CLOCK_MONOTONIC_RAW`. Android keeps `Settings
 
 ## Limits
 
-- Each process with the App Group can read, change or remove the memory. Only the application and its future share extension have the group. A removal gives a new number, which closes the time limits. A process that writes an old number back could extend one, but such a process is Pact itself.
+- Each process with the App Group can read, change or remove the memory. Only the application and its [share extension](0056-ios-share-extension.md) have the group. A removal gives a new number, which closes the time limits. A process that writes an old number back could extend one, but such a process is a part of Pact. ADR-056 gives the result when an attacker controls the extension.
 - The number is random and stays on the phone. It identifies neither the phone nor the user. The vault stores only its hash.
 
 ## Alternatives not selected

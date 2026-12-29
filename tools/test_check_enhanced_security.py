@@ -83,29 +83,29 @@ class EntitlementDefectsTest(unittest.TestCase):
 
 class SettingDefectsTest(unittest.TestCase):
     def test_the_required_settings_have_no_defect(self) -> None:
-        self.assertEqual(ces.setting_defects("Release", good_settings()), [])
+        self.assertEqual(ces.setting_defects("Release", good_settings(), "Pact"), [])
 
     def test_enhanced_security_off_is_a_defect(self) -> None:
         settings = good_settings()
         settings["ENABLE_ENHANCED_SECURITY"] = "NO"
-        defects = ces.setting_defects("Release", settings)
+        defects = ces.setting_defects("Release", settings, "Pact")
         self.assertEqual(len(defects), 1)
         self.assertTrue(defects[0].startswith("Release: build setting ENABLE_ENHANCED_SECURITY"))
 
     def test_a_different_entitlements_file_is_a_defect(self) -> None:
         settings = good_settings()
         settings["CODE_SIGN_ENTITLEMENTS"] = "Pact/Debug.entitlements"
-        self.assertEqual(len(ces.setting_defects("Release", settings)), 1)
+        self.assertEqual(len(ces.setting_defects("Release", settings, "Pact")), 1)
 
     def test_a_missing_setting_is_a_defect(self) -> None:
         settings = good_settings()
         del settings["CODE_SIGN_ENTITLEMENTS"]
-        self.assertEqual(len(ces.setting_defects("Debug", settings)), 1)
+        self.assertEqual(len(ces.setting_defects("Debug", settings, "Pact")), 1)
 
     def test_entitlements_modification_is_a_defect(self) -> None:
         settings = good_settings()
         settings["CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION"] = "YES"
-        self.assertEqual(len(ces.setting_defects("Release", settings)), 1)
+        self.assertEqual(len(ces.setting_defects("Release", settings, "Pact")), 1)
 
 
 class ConditionalSettingDefectsTest(unittest.TestCase):
@@ -148,21 +148,22 @@ class ParseBuildSettingsTest(unittest.TestCase):
                 {"target": "Pact", "buildSettings": {"A": "2"}},
             ]
         )
-        self.assertEqual(ces.parse_build_settings(text), {"A": "2"})
+        self.assertEqual(ces.parse_build_settings(text, "Pact"), {"A": "2"})
 
     def test_output_that_is_not_json_is_an_error(self) -> None:
         with self.assertRaises(ces.CheckError):
-            ces.parse_build_settings("Build settings for action build")
+            ces.parse_build_settings("Build settings for action build", "Pact")
 
     def test_a_missing_target_is_an_error(self) -> None:
         with self.assertRaises(ces.CheckError):
-            ces.parse_build_settings(json.dumps([{"target": "Other", "buildSettings": {}}]))
+            ces.parse_build_settings(json.dumps([{"target": "Other", "buildSettings": {}}]), "Pact")
 
 
 class ReadEntitlementsTest(unittest.TestCase):
-    def test_the_committed_file_has_no_defect(self) -> None:
-        entitlements = ces.read_entitlements(ces.ENTITLEMENTS_FILE)
-        self.assertEqual(ces.entitlement_defects(entitlements), [])
+    def test_the_committed_files_have_no_defect(self) -> None:
+        for target in ces.TARGETS:
+            path = ces.REPOSITORY / "apps/ios" / ces.entitlements_setting(target)
+            self.assertEqual(ces.entitlement_defects(ces.read_entitlements(path)), [])
 
     def test_a_file_that_is_not_a_property_list_is_an_error(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -189,7 +190,11 @@ class MainTest(unittest.TestCase):
     def run_main(self, settings: dict[str, str], configurations: list[str] | None = None) -> int:
         names = ["Debug", "Release"] if configurations is None else configurations
         with mock.patch.object(ces, "list_configurations", return_value=names), mock.patch.object(
-            ces, "show_build_settings", return_value=settings
+            ces,
+            "show_build_settings",
+            side_effect=lambda target, *_: {
+                **settings, "CODE_SIGN_ENTITLEMENTS": ces.entitlements_setting(target)
+            },
         ) as show:
             status = ces.main(["check"])
         self.calls = [call.args for call in show.call_args_list]
@@ -203,7 +208,8 @@ class MainTest(unittest.TestCase):
         self.assertEqual(
             self.calls,
             [
-                (name, sdk)
+                (target, name, sdk)
+                for target in ("Pact", "PactShare")
                 for name in ("Debug", "Release", "Distribution")
                 for sdk in ("iphoneos", "iphonesimulator")
             ],

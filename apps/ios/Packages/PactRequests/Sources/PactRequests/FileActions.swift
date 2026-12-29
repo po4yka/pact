@@ -8,7 +8,33 @@
 
     extension SavedInbox {
         /// Handles a file opened by the system. No file can unlock the journal.
-        public func receive(_ url: URL) {
+        public func receive(_ url: URL) { read(url, shared: false) }
+
+        /// Takes the capsule of the share extension, or returns false when there is none or another
+        /// item waits (ADR-056). The file stays in the App Group until the user checks or discards
+        /// the capsule, so a lock does not lose it.
+        public func receiveShared(_ url: URL) -> Bool {
+            sharedFile = url
+            guard !readingFile, pending == nil, invitation == nil,
+                FileManager.default.fileExists(atPath: url.path())
+            else { return false }
+            read(url, shared: true)
+            return true
+        }
+
+        /// The user checked or discarded the waiting item. The extension can already have written a
+        /// newer capsule, which is then the next one.
+        func finishPending() {
+            pending = nil
+            guard let url = sharedFile else { return }
+            if let sharedBytes, (try? TransferType.capsule.read(url)) == sharedBytes {
+                try? FileManager.default.removeItem(at: url)
+            }
+            sharedBytes = nil
+            _ = receiveShared(url)
+        }
+
+        private func read(_ url: URL, shared: Bool) {
             guard !readingFile, pending == nil, invitation == nil else {
                 fileWaiting = true
                 return
@@ -25,6 +51,10 @@
                 readingFile = false
                 if type == .invite {
                     invitation = data; invalidFile = data == nil
+                } else if shared {
+                    receive(bytes: data.flatMap { try? TrialTransfer.file($0, revocation: false) })
+                    sharedBytes = pending == nil ? nil : data
+                    if pending == nil { try? FileManager.default.removeItem(at: url) }
                 } else {
                     receive(bytes: data)
                 }
@@ -44,7 +74,7 @@
             guard let pending, !pending.revocation, self.inbox === inbox, canSwitch,
                 inbox.route == .inbox, let sender, inbox.selectedContact?.id == sender.id
             else { return }
-            self.pending = nil
+            finishPending()
             await inbox.verify(pending.packet)
         }
 
@@ -114,7 +144,9 @@
                     } else {
                         SenderRows(directory: directory, inbox: inbox)
                     }
-                    Button(requestsText("Discard file"), role: .cancel) { directory.pending = nil }
+                    Button(requestsText("Discard file"), role: .cancel) {
+                        directory.finishPending()
+                    }
                 } else {
                     if inbox == nil { pasteRows }
                     Button(requestsText("Open a .pact file")) { importing = true }
@@ -167,7 +199,7 @@
             .accessibilityIdentifier(Self.revocation)
             .modifier(
                 RevocationConfirmation(model: directory, preview: $preview) {
-                    directory.pending = nil
+                    directory.finishPending()
                 }
             )
         }
