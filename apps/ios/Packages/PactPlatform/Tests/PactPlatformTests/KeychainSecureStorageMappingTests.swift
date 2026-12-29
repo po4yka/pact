@@ -81,7 +81,7 @@ struct KeychainSecureStorageMappingTests {
             kSecValuePersistentRef: reference,
             kSecValueData: value,
         ]
-        func copy() throws -> Data {
+        func copy(checked reference: Data? = reference) throws -> Data {
             try storage.copyValue(
                 result,
                 item: .vaultDekA,
@@ -91,6 +91,10 @@ struct KeychainSecureStorageMappingTests {
             )
         }
         #expect(try copy() == value)
+        #expect(try copy(checked: nil) == value)
+        result[kSecAttrAccessGroup] = "group.dev.po4yka.pact"
+        #expect(throws: PactCoreError.storageFailure) { try copy(checked: nil) }
+        result[kSecAttrAccessGroup] = nil
         result[kSecValuePersistentRef] = Data([2])
         #expect(throws: PactCoreError.storageFailure) { try copy() }
         result[kSecValuePersistentRef] = reference
@@ -98,6 +102,7 @@ struct KeychainSecureStorageMappingTests {
             for: .unlockedDevice
         )
         #expect(throws: PactCoreError.storageFailure) { try copy() }
+        #expect(throws: PactCoreError.storageFailure) { try copy(checked: nil) }
     }
 
     @Test func adaptersSerializeAccessToTheSameSlot() {

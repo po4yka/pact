@@ -36,6 +36,7 @@ echo '#include "PactSlot.h"' >> "$stage/headers/PactCoreRustFFI/PactCoreRustFFI.
 for module in PactCoreFFI PactPlatform; do
     cp -R "$packages/$module/Sources/$module" "$stage/output/"
 done
+cp -R "$packages/PactPlatform/Sources/PactPosix" "$stage/output/"
 { echo 'import PactCoreBindings'; cat "$stage/ExchangeBindings.swift"; } > "$stage/output/Swift/ExchangeBindings.swift"
 mv "$stage/ExchangeRustFFI.h" "$headers/"
 mv "$stage/ExchangeRustFFI.modulemap" "$headers/module.modulemap"

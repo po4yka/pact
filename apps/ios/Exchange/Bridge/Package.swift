@@ -28,12 +28,13 @@ let package = Package(
         ),
         .target(
             name: "PactPlatform",
-            dependencies: ["PactCoreFFI"],
+            dependencies: ["PactCoreFFI", "PactPosix"],
             path: "build/PactPlatform",
             swiftSettings: [
                 .define("PACT_EXCHANGE"), .strictMemorySafety(), .treatAllWarnings(as: .error),
             ]
         ),
+        .systemLibrary(name: "PactPosix", path: "build/PactPosix"),
         .target(
             name: "ExchangeBindings",
             dependencies: ["ExchangeRust", "PactCoreBindings"],
