@@ -179,7 +179,13 @@
     <string name="book_export">Prepare a revocation code</string>
     <string name="book_export_body">Save the signed code away from this phone. If you lose the phone, give the code to your contacts. Anyone with this code can revoke this device.</string>
     <string name="book_import">Check a revocation code</string>
-    <string name="book_import_body">Read the code from the clipboard and check its signatures? You can review the device before blocking it.</string>
+    <string name="check_title">For a lost phone of a contact</string>
+    <string name="check_body">Use the revocation code that your contact saved for the lost phone. Pact checks the signature and shows you the device.</string>
+    <string name="check_paste">Paste the code</string>
+    <string name="check_note">Pact changes nothing until you confirm.</string>
+    <string name="check_not_code">This is not a Pact revocation code.</string>
+    <string name="check_unverified">Pact could not verify the signed revocation for a saved device.</string>
+    <string name="check_ask">Ask your contact for the full code.</string>
     <string name="book_save">Share code for safekeeping</string>
     <string name="book_paste_rejected">Pact could not open this message. Check the selected device and the message.</string>
     <string name="arrival_title">Check this message?</string>

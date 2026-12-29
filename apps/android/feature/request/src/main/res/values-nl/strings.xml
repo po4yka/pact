@@ -179,7 +179,13 @@
     <string name="book_export">Een intrekkingscode voorbereiden</string>
     <string name="book_export_body">Bewaar de ondertekende code buiten deze telefoon. Verlies je de telefoon, geef de code dan aan je contacten. Iedereen met deze code kan dit apparaat intrekken.</string>
     <string name="book_import">Een intrekkingscode controleren</string>
-    <string name="book_import_body">De code van het klembord lezen en de handtekeningen controleren? Je kunt het apparaat bekijken voordat je het blokkeert.</string>
+    <string name="check_title">Voor een verloren telefoon van een contact</string>
+    <string name="check_body">Gebruik de intrekkingscode die je contact voor de verloren telefoon heeft opgeslagen. Pact controleert de handtekening en toont je het apparaat.</string>
+    <string name="check_paste">De code plakken</string>
+    <string name="check_note">Pact wijzigt niets totdat je bevestigt.</string>
+    <string name="check_not_code">Dit is geen Pact-intrekkingscode.</string>
+    <string name="check_unverified">Pact kon de ondertekende intrekking voor een opgeslagen apparaat niet verifiëren.</string>
+    <string name="check_ask">Vraag je contact om de volledige code.</string>
     <string name="book_save">Code delen om te bewaren</string>
     <string name="book_paste_rejected">Pact kon dit bericht niet openen. Controleer het geselecteerde apparaat en het bericht.</string>
     <string name="arrival_title">Dit bericht controleren?</string>

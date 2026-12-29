@@ -171,7 +171,13 @@
     <string name="book_export">准备撤销代码</string>
     <string name="book_export_body">将已签名代码保存在这部手机之外。如果手机丢失，把代码交给联系人。任何持有此代码的人都可以撤销这台设备。</string>
     <string name="book_import">检查撤销代码</string>
-    <string name="book_import_body">要从剪贴板读取代码并检查其签名吗？屏蔽设备前你可以先审核。</string>
+    <string name="check_title">用于联系人丢失的手机</string>
+    <string name="check_body">使用联系人为丢失的手机保存的撤销代码。Pact 会检查签名并向你显示该设备。</string>
+    <string name="check_paste">粘贴代码</string>
+    <string name="check_note">在你确认之前，Pact 不会做任何更改。</string>
+    <string name="check_not_code">这不是 Pact 撤销代码。</string>
+    <string name="check_unverified">Pact 无法为任何已保存的设备验证此已签名的撤销。</string>
+    <string name="check_ask">请向联系人索取完整代码。</string>
     <string name="book_save">分享代码以妥善保管</string>
     <string name="book_paste_rejected">Pact 无法打开此消息。检查所选设备和消息。</string>
     <string name="arrival_title">要检查此消息吗？</string>

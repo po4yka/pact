@@ -250,6 +250,7 @@
     <string name="paper_failed">Nödkopian kunde inte skapas. Kontrollera lagringsutrymmet och exportera återkallelsen igen.</string>
     <string name="paper_help">Kontrollera en utskriven kopia eller rapportera en förlorad telefon. Skanningen återkallar ingen enhet.</string>
     <string name="paper_scan">Skanna nödkopia</string>
+    <string name="check_scan_note">Skanna alla koder, spara .pact-filen och öppna den sedan här.</string>
     <string name="paper_invalid">Nödkopian kunde inte verifieras. Använd alla sidor från en och samma utskrift.</string>
     <string name="paper_confirm">Signaturerna verifierades för %1$s. Jämför ID:t med en betrodd uppgift som förvaras skild från utskriften. Om det här bara är ett test, tryck på ”Avbryt”. Tryck på ”Spara en .pact-fil” eller ”Dela återkallelsen” bara om du har förlorat telefonen.</string>
     <string name="policy_history">Förtroendehistorik och behörigheter</string>

@@ -249,6 +249,7 @@
     <string name="paper_failed">緊急用コピーを作成できませんでした。空き容量を確認して、取り消しをもう一度書き出してください。</string>
     <string name="paper_help">印刷したコピーを確認するか、紛失した端末を報告します。スキャンしても端末は取り消されません。</string>
     <string name="paper_scan">緊急用コピーをスキャン</string>
+    <string name="check_scan_note">すべてのコードをスキャンして.pactファイルを保存してから、ここで開いてください。</string>
     <string name="paper_invalid">緊急用コピーを検証できませんでした。1つの印刷物のすべてのページを使ってください。</string>
     <string name="paper_confirm">%1$s の署名を検証しました。このIDを、印刷物とは別に保管した信頼できる記録と照合してください。テストの場合は「キャンセル」をタップしてください。端末を紛失した場合のみ「.pactファイルを保存」または「取り消しを共有」をタップしてください。</string>
     <string name="policy_history">信頼の履歴と権限</string>

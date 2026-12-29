@@ -180,7 +180,13 @@
     <string name="book_export">Prepara un codice di revoca</string>
     <string name="book_export_body">Salva il codice firmato fuori da questo telefono. Se perdi il telefono, dai il codice ai tuoi contatti. Chiunque abbia questo codice può revocare questo dispositivo.</string>
     <string name="book_import">Controlla un codice di revoca</string>
-    <string name="book_import_body">Vuoi leggere il codice dagli appunti e controllarne le firme? Puoi esaminare il dispositivo prima di bloccarlo.</string>
+    <string name="check_title">Per il telefono smarrito di un contatto</string>
+    <string name="check_body">Usa il codice di revoca che il tuo contatto ha salvato per il telefono smarrito. Pact controlla la firma e ti mostra il dispositivo.</string>
+    <string name="check_paste">Incolla il codice</string>
+    <string name="check_note">Pact non modifica nulla finché non confermi.</string>
+    <string name="check_not_code">Questo non è un codice di revoca di Pact.</string>
+    <string name="check_unverified">Pact non è riuscito a verificare la revoca firmata per un dispositivo salvato.</string>
+    <string name="check_ask">Chiedi al tuo contatto il codice completo.</string>
     <string name="book_save">Condividi il codice per custodirlo</string>
     <string name="book_paste_rejected">Pact non è riuscito ad aprire questo messaggio. Controlla il dispositivo selezionato e il messaggio.</string>
     <string name="arrival_title">Vuoi controllare questo messaggio?</string>

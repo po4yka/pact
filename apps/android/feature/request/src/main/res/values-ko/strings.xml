@@ -178,7 +178,13 @@
     <string name="book_export">철회 코드 준비</string>
     <string name="book_export_body">서명된 코드를 이 휴대전화가 아닌 곳에 저장하세요. 휴대전화를 분실하면 연락처에게 코드를 전달하세요. 이 코드를 가진 사람은 누구나 이 기기의 신뢰를 철회할 수 있어요.</string>
     <string name="book_import">철회 코드 확인</string>
-    <string name="book_import_body">클립보드에서 코드를 읽고 서명을 확인할까요? 차단하기 전에 기기를 검토할 수 있어요.</string>
+    <string name="check_title">연락처의 분실한 휴대전화용</string>
+    <string name="check_body">연락처가 분실한 휴대전화를 위해 저장해 둔 철회 코드를 사용하세요. Pact가 서명을 확인하고 기기를 보여줘요.</string>
+    <string name="check_paste">코드 붙여넣기</string>
+    <string name="check_note">확인하기 전까지 Pact는 아무것도 변경하지 않아요.</string>
+    <string name="check_not_code">Pact 철회 코드가 아니에요.</string>
+    <string name="check_unverified">Pact가 저장된 기기에 대한 서명된 철회를 확인하지 못했어요.</string>
+    <string name="check_ask">연락처에 전체 코드를 요청하세요.</string>
     <string name="book_save">보관용으로 코드 공유</string>
     <string name="book_paste_rejected">Pact가 메시지를 열지 못했어요. 선택한 기기와 메시지를 확인하세요.</string>
     <string name="arrival_title">이 메시지를 확인할까요?</string>

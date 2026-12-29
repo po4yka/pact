@@ -250,6 +250,7 @@
     <string name="paper_failed">Tidak dapat membuat salinan darurat. Periksa penyimpanan yang tersedia lalu ekspor lagi pencabutan.</string>
     <string name="paper_help">Periksa salinan cetak atau laporkan ponsel yang hilang. Memindai tidak mencabut perangkat.</string>
     <string name="paper_scan">Pindai salinan darurat</string>
+    <string name="check_scan_note">Pindai semua kode, simpan file .pact, lalu buka di sini.</string>
     <string name="paper_invalid">Tidak dapat memverifikasi salinan darurat. Gunakan semua halaman dari satu cetakan.</string>
     <string name="paper_confirm">Tanda tangan terverifikasi untuk %1$s. Bandingkan ID ini dengan catatan tepercaya yang disimpan terpisah dari cetakan. Jika ini hanya uji, ketuk “Batal”. Ketuk “Simpan file .pact” atau “Bagikan pencabutan” hanya jika ponsel hilang.</string>
     <string name="policy_history">Riwayat kepercayaan dan izin</string>

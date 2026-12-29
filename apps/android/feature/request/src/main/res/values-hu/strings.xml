@@ -179,7 +179,13 @@
     <string name="book_export">Visszavonási kód készítése</string>
     <string name="book_export_body">Az aláírt kódot ettől a telefontól külön mentse. Ha elveszíti a telefont, adja oda a kódot a névjegyeinek. Akinél ez a kód van, visszavonhatja ezt az eszközt.</string>
     <string name="book_import">Visszavonási kód ellenőrzése</string>
-    <string name="book_import_body">Beolvassa a kódot a vágólapról, és ellenőrzi az aláírásait? A letiltás előtt áttekintheti az eszközt.</string>
+    <string name="check_title">Egy kapcsolat elveszett telefonjához</string>
+    <string name="check_body">Használja azt a visszavonási kódot, amelyet a kapcsolata az elveszett telefonhoz mentett. A Pact ellenőrzi az aláírást, és megmutatja Önnek az eszközt.</string>
+    <string name="check_paste">Kód beillesztése</string>
+    <string name="check_note">A Pact semmit sem módosít, amíg Ön meg nem erősíti.</string>
+    <string name="check_not_code">Ez nem Pact visszavonási kód.</string>
+    <string name="check_unverified">A Pact nem tudta ellenőrizni egy mentett eszköz aláírt visszavonását.</string>
+    <string name="check_ask">Kérje el a teljes kódot a kapcsolatától.</string>
     <string name="book_save">Kód megosztása megőrzésre</string>
     <string name="book_paste_rejected">A Pact nem tudta megnyitni ezt az üzenetet. Ellenőrizze a kiválasztott eszközt és az üzenetet.</string>
     <string name="arrival_title">Ellenőrzi ezt az üzenetet?</string>

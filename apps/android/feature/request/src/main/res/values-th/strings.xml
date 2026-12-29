@@ -178,7 +178,13 @@
     <string name="book_export">เตรียมรหัสเพิกถอน</string>
     <string name="book_export_body">บันทึกรหัสที่ลงนามแล้วไว้ที่อื่นนอกโทรศัพท์เครื่องนี้ หากโทรศัพท์หาย ให้มอบรหัสแก่ผู้ติดต่อของคุณ ใครก็ตามที่มีรหัสนี้จะเพิกถอนอุปกรณ์นี้ได้</string>
     <string name="book_import">ตรวจสอบรหัสเพิกถอน</string>
-    <string name="book_import_body">ต้องการอ่านรหัสจากคลิปบอร์ดและตรวจสอบลายเซ็นหรือไม่ คุณตรวจดูอุปกรณ์ได้ก่อนบล็อก</string>
+    <string name="check_title">สำหรับโทรศัพท์ที่หายของผู้ติดต่อ</string>
+    <string name="check_body">ใช้รหัสเพิกถอนที่ผู้ติดต่อของคุณบันทึกไว้สำหรับโทรศัพท์ที่หาย Pact จะตรวจสอบลายเซ็นและแสดงอุปกรณ์ให้คุณดู</string>
+    <string name="check_paste">วางรหัส</string>
+    <string name="check_note">Pact จะไม่เปลี่ยนแปลงสิ่งใดจนกว่าคุณจะยืนยัน</string>
+    <string name="check_not_code">นี่ไม่ใช่รหัสเพิกถอนของ Pact</string>
+    <string name="check_unverified">Pact ตรวจสอบการเพิกถอนที่ลงนามแล้วของอุปกรณ์ที่บันทึกไว้ไม่ได้</string>
+    <string name="check_ask">ขอรหัสฉบับเต็มจากผู้ติดต่อของคุณ</string>
     <string name="book_save">แชร์รหัสเพื่อเก็บรักษา</string>
     <string name="book_paste_rejected">Pact เปิดข้อความนี้ไม่ได้ ตรวจสอบอุปกรณ์ที่เลือกและข้อความ</string>
     <string name="arrival_title">ต้องการตรวจสอบข้อความนี้หรือไม่</string>

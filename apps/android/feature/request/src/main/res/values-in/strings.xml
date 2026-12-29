@@ -178,7 +178,13 @@
     <string name="book_export">Siapkan kode pencabutan</string>
     <string name="book_export_body">Simpan kode bertanda tangan jauh dari ponsel ini. Jika ponsel hilang, berikan kode kepada kontak Anda. Siapa pun yang memiliki kode ini dapat mencabut perangkat ini.</string>
     <string name="book_import">Periksa kode pencabutan</string>
-    <string name="book_import_body">Baca kode dari papan klip dan periksa tanda tangannya? Anda dapat meninjau perangkat sebelum memblokirnya.</string>
+    <string name="check_title">Untuk ponsel kontak yang hilang</string>
+    <string name="check_body">Gunakan kode pencabutan yang disimpan kontak Anda untuk ponsel yang hilang. Pact memeriksa tanda tangan dan menampilkan perangkatnya kepada Anda.</string>
+    <string name="check_paste">Tempel kode</string>
+    <string name="check_note">Pact tidak mengubah apa pun sampai Anda mengonfirmasi.</string>
+    <string name="check_not_code">Ini bukan kode pencabutan Pact.</string>
+    <string name="check_unverified">Pact tidak dapat memverifikasi pencabutan bertanda tangan untuk perangkat tersimpan.</string>
+    <string name="check_ask">Minta kode lengkap kepada kontak Anda.</string>
     <string name="book_save">Bagikan kode untuk disimpan</string>
     <string name="book_paste_rejected">Pact tidak dapat membuka pesan ini. Periksa perangkat yang dipilih dan pesannya.</string>
     <string name="arrival_title">Periksa pesan ini?</string>

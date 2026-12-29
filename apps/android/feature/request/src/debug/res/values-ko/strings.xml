@@ -249,6 +249,7 @@
     <string name="paper_failed">비상용 사본을 만들지 못했어요. 사용 가능한 저장 공간을 확인하고 철회를 다시 내보내세요.</string>
     <string name="paper_help">인쇄한 사본을 확인하거나 분실한 휴대전화를 신고하세요. 스캔해도 기기의 신뢰는 철회되지 않아요.</string>
     <string name="paper_scan">비상용 사본 스캔</string>
+    <string name="check_scan_note">모든 코드를 스캔해 .pact 파일을 저장한 다음 여기에서 여세요.</string>
     <string name="paper_invalid">비상용 사본을 확인하지 못했어요. 한 번에 인쇄한 모든 페이지를 사용하세요.</string>
     <string name="paper_confirm">%1$s의 서명을 확인했어요. 이 ID를 인쇄물과 따로 보관한 신뢰할 수 있는 기록과 비교하세요. 테스트일 뿐이라면 “취소”를 탭하세요. 휴대전화를 분실한 경우에만 “.pact 파일 저장” 또는 “철회 공유”를 탭하세요.</string>
     <string name="policy_history">신뢰 기록 및 권한</string>

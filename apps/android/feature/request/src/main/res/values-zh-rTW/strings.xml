@@ -178,7 +178,13 @@
     <string name="book_export">準備撤銷代碼</string>
     <string name="book_export_body">將已簽署的代碼儲存在此手機以外的地方。如果手機遺失，請將代碼交給你的聯絡人。任何持有此代碼的人都能撤銷此裝置。</string>
     <string name="book_import">檢查撤銷代碼</string>
-    <string name="book_import_body">要從剪貼簿讀取代碼並檢查其簽章嗎？封鎖前你可以先檢視裝置。</string>
+    <string name="check_title">適用於聯絡人遺失的手機</string>
+    <string name="check_body">使用聯絡人為遺失手機儲存的撤銷代碼。Pact 會檢查簽章，並向你顯示該裝置。</string>
+    <string name="check_paste">貼上代碼</string>
+    <string name="check_note">在你確認之前，Pact 不會做任何變更。</string>
+    <string name="check_not_code">這不是 Pact 撤銷代碼。</string>
+    <string name="check_unverified">Pact 無法針對已儲存的裝置驗證已簽署的撤銷資料。</string>
+    <string name="check_ask">請向聯絡人索取完整代碼。</string>
     <string name="book_save">分享代碼以妥善保存</string>
     <string name="book_paste_rejected">Pact 無法開啟此訊息。請檢查選取的裝置和訊息。</string>
     <string name="arrival_title">要檢查此訊息嗎？</string>

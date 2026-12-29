@@ -180,7 +180,13 @@
     <string name="book_export">Pregătește un cod de revocare</string>
     <string name="book_export_body">Salvează codul semnat în afara acestui telefon. Dacă pierzi telefonul, dă codul contactelor tale. Oricine are acest cod poate revoca acest dispozitiv.</string>
     <string name="book_import">Verifică un cod de revocare</string>
-    <string name="book_import_body">Citești codul din clipboard și îi verifici semnăturile? Poți revizui dispozitivul înainte de a-l bloca.</string>
+    <string name="check_title">Pentru telefonul pierdut al unui contact</string>
+    <string name="check_body">Folosește codul de revocare pe care contactul tău l-a salvat pentru telefonul pierdut. Pact verifică semnătura și îți arată dispozitivul.</string>
+    <string name="check_paste">Lipește codul</string>
+    <string name="check_note">Pact nu modifică nimic până nu confirmi.</string>
+    <string name="check_not_code">Acesta nu este un cod de revocare Pact.</string>
+    <string name="check_unverified">Pact nu a putut verifica revocarea semnată pentru un dispozitiv salvat.</string>
+    <string name="check_ask">Cere-i contactului codul complet.</string>
     <string name="book_save">Partajează codul pentru păstrare</string>
     <string name="book_paste_rejected">Pact nu a putut deschide acest mesaj. Verifică dispozitivul selectat și mesajul.</string>
     <string name="arrival_title">Verifici acest mesaj?</string>

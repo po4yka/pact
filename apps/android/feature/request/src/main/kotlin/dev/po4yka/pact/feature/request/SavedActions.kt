@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SectionTitle
@@ -243,10 +242,12 @@ internal fun historyTitle(count: Int?): String =
     if (count == null) stringResource(R.string.book_history)
     else stringResource(R.string.book_count, count)
 
-/** The two uses of a revocation code. A code can also name a device that is blocked already. */
+/**
+ * The two uses of a revocation code. A code can also name a device that is blocked already. Only
+ * the rows of Contacts open the check, because its screen closes in Requests.
+ */
 @Composable
 private fun JournalActions(model: InboxModel, book: ContactBook, rows: Boolean = false) {
-    val context = LocalContext.current
     if (book.hasIdentity) {
         ConfirmAction(
             R.string.book_export,
@@ -255,15 +256,9 @@ private fun JournalActions(model: InboxModel, book: ContactBook, rows: Boolean =
             action = model::exportRevocation,
         )
     }
-    if (book.saved.isNotEmpty()) {
-        ConfirmAction(
-            R.string.book_import,
-            stringResource(R.string.book_import_body),
-            icon = R.drawable.request_check.takeIf { rows },
-        ) {
-            model.withSelection(book) {
-                model.previewRevocation(RevocationText.decode(readClipboardText(context)))
-            }
+    if (rows && book.saved.isNotEmpty()) {
+        DirectoryRow(R.string.book_import, R.drawable.request_check) {
+            model.withSelection(book) { model.directory.openCheck() }
         }
     }
 }

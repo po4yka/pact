@@ -250,6 +250,7 @@
     <string name="paper_failed">Die Notfallkopie konnte nicht erstellt werden. Prüfen Sie den freien Speicherplatz und exportieren Sie den Widerruf erneut.</string>
     <string name="paper_help">Prüfen Sie eine gedruckte Kopie oder melden Sie ein verlorenes Telefon. Das Scannen widerruft kein Gerät.</string>
     <string name="paper_scan">Notfallkopie scannen</string>
+    <string name="check_scan_note">Scannen Sie alle Codes, speichern Sie die .pact-Datei und öffnen Sie sie dann hier.</string>
     <string name="paper_invalid">Die Notfallkopie konnte nicht verifiziert werden. Verwenden Sie alle Seiten eines Ausdrucks.</string>
     <string name="paper_confirm">Signaturen für %1$s verifiziert. Vergleichen Sie diese ID mit einer vertrauenswürdigen Aufzeichnung, die getrennt vom Ausdruck aufbewahrt wird. Ist dies nur ein Test, tippen Sie auf „Abbrechen“. Tippen Sie nur dann auf „.pact-Datei speichern“ oder „Widerruf teilen“, wenn das Telefon verloren ist.</string>
     <string name="policy_history">Vertrauensverlauf und Berechtigungen</string>

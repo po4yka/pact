@@ -323,6 +323,7 @@ class InboxModel(
             RequestRoute.Manage,
             is RequestRoute.Result,
             is RequestRoute.Send -> mutableRoute.value = RequestRoute.Inbox
+            RequestRoute.Check -> directory.closeCheck()
         }
     }
 
@@ -476,18 +477,13 @@ class InboxModel(
 
     internal val revocation = contents.revocation.asStateFlow()
 
-    internal fun previewRevocation(event: ByteArray?) = directory.withBook {
-        dismissMessage()
-        directory.previewRevocation(it, event)
-    }
+    internal fun previewRevocation(event: ByteArray?) = directory.previewRevocation(event)
 
     internal fun dismissRevocation(preview: RevocationPreview) {
         contents.revocation.compareAndSet(preview, null)
     }
 
-    internal fun applyRevocation(preview: RevocationPreview) = directory.withBook {
-        contents.applyRevocation(it, preview)
-    }
+    internal fun applyRevocation(preview: RevocationPreview) = directory.applyRevocation(preview)
 
     internal fun restored() {
         lock()

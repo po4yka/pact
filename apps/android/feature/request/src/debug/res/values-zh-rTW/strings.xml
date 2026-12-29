@@ -250,6 +250,7 @@
     <string name="paper_failed">無法建立緊急副本。請檢查可用儲存空間，然後再次匯出撤銷資料。</string>
     <string name="paper_help">檢查列印的副本或回報遺失的手機。掃描並不會撤銷裝置。</string>
     <string name="paper_scan">掃描緊急副本</string>
+    <string name="check_scan_note">掃描所有代碼，儲存 .pact 檔案，然後在此開啟。</string>
     <string name="paper_invalid">無法驗證緊急副本。請使用同一次列印的所有頁面。</string>
     <string name="paper_confirm">%1$s 的簽章已驗證。請將此 ID 與另行保存的受信任紀錄比對。如果這只是測試，請點一下「取消」。只有手機確實遺失時才點一下「儲存 .pact 檔案」或「分享撤銷資料」。</string>
     <string name="policy_history">信任紀錄和權限</string>

@@ -179,7 +179,13 @@
     <string name="book_export">Valmistele mitätöintikoodi</string>
     <string name="book_export_body">Tallenna allekirjoitettu koodi muualle kuin tähän puhelimeen. Jos kadotat puhelimen, anna koodi yhteyshenkilöillesi. Kuka tahansa, jolla on tämä koodi, voi mitätöidä tämän laitteen.</string>
     <string name="book_import">Tarkista mitätöintikoodi</string>
-    <string name="book_import_body">Luetaanko koodi leikepöydältä ja tarkistetaan sen allekirjoitukset? Voit tarkastella laitetta ennen sen estämistä.</string>
+    <string name="check_title">Yhteyshenkilön kadonneelle puhelimelle</string>
+    <string name="check_body">Käytä mitätöintikoodia, jonka yhteyshenkilösi tallensi kadonnutta puhelinta varten. Pact tarkistaa allekirjoituksen ja näyttää sinulle laitteen.</string>
+    <string name="check_paste">Liitä koodi</string>
+    <string name="check_note">Pact ei muuta mitään ennen kuin vahvistat.</string>
+    <string name="check_not_code">Tämä ei ole Pactin mitätöintikoodi.</string>
+    <string name="check_unverified">Pact ei voinut varmentaa tallennetun laitteen allekirjoitettua mitätöintiä.</string>
+    <string name="check_ask">Pyydä yhteyshenkilöltäsi koko koodi.</string>
     <string name="book_save">Jaa koodi talteen</string>
     <string name="book_paste_rejected">Pact ei voinut avata tätä viestiä. Tarkista valittu laite ja viesti.</string>
     <string name="arrival_title">Tarkistetaanko tämä viesti?</string>

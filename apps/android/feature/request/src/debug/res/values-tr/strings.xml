@@ -250,6 +250,7 @@
     <string name="paper_failed">Acil durum kopyası oluşturulamadı. Boş depolama alanını kontrol edip güven iptalini yeniden dışa aktarın.</string>
     <string name="paper_help">Basılı bir kopyayı kontrol edin veya kayıp bir telefonu bildirin. Taramak bir cihazın güvenini geri almaz.</string>
     <string name="paper_scan">Acil durum kopyasını tara</string>
+    <string name="check_scan_note">Tüm kodları tarayın, .pact dosyasını kaydedin, ardından burada açın.</string>
     <string name="paper_invalid">Acil durum kopyası doğrulanamadı. Tek bir baskının tüm sayfalarını kullanın.</string>
     <string name="paper_confirm">Şu cihazın imzaları doğrulandı: %1$s. Bu cihaz kimliğini baskıdan ayrı tutulan güvenilir bir kayıtla karşılaştırın. Bu yalnızca bir testse “Vazgeç”e dokunun. “.pact dosyası kaydet” veya “Güven iptalini paylaş” seçeneğine yalnızca telefon kayıpsa dokunun.</string>
     <string name="policy_history">Güven geçmişi ve izinler</string>

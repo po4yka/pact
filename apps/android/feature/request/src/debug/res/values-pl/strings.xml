@@ -250,6 +250,7 @@
     <string name="paper_failed">Nie udało się utworzyć kopii awaryjnej. Sprawdź dostępne miejsce i ponownie wyeksportuj cofnięcie zaufania.</string>
     <string name="paper_help">Sprawdź wydrukowaną kopię lub zgłoś utracony telefon. Skanowanie nie cofa zaufania do urządzenia.</string>
     <string name="paper_scan">Zeskanuj kopię awaryjną</string>
+    <string name="check_scan_note">Zeskanuj wszystkie kody, zapisz plik .pact, a potem otwórz go tutaj.</string>
     <string name="paper_invalid">Nie udało się zweryfikować kopii awaryjnej. Użyj wszystkich stron z jednego wydruku.</string>
     <string name="paper_confirm">Zweryfikowano podpisy dla %1$s. Porównaj ten identyfikator z zaufanym zapisem przechowywanym osobno od wydruku. Jeśli to tylko test, dotknij „Anuluj”. Dotknij „Zapisz plik .pact” lub „Udostępnij cofnięcie zaufania” tylko wtedy, gdy telefon jest utracony.</string>
     <string name="policy_history">Historia zaufania i uprawnienia</string>

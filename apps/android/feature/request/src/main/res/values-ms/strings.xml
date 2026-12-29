@@ -178,7 +178,13 @@
     <string name="book_export">Sediakan kod penarikan balik</string>
     <string name="book_export_body">Simpan kod yang ditandatangani di tempat selain telefon ini. Jika anda kehilangan telefon, berikan kod itu kepada kenalan anda. Sesiapa yang mempunyai kod ini boleh menarik balik kepercayaan terhadap peranti ini.</string>
     <string name="book_import">Semak kod penarikan balik</string>
-    <string name="book_import_body">Baca kod daripada papan keratan dan semak tandatangannya? Anda boleh menyemak peranti sebelum menyekatnya.</string>
+    <string name="check_title">Untuk telefon kenalan yang hilang</string>
+    <string name="check_body">Gunakan kod penarikan balik yang disimpan oleh kenalan anda untuk telefon yang hilang. Pact menyemak tandatangan dan menunjukkan peranti itu kepada anda.</string>
+    <string name="check_paste">Tampal kod</string>
+    <string name="check_note">Pact tidak mengubah apa-apa sehingga anda mengesahkan.</string>
+    <string name="check_not_code">Ini bukan kod penarikan balik Pact.</string>
+    <string name="check_unverified">Pact tidak dapat menentusahkan penarikan balik yang ditandatangani bagi peranti yang disimpan.</string>
+    <string name="check_ask">Minta kod penuh daripada kenalan anda.</string>
     <string name="book_save">Kongsi kod untuk simpanan</string>
     <string name="book_paste_rejected">Pact tidak dapat membuka mesej ini. Periksa peranti yang dipilih dan mesej itu.</string>
     <string name="arrival_title">Semak mesej ini?</string>

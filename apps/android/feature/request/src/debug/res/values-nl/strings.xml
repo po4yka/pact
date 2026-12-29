@@ -250,6 +250,7 @@
     <string name="paper_failed">De noodkopie kon niet worden gemaakt. Controleer de beschikbare opslagruimte en exporteer de intrekking opnieuw.</string>
     <string name="paper_help">Controleer een afgedrukte kopie of meld een verloren telefoon. Scannen trekt geen apparaat in.</string>
     <string name="paper_scan">Noodkopie scannen</string>
+    <string name="check_scan_note">Scan alle codes, sla het .pact-bestand op en open het daarna hier.</string>
     <string name="paper_invalid">De noodkopie kon niet worden geverifieerd. Gebruik alle pagina’s van één afdruk.</string>
     <string name="paper_confirm">Handtekeningen geverifieerd voor %1$s. Vergelijk deze ID met een vertrouwde notitie die je apart van de afdruk bewaart. Is dit alleen een test, tik dan op “Annuleren”. Tik alleen op “Een .pact-bestand opslaan” of “Intrekking delen” als de telefoon verloren is.</string>
     <string name="policy_history">Vertrouwensgeschiedenis en bevoegdheden</string>

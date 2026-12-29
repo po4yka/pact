@@ -112,7 +112,7 @@ class PersistentRequestsTest {
         runCurrent()
         model.previewRevocation(null)
         runCurrent()
-        assertEquals(InboxMessage.RevocationFailed, model.state.value.message)
+        assertEquals(InboxMessage.NotRevocation, model.state.value.message)
         assertNull(model.revocation.value)
         model.previewRevocation(byteArrayOf(1))
         runCurrent()

@@ -250,6 +250,7 @@
     <string name="paper_failed">Hätäkopiota ei voitu luoda. Tarkista vapaa tallennustila ja vie mitätöinti uudelleen.</string>
     <string name="paper_help">Tarkista tulostettu kopio tai ilmoita kadonneesta puhelimesta. Skannaaminen ei mitätöi laitetta.</string>
     <string name="paper_scan">Skannaa hätäkopio</string>
+    <string name="check_scan_note">Skannaa kaikki koodit, tallenna .pact-tiedosto ja avaa se sitten täällä.</string>
     <string name="paper_invalid">Hätäkopiota ei voitu varmentaa. Käytä saman tulosteen kaikkia sivuja.</string>
     <string name="paper_confirm">Allekirjoitukset varmennettu: %1$s. Vertaa tätä tunnusta luotettuun merkintään, jota säilytetään erillään tulosteesta. Jos tämä on vain testi, napauta ”Peruuta”. Napauta ”Tallenna .pact-tiedosto” tai ”Jaa mitätöinti” vain, jos puhelin on kadonnut.</string>
     <string name="policy_history">Luottamushistoria ja oikeudet</string>

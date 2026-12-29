@@ -250,6 +250,7 @@
     <string name="paper_failed">Tidak dapat mencipta salinan kecemasan. Periksa storan yang tersedia dan eksport penarikan balik semula.</string>
     <string name="paper_help">Semak salinan bercetak atau laporkan telefon yang hilang. Pengimbasan tidak menarik balik kepercayaan terhadap peranti.</string>
     <string name="paper_scan">Imbas salinan kecemasan</string>
+    <string name="check_scan_note">Imbas semua kod, simpan fail .pact, kemudian buka di sini.</string>
     <string name="paper_invalid">Tidak dapat menentusahkan salinan kecemasan. Gunakan semua halaman daripada satu cetakan.</string>
     <string name="paper_confirm">Tandatangan ditentusahkan bagi %1$s. Bandingkan ID ini dengan rekod dipercayai yang disimpan berasingan daripada cetakan. Jika ini hanya ujian, ketik “Batal”. Ketik “Simpan fail .pact” atau “Kongsi penarikan balik” hanya jika telefon hilang.</string>
     <string name="policy_history">Sejarah kepercayaan dan kebenaran</string>

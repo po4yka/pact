@@ -250,6 +250,7 @@
     <string name="paper_failed">No se pudo crear la copia de emergencia. Revisa el espacio disponible y exporta la revocación de nuevo.</string>
     <string name="paper_help">Revisa una copia impresa o informa la pérdida de un teléfono. Escanear no revoca ningún dispositivo.</string>
     <string name="paper_scan">Escanear la copia de emergencia</string>
+    <string name="check_scan_note">Escanea todos los códigos, guarda el archivo .pact y después ábrelo aquí.</string>
     <string name="paper_invalid">No se pudo verificar la copia de emergencia. Usa todas las páginas de una sola impresión.</string>
     <string name="paper_confirm">Firmas verificadas para %1$s. Compara este ID con un registro de confianza guardado separado de la impresión. Si es solo una prueba, toca “Cancelar”. Toca “Guardar un archivo .pact” o “Compartir la revocación” solo si el teléfono está perdido.</string>
     <string name="policy_history">Historial de confianza y permisos</string>

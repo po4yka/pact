@@ -250,6 +250,7 @@
     <string name="paper_failed">Nødkopien kunne ikke oprettes. Tjek den ledige lagerplads, og eksportér tilbagekaldelsen igen.</string>
     <string name="paper_help">Kontrollér en udskrevet kopi, eller rapportér en mistet telefon. Scanning tilbagekalder ikke en enhed.</string>
     <string name="paper_scan">Scan nødkopi</string>
+    <string name="check_scan_note">Scan alle koder, gem .pact-filen, og åbn den derefter her.</string>
     <string name="paper_invalid">Nødkopien kunne ikke verificeres. Brug alle sider fra én udskrift.</string>
     <string name="paper_confirm">Signaturerne er verificeret for %1$s. Sammenlign dette id med en betroet note, der opbevares adskilt fra udskriften. Er det kun en test, så tryk på “Annullér”. Tryk kun på “Gem en .pact-fil” eller “Del tilbagekaldelse”, hvis telefonen er mistet.</string>
     <string name="policy_history">Tillidshistorik og tilladelser</string>
