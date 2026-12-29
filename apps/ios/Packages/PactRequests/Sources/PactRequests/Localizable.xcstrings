@@ -1,6 +1,197 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld of 16 characters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏%lld من 16 حرفًا"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Znaky: %lld z 16"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld af 16 tegn"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von 16 Zeichen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld από 16 χαρακτήρες"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of 16 characters"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de 16 caracteres"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / 16 merkkiä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caractères : %lld sur 16"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏%lld מתוך 16 תווים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16 में से %lld कैरेक्टर"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/16 karakter"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld dari 16 karakter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld di 16 caratteri"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16文字中%lld文字"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / 16 სიმბოლო"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "16자 중 %lld자"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld daripada 16 aksara"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld av 16 tegn"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld van 16 tekens"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld z 16 znaków"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld de 16 caracteres"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld din 16 caractere"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введено знаков: %lld из 16"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld av 16 tecken"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld จาก 16 อักขระ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/16 karakter"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld з 16 символів"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld trên 16 ký tự"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已输入 %lld 个字符，共 16 个"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/16 個字元"
+          }
+        }
+      }
+    },
     "After you print the copy, open %@ → %@ → %@. Scan all codes and check this fingerprint." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -379,6 +570,197 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "任何持有此代碼的人都能撤銷此裝置"
+          }
+        }
+      }
+    },
+    "Do not enter the row numbers." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يجب إدخال أرقام الصفوف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čísla řádků nezadávejte."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indtast ikke rækkernes numre."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geben Sie die Zeilennummern nicht ein."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μην εισαγάγετε τους αριθμούς των σειρών."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do not enter the row numbers."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ingreses los números de las filas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Älä syötä rivien numeroita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne saisissez pas les numéros des lignes."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין להזין את מספרי השורות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्तियों के नंबर न डालें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sorok számát ne írja be."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan masukkan nomor baris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non inserire i numeri delle righe."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行の番号は入力しないでください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რიგების ნომრები არ შეიყვანოთ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "줄 번호는 입력하지 마세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan masukkan nombor baris."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke skriv inn radnumrene."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer de rijnummers niet in."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wpisuj numerów wierszy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não digite os números das linhas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu introduce numerele rândurilor."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вводите номера строк."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ange inte radnumren."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อย่าป้อนหมายเลขแถว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satır numaralarını girmeyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вводьте номери рядків."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không nhập số hàng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请勿输入行编号。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請勿輸入列編號。"
           }
         }
       }
@@ -5540,6 +5922,388 @@
         }
       }
     },
+    "Row %lld is too long. Each row has 16 characters." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الصف %lld طويل جدًا. يحتوي كل صف على 16 حرفًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řádek %lld je příliš dlouhý. Každý řádek má 16 znaků."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Række %lld er for lang. Hver række har 16 tegn."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %lld ist zu lang. Jede Zeile hat 16 Zeichen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η σειρά %lld είναι πολύ μεγάλη. Κάθε σειρά έχει 16 χαρακτήρες."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Row %lld is too long. Each row has 16 characters."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fila %lld es demasiado larga. Cada fila tiene 16 caracteres."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rivi %lld on liian pitkä. Jokaisella rivillä on 16 merkkiä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ligne %lld est trop longue. Chaque ligne comporte 16 caractères."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שורה %lld ארוכה מדי. בכל שורה יש 16 תווים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %lld बहुत लंबी है। हर पंक्ति में 16 कैरेक्टर होते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A(z) %lld. sor túl hosszú. Minden sor 16 karakterből áll."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris %lld terlalu panjang. Setiap baris berisi 16 karakter."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La riga %lld è troppo lunga. Ogni riga ha 16 caratteri."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld行目が長すぎます。各行は16文字です。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რიგი %lld ძალიან გრძელია. თითოეულ რიგში 16 სიმბოლოა."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번 줄이 너무 길어요. 각 줄은 16자예요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris %lld terlalu panjang. Setiap baris mempunyai 16 aksara."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %lld er for lang. Hver rad har 16 tegn."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rij %lld is te lang. Elke rij heeft 16 tekens."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiersz %lld jest za długi. Każdy wiersz ma 16 znaków."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A linha %lld é longa demais. Cada linha tem 16 caracteres."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rândul %lld este prea lung. Fiecare rând are 16 caractere."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка %lld слишком длинная. В каждой строке 16 символов."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %lld är för lång. Varje rad har 16 tecken."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แถว %lld ยาวเกินไป แต่ละแถวมี 16 อักขระ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satır %lld çok uzun. Her satırda 16 karakter var."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядок %lld задовгий. У кожному рядку 16 символів."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hàng %lld quá dài. Mỗi hàng có 16 ký tự."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 行过长。每行有 16 个字符。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 列過長。每列有 16 個字元。"
+          }
+        }
+      }
+    },
+    "Row %lld, character %lld is not valid. Use only 0–9 and lowercase a–f." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الحرف رقم %2$lld في الصف %1$lld غير صالح. يجب استخدام ⁦0–9⁩ والأحرف الصغيرة ⁦a–f⁩ فقط."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Řádek %1$lld, znak %2$lld je neplatný. Používejte jen číslice 0–9 a malá písmena a–f."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Række %1$lld, tegn %2$lld er ugyldigt. Brug kun 0–9 og små bogstaver a–f."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeile %1$lld, Zeichen %2$lld ist ungültig. Verwenden Sie nur 0–9 und die Kleinbuchstaben a–f."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Σειρά %1$lld, ο χαρακτήρας %2$lld δεν είναι έγκυρος. Χρησιμοποιήστε μόνο 0–9 και πεζά a–f."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Row %1$lld, character %2$lld is not valid. Use only 0–9 and lowercase a–f."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fila %1$lld: el carácter %2$lld no es válido. Usa solo 0–9 y a–f en minúsculas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rivi %1$lld, merkki %2$lld on virheellinen. Käytä vain merkkejä 0–9 ja pieniä kirjaimia a–f."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligne %1$lld, le caractère %2$lld n’est pas valide. Utilisez uniquement 0–9 et a–f en minuscules."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שורה %1$lld, תו %2$lld אינו תקין. יש להשתמש רק בתווים 0–9 ובאותיות קטנות a–f."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पंक्ति %1$lld में कैरेक्टर %2$lld मान्य नहीं है। सिर्फ़ 0–9 और छोटे a–f इस्तेमाल करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld. sor, %2$lld. karakter: érvénytelen. Csak a 0–9 számjegyeket és az a–f kisbetűket használja."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris %1$lld, karakter %2$lld tidak valid. Gunakan hanya 0–9 dan a–f huruf kecil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riga %1$lld, carattere %2$lld non valido. Usa solo 0–9 e a–f minuscole."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld行目の%2$lld文字目が無効です。0～9と小文字のa～fだけを使ってください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "რიგი %1$lld, სიმბოლო %2$lld არასწორია. გამოიყენეთ მხოლოდ 0–9 და პატარა a–f."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld번 줄의 %2$lld번째 문자가 잘못됐어요. 0–9와 소문자 a–f만 사용하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris %1$lld, aksara %2$lld tidak sah. Gunakan hanya 0–9 dan huruf kecil a–f."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %1$lld, tegn %2$lld er ugyldig. Bruk bare 0–9 og små bokstaver a–f."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rij %1$lld, teken %2$lld is ongeldig. Gebruik alleen 0–9 en de kleine letters a–f."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiersz %1$lld, znak %2$lld jest niedozwolony. Używaj tylko cyfr 0–9 i małych liter a–f."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linha %1$lld, caractere %2$lld inválido. Use somente 0–9 e a–f minúsculos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rândul %1$lld, caracterul %2$lld nu este valid. Folosește doar 0–9 și litere mici a–f."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка %1$lld, символ %2$lld недопустим. Используйте только цифры 0–9 и строчные буквы a–f."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rad %1$lld, tecken %2$lld är ogiltigt. Använd bara 0–9 och små a–f."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แถว %1$lld อักขระที่ %2$lld ไม่ถูกต้อง ใช้เฉพาะ 0–9 และ a–f ตัวพิมพ์เล็ก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satır %1$lld, karakter %2$lld geçersiz. Yalnızca 0–9 ve küçük a–f kullanın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рядок %1$lld, символ %2$lld неприпустимий. Використовуйте лише 0–9 і малі a–f."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hàng %1$lld, ký tự %2$lld không hợp lệ. Chỉ dùng 0–9 và chữ thường a–f."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 行第 %2$lld 个字符无效。只能使用 0–9 和小写 a–f。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 列第 %2$lld 個字元無效。只能使用 0–9 和小寫 a–f。"
+          }
+        }
+      }
+    },
     "Save the code" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6682,6 +7446,197 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請將金鑰與檔案分開保存。"
+          }
+        }
+      }
+    },
+    "The key is too long. Enter exactly 64 characters." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المفتاح طويل جدًا. يجب إدخال 64 حرفًا بالضبط."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klíč je příliš dlouhý. Zadejte přesně 64 znaků."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøglen er for lang. Indtast præcis 64 tegn."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel ist zu lang. Geben Sie genau 64 Zeichen ein."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το κλειδί είναι πολύ μεγάλο. Εισαγάγετε ακριβώς 64 χαρακτήρες."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key is too long. Enter exactly 64 characters."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clave es demasiado larga. Escribe exactamente 64 caracteres."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avain on liian pitkä. Anna täsmälleen 64 merkkiä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clé est trop longue. Saisissez exactement 64 caractères."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המפתח ארוך מדי. יש להזין בדיוק 64 תווים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी बहुत लंबी है। ठीक 64 कैरेक्टर डालें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kulcs túl hosszú. Pontosan 64 karaktert adjon meg."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci terlalu panjang. Masukkan tepat 64 karakter."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La chiave è troppo lunga. Inserisci esattamente 64 caratteri."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鍵が長すぎます。ちょうど64文字を入力してください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღები ძალიან გრძელია. შეიყვანეთ ზუსტად 64 სიმბოლო."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키가 너무 길어요. 정확히 64자를 입력하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci terlalu panjang. Masukkan tepat 64 aksara."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøkkelen er for lang. Skriv inn nøyaktig 64 tegn."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel is te lang. Voer precies 64 tekens in."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz jest za długi. Wpisz dokładnie 64 znaki."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A chave é longa demais. Digite exatamente 64 caracteres."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia este prea lungă. Introdu exact 64 de caractere."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ слишком длинный. Введите ровно 64 символа."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyckeln är för lång. Ange exakt 64 tecken."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คีย์ยาวเกินไป ป้อน 64 อักขระพอดี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtar çok uzun. Tam olarak 64 karakter girin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ задовгий. Введіть рівно 64 символи."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khóa quá dài. Nhập đúng 64 ký tự."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥过长。请输入正好 64 个字符。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "金鑰太長。請輸入剛好 64 個字元。"
           }
         }
       }
@@ -122651,197 +123606,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "輸入 64 個字元。使用 0–9 和小寫 a–f。可以包含空格。"
-          }
-        }
-      }
-    },
-    "The key contains an invalid character. Use only 0–9 and lowercase a–f." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يحتوي المفتاح على حرف غير صالح. يجب استخدام ⁦0–9⁩ والأحرف الصغيرة ⁦a–f⁩ فقط."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klíč obsahuje neplatný znak. Používejte jen číslice 0–9 a malá písmena a–f."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nøglen indeholder et ugyldigt tegn. Brug kun 0–9 og små bogstaver a–f."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Schlüssel enthält ein ungültiges Zeichen. Verwenden Sie nur 0–9 und die Kleinbuchstaben a–f."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το κλειδί περιέχει μη έγκυρο χαρακτήρα. Χρησιμοποιήστε μόνο 0–9 και πεζά a–f."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The key contains an invalid character. Use only 0–9 and lowercase a–f."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La clave contiene un carácter no válido. Usa solo 0–9 y a–f en minúsculas."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avaimessa on virheellinen merkki. Käytä vain merkkejä 0–9 ja pieniä kirjaimia a–f."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La clé contient un caractère non valide. Utilisez uniquement 0–9 et a–f en minuscules."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "במפתח יש תו לא תקין. יש להשתמש רק בתווים 0–9 ובאותיות קטנות a–f."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कुंजी में अमान्य कैरेक्टर है। सिर्फ़ 0–9 और छोटे a–f इस्तेमाल करें।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A kulcsban érvénytelen karakter van. Csak a 0–9 számjegyeket és az a–f kisbetűket használja."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kunci berisi karakter yang tidak valid. Gunakan hanya 0–9 dan a–f huruf kecil."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La chiave contiene un carattere non valido. Usa solo 0–9 e a–f minuscole."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "鍵に無効な文字が含まれています。0～9と小文字のa～fだけを使ってください。"
-          }
-        },
-        "ka" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "გასაღები არასწორ სიმბოლოს შეიცავს. გამოიყენეთ მხოლოდ 0–9 და პატარა a–f."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "키에 잘못된 문자가 있어요. 0–9와 소문자 a–f만 사용하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kunci mengandungi aksara tidak sah. Gunakan hanya 0–9 dan huruf kecil a–f."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nøkkelen inneholder et ugyldig tegn. Bruk bare 0–9 og små bokstaver a–f."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De sleutel bevat een ongeldig teken. Gebruik alleen 0–9 en de kleine letters a–f."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klucz zawiera niedozwolony znak. Używaj tylko cyfr 0–9 i małych liter a–f."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A chave tem um caractere inválido. Use somente 0–9 e a–f minúsculos."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cheia conține un caracter nevalid. Folosește doar 0–9 și litere mici a–f."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В ключе есть недопустимый символ. Используйте только цифры 0–9 и строчные буквы a–f."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nyckeln innehåller ett ogiltigt tecken. Använd bara 0–9 och små a–f."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "คีย์มีอักขระที่ไม่ถูกต้อง ใช้เฉพาะ 0–9 และ a–f ตัวพิมพ์เล็ก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anahtarda geçersiz bir karakter var. Yalnızca 0–9 ve küçük a–f kullanın."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ключ містить неприпустимий символ. Використовуйте лише 0–9 і малі a–f."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khóa có ký tự không hợp lệ. Chỉ dùng 0–9 và chữ thường a–f."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "密钥包含无效字符。只能使用 0–9 和小写 a–f。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "金鑰含有無效字元。只能使用 0–9 和小寫 a–f。"
           }
         }
       }

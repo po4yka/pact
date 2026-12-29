@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import UIKit
 import XCTest
 
 /// The screen with the tools for the phones of the user and for a lost phone.
@@ -171,6 +172,48 @@ extension SavedPairingUITests {
         XCTAssertTrue(row.exists, "Close asks before the key goes away")
         stored.allElementsBoundByIndex.last?.tap()
         XCTAssertTrue(row.waitForNonExistence(timeout: Self.timeout))
+        app.terminate()
+        enterTheKeyOnANewPhone(configuration)
+    }
+
+    @MainActor
+    private func enterTheKeyOnANewPhone(_ configuration: FlowConfiguration) {
+        let app = openDirectory(configuration)
+        tap(app, "directory.manage")
+        tap(app, "manage.archive")
+        let open = app.buttons["Open encrypted archive"].firstMatch
+        XCTAssertTrue(open.waitForExistence(timeout: Self.pairingTimeout))
+        open.tap()
+        let file = app.cells.matching(NSPredicate(format: "label CONTAINS[c] 'pact'")).firstMatch
+        XCTAssertTrue(file.waitForExistence(timeout: Self.pairingTimeout))
+        file.tap()
+        let rows = (1...4).map { app.secureTextFields["archive.key.entry.\($0)"].firstMatch }
+        XCTAssertTrue(rows[0].waitForExistence(timeout: Self.pairingTimeout))
+        XCTAssertEqual(rows.map(\.label), (1...4).map { "Row \($0)" })
+        let restore = app.buttons["Restore data and create new identity"].firstMatch
+        rows[0].tap()
+        app.typeText(String(repeating: "9c41", count: 5))
+        XCTAssertTrue(
+            app.staticTexts["20 of 64 characters"].waitForExistence(timeout: Self.timeout)
+        )
+        XCTAssertFalse(app.buttons["Fill Strong Password"].exists)
+        app.typeText("g")
+        XCTAssertTrue(message(app, "Row 2, character 5").waitForExistence(timeout: Self.timeout))
+        capture(app, name: "archive-key-error")
+        UIPasteboard.general.string = String(repeating: "b170 4ec9 ", count: 8)
+        rows[2].tap()
+        rows[2].press(forDuration: 1.2)
+        let paste = app.menuItems["Paste"].firstMatch
+        XCTAssertTrue(paste.waitForExistence(timeout: Self.timeout))
+        paste.tap()
+        XCTAssertTrue(
+            app.staticTexts["64 of 64 characters"].waitForExistence(timeout: Self.timeout)
+        )
+        XCTAssertEqual(app.staticTexts.matching(identifier: "16 of 16 characters").count, 4)
+        XCTAssertFalse(rows.contains { ($0.value as? String ?? "").contains("b170") })
+        scrollTo(restore, in: app)
+        XCTAssertTrue(restore.isEnabled)
+        capture(app, name: "archive-key-entry")
     }
 
     /// The system does not show the title of a confirmation that points to its button.
