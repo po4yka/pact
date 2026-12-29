@@ -337,7 +337,11 @@
     <string name="remote_expanded">Αναπτυγμένο</string>
     <string name="remote_reference">Επιλέξτε οδηγό. Αυτό δεν επιβεβαιώνει ότι έχετε επαληθεύσει συνομιλία.</string>
     <string name="remote_length">Πολύ μεγάλος κωδικός. Εισαγάγετε έως 256 χαρακτήρες.</string>
-    <string name="archive_invalid_digit">Χρησιμοποιήστε μόνο ψηφία 0–9 και πεζά γράμματα a–f.</string>
+    <string name="key_restore">Επαναφορά δεδομένων και δημιουργία νέας ταυτότητας</string>
+    <string name="key_no_numbers">Μην εισαγάγετε τους αριθμούς των σειρών.</string>
+    <string name="key_row_invalid">Σειρά %1$s, ο χαρακτήρας %2$s δεν είναι έγκυρος. Χρησιμοποιήστε μόνο 0–9 και πεζά a–f.</string>
+    <string name="key_row_long">Η σειρά %1$s είναι πολύ μεγάλη. Κάθε σειρά έχει 16 χαρακτήρες.</string>
+    <string name="key_row_count">%1$s από 16 χαρακτήρες</string>
     <string name="archive_extra">Το κλειδί είναι πολύ μεγάλο. Εισαγάγετε ακριβώς 64 χαρακτήρες.</string>
     <string name="pending_failure">Το Pact δεν μπόρεσε να διαβάσει τις αποθηκευμένες ενέργειες. Ανοίξτε ξανά τις επαφές σας και ελέγξτε πάλι.</string>
     <string name="pending_empty">Δεν υπάρχουν ενέργειες για συνέχιση.</string>

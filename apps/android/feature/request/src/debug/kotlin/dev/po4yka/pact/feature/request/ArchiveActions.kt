@@ -2,18 +2,10 @@
 
 package dev.po4yka.pact.feature.request
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
@@ -35,20 +26,13 @@ import dev.po4yka.pact.core.ffi.RecoveredData
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-private const val KEY_LENGTH = 64
-
-/** A key copied in groups can contain spaces and line breaks. */
-internal fun compactKey(text: CharSequence): String = text.filterNot(Char::isWhitespace).toString()
-
-internal fun validRecoveryKey(text: CharSequence): Boolean =
-    text.length == KEY_LENGTH && text.all { it in '0'..'9' || it in 'a'..'f' }
-
 @Composable
 internal fun ArchiveActions(
     model: InboxModel,
     book: ContactBook,
     haptics: Boolean,
     applyHaptics: (Boolean) -> Unit,
+    restore: (ByteArray) -> Unit,
 ) {
     val archive = model.persistent as? ArchiveOperations ?: return
     val operation = retain { DirectoryOperation(model, book, RequestRoute.Manage) }
@@ -62,7 +46,7 @@ internal fun ArchiveActions(
                     model.startPairing()
                 }
             }
-        } else RestoreArchive(archive, operation, model.deviceName, model::restored)
+        } else OpenArchive(archive, operation, restore)
     }
     operation.Status()
 }
@@ -136,89 +120,23 @@ private fun ExportArchive(
 }
 
 @Composable
-private fun RestoreArchive(
+private fun OpenArchive(
     archive: ArchiveOperations,
     operation: DirectoryOperation,
-    name: DeviceNameDraft,
-    restored: () -> Unit,
+    opened: (ByteArray) -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var input by remember { mutableStateOf<ByteArray?>(null) }
     val open = documentPicker { uri ->
         scope.launch {
             attemptTransfer({ operation.notice = R.string.archive_failed }) {
                 val file = context.readDocument(uri, Document.Archive)
                 archive.checkArchive(file)
-                input = file
+                opened(file)
             }
         }
     }
     DirectoryRow(R.string.archive_restore, R.drawable.request_restore, onClick = open)
-    input?.let { file ->
-        RecoveryKeyDialog(name, { input = null }) { key ->
-            input = null
-            operation.run(R.string.archive_failed) {
-                archive.restoreArchive(file, key)
-                restored()
-            }
-        }
-    }
-}
-
-@Composable
-internal fun RecoveryKeyDialog(
-    name: DeviceNameDraft,
-    close: () -> Unit,
-    restore: (String) -> Unit,
-) {
-    val key = remember { TextFieldState() }
-    val entry = compactKey(key.text)
-    var tooLong by remember { mutableStateOf(false) }
-    val error =
-        when {
-            tooLong -> R.string.archive_extra
-            entry.any { it !in '0'..'9' && it !in 'a'..'f' } -> R.string.archive_invalid_digit
-            else -> null
-        }
-    AlertDialog(
-        onDismissRequest = close,
-        title = { Text(stringResource(R.string.archive_restore)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.archive_fresh))
-                OutlinedSecureTextField(
-                    state = key,
-                    label = { Text(stringResource(R.string.archive_key)) },
-                    inputTransformation =
-                        InputTransformation {
-                            tooLong = compactKey(asCharSequence()).length > KEY_LENGTH
-                            if (tooLong) revertAllChanges()
-                        },
-                    isError = error != null,
-                    supportingText = error?.let { message -> { Text(stringResource(message)) } },
-                    modifier = Modifier.sensitiveData(),
-                    keyboardOptions =
-                        KeyboardOptions(
-                            keyboardType = KeyboardType.Password,
-                            autoCorrectEnabled = false,
-                        ),
-                )
-                Text(stringResource(R.string.archive_digits, entry.length))
-                DeviceNameField(name)
-            }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TextButton(
-                onClick = { if (name.accept()) restore(entry) },
-                enabled = !tooLong && validRecoveryKey(entry),
-            ) {
-                Text(stringResource(R.string.archive_restore))
-            }
-        },
-        dismissButton = { TransferButton(R.string.confirm_cancel, close) },
-    )
 }
 
 @Composable

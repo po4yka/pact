@@ -337,7 +337,11 @@
     <string name="remote_expanded">Genişletildi</string>
     <string name="remote_reference">Bir kılavuz seçin. Bu, bir sohbeti doğruladığınızı teyit etmez.</string>
     <string name="remote_length">Kod çok uzun. En fazla 256 karakter girin.</string>
-    <string name="archive_invalid_digit">Yalnızca 0–9 rakamlarını ve a–f küçük harflerini kullanın.</string>
+    <string name="key_restore">Veriyi geri yükle ve yeni kimlik oluştur</string>
+    <string name="key_no_numbers">Satır numaralarını girmeyin.</string>
+    <string name="key_row_invalid">Satır %1$s, karakter %2$s geçersiz. Yalnızca 0–9 ve küçük a–f kullanın.</string>
+    <string name="key_row_long">Satır %1$s çok uzun. Her satırda 16 karakter var.</string>
+    <string name="key_row_count">%1$s/16 karakter</string>
     <string name="archive_extra">Anahtar çok uzun. Tam olarak 64 karakter girin.</string>
     <string name="pending_failure">Pact kayıtlı işlemleri okuyamadı. Kişilerinizi yeniden açıp tekrar kontrol edin.</string>
     <string name="pending_empty">Sürdürülecek işlem yok.</string>

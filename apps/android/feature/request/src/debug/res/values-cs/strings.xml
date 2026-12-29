@@ -337,7 +337,11 @@
     <string name="remote_expanded">Rozbaleno</string>
     <string name="remote_reference">Vyberte si návod. Tím se nepotvrzuje, že je chat ověřený.</string>
     <string name="remote_length">Kód je příliš dlouhý. Zadejte nejvýše 256 znaků.</string>
-    <string name="archive_invalid_digit">Používejte jen číslice 0–9 a malá písmena a–f.</string>
+    <string name="key_restore">Obnovit data a vytvořit novou identitu</string>
+    <string name="key_no_numbers">Čísla řádků nezadávejte.</string>
+    <string name="key_row_invalid">Řádek %1$s, znak %2$s je neplatný. Používejte jen číslice 0–9 a malá písmena a–f.</string>
+    <string name="key_row_long">Řádek %1$s je příliš dlouhý. Každý řádek má 16 znaků.</string>
+    <string name="key_row_count">Znaky: %1$s z 16</string>
     <string name="archive_extra">Klíč je příliš dlouhý. Zadejte přesně 64 znaků.</string>
     <string name="pending_failure">Pact nemohl načíst uložené operace. Otevřete znovu kontakty a zopakujte kontrolu.</string>
     <string name="pending_empty">Žádné operace, ve kterých lze pokračovat.</string>

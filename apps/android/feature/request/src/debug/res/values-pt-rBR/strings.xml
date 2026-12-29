@@ -337,7 +337,11 @@
     <string name="remote_expanded">Expandido</string>
     <string name="remote_reference">Escolha um guia. Isso não confirma que você verificou uma conversa.</string>
     <string name="remote_length">Código longo demais. Digite até 256 caracteres.</string>
-    <string name="archive_invalid_digit">Use somente os dígitos 0–9 e as letras minúsculas a–f.</string>
+    <string name="key_restore">Restaurar dados e criar nova identidade</string>
+    <string name="key_no_numbers">Não digite os números das linhas.</string>
+    <string name="key_row_invalid">Linha %1$s, caractere %2$s inválido. Use somente 0–9 e a–f minúsculos.</string>
+    <string name="key_row_long">A linha %1$s é longa demais. Cada linha tem 16 caracteres.</string>
+    <string name="key_row_count">%1$s de 16 caracteres</string>
     <string name="archive_extra">A chave é longa demais. Digite exatamente 64 caracteres.</string>
     <string name="pending_failure">O Pact não conseguiu ler as operações salvas. Reabra seus contatos e confira de novo.</string>
     <string name="pending_empty">Nenhuma operação para retomar.</string>

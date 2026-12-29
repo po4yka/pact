@@ -337,7 +337,11 @@
     <string name="remote_expanded">Udvidet</string>
     <string name="remote_reference">Vælg en vejledning. Det bekræfter ikke, at du har verificeret en chat.</string>
     <string name="remote_length">Koden er for lang. Indtast højst 256 tegn.</string>
-    <string name="archive_invalid_digit">Brug kun cifrene 0–9 og de små bogstaver a–f.</string>
+    <string name="key_restore">Gendan data, og opret ny identitet</string>
+    <string name="key_no_numbers">Indtast ikke rækkernes numre.</string>
+    <string name="key_row_invalid">Række %1$s, tegn %2$s er ugyldigt. Brug kun 0–9 og små bogstaver a–f.</string>
+    <string name="key_row_long">Række %1$s er for lang. Hver række har 16 tegn.</string>
+    <string name="key_row_count">%1$s af 16 tegn</string>
     <string name="archive_extra">Nøglen er for lang. Indtast præcis 64 tegn.</string>
     <string name="pending_failure">Pact kunne ikke læse de gemte handlinger. Åbn dine kontakter igen, og tjek på ny.</string>
     <string name="pending_empty">Ingen handlinger at genoptage.</string>

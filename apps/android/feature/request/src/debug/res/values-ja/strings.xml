@@ -336,7 +336,11 @@
     <string name="remote_expanded">展開されています</string>
     <string name="remote_reference">ガイドを選んでください。これは、チャットを検証したことの確認ではありません。</string>
     <string name="remote_length">コードが長すぎます。256文字以内で入力してください。</string>
-    <string name="archive_invalid_digit">数字の0～9と小文字のa～fだけを使ってください。</string>
+    <string name="key_restore">データを復元して新しいアイデンティティを作成</string>
+    <string name="key_no_numbers">行の番号は入力しないでください。</string>
+    <string name="key_row_invalid">%1$s行目の%2$s文字目が無効です。0～9と小文字のa～fだけを使ってください。</string>
+    <string name="key_row_long">%1$s行目が長すぎます。各行は16文字です。</string>
+    <string name="key_row_count">16文字中%1$s文字</string>
     <string name="archive_extra">鍵が長すぎます。ちょうど64文字を入力してください。</string>
     <string name="pending_failure">Pactは保存した操作を読み込めませんでした。連絡先をもう一度開いて確認してください。</string>
     <string name="pending_empty">再開する操作はありません。</string>

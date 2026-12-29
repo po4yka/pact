@@ -337,7 +337,11 @@
     <string name="remote_expanded">Laajennettu</string>
     <string name="remote_reference">Valitse ohje. Tämä ei vahvista, että olet varmentanut keskustelun.</string>
     <string name="remote_length">Koodi on liian pitkä. Anna enintään 256 merkkiä.</string>
-    <string name="archive_invalid_digit">Käytä vain numeroita 0–9 ja pieniä kirjaimia a–f.</string>
+    <string name="key_restore">Palauta tiedot ja luo uusi identiteetti</string>
+    <string name="key_no_numbers">Älä syötä rivien numeroita.</string>
+    <string name="key_row_invalid">Rivi %1$s, merkki %2$s on virheellinen. Käytä vain merkkejä 0–9 ja pieniä kirjaimia a–f.</string>
+    <string name="key_row_long">Rivi %1$s on liian pitkä. Jokaisella rivillä on 16 merkkiä.</string>
+    <string name="key_row_count">%1$s / 16 merkkiä</string>
     <string name="archive_extra">Avain on liian pitkä. Anna täsmälleen 64 merkkiä.</string>
     <string name="pending_failure">Pact ei voinut lukea tallennettuja toimintoja. Avaa yhteyshenkilöt uudelleen ja tarkista.</string>
     <string name="pending_empty">Ei jatkettavia toimintoja.</string>

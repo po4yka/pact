@@ -335,7 +335,11 @@
     <string name="remote_expanded">موسّع</string>
     <string name="remote_reference">يجب اختيار دليل. لا يؤكد هذا أنك تحققت من محادثة.</string>
     <string name="remote_length">الرمز طويل جدًا. يجب إدخال 256 حرفًا كحد أقصى.</string>
-    <string name="archive_invalid_digit">يجب استخدام الأرقام \u20660–9\u2069 والأحرف الصغيرة \u2066a–f\u2069 فقط.</string>
+    <string name="key_restore">استعادة البيانات وإنشاء هوية جديدة</string>
+    <string name="key_no_numbers">لا يجب إدخال أرقام الصفوف.</string>
+    <string name="key_row_invalid">الحرف رقم \u2068%2$s\u2069 في الصف \u2068%1$s\u2069 غير صالح. يجب استخدام \u20660–9\u2069 والأحرف الصغيرة \u2066a–f\u2069 فقط.</string>
+    <string name="key_row_long">الصف \u2068%1$s\u2069 طويل جدًا. يحتوي كل صف على 16 حرفًا.</string>
+    <string name="key_row_count">\u200F\u2068%1$s\u2069 من 16 حرفًا</string>
     <string name="archive_extra">المفتاح طويل جدًا. يجب إدخال 64 حرفًا بالضبط.</string>
     <string name="pending_failure">تعذر على Pact قراءة العمليات المحفوظة. يجب إعادة فتح جهات اتصالك والفحص مرة أخرى.</string>
     <string name="pending_empty">لا توجد عمليات لاستئنافها.</string>

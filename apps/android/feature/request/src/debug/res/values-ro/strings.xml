@@ -337,7 +337,11 @@
     <string name="remote_expanded">Extins</string>
     <string name="remote_reference">Alege un ghid. Acest lucru nu confirmă că ai verificat o conversație.</string>
     <string name="remote_length">Cod prea lung. Introdu cel mult 256 de caractere.</string>
-    <string name="archive_invalid_digit">Folosește doar cifrele 0–9 și literele mici a–f.</string>
+    <string name="key_restore">Restaurează datele și creează o identitate nouă</string>
+    <string name="key_no_numbers">Nu introduce numerele rândurilor.</string>
+    <string name="key_row_invalid">Rândul %1$s, caracterul %2$s nu este valid. Folosește doar 0–9 și litere mici a–f.</string>
+    <string name="key_row_long">Rândul %1$s este prea lung. Fiecare rând are 16 caractere.</string>
+    <string name="key_row_count">%1$s din 16 caractere</string>
     <string name="archive_extra">Cheia este prea lungă. Introdu exact 64 de caractere.</string>
     <string name="pending_failure">Pact nu a putut citi operațiunile salvate. Redeschide contactele și verifică din nou.</string>
     <string name="pending_empty">Nicio operațiune de reluat.</string>

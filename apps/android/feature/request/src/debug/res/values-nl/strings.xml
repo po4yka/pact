@@ -337,7 +337,11 @@
     <string name="remote_expanded">Uitgeklapt</string>
     <string name="remote_reference">Kies een handleiding. Dit bevestigt niet dat je een chat hebt geverifieerd.</string>
     <string name="remote_length">Code te lang. Voer maximaal 256 tekens in.</string>
-    <string name="archive_invalid_digit">Gebruik alleen de cijfers 0–9 en de kleine letters a–f.</string>
+    <string name="key_restore">Gegevens terugzetten en nieuwe identiteit maken</string>
+    <string name="key_no_numbers">Voer de rijnummers niet in.</string>
+    <string name="key_row_invalid">Rij %1$s, teken %2$s is ongeldig. Gebruik alleen 0–9 en de kleine letters a–f.</string>
+    <string name="key_row_long">Rij %1$s is te lang. Elke rij heeft 16 tekens.</string>
+    <string name="key_row_count">%1$s van 16 tekens</string>
     <string name="archive_extra">De sleutel is te lang. Voer precies 64 tekens in.</string>
     <string name="pending_failure">Pact kon de opgeslagen bewerkingen niet lezen. Open je contacten opnieuw en controleer nog eens.</string>
     <string name="pending_empty">Geen bewerkingen om te hervatten.</string>

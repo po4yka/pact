@@ -337,7 +337,11 @@
     <string name="remote_expanded">Développé</string>
     <string name="remote_reference">Choisissez un guide. Cela ne confirme pas que vous avez vérifié une discussion.</string>
     <string name="remote_length">Code trop long. Saisissez au maximum 256 caractères.</string>
-    <string name="archive_invalid_digit">N’utilisez que les chiffres 0–9 et les lettres minuscules a–f.</string>
+    <string name="key_restore">Restaurer les données et créer une nouvelle identité</string>
+    <string name="key_no_numbers">Ne saisissez pas les numéros des lignes.</string>
+    <string name="key_row_invalid">Ligne %1$s, le caractère %2$s n’est pas valide. Utilisez uniquement 0–9 et a–f en minuscules.</string>
+    <string name="key_row_long">La ligne %1$s est trop longue. Chaque ligne comporte 16 caractères.</string>
+    <string name="key_row_count">Caractères : %1$s sur 16</string>
     <string name="archive_extra">La clé est trop longue. Saisissez exactement 64 caractères.</string>
     <string name="pending_failure">Pact n’a pas pu lire les opérations enregistrées. Rouvrez vos contacts et vérifiez de nouveau.</string>
     <string name="pending_empty">Aucune opération à reprendre.</string>

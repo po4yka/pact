@@ -336,7 +336,11 @@
     <string name="remote_expanded">Đã mở rộng</string>
     <string name="remote_reference">Chọn một hướng dẫn. Việc chọn không xác nhận rằng bạn đã xác minh cuộc trò chuyện.</string>
     <string name="remote_length">Mã quá dài. Nhập tối đa 256 ký tự.</string>
-    <string name="archive_invalid_digit">Chỉ dùng chữ số 0–9 và chữ thường a–f.</string>
+    <string name="key_restore">Khôi phục dữ liệu và tạo danh tính mới</string>
+    <string name="key_no_numbers">Không nhập số hàng.</string>
+    <string name="key_row_invalid">Hàng %1$s, ký tự %2$s không hợp lệ. Chỉ dùng 0–9 và chữ thường a–f.</string>
+    <string name="key_row_long">Hàng %1$s quá dài. Mỗi hàng có 16 ký tự.</string>
+    <string name="key_row_count">%1$s trên 16 ký tự</string>
     <string name="archive_extra">Khóa quá dài. Nhập đúng 64 ký tự.</string>
     <string name="pending_failure">Pact không đọc được các thao tác đã lưu. Mở lại liên hệ và kiểm tra lần nữa.</string>
     <string name="pending_empty">Không có thao tác nào để tiếp tục.</string>

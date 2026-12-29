@@ -337,7 +337,11 @@
     <string name="remote_expanded">ขยายอยู่</string>
     <string name="remote_reference">เลือกคำแนะนำ การเลือกไม่ได้ยืนยันว่าคุณตรวจสอบแชตแล้ว</string>
     <string name="remote_length">รหัสยาวเกินไป ป้อนได้ไม่เกิน 256 อักขระ</string>
-    <string name="archive_invalid_digit">ใช้เฉพาะตัวเลข 0–9 และตัวอักษรพิมพ์เล็ก a–f</string>
+    <string name="key_restore">กู้คืนข้อมูลและสร้างตัวตนใหม่</string>
+    <string name="key_no_numbers">อย่าป้อนหมายเลขแถว</string>
+    <string name="key_row_invalid">แถว %1$s อักขระที่ %2$s ไม่ถูกต้อง ใช้เฉพาะ 0–9 และ a–f ตัวพิมพ์เล็ก</string>
+    <string name="key_row_long">แถว %1$s ยาวเกินไป แต่ละแถวมี 16 อักขระ</string>
+    <string name="key_row_count">%1$s จาก 16 อักขระ</string>
     <string name="archive_extra">คีย์ยาวเกินไป ป้อน 64 อักขระพอดี</string>
     <string name="pending_failure">Pact อ่านการดำเนินการที่บันทึกไว้ไม่ได้ เปิดผู้ติดต่อของคุณอีกครั้งแล้วตรวจสอบใหม่</string>
     <string name="pending_empty">ไม่มีการดำเนินการที่ต้องทำต่อ</string>

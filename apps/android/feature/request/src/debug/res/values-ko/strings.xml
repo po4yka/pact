@@ -336,7 +336,11 @@
     <string name="remote_expanded">펼쳐짐</string>
     <string name="remote_reference">안내를 선택하세요. 안내 선택으로 채팅을 확인한 것이 되지는 않아요.</string>
     <string name="remote_length">코드가 너무 길어요. 최대 256자까지 입력하세요.</string>
-    <string name="archive_invalid_digit">숫자 0–9와 소문자 a–f만 사용하세요.</string>
+    <string name="key_restore">데이터 복원 및 새 신원 만들기</string>
+    <string name="key_no_numbers">줄 번호는 입력하지 마세요.</string>
+    <string name="key_row_invalid">%1$s번 줄의 %2$s번째 문자가 잘못됐어요. 0–9와 소문자 a–f만 사용하세요.</string>
+    <string name="key_row_long">%1$s번 줄이 너무 길어요. 각 줄은 16자예요.</string>
+    <string name="key_row_count">16자 중 %1$s자</string>
     <string name="archive_extra">키가 너무 길어요. 정확히 64자를 입력하세요.</string>
     <string name="pending_failure">Pact가 저장된 작업을 읽지 못했어요. 연락처를 다시 열고 다시 확인하세요.</string>
     <string name="pending_empty">이어서 할 작업이 없어요.</string>

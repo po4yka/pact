@@ -337,7 +337,11 @@
     <string name="remote_expanded">מורחב</string>
     <string name="remote_reference">יש לבחור מדריך. הבחירה אינה מאשרת שאימתת צ׳אט.</string>
     <string name="remote_length">הקוד ארוך מדי. אפשר להזין עד 256 תווים.</string>
-    <string name="archive_invalid_digit">יש להשתמש רק בספרות 0–9 ובאותיות קטנות a–f.</string>
+    <string name="key_restore">שחזור הנתונים ויצירת זהות חדשה</string>
+    <string name="key_no_numbers">אין להזין את מספרי השורות.</string>
+    <string name="key_row_invalid">שורה \u2068%1$s\u2069, תו \u2068%2$s\u2069 אינו תקין. יש להשתמש רק בתווים 0–9 ובאותיות קטנות a–f.</string>
+    <string name="key_row_long">שורה \u2068%1$s\u2069 ארוכה מדי. בכל שורה יש 16 תווים.</string>
+    <string name="key_row_count">\u200F\u2068%1$s\u2069 מתוך 16 תווים</string>
     <string name="archive_extra">המפתח ארוך מדי. יש להזין בדיוק 64 תווים.</string>
     <string name="pending_failure">\u200FPact לא הצליח לקרוא את הפעולות השמורות. יש לפתוח שוב את אנשי הקשר ולבדוק שוב.</string>
     <string name="pending_empty">אין פעולות להמשיך.</string>

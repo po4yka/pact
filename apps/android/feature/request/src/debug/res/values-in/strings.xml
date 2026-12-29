@@ -337,7 +337,11 @@
     <string name="remote_expanded">Diperluas</string>
     <string name="remote_reference">Pilih panduan. Ini tidak mengonfirmasi bahwa Anda sudah memverifikasi obrolan.</string>
     <string name="remote_length">Kode terlalu panjang. Masukkan paling banyak 256 karakter.</string>
-    <string name="archive_invalid_digit">Gunakan hanya angka 0–9 dan huruf kecil a–f.</string>
+    <string name="key_restore">Pulihkan data dan buat identitas baru</string>
+    <string name="key_no_numbers">Jangan masukkan nomor baris.</string>
+    <string name="key_row_invalid">Baris %1$s, karakter %2$s tidak valid. Gunakan hanya 0–9 dan a–f huruf kecil.</string>
+    <string name="key_row_long">Baris %1$s terlalu panjang. Setiap baris berisi 16 karakter.</string>
+    <string name="key_row_count">%1$s dari 16 karakter</string>
     <string name="archive_extra">Kunci terlalu panjang. Masukkan tepat 64 karakter.</string>
     <string name="pending_failure">Pact tidak dapat membaca operasi tersimpan. Buka lagi kontak Anda dan periksa lagi.</string>
     <string name="pending_empty">Tidak ada operasi untuk dilanjutkan.</string>

@@ -337,7 +337,11 @@
     <string name="remote_expanded">Utfälld</string>
     <string name="remote_reference">Välj en anvisning. Det bekräftar inte att du har verifierat en chatt.</string>
     <string name="remote_length">Koden är för lång. Ange högst 256 tecken.</string>
-    <string name="archive_invalid_digit">Använd endast siffrorna 0–9 och de små bokstäverna a–f.</string>
+    <string name="key_restore">Återställ data till en ny identitet</string>
+    <string name="key_no_numbers">Ange inte radnumren.</string>
+    <string name="key_row_invalid">Rad %1$s, tecken %2$s är ogiltigt. Använd bara 0–9 och små a–f.</string>
+    <string name="key_row_long">Rad %1$s är för lång. Varje rad har 16 tecken.</string>
+    <string name="key_row_count">%1$s av 16 tecken</string>
     <string name="archive_extra">Nyckeln är för lång. Ange exakt 64 tecken.</string>
     <string name="pending_failure">Pact kunde inte läsa de sparade åtgärderna. Öppna kontakterna igen och kontrollera på nytt.</string>
     <string name="pending_empty">Inga åtgärder att återuppta.</string>

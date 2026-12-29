@@ -337,7 +337,11 @@
     <string name="remote_expanded">Kibontva</string>
     <string name="remote_reference">Válasszon útmutatót. Ez nem igazolja, hogy ellenőrizte a csevegést.</string>
     <string name="remote_length">A kód túl hosszú. Legfeljebb 256 karaktert adjon meg.</string>
-    <string name="archive_invalid_digit">Csak a 0–9 számjegyeket és az a–f kisbetűket használja.</string>
+    <string name="key_restore">Adatok visszaállítása és új identitás létrehozása</string>
+    <string name="key_no_numbers">A sorok számát ne írja be.</string>
+    <string name="key_row_invalid">%1$s. sor, %2$s. karakter: érvénytelen. Csak a 0–9 számjegyeket és az a–f kisbetűket használja.</string>
+    <string name="key_row_long">A(z) %1$s. sor túl hosszú. Minden sor 16 karakterből áll.</string>
+    <string name="key_row_count">%1$s/16 karakter</string>
     <string name="archive_extra">A kulcs túl hosszú. Pontosan 64 karaktert adjon meg.</string>
     <string name="pending_failure">A Pact nem tudta beolvasni a mentett műveleteket. Nyissa meg újra a névjegyeket, és ellenőrizze ismét.</string>
     <string name="pending_empty">Nincs folytatható művelet.</string>
