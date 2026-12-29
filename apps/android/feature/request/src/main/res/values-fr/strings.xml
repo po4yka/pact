@@ -285,8 +285,13 @@
     <string name="request_origin">Expéditeur de la demande</string>
     <string name="send_recipient">Appareil destinataire</string>
     <string name="review_time_up">Le délai pour répondre est passé. Aucune décision n’a été prise.</string>
-    <string name="book_verified_revocation">Révocation signée vérifiée</string>
-    <string name="book_revoke_effect">Bloquer cet appareil et ses demandes en attente sur ce téléphone ? Les autres téléphones ne recevront pas cette modification. Cette action est irréversible. Ce téléphone ne s’appairera plus avec cet identifiant d’appareil.</string>
+    <string name="revoke_title">Appliquer cette révocation signée ?</string>
+    <string name="revoke_signature">Pact a vérifié la signature</string>
+    <string name="revoke_signature_body">La signature appartient à cet appareil. Elle ne montre pas qui vous a envoyé le code.</string>
+    <string name="revoke_effect">Ce téléphone bloquera l’appareil</string>
+    <string name="revoke_effect_body">Pact annulera les demandes ouvertes avec lui. Les autres téléphones ne recevront pas cette modification. Cette action est irréversible. Ce téléphone ne s’appairera plus avec cet appareil.</string>
+    <string name="revoked_title">Pact a bloqué l’appareil sur ce téléphone</string>
+    <string name="revoked_body">Pact a annulé les demandes ouvertes avec lui. Les autres téléphones n’ont pas reçu cette modification. Les autres personnes qui ont enregistré cet appareil doivent vérifier le code elles-mêmes. Vérifiez-le aussi sur vos autres téléphones.</string>
     <string name="book_lock">Verrouiller les contacts</string>
     <string name="book_lock_title">Verrouiller les contacts et les demandes ?</string>
     <string name="book_choose">Sélectionner un appareil</string>

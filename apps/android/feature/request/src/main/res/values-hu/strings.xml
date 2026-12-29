@@ -284,8 +284,13 @@
     <string name="request_origin">Kérelmező</string>
     <string name="send_recipient">Címzett eszköz</string>
     <string name="review_time_up">A válaszadási idő lejárt. Nem született döntés.</string>
-    <string name="book_verified_revocation">Aláírt visszavonás ellenőrizve</string>
-    <string name="book_revoke_effect">Letiltja ezen a telefonon ezt az eszközt és a függőben lévő kéréseit? Más telefonok nem kapják meg ezt a módosítást. Ez nem vonható vissza. Ez a telefon többé nem párosít ezzel az eszközazonosítóval.</string>
+    <string name="revoke_title">Alkalmazza ezt az aláírt visszavonást?</string>
+    <string name="revoke_signature">A Pact ellenőrizte az aláírást</string>
+    <string name="revoke_signature_body">Az aláírás ehhez az eszközhöz tartozik. Nem mutatja meg, ki küldte Önnek a kódot.</string>
+    <string name="revoke_effect">Ez a telefon letiltja az eszközt</string>
+    <string name="revoke_effect_body">A Pact megszakítja a vele nyitott kéréseket. Más telefonok nem kapják meg ezt a módosítást. Ez nem vonható vissza. Ez a telefon többé nem párosít ezzel az eszközzel.</string>
+    <string name="revoked_title">A Pact letiltotta az eszközt ezen a telefonon</string>
+    <string name="revoked_body">A Pact megszakította a vele nyitott kéréseket. Más telefonok nem kapták meg ezt a módosítást. Másoknak, akik mentették ezt az eszközt, maguknak kell ellenőrizniük a kódot. Ellenőrizze a többi telefonján is.</string>
     <string name="book_lock">Névjegyek zárolása</string>
     <string name="book_lock_title">Zárolja a névjegyeket és a kéréseket?</string>
     <string name="book_choose">Eszköz kiválasztása</string>

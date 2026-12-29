@@ -284,8 +284,13 @@
     <string name="request_origin">Anmodning fra</string>
     <string name="send_recipient">Modtagerenhed</string>
     <string name="review_time_up">Svarfristen er udløbet. Der blev ikke truffet en beslutning.</string>
-    <string name="book_verified_revocation">Den signerede tilbagekaldelse er verificeret</string>
-    <string name="book_revoke_effect">Vil du blokere denne enhed og dens ventende anmodninger på denne telefon? Andre telefoner modtager ikke denne ændring. Du kan ikke fortryde det. Denne telefon vil ikke parre med dette enheds-id igen.</string>
+    <string name="revoke_title">Vil du anvende denne signerede tilbagekaldelse?</string>
+    <string name="revoke_signature">Pact har verificeret signaturen</string>
+    <string name="revoke_signature_body">Signaturen tilhører denne enhed. Den viser ikke, hvem der sendte dig koden.</string>
+    <string name="revoke_effect">Denne telefon blokerer enheden</string>
+    <string name="revoke_effect_body">Pact annullerer åbne anmodninger med den. Andre telefoner modtager ikke denne ændring. Du kan ikke fortryde det. Denne telefon vil ikke parre med denne enhed igen.</string>
+    <string name="revoked_title">Pact har blokeret enheden på denne telefon</string>
+    <string name="revoked_body">Pact har annulleret åbne anmodninger med den. Andre telefoner har ikke modtaget denne ændring. Andre personer, der har gemt denne enhed, skal selv kontrollere koden. Kontrollér den også på dine andre telefoner.</string>
     <string name="book_lock">Lås kontakterne</string>
     <string name="book_lock_title">Vil du låse kontakter og anmodninger?</string>
     <string name="book_choose">Vælg enhed</string>

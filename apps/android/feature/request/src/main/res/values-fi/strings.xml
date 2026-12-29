@@ -284,8 +284,13 @@
     <string name="request_origin">Pyynnön lähettäjä</string>
     <string name="send_recipient">Vastaanottava laite</string>
     <string name="review_time_up">Vastausaika on umpeutunut. Päätöstä ei tehty.</string>
-    <string name="book_verified_revocation">Allekirjoitettu mitätöinti varmennettu</string>
-    <string name="book_revoke_effect">Estetäänkö tämä laite ja sen odottavat pyynnöt tässä puhelimessa? Muut puhelimet eivät saa tätä muutosta. Tätä ei voi perua. Tämä puhelin ei enää muodosta paria tämän laitetunnuksen kanssa.</string>
+    <string name="revoke_title">Otetaanko tämä allekirjoitettu mitätöinti käyttöön?</string>
+    <string name="revoke_signature">Pact varmensi allekirjoituksen</string>
+    <string name="revoke_signature_body">Allekirjoitus kuuluu tälle laitteelle. Se ei kerro, kuka lähetti sinulle koodin.</string>
+    <string name="revoke_effect">Tämä puhelin estää laitteen</string>
+    <string name="revoke_effect_body">Pact peruuttaa sen avoimet pyynnöt. Muut puhelimet eivät saa tätä muutosta. Tätä ei voi perua. Tämä puhelin ei enää muodosta paria tämän laitteen kanssa.</string>
+    <string name="revoked_title">Pact esti laitteen tässä puhelimessa</string>
+    <string name="revoked_body">Pact peruutti sen avoimet pyynnöt. Muut puhelimet eivät saaneet tätä muutosta. Muiden, jotka ovat tallentaneet tämän laitteen, on tarkistettava koodi itse. Tarkista se myös muissa puhelimissasi.</string>
     <string name="book_lock">Lukitse yhteyshenkilöt</string>
     <string name="book_lock_title">Lukitaanko yhteyshenkilöt ja pyynnöt?</string>
     <string name="book_choose">Valitse laite</string>

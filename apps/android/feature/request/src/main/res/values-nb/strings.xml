@@ -284,8 +284,13 @@
     <string name="request_origin">Forespørsel fra</string>
     <string name="send_recipient">Mottakerenhet</string>
     <string name="review_time_up">Svarfristen har gått ut. Ingen avgjørelse ble tatt.</string>
-    <string name="book_verified_revocation">Signert tilbakekalling er verifisert</string>
-    <string name="book_revoke_effect">Blokkere denne enheten og de ventende forespørslene fra den på denne telefonen? Andre telefoner får ikke denne endringen. Du kan ikke angre dette. Denne telefonen vil ikke parkoble med denne enhets-ID-en igjen.</string>
+    <string name="revoke_title">Bruke denne signerte tilbakekallingen?</string>
+    <string name="revoke_signature">Pact verifiserte signaturen</string>
+    <string name="revoke_signature_body">Signaturen tilhører denne enheten. Den viser ikke hvem som sendte deg koden.</string>
+    <string name="revoke_effect">Denne telefonen kommer til å blokkere enheten</string>
+    <string name="revoke_effect_body">Pact avbryter åpne forespørsler med den. Andre telefoner får ikke denne endringen. Du kan ikke angre dette. Denne telefonen vil ikke parkoble med denne enheten igjen.</string>
+    <string name="revoked_title">Pact blokkerte enheten på denne telefonen</string>
+    <string name="revoked_body">Pact avbrøt åpne forespørsler med den. Andre telefoner fikk ikke denne endringen. Andre personer som har lagret denne enheten, må kontrollere koden selv. Kontroller den også på de andre telefonene dine.</string>
     <string name="book_lock">Lås kontaktene</string>
     <string name="book_lock_title">Låse kontakter og forespørsler?</string>
     <string name="book_choose">Velg enhet</string>

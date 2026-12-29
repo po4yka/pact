@@ -283,8 +283,13 @@
     <string name="request_origin">請求來自</string>
     <string name="send_recipient">收件裝置</string>
     <string name="review_time_up">回覆時間已過。沒有做出任何決定。</string>
-    <string name="book_verified_revocation">已簽署的撤銷資料已驗證</string>
-    <string name="book_revoke_effect">要在此手機上封鎖此裝置及其待處理請求嗎？其他手機不會收到此變更。此操作無法復原。此手機不會再與此裝置 ID 配對。</string>
+    <string name="revoke_title">要套用此已簽署的撤銷資料嗎？</string>
+    <string name="revoke_signature">Pact 已驗證簽章</string>
+    <string name="revoke_signature_body">此簽章屬於這部裝置。它不會顯示是誰把代碼傳給您的。</string>
+    <string name="revoke_effect">此手機將封鎖該裝置</string>
+    <string name="revoke_effect_body">Pact 將取消與它的未結束請求。其他手機不會收到此變更。此操作無法復原。此手機不會再與此裝置配對。</string>
+    <string name="revoked_title">Pact 已在此手機上封鎖該裝置</string>
+    <string name="revoked_body">Pact 已取消與它的未結束請求。其他手機沒有收到此變更。儲存了此裝置的其他人必須自行檢查代碼。也請在您的其他手機上檢查。</string>
     <string name="book_lock">鎖定聯絡人</string>
     <string name="book_lock_title">要鎖定聯絡人和請求嗎？</string>
     <string name="book_choose">選取裝置</string>

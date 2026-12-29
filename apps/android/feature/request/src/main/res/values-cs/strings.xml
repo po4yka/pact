@@ -286,8 +286,13 @@
     <string name="request_origin">Žádost od</string>
     <string name="send_recipient">Zařízení příjemce</string>
     <string name="review_time_up">Čas na odpověď uplynul. Žádné rozhodnutí nebylo učiněno.</string>
-    <string name="book_verified_revocation">Podepsané odvolání je ověřeno</string>
-    <string name="book_revoke_effect">Zablokovat na tomto telefonu toto zařízení a jeho čekající žádosti? Ostatní telefony tuto změnu nedostanou. Tuto akci nelze vrátit zpět. Tento telefon se s tímto ID zařízení už znovu nespáruje.</string>
+    <string name="revoke_title">Použít toto podepsané odvolání?</string>
+    <string name="revoke_signature">Pact ověřil podpis</string>
+    <string name="revoke_signature_body">Podpis patří tomuto zařízení. Neukazuje, kdo vám kód poslal.</string>
+    <string name="revoke_effect">Tento telefon zařízení zablokuje</string>
+    <string name="revoke_effect_body">Pact zruší otevřené žádosti s ním. Ostatní telefony tuto změnu nedostanou. Tuto akci nelze vrátit zpět. Tento telefon se s tímto zařízením už znovu nespáruje.</string>
+    <string name="revoked_title">Pact zablokoval zařízení na tomto telefonu</string>
+    <string name="revoked_body">Pact zrušil otevřené žádosti s ním. Ostatní telefony tuto změnu nedostaly. Další lidé, kteří si toto zařízení uložili, musí kód zkontrolovat sami. Zkontrolujte ho i na svých ostatních telefonech.</string>
     <string name="book_lock">Zamknout kontakty</string>
     <string name="book_lock_title">Zamknout kontakty a žádosti?</string>
     <string name="book_choose">Vybrat zařízení</string>

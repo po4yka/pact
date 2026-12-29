@@ -278,8 +278,13 @@
     <string name="request_origin">Yêu cầu từ</string>
     <string name="send_recipient">Thiết bị nhận</string>
     <string name="review_time_up">Đã hết thời gian trả lời. Không có quyết định nào được đưa ra.</string>
-    <string name="book_verified_revocation">Đã xác minh bản thu hồi có chữ ký</string>
-    <string name="book_revoke_effect">Chặn thiết bị này và các yêu cầu đang chờ của nó trên điện thoại này? Điện thoại khác sẽ không nhận thay đổi này. Bạn không thể hoàn tác. Điện thoại này sẽ không ghép đôi với ID thiết bị này nữa.</string>
+    <string name="revoke_title">Áp dụng bản thu hồi có chữ ký này?</string>
+    <string name="revoke_signature">Pact đã xác minh chữ ký</string>
+    <string name="revoke_signature_body">Chữ ký thuộc về thiết bị này. Chữ ký không cho biết ai đã gửi mã cho bạn.</string>
+    <string name="revoke_effect">Điện thoại này sẽ chặn thiết bị</string>
+    <string name="revoke_effect_body">Pact sẽ hủy các yêu cầu đang mở với nó. Các điện thoại khác sẽ không nhận được thay đổi này. Bạn không thể hoàn tác. Điện thoại này sẽ không ghép đôi với thiết bị này nữa.</string>
+    <string name="revoked_title">Pact đã chặn thiết bị trên điện thoại này</string>
+    <string name="revoked_body">Pact đã hủy các yêu cầu đang mở với nó. Các điện thoại khác không nhận được thay đổi này. Những người khác đã lưu thiết bị này phải tự kiểm tra mã. Hãy kiểm tra cả trên các điện thoại khác của bạn.</string>
     <string name="book_lock">Khóa liên hệ</string>
     <string name="book_lock_title">Khóa liên hệ và yêu cầu?</string>
     <string name="book_choose">Chọn thiết bị</string>

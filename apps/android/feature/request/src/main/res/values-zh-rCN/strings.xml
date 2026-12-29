@@ -276,8 +276,13 @@
     <string name="request_origin">请求来自</string>
     <string name="send_recipient">接收设备</string>
     <string name="review_time_up">答复时间已过。未做出任何决定。</string>
-    <string name="book_verified_revocation">已签名的撤销已验证</string>
-    <string name="book_revoke_effect">要在这部手机上屏蔽此设备及其待处理请求吗？其他手机不会收到此更改。此操作不可逆。此手机不会再与此设备 ID 配对。</string>
+    <string name="revoke_title">要应用此已签名的撤销吗？</string>
+    <string name="revoke_signature">Pact 已验证签名</string>
+    <string name="revoke_signature_body">此签名属于这台设备。它不会显示是谁把代码发给您的。</string>
+    <string name="revoke_effect">此手机将屏蔽该设备</string>
+    <string name="revoke_effect_body">Pact 将取消与它的进行中请求。其他手机不会收到此更改。此操作无法撤销。此手机不会再与此设备配对。</string>
+    <string name="revoked_title">Pact 已在此手机上屏蔽该设备</string>
+    <string name="revoked_body">Pact 已取消与它的进行中请求。其他手机没有收到此更改。保存了此设备的其他人必须自行检查代码。也请在您的其他手机上检查。</string>
     <string name="book_lock">锁定联系人</string>
     <string name="book_lock_title">要锁定联系人和请求吗？</string>
     <string name="book_choose">选择设备</string>

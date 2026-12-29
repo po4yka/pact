@@ -286,8 +286,13 @@
     <string name="request_origin">Запит від</string>
     <string name="send_recipient">Пристрій одержувача</string>
     <string name="review_time_up">Час на відповідь минув. Рішення не ухвалено.</string>
-    <string name="book_verified_revocation">Підписане відкликання перевірено</string>
-    <string name="book_revoke_effect">Заблокувати цей пристрій і його незавершені запити на цьому телефоні? Інші телефони не отримають цієї зміни. Це неможливо скасувати. Цей телефон більше не створить пару з цим ідентифікатором пристрою.</string>
+    <string name="revoke_title">Застосувати це підписане відкликання?</string>
+    <string name="revoke_signature">Pact перевірив підпис</string>
+    <string name="revoke_signature_body">Підпис належить цьому пристрою. Він не показує, хто надіслав вам код.</string>
+    <string name="revoke_effect">Цей телефон заблокує пристрій</string>
+    <string name="revoke_effect_body">Pact скасує відкриті запити з ним. Інші телефони не отримають цю зміну. Це неможливо скасувати. Цей телефон більше не створить пару з цим пристроєм.</string>
+    <string name="revoked_title">Pact заблокував пристрій на цьому телефоні</string>
+    <string name="revoked_body">Pact скасував відкриті запити з ним. Інші телефони не отримали цю зміну. Інші люди, які зберегли цей пристрій, мають перевірити код самостійно. Перевірте його й на інших своїх телефонах.</string>
     <string name="book_lock">Замкнути контакти</string>
     <string name="book_lock_title">Замкнути контакти та запити?</string>
     <string name="book_choose">Вибрати пристрій</string>

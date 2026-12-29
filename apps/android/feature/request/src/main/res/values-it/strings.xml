@@ -285,8 +285,13 @@
     <string name="request_origin">Richiesta da</string>
     <string name="send_recipient">Dispositivo destinatario</string>
     <string name="review_time_up">Il tempo per rispondere è scaduto. Non è stata presa alcuna decisione.</string>
-    <string name="book_verified_revocation">Revoca firmata verificata</string>
-    <string name="book_revoke_effect">Vuoi bloccare questo dispositivo e le sue richieste in sospeso su questo telefono? Gli altri telefoni non riceveranno questa modifica. Non puoi annullare questa azione. Questo telefono non rifarà più l’abbinamento con questo ID dispositivo.</string>
+    <string name="revoke_title">Applicare questa revoca firmata?</string>
+    <string name="revoke_signature">Pact ha verificato la firma</string>
+    <string name="revoke_signature_body">La firma appartiene a questo dispositivo. Non mostra chi ti ha inviato il codice.</string>
+    <string name="revoke_effect">Questo telefono bloccherà il dispositivo</string>
+    <string name="revoke_effect_body">Pact annullerà le richieste aperte con esso. Gli altri telefoni non riceveranno questa modifica. Non puoi annullare questa azione. Questo telefono non rifarà più l’abbinamento con questo dispositivo.</string>
+    <string name="revoked_title">Pact ha bloccato il dispositivo su questo telefono</string>
+    <string name="revoked_body">Pact ha annullato le richieste aperte con esso. Gli altri telefoni non hanno ricevuto questa modifica. Le altre persone che hanno salvato questo dispositivo devono controllare il codice da sole. Controllalo anche sugli altri tuoi telefoni.</string>
     <string name="book_lock">Blocca contatti</string>
     <string name="book_lock_title">Bloccare contatti e richieste?</string>
     <string name="book_choose">Seleziona dispositivo</string>

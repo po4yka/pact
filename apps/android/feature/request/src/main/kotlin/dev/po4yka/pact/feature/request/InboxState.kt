@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
 import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
@@ -127,6 +128,9 @@ sealed interface RequestRoute {
 
     /** The ways to give the revocation code of a contact who lost a phone. */
     data object Check : RequestRoute
+
+    /** The result of a check that blocked [device]. */
+    class Revoked(val device: RevocationPreview) : RequestRoute
 
     /** The tools of these screens change the directory, so the model loads it again after them. */
     val hasTools: Boolean

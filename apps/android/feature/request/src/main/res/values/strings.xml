@@ -284,8 +284,13 @@
     <string name="request_origin">Request from</string>
     <string name="send_recipient">Recipient device</string>
     <string name="review_time_up">The time to answer has passed. No decision was made.</string>
-    <string name="book_verified_revocation">Signed revocation verified</string>
-    <string name="book_revoke_effect">Block this device and its pending requests on this phone? Other phones will not receive this change. You cannot undo this. This phone will not pair with this device ID again.</string>
+    <string name="revoke_title">Apply this signed revocation?</string>
+    <string name="revoke_signature">Pact verified the signature</string>
+    <string name="revoke_signature_body">The signature belongs to this device. It does not show who sent you the code.</string>
+    <string name="revoke_effect">This phone will block the device</string>
+    <string name="revoke_effect_body">Pact will cancel open requests with it. Other phones will not receive this change. You cannot undo this. This phone will not pair with this device again.</string>
+    <string name="revoked_title">Pact blocked the device on this phone</string>
+    <string name="revoked_body">Pact canceled open requests with it. Other phones did not receive this change. Other people who saved this device, and your other phones, must check the code themselves.</string>
     <string name="book_lock">Lock contacts</string>
     <string name="book_lock_title">Lock contacts and requests?</string>
     <string name="book_choose">Select device</string>

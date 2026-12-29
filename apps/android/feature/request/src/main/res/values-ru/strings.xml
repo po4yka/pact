@@ -286,8 +286,13 @@
     <string name="request_origin">Отправитель запроса</string>
     <string name="send_recipient">Устройство получателя</string>
     <string name="review_time_up">Время для ответа истекло. Решение не принято.</string>
-    <string name="book_verified_revocation">Подпись кода отзыва проверена</string>
-    <string name="book_revoke_effect">Заблокировать это устройство и его незавершённые запросы на этом телефоне? На других телефонах ничего не изменится. Это действие нельзя отменить. Этот телефон больше не выполнит сопряжение с этим идентификатором устройства.</string>
+    <string name="revoke_title">Применить подписанный код отзыва?</string>
+    <string name="revoke_signature">Pact проверил подпись</string>
+    <string name="revoke_signature_body">Подпись принадлежит этому устройству. Она не показывает, кто отправил вам код.</string>
+    <string name="revoke_effect">Этот телефон заблокирует устройство</string>
+    <string name="revoke_effect_body">Pact отменит все открытые запросы с ним. Другие телефоны не получат это изменение. Это действие нельзя отменить. Этот телефон больше не выполнит сопряжение с этим устройством.</string>
+    <string name="revoked_title">Pact заблокировал устройство на этом телефоне</string>
+    <string name="revoked_body">Pact отменил все открытые запросы с ним. Другие телефоны не получили это изменение. Другие люди, которые сохранили это устройство, должны проверить код сами. Проверьте его и на других своих телефонах.</string>
     <string name="book_lock">Закрыть контакты</string>
     <string name="book_lock_title">Закрыть контакты и запросы?</string>
     <string name="book_choose">Выбрать устройство</string>

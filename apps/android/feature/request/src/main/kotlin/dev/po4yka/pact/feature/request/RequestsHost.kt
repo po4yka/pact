@@ -111,6 +111,13 @@ fun RequestsHost(
                 transfers,
                 modifier.backPreview(backProgress),
             )
+        is RequestRoute.Revoked ->
+            RevocationResultScreen(
+                current.device,
+                directory,
+                model::back,
+                modifier.backPreview(backProgress),
+            )
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
             ResultRoute(model, current, haptics, modifier.backPreview(backProgress))
@@ -145,7 +152,8 @@ private val RequestRoute.isTask: Boolean
             is RequestRoute.Export,
             RequestRoute.Blocked,
             RequestRoute.Manage,
-            RequestRoute.Check -> true
+            RequestRoute.Check,
+            is RequestRoute.Revoked -> true
         }
 
 /**

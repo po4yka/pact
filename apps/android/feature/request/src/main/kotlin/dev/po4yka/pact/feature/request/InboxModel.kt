@@ -321,6 +321,7 @@ class InboxModel(
             is RequestRoute.Export,
             RequestRoute.Blocked,
             RequestRoute.Manage,
+            is RequestRoute.Revoked,
             is RequestRoute.Result,
             is RequestRoute.Send -> mutableRoute.value = RequestRoute.Inbox
             RequestRoute.Check -> directory.closeCheck()

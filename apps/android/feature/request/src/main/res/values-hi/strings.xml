@@ -277,8 +277,13 @@
     <string name="request_origin">अनुरोध भेजने वाला</string>
     <string name="send_recipient">प्राप्तकर्ता डिवाइस</string>
     <string name="review_time_up">जवाब देने का समय बीत गया। कोई फ़ैसला नहीं हुआ।</string>
-    <string name="book_verified_revocation">साइन किया गया रिवोकेशन सत्यापित हुआ</string>
-    <string name="book_revoke_effect">इस फ़ोन पर यह डिवाइस और इसके लंबित अनुरोध ब्लॉक करें? यह बदलाव दूसरे फ़ोन तक नहीं जाएगा। इसे पलटा नहीं जा सकता। यह फ़ोन इस डिवाइस आईडी के साथ फिर कभी पेयर नहीं करेगा।</string>
+    <string name="revoke_title">यह साइन किया गया रिवोकेशन लागू करें?</string>
+    <string name="revoke_signature">Pact ने हस्ताक्षर सत्यापित किया</string>
+    <string name="revoke_signature_body">यह हस्ताक्षर इस डिवाइस का है। इससे यह पता नहीं चलता कि आपको कोड किसने भेजा।</string>
+    <string name="revoke_effect">यह फ़ोन डिवाइस को ब्लॉक करेगा</string>
+    <string name="revoke_effect_body">Pact उसके साथ खुले अनुरोध रद्द करेगा। दूसरे फ़ोन को यह बदलाव नहीं मिलेगा। इसे पलटा नहीं जा सकता। यह फ़ोन इस डिवाइस के साथ फिर कभी पेयर नहीं करेगा।</string>
+    <string name="revoked_title">Pact ने इस फ़ोन पर डिवाइस को ब्लॉक किया</string>
+    <string name="revoked_body">Pact ने उसके साथ खुले अनुरोध रद्द किए। दूसरे फ़ोन को यह बदलाव नहीं मिला। जिन अन्य लोगों ने यह डिवाइस सहेजा है, उन्हें कोड खुद जाँचना होगा। इसे अपने दूसरे फ़ोन पर भी जाँचें।</string>
     <string name="book_lock">संपर्क लॉक करें</string>
     <string name="book_lock_title">संपर्क और अनुरोध लॉक करें?</string>
     <string name="book_choose">डिवाइस चुनें</string>
