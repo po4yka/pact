@@ -1211,7 +1211,7 @@ Two different modes:
 | `biometryCurrentSet` | The current biometric set; a change of the set invalidates the item |
 | `userPresence` | Biometrics **or** the device passcode |
 
-The mode is selected explicitly and has an effect on recovery. Pact uses `userPresence` for the approval keys and for the management keys. Each use of such a key needs the biometrics or the device passcode. A change of the biometric set does not destroy the keys. Pact does not use `biometryCurrentSet` for these keys. Do not call `userPresence` a "Face ID only" mode. [biometryCurrentSet][s-apple-biometry], [userPresence][s-apple-presence].
+The mode is selected explicitly and has an effect on recovery. Pact uses `userPresence` for the approval keys and for the management keys. Each use of such a key needs the biometrics or the device passcode. A change of the biometric set does not destroy the keys. Pact does not use `biometryCurrentSet` for these keys. Only the optional biometric approval key of [ADR-054](adr/0054-biometric-approval-key.md) uses it. Do not call `userPresence` a "Face ID only" mode. [biometryCurrentSet][s-apple-biometry], [userPresence][s-apple-presence].
 
 The application binds access to the cryptographic operation. A separate face check call that returned a boolean does not replace the key ACL.
 
@@ -1356,7 +1356,7 @@ The approval key uses suitable restrictions:
 - an explicitly selected behavior on lock removal;
 - `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. The instrumented test `WrappingKeyInfoDeviceTest` creates a vault wrapping key with the production key spec and reads its `KeyInfo`. It confirms that this flag is false, that each use needs authentication with a strong biometric or the device credential, and that the key needs an unlocked device. When the key is in the TEE or StrongBox, the test also confirms that the secure hardware enforces the authentication. An emulator has no secure hardware, so it skips that part. The test does not enroll a biometric. The manual device test of [§17.4.1](#1741-android-biometric-enrollment-and-the-vault-wrapping-key) checks the behavior after a real enrollment.
 
-The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
+The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The optional biometric approval key of [ADR-054](adr/0054-biometric-approval-key.md) is different: it accepts only a strong biometric, and `setInvalidatedByBiometricEnrollment(true)` ends it after a new enrollment. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
 
 Before each wrap or unwrap, the Android adapter MUST check the exact key with `KeyInfo`. The key MUST be in StrongBox or the TEE, require an unlocked device, and require hardware-enforced authentication for each use with the configured authenticators. A failed check stops the operation before cipher initialization, a prompt, or a file write. A rejected open preserves the stored item. If an adapter reports success with software protection, Rust rejects it and reports any error from cleanup.
 
@@ -1760,12 +1760,12 @@ The interface shows several separate facts:
 | Meaning | "The request with these payment details is confirmed" |
 | Freshness | "The response is to your current request" / "The response arrived 3 hours after your request; its freshness depends on the clock of this device" |
 | Whether the key data is current | "The available revocation history was used" / "A fresh check is necessary" |
-| Authorization | "The key policy requires local confirmation" |
+| Authorization | "Signed with the biometric key of this phone" / "The biometric key of this phone was not used" |
 | Trusted display | "An additional UI proof was verified", only if it really was verified |
 
 The interface SHOULD NOT reduce all of this to one green mark "the person is safe".
 
-The candidate model of these facts is `ResponseResult` in `pact-protocol` ([ADR-037](adr/0037-core-api-for-review-and-result.md)). It has the link to the contact, the ownership, the meaning, the freshness, the key data, and the trusted display, in this order. A response that is too large or that does not have two valid signatures of the pinned bundle gives one general error and no facts. The model has no authorization fact yet: the policy field that states the authorization type is not specified.
+The candidate model of these facts is `ResponseResult` in `pact-protocol` ([ADR-037](adr/0037-core-api-for-review-and-result.md)). It has the link to the contact, the ownership, the meaning, the freshness, the key data, the authorization, and the trusted display, in this order. A response that is too large or that does not have two valid signatures of the pinned bundle gives one general error and no facts. The authorization fact is present only for an approval from a phone for which the contact stored a biometric key ([ADR-054](adr/0054-biometric-approval-key.md#what-the-contact-sees)). For the biometric key, its status is `Stated` and not `Confirmed`: the fact states which key signed, and not how the other phone protects that key. For the ordinary key, the fact needs attention, and it is absent when the contact no longer expects the biometric key. No build shows this fact yet.
 
 ### 16.6. Assurance profiles
 

@@ -13,7 +13,7 @@ use super::{now, policy, routes, signed_fields};
 use crate::binding::{AddressedRequest, ApprovalPolicy, LocalTime, Route};
 use crate::request::tests::{claim_intent, opinion, phone, request};
 use crate::request::{CallChannel, Intent};
-use crate::response::{Payload, Received, ReplyPins};
+use crate::response::{ApprovalKey, Payload, Received, ReplyPins};
 use crate::{
     ContactLink, Decision, Fact, FactStatus, FreshnessProfile, IntentKind, KeyDataStatus,
     PinnedSigningBundle, ResponseResult, ResultContext, SignedRequest,
@@ -22,6 +22,7 @@ use crate::{
 const TRUSTED: ResultContext = ResultContext {
     contact: ContactLink::VerifiedInPerson,
     key_data: KeyDataStatus::Current,
+    expects_biometric_key: true,
 };
 
 struct Exchange {
@@ -60,7 +61,13 @@ impl Exchange {
         let mut pins = pins(&signer, &request);
         pins.confirmation = confirmation.then_some(&key);
         let message = pins
-            .prepare(&mut request, now(), &route, decision, evidence.as_deref())
+            .prepare(
+                &mut request,
+                now(),
+                &route,
+                (decision, ApprovalKey::Ordinary),
+                evidence.as_deref(),
+            )
             .unwrap();
         let (classic, quantum) = signatures(&message);
         Self {
@@ -126,6 +133,7 @@ fn pins<'a>(signer: &'a PinnedSigningBundle, request: &AddressedRequest) -> Repl
     ReplyPins {
         recipient: MemberReference::from_bytes([3; 32]),
         signer,
+        biometric: None,
         head: request.get().sender_trust_head,
         policy: PolicyVersion::new(1),
         confirmation: None,
@@ -314,6 +322,7 @@ fn a_failed_check_comes_before_each_fact_that_needs_attention() {
     let context = ResultContext {
         contact: ContactLink::NotVerified,
         key_data: KeyDataStatus::NotCurrent,
+        expects_biometric_key: true,
     };
     let mut accepted = Exchange::new(object(), Decision::Approve);
     let result = accepted.result(now(), 1, context).unwrap();

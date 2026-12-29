@@ -11,14 +11,14 @@ use pact_types::{
 };
 use zeroize::{Zeroize, Zeroizing};
 
-use super::{Party, Role};
+use super::{Party, Role, offer::write_optional_hash};
 use crate::response::Payload;
 
 const PROTOCOL_VERSION: u64 = 1;
 const SIGNATURE_PROFILE: u64 = 1;
 const PROFILES: [u64; 2] = [1, 2];
 const OBJECT_FIELDS: u64 = 11;
-const TRANSCRIPT_FIELDS: u64 = 15;
+const TRANSCRIPT_FIELDS: u64 = 17;
 const PAYLOAD_MESSAGE: u64 = 0;
 const CHALLENGE_LEN: usize = 32;
 
@@ -331,6 +331,8 @@ impl Exchange {
             w.uint(profile)?;
         }
         w.bytes(self.policy.hash(domain)?.as_bytes())?;
+        write_optional_hash(&mut w, initiator.biometric)?;
+        write_optional_hash(&mut w, responder.biometric)?;
         Ok(w.finish())
     }
 

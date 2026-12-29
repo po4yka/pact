@@ -23,9 +23,9 @@ The files can go through any carrier. The carrier SHOULD be end-to-end encrypted
 | Step | From | Carrier | Content |
 | ---: | --- | --- | --- |
 | 1 | Initiator | Text, verified chat | The commitment `[1, 5, pairing_id, offer_hash]` |
-| 2 | Initiator | File, kind 1 | Its offer, bundle core, identity state and identity policy |
+| 2 | Initiator | File, kind 1 | Its offer, bundle core, biometric bundle or null, identity state and identity policy |
 | 3 | Responder | Text, verified chat | The commitment `[1, 6, pairing_id, offer_hash]` |
-| 4 | Responder | File, kind 2 | The same four items of the responder |
+| 4 | Responder | File, kind 2 | The same five items of the responder |
 | 5 | Initiator | File, kind 3 | Capsules with message types 13 and 14 |
 | 6 | Responder | File, kind 4 | Capsules with message types 13, 14 and 12 |
 | 7 | Initiator | File, kind 5 | Capsule with message type 12 |
@@ -64,7 +64,7 @@ file = C([1, kind, [item, ...]])
 
 | Kind | Items | Number |
 | ---: | --- | ---: |
-| 1, 2 | Offer, bundle core, identity state, identity policy | 4 |
+| 1, 2 | Offer, bundle core, biometric bundle or null, identity state, identity policy | 5 |
 | 3 | Capsules with types 13 and 14, in this order | 2 |
 | 4 | Capsules with types 13, 14 and 12, in this order | 3 |
 | 5 | Capsule with type 12 | 1 |
@@ -75,14 +75,14 @@ The file is not signed. `kind` helps the application to select the step, and it 
 
 ## Transcript
 
-The transcript has the 15 elements of the [pairing transcript](pairing.md#transcript) with a different label:
+The transcript has the 17 elements of the [pairing transcript](pairing.md#transcript) with a different label:
 
 ```text
 transcript      = C(["Pact/RemotePairing/1", ...])
 transcript_hash = SHA512(transcript)
 ```
 
-Elements 1 to 14 have the same meaning and the same rules. Element 14 is the hash of a policy that obeys the [permitted requests](#permitted-requests) below.
+Elements 1 to 16 have the same meaning and the same rules. Element 14 is the hash of a policy that obeys the [permitted requests](#permitted-requests) below.
 
 Both people sign this transcript, so they agree that the pairing was remote. Each device builds the transcript with the label of the path that its user selected, and compares the exact bytes. If one device used the remote path and the other device used the path in person, the type 13 check fails.
 
@@ -110,10 +110,12 @@ This table replaces the three actions of the [offer rules](pairing.md#offer) for
 
 | Action | Permitted | Rule |
 | --- | --- | --- |
-| New contact | Yes | Each value of the peer must be unknown, as in person |
-| Change the relationship | Only if the current relationship is remote | The device, the bundle hash and the identity state are the stored ones |
-| Add a device | Only if the contact is remote | The rules of the action in person apply: the stored identity state lists the phone with its bundle hash, after an accepted [admission](admission.md). The phone also needs both commitments. It has the requests that are open for the contact |
+| New contact | Yes | Each value of the peer must be unknown, as in person. The offer can have a biometric bundle |
+| Change the relationship | Only if the current relationship is remote | The device, the bundle hash, the identity state and the `biometric_bundle_hash` are the stored ones. A different biometric value, also null, is a rejection |
+| Add a device | Only if the contact is remote | The rules of the action in person apply: the stored identity state lists the phone with its bundle hash, after an accepted [admission](admission.md). The phone also needs both commitments. It has the requests that are open for the contact. Its `biometric_bundle_hash` must be null |
 | Replace the contact | No | "This is my new phone" is an easy pretext for an attacker |
+
+The messenger that carries a remote pairing is usually on the same phone, behind the same passcode. Thus only a meeting can add, replace or remove the biometric key of a stored contact ([ADR-054](../../docs/adr/0054-biometric-approval-key.md#pairing)).
 
 A contact is remote if no phone of this person has a pairing in person. If one phone has it, each other phone of this person also needs a pairing in person. A completed pairing in person of one phone thus ends the remote relationships with the other phones, until they also pair in person. A remote pairing MUST NOT change a relationship from a pairing in person. A pairing in person can change a remote relationship with the action "Change the relationship".
 
@@ -142,7 +144,6 @@ The [trust registry](trust.md#self-revocation) can tell a contact to select "Rep
 
 - The vectors ([row 10](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)).
 - The [results that the model does not have](../models/README.md#what-the-results-show).
-- The biometric key of [ADR-054](../../docs/adr/0054-biometric-approval-key.md). It adds one field to the offer and two elements to the transcript of both paths, so the change must come before the vectors.
 - An independent review of this page. No person or tool other than the author has reviewed it.
 - A test that each supported messenger keeps the text. Some messengers use `_` for formatting. A changed text gives a rejection and not a false match, but the user cannot continue. If a messenger changes the text, use base32: 165 characters without `_` and `-`.
 - The file extension and the MIME type. The trial uses `.pactinvite` for its own format. They do not change frozen bytes.

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 /*
  * Pact pairing in person, device admission and, with the flag REMOTE, the
- * remote pairing of version 1.
+ * remote pairing of version 1. The flag APPROVAL adds the approvals after a
+ * pairing (docs/adr/0054-biometric-approval-key.md).
  *
  * Sources: protocol/schemas/pairing.md, protocol/schemas/admission.md,
  * protocol/schemas/signed-object.md, docs/CRYPTOGRAPHY.md 4.5 and 7, and the
@@ -134,6 +135,19 @@ deprio:
 
 // The order for no_unknown_key_share: first the stored contacts and the uses
 // of the relationship_id, then the order of the tactic pact.
+tactic: approval
+presort: s
+prio:
+  regex "∥"
+prio:
+  regex "MadeBiometric\( " | regex "Register\( "
+prio:
+  regex "!KU\( ~sk"
+prio:
+  regex "!KU\( sign\(<'SignedObject', '2'"
+deprio:
+  regex "!Contact\( " | regex "!KU\( aenc\(" | regex "\b(I1|I1b|I2|R1|R2)\( "
+
 tactic: relationship
 presort: s
 prio:
@@ -447,49 +461,53 @@ lemma adm_contact_new_keys [heuristic={pact}, hide_lemma=challenge_sources]:
 rule I1_in_person:
   let coreI  = <'Core', dI, pk(skMI), pk(skAI), pk(skEI)>
       bhI    = h(<'Bundle', coreI>)
-      offerI = <~pid, ~nI, mI, ~rtI, bhI, nameI>
+      bbI    = h(<'SigningBundle', bhI, '4', pk(~skBI)>)
+      offerI = <~pid, ~nI, mI, ~rtI, bhI, nameI, bbI>
       qrI    = <'1', '1', ~pid, h(<'Offer', offerI>)>
   in
-  [ !Dev($A, dI, mI, nameI, skMI, skAI, skEI), Fr(~pid), Fr(~nI), Fr(~rtI) ]
---[ Start(dI, 'Pairing', '1') ]->
-  [ I1(dI, $A, 'Pairing', $B, ~pid, ~nI, ~rtI, mI, nameI, bhI, skMI, skAI, skEI)
-  , !ShownQR($A, qrI), Out(qrI), Out(<offerI, coreI>) ]
+  [ !Dev($A, dI, mI, nameI, skMI, skAI, skEI), Fr(~pid), Fr(~nI), Fr(~rtI), Fr(~skBI) ]
+--[ Start(dI, 'Pairing', '1'), MadeBiometric(dI, bbI, ~skBI) ]->
+  [ I1(dI, $A, 'Pairing', $B, ~pid, ~nI, ~rtI, mI, nameI, bhI, bbI, skMI, skAI, skEI)
+  , !ShownQR($A, qrI), Out(qrI), Out(<offerI, coreI, pk(~skBI)>)
+  , !Biometric(dI, bhI, ~skBI) ]
 
 // Step 3 and 4 in person: the responder scanned the phone of $A, and makes
 // its own offer with the same pairing_id.
 rule R1_in_person:
   let coreI  = <'Core', dI, pk(kMI), pk(kAI), pk(kEI)>
       bhI    = h(<'Bundle', coreI>)
-      offerI = <pid, nI, mI, rtI, bhI, nameI>
+      offerI = <pid, nI, mI, rtI, bhI, nameI, bbI>
       coreR  = <'Core', dR, pk(skMR), pk(skAR), pk(skER)>
       bhR    = h(<'Bundle', coreR>)
-      offerR = <pid, ~nR, mR, ~rtR, bhR, nameR>
+      bbR    = h(<'SigningBundle', bhR, '4', pk(~skBR)>)
+      offerR = <pid, ~nR, mR, ~rtR, bhR, nameR, bbR>
       qrR    = <'1', '2', pid, h(<'Offer', offerR>)>
   in
   [ !Dev($B, dR, mR, nameR, skMR, skAR, skER)
   , !ShownQR($A, <'1', '1', pid, h(<'Offer', offerI>)>)
-  , In(<offerI, coreI>), Fr(~nR), Fr(~rtR) ]
---[ Start(dR, 'Pairing', '2'), IdCheck(dI, kMI, kAI, kEI)
+  , In(<offerI, coreI>), Fr(~nR), Fr(~rtR), Fr(~skBR) ]
+--[ Start(dR, 'Pairing', '2'), MadeBiometric(dR, bbR, ~skBR), IdCheck(dI, kMI, kAI, kEI)
   , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER)
   , NameCheck($A, nameI) ]->
-  [ R1(dR, $B, 'Pairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
-       ~nR, mR, ~rtR, nameR, bhR, skMR, skAR, skER)
-  , !ShownQR($B, qrR), Out(qrR), Out(<offerR, coreR>) ]
+  [ R1(dR, $B, 'Pairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI, bbI,
+       ~nR, mR, ~rtR, nameR, bhR, bbR, skMR, skAR, skER)
+  , !ShownQR($B, qrR), Out(qrR), Out(<offerR, coreR, pk(~skBR)>)
+  , !Biometric(dR, bhR, ~skBR) ]
 
 // The initiator scanned the phone of $B. The initiator selects the policy.
 rule I2_accept_in_person:
   let coreR  = <'Core', dR, pk(kMR), pk(kAR), pk(kER)>
       bhR    = h(<'Bundle', coreR>)
-      offerR = <pid, nR, mR, rtR, bhR, nameR>
+      offerR = <pid, nR, mR, rtR, bhR, nameR, bbR>
   in
-  [ I1(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI)
+  [ I1(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, bbI, skMI, skAI, skEI)
   , !ShownQR(PB, <'1', '2', pid, h(<'Offer', offerR>)>)
   , In(<offerR, coreR>) ]
 --[ IdCheck(dR, kMR, kAR, kER)
   , Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
   , NameCheck(PB, nameR) ]->
-  [ I1b(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
-        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, $pol) ]
+  [ I1b(dI, PA, 'Pairing', PB, pid, nI, rtI, mI, nameI, bhI, bbI, skMI, skAI, skEI,
+        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, bbR, $pol) ]
 
 #endif
 
@@ -500,46 +518,50 @@ rule I2_accept_in_person:
 rule I1_remote:
   let coreI  = <'Core', dI, pk(skMI), pk(skAI), pk(skEI)>
       bhI    = h(<'Bundle', coreI>)
-      offerI = <~pid, ~nI, mI, ~rtI, bhI, nameI>
+      bbI    = h(<'SigningBundle', bhI, '4', pk(~skBI)>)
+      offerI = <~pid, ~nI, mI, ~rtI, bhI, nameI, bbI>
       textI  = <'1', '5', ~pid, h(<'Offer', offerI>)>
   in
-  [ !Dev($A, dI, mI, nameI, skMI, skAI, skEI), Fr(~pid), Fr(~nI), Fr(~rtI) ]
---[ Start(dI, 'RemotePairing', '1') ]->
-  [ I1(dI, $A, 'RemotePairing', $B, ~pid, ~nI, ~rtI, mI, nameI, bhI, skMI, skAI, skEI)
-  , !VChat($A, $B, textI), Out(textI), Out(<offerI, coreI>) ]
+  [ !Dev($A, dI, mI, nameI, skMI, skAI, skEI), Fr(~pid), Fr(~nI), Fr(~rtI), Fr(~skBI) ]
+--[ Start(dI, 'RemotePairing', '1'), MadeBiometric(dI, bbI, ~skBI) ]->
+  [ I1(dI, $A, 'RemotePairing', $B, ~pid, ~nI, ~rtI, mI, nameI, bhI, bbI, skMI, skAI, skEI)
+  , !VChat($A, $B, textI), Out(textI), Out(<offerI, coreI, pk(~skBI)>)
+  , !Biometric(dI, bhI, ~skBI) ]
 
 rule R1_remote:
   let coreI  = <'Core', dI, pk(kMI), pk(kAI), pk(kEI)>
       bhI    = h(<'Bundle', coreI>)
-      offerI = <pid, nI, mI, rtI, bhI, nameI>
+      offerI = <pid, nI, mI, rtI, bhI, nameI, bbI>
       coreR  = <'Core', dR, pk(skMR), pk(skAR), pk(skER)>
       bhR    = h(<'Bundle', coreR>)
-      offerR = <pid, ~nR, mR, ~rtR, bhR, nameR>
+      bbR    = h(<'SigningBundle', bhR, '4', pk(~skBR)>)
+      offerR = <pid, ~nR, mR, ~rtR, bhR, nameR, bbR>
       textR  = <'1', '6', pid, h(<'Offer', offerR>)>
   in
   [ !Dev($B, dR, mR, nameR, skMR, skAR, skER)
   , !VChat($A, $B, <'1', '5', pid, h(<'Offer', offerI>)>)
-  , In(<offerI, coreI>), Fr(~nR), Fr(~rtR) ]
---[ Start(dR, 'RemotePairing', '2'), IdCheck(dI, kMI, kAI, kEI)
+  , In(<offerI, coreI>), Fr(~nR), Fr(~rtR), Fr(~skBR) ]
+--[ Start(dR, 'RemotePairing', '2'), MadeBiometric(dR, bbR, ~skBR), IdCheck(dI, kMI, kAI, kEI)
   , Neq(dI, dR), Neq(mI, mR), Neq(kMI, skMR), Neq(kAI, skAR), Neq(kEI, skER)
   , NameCheck($A, nameI) ]->
-  [ R1(dR, $B, 'RemotePairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
-       ~nR, mR, ~rtR, nameR, bhR, skMR, skAR, skER)
-  , !VChat($B, $A, textR), Out(textR), Out(<offerR, coreR>) ]
+  [ R1(dR, $B, 'RemotePairing', $A, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI, bbI,
+       ~nR, mR, ~rtR, nameR, bhR, bbR, skMR, skAR, skER)
+  , !VChat($B, $A, textR), Out(textR), Out(<offerR, coreR, pk(~skBR)>)
+  , !Biometric(dR, bhR, ~skBR) ]
 
 rule I2_accept_remote:
   let coreR  = <'Core', dR, pk(kMR), pk(kAR), pk(kER)>
       bhR    = h(<'Bundle', coreR>)
-      offerR = <pid, nR, mR, rtR, bhR, nameR>
+      offerR = <pid, nR, mR, rtR, bhR, nameR, bbR>
   in
-  [ I1(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI)
+  [ I1(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, bbI, skMI, skAI, skEI)
   , !VChat(PB, PA, <'1', '6', pid, h(<'Offer', offerR>)>)
   , In(<offerR, coreR>) ]
 --[ IdCheck(dR, kMR, kAR, kER)
   , Neq(dR, dI), Neq(mR, mI), Neq(kMR, skMI), Neq(kAR, skAI), Neq(kER, skEI)
   , NameCheck(PB, nameR) ]->
-  [ I1b(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
-        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, 'RemotePolicy') ]
+  [ I1b(dI, PA, 'RemotePairing', PB, pid, nI, rtI, mI, nameI, bhI, bbI, skMI, skAI, skEI,
+        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, bbR, 'RemotePolicy') ]
 #endif
 
 #ifdef not ADMISSION
@@ -552,7 +574,7 @@ rule I2_accept_remote:
 // confirmation with a fresh secret challenge, and the possession message.
 rule I2_confirm:
   let tr    = <L, pid, nI, nR, bhI, bhR, mI, mR, nameI, nameR, ~rel, rtI, rtR,
-               'profiles', h(<'Policy', pol>)>
+               'profiles', h(<'Policy', pol>), bbI, bbR>
       th    = h(tr)
       info  = h(<'HPKE', bhR>)
       i13   = <'SignedObject', '13', '1', h(<'SigningBundle', bhI, '1', pk(skMI)>),
@@ -560,8 +582,8 @@ rule I2_confirm:
       i14   = <'SignedObject', '14', '3', h(<'SigningBundle', bhI, '2', pk(skAI)>),
                dI, mR, ~rel, <pid, th, bhI>>
   in
-  [ I1b(dI, PA, L, PB, pid, nI, rtI, mI, nameI, bhI, skMI, skAI, skEI,
-        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, pol)
+  [ I1b(dI, PA, L, PB, pid, nI, rtI, mI, nameI, bhI, bbI, skMI, skAI, skEI,
+        nR, mR, rtR, nameR, dR, kMR, kAR, kER, bhR, bbR, pol)
   , Fr(~rel), Fr(~chI)
   // The rule reads again the public values that it puts in a capsule (see README).
   , In(<mR, rtR, pol>) ]
@@ -580,7 +602,7 @@ rule I2_confirm:
 // with 13, 14 and 12 (file 4 of the remote path).
 rule R2:
   let tr    = <L, pid, nI, nR, bhI, bhR, mI, mR, nameI, nameR, ~rel, rtI, rtR,
-               'profiles', h(<'Policy', $pol>)>
+               'profiles', h(<'Policy', $pol>), bbI, bbR>
       th    = h(tr)
       info  = h(<'HPKE', bhR>)
       i13   = <'SignedObject', '13', '1', h(<'SigningBundle', bhI, '1', pk(kMI)>),
@@ -595,8 +617,8 @@ rule R2:
       r12   = <'SignedObject', '12', '1', h(<'SigningBundle', bhR, '1', pk(skMR)>),
                dR, mI, ~rel, <pid, th, bhI, bhR, '2', ~chI>>
   in
-  [ R1(dR, PB, L, PA, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI,
-       nR, mR, rtR, nameR, bhR, skMR, skAR, skER)
+  [ R1(dR, PB, L, PA, pid, nI, mI, rtI, nameI, dI, kMI, kAI, kEI, bhI, bbI,
+       nR, mR, rtR, nameR, bhR, bbR, skMR, skAR, skER)
   , In(aenc(<'Capsule', rtR, info, <i13, sign(i13, kMI)>>, pk(skER)))
   , In(aenc(<'Capsule', rtR, info, <i14, sign(i14, kAI)>>, pk(skER)))
   , Fr(~chR)
@@ -636,7 +658,8 @@ rule I3:
   , CommitI(dI, PA, L, PB, bhR, tr), Proven(dI, bhR, tr, chI)
   , Paired(dI, PA, mI, '1', L, PB, dR, mR, bhR, rel, tr)
   , Sent(dI, tr, '12', '1'), SignedM(dI, '12', tr) ]->
-  [ Out(aenc(<'Capsule', rtR, h(<'HPKE', bhR>), <i12, sign(i12, skMI)>>, pk(kER))) ]
+  [ !Contact(dI, '1', dR, tr)
+  , Out(aenc(<'Capsule', rtR, h(<'HPKE', bhR>), <i12, sign(i12, skMI)>>, pk(kER))) ]
 
 // The responder checks the acknowledgment and stores the contact.
 rule R3:
@@ -648,7 +671,7 @@ rule R3:
 --[ Accepted(dR, tr, '12', '1')
   , CommitR(dR, PB, L, PA, bhI, tr), Proven(dR, bhI, tr, chR)
   , Paired(dR, PB, mR, '2', L, PA, dI, mI, bhI, rel, tr) ]->
-  [ ]
+  [ !Contact(dR, '2', dI, tr) ]
 
 /* ---------------------------------------------------------------- */
 /* Lemmas: the protocol can run                                      */
@@ -890,6 +913,145 @@ lemma relationship_id_relay_remote [heuristic={pact}, hide_lemma=challenge_sourc
    & (All P #y. Corrupt(P) @ #y ==> #y = #c)
    & not(Ex d #r. RevealM(d) @ #r) & not(Ex d #r. RevealA(d) @ #r)
    & not(Ex d #r. RevealE(d) @ #r)"
+#endif
+
+#ifdef APPROVAL & not ADMISSION
+
+/* ---------------------------------------------------------------- */
+/* Approvals after a pairing: the two approval bundles of ADR-054     */
+/* ---------------------------------------------------------------- */
+
+rule Reveal_biometric:
+  [ !Biometric(d, bh, skB) ] --[ RevealB(d) ]-> [ Out(skB) ]
+
+// A device signs an approval of any request in any relationship: the
+// attacker selects both. The hash stands for the response body.
+rule Approve_ordinary:
+  let bh = h(<'Bundle', <'Core', d, pk(skM), pk(skA), pk(skE)>>)
+      a  = <'SignedObject', '2', '2', h(<'SigningBundle', bh, '2', pk(skA)>),
+            d, h(<rel, request>)>
+  in
+  [ !Dev(P, d, m, n, skM, skA, skE), In(<rel, request>) ]
+--[ Approves(d, '2', rel, request) ]->
+  [ Out(<a, sign(a, skA)>) ]
+
+rule Approve_biometric:
+  let a = <'SignedObject', '2', '4', h(<'SigningBundle', bh, '4', pk(skB)>),
+           d, h(<rel, request>)>
+  in
+  [ !Biometric(d, bh, skB), In(<rel, request>) ]
+--[ Approves(d, '4', rel, request) ]->
+  [ Out(<a, sign(a, skB)>) ]
+
+// The contact checks the bundle that its own transcript names.
+rule Accept_ordinary_initiator:
+  let bhR = h(<'Bundle', <'Core', dR, pk(kM), pk(kA), pk(kE)>>)
+      tr  = <L, pid, nI, nR, bhI, bhR, mI, mR, nameI, nameR, rel, rtI, rtR,
+             'profiles', policy, bbI, bbR>
+      a   = <'SignedObject', '2', '2', h(<'SigningBundle', bhR, '2', pk(kA)>),
+             dR, h(<rel, request>)>
+  in
+  [ !Contact(dI, '1', dR, tr), In(request), In(<a, sign(a, kA)>) ]
+--[ AcceptsApproval(dI, dR, bhR, '2', rel, request) ]->
+  [ ]
+
+rule Accept_ordinary_responder:
+  let bhI = h(<'Bundle', <'Core', dI, pk(kM), pk(kA), pk(kE)>>)
+      tr  = <L, pid, nI, nR, bhI, bhR, mI, mR, nameI, nameR, rel, rtI, rtR,
+             'profiles', policy, bbI, bbR>
+      a   = <'SignedObject', '2', '2', h(<'SigningBundle', bhI, '2', pk(kA)>),
+             dI, h(<rel, request>)>
+  in
+  [ !Contact(dR, '2', dI, tr), In(request), In(<a, sign(a, kA)>) ]
+--[ AcceptsApproval(dR, dI, bhI, '2', rel, request) ]->
+  [ ]
+
+rule Accept_biometric_initiator:
+  let bbR = h(<'SigningBundle', bhR, '4', pk(kB)>)
+      tr  = <L, pid, nI, nR, bhI, bhR, mI, mR, nameI, nameR, rel, rtI, rtR,
+             'profiles', policy, bbI, bbR>
+      a   = <'SignedObject', '2', '4', h(<'SigningBundle', bhR, '4', pk(kB)>),
+             dR, h(<rel, request>)>
+  in
+  [ !Contact(dI, '1', dR, tr), In(request), In(<a, sign(a, kB)>) ]
+--[ AcceptsApproval(dI, dR, bhR, '4', rel, request)
+  , StoredBiometric(dR, bhR, bbR) ]->
+  [ ]
+
+rule Accept_biometric_responder:
+  let bbI = h(<'SigningBundle', bhI, '4', pk(kB)>)
+      tr  = <L, pid, nI, nR, bhI, bhR, mI, mR, nameI, nameR, rel, rtI, rtR,
+             'profiles', policy, bbI, bbR>
+      a   = <'SignedObject', '2', '4', h(<'SigningBundle', bhI, '4', pk(kB)>),
+             dI, h(<rel, request>)>
+  in
+  [ !Contact(dR, '2', dI, tr), In(request), In(<a, sign(a, kB)>) ]
+--[ AcceptsApproval(dR, dI, bhI, '4', rel, request)
+  , StoredBiometric(dI, bhI, bbI) ]->
+  [ ]
+
+// The two helper lemmas of the other keys, for the biometric key.
+lemma biometric_key_not_challenge [reuse, heuristic=s]:
+  "All d bb kB #i #j. MadeBiometric(d, bb, kB) @ #i & RecvChal(kB) @ #j
+   ==> Ex #k. KU(kB) @ #k & #k < #j"
+
+lemma biometric_key_secrecy [reuse]:
+  "All d bb kB #i #k. MadeBiometric(d, bb, kB) @ #i & K(kB) @ #k
+   ==> Ex #r. RevealB(d) @ #r"
+
+lemma executable_biometric [heuristic={pact}, hide_lemma=challenge_sources]:
+  exists-trace
+  "Ex d dP bh rel request #i.
+     AcceptsApproval(d, dP, bh, '4', rel, request) @ #i
+   & not(Ex P #c. Corrupt(P) @ #c)
+   & not(Ex x #r. RevealM(x) @ #r)
+   & not(Ex x #r. RevealA(x) @ #r)
+   & not(Ex x #r. RevealE(x) @ #r)
+   & not(Ex x #r. RevealB(x) @ #r)"
+
+// The biometric bundle that a contact stores is the one that the honest
+// device of the stored bundle hash made. The next proof reuses this.
+lemma stored_biometric [reuse, heuristic={pact}, hide_lemma=challenge_sources]:
+  "All dP bh bb Q #i #g.
+     StoredBiometric(dP, bh, bb) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dP) @ #r)
+   ==> Ex skB #j. MadeBiometric(dP, bb, skB) @ #j & #j < #i"
+
+lemma executable_ordinary [heuristic={pact}, hide_lemma=challenge_sources]:
+  exists-trace
+  "Ex d dP bh rel request #i.
+     AcceptsApproval(d, dP, bh, '2', rel, request) @ #i
+   & not(Ex P #c. Corrupt(P) @ #c)
+   & not(Ex x #r. RevealM(x) @ #r)
+   & not(Ex x #r. RevealA(x) @ #r)
+   & not(Ex x #r. RevealE(x) @ #r)
+   & not(Ex x #r. RevealB(x) @ #r)"
+
+// An approval that shows the biometric key comes from that key, also when
+// the attacker has the ordinary approval key of the device. The management
+// key must be secret: with it, the attacker can pair with an own biometric
+// bundle in the name of the device.
+lemma approval_biometric [heuristic={approval}, hide_lemma=challenge_sources]:
+  "All d dP bh rel request Q #i #g.
+     AcceptsApproval(d, dP, bh, '4', rel, request) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealM(dP) @ #r)
+   & not(Ex #r. RevealB(dP) @ #r)
+   ==> Ex #j. Approves(dP, '4', rel, request) @ #j & #j < #i"
+
+// An approval that shows the ordinary key comes from that key, also when
+// the attacker has the biometric key of the device.
+lemma approval_ordinary [heuristic={pact}, hide_lemma=challenge_sources]:
+  "All d dP bh rel request Q #i #g.
+     AcceptsApproval(d, dP, bh, '2', rel, request) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealA(dP) @ #r)
+   ==> Ex #j. Approves(dP, '2', rel, request) @ #j & #j < #i"
+
 #endif
 
 end

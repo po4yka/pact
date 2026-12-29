@@ -37,7 +37,15 @@ fn initiator() -> Party {
     let bundle = DeviceKeyBundle::decode(&core).unwrap();
     assert_eq!(bundle.encode().unwrap(), core);
     let policy = IdentityPolicy::decode(DOMAIN, &item("identity policy")).unwrap();
-    Party::new(DOMAIN, offer, bundle, state, policy).unwrap()
+    let mut head = Writer::default();
+    head.array(4).unwrap();
+    head.text("Pact/SigningBundle/1").unwrap();
+    head.bytes(offer.bundle.as_bytes()).unwrap();
+    head.uint(4).unwrap();
+    let signing = item("biometric signing bundle");
+    let keys = signing.strip_prefix(head.finish().as_slice()).unwrap();
+    let biometric = Some(SigningKeys::decode_biometric(keys).unwrap());
+    Party::new(DOMAIN, offer, bundle, biometric, state, policy).unwrap()
 }
 
 /// The vectors have no bundle of the responder, only a placeholder hash.

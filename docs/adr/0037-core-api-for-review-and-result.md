@@ -92,7 +92,7 @@ No exported call returns a review or a result yet. Such a call needs the contact
 
 ## Open
 
-This table keeps the state of 16 December 2026. Later, [ADR-049](0049-protocol-freeze.md#decisions) selected the capsule backend (decision 3), the pairing (decision 5) and the capsule representations (decision 12). [ADR-048](0048-release-journal.md) added a candidate store for contacts and operations. No release crate implements these flows. The record of the first approval, the authorization fact and the review text of Protected Confirmation stay open. The table gives the target shape. It is not a decision. `inbox` and `accept_response` are new names. [§15.1](../ARCHITECTURE.md#151-high-level-api) does not list them.
+This table keeps the state of 16 December 2026. Later, [ADR-049](0049-protocol-freeze.md#decisions) selected the capsule backend (decision 3), the pairing (decision 5) and the capsule representations (decision 12). [ADR-048](0048-release-journal.md) added a candidate store for contacts and operations. No release crate implements these flows. The result has the authorization fact of [ADR-054](0054-biometric-approval-key.md) since 28 December 2026. The record of the first approval and the review text of Protected Confirmation stay open. The table gives the target shape. It is not a decision. `inbox` and `accept_response` are new names. [§15.1](../ARCHITECTURE.md#151-high-level-api) does not list them.
 
 | Flow | Target API | Blocking item |
 | --- | --- | --- |

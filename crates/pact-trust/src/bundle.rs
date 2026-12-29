@@ -15,6 +15,7 @@ const FORMAT_VERSION: u64 = 1;
 const CORE_FIELDS: u64 = 9;
 const SIGNATURE_PROFILE: u64 = 1;
 const ENCRYPTION_PROFILE: u64 = 2;
+const BIOMETRIC_USAGE: u64 = 4;
 /// `Pact-Sign-1` and `Pact-Seal-2`, the only profiles of version 1.
 pub(crate) const PROFILES: [u64; 2] = [1, 2];
 
@@ -76,6 +77,39 @@ impl SigningKeys {
     #[must_use]
     pub fn shares(&self, other: &Self) -> bool {
         self.classic == other.classic || self.quantum == other.quantum
+    }
+
+    /// The largest size of an encoded biometric bundle in bytes.
+    pub const MAX_BIOMETRIC_LEN: usize = 2688;
+
+    /// Encodes these keys as a biometric bundle, which a pairing carries next
+    /// to the core of the device.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::InternalFailure`] if the encoder fails.
+    pub fn encode_biometric(&self) -> Result<Vec<u8>, ErrorCategory> {
+        let mut w = Writer::default();
+        self.write(&mut w, BIOMETRIC_USAGE)?;
+        Ok(w.finish())
+    }
+
+    /// Decodes a biometric bundle. The bytes are not authenticated.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::MalformedInput`] if the bytes violate the registry.
+    pub fn decode_biometric(bytes: &[u8]) -> Result<Self, ErrorCategory> {
+        if bytes.len() > Self::MAX_BIOMETRIC_LEN {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        let mut r = Reader::new(bytes);
+        let keys = Self::read(&mut r, BIOMETRIC_USAGE)?;
+        r.finish()?;
+        if keys.encode_biometric()? != bytes {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        Ok(keys)
     }
 
     fn write(&self, w: &mut Writer, usage: u64) -> Result<(), ErrorCategory> {
@@ -280,8 +314,8 @@ impl DeviceKeyBundle {
     ///
     /// # Errors
     ///
-    /// [`ErrorCategory::UnsupportedCapability`] for a purpose that does not
-    /// sign, and the errors of [`Self::hash`].
+    /// [`ErrorCategory::UnsupportedCapability`] for a purpose without signing
+    /// keys in the core, and the errors of [`Self::hash`].
     pub fn signing_hash(
         &self,
         domain: Domain,
@@ -290,8 +324,37 @@ impl DeviceKeyBundle {
         let (keys, usage) = match purpose {
             KeyPurpose::DeviceManagementSigning => (&self.management, 1),
             KeyPurpose::ApprovalSigning => (&self.approval, 2),
-            KeyPurpose::RecipientEncryption => return Err(ErrorCategory::UnsupportedCapability),
+            KeyPurpose::BiometricApprovalSigning | KeyPurpose::RecipientEncryption => {
+                return Err(ErrorCategory::UnsupportedCapability);
+            }
         };
+        self.hash_of(domain, keys, usage)
+    }
+
+    /// Returns `signing_bundle_hash` of the biometric keys of this device. They
+    /// are not in the core, because they belong to one relationship.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::MalformedInput`] if one of the keys also has another
+    /// purpose on this device, and the errors of [`Self::hash`].
+    pub fn biometric_hash(
+        &self,
+        domain: Domain,
+        keys: &SigningKeys,
+    ) -> Result<KeyBundleHash, ErrorCategory> {
+        if self.contains(keys) {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        self.hash_of(domain, keys, BIOMETRIC_USAGE)
+    }
+
+    fn hash_of(
+        &self,
+        domain: Domain,
+        keys: &SigningKeys,
+        usage: u64,
+    ) -> Result<KeyBundleHash, ErrorCategory> {
         let mut w = Writer::default();
         w.array(4)?;
         w.text(domain.signing_bundle)?;
@@ -299,6 +362,14 @@ impl DeviceKeyBundle {
         w.uint(usage)?;
         keys.write(&mut w, usage)?;
         Ok(KeyBundleHash::from_bytes(digest(&w.finish())))
+    }
+
+    /// Whether one of `keys` occurs in this bundle, for any purpose.
+    #[must_use]
+    pub fn contains(&self, keys: &SigningKeys) -> bool {
+        self.management.shares(keys)
+            || self.approval.shares(keys)
+            || self.confirmation == Some(keys.classic)
     }
 
     /// Whether one public key occurs in both bundles, for any purpose.

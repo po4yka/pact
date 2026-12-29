@@ -215,3 +215,44 @@ fn negated(index: usize) -> [u8; 65] {
     }
     point
 }
+
+#[test]
+fn a_biometric_bundle_has_one_encoding_and_its_own_purpose() {
+    let biometric = keys(2, 7);
+    let bytes = biometric.encode_biometric().unwrap();
+    assert!(bytes.len() <= SigningKeys::MAX_BIOMETRIC_LEN);
+    assert_eq!(SigningKeys::decode_biometric(&bytes), Ok(biometric.clone()));
+    let mut purpose = bytes.clone();
+    let end = purpose.len() - 2;
+    assert_eq!(purpose[end], 4);
+    purpose[end] = 2;
+    let trailing = [bytes.as_slice(), &[0]].concat();
+    let long = vec![0x85; SigningKeys::MAX_BIOMETRIC_LEN + 1];
+    for case in [&purpose, &trailing, &long, &bytes[..100].to_vec()] {
+        assert_eq!(
+            SigningKeys::decode_biometric(case),
+            Err(ErrorCategory::MalformedInput)
+        );
+    }
+    let first = bundle();
+    let domain = Domain::PRODUCTION;
+    let hash = first.biometric_hash(domain, &biometric).unwrap();
+    let ordinary = changed(|b| b.approval = biometric.clone());
+    assert_eq!(
+        ordinary.biometric_hash(domain, &biometric),
+        Err(ErrorCategory::MalformedInput)
+    );
+    let confirmed = changed(|b| b.confirmation = Some(*biometric.classic()));
+    assert_eq!(
+        confirmed.biometric_hash(domain, &biometric),
+        Err(ErrorCategory::MalformedInput)
+    );
+    assert_ne!(
+        Ok(hash),
+        first.signing_hash(domain, KeyPurpose::ApprovalSigning)
+    );
+    assert_eq!(
+        first.signing_hash(domain, KeyPurpose::BiometricApprovalSigning),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+}

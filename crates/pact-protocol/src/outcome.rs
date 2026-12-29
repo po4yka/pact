@@ -17,6 +17,7 @@ use core::time::Duration;
 use crate::Decision;
 use crate::binding::{AddressedRequest, LocalTime, ResponseBinding};
 use crate::request::Intent;
+use crate::response::ApprovalKey;
 use crate::review::{FreshnessProfile, KeyDataStatus};
 
 /// The status of one fact of a result.
@@ -31,6 +32,9 @@ pub enum FactStatus {
     Failed,
     /// Rust did not check the fact, because an earlier check failed.
     NotChecked,
+    /// The peer states the fact, and Rust cannot check it. The screen MUST show
+    /// it as neutral and not as a success.
+    Stated,
 }
 
 /// How this device verified the link to the contact
@@ -93,6 +97,10 @@ pub enum Fact {
     },
     /// How current the key data of the contact is.
     KeyData(KeyDataStatus),
+    /// The key that signed an approval. The fact is present only if this
+    /// relationship stores a biometric key. It shows which key signed and not
+    /// how the other device protects the key (ADR-054).
+    Authorization(ApprovalKey),
     /// An additional proof of a trusted display was verified. The fact is
     /// present only after this verification.
     TrustedDisplay,
@@ -114,6 +122,10 @@ pub struct ResultContext {
     pub contact: ContactLink,
     /// How current the key data of the contact is.
     pub key_data: KeyDataStatus,
+    /// Whether the user expects the stored biometric key of the contact. The
+    /// user can end this expectation, and then an approval with the ordinary
+    /// key gives no fact.
+    pub expects_biometric_key: bool,
 }
 
 /// The check of a response that failed first. The order of the variants is
@@ -142,11 +154,11 @@ impl ResponseResult {
         request: &AddressedRequest,
         now: LocalTime,
         context: ResultContext,
-        outcome: Result<&ResponseBinding<'_>, Check>,
+        outcome: Result<(&ResponseBinding<'_>, Option<ApprovalKey>), Check>,
     ) -> Self {
         let signed = &request.get().request;
         let failed = outcome.err();
-        let binding = outcome.ok();
+        let (binding, key) = outcome.map_or((None, None), |(binding, key)| (Some(binding), key));
         let decision = binding.map(|accepted| accepted.decision);
         let intent = match signed.intent {
             Intent::ContactCheck => IntentKind::ContactCheck,
@@ -171,6 +183,9 @@ impl ResponseResult {
                 context.key_data == KeyDataStatus::Current,
             ),
         ];
+        if decision == Some(Decision::Approve) {
+            facts.extend(authorization(key, context.expects_biometric_key));
+        }
         if binding.is_some_and(|accepted| accepted.confirmation.is_some()) {
             facts.push(ResultFact {
                 fact: Fact::TrustedDisplay,
@@ -208,6 +223,20 @@ impl ResponseResult {
     fn position(&self, status: FactStatus) -> Option<usize> {
         self.facts.iter().position(|fact| fact.status == status)
     }
+}
+
+/// The key that signed an approval, if the relationship stores a biometric key.
+fn authorization(key: Option<ApprovalKey>, expected: bool) -> Option<ResultFact> {
+    let key = key?;
+    let status = match key {
+        ApprovalKey::Biometric => FactStatus::Stated,
+        ApprovalKey::Ordinary if expected => FactStatus::NeedsAttention,
+        ApprovalKey::Ordinary => return None,
+    };
+    Some(ResultFact {
+        fact: Fact::Authorization(key),
+        status,
+    })
 }
 
 fn status(failed: Option<Check>, check: Check) -> FactStatus {

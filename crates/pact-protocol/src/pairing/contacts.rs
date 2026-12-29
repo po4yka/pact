@@ -2,7 +2,7 @@
 
 //! The rejection rules of the registry against stored contacts.
 
-use pact_trust::{DeviceKeyBundle, TrustState};
+use pact_trust::{DeviceKeyBundle, SigningKeys, TrustState};
 use pact_types::{
     DeviceId, ErrorCategory, KeyBundleHash, MemberReference, RelationshipId, RoutingReference,
     TrustStateHash,
@@ -22,6 +22,8 @@ pub struct KnownDevice {
     pub bundle_hash: KeyBundleHash,
     /// The bundle core of the device.
     pub bundle: DeviceKeyBundle,
+    /// The biometric keys that the relationship stores, or none (ADR-054).
+    pub biometric: Option<SigningKeys>,
     /// The relationship.
     pub relationship: RelationshipId,
     /// The routes in both directions.
@@ -72,6 +74,34 @@ impl Action<'_> {
         Ok(())
     }
 
+    /// Refuses a peer of a remote pairing. The rules of [`Self::check`] apply,
+    /// and a remote pairing cannot change the biometric key of a stored
+    /// contact, because the messenger is usually behind the same passcode
+    /// (ADR-054). It also cannot replace a contact (`remote-pairing.md`).
+    ///
+    /// The caller must first refuse an action for a contact with a pairing in
+    /// person. [`KnownDevice`] does not say how a relationship was paired.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::InvalidEvidence`] for such a peer.
+    pub fn check_remote(&self, peer: &Party, known: &[KnownDevice]) -> Result<(), ErrorCategory> {
+        self.check(peer, known)?;
+        let permitted = match self {
+            Self::NewContact => true,
+            Self::AddDevice { .. } => peer.biometric().is_none(),
+            Self::ReplaceContact { .. } => false,
+            Self::ChangeRelationship { device, .. } => known.iter().any(|k| {
+                k.active && k.device == *device && k.biometric.as_ref() == peer.biometric()
+            }),
+        };
+        if permitted {
+            Ok(())
+        } else {
+            Err(ErrorCategory::InvalidEvidence)
+        }
+    }
+
     const fn subject(&self) -> Option<MemberReference> {
         match self {
             Self::NewContact => None,
@@ -112,7 +142,7 @@ impl Action<'_> {
             .any(|entry| entry.device == known.device || entry.bundle == known.bundle_hash);
         let repeats = peer.bundle().device == known.device
             || peer.offer().bundle == known.bundle_hash
-            || peer.bundle().shares_key(&known.bundle);
+            || peer.shares_key(&known.bundle, known.biometric.as_ref());
         known.routes.contains(&peer.offer().route)
             || (!changes && repeats)
             || (!same_person && (listed || peer.offer().member == known.member))

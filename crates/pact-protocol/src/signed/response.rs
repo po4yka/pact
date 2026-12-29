@@ -16,12 +16,24 @@ use crate::{Decision, confirmation::Prompt};
 
 type Result<T> = core::result::Result<T, ErrorCategory>;
 
+/// The signing bundle of an answer (ADR-054).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum ApprovalKey {
+    /// The approval keys in the device bundle.
+    Ordinary,
+    /// The biometric keys that the relationship stores. They sign only an
+    /// approval.
+    Biometric,
+}
+
 /// Local pins for a single response. They must not come from the reply.
 pub struct ReplyPins<'a> {
     /// Initiating member who owns the request device.
     pub recipient: MemberReference,
     /// Pinned signing bundle of the responder.
     pub signer: &'a PinnedSigningBundle,
+    /// Pinned biometric bundle of the responder for this relationship, or none.
+    pub biometric: Option<&'a PinnedSigningBundle>,
     /// Current responder trust head.
     pub head: TrustHead,
     /// Current responder policy version.
@@ -96,18 +108,20 @@ impl ReplyPins<'_> {
     ///
     /// # Errors
     ///
-    /// Rejects a stale request, a mismatched route, key or invalid proof.
+    /// Rejects a stale request, a mismatched route, key or invalid proof, and
+    /// the biometric key for a decline or without a pin.
     pub fn prepare(
         &self,
         request: &mut AddressedRequest,
         now: LocalTime,
         route: &Route,
-        decision: Decision,
+        (decision, key): (Decision, ApprovalKey),
         proof: Option<&[u8]>,
     ) -> Result<Vec<u8>> {
-        let binding = self.binding(request, route, decision, proof)?;
+        let signer = self.pinned(key, decision)?;
+        let binding = self.binding(signer, request, route, decision, proof)?;
         request.check_response(now, &binding, route.capsule, route)?;
-        self.encode(&binding, proof)
+        self.encode(signer, &binding, proof)
     }
 
     /// Accepts only the exact locally reconstructed signing input and both signatures.
@@ -125,6 +139,7 @@ impl ReplyPins<'_> {
         payload: &Payload<'_>,
     ) -> Result<ResponseBinding<'static>> {
         self.checks(request, now, header, route, payload)
+            .map(|(binding, _)| binding)
             .map_err(|(_, error)| error)
     }
 
@@ -136,7 +151,7 @@ impl ReplyPins<'_> {
     /// # Errors
     ///
     /// A response that is too large or that does not have two valid
-    /// signatures of the pinned bundle gives
+    /// signatures of one pinned bundle gives
     /// [`ErrorCategory::InvalidEvidence`] and no facts: nothing authenticated
     /// it (`docs/ARCHITECTURE.md` §8.1).
     pub fn verify_result(
@@ -156,7 +171,15 @@ impl ReplyPins<'_> {
         match outcome {
             Err((Check::Signatures, _)) => Err(ErrorCategory::InvalidEvidence),
             Err((check, _)) => Ok(ResponseResult::new(request, now, context, Err(check))),
-            Ok(binding) => Ok(ResponseResult::new(request, now, context, Ok(&binding))),
+            Ok((binding, key)) => {
+                let key = self.biometric.map(|_| key);
+                Ok(ResponseResult::new(
+                    request,
+                    now,
+                    context,
+                    Ok((&binding, key)),
+                ))
+            }
         }
     }
 
@@ -167,47 +190,84 @@ impl ReplyPins<'_> {
         header: CapsuleBinding,
         route: &Route,
         payload: &Payload<'_>,
-    ) -> core::result::Result<ResponseBinding<'static>, (Check, ErrorCategory)> {
+    ) -> core::result::Result<(ResponseBinding<'static>, ApprovalKey), (Check, ErrorCategory)> {
         if payload.message.len() > super::SignedRequest::MAX_LEN
             || payload.evidence.is_some_and(|proof| proof.len() > 4174)
         {
             return Err((Check::Signatures, ErrorCategory::MalformedInput));
         }
-        self.signer
-            .key
-            .verify(payload.message, payload.classic, payload.quantum)
+        let key = self
+            .signing_key(payload)
             .map_err(|error| (Check::Signatures, error))?;
         request
             .check_deadline(now)
             .map_err(|error| (Check::Deadline, error))?;
         let binding = |error| (Check::Binding, error);
         for decision in [Decision::Approve, Decision::Decline] {
-            let Ok(candidate) = self.binding(request, route, decision, payload.evidence) else {
+            let Ok(signer) = self.pinned(key, decision) else {
                 continue;
             };
-            if self.encode(&candidate, payload.evidence).map_err(binding)? == payload.message {
+            let Ok(candidate) = self.binding(signer, request, route, decision, payload.evidence)
+            else {
+                continue;
+            };
+            let expected = self.encode(signer, &candidate, payload.evidence);
+            if expected.map_err(binding)? == payload.message {
                 request
                     .check_response(now, &candidate, header, route)
                     .map_err(|error| match error {
                         ErrorCategory::StaleState => (Check::Deadline, error),
                         other => binding(other),
                     })?;
-                return Ok(candidate);
+                return Ok((candidate, key));
             }
         }
         Err(binding(ErrorCategory::InvalidEvidence))
     }
 
+    /// Finds the pinned key that made both signatures.
+    fn signing_key(&self, payload: &Payload<'_>) -> Result<ApprovalKey> {
+        let verify = |signer: &PinnedSigningBundle| {
+            signer
+                .key
+                .verify(payload.message, payload.classic, payload.quantum)
+        };
+        match verify(self.signer) {
+            Ok(()) => Ok(ApprovalKey::Ordinary),
+            Err(_) if self.biometric.is_some_and(|keys| verify(keys).is_ok()) => {
+                Ok(ApprovalKey::Biometric)
+            }
+            Err(error) => Err(error),
+        }
+    }
+
+    /// The pinned bundle of `key`. The biometric key signs no decline.
+    pub(crate) fn pinned(
+        &self,
+        key: ApprovalKey,
+        decision: Decision,
+    ) -> Result<&PinnedSigningBundle> {
+        let (signer, purpose) = match key {
+            ApprovalKey::Ordinary => (Some(self.signer), KeyPurpose::ApprovalSigning),
+            ApprovalKey::Biometric => (
+                self.biometric.filter(|_| decision == Decision::Approve),
+                KeyPurpose::BiometricApprovalSigning,
+            ),
+        };
+        signer
+            .filter(|signer| signer.purpose == purpose)
+            .ok_or(ErrorCategory::InvalidEvidence)
+    }
+
     fn binding(
         &self,
+        signer: &PinnedSigningBundle,
         request: &AddressedRequest,
         route: &Route,
         decision: Decision,
         proof: Option<&[u8]>,
     ) -> Result<ResponseBinding<'static>> {
-        if self.signer.device != route.sender.device
-            || self.signer.purpose != KeyPurpose::ApprovalSigning
-        {
+        if signer.device != route.sender.device {
             return Err(ErrorCategory::InvalidEvidence);
         }
         let original = &request.get().request;
@@ -225,17 +285,25 @@ impl ReplyPins<'_> {
         })
     }
 
-    fn encode(&self, reply: &ResponseBinding<'_>, proof: Option<&[u8]>) -> Result<Vec<u8>> {
+    fn encode(
+        &self,
+        signer: &PinnedSigningBundle,
+        reply: &ResponseBinding<'_>,
+        proof: Option<&[u8]>,
+    ) -> Result<Vec<u8>> {
         let hash = proof.map(digest);
         let body = body(reply, self.policy, hash.as_ref())?;
         let mut w = Writer::default();
         w.array(super::FIELDS)?;
-        w.text(self.signer.label)?;
+        w.text(signer.label)?;
         w.uint(super::PROTOCOL_VERSION)?;
         w.uint(reply.signature_profile)?;
         w.uint(2)?;
-        w.uint(super::KEY_USAGE_APPROVAL)?;
-        w.bytes(self.signer.hash.as_bytes())?;
+        w.uint(match signer.purpose {
+            KeyPurpose::BiometricApprovalSigning => super::KEY_USAGE_BIOMETRIC,
+            _ => super::KEY_USAGE_APPROVAL,
+        })?;
+        w.bytes(signer.hash.as_bytes())?;
         w.bytes(reply.responder.device.as_bytes())?;
         w.bytes(self.recipient.as_bytes())?;
         w.bytes(reply.relationship.as_bytes())?;

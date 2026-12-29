@@ -149,6 +149,7 @@ impl Pair {
         ReplyPins {
             recipient: receiver.member,
             signer: &sender.signer,
+            biometric: None,
             head: sender.head,
             policy: PolicyVersion::new(1),
             confirmation: sender.confirmation.as_ref(),

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{
-    Card, Live, Pin, Reader, Rejected, Result, Window, Writer, Zeroizing, clock, flag, status, tag,
+    Card, Layout, Live, Pin, Reader, Rejected, Result, Window, Writer, Zeroizing, clock, flag,
+    status, tag,
 };
 
 use crate::{TrialRemoteVerification, meeting::Met};
@@ -25,10 +26,10 @@ impl TrialRemoteVerification {
 
 impl Pin {
     /// A contact of an earlier pairing has no values of a pairing in person.
-    pub(super) fn read(r: &mut Reader<'_>, version: u64, outdated: bool) -> Result<Self> {
+    pub(super) fn read(r: &mut Reader<'_>, layout: Layout) -> Result<Self> {
         let mut remote = None;
         let mut previous = None;
-        if version >= 4 {
+        if layout.version >= 4 {
             r.array(2)?;
             match r.array_in(0..=2)? {
                 0 => (),
@@ -37,7 +38,7 @@ impl Pin {
                 _ => return Err(Rejected),
             }
         }
-        let met = if outdated { None } else { Met::read(r)? };
+        let met = Self::read_met(r, layout)?;
         if met.is_some() && remote.is_some() {
             return Err(Rejected);
         }
@@ -74,6 +75,14 @@ impl Pin {
             rotation,
             live,
         })
+    }
+
+    fn read_met(r: &mut Reader<'_>, layout: Layout) -> Result<Option<Met>> {
+        if layout.in_person {
+            Met::read(r)
+        } else {
+            Ok(None)
+        }
     }
 
     fn read_live(r: &mut Reader<'_>, revoked: bool) -> Result<Option<Live>> {

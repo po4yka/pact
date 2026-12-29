@@ -300,7 +300,7 @@ A decision can need two system prompts in a row, for example one for each key of
 
 ### 5.3. Result
 
-Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. When no check failed or needs attention, repeat the confirmed meaning for the same decision above the list. State the intent. For a verified fact, use the verified tone behind the symbol and the normal text color for the label. Keep the full status treatment for a warning or failure. Keep all facts in their original order.
+Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. When no check failed or needs attention, repeat the confirmed meaning for the same decision above the list. State the intent. For a verified fact, use the verified tone behind the symbol and the normal text color for the label. Keep the full status treatment for a warning or failure. Keep all facts in their original order. A fact with the status `Stated` has the `neutral` role: it is not verified, and it needs no action.
 
 Before the fact list, show the contact and the terms of the request that the answer is for. An old answer must not look like the answer to a different request.
 

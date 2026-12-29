@@ -25,7 +25,7 @@ use pact_types::{
 
 use crate::binding::{AddressedRequest, LocalTime, Route};
 use crate::confirmation::Prompt;
-use crate::response::{Payload, ReplyPins, evidence};
+use crate::response::{ApprovalKey, Payload, ReplyPins, evidence};
 use crate::{Decision, PreparedApproval};
 
 /// The key of one half of the hybrid signature
@@ -105,7 +105,8 @@ pub trait ResponseSigner {
     fn sign_confirmation(&mut self) -> Result<Vec<u8>, ErrorCategory>;
 
     /// Signs the exact `ToBeSigned` bytes of the response with one key of
-    /// the approval bundle. The token binds the callback to the operation:
+    /// `bundle`. An error of the biometric key MUST NOT lead to a signature of
+    /// the ordinary key: the user selects that key in a separate action. The token binds the callback to the operation:
     /// its `immutable_payload_hash` is the hash of `message`.
     ///
     /// # Errors
@@ -113,6 +114,7 @@ pub trait ResponseSigner {
     /// Returns an error when the user cancels or the key operation fails.
     fn sign(
         &mut self,
+        bundle: ApprovalKey,
         key: SignatureKey,
         token: &OperationToken,
         message: &[u8],
@@ -139,8 +141,9 @@ impl PreparedApproval {
     /// Makes the signed response to the decision of the user.
     ///
     /// `pins` are the pins of this device as the responder: its own pinned
-    /// approval bundle, and its Protected Confirmation key when the policy
-    /// has one. `route` is the response route of the request.
+    /// approval bundle, its biometric bundle for this relationship, and its
+    /// Protected Confirmation key when the policy has one. The user selects the
+    /// decision and the key. `route` is the response route of the request.
     ///
     /// # Errors
     ///
@@ -155,35 +158,39 @@ impl PreparedApproval {
     /// [`ErrorCategory::MalformedInput`] for a decision that the request does
     /// not permit. Returns the error of a native callback, and
     /// [`ErrorCategory::InvalidEvidence`] when a signature or the evidence
-    /// does not verify. On each error, Rust drops each signature that it
+    /// does not verify, or when `pins` do not permit the key for the decision. On each error, Rust drops each signature that it
     /// already has.
     pub fn sign_response(
         &self,
         request: &mut AddressedRequest,
         pins: &ReplyPins<'_>,
         route: &Route,
-        selection: (OperationId, Decision),
+        selection: (OperationId, Decision, ApprovalKey),
         signer: &mut dyn ResponseSigner,
     ) -> Result<SignedResponse, ErrorCategory> {
-        let decision = self.select(selection.0, selection.1)?;
+        let (operation, decision, key) = selection;
+        let decision = self.select(operation, decision)?;
         let token = self.token();
         if token.immutable_payload_hash != PayloadHash::from_bytes(*request.hash().as_bytes()) {
             return Err(ErrorCategory::StaleState);
         }
-        let enrolled = pins.confirmation.is_some();
-        if request.policy().confirmation_required && !enrolled {
-            return Err(ErrorCategory::UnsupportedCapability);
-        }
-        let (evidence, now) = self.confirmation(request, enrolled, decision, signer)?;
+        let (evidence, now) = self.confirmation(request, pins, (decision, key), signer)?;
         let total = self.review().authorization_prompts.get();
-        let message = pins.prepare(request, now, route, decision, evidence.as_deref())?;
+        let message = pins.prepare(request, now, route, (decision, key), evidence.as_deref())?;
         let signing = OperationToken {
             immutable_payload_hash: PayloadHash::from_bytes(digest(&message)),
             ..*token
         };
-        let classic = signer.sign(SignatureKey::Classic, &signing, &message, step(1, total))?;
+        let classic = signer.sign(
+            key,
+            SignatureKey::Classic,
+            &signing,
+            &message,
+            step(1, total),
+        )?;
         self.recheck(signer, request)?;
         let quantum = signer.sign(
+            key,
             SignatureKey::Quantum,
             &signing,
             &message,
@@ -212,12 +219,17 @@ impl PreparedApproval {
     fn confirmation(
         &self,
         request: &mut AddressedRequest,
-        required: bool,
-        decision: Decision,
+        pins: &ReplyPins<'_>,
+        (decision, key): (Decision, ApprovalKey),
         signer: &mut dyn ResponseSigner,
     ) -> Result<(Option<Vec<u8>>, LocalTime), ErrorCategory> {
+        let enrolled = pins.confirmation.is_some();
+        if request.policy().confirmation_required && !enrolled {
+            return Err(ErrorCategory::UnsupportedCapability);
+        }
+        pins.pinned(key, decision)?;
         let now = self.recheck(signer, request)?;
-        if !required {
+        if !enrolled {
             return Ok((None, now));
         }
         let prompt = Prompt::contact_check(request, decision)?;

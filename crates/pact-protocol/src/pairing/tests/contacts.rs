@@ -10,6 +10,7 @@ fn known(party: &Party) -> KnownDevice {
         device: party.bundle().device,
         bundle_hash: party.offer().bundle,
         bundle: party.bundle().clone(),
+        biometric: party.biometric().cloned(),
         relationship: relationship(),
         routes: [
             RoutingReference::from_bytes([0xf0; 32]),
@@ -24,7 +25,7 @@ fn with(seed: u8, change: impl FnOnce(&mut Offer), devices: Vec<DeviceEntry>) ->
     let bundle = bundle(seed);
     let mut offer = offer(seed, &bundle);
     change(&mut offer);
-    Party::new(DOMAIN, offer, bundle, state(devices), POLICY).unwrap()
+    Party::new(DOMAIN, offer, bundle, None, state(devices), POLICY).unwrap()
 }
 
 #[test]
@@ -53,6 +54,7 @@ fn a_new_contact_must_be_unknown() {
         DOMAIN,
         offer(CAROL, &shared),
         shared.clone(),
+        None,
         state(vec![entry(&shared)]),
         POLICY,
     )
@@ -159,4 +161,68 @@ fn a_stored_relationship_is_refused() {
     );
     let fresh = RelationshipId::from_bytes([0x67; 32]);
     assert_eq!(refuse_known_relationship(fresh, &stored), Ok(()));
+}
+
+/// A seed for biometric keys that no device of these tests has.
+const FINGER: u8 = 0xc0;
+
+#[test]
+fn a_biometric_key_of_a_stored_contact_is_refused() {
+    let boris = with_biometric(&device(BORIS).party, FINGER);
+    let stored = [known(&boris)];
+    let carol = device(CAROL).party;
+    let check = |peer: &Party| Action::NewContact.check(peer, &stored);
+    assert_eq!(check(&with_biometric(&carol, FINGER + 1)), Ok(()));
+    for seed in [FINGER, BORIS, BORIS + 1] {
+        assert_eq!(check(&with_biometric(&carol, seed)), Err(INVALID));
+    }
+    let mut reused = bundle(CAROL);
+    reused.approval = Keys(FINGER).public();
+    reused.device = reused.derived_device(DOMAIN).unwrap().unwrap();
+    let own = vec![entry(&reused)];
+    let offer = offer(CAROL, &reused);
+    let peer = Party::new(DOMAIN, offer, reused, None, state(own), POLICY).unwrap();
+    assert_eq!(check(&peer), Err(INVALID));
+}
+
+#[test]
+fn only_a_meeting_changes_the_biometric_key_of_a_contact() {
+    let plain = device(BORIS).party;
+    let first = with_biometric(&plain, FINGER);
+    let second = with_biometric(&plain, FINGER + 1);
+    let change = Action::ChangeRelationship {
+        member: plain.offer().member,
+        device: plain.bundle().device,
+    };
+    for stored in [&plain, &first, &second] {
+        let known = [known(stored)];
+        for peer in [&plain, &first, &second] {
+            assert_eq!(change.check(peer, &known), Ok(()));
+            let expected = if peer == stored { Ok(()) } else { Err(INVALID) };
+            assert_eq!(change.check_remote(peer, &known), expected);
+        }
+    }
+}
+
+#[test]
+fn a_remote_pairing_adds_a_biometric_key_only_with_a_new_contact() {
+    let member = device(BORIS).party.offer().member;
+    let both = vec![entry(&bundle(BORIS)), entry(&bundle(CAROL))];
+    let first = with(BORIS, |_| {}, both.clone());
+    let second = with(CAROL, |o| o.member = member, both);
+    let stored = [known(&first)];
+    let state = first.state().clone();
+    let add = Action::AddDevice {
+        member,
+        state: &state,
+    };
+    let keyed = with_biometric(&second, FINGER);
+    assert_eq!(add.check(&keyed, &stored), Ok(()));
+    assert_eq!(add.check_remote(&second, &stored), Ok(()));
+    assert_eq!(add.check_remote(&keyed, &stored), Err(INVALID));
+    let carol = with_biometric(&device(CAROL).party, FINGER);
+    assert_eq!(Action::NewContact.check_remote(&carol, &stored), Ok(()));
+    let replace = Action::ReplaceContact { member };
+    assert_eq!(replace.check(&carol, &stored), Ok(()));
+    assert_eq!(replace.check_remote(&carol, &stored), Err(INVALID));
 }

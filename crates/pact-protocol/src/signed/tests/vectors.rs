@@ -13,9 +13,9 @@ use pact_crypto::vault::digest;
 use pact_types::{ErrorCategory, KeyPurpose, MemberReference, PolicyVersion};
 
 use super::bindings::{now, policy, routes};
-use super::{BUNDLE, SENDER, bundle, hex, keys, object, signatures};
+use super::{BUNDLE, SENDER, biometric_bundle, bundle, hex, keys, object, signatures};
 use crate::binding::ApprovalPolicy;
-use crate::response::ReplyPins;
+use crate::response::{ApprovalKey, ReplyPins};
 use crate::{Decision, SignedRequest, VerifiedRequest};
 
 const REQUESTS: &str = include_str!("../../../../../protocol/vectors/signed-request.txt");
@@ -97,19 +97,25 @@ fn the_response_encoder_reproduces_the_vectors() {
         KeyPurpose::ApprovalSigning,
         [7; 64],
     );
+    let biometric = biometric_bundle(*reply.sender.device.as_bytes());
     let pins = ReplyPins {
         recipient: MemberReference::from_bytes([3; 32]),
         signer: &signer,
+        biometric: Some(&biometric),
         head: request.get().sender_trust_head,
         policy: PolicyVersion::new(1),
         confirmation: None,
     };
-    let decisions = [Decision::Approve, Decision::Decline];
+    let answers = [
+        (Decision::Approve, ApprovalKey::Ordinary),
+        (Decision::Decline, ApprovalKey::Ordinary),
+        (Decision::Approve, ApprovalKey::Biometric),
+    ];
     let rows = rows(RESPONSES);
-    assert_eq!(rows.len(), decisions.len());
-    for ([name, _, bytes], decision) in rows.into_iter().zip(decisions) {
+    assert_eq!(rows.len(), answers.len());
+    for ([name, _, bytes], answer) in rows.into_iter().zip(answers) {
         let message = pins
-            .prepare(&mut request, now(), &reply, decision, None)
+            .prepare(&mut request, now(), &reply, answer, None)
             .unwrap();
         assert_eq!(message, hex(bytes), "{name}");
     }
@@ -150,23 +156,38 @@ fn public_keys(
     )
 }
 
-/// The device ID, and the hashes of the device bundle and of its two signing
+/// The device ID, and the hashes of the device bundle and of its signing
 /// bundles.
 struct Bundles {
-    items: [Vec<u8>; 3],
+    items: [Vec<u8>; 4],
     id: [u8; 32],
     device: [u8; 64],
     management: [u8; 64],
     approval: [u8; 64],
+    biometric: [u8; 64],
+}
+
+fn signing_bundle(device: &[u8; 64], keys: &(Vec<u8>, Vec<u8>), usage: u64) -> Vec<u8> {
+    let mut w = Writer::default();
+    w.array(4).unwrap();
+    w.text("Pact/SigningBundle/1").unwrap();
+    w.bytes(device).unwrap();
+    w.uint(usage).unwrap();
+    composite(&mut w, &keys.0, &keys.1, usage).unwrap();
+    w.finish()
 }
 
 fn bundles() -> Bundles {
     let (classic, quantum) = keys();
     let first = public_keys(&classic, &quantum);
-    let second = public_keys(
-        &p256::ecdsa::SigningKey::from_slice(&[0x03; 32]).unwrap(),
-        &SigningKey::<MlDsa87>::from_seed(&[0x04; 32].into()),
-    );
+    let from_seeds = |classic: u8, quantum: u8| {
+        public_keys(
+            &p256::ecdsa::SigningKey::from_slice(&[classic; 32]).unwrap(),
+            &SigningKey::<MlDsa87>::from_seed(&[quantum; 32].into()),
+        )
+    };
+    let second = from_seeds(3, 4);
+    let third = from_seeds(7, 8);
     let key_fields = |w: &mut Writer| -> Written {
         composite(w, &first.0, &first.1, 1)?;
         composite(w, &second.0, &second.1, 2)?;
@@ -191,23 +212,16 @@ fn bundles() -> Bundles {
         w.uint(1)
     });
     let device = digest(&core);
-    let signing = |keys: &(Vec<u8>, Vec<u8>), usage| {
-        let mut w = Writer::default();
-        w.array(4).unwrap();
-        w.text("Pact/SigningBundle/1").unwrap();
-        w.bytes(&device).unwrap();
-        w.uint(usage).unwrap();
-        composite(&mut w, &keys.0, &keys.1, usage).unwrap();
-        w.finish()
-    };
-    let management = signing(&first, 1);
-    let approval = signing(&second, 2);
+    let management = signing_bundle(&device, &first, 1);
+    let approval = signing_bundle(&device, &second, 2);
+    let biometric = signing_bundle(&device, &third, 4);
     Bundles {
         id,
         device,
         management: digest(&management),
         approval: digest(&approval),
-        items: [core, management, approval],
+        biometric: digest(&biometric),
+        items: [core, management, approval, biometric],
     }
 }
 
@@ -480,9 +494,9 @@ fn relationship_policy() -> Vec<u8> {
     })
 }
 
-fn offer(fields: [u8; 3], bundle: &[u8; 64], name: &str) -> Vec<u8> {
+fn offer(fields: [u8; 3], bundle: &[u8; 64], name: &str, biometric: Option<&[u8; 64]>) -> Vec<u8> {
     let mut w = Writer::default();
-    w.array(7).unwrap();
+    w.array(8).unwrap();
     w.text("Pact/PairingOffer/1").unwrap();
     w.bytes(&[0x21; 32]).unwrap();
     for field in fields {
@@ -490,12 +504,17 @@ fn offer(fields: [u8; 3], bundle: &[u8; 64], name: &str) -> Vec<u8> {
     }
     w.bytes(bundle).unwrap();
     w.text(name).unwrap();
+    match biometric {
+        Some(hash) => w.bytes(hash),
+        None => w.null(),
+    }
+    .unwrap();
     w.finish()
 }
 
 fn transcript(bundles: &Bundles) -> Result<Vec<u8>, ErrorCategory> {
     let mut w = Writer::default();
-    w.array(15)?;
+    w.array(17)?;
     w.text("Pact/Pairing/1")?;
     for field in [0x21, 0x23, 0x24] {
         w.bytes(&[field; 32])?;
@@ -512,6 +531,8 @@ fn transcript(bundles: &Bundles) -> Result<Vec<u8>, ErrorCategory> {
     w.array(2)?;
     uints(&mut w, [1, 2])?;
     w.bytes(&digest(&relationship_policy()))?;
+    w.bytes(&bundles.biometric)?;
+    w.null()?;
     Ok(w.finish())
 }
 
@@ -524,6 +545,15 @@ fn self_revocation_items(bundles: &Bundles) -> [Vec<u8>; 3] {
     let head = (1, digest(&state));
     let vote = endorsement(bundles.id, &bundles.management, head, &revocation);
     [state, revocation, vote]
+}
+
+fn possession(transcript: &[u8; 64], device: &[u8; 64]) -> Result<Writer, ErrorCategory> {
+    let mut w = Writer::default();
+    w.array(3)?;
+    w.bytes(&[0x21; 32])?;
+    w.bytes(transcript)?;
+    w.bytes(device)?;
+    Ok(w)
 }
 
 fn pairing_items(bundles: &Bundles) -> Result<Vec<Vec<u8>>, ErrorCategory> {
@@ -547,17 +577,14 @@ fn pairing_items(bundles: &Bundles) -> Result<Vec<Vec<u8>>, ErrorCategory> {
             w.null()
         })
     };
+    let biometric = Some(&bundles.biometric);
     let mut confirmation = Writer::default();
     confirmation.array(4)?;
     confirmation.bytes(&transcript)?;
     confirmation.bytes(&relationship_policy())?;
     confirmation.uint(1)?;
     confirmation.bytes(&[0x2a; 32])?;
-    let mut possession = Writer::default();
-    possession.array(3)?;
-    possession.bytes(&[0x21; 32])?;
-    possession.bytes(&hash)?;
-    possession.bytes(&bundles.device)?;
+    let possession = possession(&hash, &bundles.device)?;
     let mut acknowledgment = Writer::default();
     acknowledgment.array(6)?;
     acknowledgment.bytes(&[0x21; 32])?;
@@ -567,8 +594,13 @@ fn pairing_items(bundles: &Bundles) -> Result<Vec<Vec<u8>>, ErrorCategory> {
     acknowledgment.uint(1)?;
     acknowledgment.bytes(&[0x2b; 32])?;
     Ok(vec![
-        offer([0x23, 0x26, 0x28], &bundles.device, "Anna's iPhone"),
-        offer([0x24, 0x27, 0x29], &[0x25; 64], "Boris Pixel"),
+        offer(
+            [0x23, 0x26, 0x28],
+            &bundles.device,
+            "Anna's iPhone",
+            biometric,
+        ),
+        offer([0x24, 0x27, 0x29], &[0x25; 64], "Boris Pixel", None),
         transcript,
         message([13, 1], &bundles.management, confirmation),
         message([14, 3], &bundles.approval, possession),

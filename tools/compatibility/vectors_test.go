@@ -277,15 +277,19 @@ func seq(from, to int) []int {
 
 func responseVectors() []vector {
 	request := array(requestParts(numbered(requestFields(1, cborMap())))...)
-	reply := func(decision uint64) []byte {
+	reply := func(decision, usage uint64, signer byte) []byte {
 		body := numbered([][]byte{
 			cborUint(1), id(0x11), id(0x22), bstr(digest512(request)), id(0x33), cborUint(7),
 			id(0x08), cborUint(5), id(0x66), cborUint(decision), hash(0x77), cborUint(1), null,
 		})
-		return signedObject(2, 2, hash(0x07), id(0x08), id(0x03), id(0x66),
+		return signedObject(2, usage, hash(signer), id(0x08), id(0x03), id(0x66),
 			array(cborUint(4), hash(0xaa)), messagePayload(body))
 	}
-	return []vector{{"approve", "ok", reply(1)}, {"decline", "ok", reply(2)}}
+	return []vector{
+		{"approve", "ok", reply(1, 2, 0x07)},
+		{"decline", "ok", reply(2, 2, 0x07)},
+		{"approve with the biometric key", "ok", reply(1, 4, 0x09)},
+	}
 }
 
 func bundleKeys(t *testing.T, confirmation []byte) [][]byte {
@@ -324,6 +328,8 @@ func itemVectors(t *testing.T) []vector {
 	bundleHash := bstr(digest512(bundle))
 	managementHash := array(tstr("Pact/SigningBundle/1"), bundleHash, cborUint(1), management)
 	approvalHash := array(tstr("Pact/SigningBundle/1"), bundleHash, cborUint(2), approval)
+	biometric := array(tstr("Pact/SigningBundle/1"), bundleHash, cborUint(4), compositeBundle(t, newDeviceSigner(t, 7, 8), 4))
+	biometricHash := bstr(digest512(biometric))
 	info := capsuleInfoInput(2, digest512(bundle), 1)
 
 	identityPolicy := array(tstr("Pact/TrustPolicy/1"), array(cborUint(1), cborUint(1)))
@@ -346,12 +352,12 @@ func itemVectors(t *testing.T) []vector {
 	}
 	selfRevocation := array(tstr("Pact/SelfRevocation/1"), array(bundleHash))
 
-	offer := func(nonce, member, route byte, bundle []byte, name string) []byte {
-		return array(tstr("Pact/PairingOffer/1"), id(0x21), id(nonce), id(member), id(route), bundle, tstr(name))
+	offer := func(nonce, member, route byte, bundle []byte, name string, biometric []byte) []byte {
+		return array(tstr("Pact/PairingOffer/1"), id(0x21), id(nonce), id(member), id(route), bundle, tstr(name), biometric)
 	}
 	transcript := array(tstr("Pact/Pairing/1"), id(0x21), id(0x23), id(0x24), bundleHash, hash(0x25),
 		id(0x26), id(0x27), tstr("Anna's iPhone"), tstr("Boris Pixel"), id(0x66), id(0x28), id(0x29),
-		array(cborUint(1), cborUint(2)), bstr(digest512(contactPolicy)))
+		array(cborUint(1), cborUint(2)), bstr(digest512(contactPolicy)), biometricHash, null)
 	transcriptHash := bstr(digest512(transcript))
 	initialState := array(tstr("Pact/TrustState/1"), array(
 		cborUint(1), bstr(digest512(identityPolicy)), id(0),
@@ -364,6 +370,7 @@ func itemVectors(t *testing.T) []vector {
 		{"device key bundle", "", bundle},
 		{"management signing bundle", "", managementHash},
 		{"approval signing bundle", "", approvalHash},
+		{"biometric signing bundle", "", biometric},
 		{"capsule info", "", info},
 		{"identity policy", "", identityPolicy},
 		{"relationship policy", "", contactPolicy},
@@ -375,8 +382,8 @@ func itemVectors(t *testing.T) []vector {
 		{"initial trust state", "", initialState},
 		{"self-revocation", "", selfRevocation},
 		{"self-revocation endorsement", "", endorse(initial, selfRevocation)},
-		{"initiator pairing offer", "", offer(0x23, 0x26, 0x28, bundleHash, "Anna's iPhone")},
-		{"responder pairing offer", "", offer(0x24, 0x27, 0x29, hash(0x25), "Boris Pixel")},
+		{"initiator pairing offer", "", offer(0x23, 0x26, 0x28, bundleHash, "Anna's iPhone", biometricHash)},
+		{"responder pairing offer", "", offer(0x24, 0x27, 0x29, hash(0x25), "Boris Pixel", null)},
 		{"pairing transcript", "", transcript},
 		{"initiator pairing confirmation", "", pairing(13, 1, bstr(digest512(managementHash)),
 			array(bstr(transcript), bstr(contactPolicy), cborUint(1), id(0x2a)))},

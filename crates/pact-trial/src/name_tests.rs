@@ -37,28 +37,34 @@ fn card() -> Vec<u8> {
 /// commitment is correct, as an attacker between the phones makes it.
 fn forged(packet: &[u8], name: &str) -> Vec<u8> {
     let mut r = Reader::new(packet);
-    r.array(6).unwrap();
+    r.array(7).unwrap();
     r.require(1).unwrap();
     let mut commitment = Commitment::decode(r.bytes(256).unwrap()).unwrap();
-    let mut items: Vec<Vec<u8>> = (0..4).map(|_| r.bytes(8192).unwrap().to_vec()).collect();
+    let mut offer = r.bytes(8192).unwrap().to_vec();
+    let bundle = r.bytes(8192).unwrap().to_vec();
+    r.null().unwrap();
+    let state = r.bytes(8192).unwrap().to_vec();
+    let policy = r.bytes(8192).unwrap().to_vec();
     let encoded = |text: &str| {
         let mut w = Writer::default();
         w.text(text).unwrap();
         w.finish()
     };
     let (old, new) = (encoded("Phone A"), encoded(name));
-    let start = items[0].windows(old.len()).position(|part| part == old);
+    let start = offer.windows(old.len()).position(|part| part == old);
     let start = start.unwrap();
     let end = start.checked_add(old.len()).unwrap();
-    items[0].splice(start..end, new);
-    commitment.offer_hash = digest(&items[0]);
+    offer.splice(start..end, new);
+    commitment.offer_hash = digest(&offer);
     let mut w = Writer::default();
-    w.array(6).unwrap();
+    w.array(7).unwrap();
     w.uint(1).unwrap();
     w.bytes(&commitment.encode().unwrap()).unwrap();
-    for item in items {
-        w.bytes(&item).unwrap();
-    }
+    w.bytes(&offer).unwrap();
+    w.bytes(&bundle).unwrap();
+    w.null().unwrap();
+    w.bytes(&state).unwrap();
+    w.bytes(&policy).unwrap();
     w.finish()
 }
 
