@@ -17,7 +17,7 @@ kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 kotlinx-collections-immutable = "0.5.2"
 jna = "5.19.1"
-zxing = "3.5.4"
+zxing = "3.6.0"
 mlkit-barcode-scanning = "17.3.0"
 
 compose-bom = "2026.12.00"
