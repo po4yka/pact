@@ -235,9 +235,9 @@ The user selected SwiftLint. It adds rules that `swift format` and the compiler 
 
 The application target enables Enhanced Security with enforced memory tagging ([ARCHITECTURE.md §13.5](ARCHITECTURE.md#135-process-protection)). Soft mode MUST NOT stay in the release configuration by accident, so a check refuses it.
 
-- `tools/check_enhanced_security.py` reads `apps/ios/Pact/Pact.entitlements`. Each key of the table in ARCHITECTURE.md §13.5 MUST have its exact value. Each other key that starts with `com.apple.security.hardened-process` is refused with each value. Keys of other areas are permitted.
+- `tools/check_enhanced_security.py` reads `apps/ios/Pact/Pact.entitlements` and `apps/ios/PactShare/PactShare.entitlements`. Each key of the table in ARCHITECTURE.md §13.5 MUST have its exact value. Each other key that starts with `com.apple.security.hardened-process` is refused with each value. Keys of other areas are permitted.
 - The script refuses a conditional value of a checked build setting in `project.pbxproj`. The project has no `.xcconfig` file.
-- The script reads the build settings of the target `Pact` from `xcodebuild` for Debug, Release, and the SDKs `iphoneos` and `iphonesimulator`. The required values are in the script.
+- The script reads the build settings of the targets `Pact` and `PactShare` from `xcodebuild` for Debug, Release, and the SDKs `iphoneos` and `iphonesimulator`. The required values are in the script.
 - `apps/ios/check-enhanced-security.sh` runs the script, then builds the configuration Release for a generic iOS device without signing. The build checks the link and rejects trial symbols in the executable. CI runs this check with the [normal Release framework](../apps/ios/README.md#scripts) and repeats it with the trial XCFramework in the lint job. The executable MUST have only the `arm64` slice, because the XCFramework has no `arm64e` slice. A signed device build needs a provisioning profile, so the check does not read the signed entitlements of a device build.
 - The unit tests of the script are in `tools/test_check_enhanced_security.py`. The `repo` job runs them on Linux without Xcode.
 - The check does not show that a device enforces memory tagging. The device tests of [ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests) do that.

@@ -3,6 +3,7 @@
 import Foundation
 public import Observation
 public import PactCoreFFI
+import PactHandover
 
 /// The inbox presents one selected contact and its current operation.
 ///
@@ -143,9 +144,8 @@ public final class InboxModel {
     /// the answer; else it is a request of the contact.
     public func paste(_ text: String?) async {
         message = nil
-        guard let text, let capsule = CapsuleText.decode(text) else {
-            message = .nothingUsable
-            return
+        guard let capsule = text.flatMap(CapsuleText.decode) else {
+            return message = .nothingUsable
         }
         await verify(capsule)
     }

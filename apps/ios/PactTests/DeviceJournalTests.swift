@@ -80,6 +80,36 @@
             #expect(try item.read()?.count == 61)
         }
 
+        /// The share extension can write to the Keychain through the App Group (ADR-056).
+        @Test func anItemOfTheAppGroupIsNotTheIdentity() throws {
+            guard unsafe LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
+            else { return }
+            let account = UUID().uuidString
+            let query: [CFString: Any] = [
+                kSecClass: kSecClassGenericPassword,
+                kSecAttrService: "dev.po4yka.pact.trial.identity",
+                kSecAttrAccount: account,
+                kSecAttrSynchronizable: false,
+                kSecUseDataProtectionKeychain: true,
+            ]
+            defer { SecItemDelete(query as CFDictionary) }
+            var foreign = query
+            foreign[kSecAttrAccessGroup] = "group.dev.po4yka.pact"
+            var added = foreign
+            added[kSecAttrAccessible] = kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly
+            added[kSecValueData] = Data([9])
+            try #require(SecItemAdd(added as CFDictionary, nil) == errSecSuccess)
+            let item = DeviceItem(account: account)
+            #expect(throws: TrialFailure.unavailable) { try item.read() }
+
+            try item.add(Data([1]))
+            try? item.replace(Data([2]))
+            foreign[kSecReturnData] = true
+            var value: CFTypeRef?
+            #expect(unsafe SecItemCopyMatching(foreign as CFDictionary, &value) == errSecSuccess)
+            #expect(value as? Data == Data([9]))
+        }
+
         @Test func theJournalRejectsStaleWritesAndCorruptRecords() throws {
             let account = UUID().uuidString
             let key = SymmetricKey(size: .bits256)

@@ -34,7 +34,7 @@ A decoder accepts a text with exactly one word that starts with `pact1:`. White 
 ## Not included
 
 - **URL scheme.** The trial registers none. [ARCHITECTURE.md §8.3](../ARCHITECTURE.md#83-capsule-representations) does not recommend a capsule in a URL.
-- **Share extension on iOS.** iPhone users copy the message and paste it. An extension is a second process, and it needs an App Group in the developer account to give the text to Pact. The owner must decide on both.
+- **Share extension on iOS.** The owner accepted it on 28 December 2026. [ADR-056](0056-ios-share-extension.md) has the decision and its threat analysis.
 
 ## Checks
 

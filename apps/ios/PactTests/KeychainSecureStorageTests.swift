@@ -182,6 +182,32 @@ nonisolated struct KeychainSecureStorageTests {
         }
     }
 
+    /// The share extension can write to the Keychain through the App Group (ADR-056). The two
+    /// items differ only in the access group.
+    @Test(.enabled(if: deviceOwnerAuthenticationIsAvailable()))
+    func anItemOfTheAppGroupIsRejected() throws {
+        let test = TestStorage()
+        defer { test.removeAll() }
+        var attributes: [CFString: Any] = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: test.service,
+            kSecAttrAccount: "vault-dek",
+            kSecAttrSynchronizable: false,
+            kSecUseDataProtectionKeychain: true,
+            kSecAttrAccessControl: try KeychainSecureStorage.accessControl(for: .unlockedDevice),
+            kSecAttrGeneric: KeychainSecureStorage.marker(of: .unlockedDevice),
+            kSecValueData: secret,
+        ]
+        try #require(SecItemAdd(attributes as CFDictionary, nil) == errSecSuccess)
+        #expect(try test.storage.open(.vaultDekA, policy: .unlockedDevice) == secret)
+        test.removeAll()
+        attributes[kSecAttrAccessGroup] = "group.dev.po4yka.pact"
+        try #require(SecItemAdd(attributes as CFDictionary, nil) == errSecSuccess)
+        #expect(throws: PactCoreError.storageFailure) {
+            try test.storage.open(.vaultDekA, policy: .unlockedDevice)
+        }
+    }
+
     @Test(.enabled(if: promptTestsAreEnabled && deviceOwnerAuthenticationIsAvailable()))
     func openReturnsTheSecretAfterThePrompt() throws {
         let test = TestStorage()

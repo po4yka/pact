@@ -7,6 +7,7 @@
 #endif
 public import Observation
 public import PactCoreFFI
+import PactHandover
 
 /// A durable service. Both the saved inbox and the pairing use this session.
 public protocol JournalSession: PairingSession, PaymentSession {
@@ -68,6 +69,9 @@ public final class SavedInbox {
                 if pending == nil { fileWaiting = false }
             }
         }
+        /// The file of the share extension, and its bytes while they are in `pending`.
+        @ObservationIgnored var sharedFile: URL?
+        @ObservationIgnored var sharedBytes: Data?
         /// The result of the route lookup for the waiting capsule.
         var senderMatch: SenderMatch?
         var invalidFile = false
@@ -215,7 +219,7 @@ public final class SavedInbox {
             archiveKeyPending = false
             trust = .empty
             invitation = nil
-            pending = nil
+            pending = sharedBytes == nil ? nil : pending
             invalidFile = false
             readingFile = false
         #endif

@@ -11,6 +11,7 @@ sources=(
     "$ios/Exchange/Tests"
     "$ios/Exchange/Bridge/Package.swift"
     "$ios/Pact"
+    "$ios/PactShare"
     "$ios/PactTests"
     "$ios/PactUITests"
     "$ios/Packages/PactAbout"

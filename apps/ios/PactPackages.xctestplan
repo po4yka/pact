@@ -68,6 +68,14 @@
       "parallelizable" : false,
       "target" : {
         "containerPath" : "container:Packages/PactRequests",
+        "identifier" : "PactHandoverTests",
+        "name" : "PactHandoverTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Packages/PactRequests",
         "identifier" : "PactRequestsTests",
         "name" : "PactRequestsTests"
       }

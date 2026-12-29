@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import Foundation
+import PactHandover
 import Testing
-
-@testable import PactRequests
 
 /// The vectors are the vectors of the Android `CapsuleTextTest`, so that
 /// both applications read the same texts.
