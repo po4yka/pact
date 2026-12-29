@@ -178,7 +178,6 @@
     <string name="check_not_code">Đây không phải mã thu hồi Pact.</string>
     <string name="check_unverified">Pact không xác minh được bản thu hồi có chữ ký cho thiết bị đã lưu nào.</string>
     <string name="check_ask">Hãy hỏi liên hệ của bạn để lấy mã đầy đủ.</string>
-    <string name="book_save">Chia sẻ mã để cất giữ</string>
     <string name="book_paste_rejected">Pact không mở được tin nhắn này. Kiểm tra thiết bị đã chọn và tin nhắn.</string>
     <string name="arrival_title">Kiểm tra tin nhắn này?</string>
     <string name="arrival_body">Tin nhắn này nêu lần ghép đôi của bạn với liên hệ này. Pact chưa xác minh người gửi. Thao tác kiểm tra này không ký câu trả lời.</string>

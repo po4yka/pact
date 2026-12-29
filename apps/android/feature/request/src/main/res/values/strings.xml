@@ -186,7 +186,6 @@
     <string name="check_not_code">This is not a Pact revocation code.</string>
     <string name="check_unverified">Pact could not verify the signed revocation for a saved device.</string>
     <string name="check_ask">Ask your contact for the full code.</string>
-    <string name="book_save">Share code for safekeeping</string>
     <string name="book_paste_rejected">Pact could not open this message. Check the selected device and the message.</string>
     <string name="arrival_title">Check this message?</string>
     <string name="arrival_body">This message names your pairing with this contact. Pact has not verified the sender yet. This check does not sign an answer.</string>

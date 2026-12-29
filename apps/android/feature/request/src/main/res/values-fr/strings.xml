@@ -187,7 +187,6 @@
     <string name="check_not_code">Ce n’est pas un code de révocation Pact.</string>
     <string name="check_unverified">Pact n’a pas pu vérifier la révocation signée d’un appareil enregistré.</string>
     <string name="check_ask">Demandez le code complet à votre contact.</string>
-    <string name="book_save">Partager le code pour le conserver</string>
     <string name="book_paste_rejected">Pact n’a pas pu ouvrir ce message. Vérifiez l’appareil sélectionné et le message.</string>
     <string name="arrival_title">Vérifier ce message ?</string>
     <string name="arrival_body">Ce message indique votre appairage avec ce contact. Pact n’a pas encore vérifié l’expéditeur. Cette vérification ne signe aucune réponse.</string>

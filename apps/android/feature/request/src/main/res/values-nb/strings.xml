@@ -186,7 +186,6 @@
     <string name="check_not_code">Dette er ikke en tilbakekallingskode for Pact.</string>
     <string name="check_unverified">Pact kunne ikke verifisere den signerte tilbakekallingen for en lagret enhet.</string>
     <string name="check_ask">Be kontakten din om den fullstendige koden.</string>
-    <string name="book_save">Del koden for oppbevaring</string>
     <string name="book_paste_rejected">Pact kunne ikke åpne denne meldingen. Kontroller den valgte enheten og meldingen.</string>
     <string name="arrival_title">Kontrollere denne meldingen?</string>
     <string name="arrival_body">Meldingen viser til parkoblingen din med denne kontakten. Pact har ikke verifisert avsenderen ennå. Denne kontrollen signerer ikke noe svar.</string>

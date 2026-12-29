@@ -188,7 +188,6 @@
     <string name="check_not_code">To nie jest kod Pact do cofnięcia zaufania.</string>
     <string name="check_unverified">Pact nie mógł zweryfikować podpisanego cofnięcia zaufania do zapisanego urządzenia.</string>
     <string name="check_ask">Poproś swój kontakt o pełny kod.</string>
-    <string name="book_save">Udostępnij kod do przechowania</string>
     <string name="book_paste_rejected">Pact nie mógł otworzyć tej wiadomości. Sprawdź wybrane urządzenie i wiadomość.</string>
     <string name="arrival_title">Sprawdzić tę wiadomość?</string>
     <string name="arrival_body">Ta wiadomość wskazuje parowanie z tym kontaktem. Pact jeszcze nie zweryfikował nadawcy. To sprawdzenie nie podpisuje odpowiedzi.</string>

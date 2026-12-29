@@ -178,7 +178,6 @@
     <string name="check_not_code">这不是 Pact 撤销代码。</string>
     <string name="check_unverified">Pact 无法为任何已保存的设备验证此已签名的撤销。</string>
     <string name="check_ask">请向联系人索取完整代码。</string>
-    <string name="book_save">分享代码以妥善保管</string>
     <string name="book_paste_rejected">Pact 无法打开此消息。检查所选设备和消息。</string>
     <string name="arrival_title">要检查此消息吗？</string>
     <string name="arrival_body">此消息指明了你与此联系人的配对。Pact 尚未验证发送者。此检查不会对答复签名。</string>

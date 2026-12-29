@@ -64,7 +64,10 @@ SPDX-FileCopyrightText = "2015 the original authors of Gradle"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["apps/android/core/designsystem/src/main/res/drawable/symbol_*.xml"]
+path = [
+  "apps/android/core/designsystem/src/main/res/drawable/symbol_*.xml",
+  "apps/android/feature/request/src/debug/res/drawable/symbol_*.xml",
+]
 precedence = "override"
 SPDX-FileCopyrightText = "Google LLC"
 SPDX-License-Identifier = "Apache-2.0"

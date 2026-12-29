@@ -188,7 +188,6 @@
     <string name="check_not_code">Це не код відкликання Pact.</string>
     <string name="check_unverified">Pact не вдалося перевірити підписане відкликання для збереженого пристрою.</string>
     <string name="check_ask">Попросіть у контакту повний код.</string>
-    <string name="book_save">Поділитися кодом для зберігання</string>
     <string name="book_paste_rejected">Pact не вдалося відкрити це повідомлення. Перевірте вибраний пристрій і повідомлення.</string>
     <string name="arrival_title">Перевірити це повідомлення?</string>
     <string name="arrival_body">У повідомленні вказано вашу пару з цим контактом. Pact ще не перевірив відправника. Ця перевірка не підписує відповідь.</string>

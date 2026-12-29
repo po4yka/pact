@@ -186,7 +186,6 @@
     <string name="check_not_code">ეს Pact-ის ნდობის გაუქმების კოდი არ არის.</string>
     <string name="check_unverified">Pact-მა შენახული მოწყობილობის ნდობის ხელმოწერილი გაუქმება ვერ შეამოწმა.</string>
     <string name="check_ask">სთხოვეთ თქვენს კონტაქტს სრული კოდი.</string>
-    <string name="book_save">კოდის შესანახად გაზიარება</string>
     <string name="book_paste_rejected">Pact-მა ეს შეტყობინება ვერ გახსნა. შეამოწმეთ არჩეული მოწყობილობა და შეტყობინება.</string>
     <string name="arrival_title">შევამოწმო ეს შეტყობინება?</string>
     <string name="arrival_body">ეს შეტყობინება მიუთითებს თქვენს დაწყვილებაზე ამ კონტაქტთან. Pact-ს გამგზავნი ჯერ არ დაუმოწმებია. ეს შემოწმება პასუხს ხელს არ აწერს.</string>

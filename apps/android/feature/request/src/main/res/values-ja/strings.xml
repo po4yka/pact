@@ -185,7 +185,6 @@
     <string name="check_not_code">これはPactの取り消しコードではありません。</string>
     <string name="check_unverified">Pactは、保存済みの端末の署名付き取り消しを検証できませんでした。</string>
     <string name="check_ask">連絡先の相手に完全なコードを送ってもらってください。</string>
-    <string name="book_save">保管用にコードを共有</string>
     <string name="book_paste_rejected">Pactはこのメッセージを開けませんでした。選択した端末とメッセージを確認してください。</string>
     <string name="arrival_title">このメッセージを確認しますか。</string>
     <string name="arrival_body">このメッセージには、この連絡先とのペアリングが指定されています。Pactはまだ送信者を検証していません。この確認では回答に署名しません。</string>

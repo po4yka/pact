@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.semantics.SemanticsActions
@@ -354,10 +355,20 @@ class RevocationDialogTest {
     fun theLocalIdentityCanStillBeRevokedAfterTheLastPeerIsBlocked() {
         val directory = Directory()
         lateinit var model: InboxModel
+        val tools =
+            TransferSlots(
+                tools = { _, _ -> },
+                manage = { _, _ -> },
+                notice = {},
+                resume = { _, _ -> },
+                trust = { _, _ -> },
+                send = {},
+                revoke = { code, modifier -> Text(code, modifier) },
+            )
         compose.setContent {
             val scope = rememberCoroutineScope()
             model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
-            Themed { RequestsHost(model, directory = true) }
+            Themed { RequestsHost(model, directory = true, transfers = tools) }
         }
         compose.onNodeWithText("Unlock contacts and requests").performClick()
         compose.runOnIdle { model.revoke(directory.first) }
@@ -371,6 +382,6 @@ class RevocationDialogTest {
                     hasClickAction(),
             )
             .performClick()
-        compose.onNodeWithText("Share code for safekeeping").assertIsDisplayed()
+        compose.onNodeWithText(RevocationText.encode(byteArrayOf(7))).assertIsDisplayed()
     }
 }

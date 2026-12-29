@@ -187,7 +187,6 @@
     <string name="check_not_code">Acesta nu este un cod de revocare Pact.</string>
     <string name="check_unverified">Pact nu a putut verifica revocarea semnată pentru un dispozitiv salvat.</string>
     <string name="check_ask">Cere-i contactului codul complet.</string>
-    <string name="book_save">Partajează codul pentru păstrare</string>
     <string name="book_paste_rejected">Pact nu a putut deschide acest mesaj. Verifică dispozitivul selectat și mesajul.</string>
     <string name="arrival_title">Verifici acest mesaj?</string>
     <string name="arrival_body">Acest mesaj indică asocierea ta cu acest contact. Pact nu a verificat încă expeditorul. Verificarea mesajului nu semnează niciun răspuns.</string>

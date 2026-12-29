@@ -187,7 +187,6 @@
     <string name="check_not_code">Este não é um código de revogação do Pact.</string>
     <string name="check_unverified">O Pact não conseguiu verificar a revogação assinada de um dispositivo salvo.</string>
     <string name="check_ask">Peça ao seu contato o código completo.</string>
-    <string name="book_save">Compartilhar o código para guardá-lo</string>
     <string name="book_paste_rejected">O Pact não conseguiu abrir esta mensagem. Confira o dispositivo selecionado e a mensagem.</string>
     <string name="arrival_title">Conferir esta mensagem?</string>
     <string name="arrival_body">Esta mensagem indica seu emparelhamento com este contato. O Pact ainda não verificou o remetente. Esta conferência não assina uma resposta.</string>

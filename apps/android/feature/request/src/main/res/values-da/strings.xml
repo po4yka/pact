@@ -186,7 +186,6 @@
     <string name="check_not_code">Dette er ikke en Pact-tilbagekaldelseskode.</string>
     <string name="check_unverified">Pact kunne ikke verificere den signerede tilbagekaldelse for en gemt enhed.</string>
     <string name="check_ask">Bed din kontakt om den fulde kode.</string>
-    <string name="book_save">Del koden til opbevaring</string>
     <string name="book_paste_rejected">Pact kunne ikke åbne denne besked. Tjek den valgte enhed og beskeden.</string>
     <string name="arrival_title">Vil du tjekke denne besked?</string>
     <string name="arrival_body">Beskeden henviser til din parring med denne kontakt. Pact har endnu ikke verificeret afsenderen. Dette tjek signerer ikke et svar.</string>

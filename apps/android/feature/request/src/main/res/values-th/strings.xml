@@ -185,7 +185,6 @@
     <string name="check_not_code">นี่ไม่ใช่รหัสเพิกถอนของ Pact</string>
     <string name="check_unverified">Pact ตรวจสอบการเพิกถอนที่ลงนามแล้วของอุปกรณ์ที่บันทึกไว้ไม่ได้</string>
     <string name="check_ask">ขอรหัสฉบับเต็มจากผู้ติดต่อของคุณ</string>
-    <string name="book_save">แชร์รหัสเพื่อเก็บรักษา</string>
     <string name="book_paste_rejected">Pact เปิดข้อความนี้ไม่ได้ ตรวจสอบอุปกรณ์ที่เลือกและข้อความ</string>
     <string name="arrival_title">ต้องการตรวจสอบข้อความนี้หรือไม่</string>
     <string name="arrival_body">ข้อความนี้ระบุการจับคู่ของคุณกับผู้ติดต่อรายนี้ Pact ยังไม่ได้ตรวจสอบผู้ส่ง การตรวจสอบนี้ไม่ได้ลงนามคำตอบ</string>

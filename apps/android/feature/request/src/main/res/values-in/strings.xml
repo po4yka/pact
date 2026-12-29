@@ -185,7 +185,6 @@
     <string name="check_not_code">Ini bukan kode pencabutan Pact.</string>
     <string name="check_unverified">Pact tidak dapat memverifikasi pencabutan bertanda tangan untuk perangkat tersimpan.</string>
     <string name="check_ask">Minta kode lengkap kepada kontak Anda.</string>
-    <string name="book_save">Bagikan kode untuk disimpan</string>
     <string name="book_paste_rejected">Pact tidak dapat membuka pesan ini. Periksa perangkat yang dipilih dan pesannya.</string>
     <string name="arrival_title">Periksa pesan ini?</string>
     <string name="arrival_body">Pesan ini menyebut pemasangan Anda dengan kontak ini. Pact belum memverifikasi pengirimnya. Pemeriksaan ini tidak menandatangani jawaban.</string>

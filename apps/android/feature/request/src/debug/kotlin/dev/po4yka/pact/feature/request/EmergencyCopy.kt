@@ -2,7 +2,6 @@
 
 package dev.po4yka.pact.feature.request
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -29,7 +28,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-internal fun PrintEmergency(model: InboxModel, radio: RadioUi, text: String) {
+internal fun PrintEmergency(model: InboxModel, radio: RadioUi, event: ByteArray) {
     val session = model.persistent ?: return
     val export = session as? EmergencyExport ?: return
     val context = LocalContext.current
@@ -42,7 +41,6 @@ internal fun PrintEmergency(model: InboxModel, radio: RadioUi, text: String) {
         savePicker(Document.Paper) { uri ->
             scope.launch {
                 attemptTransfer({ notice = R.string.paper_failed }) {
-                    val event = checkNotNull(RevocationText.decode(text))
                     val bytes = export.emergencyCopy(event)
                     context.writeDocument(uri, Document.Paper) {
                         val copy = readEmergencyCopy(bytes)
@@ -55,20 +53,20 @@ internal fun PrintEmergency(model: InboxModel, radio: RadioUi, text: String) {
                 }
             }
         }
-    Column {
-        TransferButton(R.string.paper_print) { preparing = true }
-        if (preparing)
-            TransferConfirm(
-                R.string.paper_print,
-                stringResource(R.string.paper_warning),
-                {
-                    preparing = false
-                    save()
-                },
-                { preparing = false },
-            )
-        TransferNotice(notice) { notice = null }
+    CodeRow(R.string.paper_print, R.drawable.symbol_print, R.string.code_print_note) {
+        preparing = true
     }
+    if (preparing)
+        TransferConfirm(
+            R.string.paper_print,
+            stringResource(R.string.paper_warning),
+            {
+                preparing = false
+                save()
+            },
+            { preparing = false },
+        )
+    TransferNotice(notice) { notice = null }
 }
 
 @Composable
@@ -132,7 +130,7 @@ internal fun SendEmergencyCopy(
         title = { Text(stringResource(R.string.confirm_share_revocation)) },
         text = {
             Text(
-                stringResource(R.string.paper_confirm, deviceId),
+                stringResource(R.string.paper_confirm, deviceId.chunked(4).joinToString(" ")),
                 Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
             )
         },

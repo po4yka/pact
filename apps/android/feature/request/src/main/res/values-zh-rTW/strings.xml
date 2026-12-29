@@ -185,7 +185,6 @@
     <string name="check_not_code">這不是 Pact 撤銷代碼。</string>
     <string name="check_unverified">Pact 無法針對已儲存的裝置驗證已簽署的撤銷資料。</string>
     <string name="check_ask">請向聯絡人索取完整代碼。</string>
-    <string name="book_save">分享代碼以妥善保存</string>
     <string name="book_paste_rejected">Pact 無法開啟此訊息。請檢查選取的裝置和訊息。</string>
     <string name="arrival_title">要檢查此訊息嗎？</string>
     <string name="arrival_body">此訊息指明了你與此聯絡人的配對。Pact 尚未驗證傳送者。此檢查不會簽署回覆。</string>

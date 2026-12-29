@@ -31,5 +31,5 @@ internal constructor(
     internal val resume: @Composable (ContactBook, (() -> Unit)?) -> Unit,
     internal val trust: @Composable (ContactBook, SavedContact) -> Unit,
     internal val send: @Composable (RequestRoute.Send) -> Unit,
-    internal val revoke: @Composable (String) -> Unit,
+    internal val revoke: @Composable (String, Modifier) -> Unit,
 )

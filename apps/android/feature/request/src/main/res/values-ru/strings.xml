@@ -188,7 +188,6 @@
     <string name="check_not_code">Это не код отзыва Pact.</string>
     <string name="check_unverified">Pact не удалось проверить подписанный код отзыва для сохранённого устройства.</string>
     <string name="check_ask">Попросите у контакта полный код.</string>
-    <string name="book_save">Передать код на хранение</string>
     <string name="book_paste_rejected">Pact не удалось открыть сообщение. Проверьте выбранное устройство и сообщение.</string>
     <string name="arrival_title">Проверить это сообщение?</string>
     <string name="arrival_body">В сообщении указано ваше сопряжение с этим контактом. Pact ещё не проверил отправителя. Эта проверка не подписывает ответ.</string>
