@@ -2,7 +2,7 @@
 
 # ADR-054: Optional biometric approval key
 
-- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Tests of the Rust code cover the rejections of [check 2](#checks-before-acceptance), but not the revocation, because no release code applies a revocation yet. No build of the applications offers the key, and no test on a phone ran for it.
+- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Tests of the Rust code cover the rejections of [check 2](#checks-before-acceptance), but not the revocation, because no release code applies a revocation yet. No build of the applications offers the key. [Check 1](#results-of-check-1) passed on an iPhone with Face ID on 29 December 2026. Its repetition after a system update and its Android part are open.
 - Date: 2026-12-26
 - Register: no row yet. [Text for other documents](#text-for-other-documents) has the row for ARCHITECTURE.md §20.
 
@@ -33,7 +33,7 @@ An answer that the biometric key signed shows these things:
 1. Both signatures are valid for the biometric key that this contact stored at a pairing. Rust checks this.
 2. If the Pact application and the operating system of the other phone work as specified: at each of the two signatures the system accepted a biometric of that phone, and the system counted no change of the biometric set since the key was made. This is a property of the other phone. Pact does not check it.
 
-The second item has one open case. An iPhone permits one alternate appearance for Face ID. The Apple text does not say if adding it disables the key. If it does not, a person with the passcode can add an own face in this way and use the key. [Check 1](#checks-before-acceptance) decides this. A failed check changes what the option can be on an iPhone with Face ID.
+An iPhone permits one alternate appearance for Face ID, and the Apple text does not say if adding it disables the key. [Check 1](#results-of-check-1) shows that it does, on iOS 27.2.1. Thus a person with the passcode cannot add an own face in this way and use the key.
 
 It does not show these things:
 
@@ -115,7 +115,7 @@ These English texts are drafts. They need all [languages](../../tools/languages.
 
 What disables the key:
 
-- iOS: a finger is added or removed, or Face ID is enrolled again ([Apple](https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/biometrycurrentset)).
+- iOS: a finger is added or removed, or Face ID is enrolled again ([Apple](https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/biometrycurrentset)). An alternate appearance or a reset of Face ID also disables it ([check 1](#results-of-check-1)).
 - Android: a new biometric is enrolled, or all biometrics are deleted. The change cannot be undone ([Android](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder#setInvalidatedByBiometricEnrollment(boolean))).
 
 The ordinary keys, the vault, the contacts and the open requests stay.
@@ -141,7 +141,7 @@ Nothing changes for this person. The option stays off, the offer carries null, a
 | Which biometrics work | Face ID and Touch ID | Class 3 only. A Class 2 face unlock cannot use a key with one authorization for each use ([AOSP](https://source.android.com/docs/security/features/biometric)) |
 | Face without an action of the person | Face ID asks for attention, and the person can turn this off | `BiometricPrompt` asks for a confirmation press by default, but this is a hint that the system can ignore ([Android](https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt.Builder)) |
 | Evidence of the key policy for another device | None found | Attestation shows the type of authentication, not the reaction to an enrollment |
-| Cause of a failure | The signature fails. `LAContext` gives a state hash of the biometric set, but the hash can also change with no change of the set (check 1) | `KeyPermanentlyInvalidatedException` ([Android](https://developer.android.com/reference/android/security/keystore/KeyPermanentlyInvalidatedException)). The current store maps each Keystore error to one kind, so it needs a new kind |
+| Cause of a failure | The signature fails with a general error and no prompt ([check 1](#results-of-check-1)). `LAContext` gives a state hash of the biometric set, but the hash can also change with no change of the set (check 1) | `KeyPermanentlyInvalidatedException` ([Android](https://developer.android.com/reference/android/security/keystore/KeyPermanentlyInvalidatedException)). The current store maps each Keystore error to one kind, so it needs a new kind |
 | Theft protection of the system | [Stolen Device Protection](https://support.apple.com/en-us/120340), by default only away from familiar locations | [Identity Check](https://support.google.com/android/answer/15146908), on some phones and only outside trusted places |
 
 The theft protections of the last row make it harder for a thief to use the passcode away from home. By default they do not apply at home, where a family member can know the passcode. Pact does not check them, so they do not replace the key.
@@ -191,7 +191,7 @@ The owner answered each question on 26 December 2026.
 
 | # | Question | Decision | Cost of the decision, and what was not selected |
 | ---: | --- | --- | --- |
-| 1 | Does version 1 get the optional biometric key, with its pairing fields, before the freeze? | Yes | More work before the freeze: codec, vectors, model, key creation and texts on two platforms, and tests on phones. The answer depends on [check 1](#checks-before-acceptance): an alternate appearance disables the key, or Pact can detect it. That check is still open. Not selected: a new profile later, or the strict approval key |
+| 1 | Does version 1 get the optional biometric key, with its pairing fields, before the freeze? | Yes | More work before the freeze: codec, vectors, model, key creation and texts on two platforms, and tests on phones. The answer depends on [check 1](#checks-before-acceptance): an alternate appearance disables the key, or Pact can detect it. The key stops at an alternate appearance on iOS 27.2.1 ([results](#results-of-check-1)). The Android part of the check is open. Not selected: a new profile later, or the strict approval key |
 | 2 | Can a phone with the key approve with the ordinary key when the biometric key cannot sign? | Yes, as a separate action, and the contact sees it | A person with the passcode can still approve, and the contact sees that. Not selected: approval only with the biometric key for such a contact. Then each change of the biometrics stops each approval to that contact until a meeting |
 | 3 | Can a remote pairing register the key? | Only when it makes a new contact | A stored contact gets or changes the key only in a meeting. Not selected: pairing in person only. It is simpler, but people who live far apart never get the key |
 | 4 | Does version 1 let a contact refuse each approval without the biometric key? | No | The contact must read the attention line. The rule is local, so it can come later without a change of a frozen byte |
@@ -207,6 +207,23 @@ The owner answered each question on 26 December 2026.
 2. Add vectors: an approval with key usage 4, a rejection of key usage 4 without a stored key, a repeated key, a remote pairing that changes the stored value, and a revocation that ends the biometric key.
 3. Extend the Tamarin model as [What must be decided before the freeze](#what-must-be-decided-before-the-freeze) says.
 4. In a user test, ask what the participants think that each of the two result lines proves.
+
+## Results of check 1
+
+The [biometric key check](../DEVICE-TEST-PLAN.md#biometric-key-check-adr-054-check-1) ran on 29 December 2026 on an iPhone 17 Pro Max with iOS 27.2.1 and Face ID. The test was the one of commit `fa8f6d4e`, with one more line of output. The Secure Enclave made both keys, P-256 and ML-DSA-87, with this access rule.
+
+| Case | Change before the run | Both keys | State hash of the biometrics | Result |
+| --- | --- | --- | --- | --- |
+| I1 | None | Sign after Face ID | The same as at `make` | Pass |
+| I2 | An alternate appearance was added | Fail, without a prompt | Changed | Pass: the key stops |
+| I3 | None | Fail, without a prompt | Changed | Pass |
+| Control | New keys were made with both appearances | Sign after Face ID | The same as at `make` | Pass |
+| I4 | Face ID was reset and not set up | The new keys fail, without a prompt | Not available: `LAError` -7, no biometric is enrolled | Pass |
+| I5 | Face ID was set up again for the same person | The new keys fail, without a prompt | Changed | Pass |
+
+- **Alternate appearance.** One person did the run, so the alternate appearance in I2 was a second scan of the same face, not the face of a second person. The keys failed before the phone looked at a face, thus the result does not depend on whose face it is.
+- **Cause of a failure.** Each failure is the general error `CryptoTokenKit` -3. It does not name the biometrics. The key stops without the help of Pact, so Pact needs the state hash only to tell the person why.
+- **Not run.** The repetition after a system update, an iPhone with Touch ID, and an Android phone. A rehearsal on an Android 17 emulator is not a result: a P-256 key in software behaved as the [test plan](../DEVICE-TEST-PLAN.md#android-phone) expects in A1 to A6, and the emulator could not make the ML-DSA-87 key.
 
 ## Text for other documents
 

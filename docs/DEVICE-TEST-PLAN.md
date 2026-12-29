@@ -159,7 +159,7 @@ Record one line for each case with the [table below](#evidence-for-each-run). Fo
 
 ## Biometric key check (ADR-054, check 1)
 
-This check answers one question: does a key that works only with the current biometric set stop after a change of that set? The answer can change what ADR-054 (optional biometric approval key) offers on an iPhone with Face ID, so run it before the protocol freeze. It has no result until a person runs it on phones. A simulator or an emulator is not a result. The check makes its own test keys: a P-256 key and an ML-DSA-87 key in the hardware of each phone. It does not read or change the vault or the keys of Pact.
+This check answers one question: does a key that works only with the current biometric set stop after a change of that set? The answer can change what ADR-054 (optional biometric approval key) offers on an iPhone with Face ID, so run it before the protocol freeze. It has no result until a person runs it on phones. A simulator or an emulator is not a result. The [first results](adr/0054-biometric-approval-key.md#results-of-check-1) are of an iPhone with Face ID, 29 December 2026. The check makes its own test keys: a P-256 key and an ML-DSA-87 key in the hardware of each phone. It does not read or change the vault or the keys of Pact.
 
 Use dedicated test phones. A change of the biometric set can make other applications on the phone ask you to sign in again. A second person (B) helps the owner of the phone (A). Get the consent of B, and remove the face of B after the run.
 
@@ -190,9 +190,9 @@ Keep the last two options. Without the first one, the test runs once for each co
 | Case | Change before the run | Value | Face at each prompt | Expected |
 | --- | --- | --- | --- | --- |
 | I1 | None | `make` | A | Both keys are made and both sign |
-| I2 | Add B with **Set Up an Alternate Appearance**. Make sure that B can unlock the phone. | `sign` | B only. A does not look at the phone. | Not known. This case decides the option. |
+| I2 | Add B with **Set Up an Alternate Appearance**. Make sure that B can unlock the phone. | `sign` | B only. A does not look at the phone. | Both fail, as on iOS 27.2.1. This case decides the option. |
 | I3 | None | `sign` | A | Record |
-| I4 | **Reset Face ID**. Do not set it up. | `sign` | No prompt is expected | Both fail |
+| I4 | Run `make` again, because the keys of I1 do not sign after I2. Then **Reset Face ID**. Do not set it up. | `sign` | No prompt is expected | Both fail |
 | I5 | Set up Face ID for A again | `sign` | A | Both fail |
 
 On an iPhone with Face ID, to add a biometric is to add an alternate appearance. iOS cannot remove one face: **Reset Face ID** [removes each of them](https://support.apple.com/guide/personal-safety/ips037f76104/web), so I4 is the removal of all and I5 is the new enrollment.
@@ -204,6 +204,8 @@ Read the result of I2 as follows:
 | No | Either | The key stops at an alternate appearance |
 | Yes | Yes | Pact can see the change and stop the use of the key itself |
 | Yes | No | ADR-054 says: do not offer the option on an iPhone with Face ID |
+
+If no second person is available, A can scan the own face again as the alternate appearance. If both keys then fail without a prompt, B is not necessary. If a key signs, repeat I2 with B.
 
 For a system update, reset Face ID, set up A only and run `make` before the update. Run `sign` after the update and record both keys and each domain state line: Apple says that the value can change between major versions without a change of the biometrics. Then run I1 to I5 again on the new version. If no update is available, record **Not run**.
 
