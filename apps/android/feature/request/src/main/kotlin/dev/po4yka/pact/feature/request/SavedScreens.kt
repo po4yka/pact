@@ -3,7 +3,6 @@
 package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,38 +24,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RequestRecord
-import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.collections.immutable.ImmutableList
-
-@Composable
-internal fun RevocationDialog(target: RevocationPreview, model: InboxModel) {
-    val dismiss = { model.dismissRevocation(target) }
-    AlertDialog(
-        onDismissRequest = dismiss,
-        title = { Text(stringResource(R.string.book_verified_revocation)) },
-        text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).sensitiveData(),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                DialogTerm(stringResource(R.string.device_reported), target.name)
-                FingerprintBlock(stringResource(R.string.device_fingerprint), target.deviceId)
-                Text(stringResource(R.string.book_revoke_effect))
-            }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TextButton({ model.applyRevocation(target) }) {
-                Text(stringResource(R.string.book_revoke))
-            }
-        },
-        dismissButton = { TextButton(dismiss) { Text(stringResource(R.string.confirm_cancel)) } },
-    )
-}
 
 @Composable
 internal fun ConfirmAction(

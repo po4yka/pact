@@ -283,8 +283,13 @@
     <string name="request_origin">Permintaan daripada</string>
     <string name="send_recipient">Peranti penerima</string>
     <string name="review_time_up">Masa untuk menjawab telah berlalu. Tiada keputusan dibuat.</string>
-    <string name="book_verified_revocation">Penarikan balik yang ditandatangani telah ditentusahkan</string>
-    <string name="book_revoke_effect">Sekat peranti ini dan permintaannya yang belum selesai pada telefon ini? Telefon lain tidak akan menerima perubahan ini. Anda tidak boleh membuat asal tindakan ini. Telefon ini tidak akan bergandingan dengan ID peranti ini lagi.</string>
+    <string name="revoke_title">Gunakan penarikan balik yang ditandatangani ini?</string>
+    <string name="revoke_signature">Pact telah menentusahkan tandatangan</string>
+    <string name="revoke_signature_body">Tandatangan ini milik peranti ini. Tandatangan tidak menunjukkan siapa yang menghantar kod kepada anda.</string>
+    <string name="revoke_effect">Telefon ini akan menyekat peranti</string>
+    <string name="revoke_effect_body">Pact akan membatalkan permintaan terbuka dengannya. Telefon lain tidak akan menerima perubahan ini. Anda tidak boleh membuat asal tindakan ini. Telefon ini tidak akan bergandingan dengan peranti ini lagi.</string>
+    <string name="revoked_title">Pact telah menyekat peranti pada telefon ini</string>
+    <string name="revoked_body">Pact telah membatalkan permintaan terbuka dengannya. Telefon lain tidak menerima perubahan ini. Orang lain yang menyimpan peranti ini mesti menyemak kod sendiri. Semak juga pada telefon anda yang lain.</string>
     <string name="book_lock">Kunci kenalan</string>
     <string name="book_lock_title">Kunci kenalan dan permintaan?</string>
     <string name="book_choose">Pilih peranti</string>

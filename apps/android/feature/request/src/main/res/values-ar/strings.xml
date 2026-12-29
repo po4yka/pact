@@ -281,8 +281,13 @@
     <string name="request_origin">الطلب من</string>
     <string name="send_recipient">الجهاز المستلم</string>
     <string name="review_time_up">انقضى وقت الرد. لم يتم اتخاذ أي قرار.</string>
-    <string name="book_verified_revocation">تم التحقق من إلغاء الثقة الموقّع</string>
-    <string name="book_revoke_effect">هل يتم حظر هذا الجهاز وطلباته المعلّقة على هذا الهاتف؟ لن تتلقى الهواتف الأخرى هذا التغيير. لا يمكنك التراجع عن هذا. لن يقترن هذا الهاتف بمعرّف هذا الجهاز مرة أخرى.</string>
+    <string name="revoke_title">هل يتم تطبيق إلغاء الثقة الموقّع هذا؟</string>
+    <string name="revoke_signature">تحقق Pact من التوقيع</string>
+    <string name="revoke_signature_body">التوقيع يخص هذا الجهاز. ولا يبيّن من أرسل إليك الرمز.</string>
+    <string name="revoke_effect">سيحظر هذا الهاتف الجهاز</string>
+    <string name="revoke_effect_body">سيلغي Pact الطلبات المفتوحة معه. لن تتلقى الهواتف الأخرى هذا التغيير. لا يمكنك التراجع عن هذا. لن يقترن هذا الهاتف بهذا الجهاز مرة أخرى.</string>
+    <string name="revoked_title">حظر Pact الجهاز على هذا الهاتف</string>
+    <string name="revoked_body">ألغى Pact الطلبات المفتوحة معه. لم تتلقَّ الهواتف الأخرى هذا التغيير. يجب على الأشخاص الآخرين الذين حفظوا هذا الجهاز التحقق من الرمز بأنفسهم، ويجب التحقق منه أيضًا على هواتفك الأخرى.</string>
     <string name="book_lock">قفل جهات الاتصال</string>
     <string name="book_lock_title">هل يتم قفل جهات الاتصال والطلبات؟</string>
     <string name="book_choose">اختيار جهاز</string>

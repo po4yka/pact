@@ -195,7 +195,7 @@
     <string name="arrival_close">ปิด</string>
     <string name="book_request_failed">Pact สร้างคำขอไม่ได้ ตรวจสอบอุปกรณ์ที่เลือกและคำขอปัจจุบันของอุปกรณ์นั้น</string>
     <string name="book_failed">ไม่ทราบผลลัพธ์ ปลดล็อกแล้วตรวจสอบสถานะที่บันทึกไว้</string>
-    <string name="book_revoked">Pact บล็อกอุปกรณ์บนโทรศัพท์เครื่องนี้แล้ว</string>
+    <string name="book_revoked" tools:ignore="DuplicateStrings">Pact บล็อกอุปกรณ์บนโทรศัพท์เครื่องนี้แล้ว</string>
     <string name="book_removed">Pact นำอุปกรณ์ออกจากโทรศัพท์เครื่องนี้แล้ว</string>
     <string name="blocked_title">อุปกรณ์ที่บล็อก</string>
     <string name="blocked_remove">นำออกจากโทรศัพท์เครื่องนี้</string>
@@ -283,8 +283,13 @@
     <string name="request_origin">คำขอจาก</string>
     <string name="send_recipient">อุปกรณ์ผู้รับ</string>
     <string name="review_time_up">เลยเวลาตอบแล้ว ไม่มีการตัดสินใจ</string>
-    <string name="book_verified_revocation">ตรวจสอบการเพิกถอนที่ลงนามแล้ว</string>
-    <string name="book_revoke_effect">บล็อกอุปกรณ์นี้และคำขอที่ค้างอยู่ของอุปกรณ์นี้บนโทรศัพท์เครื่องนี้หรือไม่ โทรศัพท์เครื่องอื่นจะไม่ได้รับการเปลี่ยนแปลงนี้ คุณเลิกทำไม่ได้ โทรศัพท์เครื่องนี้จะจับคู่กับ ID อุปกรณ์นี้อีกไม่ได้</string>
+    <string name="revoke_title">ใช้การเพิกถอนที่ลงนามแล้วนี้หรือไม่</string>
+    <string name="revoke_signature">Pact ตรวจสอบลายเซ็นแล้ว</string>
+    <string name="revoke_signature_body">ลายเซ็นนี้เป็นของอุปกรณ์นี้ แต่ไม่ได้แสดงว่าใครส่งรหัสให้คุณ</string>
+    <string name="revoke_effect">โทรศัพท์เครื่องนี้จะบล็อกอุปกรณ์</string>
+    <string name="revoke_effect_body">Pact จะยกเลิกคำขอที่เปิดอยู่กับอุปกรณ์นั้น โทรศัพท์เครื่องอื่นจะไม่ได้รับการเปลี่ยนแปลงนี้ คุณเลิกทำไม่ได้ โทรศัพท์เครื่องนี้จะจับคู่กับอุปกรณ์นี้อีกไม่ได้</string>
+    <string name="revoked_title" tools:ignore="DuplicateStrings">Pact บล็อกอุปกรณ์บนโทรศัพท์เครื่องนี้แล้ว</string>
+    <string name="revoked_body">Pact ยกเลิกคำขอที่เปิดอยู่กับอุปกรณ์นั้นแล้ว โทรศัพท์เครื่องอื่นไม่ได้รับการเปลี่ยนแปลงนี้ คนอื่นที่บันทึกอุปกรณ์นี้ไว้ต้องตรวจสอบรหัสด้วยตนเอง และคุณต้องตรวจสอบบนโทรศัพท์เครื่องอื่นของคุณด้วย</string>
     <string name="book_lock">ล็อกผู้ติดต่อ</string>
     <string name="book_lock_title">ล็อกผู้ติดต่อและคำขอหรือไม่</string>
     <string name="book_choose">เลือกอุปกรณ์</string>

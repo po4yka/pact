@@ -285,8 +285,13 @@
     <string name="request_origin">Solicitação de</string>
     <string name="send_recipient">Dispositivo destinatário</string>
     <string name="review_time_up">O prazo para responder passou. Nenhuma decisão foi tomada.</string>
-    <string name="book_verified_revocation">Revogação assinada verificada</string>
-    <string name="book_revoke_effect">Bloquear neste celular este dispositivo e as solicitações pendentes dele? Outros celulares não vão receber essa alteração. Não é possível desfazer. Este celular não vai mais emparelhar com este ID de dispositivo.</string>
+    <string name="revoke_title">Aplicar esta revogação assinada?</string>
+    <string name="revoke_signature">O Pact verificou a assinatura</string>
+    <string name="revoke_signature_body">A assinatura pertence a este dispositivo. Ela não mostra quem enviou o código para você.</string>
+    <string name="revoke_effect">Este celular vai bloquear o dispositivo</string>
+    <string name="revoke_effect_body">O Pact vai cancelar as solicitações abertas com ele. Outros celulares não vão receber esta alteração. Não é possível desfazer. Este celular não vai mais emparelhar com este dispositivo.</string>
+    <string name="revoked_title">O Pact bloqueou o dispositivo neste celular</string>
+    <string name="revoked_body">O Pact cancelou as solicitações abertas com ele. Outros celulares não receberam esta alteração. Outras pessoas que salvaram este dispositivo precisam verificar o código por conta própria. Verifique também nos seus outros celulares.</string>
     <string name="book_lock">Trancar contatos</string>
     <string name="book_lock_title">Trancar contatos e solicitações?</string>
     <string name="book_choose">Selecionar dispositivo</string>

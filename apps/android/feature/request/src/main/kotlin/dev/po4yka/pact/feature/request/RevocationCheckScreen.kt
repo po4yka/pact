@@ -26,7 +26,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -66,7 +65,11 @@ internal fun RevocationCheckScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            CheckNote()
+            RevocationNote(
+                R.string.check_title,
+                R.string.check_body,
+                DesignR.drawable.symbol_smartphone,
+            )
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     DirectoryRow(
@@ -88,21 +91,6 @@ internal fun RevocationCheckScreen(
                 )
             }
             tools?.tools?.invoke(book, TransferPlace.RevocationCopy)
-        }
-    }
-}
-
-@Composable
-private fun CheckNote() {
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Icon(painterResource(DesignR.drawable.symbol_smartphone), contentDescription = null)
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                stringResource(R.string.check_title),
-                Modifier.semantics { heading() },
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Text(stringResource(R.string.check_body), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

@@ -284,8 +284,13 @@
     <string name="request_origin">Anfrage von</string>
     <string name="send_recipient">Empfangendes Gerät</string>
     <string name="review_time_up">Die Antwortzeit ist abgelaufen. Es wurde keine Entscheidung getroffen.</string>
-    <string name="book_verified_revocation">Signierter Widerruf verifiziert</string>
-    <string name="book_revoke_effect">Dieses Gerät und seine offenen Anfragen auf diesem Telefon blockieren? Andere Telefone erhalten diese Änderung nicht. Sie können das nicht rückgängig machen. Dieses Telefon koppelt sich nicht wieder mit dieser Geräte-ID.</string>
+    <string name="revoke_title">Diesen signierten Widerruf anwenden?</string>
+    <string name="revoke_signature">Pact hat die Signatur verifiziert</string>
+    <string name="revoke_signature_body">Die Signatur gehört zu diesem Gerät. Sie zeigt nicht, wer Ihnen den Code gesendet hat.</string>
+    <string name="revoke_effect">Dieses Telefon blockiert dann das Gerät</string>
+    <string name="revoke_effect_body">Pact bricht offene Anfragen mit diesem Gerät ab. Andere Telefone erhalten diese Änderung nicht. Sie können das nicht rückgängig machen. Dieses Telefon koppelt sich nicht wieder mit diesem Gerät.</string>
+    <string name="revoked_title">Pact hat das Gerät auf diesem Telefon blockiert</string>
+    <string name="revoked_body">Pact hat offene Anfragen mit diesem Gerät abgebrochen. Andere Telefone haben diese Änderung nicht erhalten. Andere Personen, die dieses Gerät gespeichert haben, müssen den Code selbst prüfen. Prüfen Sie ihn auch auf Ihren anderen Telefonen.</string>
     <string name="book_lock">Kontakte sperren</string>
     <string name="book_lock_title">Kontakte und Anfragen sperren?</string>
     <string name="book_choose">Gerät wählen</string>

@@ -285,8 +285,13 @@
     <string name="request_origin">Cerere de la</string>
     <string name="send_recipient">Dispozitiv destinatar</string>
     <string name="review_time_up">Timpul pentru răspuns a trecut. Nu s-a luat nicio decizie.</string>
-    <string name="book_verified_revocation">Revocare semnată verificată</string>
-    <string name="book_revoke_effect">Blochezi pe acest telefon acest dispozitiv și cererile lui în așteptare? Alte telefoane nu vor primi această modificare. Această acțiune nu poate fi anulată. Acest telefon nu se va mai asocia cu acest ID de dispozitiv.</string>
+    <string name="revoke_title">Aplici această revocare semnată?</string>
+    <string name="revoke_signature">Pact a verificat semnătura</string>
+    <string name="revoke_signature_body">Semnătura aparține acestui dispozitiv. Ea nu arată cine ți-a trimis codul.</string>
+    <string name="revoke_effect">Acest telefon va bloca dispozitivul</string>
+    <string name="revoke_effect_body">Pact va anula cererile deschise cu el. Alte telefoane nu vor primi această modificare. Această acțiune nu poate fi anulată. Acest telefon nu se va mai asocia cu acest dispozitiv.</string>
+    <string name="revoked_title">Pact a blocat dispozitivul pe acest telefon</string>
+    <string name="revoked_body">Pact a anulat cererile deschise cu el. Alte telefoane nu au primit această modificare. Alte persoane care au salvat acest dispozitiv trebuie să verifice singure codul. Verifică-l și pe celelalte telefoane ale tale.</string>
     <string name="book_lock">Încuie contactele</string>
     <string name="book_lock_title">Încui contactele și cererile?</string>
     <string name="book_choose">Selectează dispozitivul</string>

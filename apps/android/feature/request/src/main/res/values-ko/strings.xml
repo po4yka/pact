@@ -283,8 +283,13 @@
     <string name="request_origin">요청 보낸 사람</string>
     <string name="send_recipient">받는 기기</string>
     <string name="review_time_up">응답 기한이 지났어요. 결정은 내려지지 않았어요.</string>
-    <string name="book_verified_revocation">서명된 철회 확인됨</string>
-    <string name="book_revoke_effect">이 휴대전화에서 이 기기와 대기 중인 요청을 차단할까요? 다른 휴대전화에는 이 변경이 전달되지 않아요. 되돌릴 수 없어요. 이 휴대전화는 이 기기 ID와 다시 페어링하지 않아요.</string>
+    <string name="revoke_title">이 서명된 철회를 적용할까요?</string>
+    <string name="revoke_signature">Pact가 서명을 확인했어요</string>
+    <string name="revoke_signature_body">이 서명은 이 기기의 서명이에요. 누가 코드를 보냈는지는 보여 주지 않아요.</string>
+    <string name="revoke_effect">이 휴대전화가 기기를 차단해요</string>
+    <string name="revoke_effect_body">Pact가 해당 기기와의 열린 요청을 취소해요. 다른 휴대전화는 이 변경을 받지 않아요. 되돌릴 수 없어요. 이 휴대전화는 이 기기와 다시 페어링하지 않아요.</string>
+    <string name="revoked_title">Pact가 이 휴대전화에서 기기를 차단했어요</string>
+    <string name="revoked_body">Pact가 해당 기기와의 열린 요청을 취소했어요. 다른 휴대전화는 이 변경을 받지 않았어요. 이 기기를 저장한 다른 사람은 코드를 직접 확인해야 해요. 내 다른 휴대전화에서도 확인하세요.</string>
     <string name="book_lock">연락처 잠금</string>
     <string name="book_lock_title">연락처와 요청을 잠글까요?</string>
     <string name="book_choose">기기 선택</string>

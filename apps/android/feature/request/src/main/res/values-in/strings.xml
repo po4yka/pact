@@ -283,8 +283,13 @@
     <string name="request_origin">Permintaan dari</string>
     <string name="send_recipient">Perangkat penerima</string>
     <string name="review_time_up">Waktu untuk menjawab sudah lewat. Tidak ada keputusan yang dibuat.</string>
-    <string name="book_verified_revocation">Pencabutan bertanda tangan terverifikasi</string>
-    <string name="book_revoke_effect">Blokir perangkat ini beserta permintaan tertundanya di ponsel ini? Ponsel lain tidak akan menerima perubahan ini. Anda tidak dapat mengurungkannya. Ponsel ini tidak akan berpasangan dengan ID perangkat ini lagi.</string>
+    <string name="revoke_title">Terapkan pencabutan bertanda tangan ini?</string>
+    <string name="revoke_signature">Pact memverifikasi tanda tangan</string>
+    <string name="revoke_signature_body">Tanda tangan ini milik perangkat ini. Tanda tangan tidak menunjukkan siapa yang mengirim kode kepada Anda.</string>
+    <string name="revoke_effect">Ponsel ini akan memblokir perangkat</string>
+    <string name="revoke_effect_body">Pact akan membatalkan permintaan terbuka dengannya. Ponsel lain tidak akan menerima perubahan ini. Anda tidak dapat mengurungkannya. Ponsel ini tidak akan berpasangan dengan perangkat ini lagi.</string>
+    <string name="revoked_title">Pact memblokir perangkat di ponsel ini</string>
+    <string name="revoked_body">Pact membatalkan permintaan terbuka dengannya. Ponsel lain tidak menerima perubahan ini. Orang lain yang menyimpan perangkat ini harus memeriksa kode sendiri. Periksa juga di ponsel Anda yang lain.</string>
     <string name="book_lock">Kunci kontak</string>
     <string name="book_lock_title">Kunci kontak dan permintaan?</string>
     <string name="book_choose">Pilih perangkat</string>

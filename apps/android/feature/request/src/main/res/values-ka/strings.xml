@@ -284,8 +284,13 @@
     <string name="request_origin">მოთხოვნის გამგზავნი</string>
     <string name="send_recipient">მიმღები მოწყობილობა</string>
     <string name="review_time_up">პასუხის დრო გავიდა. გადაწყვეტილება არ მიღებულა.</string>
-    <string name="book_verified_revocation">ნდობის ხელმოწერილი გაუქმება შემოწმდა</string>
-    <string name="book_revoke_effect">დავბლოკო ეს მოწყობილობა და მისი მომლოდინე მოთხოვნები ამ ტელეფონზე? სხვა ტელეფონებს ეს ცვლილება არ გადაეცემა. ამის გაუქმება შეუძლებელია. ეს ტელეფონი ამ მოწყობილობის ID-სთან აღარ დაწყვილდება.</string>
+    <string name="revoke_title">გამოვიყენო ნდობის ეს ხელმოწერილი გაუქმება?</string>
+    <string name="revoke_signature">Pact-მა ხელმოწერა შეამოწმა</string>
+    <string name="revoke_signature_body">ხელმოწერა ამ მოწყობილობას ეკუთვნის. ის არ აჩვენებს, ვინ გამოგიგზავნათ კოდი.</string>
+    <string name="revoke_effect">ეს ტელეფონი მოწყობილობას დაბლოკავს</string>
+    <string name="revoke_effect_body">Pact მასთან ღია მოთხოვნებს გააუქმებს. სხვა ტელეფონები ამ ცვლილებას არ მიიღებენ. ამის გაუქმება შეუძლებელია. ეს ტელეფონი ამ მოწყობილობასთან აღარ დაწყვილდება.</string>
+    <string name="revoked_title">Pact-მა მოწყობილობა ამ ტელეფონზე დაბლოკა</string>
+    <string name="revoked_body">Pact-მა მასთან ღია მოთხოვნები გააუქმა. სხვა ტელეფონებმა ეს ცვლილება არ მიიღეს. სხვა ადამიანებმა, რომლებმაც ეს მოწყობილობა შეინახეს, კოდი თავად უნდა შეამოწმონ. შეამოწმეთ ის თქვენს სხვა ტელეფონებზეც.</string>
     <string name="book_lock">კონტაქტების ჩაკეტვა</string>
     <string name="book_lock_title">ჩავკეტო კონტაქტები და მოთხოვნები?</string>
     <string name="book_choose">მოწყობილობის არჩევა</string>

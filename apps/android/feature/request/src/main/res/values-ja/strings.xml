@@ -283,8 +283,13 @@
     <string name="request_origin">リクエスト元</string>
     <string name="send_recipient">受信する端末</string>
     <string name="review_time_up">回答できる時間が過ぎました。判断は行われていません。</string>
-    <string name="book_verified_revocation">署名付きの取り消しを検証しました</string>
-    <string name="book_revoke_effect">この端末で相手の端末とその保留中のリクエストをブロックしますか。他の端末にはこの変更は届きません。この操作は元に戻せません。この端末は、この端末IDと二度とペアリングしません。</string>
+    <string name="revoke_title">この署名付き取り消しを適用しますか。</string>
+    <string name="revoke_signature">Pactは署名を検証しました</string>
+    <string name="revoke_signature_body">この署名はこの端末のものです。誰がコードを送ったかは示しません。</string>
+    <string name="revoke_effect">この端末は相手の端末をブロックします</string>
+    <string name="revoke_effect_body">Pactはその端末との未完了のリクエストをキャンセルします。ほかの端末にはこの変更は届きません。この操作は元に戻せません。この端末は、その端末と二度とペアリングしません。</string>
+    <string name="revoked_title">Pactはこの端末で相手の端末をブロックしました</string>
+    <string name="revoked_body">Pactはその端末との未完了のリクエストをキャンセルしました。ほかの端末にはこの変更は届いていません。その端末を保存しているほかの人は、自分でコードを確認する必要があります。あなたのほかの端末でも確認してください。</string>
     <string name="book_lock">連絡先をロック</string>
     <string name="book_lock_title">連絡先とリクエストをロックしますか。</string>
     <string name="book_choose">端末を選択</string>

@@ -286,8 +286,13 @@
     <string name="request_origin">Prośba od</string>
     <string name="send_recipient">Urządzenie odbiorcy</string>
     <string name="review_time_up">Czas na odpowiedź minął. Nie podjęto decyzji.</string>
-    <string name="book_verified_revocation">Zweryfikowano podpisane cofnięcie zaufania</string>
-    <string name="book_revoke_effect">Zablokować to urządzenie i jego oczekujące prośby na tym telefonie? Inne telefony nie otrzymają tej zmiany. Tego nie można cofnąć. Ten telefon nie sparuje się ponownie z tym identyfikatorem urządzenia.</string>
+    <string name="revoke_title">Zastosować to podpisane cofnięcie zaufania?</string>
+    <string name="revoke_signature">Pact zweryfikował podpis</string>
+    <string name="revoke_signature_body">Podpis należy do tego urządzenia. Nie pokazuje, kto wysłał Ci kod.</string>
+    <string name="revoke_effect">Ten telefon zablokuje urządzenie</string>
+    <string name="revoke_effect_body">Pact anuluje otwarte prośby z nim związane. Inne telefony nie otrzymają tej zmiany. Tego nie można cofnąć. Ten telefon nie sparuje się ponownie z tym urządzeniem.</string>
+    <string name="revoked_title">Pact zablokował urządzenie na tym telefonie</string>
+    <string name="revoked_body">Pact anulował otwarte prośby z nim związane. Inne telefony nie otrzymały tej zmiany. Inne osoby, które zapisały to urządzenie, muszą same sprawdzić kod. Sprawdź go też na swoich pozostałych telefonach.</string>
     <string name="book_lock">Zablokuj dostęp do kontaktów</string>
     <string name="book_lock_title">Zablokować dostęp do kontaktów i próśb?</string>
     <string name="book_choose">Wybierz urządzenie</string>

@@ -284,8 +284,13 @@
     <string name="request_origin">Αίτημα από</string>
     <string name="send_recipient">Συσκευή παραλήπτη</string>
     <string name="review_time_up">Ο χρόνος απάντησης πέρασε. Δεν λήφθηκε απόφαση.</string>
-    <string name="book_verified_revocation">Η υπογεγραμμένη ανάκληση επαληθεύτηκε</string>
-    <string name="book_revoke_effect">Να αποκλειστούν σε αυτό το τηλέφωνο αυτή η συσκευή και τα αιτήματά της σε εκκρεμότητα; Τα άλλα τηλέφωνα δεν θα λάβουν αυτή την αλλαγή. Αυτό δεν αναιρείται. Αυτό το τηλέφωνο δεν θα κάνει ξανά σύζευξη με αυτό το αναγνωριστικό συσκευής.</string>
+    <string name="revoke_title">Να εφαρμοστεί αυτή η υπογεγραμμένη ανάκληση;</string>
+    <string name="revoke_signature">Το Pact επαλήθευσε την υπογραφή</string>
+    <string name="revoke_signature_body">Η υπογραφή ανήκει σε αυτή τη συσκευή. Δεν δείχνει ποιος σας έστειλε τον κωδικό.</string>
+    <string name="revoke_effect">Αυτό το τηλέφωνο θα αποκλείσει τη συσκευή</string>
+    <string name="revoke_effect_body">Το Pact θα ακυρώσει τα ανοιχτά αιτήματα με αυτήν. Τα άλλα τηλέφωνα δεν θα λάβουν αυτή την αλλαγή. Αυτό δεν αναιρείται. Αυτό το τηλέφωνο δεν θα κάνει ξανά σύζευξη με αυτή τη συσκευή.</string>
+    <string name="revoked_title">Το Pact απέκλεισε τη συσκευή σε αυτό το τηλέφωνο</string>
+    <string name="revoked_body">Το Pact ακύρωσε τα ανοιχτά αιτήματα με αυτήν. Τα άλλα τηλέφωνα δεν έλαβαν αυτή την αλλαγή. Άλλα άτομα που αποθήκευσαν αυτή τη συσκευή πρέπει να ελέγξουν μόνα τους τον κωδικό. Ελέγξτε τον και στα άλλα τηλέφωνά σας.</string>
     <string name="book_lock">Κλείδωμα επαφών</string>
     <string name="book_lock_title">Να κλειδωθούν οι επαφές και τα αιτήματα;</string>
     <string name="book_choose">Επιλογή συσκευής</string>

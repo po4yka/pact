@@ -256,7 +256,9 @@ internal class InboxDirectory(
         contents.applyRevocation(it, preview)
         val blocked = mutableState.value.message == InboxMessage.Revoked
         if (mutableRoute.value == RequestRoute.Check && blocked) {
-            mutableRoute.value = RequestRoute.Inbox
+            mutableState.update { state -> state.copy(message = null) }
+            mutableRoute.value = RequestRoute.Revoked(preview)
+            refreshHistory()
         }
     }
 
