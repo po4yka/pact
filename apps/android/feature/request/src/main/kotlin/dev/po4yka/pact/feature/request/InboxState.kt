@@ -36,7 +36,14 @@ enum class InboxMessage {
     PromptCancelled,
     Revoked,
     Removed,
+    /** The change after the confirmation did not finish. */
     RevocationFailed,
+
+    /** The text or the file has no signed revocation. */
+    NotRevocation,
+
+    /** The core did not verify the revocation for a saved device. */
+    RevocationUnverified,
     Cancelled,
     HistoryCleared,
     Restored,
@@ -117,6 +124,9 @@ sealed interface RequestRoute {
 
     /** The tools for the devices of the user and for recovery. */
     data object Manage : RequestRoute
+
+    /** The ways to give the revocation code of a contact who lost a phone. */
+    data object Check : RequestRoute
 
     /** The tools of these screens change the directory, so the model loads it again after them. */
     val hasTools: Boolean

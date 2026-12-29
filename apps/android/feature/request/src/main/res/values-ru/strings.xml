@@ -181,7 +181,13 @@
     <string name="book_export">Подготовить код отзыва</string>
     <string name="book_export_body">Сохраните подписанный код отдельно от телефона. Если потеряете телефон, передайте код контактам. Любой обладатель кода может отозвать доверие к этому устройству.</string>
     <string name="book_import">Проверить код отзыва</string>
-    <string name="book_import_body">Прочитать код из буфера обмена и проверить подписи? Перед блокировкой вы увидите данные устройства.</string>
+    <string name="check_title">Для потерянного телефона контакта</string>
+    <string name="check_body">Используйте код отзыва, который ваш контакт сохранил для потерянного телефона. Pact проверит подпись и покажет вам устройство.</string>
+    <string name="check_paste">Вставить код</string>
+    <string name="check_note">Pact ничего не изменит, пока вы не подтвердите.</string>
+    <string name="check_not_code">Это не код отзыва Pact.</string>
+    <string name="check_unverified">Pact не удалось проверить подписанный код отзыва для сохранённого устройства.</string>
+    <string name="check_ask">Попросите у контакта полный код.</string>
     <string name="book_save">Передать код на хранение</string>
     <string name="book_paste_rejected">Pact не удалось открыть сообщение. Проверьте выбранное устройство и сообщение.</string>
     <string name="arrival_title">Проверить это сообщение?</string>

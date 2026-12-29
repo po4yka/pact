@@ -7,6 +7,7 @@ import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
 import dev.po4yka.pact.core.ffi.SavedDevice
 import kotlinx.coroutines.currentCoroutineContext
@@ -157,6 +158,11 @@ internal class InboxDirectory(
         mutableRoute.value = RequestRoute.Blocked
     }
 
+    fun openCheck() = withBook {
+        mutableState.update { state -> state.copy(message = null) }
+        mutableRoute.value = RequestRoute.Check
+    }
+
     fun openManage() = withBook { mutableRoute.value = RequestRoute.Manage }
 
     /** The screen of the blocked devices stays open while it has a device to show. */
@@ -223,21 +229,44 @@ internal class InboxDirectory(
         mutableState.update { state -> state.copy(message = InboxMessage.HistoryCleared) }
     }
 
-    suspend fun previewRevocation(engine: PersistentRequests, bytes: ByteArray?) {
+    /** A result that comes after the user left the screen does not show on a different one. */
+    fun previewRevocation(event: ByteArray?) = withBook { engine ->
+        mutableState.update { it.copy(message = null, action = it.action + 1) }
         contents.revocation.value = null
+        val screen = mutableRoute.value
         val target =
             try {
-                bytes?.let { engine.previewRevocation(it) }
+                event?.let { engine.previewRevocation(it) }
             } catch (error: RequestException) {
                 if (error.failure == RequestFailure.OutcomeUnknown) throw error
                 null
             }
         currentCoroutineContext().ensureActive()
+        if (mutableRoute.value != screen) return@withBook
         if (target == null) {
-            mutableState.update { it.copy(message = InboxMessage.RevocationFailed) }
+            val message =
+                if (event == null) InboxMessage.NotRevocation else InboxMessage.RevocationUnverified
+            mutableState.update { it.copy(message = message) }
         } else {
             contents.revocation.value = target
         }
+    }
+
+    fun applyRevocation(preview: RevocationPreview) = withBook {
+        contents.applyRevocation(it, preview)
+        val blocked = mutableState.value.message == InboxMessage.Revoked
+        if (mutableRoute.value == RequestRoute.Check && blocked) {
+            mutableRoute.value = RequestRoute.Inbox
+        }
+    }
+
+    /** The list does not show an unconfirmed preview or an error that asks for the code. */
+    fun closeCheck() {
+        contents.revocation.value = null
+        mutableState.update { state ->
+            state.copy(message = state.message?.takeUnless { it.asksForCode })
+        }
+        mutableRoute.value = RequestRoute.Inbox
     }
 
     fun withBook(block: suspend (PersistentRequests) -> Unit) {

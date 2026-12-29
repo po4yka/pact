@@ -250,6 +250,7 @@
     <string name="paper_failed">Não foi possível criar a cópia de emergência. Confira o armazenamento disponível e exporte a revogação de novo.</string>
     <string name="paper_help">Confira uma cópia impressa ou informe a perda de um celular. Escanear não revoga um dispositivo.</string>
     <string name="paper_scan">Escanear cópia de emergência</string>
+    <string name="check_scan_note">Escaneie todos os códigos, salve o arquivo .pact e depois abra-o aqui.</string>
     <string name="paper_invalid">Não foi possível verificar a cópia de emergência. Use todas as páginas de uma mesma impressão.</string>
     <string name="paper_confirm">Assinaturas verificadas para %1$s. Compare este ID com um registro confiável guardado separadamente da impressão. Se for apenas um teste, toque em “Cancelar”. Toque em “Salvar um arquivo .pact” ou “Compartilhar revogação” somente se o celular estiver perdido.</string>
     <string name="policy_history">Histórico de confiança e permissões</string>

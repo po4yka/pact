@@ -250,6 +250,7 @@
     <string name="paper_failed">A vészhelyzeti példányt nem sikerült létrehozni. Ellenőrizze a szabad tárhelyet, és exportálja újra a visszavonást.</string>
     <string name="paper_help">Ellenőrizzen egy nyomtatott példányt, vagy jelentsen be egy elveszett telefont. A beolvasás nem von vissza eszközt.</string>
     <string name="paper_scan">Vészhelyzeti példány beolvasása</string>
+    <string name="check_scan_note">Olvassa be az összes kódot, mentse a .pact fájlt, majd nyissa meg itt.</string>
     <string name="paper_invalid">A vészhelyzeti példányt nem sikerült ellenőrizni. Egyetlen nyomat összes oldalát használja.</string>
     <string name="paper_confirm">Az aláírások ellenőrizve ehhez: %1$s. Hasonlítsa össze ezt az azonosítót a nyomattól külön tárolt, megbízható feljegyzéssel. Ha ez csak próba, koppintson a „Mégse” gombra. A „.pact fájl mentése” vagy „Visszavonás megosztása” gombra csak akkor koppintson, ha a telefon elveszett.</string>
     <string name="policy_history">Bizalmi előzmények és jogosultságok</string>

@@ -171,7 +171,13 @@
     <string name="book_export">Chuẩn bị mã thu hồi</string>
     <string name="book_export_body">Lưu mã đã ký ở nơi ngoài điện thoại này. Nếu mất điện thoại, hãy đưa mã cho các liên hệ. Bất kỳ ai có mã này đều thu hồi được thiết bị này.</string>
     <string name="book_import">Kiểm tra mã thu hồi</string>
-    <string name="book_import_body">Đọc mã từ bảng nhớ tạm và kiểm tra chữ ký? Bạn có thể xem lại thiết bị trước khi chặn.</string>
+    <string name="check_title">Dành cho điện thoại bị mất của một liên hệ</string>
+    <string name="check_body">Dùng mã thu hồi mà liên hệ của bạn đã lưu cho điện thoại bị mất. Pact kiểm tra chữ ký và cho bạn xem thiết bị.</string>
+    <string name="check_paste">Dán mã</string>
+    <string name="check_note">Pact không thay đổi gì cho đến khi bạn xác nhận.</string>
+    <string name="check_not_code">Đây không phải mã thu hồi Pact.</string>
+    <string name="check_unverified">Pact không xác minh được bản thu hồi có chữ ký cho thiết bị đã lưu nào.</string>
+    <string name="check_ask">Hãy hỏi liên hệ của bạn để lấy mã đầy đủ.</string>
     <string name="book_save">Chia sẻ mã để cất giữ</string>
     <string name="book_paste_rejected">Pact không mở được tin nhắn này. Kiểm tra thiết bị đã chọn và tin nhắn.</string>
     <string name="arrival_title">Kiểm tra tin nhắn này?</string>

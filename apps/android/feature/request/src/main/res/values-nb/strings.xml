@@ -179,7 +179,13 @@
     <string name="book_export">Lag en tilbakekallingskode</string>
     <string name="book_export_body">Lagre den signerte koden et annet sted enn på denne telefonen. Hvis du mister telefonen, gi koden til kontaktene dine. Alle som har denne koden, kan tilbakekalle denne enheten.</string>
     <string name="book_import">Kontroller en tilbakekallingskode</string>
-    <string name="book_import_body">Lese koden fra utklippstavlen og kontrollere signaturene i den? Du kan se gjennom enheten før du blokkerer den.</string>
+    <string name="check_title">For en kontakts mistede telefon</string>
+    <string name="check_body">Bruk tilbakekallingskoden som kontakten din lagret for den mistede telefonen. Pact kontrollerer signaturen og viser deg enheten.</string>
+    <string name="check_paste">Lim inn koden</string>
+    <string name="check_note">Pact endrer ingenting før du bekrefter.</string>
+    <string name="check_not_code">Dette er ikke en tilbakekallingskode for Pact.</string>
+    <string name="check_unverified">Pact kunne ikke verifisere den signerte tilbakekallingen for en lagret enhet.</string>
+    <string name="check_ask">Be kontakten din om den fullstendige koden.</string>
     <string name="book_save">Del koden for oppbevaring</string>
     <string name="book_paste_rejected">Pact kunne ikke åpne denne meldingen. Kontroller den valgte enheten og meldingen.</string>
     <string name="arrival_title">Kontrollere denne meldingen?</string>

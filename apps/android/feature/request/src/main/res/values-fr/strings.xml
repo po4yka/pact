@@ -180,7 +180,13 @@
     <string name="book_export">Préparer un code de révocation</string>
     <string name="book_export_body">Conservez le code signé hors de ce téléphone. En cas de perte du téléphone, donnez le code à vos contacts. Toute personne qui possède ce code peut révoquer cet appareil.</string>
     <string name="book_import">Vérifier un code de révocation</string>
-    <string name="book_import_body">Lire le code dans le presse-papiers et vérifier ses signatures ? Vous pourrez examiner l’appareil avant de le bloquer.</string>
+    <string name="check_title">Pour le téléphone perdu d’un contact</string>
+    <string name="check_body">Utilisez le code de révocation que votre contact a enregistré pour le téléphone perdu. Pact vérifie la signature et vous montre l’appareil.</string>
+    <string name="check_paste">Coller le code</string>
+    <string name="check_note">Pact ne modifie rien tant que vous n’avez pas confirmé.</string>
+    <string name="check_not_code">Ce n’est pas un code de révocation Pact.</string>
+    <string name="check_unverified">Pact n’a pas pu vérifier la révocation signée d’un appareil enregistré.</string>
+    <string name="check_ask">Demandez le code complet à votre contact.</string>
     <string name="book_save">Partager le code pour le conserver</string>
     <string name="book_paste_rejected">Pact n’a pas pu ouvrir ce message. Vérifiez l’appareil sélectionné et le message.</string>
     <string name="arrival_title">Vérifier ce message ?</string>

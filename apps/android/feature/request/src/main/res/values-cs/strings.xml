@@ -181,7 +181,13 @@
     <string name="book_export">Připravit kód odvolání</string>
     <string name="book_export_body">Podepsaný kód uložte mimo tento telefon. Pokud o telefon přijdete, předejte kód svým kontaktům. Kdokoli s tímto kódem může toto zařízení odvolat.</string>
     <string name="book_import">Ověřit kód odvolání</string>
-    <string name="book_import_body">Načíst kód ze schránky a zkontrolovat jeho podpisy? Než zařízení zablokujete, můžete ho zkontrolovat.</string>
+    <string name="check_title">Pro ztracený telefon kontaktu</string>
+    <string name="check_body">Použijte kód odvolání, který si váš kontakt uložil pro ztracený telefon. Pact zkontroluje podpis a zobrazí vám zařízení.</string>
+    <string name="check_paste">Vložit kód</string>
+    <string name="check_note">Dokud nic nepotvrdíte, Pact nic nezmění.</string>
+    <string name="check_not_code">Toto není kód odvolání z aplikace Pact.</string>
+    <string name="check_unverified">Pact nemohl ověřit podepsané odvolání uloženého zařízení.</string>
+    <string name="check_ask">Požádejte svůj kontakt o celý kód.</string>
     <string name="book_save">Sdílet kód k úschově</string>
     <string name="book_paste_rejected">Pact nemohl tuto zprávu otevřít. Zkontrolujte vybrané zařízení a zprávu.</string>
     <string name="arrival_title">Zkontrolovat tuto zprávu?</string>

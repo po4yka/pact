@@ -132,7 +132,8 @@ class DirectoryToolsTest {
         compose.onNodeWithText(LOSS).performClick()
         compose.onNodeWithText("My phone is lost").assertIsDisplayed()
         compose.onNodeWithText(CHECK).performClick()
-        compose.onNodeWithText("Cancel").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(RequestRoute.Check, model.route.value) }
+        compose.runOnIdle { model.back() }
         compose.onNodeWithText(PAIR).performClick()
         compose.runOnIdle { assertTrue(model.route.value is RequestRoute.Pairing) }
     }
@@ -158,11 +159,12 @@ class DirectoryToolsTest {
     }
 
     @Test
-    fun theRequestsOfferTheCheckForABlockedDevice() {
+    fun theRequestsLeaveTheCheckToContacts() {
         contacts = persistentListOf()
         directory.saved = persistentListOf(saved(blocked = true))
         show(directory = false)
-        compose.onNodeWithText(CHECK).assertIsDisplayed()
+        compose.onNodeWithText(PREPARE).assertIsDisplayed()
+        compose.onNodeWithText(CHECK).assertDoesNotExist()
         compose.onNodeWithText(MANAGE).assertDoesNotExist()
     }
 

@@ -180,7 +180,13 @@
     <string name="book_export">הכנת קוד לביטול אמון</string>
     <string name="book_export_body">יש לשמור את הקוד החתום מחוץ לטלפון הזה. אם הטלפון אובד, יש למסור את הקוד לאנשי הקשר שלך. כל מי שיש לו את הקוד הזה יכול לבטל את האמון במכשיר הזה.</string>
     <string name="book_import">בדיקת קוד לביטול אמון</string>
-    <string name="book_import_body">לקרוא את הקוד מלוח ההעתקה ולבדוק את החתימות שלו? אפשר לעיין במכשיר לפני החסימה.</string>
+    <string name="check_title">לטלפון שאבד לאיש קשר</string>
+    <string name="check_body">יש להשתמש בקוד לביטול אמון שאיש הקשר שמר עבור הטלפון שאבד. ‏Pact בודק את החתימה ומציג את המכשיר.</string>
+    <string name="check_paste">הדבקת הקוד</string>
+    <string name="check_note">‏Pact לא משנה דבר עד לאישור שלך.</string>
+    <string name="check_not_code">זה אינו קוד לביטול אמון של Pact.</string>
+    <string name="check_unverified">‏Pact לא הצליח לאמת את ביטול האמון החתום עבור מכשיר שמור.</string>
+    <string name="check_ask">יש לבקש מאיש הקשר את הקוד המלא.</string>
     <string name="book_save">שיתוף הקוד לשמירה</string>
     <string name="book_paste_rejected">\u200FPact לא הצליח לפתוח את ההודעה הזו. יש לבדוק את המכשיר שנבחר ואת ההודעה.</string>
     <string name="arrival_title">לבדוק את ההודעה הזו?</string>

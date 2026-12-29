@@ -179,7 +179,13 @@
     <string name="book_export">ნდობის გაუქმების კოდის მომზადება</string>
     <string name="book_export_body">ხელმოწერილი კოდი ამ ტელეფონისგან მოშორებით შეინახეთ. თუ ტელეფონს დაკარგავთ, კოდი თქვენს კონტაქტებს მიეცით. ამ კოდის მქონე ნებისმიერ პირს შეუძლია ამ მოწყობილობის ნდობის გაუქმება.</string>
     <string name="book_import">ნდობის გაუქმების კოდის შემოწმება</string>
-    <string name="book_import_body">წავიკითხო კოდი გაცვლის ბუფერიდან და შევამოწმო მისი ხელმოწერები? დაბლოკვამდე მოწყობილობის განხილვა შეგიძლიათ.</string>
+    <string name="check_title">კონტაქტის დაკარგული ტელეფონისთვის</string>
+    <string name="check_body">გამოიყენეთ ნდობის გაუქმების კოდი, რომელიც თქვენმა კონტაქტმა დაკარგული ტელეფონისთვის შეინახა. Pact ამოწმებს ხელმოწერას და გაჩვენებთ მოწყობილობას.</string>
+    <string name="check_paste">კოდის ჩასმა</string>
+    <string name="check_note">სანამ არ დაადასტურებთ, Pact არაფერს ცვლის.</string>
+    <string name="check_not_code">ეს Pact-ის ნდობის გაუქმების კოდი არ არის.</string>
+    <string name="check_unverified">Pact-მა შენახული მოწყობილობის ნდობის ხელმოწერილი გაუქმება ვერ შეამოწმა.</string>
+    <string name="check_ask">სთხოვეთ თქვენს კონტაქტს სრული კოდი.</string>
     <string name="book_save">კოდის შესანახად გაზიარება</string>
     <string name="book_paste_rejected">Pact-მა ეს შეტყობინება ვერ გახსნა. შეამოწმეთ არჩეული მოწყობილობა და შეტყობინება.</string>
     <string name="arrival_title">შევამოწმო ეს შეტყობინება?</string>

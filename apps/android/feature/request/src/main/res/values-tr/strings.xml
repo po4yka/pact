@@ -179,7 +179,13 @@
     <string name="book_export">Güven iptali kodu hazırla</string>
     <string name="book_export_body">İmzalı kodu bu telefondan uzakta saklayın. Telefonu kaybederseniz kodu kişilerinize verin. Bu koda sahip olan herkes bu cihazın güvenini geri alabilir.</string>
     <string name="book_import">Güven iptali kodunu kontrol et</string>
-    <string name="book_import_body">Kod panodan okunup imzaları kontrol edilsin mi? Engellemeden önce cihazı inceleyebilirsiniz.</string>
+    <string name="check_title">Bir kişinin kayıp telefonu için</string>
+    <string name="check_body">Kişinizin kayıp telefon için kaydettiği güven iptali kodunu kullanın. Pact imzayı kontrol eder ve size cihazı gösterir.</string>
+    <string name="check_paste">Kodu yapıştır</string>
+    <string name="check_note">Siz onaylayana kadar Pact hiçbir şeyi değiştirmez.</string>
+    <string name="check_not_code">Bu bir Pact güven iptali kodu değil.</string>
+    <string name="check_unverified">Pact, kayıtlı bir cihaz için imzalı güven iptalini doğrulayamadı.</string>
+    <string name="check_ask">Kişinizden kodun tamamını isteyin.</string>
     <string name="book_save">Saklamak için kodu paylaş</string>
     <string name="book_paste_rejected">Pact bu mesajı açamadı. Seçilen cihazı ve mesajı kontrol edin.</string>
     <string name="arrival_title">Bu mesaj kontrol edilsin mi?</string>

@@ -249,6 +249,7 @@
     <string name="paper_failed">Không tạo được bản sao khẩn cấp. Kiểm tra dung lượng còn trống và xuất lại bản thu hồi.</string>
     <string name="paper_help">Kiểm tra bản sao đã in hoặc báo mất điện thoại. Việc quét không thu hồi thiết bị.</string>
     <string name="paper_scan">Quét bản sao khẩn cấp</string>
+    <string name="check_scan_note">Quét mọi mã, lưu tệp .pact rồi mở tệp tại đây.</string>
     <string name="paper_invalid">Không xác minh được bản sao khẩn cấp. Dùng đủ mọi trang của cùng một bản in.</string>
     <string name="paper_confirm">Đã xác minh chữ ký cho %1$s. So sánh ID này với bản ghi tin cậy được cất riêng khỏi bản in. Nếu đây chỉ là thử nghiệm, chạm “Hủy”. Chỉ chạm “Lưu tệp .pact” hoặc “Chia sẻ bản thu hồi” nếu đã mất điện thoại.</string>
     <string name="policy_history">Lịch sử tin cậy và quyền</string>

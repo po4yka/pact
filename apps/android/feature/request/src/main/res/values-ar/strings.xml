@@ -176,7 +176,13 @@
     <string name="book_export">تجهيز رمز إلغاء الثقة</string>
     <string name="book_export_body">يجب حفظ الرمز الموقّع بعيدًا عن هذا الهاتف. إذا فقدت الهاتف، يمكنك إعطاء الرمز لجهات اتصالك. يمكن لأي شخص لديه هذا الرمز إلغاء الثقة بهذا الجهاز.</string>
     <string name="book_import">فحص رمز إلغاء الثقة</string>
-    <string name="book_import_body">هل تتم قراءة الرمز من الحافظة وفحص توقيعاته؟ يمكنك مراجعة الجهاز قبل حظره.</string>
+    <string name="check_title">لهاتف مفقود يخص إحدى جهات الاتصال</string>
+    <string name="check_body">يجب استخدام رمز إلغاء الثقة الذي حفظته جهة الاتصال للهاتف المفقود. يتحقق Pact من التوقيع ويعرض لك الجهاز.</string>
+    <string name="check_paste">لصق الرمز</string>
+    <string name="check_note">لا يغيّر Pact أي شيء قبل أن تؤكد.</string>
+    <string name="check_not_code">هذا ليس رمز إلغاء ثقة من Pact.</string>
+    <string name="check_unverified">تعذر على Pact التحقق من إلغاء الثقة الموقّع لجهاز محفوظ.</string>
+    <string name="check_ask">يجب طلب الرمز الكامل من جهة الاتصال.</string>
     <string name="book_save">مشاركة الرمز للاحتفاظ به</string>
     <string name="book_paste_rejected">تعذر على Pact فتح هذه الرسالة. يجب فحص الجهاز المحدد والرسالة.</string>
     <string name="arrival_title">هل يتم فحص هذه الرسالة؟</string>

@@ -77,6 +77,11 @@ fun transferSlots(
                     TransferPlace.Remote ->
                         RemoteActions(model, book, null, {}, directory = invitation == null)
                     TransferPlace.Management -> ManageDevicesRow(model, book)
+                    TransferPlace.RevocationFile -> RevocationFile(model, book)
+                    TransferPlace.RevocationCopy ->
+                        ToolGroup(R.string.manage_paper, R.string.check_scan_note) {
+                            ScanEmergency(model, radio)
+                        }
                 }
             }
         },
@@ -264,6 +269,33 @@ private fun ReceiveFiles(
     RadioActions(radio, null) { open(decodeFile(it)) }
     received?.let { packet -> ConfirmRevocation(model, book, packet) { received = null } }
 }
+
+@Composable
+private fun RevocationFile(model: InboxModel, book: ContactBook) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var notice by remember { mutableStateOf<Int?>(null) }
+    val open = documentPicker { uri ->
+        model.dismissMessage()
+        scope.launch {
+            attemptTransfer({ notice = R.string.transfer_error }) {
+                model.checkFile(book, decodeFile(context.readDocument(uri, Document.Packet)))
+            }
+        }
+    }
+    DirectoryRow(
+        R.string.transfer_open,
+        DesignR.drawable.symbol_description,
+        disclosure = false,
+        onClick = open,
+    )
+    TransferNotice(notice) { notice = null }
+}
+
+internal fun InboxModel.checkFile(book: ContactBook, file: TransferPacket) =
+    withSelection(book, RequestRoute.Check) {
+        previewRevocation(file.packet.takeIf { file.revocation })
+    }
 
 private suspend fun Context.packetFile(value: IncomingTransfer): ByteArray {
     if (value.uri != null) return readDocument(value.uri, Document.Packet)

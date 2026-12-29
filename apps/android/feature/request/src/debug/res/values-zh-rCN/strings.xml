@@ -247,6 +247,7 @@
     <string name="paper_failed">无法创建紧急副本。检查可用存储空间，然后重新导出撤销。</string>
     <string name="paper_help">检查打印的副本或报告丢失的手机。扫描不会撤销设备。</string>
     <string name="paper_scan">扫描紧急副本</string>
+    <string name="check_scan_note">扫描所有代码，保存 .pact 文件，然后在此处打开。</string>
     <string name="paper_invalid">无法验证紧急副本。使用同一次打印的全部页面。</string>
     <string name="paper_confirm">%1$s 的签名已验证。将此 ID 与独立于打印件保存的可信记录比对。如果只是测试，请点按“取消”。仅当手机丢失时点按“保存 .pact 文件”或“分享撤销”。</string>
     <string name="policy_history">信任历史记录和权限</string>

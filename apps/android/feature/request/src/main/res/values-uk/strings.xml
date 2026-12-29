@@ -181,7 +181,13 @@
     <string name="book_export">Підготувати код відкликання</string>
     <string name="book_export_body">Зберігайте підписаний код поза цим телефоном. Якщо втратите телефон, передайте код своїм контактам. Будь-хто, хто має цей код, може відкликати цей пристрій.</string>
     <string name="book_import">Перевірити код відкликання</string>
-    <string name="book_import_body">Прочитати код із буфера обміну та перевірити його підписи? Ви зможете переглянути пристрій, перш ніж заблокувати його.</string>
+    <string name="check_title">Для втраченого телефону контакту</string>
+    <string name="check_body">Скористайтеся кодом відкликання, який ваш контакт зберіг для втраченого телефону. Pact перевірить підпис і покаже вам пристрій.</string>
+    <string name="check_paste">Вставити код</string>
+    <string name="check_note">Pact нічого не змінить, доки ви не підтвердите.</string>
+    <string name="check_not_code">Це не код відкликання Pact.</string>
+    <string name="check_unverified">Pact не вдалося перевірити підписане відкликання для збереженого пристрою.</string>
+    <string name="check_ask">Попросіть у контакту повний код.</string>
     <string name="book_save">Поділитися кодом для зберігання</string>
     <string name="book_paste_rejected">Pact не вдалося відкрити це повідомлення. Перевірте вибраний пристрій і повідомлення.</string>
     <string name="arrival_title">Перевірити це повідомлення?</string>

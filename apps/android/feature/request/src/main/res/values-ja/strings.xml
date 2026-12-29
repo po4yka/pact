@@ -178,7 +178,13 @@
     <string name="book_export">取り消しコードを準備</string>
     <string name="book_export_body">署名付きコードをこの端末の外に保存してください。端末を紛失した場合は、そのコードを連絡先に渡してください。このコードを持つ人は、この端末を取り消せます。</string>
     <string name="book_import">取り消しコードを確認</string>
-    <string name="book_import_body">クリップボードからコードを読み取って、署名を確認しますか。ブロックする前に端末を確認できます。</string>
+    <string name="check_title">連絡先の相手が紛失した電話向け</string>
+    <string name="check_body">連絡先の相手が紛失した電話用に保存した取り消しコードを使用してください。Pactが署名を確認し、端末を表示します。</string>
+    <string name="check_paste">コードを貼り付け</string>
+    <string name="check_note">確定するまで、Pactは何も変更しません。</string>
+    <string name="check_not_code">これはPactの取り消しコードではありません。</string>
+    <string name="check_unverified">Pactは、保存済みの端末の署名付き取り消しを検証できませんでした。</string>
+    <string name="check_ask">連絡先の相手に完全なコードを送ってもらってください。</string>
     <string name="book_save">保管用にコードを共有</string>
     <string name="book_paste_rejected">Pactはこのメッセージを開けませんでした。選択した端末とメッセージを確認してください。</string>
     <string name="arrival_title">このメッセージを確認しますか。</string>

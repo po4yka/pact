@@ -250,6 +250,7 @@
     <string name="paper_failed">Copia de urgență nu a putut fi creată. Verifică spațiul de stocare disponibil și exportă din nou revocarea.</string>
     <string name="paper_help">Verifică o copie tipărită sau raportează un telefon pierdut. Scanarea nu revocă un dispozitiv.</string>
     <string name="paper_scan">Scanează copia de urgență</string>
+    <string name="check_scan_note">Scanează toate codurile, salvează fișierul .pact, apoi deschide-l aici.</string>
     <string name="paper_invalid">Copia de urgență nu a putut fi verificată. Folosește toate paginile dintr-un singur exemplar tipărit.</string>
     <string name="paper_confirm">Semnături verificate pentru %1$s. Compară acest ID cu o înregistrare de încredere păstrată separat de foaia tipărită. Dacă este doar un test, atinge „Anulează”. Atinge „Salvează un fișier .pact” sau „Partajează revocarea” doar dacă telefonul este pierdut.</string>
     <string name="policy_history">Istoricul încrederii și permisiunile</string>

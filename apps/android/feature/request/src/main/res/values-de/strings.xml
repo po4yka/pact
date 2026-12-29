@@ -179,7 +179,13 @@
     <string name="book_export">Widerrufscode vorbereiten</string>
     <string name="book_export_body">Speichern Sie den signierten Code getrennt von diesem Telefon. Verlieren Sie das Telefon, geben Sie den Code an Ihre Kontakte. Wer diesen Code hat, kann dieses Gerät widerrufen.</string>
     <string name="book_import">Widerrufscode prüfen</string>
-    <string name="book_import_body">Den Code aus der Zwischenablage lesen und seine Signaturen prüfen? Vor dem Blockieren können Sie das Gerät ansehen.</string>
+    <string name="check_title">Für das verlorene Telefon eines Kontakts</string>
+    <string name="check_body">Verwenden Sie den Widerrufscode, den Ihr Kontakt für das verlorene Telefon gespeichert hat. Pact prüft die Signatur und zeigt Ihnen das Gerät.</string>
+    <string name="check_paste">Code einfügen</string>
+    <string name="check_note">Pact ändert nichts, bis Sie bestätigen.</string>
+    <string name="check_not_code">Dies ist kein Pact-Widerrufscode.</string>
+    <string name="check_unverified">Pact konnte den signierten Widerruf für ein gespeichertes Gerät nicht verifizieren.</string>
+    <string name="check_ask">Bitten Sie Ihren Kontakt um den vollständigen Code.</string>
     <string name="book_save">Code zum Aufbewahren teilen</string>
     <string name="book_paste_rejected">Pact konnte diese Nachricht nicht öffnen. Prüfen Sie das ausgewählte Gerät und die Nachricht.</string>
     <string name="arrival_title">Diese Nachricht prüfen?</string>

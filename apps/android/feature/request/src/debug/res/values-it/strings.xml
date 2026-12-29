@@ -250,6 +250,7 @@
     <string name="paper_failed">Impossibile creare la copia di emergenza. Controlla lo spazio disponibile ed esporta di nuovo la revoca.</string>
     <string name="paper_help">Controlla una copia stampata o segnala un telefono smarrito. La scansione non revoca un dispositivo.</string>
     <string name="paper_scan">Scansiona copia di emergenza</string>
+    <string name="check_scan_note">Scansiona tutti i codici, salva il file .pact e poi aprilo qui.</string>
     <string name="paper_invalid">Impossibile verificare la copia di emergenza. Usa tutte le pagine di una sola stampa.</string>
     <string name="paper_confirm">Firme verificate per %1$s. Confronta questo ID con un dato attendibile conservato separatamente dalla stampa. Se è solo una prova, tocca “Annulla”. Tocca “Salva un file .pact” o “Condividi revoca” solo se il telefono è perso.</string>
     <string name="policy_history">Cronologia della fiducia e permessi</string>

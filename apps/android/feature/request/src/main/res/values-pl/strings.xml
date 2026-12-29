@@ -181,7 +181,13 @@
     <string name="book_export">Przygotuj kod cofnięcia zaufania</string>
     <string name="book_export_body">Zapisz podpisany kod poza tym telefonem. W razie utraty telefonu przekaż kod swoim kontaktom. Każdy, kto ma ten kod, może cofnąć zaufanie do tego urządzenia.</string>
     <string name="book_import">Sprawdź kod cofnięcia zaufania</string>
-    <string name="book_import_body">Odczytać kod ze schowka i sprawdzić jego podpisy? Przed zablokowaniem można przejrzeć urządzenie.</string>
+    <string name="check_title">Dla utraconego telefonu kontaktu</string>
+    <string name="check_body">Użyj kodu cofnięcia zaufania, który Twój kontakt zapisał dla utraconego telefonu. Pact sprawdzi podpis i pokaże Ci urządzenie.</string>
+    <string name="check_paste">Wklej kod</string>
+    <string name="check_note">Pact niczego nie zmieni, dopóki nie potwierdzisz.</string>
+    <string name="check_not_code">To nie jest kod Pact do cofnięcia zaufania.</string>
+    <string name="check_unverified">Pact nie mógł zweryfikować podpisanego cofnięcia zaufania do zapisanego urządzenia.</string>
+    <string name="check_ask">Poproś swój kontakt o pełny kod.</string>
     <string name="book_save">Udostępnij kod do przechowania</string>
     <string name="book_paste_rejected">Pact nie mógł otworzyć tej wiadomości. Sprawdź wybrane urządzenie i wiadomość.</string>
     <string name="arrival_title">Sprawdzić tę wiadomość?</string>

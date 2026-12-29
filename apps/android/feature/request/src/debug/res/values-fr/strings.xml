@@ -250,6 +250,7 @@
     <string name="paper_failed">Impossible de créer la copie d’urgence. Vérifiez l’espace de stockage disponible et exportez de nouveau la révocation.</string>
     <string name="paper_help">Vérifiez une copie imprimée ou signalez un téléphone perdu. Le scan ne révoque aucun appareil.</string>
     <string name="paper_scan">Scanner la copie d’urgence</string>
+    <string name="check_scan_note">Scannez tous les codes, enregistrez le fichier .pact, puis ouvrez-le ici.</string>
     <string name="paper_invalid">Impossible de vérifier la copie d’urgence. Utilisez toutes les pages d’une même impression.</string>
     <string name="paper_confirm">Signatures vérifiées pour %1$s. Comparez cet identifiant avec une référence de confiance conservée séparément de l’impression. S’il s’agit seulement d’un test, touchez « Annuler ». Ne touchez « Enregistrer un fichier .pact » ou « Partager la révocation » que si le téléphone est perdu.</string>
     <string name="policy_history">Historique de confiance et autorisations</string>

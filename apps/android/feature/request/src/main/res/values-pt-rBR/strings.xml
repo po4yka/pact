@@ -180,7 +180,13 @@
     <string name="book_export">Preparar um código de revogação</string>
     <string name="book_export_body">Salve o código assinado fora deste celular. Se você perder o celular, entregue o código aos seus contatos. Qualquer pessoa com este código pode revogar este dispositivo.</string>
     <string name="book_import">Conferir um código de revogação</string>
-    <string name="book_import_body">Ler o código da área de transferência e conferir as assinaturas dele? Você pode revisar o dispositivo antes de bloqueá-lo.</string>
+    <string name="check_title">Para o celular perdido de um contato</string>
+    <string name="check_body">Use o código de revogação que seu contato salvou para o celular perdido. O Pact verifica a assinatura e mostra o dispositivo a você.</string>
+    <string name="check_paste">Colar o código</string>
+    <string name="check_note">O Pact não muda nada até você confirmar.</string>
+    <string name="check_not_code">Este não é um código de revogação do Pact.</string>
+    <string name="check_unverified">O Pact não conseguiu verificar a revogação assinada de um dispositivo salvo.</string>
+    <string name="check_ask">Peça ao seu contato o código completo.</string>
     <string name="book_save">Compartilhar o código para guardá-lo</string>
     <string name="book_paste_rejected">O Pact não conseguiu abrir esta mensagem. Confira o dispositivo selecionado e a mensagem.</string>
     <string name="arrival_title">Conferir esta mensagem?</string>

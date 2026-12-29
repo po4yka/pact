@@ -172,7 +172,13 @@
     <string name="book_export">रिवोकेशन कोड तैयार करें</string>
     <string name="book_export_body">साइन किया गया कोड इस फ़ोन से अलग कहीं सेव करें। फ़ोन खो जाए तो कोड अपने संपर्कों को दें। जिसके पास यह कोड हो, वह इस डिवाइस का भरोसा रद्द कर सकता है।</string>
     <string name="book_import">रिवोकेशन कोड जाँचें</string>
-    <string name="book_import_body">क्लिपबोर्ड से कोड पढ़ें और उसके हस्ताक्षर जाँचें? ब्लॉक करने से पहले डिवाइस देखा जा सकता है।</string>
+    <string name="check_title">किसी संपर्क के खोए हुए फ़ोन के लिए</string>
+    <string name="check_body">वह रिवोकेशन कोड इस्तेमाल करें जो आपके संपर्क ने खोए हुए फ़ोन के लिए सेव किया था। Pact हस्ताक्षर जाँचता है और आपको डिवाइस दिखाता है।</string>
+    <string name="check_paste">कोड पेस्ट करें</string>
+    <string name="check_note">आपके पुष्टि करने तक Pact कुछ नहीं बदलता।</string>
+    <string name="check_not_code">यह Pact रिवोकेशन कोड नहीं है।</string>
+    <string name="check_unverified">Pact सेव किए गए डिवाइस का साइन किया गया रिवोकेशन सत्यापित नहीं कर सका।</string>
+    <string name="check_ask">अपने संपर्क से पूरा कोड माँगें।</string>
     <string name="book_save">सुरक्षित रखने के लिए कोड शेयर करें</string>
     <string name="book_paste_rejected">Pact यह संदेश नहीं खोल सका। चुना हुआ डिवाइस और संदेश जाँचें।</string>
     <string name="arrival_title">यह संदेश जाँचें?</string>

@@ -23,6 +23,8 @@ internal fun messageText(message: InboxMessage, contactLabel: String, durable: B
         InboxMessage.Revoked -> stringResource(R.string.book_revoked)
         InboxMessage.Removed -> stringResource(R.string.book_removed)
         InboxMessage.RevocationFailed -> stringResource(R.string.book_invalid)
+        InboxMessage.NotRevocation -> stringResource(R.string.check_not_code)
+        InboxMessage.RevocationUnverified -> stringResource(R.string.check_unverified)
         InboxMessage.Cancelled -> stringResource(R.string.book_cancelled)
         InboxMessage.HistoryCleared -> stringResource(R.string.history_cleared)
         InboxMessage.NothingUsable -> stringResource(R.string.inbox_paste_nothing)

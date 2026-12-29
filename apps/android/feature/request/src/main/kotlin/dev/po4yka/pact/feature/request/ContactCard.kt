@@ -176,6 +176,7 @@ internal fun DirectoryRow(
     supporting: String? = null,
     expanded: Boolean? = null,
     count: Int? = null,
+    disclosure: Boolean = true,
     onClick: () -> Unit,
 ) {
     val title = stringResource(label)
@@ -198,20 +199,24 @@ internal fun DirectoryRow(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 count?.let { Text("$it", style = MaterialTheme.typography.bodyLarge) }
-                Icon(
-                    painterResource(
-                        if (expanded == null) R.drawable.request_disclosure
-                        else R.drawable.request_expand,
-                    ),
-                    contentDescription = null,
-                    Modifier.rotate(if (expanded == true) EXPANDED_ROTATION else 0f),
-                )
+                if (disclosure) DisclosureIcon(expanded)
             }
         },
         supportingContent = supporting?.let { { Text(it) } },
     ) {
         Text(title)
     }
+}
+
+@Composable
+private fun DisclosureIcon(expanded: Boolean?) {
+    Icon(
+        painterResource(
+            if (expanded == null) R.drawable.request_disclosure else R.drawable.request_expand,
+        ),
+        contentDescription = null,
+        Modifier.rotate(if (expanded == true) EXPANDED_ROTATION else 0f),
+    )
 }
 
 @Composable
