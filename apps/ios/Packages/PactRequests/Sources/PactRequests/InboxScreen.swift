@@ -42,7 +42,11 @@ struct InboxScreen: View {
             selection
             messageSection
             if model.hasContact {
-                if showsRows { rows }
+                if showsRows {
+                    InboxCards(model: model, directory: directory, contact: label, now: now) {
+                        cancelling = true
+                    }
+                }
                 #if DEBUG
                     if paused {
                         PausedNote()
@@ -203,126 +207,12 @@ struct InboxScreen: View {
                     #endif
                     FingerprintBlock(fingerprint: selected.fingerprint, copyOwner: selected.name)
                 }
-                if model.outgoing || model.incoming != nil {
-                    Button(model.cancelAction, role: .destructive) { cancelling = true }
-                }
             }
         }
-    }
-
-    @ViewBuilder private var rows: some View {
-        Section {
-            if model.incoming == nil, !model.outgoing, !model.answer {
-                Text(requestsText("No requests."))
-                    .accessibilityIdentifier("inbox.empty")
-            }
-            if let incoming = model.incoming {
-                incomingRow(incoming)
-            }
-            if model.outgoing {
-                row(
-                    headline: model.outgoingIntent.headline(label, incoming: false),
-                    detail: nil,
-                    waiting: true,
-                    kind: .request,
-                    identifier: "inbox.outgoing"
-                )
-            }
-            if model.answer {
-                row(
-                    headline: requestsText("Your answer to \(label)"),
-                    detail: nil,
-                    kind: .answer,
-                    identifier: "inbox.answer"
-                )
-            }
-        }
-    }
-
-    private func incomingRow(_ incoming: ApprovalReview) -> some View {
-        Button {
-            Task { await model.openIncoming() }
-        } label: {
-            incomingLabel(incoming)
-        }
-        .foregroundStyle(Color(uiColor: .label))
-        .accessibilityHint(Text(requestsText("Review the request")))
-        .accessibilityIdentifier("inbox.incoming")
-    }
-
-    /// The label of the incoming row. VoiceOver reads the chevron as "Forward" if it is not
-    /// hidden and the row is not a button.
-    func incomingLabel(_ incoming: ApprovalReview) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(
-                    incoming.terms.intent.headline(label, incoming: true)
-                )
-                .font(.headline)
-                DeadlineText(
-                    expiresAt: incoming.expiresAt,
-                    freshness: incoming.freshness,
-                    now: now
-                )
-                .font(.subheadline)
-                .foregroundStyle(Color(uiColor: .label))
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Image(systemName: "chevron.forward")
-                .accessibilityHidden(true)
-        }
-        .contentShape(Rectangle())
-    }
-
-    private func row(
-        headline: LocalizedStringResource,
-        detail: LocalizedStringResource?,
-        waiting: Bool = false,
-        kind: SendKind,
-        identifier: String
-    ) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(headline)
-                .font(.headline)
-            if let detail {
-                Text(detail)
-                    .font(.subheadline)
-                    .foregroundStyle(Color(uiColor: .label))
-            }
-            if waiting {
-                SentStatus(deadline: model.outgoingDeadline, now: now) {
-                    sendAgain(kind, headline: headline, identifier: identifier)
-                }
-            } else {
-                sendAgain(kind, headline: headline, identifier: identifier)
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(identifier)
     }
 }
 
 extension InboxScreen {
-    @ViewBuilder
-    private func sendAgain(
-        _ kind: SendKind,
-        headline: LocalizedStringResource,
-        identifier: String
-    ) -> some View {
-        if model.canResend(kind) {
-            let action =
-                kind == .request
-                ? requestsText("Send this request") : requestsText("Send this answer")
-            Button(action) { model.send(kind) }
-                .buttonStyle(.borderless)
-                .tint(Color(uiColor: .label))
-                .accessibilityLabel(
-                    Text("\(String(localized: action)). \(String(localized: headline))")
-                )
-                .accessibilityIdentifier("\(identifier).sendAgain")
-        }
-    }
-
     private var immediateCheck: some View {
         Button {
             Task { await model.sendContactCheck() }
