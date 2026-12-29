@@ -7,6 +7,7 @@ import android.view.WindowManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -364,6 +365,10 @@ class ConfirmationDialogTest {
     /**
      * Gives the window of the dialog the focus, or takes it away, as the window manager does when
      * the step becomes visible or hidden. Robolectric gives no focus to a dialog window by itself.
+     *
+     * The helper sends the snapshot notification itself. Compose sends it from a dispatcher that
+     * all tests in the JVM share. An earlier test can leave that dispatcher blocked, and then the
+     * dialog does not see the new focus.
      */
     private fun focusDialog(focused: Boolean) {
         val root = checkNotNull(ShadowDialog.getLatestDialog().window).decorView.parent
@@ -373,6 +378,7 @@ class ConfirmationDialogTest {
                 .invoke(root, focused)
         }
         shadowOf(Looper.getMainLooper()).idle()
+        compose.runOnUiThread { Snapshot.sendApplyNotifications() }
         compose.mainClock.advanceTimeBy(FRAMES)
     }
 
