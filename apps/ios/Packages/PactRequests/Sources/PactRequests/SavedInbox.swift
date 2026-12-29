@@ -1,10 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-#if DEBUG
-    public import Foundation
-#else
-    import Foundation
-#endif
+public import Foundation
 public import Observation
 public import PactCoreFFI
 import PactHandover
