@@ -133,6 +133,11 @@ class ReleaseProductsTest(unittest.TestCase):
                     check.check_ios(self.app)
                 asset.unlink()
 
+    def test_ios_share_extension(self) -> None:
+        (self.app / "PlugIns/PactShare.appex").mkdir(parents=True)
+        with self.assertRaisesRegex(check.InvalidArtifact, "share extension"):
+            check.check_ios(self.app)
+
     def test_nested_ios_libraries(self) -> None:
         library = self.app / "Frameworks/Unexpected.framework/Unexpected"
         library.parent.mkdir(parents=True)

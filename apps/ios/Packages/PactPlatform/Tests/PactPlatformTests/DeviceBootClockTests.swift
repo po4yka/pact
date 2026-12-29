@@ -1,32 +1,40 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import Foundation
-import PactCoreFFI
+import Darwin
+import Dispatch
+import Synchronization
 import Testing
 
 @testable import PactPlatform
 
 struct DeviceBootClockTests {
-    private let id = UUID().uuidString
+    private let name = "/pact-\(UInt32.random(in: 0...UInt32.max))"
 
     @Test
-    func normalizesTheBootIdAndConvertsWholeMilliseconds() throws {
-        let sample = try #require(
-            DeviceBootClock.sample(uuid: Array(id.lowercased().utf8) + [0], nanos: 999_999_999)
-        )
-        #expect(sample.bootID == id)
-        #expect(sample.elapsedMillis == 999)
+    func allReadersGetTheNumberOfTheFirstReader() {
+        defer { unsafe shm_unlink(name) }
+        let ids = Mutex<[String?]>([])
+        DispatchQueue.concurrentPerform(iterations: 64) { _ in
+            let id = DeviceBootClock.bootID(memory: name)
+            ids.withLock { $0.append(id) }
+        }
+        let seen = Set(ids.withLock { $0 })
+        #expect(seen.count == 1 && !seen.contains(nil))
+    }
+
+    /// The test removes the memory, because it cannot restart the system.
+    @Test
+    func newMemoryGetsANewNumber() {
+        defer { unsafe shm_unlink(name) }
+        let first = DeviceBootClock.bootID(memory: name)
+        unsafe shm_unlink(name)
+        #expect(first != nil)
+        #expect(DeviceBootClock.bootID(memory: name) != first)
     }
 
     @Test
-    func rejectsMissingOrMalformedEvidence() {
-        let uuid = Array(id.utf8) + [0]
-        let zero = Array("00000000-0000-0000-0000-000000000000".utf8) + [0]
-        let malformed = [UInt8(255)] + Array(uuid.dropFirst())
-        for bad in [[], Array(id.utf8), uuid + [0], zero, malformed] {
-            #expect(DeviceBootClock.sample(uuid: bad, nanos: 10) == nil)
-        }
-        #expect(DeviceBootClock.sample(uuid: uuid, nanos: 0) == nil)
+    func aRefusedNameGivesNoIdentifier() {
+        #expect(DeviceBootClock.bootID(memory: "/" + String(repeating: "x", count: 64)) == nil)
     }
 
     #if targetEnvironment(simulator)

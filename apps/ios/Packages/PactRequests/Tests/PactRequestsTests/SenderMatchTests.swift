@@ -2,6 +2,7 @@
 
 #if DEBUG
     import Foundation
+    import PactHandover
     import SwiftUI
     import Synchronization
     import Testing
@@ -10,7 +11,7 @@
     @testable import PactRequests
 
     /// A capsule with correct framing. The core rejects other bytes before it looks for the contact.
-    private func framedCapsule(route: UInt8) -> Data {
+    func framedCapsule(route: UInt8) -> Data {
         var bytes: [UInt8] = [0xA3, 0, 0xA4, 0, 1, 1, 2, 2, 0x58, 32]
         bytes += [UInt8](repeating: 7, count: 32)
         bytes += [3, 0x58, 32]

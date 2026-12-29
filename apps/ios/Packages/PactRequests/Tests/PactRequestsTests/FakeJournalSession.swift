@@ -45,6 +45,8 @@
             var rotations: [Data] = []
             /// The device of each signed revocation. Without it, the check fails.
             var preview: RevocationPreview?
+            /// Each revocation that the user confirms fails.
+            var failsRevocation = false
             /// The next portable calls fail.
             var fails = false
             var unlockFailure: ApprovalError?
@@ -65,6 +67,9 @@
 
         func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot {
             if case .previewRevocation = action, state.withLock({ $0.preview == nil }) {
+                throw ApprovalError.internalFailure
+            }
+            if case .applyRevocation = action, state.withLock({ $0.failsRevocation }) {
                 throw ApprovalError.internalFailure
             }
             return state.withLock {

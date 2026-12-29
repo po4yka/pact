@@ -229,15 +229,15 @@ The user selected SwiftLint. It adds rules that `swift format` and the compiler 
 - The plans `Pact.xctestplan` and `PactPackages.xctestplan` in `apps/ios/` each have a default configuration and one configuration per sanitizer. `apps/ios/sanitize.sh` runs both plans with the selected sanitizer.
 - The sanitizer configurations do not run the tests in `apps/ios/ui-test-variants.json`. A separate CI job runs them in the Default configuration. These tests repeat the screens of other UI tests in another language, appearance or text size, or they test the audit helper with the audit probe screen of a debug build. Thus the sanitizer jobs still run all application code, except the audit probe screen of a debug build ([apps/ios/README.md](../apps/ios/README.md), "Scripts").
 - The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI and the Rust tests of the slot ABI ([§3.6](#36-dynamic-analysis-in-ci)).
-- The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
+- The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code. The application has only one inline C function, a call of `shm_open` ([ADR-055](adr/0055-ios-boot-identifier.md)).
 
 ### 5.6. Enhanced Security
 
 The application target enables Enhanced Security with enforced memory tagging ([ARCHITECTURE.md §13.5](ARCHITECTURE.md#135-process-protection)). Soft mode MUST NOT stay in the release configuration by accident, so a check refuses it.
 
-- `tools/check_enhanced_security.py` reads `apps/ios/Pact/Pact.entitlements`. Each key of the table in ARCHITECTURE.md §13.5 MUST have its exact value. Each other key that starts with `com.apple.security.hardened-process` is refused with each value. Keys of other areas are permitted.
+- `tools/check_enhanced_security.py` reads `apps/ios/Pact/Pact.entitlements` and `apps/ios/PactShare/PactShare.entitlements`. Each key of the table in ARCHITECTURE.md §13.5 MUST have its exact value. Each other key that starts with `com.apple.security.hardened-process` is refused with each value. Keys of other areas are permitted.
 - The script refuses a conditional value of a checked build setting in `project.pbxproj`. The project has no `.xcconfig` file.
-- The script reads the build settings of the target `Pact` from `xcodebuild` for Debug, Release, and the SDKs `iphoneos` and `iphonesimulator`. The required values are in the script.
+- The script reads the build settings of the targets `Pact` and `PactShare` from `xcodebuild` for Debug, Release, and the SDKs `iphoneos` and `iphonesimulator`. The required values are in the script.
 - `apps/ios/check-enhanced-security.sh` runs the script, then builds the configuration Release for a generic iOS device without signing. The build checks the link and rejects trial symbols in the executable. CI runs this check with the [normal Release framework](../apps/ios/README.md#scripts) and repeats it with the trial XCFramework in the lint job. The executable MUST have only the `arm64` slice, because the XCFramework has no `arm64e` slice. A signed device build needs a provisioning profile, so the check does not read the signed entitlements of a device build.
 - The unit tests of the script are in `tools/test_check_enhanced_security.py`. The `repo` job runs them on Linux without Xcode.
 - The check does not show that a device enforces memory tagging. The device tests of [ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests) do that.
@@ -408,7 +408,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | markdownlint-cli2, rumdl | markdownlint-cli2 needs Node.js for one check; rumdl is a 0.x release. The documents follow the review standard of the project |
 | `gitleaks-action` | License is not open source; GitHub secret scanning replaces it |
 | prek, pre-commit | The user selected lefthook |
-| Clang static analyzer | No C or Objective-C code in the applications |
+| Clang static analyzer | One inline C function in the applications, and no Objective-C code |
 
 ## 10. Open items
 

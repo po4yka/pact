@@ -7,6 +7,7 @@
 #endif
 public import Observation
 public import PactCoreFFI
+import PactHandover
 
 /// A durable service. Both the saved inbox and the pairing use this session.
 public protocol JournalSession: PairingSession, PaymentSession {
@@ -68,6 +69,9 @@ public final class SavedInbox {
                 if pending == nil { fileWaiting = false }
             }
         }
+        /// The file of the share extension, and its bytes while they are in `pending`.
+        @ObservationIgnored var sharedFile: URL?
+        @ObservationIgnored var sharedBytes: Data?
         /// The result of the route lookup for the waiting capsule.
         var senderMatch: SenderMatch?
         var invalidFile = false
@@ -215,7 +219,7 @@ public final class SavedInbox {
             archiveKeyPending = false
             trust = .empty
             invitation = nil
-            pending = nil
+            pending = sharedBytes == nil ? nil : pending
             invalidFile = false
             readingFile = false
         #endif
@@ -242,8 +246,10 @@ public final class SavedInbox {
         !busy && pairing == nil && (inbox?.canSwitch ?? true)
     }
 
-    func update(_ action: JournalAction) async {
-        guard canSwitch else { return }
+    /// Returns true only when the session completed `action` and the directory shows its result.
+    @discardableResult
+    func update(_ action: JournalAction) async -> Bool {
+        guard canSwitch else { return false }
         let start = generation
         busy = true
         newContact = nil
@@ -252,28 +258,30 @@ public final class SavedInbox {
         do {
             if inbox?.hasContact == false {
                 lock()
-                return
+                return false
             }
             inbox?.retire()
             inbox = nil
             if snapshot == nil {
-                guard case .list = action else { return }
+                guard case .list = action else { return false }
                 try await session.unlock(
                     reason: ApprovalPromptReason.openJournal
                 )
-                guard start == generation else { return }
+                guard start == generation else { return false }
             }
             let next = try await session.perform(
                 action,
                 reason: String(localized: requestsText("Create a revocation for this device"))
             )
-            guard start == generation else { return }
+            guard start == generation else { return false }
             try await loadPolicy(next, after: action)
+            return start == generation
         } catch {
-            guard start == generation else { return }
+            guard start == generation else { return false }
             if snapshot != nil {
                 let message = (error as? ApprovalError ?? .internalFailure).journalMessage
-                return await recover(from: error, message)
+                await recover(from: error, message)
+                return false
             }
             let retryHistory = checkHistoryAfterUnlock
             let retryRef = historyRef
@@ -281,6 +289,7 @@ public final class SavedInbox {
             historyRef = retryRef
             checkHistoryAfterUnlock = retryHistory
             failure = (error as? ApprovalError ?? .internalFailure).journalMessage
+            return false
         }
     }
 
@@ -426,10 +435,12 @@ extension SavedInbox {
     }
 }
 
-enum RevocationText {
+/// The text form of a signed revocation.
+public nonisolated enum RevocationText {
     static let prefix = "pact-revoke1:"
 
-    static func encode(_ data: Data) -> String {
+    /// The text of `data`, which the user can paste.
+    public static func encode(_ data: Data) -> String {
         prefix + CapsuleText.encode(data).dropFirst(CapsuleText.prefix.count)
     }
 

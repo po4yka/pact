@@ -4,6 +4,7 @@ import Foundation
 import PactAbout
 import PactCoreFFI
 import PactDesign
+import PactHandover
 import PactRequests
 import PactVault
 import SwiftUI
@@ -24,6 +25,7 @@ struct RootView: View {
     #if DEBUG
         var trial: TrialSessionHolder?
         @State private var importNotice: String?
+        @Environment(\.scenePhase) private var scenePhase
     #endif
     @State private var tab = RootTab.vault
     @State private var practiceOrigin = RootTab.vault
@@ -118,26 +120,15 @@ struct RootView: View {
                 replyExercise = false
                 selection.wrappedValue = .requests
             }
-            .onOpenURL { url in
-                guard url.isFileURL, let trial else { return }
+            .onOpenURL { open($0, in: selection) }
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                guard phase == .active, let file = SharedCapsule.file,
+                    trial?.receiveShared(file) == true
+                else { return }
                 showingAbout = false
                 replyExercise = false
                 codeExercise = false
-                importNotice = nil
-                switch trial.receive(url) {
-                case .contacts: selection.wrappedValue = .contacts
-                case .requests: selection.wrappedValue = .requests
-                case .needsLock:
-                    selection.wrappedValue = .requests
-                    importNotice = String(
-                        localized: "Set a screen lock, then open the shared item again."
-                    )
-                case .unavailable:
-                    importNotice = String(
-                        localized:
-                            "Pact could not open this item. Stop screen recording if active, then open the item again."
-                    )
-                }
+                selection.wrappedValue = .requests
             }
             .alert(
                 "Open again",
@@ -159,6 +150,30 @@ struct RootView: View {
         tab.select(practiceOrigin, vault: vault)
         practiceOrigin = .vault
     }
+
+    #if DEBUG
+        private func open(_ url: URL, in selection: Binding<RootTab>) {
+            guard url.isFileURL, let trial else { return }
+            showingAbout = false
+            replyExercise = false
+            codeExercise = false
+            importNotice = nil
+            switch trial.receive(url) {
+            case .contacts: selection.wrappedValue = .contacts
+            case .requests: selection.wrappedValue = .requests
+            case .needsLock:
+                selection.wrappedValue = .requests
+                importNotice = String(
+                    localized: "Set a screen lock, then open the shared item again."
+                )
+            case .unavailable:
+                importNotice = String(
+                    localized:
+                        "Pact could not open this item. Stop screen recording if active, then open the item again."
+                )
+            }
+        }
+    #endif
 
     private var contactsAction: (() -> Void)? {
         guard trialEnabled else { return nil }

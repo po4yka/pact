@@ -130,6 +130,8 @@ def check_ios(bundle: Path) -> None:
     info = bundle / "Info.plist"
     if not info.is_file():
         raise InvalidArtifact(f"{bundle}: missing Info.plist")
+    if (bundle / "PlugIns").exists():
+        raise InvalidArtifact(f"{bundle}: the share extension is part of the trial only")
     for path in app_files(bundle):
         if not path.is_file() or path.stat().st_size > MAX_FILE:
             raise InvalidArtifact(f"{path}: cannot check app file")
