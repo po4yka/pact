@@ -366,21 +366,6 @@ extension PresentationTests {
     }
 
     #if DEBUG
-        @Test func archiveEntryKeepsDisplaySeparatorsOutOfTheSubmittedKey() {
-            let key = String(repeating: "0a23b45f", count: 8)
-            #expect(ArchiveKeyEntry.canSubmit(key))
-            let grouped = key.fingerprintLines(of: 4)
-            #expect(grouped.split(separator: "\n").count == 4)
-            #expect(ArchiveKeyEntry.compact(grouped) == key)
-            #expect(ArchiveKeyEntry.compact(" \(grouped)\n") == key)
-            for invalid in [
-                grouped, String(key.dropLast()), key + "f", key.uppercased(),
-                String(key.dropLast()) + "g", String(key.dropLast(2)) + "а",
-            ] {
-                #expect(!ArchiveKeyEntry.canSubmit(invalid))
-            }
-        }
-
         @Test func theTimeOfAnActionIsUTCTextAndShowsTheLocalDay() throws {
             let date = try #require(ActionTime.date("2030-04-15 22:30"))
             #expect(ActionTime.text(date) == "2030-04-15 22:30")

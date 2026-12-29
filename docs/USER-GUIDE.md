@@ -156,7 +156,7 @@ After pairing, keep three items in separate safe places away from your phone. Us
 | --- | --- | --- |
 | Signed revocation for this phone | Select **Prepare a revocation code**. On iPhone, then select **Create a revocation for this device**. Sign and save the `.pact` file. | Anyone with this file can cause contacts to revoke this phone. The archive does not contain the file. |
 | Encrypted archive | Open **Manage devices and recovery** and select **Create encrypted archive**. Save the `.pactarchive` file. Pact shows the recovery key only after it saves the file. If you cancel the save, or if the save fails, create a new archive. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
-| Recovery key | Write down all 64 characters before you select **I stored the key**. The key has four numbered rows. Do not enter the row numbers when you restore. You can use another app to store the key. If Pact locks before you store it, create a new archive. | Anyone with both the key and the archive can read the data. |
+| Recovery key | Write down all 64 characters before you select **I stored the key**. The key has four numbered rows. Do not enter the row numbers when you restore. On iPhone, you enter the key in the same four rows, or you paste the full key into one row. Pact shows the row and the position of a character that is not valid. You can use another app to store the key. If Pact locks before you store it, create a new archive. | Anyone with both the key and the archive can read the data. |
 
 ### Keep and check a paper copy
 

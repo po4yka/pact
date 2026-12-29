@@ -11,19 +11,6 @@
         @Entry public var archiveHaptics: Binding<Bool>?
     }
 
-    enum ArchiveKeyEntry {
-        /// A key copied in groups can contain spaces and line breaks.
-        static func compact(_ input: String) -> String { input.filter { !$0.isWhitespace } }
-
-        static func hasValidCharacters(_ input: String) -> Bool {
-            input.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
-        }
-
-        static func canSubmit(_ input: String) -> Bool {
-            input.utf8.count == 64 && hasValidCharacters(input)
-        }
-    }
-
     struct ArchivePanel: View {
         let model: SavedInbox
         let showRequests: (() -> Void)?
@@ -35,7 +22,7 @@
         @State private var document: TransferFile?
         @State private var created = NewArchiveKey()
         @State private var file: Data?
-        @State private var key = ""
+        @State private var key = RecoveryKeyDraft()
         /// Fixed while the panel is open, because a restore creates the identity.
         @State private var restores: Bool
         @State private var restored = false
@@ -159,7 +146,7 @@
     }
 
     extension ArchivePanel {
-        private var restore: some View {
+        @ViewBuilder private var restore: some View {
             Section {
                 Text(
                     requestsText(
@@ -167,17 +154,19 @@
                     )
                 )
                 Button(requestsText("Open encrypted archive")) { importing = true }
-                if let file {
+                if file != nil {
                     DeviceNameField(draft: model.deviceName)
-                    recoveryKeyInput
+                }
+            }
+            if let file {
+                RecoveryKeyEntry(draft: $key)
+                Section {
                     Button(requestsText("Restore data and create new identity")) {
-                        guard ArchiveKeyEntry.canSubmit(ArchiveKeyEntry.compact(key)),
-                            model.acceptsDeviceName()
-                        else { return }
-                        let submitted = ArchiveKeyEntry.compact(key)
+                        guard key.canSubmit, model.acceptsDeviceName() else { return }
+                        let submitted = key.key
                         Task { await perform(.restore(file: file, key: submitted)) }
                     }
-                    .disabled(!ArchiveKeyEntry.canSubmit(ArchiveKeyEntry.compact(key)))
+                    .disabled(!key.canSubmit)
                 }
             }
         }
@@ -228,7 +217,7 @@
 
         private func forget() {
             model.archiveKeyPending = false
-            key = ""
+            key = RecoveryKeyDraft()
             document = nil
             created = NewArchiveKey()
             file = nil
@@ -238,33 +227,6 @@
             retired = true
             forget()
             dismiss()
-        }
-    }
-
-    private extension ArchivePanel {
-        @ViewBuilder var recoveryKeyInput: some View {
-            let entry = ArchiveKeyEntry.compact(key)
-            Text(
-                requestsText(
-                    "Enter the 64 characters. Use 0–9 and lowercase a–f. You can include spaces."
-                )
-            )
-            SecureField(text: $key) { Text(requestsText("Recovery key")) }
-                .textInputAutocapitalization(.never)
-                .sensitiveTextEntry()
-                .keyboardType(.asciiCapable)
-                .privacySensitive()
-            Text(requestsText("\(entry.count) of 64 characters"))
-                .monospacedDigit()
-                .accessibilityIdentifier("archive.key.count")
-            if !ArchiveKeyEntry.hasValidCharacters(entry) {
-                Text(
-                    requestsText(
-                        "The key contains an invalid character. Use only 0–9 and lowercase a–f."
-                    )
-                )
-                .accessibilityIdentifier("archive.key.error")
-            }
         }
     }
 #endif
