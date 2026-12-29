@@ -25,6 +25,8 @@ xcodebuild archive -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'g
 
 Do not submit an archive with a beta or RC icon to the App Store. The icon is part of the binary, so make a new archive without `PACT_ICON_VARIANT`.
 
+Each build for an iPhone needs a development profile for its bundle ID with the App Group `group.dev.po4yka.pact`, Data Protection and Enhanced Security. [ADR-055](../../docs/adr/0055-ios-boot-identifier.md) gives the use of the group. Xcode makes the profile when you add `-allowProvisioningUpdates`.
+
 ## Open the app
 
 Pact checks the local store without an authentication prompt. An empty store starts the welcome guide. Select **Go to vault** to continue to setup. An existing vault opens the entry screen. If the check fails, select **Check again**. Pact offers **Create vault** only for an empty store. If iOS kept the keys of a deleted vault, Pact shows **Vault unavailable**. Select **Delete old keys** and confirm. Then you can create a new vault. You cannot recover the earlier vault.

@@ -27,6 +27,54 @@ extension SavedPairingUITests {
         XCTAssertTrue(element(app, "directory.manage").waitForExistence(timeout: Self.timeout))
     }
 
+    /// The code is a real signed revocation of the other phone. The result is there only after the
+    /// core saved the change.
+    @MainActor
+    func testARevocationCodeBlocksTheDeviceAfterTheConfirmation() throws {
+        let configuration = FlowConfiguration(name: "en")
+        let app = openDirectory(configuration, extra: ["-PactUITestRevocation"])
+        pair(app, configuration)
+        tap(app, "directory.revocation")
+        tap(app, "revocation.paste")
+        let block = element(app, "revocation.confirm.action")
+        XCTAssertTrue(block.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(app.staticTexts["Test iPhone"].exists)
+        capture(app, name: "revocation-confirm")
+        try auditInClearView(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        tap(app, "revocation.confirm.cancel")
+        XCTAssertTrue(block.waitForNonExistence(timeout: Self.timeout))
+        XCTAssertFalse(element(app, "revocation.done").exists, "Cancel does not block the device")
+        tap(app, "revocation.paste")
+        tap(app, "revocation.confirm.action")
+        XCTAssertTrue(element(app, "revocation.done").waitForExistence(timeout: Self.timeout))
+        XCTAssertFalse(element(app, "revocation.paste").exists)
+        capture(app, name: "revocation-result")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        tap(app, "revocation.done")
+        XCTAssertTrue(
+            element(app, "directory.blocked").waitForExistence(timeout: Self.pairingTimeout)
+        )
+        XCTAssertFalse(element(app, "directory.openContact").exists)
+    }
+
+    @MainActor
+    func testARevocationThatIsNotSavedShowsNoResult() {
+        let configuration = FlowConfiguration(name: "en")
+        let app = openDirectory(
+            configuration,
+            extra: ["-PactUITestRevocation", "-PactUITestRevocationFails"]
+        )
+        pair(app, configuration)
+        tap(app, "directory.revocation")
+        tap(app, "revocation.paste")
+        tap(app, "revocation.confirm.action")
+        XCTAssertTrue(
+            element(app, "directory.failure").waitForExistence(timeout: Self.pairingTimeout)
+        )
+        XCTAssertFalse(element(app, "revocation.done").exists)
+        XCTAssertFalse(element(app, "directory.blocked").exists)
+    }
+
     @MainActor
     func testEachToolForDevicesOpensFromTheManageScreen() throws {
         let configuration = FlowConfiguration(name: "en")

@@ -25,9 +25,10 @@ let package = Package(
     targets: [
         .target(
             name: "PactPlatform",
-            dependencies: ["PactCoreFFI"],
+            dependencies: ["PactCoreFFI", "PactPosix"],
             swiftSettings: strictSettings
         ),
+        .systemLibrary(name: "PactPosix"),
         .testTarget(
             name: "PactPlatformTests",
             dependencies: ["PactPlatform", "PactCoreFFI"],
