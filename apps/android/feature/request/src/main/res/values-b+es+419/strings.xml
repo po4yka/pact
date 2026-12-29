@@ -187,7 +187,6 @@
     <string name="check_not_code">Este no es un código de revocación de Pact.</string>
     <string name="check_unverified">Pact no pudo verificar la revocación firmada de un dispositivo guardado.</string>
     <string name="check_ask">Pídele a tu contacto el código completo.</string>
-    <string name="book_save">Compartir el código para guardarlo</string>
     <string name="book_paste_rejected">Pact no pudo abrir este mensaje. Comprueba el dispositivo seleccionado y el mensaje.</string>
     <string name="arrival_title">¿Comprobar este mensaje?</string>
     <string name="arrival_body">Este mensaje indica tu emparejamiento con este contacto. Pact todavía no verificó al remitente. Esta comprobación no firma una respuesta.</string>

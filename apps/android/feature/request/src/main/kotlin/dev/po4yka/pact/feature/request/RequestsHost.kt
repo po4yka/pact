@@ -89,12 +89,7 @@ fun RequestsHost(
                 current.lookup,
             )
         is RequestRoute.Export ->
-            ExportRevocation(
-                current.text,
-                model::back,
-                modifier.backPreview(backProgress),
-                transfers,
-            )
+            transfers?.revoke?.invoke(current.text, modifier.backPreview(backProgress))
         RequestRoute.Blocked -> BlockedDevicesScreen(model, modifier.backPreview(backProgress))
         RequestRoute.Manage ->
             ManageRoute(

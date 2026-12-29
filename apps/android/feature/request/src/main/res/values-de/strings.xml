@@ -186,7 +186,6 @@
     <string name="check_not_code">Dies ist kein Pact-Widerrufscode.</string>
     <string name="check_unverified">Pact konnte den signierten Widerruf für ein gespeichertes Gerät nicht verifizieren.</string>
     <string name="check_ask">Bitten Sie Ihren Kontakt um den vollständigen Code.</string>
-    <string name="book_save">Code zum Aufbewahren teilen</string>
     <string name="book_paste_rejected">Pact konnte diese Nachricht nicht öffnen. Prüfen Sie das ausgewählte Gerät und die Nachricht.</string>
     <string name="arrival_title">Diese Nachricht prüfen?</string>
     <string name="arrival_body">Diese Nachricht nennt Ihre Kopplung mit diesem Kontakt. Pact hat den Absender noch nicht geprüft. Diese Prüfung signiert keine Antwort.</string>

@@ -186,7 +186,6 @@
     <string name="check_not_code">Det här är ingen återkallelsekod för Pact.</string>
     <string name="check_unverified">Pact kunde inte verifiera den signerade återkallelsen för en sparad enhet.</string>
     <string name="check_ask">Be din kontakt om den fullständiga koden.</string>
-    <string name="book_save">Dela koden för förvaring</string>
     <string name="book_paste_rejected">Pact kunde inte öppna meddelandet. Kontrollera den valda enheten och meddelandet.</string>
     <string name="arrival_title">Kontrollera det här meddelandet?</string>
     <string name="arrival_body">Meddelandet hänvisar till din parkoppling med den här kontakten. Pact har ännu inte verifierat avsändaren. Den här kontrollen signerar inget svar.</string>

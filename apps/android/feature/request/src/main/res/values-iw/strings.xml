@@ -187,7 +187,6 @@
     <string name="check_not_code">זה אינו קוד לביטול אמון של Pact.</string>
     <string name="check_unverified">‏Pact לא הצליח לאמת את ביטול האמון החתום עבור מכשיר שמור.</string>
     <string name="check_ask">יש לבקש מאיש הקשר את הקוד המלא.</string>
-    <string name="book_save">שיתוף הקוד לשמירה</string>
     <string name="book_paste_rejected">\u200FPact לא הצליח לפתוח את ההודעה הזו. יש לבדוק את המכשיר שנבחר ואת ההודעה.</string>
     <string name="arrival_title">לבדוק את ההודעה הזו?</string>
     <string name="arrival_body">ההודעה הזו מזהה את הצימוד שלך עם איש הקשר הזה. Pact עדיין לא אימת את השולח. הבדיקה הזו אינה חותמת על תשובה.</string>

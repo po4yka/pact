@@ -185,7 +185,6 @@
     <string name="check_not_code">Ini bukan kod penarikan balik Pact.</string>
     <string name="check_unverified">Pact tidak dapat menentusahkan penarikan balik yang ditandatangani bagi peranti yang disimpan.</string>
     <string name="check_ask">Minta kod penuh daripada kenalan anda.</string>
-    <string name="book_save">Kongsi kod untuk simpanan</string>
     <string name="book_paste_rejected">Pact tidak dapat membuka mesej ini. Periksa peranti yang dipilih dan mesej itu.</string>
     <string name="arrival_title">Semak mesej ini?</string>
     <string name="arrival_body">Mesej ini mengenal pasti gandingan anda dengan kenalan ini. Pact belum menentusahkan pengirim. Semakan ini tidak menandatangani jawapan.</string>

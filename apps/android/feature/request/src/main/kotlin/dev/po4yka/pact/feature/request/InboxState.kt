@@ -118,6 +118,7 @@ sealed interface RequestRoute {
         val lookup: Boolean? = null,
     ) : RequestRoute
 
+    /** The ways to save and to send [text], the signed revocation code of this phone. */
     class Export(val text: String) : RequestRoute
 
     /** The blocked devices of the current directory. */

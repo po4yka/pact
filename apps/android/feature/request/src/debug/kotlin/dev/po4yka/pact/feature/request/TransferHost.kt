@@ -99,12 +99,7 @@ fun transferSlots(
                 }
             }
         },
-        revoke = { text ->
-            PrintEmergency(model, radio, text)
-            SendFiles(model, radio) {
-                encodeFile(checkNotNull(RevocationText.decode(text)), true)
-            }
-        },
+        revoke = { text, modifier -> RevocationCodeScreen(model, radio, text, modifier) },
     )
 }
 
@@ -326,52 +321,15 @@ private fun ConfirmRevocation(
 private fun SendFiles(
     model: InboxModel,
     radio: RadioUi,
-    screen: RequestRoute.Send? = null,
+    screen: RequestRoute.Send,
     deliver: suspend () -> ByteArray,
 ) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var notice by remember { mutableStateOf<Int?>(null) }
-    var pending by remember { mutableStateOf<(() -> Unit)?>(null) }
-    val failed = { notice = R.string.transfer_error }
-    fun explain(action: () -> Unit) {
-        if (model.carrierExplanationPending) pending = action else action()
-    }
-    val save =
-        savePicker(Document.Packet) { uri ->
-            scope.launch {
-                attemptTransfer(failed) {
-                    context.writeDocument(uri, Document.Packet, source = deliver)
-                    notice = R.string.transfer_saved
-                }
-            }
+    FileDelivery(model, deliver) { file ->
+        Column {
+            TransferButton(R.string.transfer_save, file.save)
+            TransferButton(R.string.transfer_share, file.share)
+            ShowPacket(model, screen, radio, file.explain)
+            RadioActions(radio, deliver, file.explain) {}
         }
-    Column {
-        TransferButton(R.string.transfer_save) { explain(save) }
-        TransferButton(R.string.transfer_share) {
-            explain {
-                scope.launch {
-                    attemptTransfer(failed) {
-                        val file = deliver()
-                        context.shareDocument(Document.Packet, file) {
-                            check(file.contentEquals(deliver()))
-                        }
-                    }
-                }
-            }
-        }
-        if (screen != null) ShowPacket(model, screen, radio, ::explain)
-        RadioActions(radio, deliver, ::explain) {}
     }
-    pending?.let { action ->
-        CarrierExplanation(
-            onContinue = {
-                pending = null
-                model.markCarrierExplained()
-                action()
-            },
-            onCancel = { pending = null },
-        )
-    }
-    TransferNotice(notice) { notice = null }
 }

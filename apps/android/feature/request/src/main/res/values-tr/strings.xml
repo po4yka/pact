@@ -186,7 +186,6 @@
     <string name="check_not_code">Bu bir Pact güven iptali kodu değil.</string>
     <string name="check_unverified">Pact, kayıtlı bir cihaz için imzalı güven iptalini doğrulayamadı.</string>
     <string name="check_ask">Kişinizden kodun tamamını isteyin.</string>
-    <string name="book_save">Saklamak için kodu paylaş</string>
     <string name="book_paste_rejected">Pact bu mesajı açamadı. Seçilen cihazı ve mesajı kontrol edin.</string>
     <string name="arrival_title">Bu mesaj kontrol edilsin mi?</string>
     <string name="arrival_body">Bu mesaj, bu kişiyle eşleşmenizi belirtiyor. Pact göndereni henüz doğrulamadı. Bu kontrol bir yanıtı imzalamaz.</string>

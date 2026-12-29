@@ -185,7 +185,6 @@
     <string name="check_not_code">Pact 철회 코드가 아니에요.</string>
     <string name="check_unverified">Pact가 저장된 기기에 대한 서명된 철회를 확인하지 못했어요.</string>
     <string name="check_ask">연락처에 전체 코드를 요청하세요.</string>
-    <string name="book_save">보관용으로 코드 공유</string>
     <string name="book_paste_rejected">Pact가 메시지를 열지 못했어요. 선택한 기기와 메시지를 확인하세요.</string>
     <string name="arrival_title">이 메시지를 확인할까요?</string>
     <string name="arrival_body">이 메시지에는 이 연락처와의 페어링이 지정되어 있어요. Pact는 아직 보낸 사람을 확인하지 않았어요. 이 확인으로 응답에 서명하지는 않아요.</string>

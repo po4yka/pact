@@ -179,7 +179,6 @@
     <string name="check_not_code">यह Pact रिवोकेशन कोड नहीं है।</string>
     <string name="check_unverified">Pact सेव किए गए डिवाइस का साइन किया गया रिवोकेशन सत्यापित नहीं कर सका।</string>
     <string name="check_ask">अपने संपर्क से पूरा कोड माँगें।</string>
-    <string name="book_save">सुरक्षित रखने के लिए कोड शेयर करें</string>
     <string name="book_paste_rejected">Pact यह संदेश नहीं खोल सका। चुना हुआ डिवाइस और संदेश जाँचें।</string>
     <string name="arrival_title">यह संदेश जाँचें?</string>
     <string name="arrival_body">इस संदेश में इस संपर्क के साथ आपकी पेयरिंग का उल्लेख है। Pact ने अभी भेजने वाले को सत्यापित नहीं किया है। इस जाँच से किसी जवाब पर हस्ताक्षर नहीं होता।</string>

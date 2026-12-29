@@ -2,15 +2,12 @@
 
 package dev.po4yka.pact.feature.request
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -19,11 +16,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.SavedContact
@@ -97,31 +92,6 @@ internal fun HistoryScreen(
             displayed.forEach { record ->
                 item { HistoryEntry(record) }
                 record.terms?.let { terms(it) }
-            }
-        }
-    }
-}
-
-@Composable
-internal fun ExportRevocation(
-    text: String,
-    close: () -> Unit,
-    modifier: Modifier = Modifier,
-    tools: TransferSlots? = null,
-) {
-    val context = LocalContext.current
-    RequestScaffold(stringResource(R.string.book_export), close, modifier) { padding ->
-        LazyColumn(
-            Modifier.fillMaxSize(),
-            contentPadding = padding,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            item { Paragraph(stringResource(R.string.book_export_body)) }
-            item { tools?.revoke?.invoke(text) }
-            item {
-                Button({ shareText(context, text) }, Modifier.fillMaxWidth().padding(16.dp)) {
-                    Text(stringResource(R.string.book_save))
-                }
             }
         }
     }

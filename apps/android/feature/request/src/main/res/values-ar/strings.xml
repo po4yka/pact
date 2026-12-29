@@ -183,7 +183,6 @@
     <string name="check_not_code">هذا ليس رمز إلغاء ثقة من Pact.</string>
     <string name="check_unverified">تعذر على Pact التحقق من إلغاء الثقة الموقّع لجهاز محفوظ.</string>
     <string name="check_ask">يجب طلب الرمز الكامل من جهة الاتصال.</string>
-    <string name="book_save">مشاركة الرمز للاحتفاظ به</string>
     <string name="book_paste_rejected">تعذر على Pact فتح هذه الرسالة. يجب فحص الجهاز المحدد والرسالة.</string>
     <string name="arrival_title">هل يتم فحص هذه الرسالة؟</string>
     <string name="arrival_body">تشير هذه الرسالة إلى إقرانك بجهة الاتصال هذه. لم يتحقق Pact من المرسِل بعد. لا يؤدي هذا الفحص إلى توقيع رد.</string>

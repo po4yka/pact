@@ -160,7 +160,7 @@ After pairing, keep three items in separate safe places away from your phone. Us
 
 ### Keep and check a paper copy
 
-1. Select **Prepare a revocation code** and create the signed revocation for this phone. Select **Save printable emergency copy**. Anyone with the pages can distribute the revocation.
+1. Select **Prepare a revocation code** and create the signed revocation for this phone. Select **Save printable emergency copy**. The same screen shows the device identifier of the phone under **This phone**. Keep a copy of it away from the phone as the trusted record for step 3. Anyone with the pages can distribute the revocation.
 2. Use a trusted printer. Keep all pages together. Remove temporary files and store the paper separately from the archive and its key.
 3. Open **Contacts** on another trial phone. Unlock the directory. Select **Manage devices and recovery**, then **Scan emergency copy**. Paper that an earlier iPhone version printed names **Lost device** instead of this screen. No pairing is needed. Scan all codes from one set. Compare the verified device identifier with a trusted record. For a test, stop here.
 4. After loss, share the recovered revocation or save it as a `.pact` file, only if the identifier matches. Each recipient must check and apply the event. The paper cannot restore data or authorize a replacement.

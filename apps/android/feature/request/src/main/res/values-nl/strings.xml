@@ -186,7 +186,6 @@
     <string name="check_not_code">Dit is geen Pact-intrekkingscode.</string>
     <string name="check_unverified">Pact kon de ondertekende intrekking voor een opgeslagen apparaat niet verifiëren.</string>
     <string name="check_ask">Vraag je contact om de volledige code.</string>
-    <string name="book_save">Code delen om te bewaren</string>
     <string name="book_paste_rejected">Pact kon dit bericht niet openen. Controleer het geselecteerde apparaat en het bericht.</string>
     <string name="arrival_title">Dit bericht controleren?</string>
     <string name="arrival_body">Dit bericht noemt je koppeling met dit contact. Pact heeft de afzender nog niet geverifieerd. Met deze controle wordt geen antwoord ondertekend.</string>

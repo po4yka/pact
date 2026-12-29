@@ -186,7 +186,6 @@
     <string name="check_not_code">Αυτός δεν είναι κωδικός ανάκλησης του Pact.</string>
     <string name="check_unverified">Το Pact δεν μπόρεσε να επαληθεύσει την υπογεγραμμένη ανάκληση για κάποια αποθηκευμένη συσκευή.</string>
     <string name="check_ask">Ζητήστε από την επαφή σας τον πλήρη κωδικό.</string>
-    <string name="book_save">Κοινοποίηση κωδικού για φύλαξη</string>
     <string name="book_paste_rejected">Το Pact δεν μπόρεσε να ανοίξει αυτό το μήνυμα. Ελέγξτε την επιλεγμένη συσκευή και το μήνυμα.</string>
     <string name="arrival_title">Να ελεγχθεί αυτό το μήνυμα;</string>
     <string name="arrival_body">Αυτό το μήνυμα προσδιορίζει τη σύζευξή σας με αυτή την επαφή. Το Pact δεν έχει επαληθεύσει ακόμη τον αποστολέα. Αυτός ο έλεγχος δεν υπογράφει απάντηση.</string>

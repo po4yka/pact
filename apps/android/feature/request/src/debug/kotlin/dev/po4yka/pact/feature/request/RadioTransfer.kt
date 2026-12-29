@@ -110,6 +110,7 @@ internal fun RadioActions(
     ui: RadioUi,
     prepare: (suspend () -> ByteArray)?,
     beforeStart: (() -> Unit) -> Unit = { it() },
+    row: @Composable (Int, () -> Unit) -> Unit = { label, start -> TransferButton(label, start) },
     complete: (ByteArray) -> Unit,
 ) {
     var active by remember { mutableStateOf<RadioSession?>(null) }
@@ -126,10 +127,10 @@ internal fun RadioActions(
         role = central
         launcher.launch(radioPermissions(central))
     }
-    TransferButton(if (prepare == null) R.string.radio_receive else R.string.radio_send) {
+    row(if (prepare == null) R.string.radio_receive else R.string.radio_send) {
         beforeStart { start(false) }
     }
-    TransferButton(if (prepare == null) R.string.radio_scan_receive else R.string.radio_scan_send) {
+    row(if (prepare == null) R.string.radio_scan_receive else R.string.radio_scan_send) {
         beforeStart { start(true) }
     }
     if (notice == R.string.pairing_camera_denied) {

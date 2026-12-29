@@ -186,7 +186,6 @@
     <string name="check_not_code">Tämä ei ole Pactin mitätöintikoodi.</string>
     <string name="check_unverified">Pact ei voinut varmentaa tallennetun laitteen allekirjoitettua mitätöintiä.</string>
     <string name="check_ask">Pyydä yhteyshenkilöltäsi koko koodi.</string>
-    <string name="book_save">Jaa koodi talteen</string>
     <string name="book_paste_rejected">Pact ei voinut avata tätä viestiä. Tarkista valittu laite ja viesti.</string>
     <string name="arrival_title">Tarkistetaanko tämä viesti?</string>
     <string name="arrival_body">Tämä viesti yksilöi pariliitoksesi tämän yhteyshenkilön kanssa. Pact ei ole vielä varmentanut lähettäjää. Tämä tarkistus ei allekirjoita vastausta.</string>
