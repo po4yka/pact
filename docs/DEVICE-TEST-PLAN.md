@@ -58,6 +58,8 @@ Use the [simulator follow-up](ROADMAP.md#follow-up-to-the-simulator-checks) for 
 | B4 | Run [admission](../tools/compatibility/approval-exchange/ADMISSION.md) with three installations. Restart before direct confirmation and resume. Run [quorum](../tools/compatibility/approval-exchange/QUORUM.md) separately with four participants. | D2 cannot send an ordinary request before direct confirmation. One vote cannot complete the two-vote change. A duplicate cannot count twice. Record these separate experiments independently of the main app. |
 | B5 | On each phone, run the [signing and boot check](#signing-and-boot-check-b5): two ML-DSA-87 signatures of one message, a signature with a non-empty context, and the boot identifier before and after a restart. | Record whether the two signatures are different and valid in Rust, whether the provider accepts the context, and whether the identifier changes only at a restart. |
 
+[ADR-049](adr/0049-protocol-freeze.md#results-of-b1-to-b4) has the results of B1 to B4 of 29 December 2026.
+
 ## Main app trial
 
 Follow the [user guide](USER-GUIDE.md) for the normal path. Start each negative case from the last valid state or repeat setup with fresh test data. Check the displayed recipient, device fingerprint and terms before each signature. Verify the saved result after reopening the directory.

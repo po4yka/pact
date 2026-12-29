@@ -73,7 +73,7 @@ The review of the accepted decisions found four more questions. The owner accept
 
 | Condition | Who | Dependency |
 | --- | --- | --- |
-| Run [B1 to B5](../DEVICE-TEST-PLAN.md#stage-b) on an iPhone and an Android phone. B5 covers the context behavior of Keystore, the boot identifier, and two signatures of one message. The [results of B5](#results-of-b5) are of 28 December 2026. B5.2 to B5.4 did not run on a phone, by decision of the owner. B1 to B4 are open | Owner, with both phones | §18 requires the spike before the freeze |
+| Run [B1 to B5](../DEVICE-TEST-PLAN.md#stage-b) on an iPhone and an Android phone. B5 covers the context behavior of Keystore, the boot identifier, and two signatures of one message. The [results of B5](#results-of-b5) are of 28 December 2026. B5.2 to B5.4 did not run on a phone, by decision of the owner. The [results of B1 to B4](#results-of-b1-to-b4) are of 29 December 2026. The prompt count of B1, the trusted display proof of B2, one case of B3 and all of B4 are open | Owner, with both phones | §18 requires the spike before the freeze |
 | Tamarin model of the [pairing registry](../../protocol/schemas/pairing.md) and the [admission registry](../../protocol/schemas/admission.md): agreement on the transcript, secrecy of the challenge, possession of each key, no reflection and no unknown key share. The [Tamarin model](../../protocol/models/README.md) exists since 27 December 2026. The possession of the encryption key and the secrecy of the challenge have no result. A dishonest person could send the `relationship_id` of an open pairing ([trace](../../protocol/models/README.md#trace-against-no_unknown_key_share)). The [pairing registry](../../protocol/schemas/pairing.md#transcript) now rejects a `relationship_id` that the device made or accepted before, and with this rule the model verifies the unknown key share for the bundle of the peer. A random device ID let a dishonest person put the device ID of another device in its own bundle, and the offer rules then blocked a later pairing with that device ([trace](../../protocol/models/README.md#copy-of-a-device-id)). The owner selected a device ID that is a hash of the public keys ([key bundle registry](../../protocol/schemas/key-bundle.md#device-id)). With this rule the model finds no copy, and `pact-trust` rejects a core with a different device ID. The model found a relay of the QR codes, and the pairing registry has a [check of the name](../../protocol/schemas/pairing.md#check-of-the-name) against it. The pairing screens of the trial ask for this check | Engineering | None |
 | Specify the remote pairing of version 1: registry, threat analysis, Tamarin model and vectors. The owner added this scope on 26 December 2026. [ADR-053](0053-new-request-types.md#remote-pairing-in-version-1) has the list. The [registry](../../protocol/schemas/remote-pairing.md) is a draft, and the [threat analysis](../../protocol/threat-model/README.md#attacks-on-the-remote-pairing) and the model cover it. The vectors are open | Engineering | The biometric key of ADR-054 changes the transcript, so it comes before the vectors |
 | Request types 7, 8 and 9. The owner added this scope on 26 December 2026. The request registry, the relationship policy and the vectors have them since 27 December 2026. The other [checks of ADR-053](0053-new-request-types.md#checks-before-acceptance) are open | Engineering, and the owner for the test on two phones | The delivery time of a call check, which the project measures first |
@@ -99,6 +99,36 @@ The results have these effects:
 - The empty context of decision 2 stays, because one of the two phones cannot sign with another one.
 - Both providers gave different signatures for one message, so neither uses the deterministic variant.
 - iOS needs a different boot identifier. ADR-055 has the replacement. No test on an iPhone shows its behavior after a clock change or a restart.
+
+## Results of B1 to B4
+
+The [Stage B apps](../DEVICE-TEST-PLAN.md#stage-b) ran on 29 December 2026 on an iPhone 17 Pro Max (iOS 27.2.1) and a Pixel 8 Pro (Android 17, `CP4A.261205.008.B2`). The Android app is from `fd733cd5`. The iPhone app is from `797cae91` with the fixes of [#350](https://github.com/po4yka/pact/pull/350). The Rust core, the protocol files and the Android exchange app are the same in both commits.
+
+One person had both phones and answered the system prompts. A program on the development computer copied the packets over USB, compared the codes in each session and pressed most buttons of the apps. It also cancelled the prompt on the Pixel. The person also compared both codes by eye in one session for each direction. Thus these runs do not show how two people do the check.
+
+| Case | Direction | Observed | Result |
+| --- | --- | --- | --- |
+| B1, first start | iPhone, without #350 | The app could not open its saved vault key, and no session started | Fail |
+| B1, approval | Both | The phone that asked showed the approval, two valid signatures and a reply within five minutes | Pass |
+| B1, decline | Both | The phone that asked showed the decline, with the same checks | Pass |
+| B1, mismatch | One session | The host gave the Pixel an older offer of the iPhone. All 16 groups of the first code were different, and each phone ended the test | Pass |
+| B1, cancelled prompt | Each phone | The session ended. The prompt was for a signature on the iPhone and for the vault on the Pixel | Pass |
+| B1, lock | iPhone | The session ended after a lock with a signed reply on the screen | Pass |
+| B1, lock | Pixel | The Pixel is the network connection of the development computer | Not run |
+| B1, expired reply | Both | The phone that asked rejected the reply: the deadline has passed | Pass |
+| B2, without enrollment | Both | The result said that there is no trusted display proof | Pass |
+| B2, with enrollment or stale evidence | None | The Pixel reports that Android Protected Confirmation is unavailable. A phone that supports it is necessary | Blocked |
+| B3 | Pixel asks and changes its key | The iPhone stopped the export of its reply and accepted the new key. The Pixel then accepted the reply that the host held, within its deadline | Pass |
+| B3 | iPhone asks and changes its key | The Pixel stopped the export of its reply and accepted the new key. The iPhone opened the held reply after the deadline and rejected it | Pass |
+| B3, held reply within its deadline | iPhone asks and changes its key | The prompts used the five minutes. The owner decided not to repeat the session | Not run |
+| B4 | None | Admission needs three phones and quorum needs four | Blocked |
+
+In the four sessions with an approval or a decline, 42 to 62 seconds passed from the request to the result. The program did not record the number of prompts, so this part of B1 is open.
+
+The results have these effects:
+
+- The iPhone could not open a saved key that needs user presence. #350 corrects this. The main application uses the same storage code, and no test on an iPhone shows its behavior.
+- On the iPhone, the button for different codes is below the end of the screen. After a lock, the app does not say why the test ended.
 
 ## How to freeze
 
