@@ -35,7 +35,6 @@ struct FingerprintSheet: View {
     /// The last copy: a row number, or 0 for all characters.
     @State private var copied: Int?
     @State private var copies = 0
-    @ScaledMetric(relativeTo: .subheadline) private var numberWidth = 28.0
 
     var body: some View {
         NavigationStack { content }.privacyCover()
@@ -115,7 +114,7 @@ struct FingerprintSheet: View {
     private func row(_ number: Int, code: String) -> some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: 8) {
-                markButton(number) { numberBadge(number) }
+                markButton(number) { RowNumber(number: number, marked: open.marked == number) }
                 codeText(number, code: code, groups: 4)
                 Spacer(minLength: 0)
                 copyButton(number, code: code)
@@ -144,16 +143,6 @@ struct FingerprintSheet: View {
             }
             codeText(number, code: code, groups: groups)
         }
-    }
-
-    /// A filled badge shows the mark without color.
-    private func numberBadge(_ number: Int) -> some View {
-        let marked = open.marked == number
-        return Text(number, format: .number.locale(.current.latinDigits))
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color(uiColor: marked ? .systemBackground : .label))
-            .frame(width: numberWidth, height: numberWidth)
-            .background(Color(uiColor: marked ? .label : .clear), in: .circle)
     }
 
     private func markButton(_ number: Int, @ViewBuilder label: () -> some View) -> some View {
@@ -211,5 +200,20 @@ struct FingerprintSheet: View {
 
     private func status(of row: Int) -> LocalizedStringResource {
         row == 0 ? requestsText("Copied") : requestsText("Row \(row) copied.")
+    }
+}
+
+/// The number of a row of a code. A filled badge shows the mark without color.
+struct RowNumber: View {
+    let number: Int
+    let marked: Bool
+    @ScaledMetric(relativeTo: .subheadline) private var width = 28.0
+
+    var body: some View {
+        Text(number, format: .number.locale(.current.latinDigits))
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Color(uiColor: marked ? .systemBackground : .label))
+            .frame(width: width, height: width)
+            .background(Color(uiColor: marked ? .label : .clear), in: .circle)
     }
 }
