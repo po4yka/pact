@@ -65,10 +65,16 @@ public struct KeychainSecureStorage: SecureStorage {
         return try operation()
     }
 
-    /// Checks the attributes without returning key data or allowing a prompt.
+    /// Checks the attributes without returning key data or allowing a prompt. iOS gives no attributes
+    /// of an item with ``AccessPolicy/userPresence`` before the prompt, but the item exists.
     public func contains(_ item: SecretItem) throws(PactCoreError) -> Bool {
         try withSlot(item) { () throws(PactCoreError) in
-            try metadata(of: item) != nil
+            do throws(PactCoreError) {
+                return try metadata(of: item) != nil
+            } catch {
+                guard error == .locked else { throw error }
+                return true
+            }
         }
     }
 
@@ -95,13 +101,20 @@ public struct KeychainSecureStorage: SecureStorage {
         }
     }
 
-    /// Checks the item without interaction before authorizing a read of that same item.
+    /// Checks the item without interaction before authorizing a read of that same item. iOS gives no
+    /// attributes of an item with ``AccessPolicy/userPresence`` before the prompt. Then the same
+    /// check runs on the item that the authorized read returns.
     public func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data? {
         guard !Thread.isMainThread else { throw .internalFailure }
         return try withSlot(item) { () throws(PactCoreError) in
             let access = try Self.accessControl(for: policy)
-            guard let attributes = try metadata(of: item) else { return nil }
-            let reference = try Self.validate(attributes, policy: policy, access: access)
+            var reference: Data?
+            do throws(PactCoreError) {
+                guard let attributes = try metadata(of: item) else { return nil }
+                reference = try Self.validate(attributes, policy: policy, access: access)
+            } catch {
+                guard error == .locked, policy == .userPresence else { throw error }
+            }
             return try read(item, policy: policy, access: access, reference: reference)
         }
     }
@@ -110,7 +123,7 @@ public struct KeychainSecureStorage: SecureStorage {
         _ item: SecretItem,
         policy: AccessPolicy,
         access: SecAccessControl,
-        reference: Data
+        reference: Data?
     ) throws(PactCoreError) -> Data {
         let context = LAContext()
         defer { context.invalidate() }
@@ -120,7 +133,10 @@ public struct KeychainSecureStorage: SecureStorage {
         let pending = KeychainPrompt(context: context)
         try prompts.register(pending)
         defer { prompts.remove(pending) }
-        var query = readQuery([kSecValuePersistentRef: reference], context: context)
+        var query = readQuery(
+            reference.map { [kSecValuePersistentRef: $0] } ?? baseQuery(item),
+            context: context
+        )
         query[kSecReturnData] = true
         var result: CFTypeRef?
         let status = unsafe SecItemCopyMatching(query as CFDictionary, &result)
@@ -141,12 +157,13 @@ public struct KeychainSecureStorage: SecureStorage {
         item: SecretItem,
         policy: AccessPolicy,
         access: SecAccessControl,
-        reference: Data
+        reference: Data?
     ) throws(PactCoreError) -> Data {
         guard let count = item.byteCount else { throw .internalFailure }
         guard attributes[kSecAttrService] as? String == service,
             attributes[kSecAttrAccount] as? String == Self.account(of: item),
-            try Self.validate(attributes, policy: policy, access: access) == reference,
+            case let found = try Self.validate(attributes, policy: policy, access: access),
+            reference == nil || found == reference,
             let data = attributes[kSecValueData] as? NSData, data.length == count
         else { throw .storageFailure }
         return unsafe Data(bytes: data.bytes, count: count)
@@ -202,6 +219,10 @@ public struct KeychainSecureStorage: SecureStorage {
 
     /// The share extension can write to the Keychain through the App Group, so
     /// an item of an App Group is not an item of Pact (ADR-056).
+    ///
+    /// `CFEqual` rejects the access control of a stored item with `.userPresence` on an iPhone,
+    /// although its rules are the same. No public function reads the rules, so the check compares the
+    /// descriptions, which contain each rule.
     static func validate(
         _ attributes: [CFString: Any],
         policy: AccessPolicy,
@@ -214,7 +235,8 @@ public struct KeychainSecureStorage: SecureStorage {
             attributes[kSecAttrSynchronizable] as? Bool == false,
             let actual = attributes[kSecAttrAccessControl],
             CFGetTypeID(actual as AnyObject) == SecAccessControlGetTypeID(),
-            CFEqual(actual as AnyObject, access),
+            let rules = CFCopyDescription(actual as AnyObject) as String?,
+            rules == CFCopyDescription(access) as String?,
             let reference = attributes[kSecValuePersistentRef] as? Data, !reference.isEmpty
         else { throw .storageFailure }
         return reference
