@@ -31,6 +31,7 @@ nonisolated struct BiometricKeyCheck {
         try? FileManager.default.removeItem(at: file)
         try #require(SecureEnclave.isAvailable, "No Secure Enclave. Use a physical iPhone.")
         let state = domainState()
+        if let failure = state.failure { say("biometry policy at make: \(failure)") }
         try #require(state.current != nil, "No biometric is available to this application")
         var error: Unmanaged<CFError>?
         let access = unsafe SecAccessControlCreateWithFlags(
