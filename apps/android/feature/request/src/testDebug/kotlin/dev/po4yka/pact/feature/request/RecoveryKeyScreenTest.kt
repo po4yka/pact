@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsOff
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -44,7 +46,7 @@ class RecoveryKeyScreenTest {
         show()
         val rows = compose.onAllNodes(isToggleable())
         rows.assertCountEquals(ROWS)
-        rows[1].performClick().assertIsOn()
+        rows[1].performSemanticsAction(SemanticsActions.OnClick).assertIsOn()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/recovery_key.png")
         rows[2].performClick().assertIsOn()
