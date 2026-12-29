@@ -8,16 +8,26 @@ import SwiftUI
 /// of a sheet again when the user opens an iPhone Duo, and that drops the `@State` of the sheet.
 @Observable
 final class OpenFingerprint: Identifiable {
-    let contact: SavedContact
+    /// Nil for the fingerprint of this phone.
+    let contact: SavedContact?
+    let fingerprint: String
     /// The number of the row where the user reads. It is only a memory aid.
     var marked: Int?
 
-    init(_ contact: SavedContact) { self.contact = contact }
+    init(_ contact: SavedContact) {
+        self.contact = contact
+        fingerprint = contact.fingerprint
+    }
+
+    init(thisPhone fingerprint: String) {
+        contact = nil
+        self.fingerprint = fingerprint
+    }
 
     func mark(_ row: Int) { marked = marked == row ? nil : row }
 }
 
-/// The full fingerprint of one contact in numbered rows of 16 large characters. The user can copy
+/// The full fingerprint of one device in numbered rows of 16 large characters. The user can copy
 /// a row, all characters, or a selected part.
 struct FingerprintSheet: View {
     let open: OpenFingerprint
@@ -35,17 +45,9 @@ struct FingerprintSheet: View {
     var content: some View {
         List {
             Section {
-                VStack(alignment: .leading, spacing: 2) {
-                    if let alias = open.contact.localAlias {
-                        Text(requestsText("Local name")).font(.subheadline)
-                        Text(verbatim: alias).font(.headline).padding(.bottom, 8)
-                    }
-                    Text(requestsText("Device name (self-reported)")).font(.subheadline)
-                    Text(verbatim: open.contact.name)
-                        .font(open.contact.localAlias == nil ? .headline : .body)
-                }
-                .accessibilityElement(children: .combine)
-                .listRowBackground(Color.clear)
+                owner
+                    .accessibilityElement(children: .combine)
+                    .listRowBackground(Color.clear)
             }
             Section {
                 ForEach(Array(rows.enumerated()), id: \.offset) { index, code in
@@ -61,7 +63,7 @@ struct FingerprintSheet: View {
             }
             Section {
                 Button {
-                    copy(open.contact.fingerprint, row: 0)
+                    copy(open.fingerprint, row: 0)
                 } label: {
                     HStack {
                         copyIcon(done: copied == 0)
@@ -91,7 +93,23 @@ struct FingerprintSheet: View {
         }
     }
 
-    private var rows: [String] { open.contact.fingerprint.fingerprintRows }
+    private var owner: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let contact = open.contact {
+                if let alias = contact.localAlias {
+                    Text(requestsText("Local name")).font(.subheadline)
+                    Text(verbatim: alias).font(.headline).padding(.bottom, 8)
+                }
+                Text(requestsText("Device name (self-reported)")).font(.subheadline)
+                Text(verbatim: contact.name)
+                    .font(contact.localAlias == nil ? .headline : .body)
+            } else {
+                Text(requestsText("This phone")).font(.headline)
+            }
+        }
+    }
+
+    private var rows: [String] { open.fingerprint.fingerprintRows }
 
     /// One line, or the code below the number and the button when it does not fit.
     private func row(_ number: Int, code: String) -> some View {

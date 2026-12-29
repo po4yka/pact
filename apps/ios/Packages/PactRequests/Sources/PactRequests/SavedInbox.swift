@@ -29,6 +29,9 @@ public final class SavedInbox {
     @ObservationIgnored let session: any JournalSession
     @ObservationIgnored private var generation = 0
     private(set) var snapshot: JournalSnapshot?
+    /// The signed revocation of this phone. The snapshot has it only until the next action of the
+    /// journal, thus the model keeps it until the lock.
+    private(set) var ownRevocation: Data?
     private(set) var inbox: InboxModel?
     private(set) var pairing: PairingModel?
     private(set) var busy = false
@@ -225,6 +228,7 @@ public final class SavedInbox {
         session.lock()
         inbox = nil
         snapshot = nil
+        ownRevocation = nil
         newContact = nil
         sent = [:]
         failure = nil
@@ -303,6 +307,7 @@ public final class SavedInbox {
 
     private func apply(_ next: JournalSnapshot, after action: JournalAction) {
         snapshot = next
+        ownRevocation = next.revocation ?? ownRevocation
         historyRef = nil
         checkHistoryAfterUnlock = false
         #if DEBUG

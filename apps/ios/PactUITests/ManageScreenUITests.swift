@@ -27,6 +27,55 @@ extension SavedPairingUITests {
         XCTAssertTrue(element(app, "directory.manage").waitForExistence(timeout: Self.timeout))
     }
 
+    /// The core signs a real revocation of this phone. The fingerprint comes from the signed code.
+    @MainActor
+    func checkTheCodeScreen(_ app: XCUIApplication, _ configuration: FlowConfiguration) throws {
+        let types: XCUIAccessibilityAuditType = [
+            .contrast, .hitRegion, .sufficientElementDescription,
+        ]
+        tap(app, "directory.prepare")
+        let create = element(app, "code.create")
+        XCTAssertTrue(create.waitForExistence(timeout: Self.timeout))
+        XCTAssertFalse(element(app, "code.share").exists)
+        capture(app, name: "revocation-code-create-\(configuration.name)")
+        try auditInPlace(app, for: types)
+        create.tap()
+        let confirm = app.buttons[
+            configuration.russian ? "Создать код отзыва" : "Create revocation"
+        ]
+        .firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: Self.timeout))
+        confirm.tap()
+        XCTAssertTrue(element(app, "code.print").waitForExistence(timeout: Self.pairingTimeout))
+        XCTAssertFalse(create.exists)
+        capture(app, name: "revocation-code-\(configuration.name)")
+        try auditInPlace(app, for: types)
+        for way in ["code.save", "code.share", "code.send", "code.nearby"] {
+            let row = element(app, way)
+            scrollTo(row, in: app)
+            XCTAssertTrue(row.isHittable, way)
+        }
+        let enlarge = app.buttons["fingerprint.enlarge"].firstMatch
+        scrollTo(enlarge, in: app)
+        capture(app, name: "revocation-code-end-\(configuration.name)")
+        try auditInPlace(app, for: types)
+        enlarge.tap()
+        let row = element(app, "fingerprint.sheet.row.1")
+        XCTAssertTrue(row.waitForExistence(timeout: Self.timeout))
+        app.buttons[configuration.russian ? "Закрыть" : "Close"].firstMatch.tap()
+        XCTAssertTrue(row.waitForNonExistence(timeout: Self.timeout))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let entry = element(app, "directory.prepare")
+        XCTAssertTrue(entry.waitForExistence(timeout: Self.timeout))
+        entry.tap()
+        XCTAssertTrue(
+            element(app, "code.print").waitForExistence(timeout: Self.timeout),
+            "The code stays until the lock"
+        )
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(entry.waitForExistence(timeout: Self.timeout))
+    }
+
     /// The code is a real signed revocation of the other phone. The result is there only after the
     /// core saved the change.
     @MainActor

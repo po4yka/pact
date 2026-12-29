@@ -58,7 +58,7 @@ private struct DirectoryScreen: View {
     let showRequests: (() -> Void)?
     @State private var revoking: SavedContact?
     @State private var enlarged: OpenFingerprint?
-    @State private var confirmCreate = false
+    @State private var preparing = false
     @State private var history = false
     @State private var lookup: HistoryLookup?
     @State private var checking = false
@@ -125,7 +125,8 @@ private struct DirectoryScreen: View {
                     remote = nil; devices = false; archive = false; circle = false
                     tasks = false; details = nil; manage = false
                 #endif
-                revoking = nil; confirmCreate = false; history = false; lookup = nil
+                revoking = nil; preparing = false; history = false;
+                lookup = nil
                 enlarged = nil; checking = false
             }
     }
@@ -159,6 +160,13 @@ private struct DirectoryScreen: View {
         .navigationDestination(isPresented: $checking) {
             RevocationCheck(model: model) { checking = false }
         }
+        .navigationDestination(isPresented: $preparing) {
+            RevocationCodeScreen(
+                model: model,
+                enlarge: { enlarged = OpenFingerprint(thisPhone: $0) },
+                close: { preparing = false }
+            )
+        }
         #if DEBUG
             .navigationDestination(isPresented: $manage) {
                 ManagePanel(
@@ -188,20 +196,6 @@ private struct DirectoryScreen: View {
                 )
             }
         #endif
-        .confirmationDialog(
-            Text(requestsText("Create a signed revocation for this device?")),
-            isPresented: $confirmCreate
-        ) {
-            Button(requestsText("Create revocation")) {
-                Task { await model.update(.createRevocation) }
-            }
-        } message: {
-            Text(
-                requestsText(
-                    "Anyone with this code can revoke this device. Keep it in a safe place on another device."
-                )
-            )
-        }
         .highlightsNewContact(model, $highlighted, isActive: showRequests == nil)
         #if DEBUG
             .modifier(WaitingRowScroll(directory: model))
@@ -243,8 +237,7 @@ private struct DirectoryScreen: View {
                     ForEach(snapshot.contacts) { contact in contactSection(contact, in: snapshot) }
                 #endif
                 contactActions(snapshot)
-                Section { PhoneLossGuide(trial: true) }
-                if snapshot.hasIdentity { lostDevice(snapshot) }
+                phoneLoss(snapshot)
             }
         }
     }
@@ -383,29 +376,23 @@ extension DirectoryScreen {
         return !snapshot.contacts.isEmpty
     }
 
-    private func lostDevice(_ snapshot: JournalSnapshot) -> some View {
+    private func phoneLoss(_ snapshot: JournalSnapshot) -> some View {
         Section {
-            if let data = snapshot.revocation {
-                #if DEBUG
-                    RevocationFile(data: data)
-                    EmergencyExport(model: model, event: data)
-                #endif
-                Button(requestsText("Save revocation elsewhere")) {
-                    SharePresenter.present(RevocationText.encode(data))
-                }
-            } else {
-                Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
-            }
-            if hasSavedDevice(snapshot) {
+            PhoneLossGuide(trial: true)
+            if snapshot.hasIdentity {
                 DirectoryRow(
-                    title: requestsText("Check a revocation code"),
-                    symbol: "checkmark.shield"
-                ) { checking = true }
-                .accessibilityIdentifier("directory.revocation")
+                    title: requestsText("Prepare a revocation code"),
+                    symbol: "iphone.slash"
+                ) { preparing = true }
+                .accessibilityIdentifier("directory.prepare")
+                if hasSavedDevice(snapshot) {
+                    DirectoryRow(
+                        title: requestsText("Check a revocation code"),
+                        symbol: "checkmark.shield"
+                    ) { checking = true }
+                    .accessibilityIdentifier("directory.revocation")
+                }
             }
-        } header: {
-            Text(requestsText("Lost device"))
-                .foregroundStyle(Color(uiColor: .label))
         }
     }
 }

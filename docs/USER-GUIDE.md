@@ -154,13 +154,13 @@ After pairing, keep three items in separate safe places away from your phone. Us
 
 | Item | How to make it | Why to keep it separate |
 | --- | --- | --- |
-| Signed revocation for this phone | Select **Create a revocation for this device** on iPhone or **Prepare a revocation code** on Android. Sign and save the `.pact` file. | Anyone with this file can cause contacts to revoke this phone. The archive does not contain the file. |
+| Signed revocation for this phone | Select **Prepare a revocation code**. On iPhone, then select **Create a revocation for this device**. Sign and save the `.pact` file. | Anyone with this file can cause contacts to revoke this phone. The archive does not contain the file. |
 | Encrypted archive | Open **Manage devices and recovery** and select **Create encrypted archive**. Save the `.pactarchive` file. | It contains historical data. It cannot restore signing keys, pending requests or permissions. |
 | Recovery key | Write down all 64 characters before you close the export screen. You can use another app to store the key. If Pact locks before you store it, create a new archive. | Anyone with both the key and the archive can read the data. |
 
 ### Keep and check a paper copy
 
-1. Create the signed revocation for this phone. Select **Save printable emergency copy**. Anyone with the pages can distribute the revocation.
+1. Select **Prepare a revocation code** and create the signed revocation for this phone. Select **Save printable emergency copy**. Anyone with the pages can distribute the revocation.
 2. Use a trusted printer. Keep all pages together. Remove temporary files and store the paper separately from the archive and its key.
 3. Open **Contacts** on another trial phone. Unlock the directory. Select **Manage devices and recovery**, then **Scan emergency copy**. Paper that an earlier iPhone version printed names **Lost device** instead of this screen. No pairing is needed. Scan all codes from one set. Compare the verified device identifier with a trusted record. For a test, stop here.
 4. After loss, share the recovered revocation or save it as a `.pact` file, only if the identifier matches. Each recipient must check and apply the event. The paper cannot restore data or authorize a replacement.

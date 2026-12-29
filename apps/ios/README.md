@@ -152,7 +152,7 @@ Open **Contacts** or **Requests**, select **Unlock contacts and requests** and a
 
 In **Contacts**, select **Add a contact remotely** or **Review received file**. Use one private chat for files and a different, previously verified chat for both Pact codes. The steps include instructions for Signal, Telegram secret chats and iMessage. You can also ask a mutual in-person contact to act as a witness. To resume, unlock Contacts and select **Continue exchange**. Before you close the exchange, check that both people received the signed confirmations. Only contact checks are available until you pair in person. See [Remote contacts](../../docs/adr/0046-remote-contacts.md) for both roles and recovery.
 
-After pairing, create a signed revocation for your own device. Save it separately. A holder can distribute it to contacts after you lose this device. Each contact must verify the code or file on their phone. The app does not send it automatically. Use test data only.
+After pairing, open **Contacts** → **Prepare a revocation code** and create a signed revocation for your own device. Save it separately. The screen keeps the code until you lock Pact. After that, sign again to get the code. A holder can distribute it to contacts after you lose this device. Each contact must verify the code or file on their phone. The app does not send it automatically. Use test data only.
 
 ### Display and text size checks
 
@@ -197,9 +197,9 @@ On a new installation, open **Manage devices and recovery** → **Restore archiv
 
 ### Paper emergency copy in the trial
 
-After pairing, create a signed revocation in **Contacts**. Select **Save printable emergency copy**. Anyone with the PDF or printed pages can distribute the revocation. Use a private printer and keep the pages separate from the archive and its key.
+After pairing, open **Contacts** → **Prepare a revocation code** and create a signed revocation. Select **Save printable emergency copy**. Anyone with the PDF or printed pages can distribute the revocation. Use a private printer and keep the pages separate from the archive and its key.
 
-To check the printout, unlock **Contacts** and select **Manage devices and recovery** → **Scan emergency copy**. This also works before pairing on a new phone. Scan all codes from one set and compare the verified ID with the printed ID. Close the result after the check. Only after loss, select **Share recovered revocation** to distribute the signed file. Each recipient must verify and apply it.
+To check the printout, unlock **Contacts** and select **Manage devices and recovery** → **Scan emergency copy**. This also works before pairing on a new phone. Scan all codes from one set and compare the verified ID with the printed ID. The screen with the revocation code also shows the ID, and you can copy it there. Close the result after the check. Only after loss, select **Share recovered revocation** to distribute the signed file. Each recipient must verify and apply it.
 
 ### Release builds
 

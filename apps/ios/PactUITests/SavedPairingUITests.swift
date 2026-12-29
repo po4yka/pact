@@ -98,14 +98,12 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         scrollTo(entry, in: app)
         XCTAssertEqual(entry.value as? String, "Test iPhone")
 
-        let revocation =
-            configuration.russian
-            ? "Создать код отзыва этого устройства" : "Create a revocation for this device"
-        scrollTo(app.buttons[revocation].firstMatch, in: app)
+        scrollTo(element(app, "directory.revocation"), in: app)
         app.swipeUp()
         capture(app, name: "directory-end-\(configuration.name)")
         try auditTheEnd(app, configuration)
         try checkTheRevocationScreen(app, configuration)
+        try checkTheCodeScreen(app, configuration)
         try checkTheManageScreen(app, configuration)
         scrollTo(element(app, "directory.receive"), in: app)
         tap(app, "directory.receive")
@@ -148,8 +146,8 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         "Access", "New contact", "Verified in person",
     ]
     private static let lowerRows = [
-        "Manage devices and recovery", "If you lose your phone", "Lost device",
-        "Create a revocation for this device", "Check a revocation code",
+        "Manage devices and recovery", "If you lose your phone",
+        "Prepare a revocation code", "Check a revocation code",
     ]
 
     /// Audits the page without a scroll. The page is longer than two screens, so a scroll of

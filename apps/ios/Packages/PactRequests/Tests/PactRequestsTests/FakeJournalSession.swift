@@ -45,6 +45,8 @@
             var rotations: [Data] = []
             /// The device of each signed revocation. Without it, the check fails.
             var preview: RevocationPreview?
+            /// The signed revocation of this phone. The core gives it only after the signature.
+            var revocation: Data?
             /// Each revocation that the user confirms fails.
             var failsRevocation = false
             /// The next portable calls fail.
@@ -85,6 +87,8 @@
                         reply: nil
                     )
                 }
+                var signed: Data?
+                if case .createRevocation = action { signed = $0.revocation }
                 return JournalSnapshot(
                     contacts: $0.contacts,
                     hasIdentity: $0.hasIdentity,
@@ -93,7 +97,7 @@
                     pausedRelationship: nil,
                     recoveryTasks: $0.tasks,
                     devices: $0.devices,
-                    revocation: nil,
+                    revocation: signed,
                     revocationPreview: $0.preview
                 )
             }
