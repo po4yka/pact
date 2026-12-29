@@ -84,6 +84,8 @@
             let unreadable = try await labels(.unreadableFile)
             #expect(unreadable.contains("Could not open the Pact file."))
             #expect(!unreadable.contains(advice))
+            let notSaved = RevocationProblem.notSaved(requestsText("Could not open the Pact file."))
+            #expect(try await !labels(notSaved).contains(advice))
         }
 
         @Test func eachCheckGivesTheDeviceOrItsOwnProblem() async {

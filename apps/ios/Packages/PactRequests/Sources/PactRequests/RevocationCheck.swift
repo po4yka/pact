@@ -3,9 +3,18 @@
 import PactCoreFFI
 import SwiftUI
 
-/// Why a check did not give a device.
+/// Why a check did not give a device, or why the block of the device was not saved.
 enum RevocationProblem: Equatable {
-    case unreadableFile, notCode, notVerified(LocalizedStringResource)
+    case unreadableFile, notCode
+    case notVerified(LocalizedStringResource), notSaved(LocalizedStringResource)
+
+    /// A full code from the contact can help.
+    var asksForCode: Bool {
+        switch self {
+        case .notCode, .notVerified: true
+        case .unreadableFile, .notSaved: false
+        }
+    }
 }
 
 /// Checks the revocation of a lost phone of a contact. A paste and a file open the same
@@ -47,7 +56,11 @@ struct RevocationCheck: View {
                 preview: $preview,
                 onFinish: { device in
                     blocked = device
-                    guard device != nil else { return close() }
+                    guard device != nil else {
+                        attempt += 1
+                        problem = model.failure.map { .notSaved($0) }
+                        return
+                    }
                     Task {
                         try? await Task.sleep(for: NewContact.announcementDelay)
                         AccessibilityNotification.Announcement(
@@ -131,10 +144,10 @@ struct RevocationCheck: View {
                     DirectoryFailure(text: requestsText("Could not open the Pact file."))
                 case .notCode:
                     DirectoryFailure(text: requestsText("This is not a Pact revocation code."))
-                case .notVerified(let reason):
+                case .notVerified(let reason), .notSaved(let reason):
                     DirectoryFailure(text: reason)
                 }
-                if problem != .unreadableFile {
+                if problem.asksForCode {
                     Text(requestsText("Ask your contact for the full code."))
                 }
             }
