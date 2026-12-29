@@ -96,17 +96,6 @@ class TransferFilesTest {
         assertEquals(R.string.remote_preview, remoteInstruction("preview"))
     }
 
-    @Test
-    fun recoveryKeyMustBeCanonicalAndComplete() {
-        val text = "0123456789abcdef".repeat(4)
-        assertTrue(validRecoveryKey(text))
-        assertFalse(validRecoveryKey(text.uppercase()))
-        assertFalse(validRecoveryKey(text.dropLast(1)))
-        assertFalse(validRecoveryKey(text + "0"))
-        assertFalse(validRecoveryKey(text.replace("0", " ")))
-        assertFalse(validRecoveryKey(text.replace("0", "０")))
-    }
-
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun cancellationAfterOpeningTheDocumentDoesNotWriteOrReportFailure() = runTest {

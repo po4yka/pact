@@ -337,7 +337,11 @@
     <string name="remote_expanded">Ausgeklappt</string>
     <string name="remote_reference">Wählen Sie eine Anleitung. Das bestätigt nicht, dass Sie einen Chat verifiziert haben.</string>
     <string name="remote_length">Code zu lang. Geben Sie höchstens 256 Zeichen ein.</string>
-    <string name="archive_invalid_digit">Verwenden Sie nur die Ziffern 0–9 und die Kleinbuchstaben a–f.</string>
+    <string name="key_restore">Daten wiederherstellen und neue Identität erstellen</string>
+    <string name="key_no_numbers">Geben Sie die Zeilennummern nicht ein.</string>
+    <string name="key_row_invalid">Zeile %1$s, Zeichen %2$s ist ungültig. Verwenden Sie nur 0–9 und die Kleinbuchstaben a–f.</string>
+    <string name="key_row_long">Zeile %1$s ist zu lang. Jede Zeile hat 16 Zeichen.</string>
+    <string name="key_row_count">%1$s von 16 Zeichen</string>
     <string name="archive_extra">Der Schlüssel ist zu lang. Geben Sie genau 64 Zeichen ein.</string>
     <string name="pending_failure">Pact konnte die gespeicherten Vorgänge nicht lesen. Öffnen Sie Ihre Kontakte erneut und prüfen Sie noch einmal.</string>
     <string name="pending_empty">Keine Vorgänge zum Fortsetzen.</string>

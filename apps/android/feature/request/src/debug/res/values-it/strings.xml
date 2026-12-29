@@ -337,7 +337,11 @@
     <string name="remote_expanded">Espanso</string>
     <string name="remote_reference">Scegli una guida. Questo non conferma che tu abbia verificato una chat.</string>
     <string name="remote_length">Codice troppo lungo. Inserisci al massimo 256 caratteri.</string>
-    <string name="archive_invalid_digit">Usa solo le cifre 0–9 e le lettere minuscole a–f.</string>
+    <string name="key_restore">Ripristina dati e crea una nuova identità</string>
+    <string name="key_no_numbers">Non inserire i numeri delle righe.</string>
+    <string name="key_row_invalid">Riga %1$s, carattere %2$s non valido. Usa solo 0–9 e a–f minuscole.</string>
+    <string name="key_row_long">La riga %1$s è troppo lunga. Ogni riga ha 16 caratteri.</string>
+    <string name="key_row_count">%1$s di 16 caratteri</string>
     <string name="archive_extra">La chiave è troppo lunga. Inserisci esattamente 64 caratteri.</string>
     <string name="pending_failure">Pact non è riuscito a leggere le operazioni salvate. Riapri i tuoi contatti e controlla di nuovo.</string>
     <string name="pending_empty">Nessuna operazione da riprendere.</string>

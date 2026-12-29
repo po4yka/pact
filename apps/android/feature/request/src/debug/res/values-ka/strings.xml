@@ -337,7 +337,11 @@
     <string name="remote_expanded">გაშლილია</string>
     <string name="remote_reference">აირჩიეთ სახელმძღვანელო. ეს არ ადასტურებს, რომ ჩატი შეამოწმეთ.</string>
     <string name="remote_length">კოდი ძალიან გრძელია. შეიყვანეთ მაქსიმუმ 256 სიმბოლო.</string>
-    <string name="archive_invalid_digit">გამოიყენეთ მხოლოდ ციფრები 0–9 და პატარა ასოები a–f.</string>
+    <string name="key_restore">მონაცემების აღდგენა და ახალი იდენტობის შექმნა</string>
+    <string name="key_no_numbers">რიგების ნომრები არ შეიყვანოთ.</string>
+    <string name="key_row_invalid">რიგი %1$s, სიმბოლო %2$s არასწორია. გამოიყენეთ მხოლოდ 0–9 და პატარა a–f.</string>
+    <string name="key_row_long">რიგი %1$s ძალიან გრძელია. თითოეულ რიგში 16 სიმბოლოა.</string>
+    <string name="key_row_count">%1$s / 16 სიმბოლო</string>
     <string name="archive_extra">გასაღები ძალიან გრძელია. შეიყვანეთ ზუსტად 64 სიმბოლო.</string>
     <string name="pending_failure">Pact-მა შენახული ოპერაციები ვერ წაიკითხა. ხელახლა გახსენით კონტაქტები და შეამოწმეთ.</string>
     <string name="pending_empty">გასაგრძელებელი ოპერაციები არ არის.</string>

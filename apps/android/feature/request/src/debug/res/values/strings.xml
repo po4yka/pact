@@ -337,7 +337,11 @@
     <string name="remote_expanded">Expanded</string>
     <string name="remote_reference">Choose a guide. This does not confirm that you verified a chat.</string>
     <string name="remote_length">Code too long. Enter up to 256 characters.</string>
-    <string name="archive_invalid_digit">Use only digits 0–9 and lowercase letters a–f.</string>
+    <string name="key_restore">Restore data and create new identity</string>
+    <string name="key_no_numbers">Do not enter the row numbers.</string>
+    <string name="key_row_invalid">Row %1$s, character %2$s is not valid. Use only 0–9 and lowercase a–f.</string>
+    <string name="key_row_long">Row %1$s is too long. Each row has 16 characters.</string>
+    <string name="key_row_count">%1$s of 16 characters</string>
     <string name="archive_extra">The key is too long. Enter exactly 64 characters.</string>
     <string name="pending_failure">Pact could not read the saved operations. Reopen your contacts and check again.</string>
     <string name="pending_empty">No operations to resume.</string>

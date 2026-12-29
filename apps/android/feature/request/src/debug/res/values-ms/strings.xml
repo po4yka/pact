@@ -337,7 +337,11 @@
     <string name="remote_expanded">Dikembangkan</string>
     <string name="remote_reference">Pilih panduan. Ini tidak mengesahkan bahawa anda telah menentusahkan sembang.</string>
     <string name="remote_length">Kod terlalu panjang. Masukkan sehingga 256 aksara.</string>
-    <string name="archive_invalid_digit">Gunakan hanya digit 0–9 dan huruf kecil a–f.</string>
+    <string name="key_restore">Pulihkan data dan cipta identiti baharu</string>
+    <string name="key_no_numbers">Jangan masukkan nombor baris.</string>
+    <string name="key_row_invalid">Baris %1$s, aksara %2$s tidak sah. Gunakan hanya 0–9 dan huruf kecil a–f.</string>
+    <string name="key_row_long">Baris %1$s terlalu panjang. Setiap baris mempunyai 16 aksara.</string>
+    <string name="key_row_count">%1$s daripada 16 aksara</string>
     <string name="archive_extra">Kunci terlalu panjang. Masukkan tepat 64 aksara.</string>
     <string name="pending_failure">Pact tidak dapat membaca operasi yang disimpan. Buka semula kenalan anda dan semak sekali lagi.</string>
     <string name="pending_empty">Tiada operasi untuk disambung semula.</string>

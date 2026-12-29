@@ -17,7 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.retain.retain
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -62,6 +65,11 @@ internal fun ManageDevicesScreen(
 ) {
     val state by model.state.collectAsState()
     val list = retain { LazyListState() }
+    var archive by remember(book) { mutableStateOf<ByteArray?>(null) }
+    archive?.let {
+        RestoreArchive(model, book, it, { archive = null }, modifier)
+        return
+    }
     ShowMessage(state, list)
     RequestScaffold(stringResource(R.string.device_manage), model::back, modifier) { padding ->
         LazyColumn(Modifier.fillMaxSize(), list, contentPadding = padding) {
@@ -73,7 +81,7 @@ internal fun ManageDevicesScreen(
                         verticalArrangement = Arrangement.spacedBy(24.dp),
                     ) {
                         DeviceActions(model, book)
-                        ArchiveActions(model, book, haptics.enabled, haptics.apply)
+                        ArchiveActions(model, book, haptics.enabled, haptics.apply) { archive = it }
                         ToolGroup(R.string.manage_paper, R.string.paper_help) {
                             ScanEmergency(model, radio)
                         }

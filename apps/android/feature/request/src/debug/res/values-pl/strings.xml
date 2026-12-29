@@ -337,7 +337,11 @@
     <string name="remote_expanded">Rozwinięte</string>
     <string name="remote_reference">Wybierz poradnik. To nie potwierdza, że czat jest przez Ciebie zweryfikowany.</string>
     <string name="remote_length">Kod za długi. Wpisz maksymalnie 256 znaków.</string>
-    <string name="archive_invalid_digit">Używaj tylko cyfr 0–9 i małych liter a–f.</string>
+    <string name="key_restore">Przywróć dane i utwórz nową tożsamość</string>
+    <string name="key_no_numbers">Nie wpisuj numerów wierszy.</string>
+    <string name="key_row_invalid">Wiersz %1$s, znak %2$s jest niedozwolony. Używaj tylko cyfr 0–9 i małych liter a–f.</string>
+    <string name="key_row_long">Wiersz %1$s jest za długi. Każdy wiersz ma 16 znaków.</string>
+    <string name="key_row_count">%1$s z 16 znaków</string>
     <string name="archive_extra">Klucz jest za długi. Wpisz dokładnie 64 znaki.</string>
     <string name="pending_failure">Pact nie mógł odczytać zapisanych operacji. Otwórz ponownie swoje kontakty i sprawdź jeszcze raz.</string>
     <string name="pending_empty">Brak operacji do wznowienia.</string>

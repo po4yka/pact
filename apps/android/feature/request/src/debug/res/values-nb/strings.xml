@@ -337,7 +337,11 @@
     <string name="remote_expanded">Vist</string>
     <string name="remote_reference">Velg en veiledning. Dette bekrefter ikke at du har verifisert en chat.</string>
     <string name="remote_length">Koden er for lang. Skriv inn opptil 256 tegn.</string>
-    <string name="archive_invalid_digit">Bruk bare sifrene 0–9 og små bokstaver a–f.</string>
+    <string name="key_restore">Gjenopprett data og lag ny identitet</string>
+    <string name="key_no_numbers">Ikke skriv inn radnumrene.</string>
+    <string name="key_row_invalid">Rad %1$s, tegn %2$s er ugyldig. Bruk bare 0–9 og små bokstaver a–f.</string>
+    <string name="key_row_long">Rad %1$s er for lang. Hver rad har 16 tegn.</string>
+    <string name="key_row_count">%1$s av 16 tegn</string>
     <string name="archive_extra">Nøkkelen er for lang. Skriv inn nøyaktig 64 tegn.</string>
     <string name="pending_failure">Pact kunne ikke lese de lagrede operasjonene. Åpne kontaktene på nytt og kontroller igjen.</string>
     <string name="pending_empty">Ingen operasjoner å gjenoppta.</string>

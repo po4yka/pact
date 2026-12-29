@@ -334,7 +334,11 @@
     <string name="remote_expanded">已展开</string>
     <string name="remote_reference">选择指南。这并不表示你已验证某个聊天。</string>
     <string name="remote_length">代码过长。最多输入 256 个字符。</string>
-    <string name="archive_invalid_digit">只能使用数字 0–9 和小写字母 a–f。</string>
+    <string name="key_restore">恢复数据并创建新身份</string>
+    <string name="key_no_numbers">请勿输入行编号。</string>
+    <string name="key_row_invalid">第 %1$s 行第 %2$s 个字符无效。只能使用 0–9 和小写 a–f。</string>
+    <string name="key_row_long">第 %1$s 行过长。每行有 16 个字符。</string>
+    <string name="key_row_count">已输入 %1$s 个字符，共 16 个</string>
     <string name="archive_extra">密钥过长。请输入正好 64 个字符。</string>
     <string name="pending_failure">Pact 无法读取已保存的操作。重新打开联系人后再次检查。</string>
     <string name="pending_empty">没有可继续的操作。</string>

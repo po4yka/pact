@@ -335,7 +335,11 @@
     <string name="remote_expanded">फैला हुआ</string>
     <string name="remote_reference">कोई गाइड चुनें। इससे यह पुष्टि नहीं होती कि कोई चैट सत्यापित की गई।</string>
     <string name="remote_length">कोड बहुत लंबा है। ज़्यादा से ज़्यादा 256 कैरेक्टर डालें।</string>
-    <string name="archive_invalid_digit">सिर्फ़ अंक 0–9 और छोटे अक्षर a–f इस्तेमाल करें।</string>
+    <string name="key_restore">डेटा रीस्टोर करें और नई पहचान बनाएँ</string>
+    <string name="key_no_numbers">पंक्तियों के नंबर न डालें।</string>
+    <string name="key_row_invalid">पंक्ति %1$s में कैरेक्टर %2$s मान्य नहीं है। सिर्फ़ 0–9 और छोटे a–f इस्तेमाल करें।</string>
+    <string name="key_row_long">पंक्ति %1$s बहुत लंबी है। हर पंक्ति में 16 कैरेक्टर होते हैं।</string>
+    <string name="key_row_count">16 में से %1$s कैरेक्टर</string>
     <string name="archive_extra">कुंजी बहुत लंबी है। ठीक 64 कैरेक्टर डालें।</string>
     <string name="pending_failure">Pact सेव की गई कार्रवाइयाँ नहीं पढ़ सका। अपने संपर्क दोबारा खोलें और फिर जाँचें।</string>
     <string name="pending_empty">फिर शुरू करने के लिए कोई कार्रवाई नहीं है।</string>

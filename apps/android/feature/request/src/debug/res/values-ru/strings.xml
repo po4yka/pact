@@ -337,7 +337,11 @@
     <string name="remote_expanded">Развёрнуто</string>
     <string name="remote_reference">Выберите инструкцию. Этот выбор не подтверждает проверку чата.</string>
     <string name="remote_length">Код слишком длинный. Введите не более 256 символов.</string>
-    <string name="archive_invalid_digit">Допустимы только цифры 0–9 и строчные латинские буквы a–f.</string>
+    <string name="key_restore">Восстановить данные и создать новую идентичность</string>
+    <string name="key_no_numbers">Не вводите номера строк.</string>
+    <string name="key_row_invalid">Строка %1$s, символ %2$s недопустим. Используйте только цифры 0–9 и строчные буквы a–f.</string>
+    <string name="key_row_long">Строка %1$s слишком длинная. В каждой строке 16 символов.</string>
+    <string name="key_row_count">Введено знаков: %1$s из 16</string>
     <string name="archive_extra">Ключ слишком длинный. Введите ровно 64 символа.</string>
     <string name="pending_failure">Не удалось прочитать сохранённые операции. Снова откройте контакты и повторите проверку.</string>
     <string name="pending_empty">Нет операций для продолжения.</string>

@@ -337,7 +337,11 @@
     <string name="remote_expanded">Розгорнуто</string>
     <string name="remote_reference">Виберіть інструкцію. Це не підтверджує, що ви перевірили чат.</string>
     <string name="remote_length">Код задовгий. Введіть щонайбільше 256 символів.</string>
-    <string name="archive_invalid_digit">Використовуйте лише цифри 0–9 і малі літери a–f.</string>
+    <string name="key_restore">Відновити дані та створити нову ідентичність</string>
+    <string name="key_no_numbers">Не вводьте номери рядків.</string>
+    <string name="key_row_invalid">Рядок %1$s, символ %2$s неприпустимий. Використовуйте лише 0–9 і малі a–f.</string>
+    <string name="key_row_long">Рядок %1$s задовгий. У кожному рядку 16 символів.</string>
+    <string name="key_row_count">%1$s з 16 символів</string>
     <string name="archive_extra">Ключ задовгий. Введіть рівно 64 символи.</string>
     <string name="pending_failure">Pact не вдалося прочитати збережені операції. Відкрийте контакти ще раз і перевірте знову.</string>
     <string name="pending_empty">Немає операцій, які можна продовжити.</string>

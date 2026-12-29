@@ -337,7 +337,11 @@
     <string name="remote_expanded">已展開</string>
     <string name="remote_reference">選擇指南。這不代表確認你已驗證聊天。</string>
     <string name="remote_length">代碼太長。最多輸入 256 個字元。</string>
-    <string name="archive_invalid_digit">只能使用數字 0–9 和小寫字母 a–f。</string>
+    <string name="key_restore">還原資料並建立新身分</string>
+    <string name="key_no_numbers">請勿輸入列編號。</string>
+    <string name="key_row_invalid">第 %1$s 列第 %2$s 個字元無效。只能使用 0–9 和小寫 a–f。</string>
+    <string name="key_row_long">第 %1$s 列過長。每列有 16 個字元。</string>
+    <string name="key_row_count">%1$s/16 個字元</string>
     <string name="archive_extra">金鑰太長。請輸入剛好 64 個字元。</string>
     <string name="pending_failure">Pact 無法讀取已儲存的作業。請重新開啟聯絡人後再檢查一次。</string>
     <string name="pending_empty">沒有可繼續的作業。</string>
