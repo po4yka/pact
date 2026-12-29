@@ -17,31 +17,23 @@ import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.withKeyDown
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -53,7 +45,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
 
-private const val KEY = "9c41e07b5fd2a836b1704ec928f6d35a6e0d97c4f3b85a12d7a94c600e52b8f1"
+internal const val TEST_KEY = "9c41e07b5fd2a836b1704ec928f6d35a6e0d97c4f3b85a12d7a94c600e52b8f1"
+private const val GROUP = 4
 private const val FIRST_ROW = "9c41e07b5fd2a836"
 private const val STORED = "I stored the key"
 private const val QUESTION = "Did you store the recovery key?"
@@ -101,15 +94,8 @@ class RecoveryKeyTest {
             }
         }
         compose.runOnIdle { model.unlock() }
-        compose.runOnIdle { model.recoveryKey.value = KEY }
+        compose.runOnIdle { model.recoveryKey.value = TEST_KEY }
     }
-
-    private fun show(direction: LayoutDirection = LayoutDirection.Ltr, dark: Boolean = false) =
-        compose.setContent {
-            CompositionLocalProvider(LocalLayoutDirection provides direction) {
-                Themed(dark) { RecoveryKeyScreen(KEY, {}) }
-            }
-        }
 
     @Test
     fun theKeyReplacesTheContactsAndTheTools() {
@@ -134,7 +120,7 @@ class RecoveryKeyTest {
         compose.onNodeWithText(QUESTION).assertDoesNotExist()
         compose.onNodeWithText(FIRST_ROW, substring = true).assertIsDisplayed()
         compose.runOnIdle {
-            assertEquals(KEY, model.recoveryKey.value)
+            assertEquals(TEST_KEY, model.recoveryKey.value)
             assertEquals(RequestRoute.Manage, model.route.value)
         }
     }
@@ -146,7 +132,7 @@ class RecoveryKeyTest {
         compose.runOnIdle { model.recoveryKey.value = null }
         compose.runOnIdle { model.directory.openManage() }
         compose.runOnIdle { assertEquals(1, tools.size) }
-        compose.runOnIdle { model.recoveryKey.value = KEY }
+        compose.runOnIdle { model.recoveryKey.value = TEST_KEY }
         compose.onNodeWithText(FIRST_ROW, substring = true).assertIsDisplayed()
         compose.runOnIdle { model.recoveryKey.value = null }
         compose.onNodeWithText(FIRST_ROW, substring = true).assertDoesNotExist()
@@ -158,7 +144,7 @@ class RecoveryKeyTest {
         showHost()
         compose.runOnIdle { assertTrue(view.keepScreenOn) }
         compose.onNodeWithText(STORED).performClick()
-        compose.runOnIdle { assertEquals(KEY, model.recoveryKey.value) }
+        compose.runOnIdle { assertEquals(TEST_KEY, model.recoveryKey.value) }
         compose.onNode(hasText(STORED) and hasAnyAncestor(isDialog())).performClick()
         compose.runOnIdle {
             assertNull(model.recoveryKey.value)
@@ -176,46 +162,11 @@ class RecoveryKeyTest {
         row.performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.C) } }
         compose.runOnIdle {
             val state = saved.performSave().toString()
-            for (part in KEY.chunked(4)) assertFalse(state.contains(part))
+            for (part in TEST_KEY.chunked(GROUP)) assertFalse(state.contains(part))
             val clipboard =
                 ApplicationProvider.getApplicationContext<Application>()
                     .getSystemService(ClipboardManager::class.java)
             assertFalse(clipboard.hasPrimaryClip())
         }
-    }
-
-    @Test
-    fun aTapMarksOneRow() {
-        show()
-        val rows = compose.onAllNodes(isToggleable())
-        rows.assertCountEquals(4)
-        rows[1].performClick().assertIsOn()
-        compose.onRoot().assertAccessible()
-        compose.onRoot().captureRoboImage("src/test/screenshots/recovery_key.png")
-        rows[2].performClick().assertIsOn()
-        rows[1].assertIsOff()
-        rows[2].performClick().assertIsOff()
-        rows[0].assert(hasText("Row 1") and hasText(FIRST_ROW))
-    }
-
-    @Test
-    fun theKeyInTheDarkTheme() {
-        show(dark = true)
-        compose.onRoot().captureRoboImage("src/test/screenshots/recovery_key_dark.png")
-    }
-
-    @Test
-    @Config(qualifiers = "ar-w390dp-h1000dp-xxhdpi")
-    fun theKeyFromRightToLeft() {
-        show(LayoutDirection.Rtl)
-        compose.onRoot().captureRoboImage("src/test/screenshots/recovery_key_rtl.png")
-    }
-
-    @Test
-    @Config(qualifiers = "ru-rRU-w390dp-h2000dp-xxhdpi", fontScale = 2f)
-    fun theKeyWithLargeRussianText() {
-        show()
-        compose.onRoot().assertAccessible()
-        compose.onRoot().captureRoboImage("src/test/screenshots/recovery_key_ru_large.png")
     }
 }
