@@ -57,7 +57,12 @@ public struct PhoneLossGuide: View {
                 )
             }
         } label: {
-            Text(requestsText("If you lose your phone"))
+            let title = Text(requestsText("If you lose your phone"))
+            if openContacts == nil {
+                SymbolRow(symbol: "questionmark.circle") { title }
+            } else {
+                title
+            }
         }
         .accessibilityIdentifier("phone.loss")
     }

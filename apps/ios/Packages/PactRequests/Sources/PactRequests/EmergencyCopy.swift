@@ -86,42 +86,50 @@
     struct EmergencyExport: View {
         let model: SavedInbox
         let event: Data
+        /// True while Pact makes the PDF or the user selects its place.
+        @Binding var active: Bool
         @State private var document: TransferFile?
         @State private var busy = false
         @State private var failed = false
         @State private var consent = false
 
         var body: some View {
-            Button(requestsText("Save printable emergency copy")) { consent = true }
-                .disabled(busy)
-                .confirmationDialog(
-                    Text(requestsText("Save printable emergency copy")),
-                    isPresented: $consent
-                ) {
-                    Button(requestsText("Save PDF")) { Task { await save() } }
-                } message: {
-                    Text(
-                        requestsText(
-                            "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key."
-                        )
-                    )
-                }.modifier(TransferExport(document: $document))
-            if busy { ProgressView() }
-            if failed { Text(requestsText("Could not save the file.")) }
-            Text(
-                requestsText(
-                    "After printing, scan all codes and check the device ID. Use a private printer."
+            Button {
+                consent = true
+            } label: {
+                RevocationWay(
+                    title: requestsText("Save printable emergency copy"),
+                    symbol: "printer",
+                    note: requestsText("Print it on a private printer. Keep all pages together.")
                 )
-            )
+            }
+            .disabled(busy)
+            .accessibilityIdentifier("code.print")
+            .onChange(of: busy || document != nil) { _, next in active = next }
+            .confirmationDialog(
+                Text(requestsText("Save printable emergency copy")),
+                isPresented: $consent
+            ) {
+                Button(requestsText("Save PDF")) { Task { await save() } }
+            } message: {
+                Text(
+                    requestsText(
+                        "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key."
+                    )
+                )
+            }.modifier(TransferExport(document: $document))
+            if busy { ProgressView() }
+            if failed { DirectoryFailure(text: requestsText("Could not save the file.")) }
         }
 
         private func save() async {
-            guard !busy, model.snapshot?.revocation == event else { return }
+            guard !busy else { return }
+            let start = model.transferGeneration
             busy = true
             failed = false
             defer { busy = false }
             guard case .emergency(let bytes) = await model.readOperation(.emergencyCopy(event)),
-                let pdf = try? await EmergencyPaper.make(bytes), model.snapshot?.revocation == event
+                let pdf = try? await EmergencyPaper.make(bytes), start == model.transferGeneration
             else { failed = true; return }
             document = TransferFile(pdf, type: .paper)
         }
