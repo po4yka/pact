@@ -8,7 +8,7 @@ use crate::{
     Decision,
     binding::{AddressedRequest, Route},
     confirmation::Prompt,
-    response::{Payload, ReplyPins, evidence},
+    response::{ApprovalKey, Payload, ReplyPins, evidence},
 };
 use p256::ecdsa::{Signature, SigningKey, signature::Signer};
 use pact_codec::Writer;
@@ -44,16 +44,29 @@ pub(super) fn check_round_trip(request: &mut AddressedRequest, route: &Route) {
     let pins = ReplyPins {
         recipient: MemberReference::from_bytes([3; 32]),
         signer: &signer,
+        biometric: None,
         head: request.get().sender_trust_head,
         policy: PolicyVersion::new(1),
         confirmation: Some(&key),
     };
     let message = pins
-        .prepare(request, now(), route, Decision::Approve, Some(&proof))
+        .prepare(
+            request,
+            now(),
+            route,
+            (Decision::Approve, ApprovalKey::Ordinary),
+            Some(&proof),
+        )
         .unwrap();
     assert!(
-        pins.prepare(request, now(), route, Decision::Decline, Some(&proof))
-            .is_err()
+        pins.prepare(
+            request,
+            now(),
+            route,
+            (Decision::Decline, ApprovalKey::Ordinary),
+            Some(&proof)
+        )
+        .is_err()
     );
     let (classic, quantum) = signatures(&message);
     let payload = Payload {

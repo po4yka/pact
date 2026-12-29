@@ -36,6 +36,12 @@ device_id = first 32 bytes of SHA512(C(["Pact/DeviceId/1", device_signing_bundle
 
 The four items are fields 3 to 6 of the core, with the same encoding. A verifier MUST reject a core with a different `device_id`. Thus a person cannot put the device ID of another device in a bundle with other keys ([trace](../models/README.md#copy-of-a-device-id)). A device that changes one key also gets a new device ID, as [pairing](pairing.md#offer) already requires in version 1.
 
+## Biometric bundle
+
+A device can have one more composite bundle with purpose 4, the biometric bundle of [ADR-054](../../docs/adr/0054-biometric-approval-key.md). It is not a field of the core, so it does not change the device ID or `device_bundle_hash`. It belongs to one relationship, and the [pairing](pairing.md#offer) sets it. A verifier MUST reject a biometric bundle that repeats a key of the core.
+
+The bundle ends with its device bundle. When a contact accepts a [revocation](trust.md#self-revocation) of `device_bundle_hash`, it also rejects each signature of the biometric bundle of that device.
+
 ## Hashes
 
 ```text
@@ -43,10 +49,10 @@ device_bundle_hash  = SHA512(C(["Pact/DeviceKeyBundle/1", DeviceKeyBundleCore]))
 signing_bundle_hash = SHA512(C(["Pact/SigningBundle/1", device_bundle_hash, key_usage, CompositeSigningBundle]))
 ```
 
-`key_usage` is equal to `purpose`. A signature with key usage 3 (possession) uses the approval bundle and its hash with usage 2.
+`key_usage` is equal to `purpose`. A signature with key usage 3 (possession) uses the approval bundle and its hash with usage 2. The hash of the biometric bundle has key usage 4, so one key cannot sign in the place of the other.
 
 ## Difference from the trial
 
 The [trial card](../../crates/pact-trial/src/identity.rs) has the device name and a nonce, and has no epoch, profile list or policy version. Its device ID comes from the CSPRNG and not from the keys. The trial puts `[card_hash, null]` in the position of the core. Thus a trial hash and a hash of this registry are different for the same keys. The trial also uses the separate label `Pact/Trial/DeviceKeyBundle/1` ([decision 1](../../docs/adr/0049-protocol-freeze.md#decisions)).
 
-The [vectors](../vectors/README.md) `device key bundle`, `management signing bundle` and `approval signing bundle` give the exact bytes. The file [key-bundle.txt](../vectors/key-bundle.txt) has a core with a confirmation key, and a core that a verifier rejects because of its device ID.
+The [vectors](../vectors/README.md) `device key bundle`, `management signing bundle`, `approval signing bundle` and `biometric signing bundle` give the exact bytes. The file [key-bundle.txt](../vectors/key-bundle.txt) has a core with a confirmation key, and a core that a verifier rejects because of its device ID.

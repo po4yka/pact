@@ -197,6 +197,7 @@ impl Pair {
         ReplyPins {
             recipient: receiver.member,
             signer: &sender.signer,
+            biometric: None,
             head: sender.head,
             policy: POLICY_VERSION,
             confirmation: None,

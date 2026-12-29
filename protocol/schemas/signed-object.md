@@ -57,7 +57,7 @@ Message type:
 | Value | Message type | Key usage | Body | Evidence | Decoder |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Approval request | 2 | [ApprovalRequest](approval-request.md) | None: the binding is null | Supported |
-| 2 | Approval response | 2 | [ApprovalResponse](approval-response.md) | Optional Android confirmation proof | Exact comparison with the pending operation |
+| 2 | Approval response | 2 or 4 | [ApprovalResponse](approval-response.md) | Optional Android confirmation proof | Exact comparison with the pending operation |
 | 3 | Recipient key update | 1 | [Stage B update](../../docs/RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) or [trial rotation](../../crates/pact-trial/src/rotation/message.rs) | None | Stage B and trial, per relationship |
 | 4 | Governing endorsement | 1 | [Stage B quorum](../../tools/compatibility/approval-exchange/QUORUM.md), [device link](../../docs/adr/0041-verified-device-links.md) or [self-revocation](../../docs/adr/0039-persistent-requests.md#self-revocation) | Event body when applicable | Stage B and trial |
 | 5 | Contact consent | 1 | [Admission](../../tools/compatibility/approval-exchange/ADMISSION.md#message-checks) | None | Stage B only |
@@ -77,9 +77,9 @@ Version 1 of the protocol has only the types 1, 2, 4, 12, 13 and 14 ([decision 8
 
 For Stage B types 5 through 12, the signed message body contains two byte strings: the expected link or offer transcript commitment and the type-specific body. Types 6 and 8 use the private D1–D2 relationship. The other types keep the original contact relationship. The recipient reference identifies the member. D1 and D2 belong to the same member. Each sender binds its accepted trust head.
 
-Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval, and 3 is possession of the approval keys in pairing, device admission, Stage B admission and trial device links. An encryption key does not sign, so it has no value.
+Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval, and 3 is possession of the approval keys in pairing, device admission, Stage B admission and trial device links. The value 4 is an approval with the [biometric bundle](key-bundle.md#biometric-bundle). An encryption key does not sign, so it has no value.
 
-An integer that is not in a table is malformed input. A key usage that is in the table but is not the value of the message type is malformed input.
+An integer that is not in a table is malformed input. A key usage that is in the table but is not a value of the message type is malformed input.
 
 ## Approval request
 

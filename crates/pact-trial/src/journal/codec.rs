@@ -14,7 +14,7 @@ use super::{
 };
 use super::{TrialIntentKind, TrialReviewTerms, Window};
 use crate::meeting::Pending;
-use layout::{PAIRING_IN_PERSON, fields, read_layout};
+use layout::{BIOMETRIC_BUNDLE, Layout, fields, read_layout};
 use pact_protocol::{DeviceTarget, FamilyAction};
 
 const STATES: [TrialStatus; 8] = [
@@ -60,7 +60,7 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        let (version, outdated) = read_layout(&mut r)?;
+        let layout = read_layout(&mut r)?;
         let profile = Profile {
             card: r.bytes(8192)?.to_vec(),
             seed: Zeroizing::new(r.fixed()?),
@@ -69,10 +69,10 @@ impl Journal {
         let mut journal = Self {
             profile: Some(profile),
             approved: flag(&mut r)?,
-            outdated,
+            outdated: layout.outdated,
             ..Self::default()
         };
-        journal.read_pins(&mut r, version, outdated)?;
+        journal.read_pins(&mut r, layout)?;
         for _ in 0..r.array_in(0..=MAX_ROWS)? {
             let row = TrialHistory::read(&mut r, &journal.pins)?;
             journal.rows.push(row);
@@ -83,10 +83,8 @@ impl Journal {
                 return Err(Rejected);
             }
         }
-        if outdated {
-            if version >= 2 {
-                journal.read_old_extension(&mut r)?;
-            }
+        if layout.outdated {
+            journal.read_outdated(&mut r, layout)?;
             journal.original = original;
             return Ok(journal);
         }
@@ -94,7 +92,7 @@ impl Journal {
         if !meeting.is_empty() {
             journal.meeting = Some(Pending::decode(meeting)?);
         }
-        journal.read_extra(&mut r, version)?;
+        journal.read_extra(&mut r, layout.version)?;
         r.finish()?;
         let (canonical, excess) = journal.encode_bounded()?;
         if canonical != original {
@@ -103,6 +101,17 @@ impl Journal {
         journal.legacy_excess = excess;
         journal.original = original;
         Ok(journal)
+    }
+
+    /// Skips an unfinished pairing and reads what stays after the upgrade.
+    fn read_outdated(&mut self, r: &mut Reader<'_>, layout: Layout) -> Result<()> {
+        if layout.in_person {
+            r.bytes(crate::meeting::MAX_STATE)?;
+        }
+        if layout.version >= 2 {
+            self.read_old_extension(r)?;
+        }
+        Ok(())
     }
 
     fn read_extra(&mut self, r: &mut Reader<'_>, version: u64) -> Result<()> {
@@ -145,9 +154,9 @@ impl Journal {
         self.read_restored(r)
     }
 
-    fn read_pins(&mut self, r: &mut Reader<'_>, version: u64, outdated: bool) -> Result<()> {
+    fn read_pins(&mut self, r: &mut Reader<'_>, layout: Layout) -> Result<()> {
         for _ in 0..r.array_in(0..=MAX_PINS)? {
-            let pin = Pin::read(r, version, outdated)?;
+            let pin = Pin::read(r, layout)?;
             if self.pins.iter().any(|p| p.id == pin.id) {
                 return Err(Rejected);
             }
@@ -223,7 +232,7 @@ impl Journal {
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
         let version = self.layout();
         w.array(fields(version)?.saturating_add(1))?;
-        w.uint(version.saturating_add(PAIRING_IN_PERSON))?;
+        w.uint(version.saturating_add(BIOMETRIC_BUNDLE))?;
         w.bytes(&profile.card)?;
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;

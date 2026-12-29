@@ -15,7 +15,7 @@ use pact_protocol::{
     Decision,
     binding::{AddressedRequest, Direction, LocalTime, ResponseBinding, Route},
     confirmation::Prompt,
-    response,
+    response::{self, ApprovalKey},
 };
 use pact_types::{MonotonicTime, UtcTime};
 use std::time::Duration;
@@ -250,7 +250,7 @@ impl Session {
                 bound,
                 now(e, self.boot)?,
                 &route,
-                decision,
+                (decision, ApprovalKey::Ordinary),
                 proof.as_deref(),
             )?;
             let sig = sign(e, &msg, proof.is_some(), || {

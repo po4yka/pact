@@ -2,71 +2,71 @@
 
 # Tamarin model of pairing and admission
 
-This folder has the Tamarin model of the [pairing registry](../schemas/pairing.md) and the [admission registry](../schemas/admission.md) that [ADR-049](../../docs/adr/0049-protocol-freeze.md#work-that-a-decision-does-not-replace) makes a condition of the freeze. The theory has three runs. Without a flag it is the pairing in person. With the flag `REMOTE`, it adds the [draft registry of the remote pairing](../schemas/remote-pairing.md) (row 9 of [ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). With the flag `ADMISSION`, it is the device admission. The flag `NAMES` adds the [check of the name](../schemas/pairing.md#check-of-the-name) to a pairing run.
+This folder has the Tamarin model of the [pairing registry](../schemas/pairing.md) and the [admission registry](../schemas/admission.md) that [ADR-049](../../docs/adr/0049-protocol-freeze.md#work-that-a-decision-does-not-replace) makes a condition of the freeze. The theory has three runs. Without a flag it is the pairing in person. With the flag `REMOTE`, it adds the [draft registry of the remote pairing](../schemas/remote-pairing.md) (row 9 of [ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). With the flag `ADMISSION`, it is the device admission. The flag `NAMES` adds the [check of the name](../schemas/pairing.md#check-of-the-name) to a pairing run. The flag `APPROVAL` adds the approvals after a pairing with the two approval bundles of [ADR-054](../../docs/adr/0054-biometric-approval-key.md).
 
-The model is a candidate, like the registries. A change of a registry needs a change of the model and a new run of each lemma. For example, [ADR-054](../../docs/adr/0054-biometric-approval-key.md) adds a biometric bundle hash to the offer and two elements to each transcript; the model does not have them yet.
+The model is a candidate, like the registries. A change of a registry needs a change of the model and a new run of each lemma.
 
 ## Results
 
-The table has one result of the prover for each lemma of each run, 70 results in total: 57 verified, 7 falsified, and 6 with no result in the limits (30 minutes and 4 GB of memory for each lemma). For a lemma that states that a trace exists, "verified" means that the prover found the trace, and "falsified" means that no trace exists. The 7 falsified results are `peer_view_agreement` in two runs, which is an attack, the three lemmas that look for the relay of `relationship_id` and find no trace with the rule, and `device_id_copy` in two runs, which finds no copy of a device ID with the rule of the key bundle. "No result" is not a proof and not an attack. The computer had a high load from other programs, so the times are not benchmark values. Section [Run](#run) gives the command. These 70 results are without the check of the name. [Another table](#with-the-check-of-the-name) has the results with it.
+The table has one result of the prover for each lemma of each run, 70 results in total: 57 verified, 7 falsified, and 6 with no result in the limits (30 minutes and 4 GB of memory for each lemma). For a lemma that states that a trace exists, "verified" means that the prover found the trace, and "falsified" means that no trace exists. The 7 falsified results are `peer_view_agreement` in two runs, which is an attack, the three lemmas that look for the relay of `relationship_id` and find no trace with the rule, and `device_id_copy` in two runs, which finds no copy of a device ID with the rule of the key bundle. "No result" is not a proof and not an attack. The computer had a high load from other programs, so the times are not benchmark values. Section [Run](#run) gives the command. The approvals have [their own table](#the-two-approval-keys). These 70 results are without the check of the name. [Another table](#with-the-check-of-the-name) has the results with it.
 
 The model has the rule for `relationship_id` (restriction `Unique_relationship_id`) and the rule for the device ID (restriction `Device_id`). The prover ran each lemma of each run again with both rules, so each result in the two tables comes from this model. Each verdict is the same as before the rule for the device ID, except `device_id_copy`. The steps of `no_reflection` changed, and `challenge_secrecy` of the remote run now stops at the memory limit and not at the time limit.
 
 | Lemma | Run | Result | Steps | Time |
 | --- | --- | --- | --- | --- |
-| `challenge_sources` | in person | verified | 26 | 13 s |
-| `management_key_secrecy` | in person | verified | 19 | 15 s |
-| `approval_key_secrecy` | in person | verified | 19 | 15 s |
-| `encryption_key_secrecy` | in person | verified | 19 | 14 s |
-| `management_key_not_challenge` | in person | verified | 11 | 11 s |
-| `approval_key_not_challenge` | in person | verified | 11 | 11 s |
-| `encryption_key_not_challenge` | in person | verified | 11 | 11 s |
-| `executable_in_person` | in person | verified | 28 | 109 s |
-| `channel_binding_initiator` | in person | verified | 10 | 10 s |
-| `channel_binding_responder` | in person | verified | 4 | 10 s |
-| `agreement_initiator` | in person | verified | 40 | 23 s |
-| `agreement_responder` | in person | verified | 30 | 20 s |
-| `unique_commit_initiator` | in person | verified | 64 | 17 s |
-| `unique_commit_responder` | in person | verified | 24 | 12 s |
-| `possession_management` | in person | verified | 140 | 51 s |
-| `possession_approval` | in person | verified | 150 | 54 s |
-| `possession_encryption` | in person | no result: 4 GB memory limit |  | 735 s |
-| `challenge_secrecy` | in person | no result: 4 GB memory limit |  | 1134 s |
-| `no_reflection` | in person | verified | 46 | 13 s |
-| `device_id_copy` | in person | falsified (no trace) | 9 | 11 s |
-| `peer_view_agreement` | in person | falsified (trace found) | 30 | 113 s |
-| `relationship_id_of_responder` | in person | verified | 41 | 21 s |
-| `relationship_id_of_initiator` | in person | verified | 31 | 18 s |
-| `no_unknown_key_share` | in person | verified | 283 | 45 s |
-| `relationship_id_relay` | in person | falsified (no trace) | 84 | 15 s |
-| `challenge_sources` | remote | verified | 44 | 20 s |
-| `management_key_secrecy` | remote | verified | 34 | 26 s |
-| `approval_key_secrecy` | remote | verified | 34 | 24 s |
-| `encryption_key_secrecy` | remote | verified | 34 | 23 s |
-| `management_key_not_challenge` | remote | verified | 16 | 19 s |
-| `approval_key_not_challenge` | remote | verified | 16 | 18 s |
-| `encryption_key_not_challenge` | remote | verified | 16 | 18 s |
-| `executable_in_person` | remote | verified | 28 | 347 s |
-| `executable_remote` | remote | verified | 28 | 352 s |
-| `channel_binding_initiator` | remote | verified | 16 | 18 s |
-| `channel_binding_responder` | remote | verified | 6 | 18 s |
-| `agreement_initiator` | remote | verified | 108 | 68 s |
-| `agreement_responder` | remote | verified | 78 | 53 s |
-| `unique_commit_initiator` | remote | verified | 112 | 32 s |
-| `unique_commit_responder` | remote | verified | 44 | 21 s |
-| `possession_management` | remote | verified | 372 | 304 s |
-| `possession_approval` | remote | verified | 396 | 334 s |
-| `possession_encryption` | remote | no result: 4 GB memory limit |  | 890 s |
-| `challenge_secrecy` | remote | no result: 4 GB memory limit |  | 1294 s |
-| `no_reflection` | remote | verified | 80 | 27 s |
-| `device_id_copy` | remote | falsified (no trace) | 14 | 18 s |
-| `peer_view_agreement` | remote | falsified (trace found) | 30 | 519 s |
-| `path_agreement` | remote | verified | 186 | 155 s |
-| `relationship_id_of_responder` | remote | verified | 109 | 84 s |
-| `relationship_id_of_initiator` | remote | verified | 79 | 66 s |
-| `no_unknown_key_share` | remote | verified | 435 | 95 s |
-| `relationship_id_relay` | remote | falsified (no trace) | 84 | 22 s |
-| `relationship_id_relay_remote` | remote | falsified (no trace) | 45 | 22 s |
+| `challenge_sources` | in person | verified | 26 | 31 s |
+| `management_key_secrecy` | in person | verified | 19 | 19 s |
+| `approval_key_secrecy` | in person | verified | 19 | 19 s |
+| `encryption_key_secrecy` | in person | verified | 19 | 18 s |
+| `management_key_not_challenge` | in person | verified | 11 | 15 s |
+| `approval_key_not_challenge` | in person | verified | 11 | 14 s |
+| `encryption_key_not_challenge` | in person | verified | 11 | 14 s |
+| `executable_in_person` | in person | verified | 30 | 187 s |
+| `channel_binding_initiator` | in person | verified | 10 | 14 s |
+| `channel_binding_responder` | in person | verified | 4 | 13 s |
+| `agreement_initiator` | in person | verified | 40 | 29 s |
+| `agreement_responder` | in person | verified | 30 | 26 s |
+| `unique_commit_initiator` | in person | verified | 64 | 47 s |
+| `unique_commit_responder` | in person | verified | 24 | 14 s |
+| `possession_management` | in person | verified | 140 | 70 s |
+| `possession_approval` | in person | verified | 150 | 87 s |
+| `possession_encryption` | in person | no result: 4 GB memory limit |  | 584 s |
+| `challenge_secrecy` | in person | no result: 4 GB memory limit |  | 879 s |
+| `no_reflection` | in person | verified | 46 | 16 s |
+| `device_id_copy` | in person | falsified (no trace) | 9 | 15 s |
+| `peer_view_agreement` | in person | falsified (trace found) | 32 | 244 s |
+| `relationship_id_of_responder` | in person | verified | 41 | 52 s |
+| `relationship_id_of_initiator` | in person | verified | 31 | 31 s |
+| `no_unknown_key_share` | in person | verified | 283 | 84 s |
+| `relationship_id_relay` | in person | falsified (no trace) | 84 | 18 s |
+| `challenge_sources` | remote | verified | 44 | 38 s |
+| `management_key_secrecy` | remote | verified | 34 | 71 s |
+| `approval_key_secrecy` | remote | verified | 34 | 75 s |
+| `encryption_key_secrecy` | remote | verified | 34 | 38 s |
+| `management_key_not_challenge` | remote | verified | 16 | 33 s |
+| `approval_key_not_challenge` | remote | verified | 16 | 36 s |
+| `encryption_key_not_challenge` | remote | verified | 16 | 36 s |
+| `executable_in_person` | remote | verified | 30 | 415 s |
+| `executable_remote` | remote | verified | 30 | 441 s |
+| `channel_binding_initiator` | remote | verified | 16 | 22 s |
+| `channel_binding_responder` | remote | verified | 6 | 21 s |
+| `agreement_initiator` | remote | verified | 108 | 100 s |
+| `agreement_responder` | remote | verified | 78 | 72 s |
+| `unique_commit_initiator` | remote | verified | 112 | 37 s |
+| `unique_commit_responder` | remote | verified | 44 | 26 s |
+| `possession_management` | remote | verified | 372 | 522 s |
+| `possession_approval` | remote | verified | 396 | 677 s |
+| `possession_encryption` | remote | no result: 4 GB memory limit |  | 867 s |
+| `challenge_secrecy` | remote | no result: 4 GB memory limit |  | 773 s |
+| `no_reflection` | remote | verified | 80 | 30 s |
+| `device_id_copy` | remote | falsified (no trace) | 14 | 34 s |
+| `peer_view_agreement` | remote | falsified (trace found) | 32 | 544 s |
+| `path_agreement` | remote | verified | 186 | 233 s |
+| `relationship_id_of_responder` | remote | verified | 109 | 108 s |
+| `relationship_id_of_initiator` | remote | verified | 79 | 109 s |
+| `no_unknown_key_share` | remote | verified | 435 | 184 s |
+| `relationship_id_relay` | remote | falsified (no trace) | 84 | 27 s |
+| `relationship_id_relay_remote` | remote | falsified (no trace) | 45 | 24 s |
 | `challenge_sources` | admission | verified | 10 | 21 s |
 | `management_key_secrecy` | admission | verified | 10 | 25 s |
 | `approval_key_secrecy` | admission | verified | 10 | 25 s |
@@ -97,7 +97,7 @@ The model has the rule for `relationship_id` (restriction `Unique_relationship_i
 
 ### Falsified: `peer_view_agreement`
 
-The lemma states: if an honest initiator stores a device of an honest person Q, then the user of the initiator selected Q, and the device of Q paired with the person of the initiator. The prover found a trace in 30 steps. With every key of every device secret, it finds a trace in 29 steps, so the trace does not need a leaked key.
+The lemma states: if an honest initiator stores a device of an honest person Q, then the user of the initiator selected Q, and the device of Q paired with the person of the initiator. The prover found a trace in 32 steps. With every key of every device secret, it finds a trace in 29 steps, so the trace does not need a leaked key.
 
 1. Persons A and P are honest. Persons B and A1 are dishonest.
 2. The phone of A shows its QR code (step 1). A1 shows a copy of this code on the phone of A1. The user of P scans the phone of A1 (step 3 of P).
@@ -112,15 +112,33 @@ The flag `NAMES` adds the rule of the registry: the user confirms that the name 
 
 | Lemma | Run | Result | Steps | Time |
 | --- | --- | --- | --- | --- |
-| `peer_view_agreement` | in person | verified | 68 | 28 s |
-| `executable_in_person` | in person | verified | 28 | 127 s |
-| `peer_view_agreement` | remote | verified | 150 | 95 s |
-| `executable_in_person` | remote | verified | 28 | 406 s |
-| `executable_remote` | remote | verified | 28 | 306 s |
+| `peer_view_agreement` | in person | verified | 68 | 33 s |
+| `executable_in_person` | in person | verified | 30 | 170 s |
+| `peer_view_agreement` | remote | verified | 150 | 124 s |
+| `executable_in_person` | remote | verified | 30 | 419 s |
+| `executable_remote` | remote | verified | 30 | 403 s |
 
 These five results come from the model with the rules for `relationship_id` and for the device ID. `peer_view_agreement` shows that the check stops the relay. `executable_in_person` and `executable_remote` show that honest devices can still complete both pairings. The flag only removes traces, so each verified lemma of the first table that is about all traces stays verified. The properties with no result stay without a result.
 
 The result depends on the assumption about the names. If the honest device has a generic name, or if two persons have the same name, the relay stays possible.
+
+### The two approval keys
+
+The flag `APPROVAL` adds the approvals after a pairing in person. A device signs with its ordinary approval key or with the biometric key of [ADR-054](../../docs/adr/0054-biometric-approval-key.md), and the contact takes the expected bundle from its own transcript.
+
+| Lemma | Result | Steps | Time |
+| --- | --- | --- | --- |
+| `biometric_key_not_challenge` | verified | 79 | 41 s |
+| `biometric_key_secrecy` | verified | 26 | 30 s |
+| `executable_biometric` | verified | 34 | 315 s |
+| `stored_biometric` | verified | 27 | 28 s |
+| `executable_ordinary` | verified | 35 | 357 s |
+| `approval_biometric` | verified | 50 | 32 s |
+| `approval_ordinary` | verified | 22 | 25 s |
+
+- **Biometric key.** If a contact accepts an approval with key usage 4 from an honest device, that device signed this request for this relationship with its biometric key. This also holds when the attacker has the ordinary approval key. It needs a secret management key: with that key, the attacker can pair in the name of the device and put its own biometric bundle in the offer.
+- **Ordinary key.** The same statement holds for key usage 2, also when the attacker has the biometric key.
+- **Together.** A signature of one key does not pass as a signature of the other key. The lemmas do not cover the replay of an approval.
 
 ### Trace against `no_unknown_key_share`
 
@@ -166,7 +184,7 @@ The remote registry states that steps 5 to 7 replace the second pair of codes of
 
 | File | Content |
 | --- | --- |
-| [pairing.spthy](pairing.spthy) | One theory. Without flags: the pairing in person. With `-D=REMOTE`: the pairing in person and the remote path. With `-D=ADMISSION`: the device admission. `-D=NAMES` adds the check of the name to a pairing run |
+| [pairing.spthy](pairing.spthy) | One theory. Without flags: the pairing in person. With `-D=REMOTE`: the pairing in person and the remote path. With `-D=ADMISSION`: the device admission. `-D=NAMES` adds the check of the name to a pairing run, and `-D=APPROVAL` adds the approvals after a pairing |
 
 ## Run
 
@@ -178,29 +196,30 @@ Each result in the table comes from one run of the prover for one lemma, with a 
 tamarin-prover protocol/models/pairing.spthy -d=1 -c=20 --stop-on-trace=SEQDFS --prove=NAME +RTS -N2 -M4G -RTS
 ```
 
-For the remote run, add `-D=REMOTE`. For the admission run, add `-D=ADMISSION`. For the check of the name, add `-D=NAMES` to a pairing run. Without `--prove=NAME`, `--prove` proves each lemma of the run in sequence.
+For the remote run, add `-D=REMOTE`. For the admission run, add `-D=ADMISSION`. For the check of the name, add `-D=NAMES` to a pairing run. For the approvals, add `-D=APPROVAL`. Without `--prove=NAME`, `--prove` proves each lemma of the run in sequence.
 
 - `-c=20` lets the precomputation follow 20 open chains in place of 10. With 10, it stops early and keeps more cases.
-- `--stop-on-trace=SEQDFS` makes the search for a trace sequential. With the default parallel search, `executable_in_person` used all of its memory; with the sequential search, the prover finds the trace in 28 steps.
+- `--stop-on-trace=SEQDFS` makes the search for a trace sequential. With the default parallel search, `executable_in_person` used all of its memory; with the sequential search, the prover finds the trace in 30 steps.
 - `-d=1` limits the derivation check of the wellformedness checks to 1 second. This check does not end in 60 seconds either, and the prover gives the warning "Derivation checks timed out" for each run. The derivation check is a wellformedness check of the rules, not a part of a proof. Thus the derivation check of these rules has no result.
-- The `+RTS` options limit the prover to 2 threads and 4 GB of memory.
+- The `+RTS` options limit the prover to 2 threads and 4 GB of memory. In the remote runs, `executable_in_person`, `executable_remote`, and `peer_view_agreement` without `NAMES` need more than 4 GB, thus their results come from runs with `-M10G`.
 
 ## What the model contains
 
-- **Devices and persons.** A device has a device ID, a member reference and three key pairs: management, approval and encryption. The restriction `Device_id` binds the device ID to the three public keys. The bundle hash covers the device ID and the three public keys. A person has any number of devices.
-- **Pairing in person.** Steps 1 to 7 of the pairing registry: the two commitments `[1, code, pairing_id, offer_hash]`, the offers, the transcript with its 15 elements, and the messages 13, 14 and 12 in capsules, with the checks of the receiver. The initiator selects the policy and makes the `relationship_id`.
+- **Devices and persons.** A device has a device ID, a member reference and three key pairs: management, approval and encryption. For each pairing it also makes a biometric key pair. The restriction `Device_id` binds the device ID to the three public keys. The bundle hash covers the device ID and the three public keys. A person has any number of devices.
+- **Pairing in person.** Steps 1 to 7 of the pairing registry: the two commitments `[1, code, pairing_id, offer_hash]`, the offers, the transcript with its 17 elements, and the messages 13, 14 and 12 in capsules, with the checks of the receiver. The initiator selects the policy and makes the `relationship_id`.
 - **Remote pairing.** The texts with the codes 5 and 6 in the verified chat, the five files, and the label `Pact/RemotePairing/1`. A remote transcript must have the remote policy.
 - **Device admission.** Steps 1 to 7 of the admission registry, the evidence and the six checks of a contact.
+- **Approvals.** With `APPROVAL`, a device signs approvals with the ordinary key (key usage 2) or with a biometric key (key usage 4). The contact takes the bundle from its own transcript. The attacker selects each request and each relationship.
 - **Injective agreement in two parts.** `agreement_initiator` and `agreement_responder` give the agreement on the transcript. `unique_commit_initiator` and `unique_commit_responder` give that one transcript has at most one commit on each side. Together they give injective agreement. Two smaller proofs are faster than one.
 - **Helper lemmas.** `challenge_sources` states that a device receives a challenge only from the attacker or from the device that made it. Three lemmas (`*_key_secrecy`) state that a private key of a device stays secret until a reveal of that key or a corruption of the person. Three lemmas (`*_key_not_challenge`) state that a device that receives a private key as a challenge got it from the attacker, who knew the key before. Each run proves these seven lemmas, and the prover reuses them in the other proofs (`[reuse]`). Two more lemmas (`relationship_id_of_*`) state that the honest peer of a stored bundle ran its part of the same transcript and used the `relationship_id` there. The prover reuses them and `no_unknown_key_share` only in the last part of the theory. The main lemmas, except the two secrecy lemmas of the challenge, hide `challenge_sources` (`hide_lemma`): its disjunction doubles the search for each received challenge, and the three `*_key_not_challenge` lemmas give the only conclusion that these proofs need.
-- **Proof order.** The tactic `pact` in the theory sets the order in which the prover solves goals. It solves disjunctions, registrations, the origin of a challenge and the knowledge of a private key first, and the knowledge of other fresh values last. The tactic `relationship` of `no_unknown_key_share` first solves the stored contacts and the uses of the `relationship_id`, and then uses the order of `pact`. The attribute `heuristic` of a lemma shows which tactic the lemma uses; the lemmas without it use the default order. A tactic changes only the search, not the result. With the default order, the search for the agreement lemmas did not end.
+- **Proof order.** The tactic `pact` in the theory sets the order in which the prover solves goals. It solves disjunctions, registrations, the origin of a challenge and the knowledge of a private key first, and the knowledge of other fresh values last. The tactic `relationship` of `no_unknown_key_share` first solves the stored contacts and the uses of the `relationship_id`, and then uses the order of `pact`. The tactic `approval` of `approval_biometric` first solves the origin of the stored key. The attribute `heuristic` of a lemma shows which tactic the lemma uses; the lemmas without it use the default order. A tactic changes only the search, not the result. With the default order, the search for the agreement lemmas did not end.
 - **One device ID for each set of keys.** The restriction `Device_id` is the rule of the [key bundle](../schemas/key-bundle.md#device-id): each rule that receives a core has the action `IdCheck`, and a core with the device ID of a registered device must have the keys of that device.
 - **One use of each `relationship_id`.** The restriction `Unique_relationship_id` is the rule of the [pairing transcript](../schemas/pairing.md#transcript): a device makes a `relationship_id` as initiator, or accepts it as responder, at most once, also after a pairing failed or ended. The rule `R2` also rejects the value of 32 zero bytes.
 - **Signed objects.** Each message is a `ToBeSigned` with the label, the message type, the key usage, the signing bundle hash, the sender, the recipient, the relationship and the body, as [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object) gives it. Type 14 uses the approval key with key usage 3.
 
 ## Attacker
 
-The attacker controls the network, each "any" carrier of the registries and the file chat of the remote path. At any time it can learn one private key of a device (management, approval or encryption), or take control of a person. A dishonest person shows any QR code, writes any text in its verified chats, and has the keys of its devices.
+The attacker controls the network, each "any" carrier of the registries and the file chat of the remote path. At any time it can learn one private key of a device (management, approval, encryption or, in the run `APPROVAL`, biometric), or take control of a person. A dishonest person shows any QR code, writes any text in its verified chats, and has the keys of its devices.
 
 The two authentic channels are assumptions:
 
@@ -212,6 +231,8 @@ A lemma that names a device or a person as honest excludes a compromise of it at
 ## What the model abstracts away
 
 - **Cryptography is perfect.** The model is symbolic. A hash has no collision, a signature cannot be forged without the private key, and encryption hides the plaintext from a party without the private key.
+- **The biometric bundle always exists.** Each honest device puts a biometric bundle in each offer, so the value null never occurs in an honest offer. The receiver keeps only its hash and does not check that its keys are different from the other keys. The rules of the remote pairing for a change of the bundle are not in the model; tests of the Rust code cover them.
+- **An approval is one hash.** The body of the response is the hash of the relationship and the request. The biometric key signs for each relationship, also for one that does not store it, so the attacker is stronger than in the registry. The model does not say how a phone protects the key.
 - **Composite signatures.** P-256 and ML-DSA-87 are one signature. The model cannot show the value of the second algorithm, and an attack on one algorithm is out of the model.
 - **Capsules.** HPKE Base with X-Wing is public-key encryption of the plaintext, the route of the header (the associated data) and the `info` with the bundle hash of the recipient. The capsule ID is not in the model. HPKE Base does not authenticate the sender, and the model does not either.
 - **Encoding.** Each CBOR item is a tuple. The model assumes the deterministic encoding and the second encoding check: one message has one term, and two different items never have the same bytes.

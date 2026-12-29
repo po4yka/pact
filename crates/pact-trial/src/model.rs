@@ -283,14 +283,17 @@ impl From<protocol::KeyDataStatus> for TrialKeyDataStatus {
     }
 }
 
-impl From<protocol::FactStatus> for TrialFactStatus {
-    fn from(status: protocol::FactStatus) -> Self {
-        match status {
+impl TryFrom<protocol::FactStatus> for TrialFactStatus {
+    type Error = TrialError;
+
+    fn try_from(status: protocol::FactStatus) -> Result<Self> {
+        Ok(match status {
             protocol::FactStatus::Confirmed => Self::Confirmed,
             protocol::FactStatus::NeedsAttention => Self::NeedsAttention,
             protocol::FactStatus::Failed => Self::Failed,
             protocol::FactStatus::NotChecked => Self::NotChecked,
-        }
+            protocol::FactStatus::Stated => return Err(Rejected),
+        })
     }
 }
 
@@ -341,6 +344,7 @@ impl TryFrom<protocol::Fact> for TrialFactSubject {
                 status: status.into(),
             },
             protocol::Fact::TrustedDisplay => Self::TrustedDisplay,
+            protocol::Fact::Authorization(_) => return Err(Rejected),
         })
     }
 }
@@ -351,7 +355,7 @@ impl TryFrom<&protocol::ResultFact> for TrialResultFact {
     fn try_from(fact: &protocol::ResultFact) -> Result<Self> {
         Ok(Self {
             subject: fact.fact.try_into()?,
-            status: fact.status.into(),
+            status: fact.status.try_into()?,
         })
     }
 }

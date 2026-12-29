@@ -11,12 +11,12 @@ use pact_types::{
     OperationId, OperationToken, PayloadHash, PolicyVersion, SessionGeneration, UtcTime,
 };
 
-use super::super::{bundle, object, signatures};
+use super::super::{biometric_bundle, biometric_signatures, bundle, object, signatures};
 use super::{now, policy, routes, signed_fields};
 use crate::binding::{AddressedRequest, ApprovalPolicy, LocalTime};
 use crate::decision::{AuthorizationStep, ResponseSigner, SessionState, SignatureKey};
 use crate::request::tests::claim_intent;
-use crate::response::{Payload, ReplyPins};
+use crate::response::{ApprovalKey, Payload, ReplyPins};
 use crate::text::CriticalText;
 use crate::{
     AuthorizationPrompts, Decision, KeyDataStatus, LocalReview, PinnedSigningBundle,
@@ -39,6 +39,8 @@ enum Fault {
     BadSystemBytes,
     BadQuantum,
     CancelPrompt,
+    NoBiometry,
+    OtherBundle,
 }
 
 struct Native {
@@ -46,7 +48,7 @@ struct Native {
     session: SessionState,
     fault: Fault,
     system: Vec<u8>,
-    calls: Vec<(SignatureKey, OperationToken, AuthorizationStep)>,
+    calls: Vec<(ApprovalKey, SignatureKey, OperationToken, AuthorizationStep)>,
     confirmations: Vec<String>,
 }
 
@@ -113,13 +115,24 @@ impl ResponseSigner for Native {
 
     fn sign(
         &mut self,
+        bundle: ApprovalKey,
         key: SignatureKey,
         token: &OperationToken,
         message: &[u8],
         step: AuthorizationStep,
     ) -> Result<Vec<u8>, ErrorCategory> {
-        self.calls.push((key, *token, step));
-        let (classic, mut quantum) = signatures(message);
+        self.calls.push((bundle, key, *token, step));
+        if self.fault == Fault::NoBiometry {
+            return Err(ErrorCategory::Cancelled);
+        }
+        let signed = match (self.fault, bundle) {
+            (Fault::OtherBundle, ApprovalKey::Biometric) => ApprovalKey::Ordinary,
+            _ => bundle,
+        };
+        let (classic, mut quantum) = match signed {
+            ApprovalKey::Ordinary => signatures(message),
+            ApprovalKey::Biometric => biometric_signatures(message),
+        };
         match key {
             SignatureKey::Classic => {
                 match self.fault {
@@ -171,6 +184,7 @@ struct Case {
     request: AddressedRequest,
     prepared: PreparedApproval,
     signer: PinnedSigningBundle,
+    biometric: PinnedSigningBundle,
     confirmation: Option<P256PublicKey>,
 }
 
@@ -212,6 +226,7 @@ impl Case {
                 KeyPurpose::ApprovalSigning,
                 [7; 64],
             ),
+            biometric: biometric_bundle(*reply.sender.device.as_bytes()),
             confirmation: enrolled.then(|| {
                 P256PublicKey::from_bytes(key.verifying_key().to_sec1_point(false).as_bytes())
                     .unwrap()
@@ -225,13 +240,14 @@ impl Case {
 
     fn sign(
         &mut self,
-        selection: (OperationId, Decision),
+        selection: (OperationId, Decision, ApprovalKey),
         native: &mut Native,
     ) -> Result<crate::decision::SignedResponse, ErrorCategory> {
         let (_, _, reply) = routes();
         let pins = ReplyPins {
             recipient: MemberReference::from_bytes([3; 32]),
             signer: &self.signer,
+            biometric: Some(&self.biometric),
             head: self.request.get().sender_trust_head,
             policy: PolicyVersion::new(1),
             confirmation: self.confirmation.as_ref(),
@@ -241,8 +257,12 @@ impl Case {
     }
 }
 
-fn approve() -> (OperationId, Decision) {
-    (OperationId::from_bytes(OPERATION), Decision::Approve)
+fn approve() -> (OperationId, Decision, ApprovalKey) {
+    (
+        OperationId::from_bytes(OPERATION),
+        Decision::Approve,
+        ApprovalKey::Ordinary,
+    )
 }
 
 const fn step(position: u8, total: u8) -> AuthorizationStep {
@@ -257,7 +277,7 @@ fn signs_the_response_with_both_keys_and_verifies_it() {
     let response = case.sign(approve(), &mut native).unwrap();
     assert_eq!(response.decision, Decision::Approve);
     assert_eq!(response.evidence, None);
-    let keys: Vec<_> = native.calls.iter().map(|call| (call.0, call.2)).collect();
+    let keys: Vec<_> = native.calls.iter().map(|call| (call.1, call.3)).collect();
     assert_eq!(
         keys,
         [
@@ -265,7 +285,7 @@ fn signs_the_response_with_both_keys_and_verifies_it() {
             (SignatureKey::Quantum, step(2, 2)),
         ]
     );
-    for (_, token, _) in &native.calls {
+    for (_, _, token, _) in &native.calls {
         assert_eq!(
             token.immutable_payload_hash,
             PayloadHash::from_bytes(digest(&response.message))
@@ -277,6 +297,7 @@ fn signs_the_response_with_both_keys_and_verifies_it() {
     let pins = ReplyPins {
         recipient: MemberReference::from_bytes([3; 32]),
         signer: &case.signer,
+        biometric: None,
         head: case.request.get().sender_trust_head,
         policy: PolicyVersion::new(1),
         confirmation: None,
@@ -298,7 +319,11 @@ fn signs_the_response_with_both_keys_and_verifies_it() {
 fn a_decline_is_signed_as_a_decline() {
     let mut case = Case::new(false);
     let mut native = case.native(Fault::None);
-    let selection = (OperationId::from_bytes(OPERATION), Decision::Decline);
+    let selection = (
+        OperationId::from_bytes(OPERATION),
+        Decision::Decline,
+        ApprovalKey::Ordinary,
+    );
     let response = case.sign(selection, &mut native).unwrap();
     assert_eq!(response.decision, Decision::Decline);
 }
@@ -311,7 +336,7 @@ fn asks_for_protected_confirmation_before_the_signatures() {
     let response = case.sign(approve(), &mut native).unwrap();
     assert!(response.evidence.is_some());
     assert_eq!(native.confirmations.len(), 1);
-    let steps: Vec<_> = native.calls.iter().map(|call| call.2).collect();
+    let steps: Vec<_> = native.calls.iter().map(|call| call.3).collect();
     assert_eq!(steps, [step(1, 2), step(2, 2)]);
 }
 
@@ -321,7 +346,7 @@ fn one_prompt_gives_the_step_1_of_1_to_both_signatures() {
     let mut case = Case::with(false, false, 1);
     let mut native = case.native(Fault::None);
     case.sign(approve(), &mut native).unwrap();
-    let steps: Vec<_> = native.calls.iter().map(|call| call.2).collect();
+    let steps: Vec<_> = native.calls.iter().map(|call| call.3).collect();
     assert_eq!(steps, [step(1, 1), step(1, 1)]);
 }
 
@@ -330,7 +355,11 @@ fn one_prompt_gives_the_step_1_of_1_to_both_signatures() {
 fn a_decline_with_protected_confirmation_is_signed_as_a_decline() {
     let mut case = Case::new(true);
     let mut native = case.native(Fault::None);
-    let selection = (OperationId::from_bytes(OPERATION), Decision::Decline);
+    let selection = (
+        OperationId::from_bytes(OPERATION),
+        Decision::Decline,
+        ApprovalKey::Ordinary,
+    );
     let response = case.sign(selection, &mut native).unwrap();
     assert_eq!(response.decision, Decision::Decline);
     assert!(response.evidence.is_some());
@@ -417,7 +446,11 @@ fn a_cancelled_confirmation_signs_nothing() {
 fn rejects_a_different_operation_before_any_prompt() {
     let mut case = Case::new(false);
     let mut native = case.native(Fault::None);
-    let other = (OperationId::from_bytes([0x5b; 32]), Decision::Approve);
+    let other = (
+        OperationId::from_bytes([0x5b; 32]),
+        Decision::Approve,
+        ApprovalKey::Ordinary,
+    );
     assert_eq!(
         case.sign(other, &mut native),
         Err(ErrorCategory::StaleState)
@@ -475,4 +508,52 @@ fn rejects_a_signature_that_does_not_verify() {
         Err(ErrorCategory::InvalidEvidence)
     );
     assert_eq!(native.calls.len(), 2);
+}
+
+#[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
+fn the_selected_biometric_key_makes_both_signatures() {
+    let mut case = Case::new(false);
+    let mut native = case.native(Fault::None);
+    let selected = (approve().0, Decision::Approve, ApprovalKey::Biometric);
+    case.sign(selected, &mut native).unwrap();
+    let keys: Vec<_> = native.calls.iter().map(|call| (call.0, call.1)).collect();
+    assert_eq!(
+        keys,
+        [
+            (ApprovalKey::Biometric, SignatureKey::Classic),
+            (ApprovalKey::Biometric, SignatureKey::Quantum),
+        ]
+    );
+}
+
+#[test]
+fn a_decline_with_the_biometric_key_stops_before_a_native_signature() {
+    for confirmation in [false, true] {
+        let mut case = Case::new(confirmation);
+        let mut native = case.native(Fault::None);
+        let selected = (approve().0, Decision::Decline, ApprovalKey::Biometric);
+        assert_eq!(
+            case.sign(selected, &mut native).err(),
+            Some(ErrorCategory::InvalidEvidence)
+        );
+        assert_eq!(native.confirmations, Vec::<String>::new());
+        assert_eq!(native.calls.len(), 0);
+    }
+}
+
+#[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
+fn a_failed_biometric_key_does_not_become_the_ordinary_key() {
+    for (fault, error, calls) in [
+        (Fault::NoBiometry, ErrorCategory::Cancelled, 1),
+        (Fault::OtherBundle, ErrorCategory::InvalidEvidence, 2),
+    ] {
+        let mut case = Case::new(false);
+        let mut native = case.native(fault);
+        let selected = (approve().0, Decision::Approve, ApprovalKey::Biometric);
+        assert_eq!(case.sign(selected, &mut native).err(), Some(error));
+        assert_eq!(native.calls.len(), calls);
+        assert!(native.calls.iter().all(|c| c.0 == ApprovalKey::Biometric));
+    }
 }

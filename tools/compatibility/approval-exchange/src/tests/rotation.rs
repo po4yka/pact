@@ -15,7 +15,7 @@ use pact_crypto::{
     secure_storage::{AccessPolicy, CheckedStorage, ProtectionLevel, SecretItem},
     vault::{SystemEntropy, digest},
 };
-use pact_protocol::Decision;
+use pact_protocol::{Decision, response::ApprovalKey};
 use pact_types::{
     Direction, ErrorCategory, KeyBundleHash, PolicyHash, RelationshipId, Route, RoutingReference,
 };
@@ -202,7 +202,13 @@ fn exchange(end: End) {
     let mut bound = pair.bind(&signed(&a, &request), true, time).unwrap();
     let pins = pair.reply_pins(false);
     let message = pins
-        .prepare(&mut bound, time, &route, Decision::Approve, None)
+        .prepare(
+            &mut bound,
+            time,
+            &route,
+            (Decision::Approve, ApprovalKey::Ordinary),
+            None,
+        )
         .unwrap();
     let content = signed(&b, &message);
     let binding = pins

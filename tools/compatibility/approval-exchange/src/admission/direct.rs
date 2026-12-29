@@ -4,7 +4,7 @@ use super::*;
 use crate::pairing::management::matches_proof;
 use crate::{api::Signatures, identity::Enrollment, pair::Pair};
 use pact_crypto::provider::EntropyProvider;
-use pact_protocol::Decision;
+use pact_protocol::{Decision, response::ApprovalKey};
 use pact_types::{PolicyHash, RelationshipId, RoutingReference};
 use wire::{Pin, id, pack, unpack};
 use zeroize::Zeroize;
@@ -136,7 +136,13 @@ impl State {
                 let mut bound = pair.bind(&self.request, false, now)?;
                 let route = pair.route(pact_types::Direction::Response, true);
                 let pins = pair.reply_pins(true);
-                let msg = pins.prepare(&mut bound, flight.now(self)?, &route, decision, None)?;
+                let msg = pins.prepare(
+                    &mut bound,
+                    flight.now(self)?,
+                    &route,
+                    (decision, ApprovalKey::Ordinary),
+                    None,
+                )?;
                 let content = self.sign_check(flight, &msg)?;
                 pins.verify(
                     &mut bound,

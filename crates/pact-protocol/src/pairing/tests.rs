@@ -98,6 +98,7 @@ fn offer(seed: u8, bundle: &DeviceKeyBundle) -> Offer {
         route: RoutingReference::from_bytes([seed.wrapping_add(4); 32]),
         bundle: bundle.hash(DOMAIN).unwrap(),
         name: CriticalText::new(format!("Phone {seed}")).unwrap(),
+        biometric: None,
     }
 }
 
@@ -131,6 +132,7 @@ fn device(seed: u8) -> Device {
         DOMAIN,
         offer(seed, &bundle),
         bundle.clone(),
+        None,
         state(vec![entry(&bundle)]),
         POLICY,
     )
@@ -140,6 +142,16 @@ fn device(seed: u8) -> Device {
         approval: Keys(seed.wrapping_add(1)),
         party,
     }
+}
+
+/// The party of `device` with the biometric keys of `seed`.
+fn with_biometric(party: &Party, seed: u8) -> Party {
+    let keys = Keys(seed).public();
+    let mut offer = party.offer().clone();
+    offer.biometric = Some(party.bundle().biometric_hash(DOMAIN, &keys).unwrap());
+    let bundle = party.bundle().clone();
+    let state = party.state().clone();
+    Party::new(DOMAIN, offer, bundle, Some(keys), state, POLICY).unwrap()
 }
 
 const ANNA: u8 = 0x10;

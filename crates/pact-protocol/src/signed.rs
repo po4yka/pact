@@ -29,6 +29,7 @@ const TRIAL_LABEL: &str = Domain::TRIAL.signed_object();
 const PROTOCOL_VERSION: u64 = 1;
 const MESSAGE_APPROVAL_REQUEST: u64 = 1;
 const KEY_USAGE_APPROVAL: u64 = 2;
+const KEY_USAGE_BIOMETRIC: u64 = 4;
 const PAYLOAD_MESSAGE: u64 = 0;
 const FIELDS: u64 = 11;
 

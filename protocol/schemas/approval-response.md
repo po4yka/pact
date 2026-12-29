@@ -2,7 +2,9 @@
 
 # Approval response
 
-This is a candidate schema. Use message type 2 and key usage 2 of the [signed object](signed-object.md). The sender is the responder device. The recipient member comes from the pin of the initiating device. The relationship is the one in the request. Use the current responder signing bundle and trust head.
+This is a candidate schema. Use message type 2 and key usage 2 or 4 of the [signed object](signed-object.md). The sender is the responder device. The recipient member comes from the pin of the initiating device. The relationship is the one in the request. Use the current responder signing bundle and trust head.
+
+Key usage 4 is an approval with the [biometric bundle](key-bundle.md#biometric-bundle) that the pairing stored for the responder device. The verifier MUST reject it if the relationship has no biometric bundle, and MUST reject a decline with it. Without a stored biometric bundle, or for a decline, the only value is 2. When a biometric bundle is stored, an approval with key usage 2 is valid, and the [result](../../docs/ARCHITECTURE.md#165-clear-results) says that the biometric key was not used, unless the contact ended this expectation.
 
 The body is a deterministic CBOR map. Require all 13 keys, in this order.
 

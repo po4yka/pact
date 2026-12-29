@@ -39,6 +39,9 @@ pub enum KeyPurpose {
     DeviceManagementSigning,
     /// Approval of specific intents.
     ApprovalSigning,
+    /// Approval of specific intents with a key that works only with the current
+    /// biometric set of the device (ADR-054).
+    BiometricApprovalSigning,
     /// Decryption of capsules.
     RecipientEncryption,
 }

@@ -2,7 +2,7 @@
 
 //! The items of the pairing registry for a device card. A trial phone has one
 //! device, the first state version and one policy, so its card and its offer
-//! values give all four items again.
+//! values give all items again.
 
 use crate::{
     TrialPublicKeys,
@@ -142,9 +142,17 @@ pub(crate) fn party(card: &Card, terms: &Terms) -> Result<Party> {
         route: terms.route,
         bundle: core.hash(DOMAIN)?,
         name: card.name.clone(),
+        biometric: None,
     };
     let state = state(&core)?;
-    Ok(Party::new(DOMAIN, offer, core, state, IDENTITY_POLICY)?)
+    Ok(Party::new(
+        DOMAIN,
+        offer,
+        core,
+        None,
+        state,
+        IDENTITY_POLICY,
+    )?)
 }
 
 /// Makes the card of the peer. The rest of the trial path pins this card.

@@ -205,6 +205,7 @@ HKDF does not replace Argon2id for a weak password. AEAD protects the ciphertext
 | --- | --- | --- | --- |
 | Device management signing keys | Change of the trusted set and the policy | Hardware, if the required configuration is available | Issue of new keys |
 | Approval signing keys | Approval of specific intents | Hardware, or an explicitly marked software PQ component | Issue of new keys |
+| Biometric approval signing keys, optional | An approval that shows the contact that this key signed ([ADR-054](adr/0054-biometric-approval-key.md)) | The same as for the approval signing keys | A new key at a new pairing |
 | Recipient encryption key | Decryption of capsules | A portable software key; Keychain or Keystore protects its seed at rest under the [seed access policy](RECIPIENT-KEY-LIFECYCLE.md#seed-storage-and-session-access) | Never exported or moved; a new key on a new device |
 | Vault DEK | Encryption of local records | A system-protected container that opens only with the presence of the user; opened into session memory | A new key on a new device |
 | Recovery archive key | Decryption of the user export | A separate high-entropy secret of the user | Only through the defined recovery process |
@@ -212,7 +213,7 @@ HKDF does not replace Argon2id for a weak password. AEAD protects the ciphertext
 
 Do not use one key for signature, encryption, and backup. Do not derive all hardware keys from one portable master seed.
 
-The authorization of management signing keys MUST NOT be weaker than the authorization of approval keys. Admission of a device, a change of recovery/quorum, and an extension of permissions need a confirmation of the specific operation. A background provider is not permitted to do them through a universal handle that was unlocked earlier. The approval keys and the management keys need the presence of the user for each use: the biometrics or the device passcode. A change of the biometric set does not destroy the keys ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics), [§14.3](ARCHITECTURE.md#143-authorization-of-each-operation)). The exact rules for each management action are fixed separately.
+The authorization of management signing keys MUST NOT be weaker than the authorization of approval keys. Admission of a device, a change of recovery/quorum, and an extension of permissions need a confirmation of the specific operation. A background provider is not permitted to do them through a universal handle that was unlocked earlier. The approval keys and the management keys need the presence of the user for each use: the biometrics or the device passcode. A change of the biometric set does not destroy the keys ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics), [§14.3](ARCHITECTURE.md#143-authorization-of-each-operation)). The optional biometric approval keys are different: they accept only the biometrics, and a change of the biometric set ends them. The exact rules for each management action are fixed separately.
 
 ### 4.2. Initial device setup
 
@@ -265,6 +266,7 @@ A signature proves access only to the private keys that created it. Pact reports
 | Device management signing keys | The P-256 signature and the ML-DSA-87 signature of the management bundle over the `PairingConfirmation`, which contains the nonces of the two parties. In a device admission, the new device signs the acknowledgment with the admission hash and the challenge | After the two signatures verify against the pinned bundle |
 | Approval signing keys | The P-256 signature and the ML-DSA-87 signature of the approval bundle over a possession statement. The statement contains the pairing ID, the transcript hash, and `device_bundle_hash`, and its key usage is not an approval | After the two signatures verify. A signature of the management bundle is not sufficient |
 | Recipient encryption key | The key confirmation with a secret challenge ([ARCHITECTURE.md §6.2](ARCHITECTURE.md#62-transcript-binding)) | After the matching acknowledgment |
+| Biometric approval signing keys, if present | The P-256 signature and the ML-DSA-87 signature of the biometric bundle over an approval | After the first valid approval with key usage 4. Before that, the key is registered but not proven |
 | Trusted confirmation key, if present | The key attestation with the required parameters, and a confirmation proof that this key signed ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)) | After the first valid proof. Before that, the key is registered but not proven |
 
 For a device admission, the admission challenge replaces the pairing nonces. The possession statement of the approval keys needs the user authorization of those keys, so pairing can show a system prompt. The [pairing registry](../protocol/schemas/pairing.md) has the exact formats for pairing. The [admission registry](../protocol/schemas/admission.md) has the formats for a device admission.

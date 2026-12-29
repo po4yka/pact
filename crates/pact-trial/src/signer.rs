@@ -13,6 +13,7 @@ use crate::{
 use pact_protocol::{
     binding::LocalTime,
     decision::{AuthorizationStep, ResponseSigner, SessionState, SignatureKey},
+    response::ApprovalKey,
 };
 use pact_types::{
     CancellationGeneration, DeviceEpoch, ErrorCategory, MonotonicTime, OperationToken,
@@ -116,11 +117,15 @@ impl ResponseSigner for NativeSigner<'_> {
 
     fn sign(
         &mut self,
+        bundle: ApprovalKey,
         key: SignatureKey,
         _token: &OperationToken,
         message: &[u8],
         step: AuthorizationStep,
     ) -> std::result::Result<Vec<u8>, ErrorCategory> {
+        if bundle != ApprovalKey::Ordinary {
+            return Err(ErrorCategory::UnsupportedCapability);
+        }
         let step = TrialStep::from(step);
         match key {
             SignatureKey::Classic => {

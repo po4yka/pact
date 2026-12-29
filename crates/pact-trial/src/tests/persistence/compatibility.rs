@@ -16,12 +16,20 @@ use zeroize::{Zeroize, Zeroizing};
 
 const NOW: u64 = 1_800_000_000_000;
 
-/// The three formats of a journal. Each one adds eight to the layout number.
+/// The four formats of a journal. Each one adds eight to the layout number.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Format {
     ProductionLabels,
     TrialLabels,
     InPerson,
+    BiometricBundle,
+}
+
+impl Format {
+    /// Whether the journal has the unfinished pairing and the pairing values.
+    fn in_person(self) -> bool {
+        matches!(self, Self::InPerson | Self::BiometricBundle)
+    }
 }
 
 type Rows = fn(&mut Writer, &Journal) -> super::Result<()>;
@@ -60,6 +68,7 @@ fn historical(
         Format::ProductionLabels => (0, 0),
         Format::TrialLabels => (8, 0),
         Format::InPerson => (16, 1),
+        Format::BiometricBundle => (24, 1),
     };
     w.array(fields.checked_add(more).unwrap())?;
     w.uint(version.checked_add(offset).unwrap())?;
@@ -77,7 +86,7 @@ fn historical(
         w.bytes(id)?;
         w.bytes(request)?;
     }
-    if format == Format::InPerson {
+    if format.in_person() {
         w.bytes(&[])?;
     }
     write_extensions(&mut w, journal, version)?;
@@ -89,7 +98,7 @@ fn write_pin(w: &mut Writer, pin: &Pin, version: u64, format: Format) -> super::
         w.array(2)?;
         w.array(0)?;
     }
-    if format == Format::InPerson {
+    if format.in_person() {
         let met = pin.met.as_ref().unwrap();
         w.array(4)?;
         w.uint(met.role.value())?;
@@ -148,7 +157,7 @@ fn reject_without_repair(phone: &Phone, bytes: &[u8]) {
 fn check_layout(phone: &Phone, version: u64) {
     let original = Zeroizing::new(phone.store.load().unwrap());
     let journal = Journal::read(original.clone()).unwrap();
-    let bytes = historical(&journal, version, Format::InPerson, write_check).unwrap();
+    let bytes = historical(&journal, version, Format::BiometricBundle, write_check).unwrap();
     assert!(
         original == bytes,
         "layout {version}, expected {} bytes, found {}, first difference {:?}",
@@ -157,7 +166,7 @@ fn check_layout(phone: &Phone, version: u64) {
         original.iter().zip(bytes.iter()).position(|(a, b)| a != b)
     );
     let mut wrong_version = bytes.to_vec();
-    wrong_version[1] = 7;
+    wrong_version[2] = 7;
     reject_without_repair(phone, &wrong_version);
     let mut truncated = bytes.to_vec();
     truncated.pop();
@@ -173,7 +182,11 @@ fn check_layout(phone: &Phone, version: u64) {
 /// Upgrades a copy in each old format, then puts the journal back.
 fn check_upgrade(phone: &Phone) {
     let original = phone.store.load().unwrap();
-    for format in [Format::ProductionLabels, Format::TrialLabels] {
+    for format in [
+        Format::ProductionLabels,
+        Format::TrialLabels,
+        Format::InPerson,
+    ] {
         age_to(phone, format);
         let opened = phone.open();
         let recovered = opened.recovered_data().unwrap();
@@ -197,7 +210,7 @@ fn historical_journal_layouts_keep_history_and_replay_state_across_extensions() 
     b.selected(&id).cancel_pending().unwrap();
     let current = Journal::read(Zeroizing::new(a.store.load().unwrap())).unwrap();
     assert!(current.rows[0].history_ref.is_some());
-    *a.store.bytes.lock().unwrap() = historical(&current, 1, Format::InPerson, write_check)
+    *a.store.bytes.lock().unwrap() = historical(&current, 1, Format::BiometricBundle, write_check)
         .unwrap()
         .to_vec();
     assert!(a.open().history().unwrap()[0].history_ref.is_none());
@@ -220,7 +233,7 @@ fn historical_journal_layouts_keep_history_and_replay_state_across_extensions() 
     check_layout(&a, 4);
     assert_eq!(remote(TrialRemoteAction::Resume).packet, invite.packet);
     remote(TrialRemoteAction::Close);
-    assert!(a.store.load().unwrap().starts_with(&[0x8c, 19]));
+    assert!(a.store.load().unwrap().starts_with(&[0x8c, 0x18, 27]));
     a.open().start_device_rotation(false).unwrap();
     check_layout(&a, 5);
 
@@ -237,8 +250,8 @@ fn age_to(phone: &Phone, format: Format) -> Vec<u8> {
     let current = phone.store.load().unwrap();
     let mut journal = Journal::read(Zeroizing::new(current)).unwrap();
     journal.used.clear();
-    let version = u64::from(journal.encode().unwrap()[1])
-        .checked_sub(16)
+    let version = u64::from(journal.encode().unwrap()[2])
+        .checked_sub(24)
         .unwrap();
     let bytes = historical(&journal, version, format, write_rows)
         .unwrap()
@@ -252,7 +265,7 @@ fn a_pairing_in_person_keeps_its_relationship_in_layout_8() {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let id: [u8; 32] = a.link(&b).unwrap().try_into().unwrap();
     let current = a.store.load().unwrap();
-    assert!(current.starts_with(&[0x91, 0x18, 24]));
+    assert!(current.starts_with(&[0x91, 0x18, 32]));
     let journal = Journal::read(Zeroizing::new(current.clone())).unwrap();
     assert!(journal.used.contains(&id));
     check_upgrade(&a);
@@ -289,7 +302,7 @@ fn journal_of_an_earlier_pairing_keeps_history_but_no_active_contact() {
     assert_eq!(recovered.history.len(), before);
     assert!(recovered.history.iter().all(|row| !row.status.open()));
     let saved = a.store.load().unwrap();
-    assert!(saved.starts_with(&[0x8a, 18]));
+    assert!(saved.starts_with(&[0x8a, 0x18, 26]));
     let journal = Journal::read(Zeroizing::new(saved.clone())).unwrap();
     assert!(journal.profile.as_ref().unwrap().card != old_card);
     assert!(a.open().select(id.clone()).is_err());
@@ -390,7 +403,7 @@ fn extend_to_trust_history(a: &Phone) {
     assert_eq!(a.open().trust_history().unwrap()[0].version, 2);
     change().unwrap();
     let current = a.store.load().unwrap();
-    assert!(current.starts_with(&[0x8f, 22]));
+    assert!(current.starts_with(&[0x8f, 0x18, 30]));
     check_upgrade(a);
     let id = a.open().contacts().unwrap()[0].relationship_id.clone();
     let alias = |text: Option<&str>| {
@@ -399,7 +412,7 @@ fn extend_to_trust_history(a: &Phone) {
             .unwrap();
     };
     alias(Some("Private"));
-    assert!(a.store.load().unwrap().starts_with(&[0x90, 23]));
+    assert!(a.store.load().unwrap().starts_with(&[0x90, 0x18, 31]));
     check_upgrade(a);
     alias(None);
     assert_eq!(a.open().trust_history().unwrap()[0].version, 3);

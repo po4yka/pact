@@ -22,7 +22,7 @@ use pact_protocol::{
     ContactLink, CriticalText, Decision, FreshnessProfile, KeyDataStatus, LocalReview,
     PreparedApproval, ResultContext, SessionBinding, TrustState,
     binding::{Deadline, Direction},
-    response::Received,
+    response::{ApprovalKey, Received},
 };
 use pact_types::{CancellationGeneration, OperationId, SessionGeneration};
 use std::sync::atomic::Ordering;
@@ -211,8 +211,8 @@ impl Session {
             &self.journal.original,
             previous,
         );
-        let response =
-            approval.sign_response(request, &pins, &route, (id, decision), &mut signer)?;
+        let selected = (id, decision, ApprovalKey::Ordinary);
+        let response = approval.sign_response(request, &pins, &route, selected, &mut signer)?;
         let content = capsule::signed(
             &response.message,
             &response.classic,
@@ -258,6 +258,7 @@ impl Session {
                 ContactLink::VerifiedInPerson
             },
             key_data: KeyDataStatus::Current,
+            expects_biometric_key: false,
         };
         let pins = self.pairing.ready()?.reply_pins(false);
         let Operation::Pending(request) = &mut self.operation else {

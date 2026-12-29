@@ -111,15 +111,43 @@ fn with(index: usize, value: Vec<u8>) -> Vec<u8> {
     assemble(&parts)
 }
 
-fn keys() -> (p256::ecdsa::SigningKey, SigningKey<MlDsa87>) {
+type Keys = (p256::ecdsa::SigningKey, SigningKey<MlDsa87>);
+
+fn keys() -> Keys {
+    keys_from(0x01, 0x02)
+}
+
+/// The keys of the biometric bundle.
+fn biometric_keys() -> Keys {
+    keys_from(0x05, 0x06)
+}
+
+fn keys_from(classic: u8, quantum: u8) -> Keys {
     (
-        p256::ecdsa::SigningKey::from_slice(&[0x01; 32]).unwrap(),
-        SigningKey::<MlDsa87>::from_seed(&[0x02; 32].into()),
+        p256::ecdsa::SigningKey::from_slice(&[classic; 32]).unwrap(),
+        SigningKey::<MlDsa87>::from_seed(&[quantum; 32].into()),
     )
 }
 
 fn bundle(device: [u8; 32], purpose: KeyPurpose, hash: [u8; 64]) -> PinnedSigningBundle {
-    let (classic, post_quantum) = keys();
+    pinned(device, purpose, hash, &keys())
+}
+
+fn biometric_bundle(device: [u8; 32]) -> PinnedSigningBundle {
+    pinned(
+        device,
+        KeyPurpose::BiometricApprovalSigning,
+        [9; 64],
+        &biometric_keys(),
+    )
+}
+
+fn pinned(
+    device: [u8; 32],
+    purpose: KeyPurpose,
+    hash: [u8; 64],
+    (classic, post_quantum): &Keys,
+) -> PinnedSigningBundle {
     let key = CompositeVerifyingKey::new(
         P256PublicKey::from_bytes(classic.verifying_key().to_sec1_point(false).as_bytes()).unwrap(),
         MlDsa87PublicKey::from_bytes(&post_quantum.expanded_key().verifying_key().encode())
@@ -135,7 +163,14 @@ fn bundle(device: [u8; 32], purpose: KeyPurpose, hash: [u8; 64]) -> PinnedSignin
 
 /// The low-S P-256 signature and the ML-DSA-87 signature of the message.
 fn signatures(message: &[u8]) -> (Vec<u8>, Vec<u8>) {
-    let (classic, post_quantum) = keys();
+    signatures_of(message, &keys())
+}
+
+fn biometric_signatures(message: &[u8]) -> (Vec<u8>, Vec<u8>) {
+    signatures_of(message, &biometric_keys())
+}
+
+fn signatures_of(message: &[u8], (classic, post_quantum): &Keys) -> (Vec<u8>, Vec<u8>) {
     let signature: p256::ecdsa::Signature = classic.sign(message);
     let post_quantum = post_quantum
         .expanded_key()
@@ -252,7 +287,9 @@ fn rejects_a_malformed_header() {
         ("signature profile", with(2, element(|w| w.uint(2)))),
         ("message type", with(3, element(|w| w.uint(2)))),
         ("management key usage", with(4, element(|w| w.uint(1)))),
-        ("unknown key usage", with(4, element(|w| w.uint(3)))),
+        ("possession key usage", with(4, element(|w| w.uint(3)))),
+        ("biometric key usage", with(4, element(|w| w.uint(4)))),
+        ("unknown key usage", with(4, element(|w| w.uint(5)))),
         (
             "short bundle hash",
             with(5, element(|w| w.bytes(&[0x99; 63]))),

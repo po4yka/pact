@@ -38,6 +38,7 @@ fn describe(pin: &Pin) -> Result<Vec<KnownDevice>> {
         bundle_hash: bundle.hash(DOMAIN)?,
         state: state(&bundle)?.hash(DOMAIN)?,
         bundle,
+        biometric: None,
         relationship: RelationshipId::from_bytes(pin.id),
         routes: routes(pin)?,
         active: !pin.revoked,

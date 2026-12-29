@@ -2,7 +2,7 @@
 
 # ADR-054: Optional biometric approval key
 
-- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. No build implements the key, and no device test ran for it.
+- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Tests of the Rust code cover the rejections of [check 2](#checks-before-acceptance), but not the revocation, because no release code applies a revocation yet. No build of the applications offers the key, and no test on a phone ran for it.
 - Date: 2026-12-26
 - Register: no row yet. [Text for other documents](#text-for-other-documents) has the row for ARCHITECTURE.md §20.
 
@@ -92,7 +92,7 @@ A person who turns the option on after a pairing meets each contact who is to se
 
 ### What the contact sees
 
-The result gets the fact "Authorization" of [ARCHITECTURE.md §16.5](../ARCHITECTURE.md#165-clear-results), which the [result model](../../crates/pact-protocol/src/outcome.rs) does not have yet. The model also needs a fifth status, `Stated`, with the `neutral` role: the current statuses cannot show a fact without the tone of a verified fact, an attention or a failure.
+The result gets the fact "Authorization" of [ARCHITECTURE.md §16.5](../ARCHITECTURE.md#165-clear-results), which is in the [result model](../../crates/pact-protocol/src/outcome.rs). The model has the status `Stated` for it, with the `neutral` role: the other statuses cannot show a fact without the tone of a verified fact, an attention or a failure.
 
 | Stored biometric key for this phone | Answer | Line | Role |
 | --- | --- | --- | --- |

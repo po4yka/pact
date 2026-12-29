@@ -4,14 +4,14 @@
 
 use pact_codec::{Reader, Writer};
 use pact_crypto::vault::digest;
-use pact_trust::{DeviceKeyBundle, Domain, IdentityPolicy, TrustState};
+use pact_trust::{DeviceKeyBundle, Domain, IdentityPolicy, SigningKeys, TrustState};
 use pact_types::{ErrorCategory, KeyBundleHash, MemberReference, PairingId, RoutingReference};
 
 use super::Role;
 use crate::{CriticalText, TrustHead};
 
 const FORMAT_VERSION: u64 = 1;
-const OFFER_FIELDS: u64 = 7;
+const OFFER_FIELDS: u64 = 8;
 
 /// The content of the scanned QR code of one device (steps 1 and 3).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -83,6 +83,9 @@ pub struct Offer {
     pub bundle: KeyBundleHash,
     /// The name of this device, at most [`Self::MAX_NAME_LEN`] bytes.
     pub name: CriticalText,
+    /// The hash of the biometric bundle of this device for this relationship,
+    /// or none (ADR-054).
+    pub biometric: Option<KeyBundleHash>,
 }
 
 impl Offer {
@@ -109,6 +112,7 @@ impl Offer {
         w.bytes(self.route.as_bytes())?;
         w.bytes(self.bundle.as_bytes())?;
         w.text(self.name.as_str())?;
+        write_optional_hash(&mut w, self.biometric)?;
         Ok(w.finish())
     }
 
@@ -133,19 +137,41 @@ impl Offer {
             route: RoutingReference::from_bytes(r.fixed()?),
             bundle: KeyBundleHash::from_bytes(r.fixed()?),
             name: CriticalText::new(r.text(Self::MAX_NAME_LEN)?.to_owned())?,
+            biometric: read_optional_hash(&mut r)?,
         };
         r.finish()?;
         Ok(offer)
     }
 }
 
-/// The exact bytes of the four items of steps 2 and 4.
+pub(super) fn write_optional_hash(
+    w: &mut Writer,
+    hash: Option<KeyBundleHash>,
+) -> Result<(), ErrorCategory> {
+    match hash {
+        Some(hash) => w.bytes(hash.as_bytes()),
+        None => w.null(),
+    }
+}
+
+fn read_optional_hash(r: &mut Reader<'_>) -> Result<Option<KeyBundleHash>, ErrorCategory> {
+    let mut absent = r.clone();
+    if absent.null().is_ok() {
+        *r = absent;
+        return Ok(None);
+    }
+    Ok(Some(KeyBundleHash::from_bytes(r.fixed()?)))
+}
+
+/// The exact bytes of the items of steps 2 and 4.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Package {
     /// The offer.
     pub offer: Vec<u8>,
     /// The bundle core.
     pub bundle: Vec<u8>,
+    /// The biometric bundle, or none (ADR-054).
+    pub biometric: Option<Vec<u8>>,
     /// The identity state.
     pub state: Vec<u8>,
     /// The identity policy.
@@ -158,26 +184,29 @@ pub struct Party {
     domain: Domain,
     pub(super) offer: Offer,
     bundle: DeviceKeyBundle,
+    biometric: Option<SigningKeys>,
     state: TrustState,
     policy: IdentityPolicy,
     head: TrustHead,
 }
 
 impl Party {
-    /// Joins the four items and checks that they belong together.
+    /// Joins the items and checks that they belong together.
     ///
     /// # Errors
     ///
-    /// - [`ErrorCategory::InvalidEvidence`] if the bundle does not have the
-    ///   hash in the offer, if the state does not contain the policy hash, or
+    /// - [`ErrorCategory::InvalidEvidence`] if the bundle or the biometric keys
+    ///   do not have the hash in the offer, if the state does not contain the policy hash, or
     ///   if the state does not list the device with its bundle and a
     ///   permission.
     /// - [`ErrorCategory::MalformedInput`] if the device ID of the bundle is
-    ///   not the one that its keys give in `domain` (`key-bundle.md`).
+    ///   not the one that its keys give in `domain` (`key-bundle.md`), or if a
+    ///   biometric key also has another purpose.
     pub fn new(
         domain: Domain,
         offer: Offer,
         bundle: DeviceKeyBundle,
+        biometric: Option<SigningKeys>,
         state: TrustState,
         policy: IdentityPolicy,
     ) -> Result<Self, ErrorCategory> {
@@ -185,7 +214,15 @@ impl Party {
         let listed = state
             .device(bundle.device)
             .is_some_and(|entry| entry.bundle == offer.bundle && entry.is_active());
-        if bundle.hash(domain)? != offer.bundle || policy.hash(domain)? != state.policy || !listed {
+        let biometric_hash = biometric
+            .as_ref()
+            .map(|keys| bundle.biometric_hash(domain, keys))
+            .transpose()?;
+        if bundle.hash(domain)? != offer.bundle
+            || biometric_hash != offer.biometric
+            || policy.hash(domain)? != state.policy
+            || !listed
+        {
             return Err(ErrorCategory::InvalidEvidence);
         }
         let head = TrustHead {
@@ -196,6 +233,7 @@ impl Party {
             domain,
             offer,
             bundle,
+            biometric,
             state,
             policy,
             head,
@@ -226,12 +264,17 @@ impl Party {
             domain,
             offer,
             DeviceKeyBundle::decode(&package.bundle)?,
+            package
+                .biometric
+                .as_deref()
+                .map(SigningKeys::decode_biometric)
+                .transpose()?,
             TrustState::decode(domain, &package.state)?,
             IdentityPolicy::decode(domain, &package.policy)?,
         )
     }
 
-    /// The four items for the peer.
+    /// The items for the peer.
     ///
     /// # Errors
     ///
@@ -240,6 +283,11 @@ impl Party {
         Ok(Package {
             offer: self.offer.encode(self.domain)?,
             bundle: self.bundle.encode()?,
+            biometric: self
+                .biometric
+                .as_ref()
+                .map(SigningKeys::encode_biometric)
+                .transpose()?,
             state: self.state.encode(self.domain)?,
             policy: self.policy.encode(self.domain)?,
         })
@@ -274,6 +322,26 @@ impl Party {
     #[must_use]
     pub const fn bundle(&self) -> &DeviceKeyBundle {
         &self.bundle
+    }
+
+    /// The biometric keys of this device for this relationship.
+    #[must_use]
+    pub const fn biometric(&self) -> Option<&SigningKeys> {
+        self.biometric.as_ref()
+    }
+
+    /// Whether one public key of this device is also a key of `bundle` or one
+    /// of `biometric`, for any purpose.
+    pub(super) fn shares_key(
+        &self,
+        bundle: &DeviceKeyBundle,
+        biometric: Option<&SigningKeys>,
+    ) -> bool {
+        self.bundle.shares_key(bundle)
+            || biometric.is_some_and(|keys| self.bundle.contains(keys))
+            || self.biometric().is_some_and(|own| {
+                bundle.contains(own) || biometric.is_some_and(|keys| own.shares(keys))
+            })
     }
 
     /// The identity state.
@@ -313,7 +381,7 @@ impl Party {
             || self.offer.member == peer.offer.member
             || self.offer.route == peer.offer.route
             || listed
-            || self.bundle.shares_key(&peer.bundle)
+            || self.shares_key(&peer.bundle, peer.biometric())
         {
             return Err(ErrorCategory::InvalidEvidence);
         }

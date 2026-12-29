@@ -238,6 +238,7 @@ fn swapped_routes_are_refused() {
             DOMAIN,
             offer,
             device.party.bundle().clone(),
+            None,
             device.party.state().clone(),
             POLICY,
         )
@@ -321,6 +322,7 @@ fn a_peer_with_a_repeated_offer_value_is_refused() {
             DOMAIN,
             offer,
             boris.bundle().clone(),
+            None,
             boris.state().clone(),
             POLICY,
         )
@@ -340,6 +342,7 @@ fn a_peer_with_a_repeated_key_or_device_is_refused() {
         DOMAIN,
         offer(BORIS, &shared),
         shared.clone(),
+        None,
         state(vec![entry(&shared)]),
         POLICY,
     )
@@ -354,6 +357,7 @@ fn a_peer_with_a_repeated_key_or_device_is_refused() {
             DOMAIN,
             boris.offer().clone(),
             boris.bundle().clone(),
+            None,
             state(vec![listed, entry(boris.bundle())]),
             POLICY,
         )
