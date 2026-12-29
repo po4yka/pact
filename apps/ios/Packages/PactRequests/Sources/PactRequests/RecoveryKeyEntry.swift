@@ -132,7 +132,6 @@
                 Text(requestsText("Row \(index + 1)"))
             }
             .textInputAutocapitalization(.never)
-            // Without this type iOS offers a strong password and saves it in Passwords.
             .textContentType(.oneTimeCode)
             .sensitiveTextEntry()
             .focused($focused, equals: index)
