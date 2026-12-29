@@ -14,6 +14,7 @@
     <string name="copy">Copia</string>
     <string name="fingerprint_copy">Copia l’impronta del dispositivo</string>
     <string name="fingerprint_show_large">Mostra l’impronta del dispositivo con testo grande</string>
+    <string name="code_row">Riga %1$s</string>
     <string name="fingerprint_mark_row">Segna la riga %1$s</string>
     <string name="fingerprint_copy_row">Copia la riga %1$s</string>
     <string name="fingerprint_row_copied">Riga %1$s copiata.</string>

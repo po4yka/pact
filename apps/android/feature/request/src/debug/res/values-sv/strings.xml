@@ -81,7 +81,14 @@
     <string name="archive_restore">Återställ arkiv</string>
     <string name="archive_warning">Den som har filen och dess återställningsnyckel kan läsa sparade kontakter, historik och vibrationsinställningar, även efter att du raderat originalen. Förvara nyckeln separat.</string>
     <string name="archive_key">Återställningsnyckel</string>
-    <string name="archive_store">Filen sparades. Skriv ner nyckeln och förvara den skild från filen. Pact kan inte visa den igen. Om Pact låses innan du har sparat nyckeln, skapa ett nytt arkiv.</string>
+    <string name="key_saved">Filen sparades</string>
+    <string name="key_apart">Förvara nyckeln skild från filen.</string>
+    <string name="key_rows_note">Skriv ner de fyra raderna. Numren visar ordningen. Ange inte numren när du återställer. Tryck på en rad för att markera var du är.</string>
+    <string name="key_once">Pact kan inte visa den här nyckeln igen</string>
+    <string name="key_once_body">Utan nyckeln kan ingen öppna arkivet. Om Pact låses innan du har sparat nyckeln, skapa ett nytt arkiv.</string>
+    <string name="key_confirm">Har du sparat återställningsnyckeln?</string>
+    <string name="key_confirm_body">Utan nyckeln kan ingen öppna arkivet, och Pact kan inte visa den igen.</string>
+    <string name="key_limits">Ett arkiv kan inte återställa signeringsnycklar eller behörigheter. Återställ endast på en ny installation innan du parkopplar.</string>
     <string name="archive_recorded">Jag har sparat nyckeln</string>
     <string name="archive_fresh">Ange nyckeln för att återställa skrivskyddade data med en ny identitet. Parkoppla med varje kontakt igen. Enhetsnycklar och behörigheter finns kvar på den gamla telefonen.</string>
     <string name="archive_digits">%1$s av 64 tecken. Använd 0–9 och a–f. Du kan ta med mellanslag.</string>

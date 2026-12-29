@@ -79,7 +79,14 @@
     <string name="archive_restore">恢复归档</string>
     <string name="archive_warning">任何持有文件及其恢复密钥的人都可以读取已保存的联系人、历史记录和触感反馈设置，即使你删除了原件也一样。请将密钥与文件分开存放。</string>
     <string name="archive_key">恢复密钥</string>
-    <string name="archive_store">文件已保存。写下此密钥，并与文件分开存放。Pact 无法再次显示它。如果在你保存密钥之前 Pact 已锁定，请创建新的归档。</string>
+    <string name="key_saved">文件已保存</string>
+    <string name="key_apart">请将密钥与文件分开存放。</string>
+    <string name="key_rows_note">写下全部四行。编号表示各行的顺序。恢复时请勿输入编号。点按某一行以标记你的位置。</string>
+    <string name="key_once">Pact 无法再次显示此密钥</string>
+    <string name="key_once_body">没有此密钥，任何人都无法打开归档。如果在你保存密钥之前 Pact 已锁定，请创建新的归档。</string>
+    <string name="key_confirm">你保存恢复密钥了吗？</string>
+    <string name="key_confirm_body">没有此密钥，任何人都无法打开归档，Pact 也无法再次显示它。</string>
+    <string name="key_limits">归档无法恢复签名密钥或权限。只能在全新安装且尚未配对时恢复。</string>
     <string name="archive_recorded">我已保存密钥</string>
     <string name="archive_fresh">输入密钥，以便在新身份上恢复只读数据。请与每位联系人重新配对。设备密钥和权限保留在旧手机上。</string>
     <string name="archive_digits">已输入 %1$s 个字符，共 64 个。使用 0–9 和 a–f。可以包含空格。</string>

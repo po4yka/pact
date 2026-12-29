@@ -14,6 +14,7 @@
     <string name="copy">Kopieren</string>
     <string name="fingerprint_copy">Geräte-Fingerabdruck kopieren</string>
     <string name="fingerprint_show_large">Geräte-Fingerabdruck in großer Schrift anzeigen</string>
+    <string name="code_row">Zeile %1$s</string>
     <string name="fingerprint_mark_row">Zeile %1$s markieren</string>
     <string name="fingerprint_copy_row">Zeile %1$s kopieren</string>
     <string name="fingerprint_row_copied">Zeile %1$s kopiert.</string>

@@ -55,7 +55,9 @@ fun RequestsHost(
     val list = rememberLazyListState()
     val backProgress = rememberBackProgress()
     val report by rememberUpdatedState(onTask)
-    val task = route.isTask
+    val recoveryKey by model.recoveryKey.collectAsState()
+    val key = recoveryKey.takeIf { route == RequestRoute.Inbox || route == RequestRoute.Manage }
+    val task = route.isTask || key != null
     val pairing = if (qrMatrix != null && scanner != null) PairingSlots(qrMatrix, scanner) else null
     RetainedEffect(model) {
         model.refresh()
@@ -65,6 +67,10 @@ fun RequestsHost(
     DisposableEffect(Unit) { onDispose { report(false) } }
     val book by model.book.collectAsState()
     val managed = if (book == null) null else retainRetainedValuesStoreRegistry()
+    if (key != null) {
+        transfers?.recoveryKey?.invoke(key, modifier)
+        return
+    }
     when (val current = route) {
         RequestRoute.Inbox ->
             InboxRoute(
@@ -169,7 +175,6 @@ private fun ManageRoute(
     }
     val current by model.book.collectAsState()
     val book = current ?: return
-    transfers?.notice?.invoke()
     managed?.LocalRetainedValuesStoreProvider(RequestRoute.Manage) {
         transfers?.manage?.invoke(book, modifier)
     }
@@ -203,7 +208,6 @@ private fun InboxRoute(
         LockedDirectory(state, model::unlock, directory, modifier)
         return
     }
-    if (book != null) tools?.notice?.invoke()
     NewContactArrival(book, list)
     val kept = if (book == null) null else retainRetainedValuesStoreRegistry()
     InboxScreen(

@@ -88,7 +88,9 @@ fun transferSlots(
         manage = { book, modifier ->
             ManageDevicesScreen(model, book, radio, haptics, modifier)
         },
-        notice = { RecoveryKeyNotice(model) },
+        recoveryKey = { key, modifier ->
+            RecoveryKeyScreen(key, { model.recoveryKey.value = null }, modifier)
+        },
         resume = { book, opened -> ResumeExchange(model, book, opened) },
         trust = { book, contact -> EndPause(model, book, contact) },
         send = { screen ->

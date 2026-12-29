@@ -81,7 +81,14 @@
     <string name="archive_restore">Palauta arkisto</string>
     <string name="archive_warning">Kuka tahansa, jolla on tiedosto ja sen palautusavain, voi lukea tallennetut yhteyshenkilöt, historian ja palauteasetukset, vaikka poistaisit alkuperäiset. Säilytä avain erikseen.</string>
     <string name="archive_key">Palautusavain</string>
-    <string name="archive_store">Tiedosto tallennettu. Kirjoita tämä avain muistiin ja säilytä se erillään tiedostosta. Pact ei voi näyttää sitä uudelleen. Jos Pact lukittuu ennen kuin tallennat avaimen, luo uusi arkisto.</string>
+    <string name="key_saved">Tiedosto tallennettu</string>
+    <string name="key_apart">Säilytä avain erillään tiedostosta.</string>
+    <string name="key_rows_note">Kirjoita neljä riviä muistiin. Numerot osoittavat rivien järjestyksen. Älä syötä numeroita, kun palautat arkiston. Merkitse kohtasi napauttamalla riviä.</string>
+    <string name="key_once">Pact ei voi näyttää tätä avainta uudelleen</string>
+    <string name="key_once_body">Kukaan ei voi avata arkistoa ilman tätä avainta. Jos Pact lukittuu ennen kuin tallennat avaimen, luo uusi arkisto.</string>
+    <string name="key_confirm">Tallensitko palautusavaimen?</string>
+    <string name="key_confirm_body">Kukaan ei voi avata arkistoa ilman tätä avainta, eikä Pact voi näyttää sitä uudelleen.</string>
+    <string name="key_limits">Arkisto ei voi palauttaa allekirjoitusavaimia eikä oikeuksia. Palauta vain uuteen asennukseen ennen pariliitosta.</string>
     <string name="archive_recorded">Tallensin avaimen</string>
     <string name="archive_fresh">Anna avain, niin palautat tiedot uudelle identiteetille vain luku -muodossa. Muodosta pari jokaisen yhteyshenkilön kanssa uudelleen. Laiteavaimet ja oikeudet jäävät vanhaan puhelimeen.</string>
     <string name="archive_digits">%1$s / 64 merkkiä. Käytä merkkejä 0–9 ja a–f. Voit käyttää välilyöntejä.</string>

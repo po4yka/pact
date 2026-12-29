@@ -82,7 +82,14 @@
     <string name="archive_restore">Restaurar backup</string>
     <string name="archive_warning">Qualquer pessoa com o arquivo e a chave de recuperação dele pode ler os contatos, o histórico e as configurações de resposta tátil salvas, mesmo depois que você apagar os originais. Guarde a chave separadamente.</string>
     <string name="archive_key">Chave de recuperação</string>
-    <string name="archive_store">Arquivo salvo. Anote esta chave e guarde-a separada do arquivo. O Pact não pode mostrá-la de novo. Se o Pact for trancado antes de você guardar a chave, crie um novo backup.</string>
+    <string name="key_saved">Arquivo salvo</string>
+    <string name="key_apart">Guarde a chave separada do arquivo.</string>
+    <string name="key_rows_note">Anote as quatro linhas. Os números mostram a ordem. Não digite os números ao restaurar. Toque em uma linha para marcar onde você está.</string>
+    <string name="key_once">O Pact não pode mostrar esta chave de novo</string>
+    <string name="key_once_body">Ninguém pode abrir o backup sem esta chave. Se o Pact for trancado antes de você guardar a chave, crie um novo backup.</string>
+    <string name="key_confirm">Você guardou a chave de recuperação?</string>
+    <string name="key_confirm_body">Ninguém pode abrir o backup sem esta chave, e o Pact não pode mostrá-la de novo.</string>
+    <string name="key_limits">Um backup não pode restaurar chaves de assinatura nem permissões. Restaure somente em uma instalação nova, antes de emparelhar.</string>
     <string name="archive_recorded">Guardei a chave</string>
     <string name="archive_fresh">Digite a chave para restaurar dados somente leitura em uma nova identidade. Emparelhe de novo com cada contato. As chaves e permissões do dispositivo ficam no celular antigo.</string>
     <string name="archive_digits">%1$s de 64 caracteres. Use 0–9 e a–f. Você pode incluir espaços.</string>

@@ -81,7 +81,14 @@
     <string name="archive_restore">Pulihkan arsip</string>
     <string name="archive_warning">Siapa pun yang memiliki file dan kunci pemulihannya dapat membaca kontak tersimpan, riwayat, dan pengaturan umpan balik, bahkan setelah Anda menghapus aslinya. Simpan kunci secara terpisah.</string>
     <string name="archive_key">Kunci pemulihan</string>
-    <string name="archive_store">File tersimpan. Catat kunci ini dan simpan terpisah dari file. Pact tidak dapat menampilkannya lagi. Jika Pact terkunci sebelum Anda menyimpan kunci, buat arsip baru.</string>
+    <string name="key_saved">File tersimpan</string>
+    <string name="key_apart">Simpan kunci terpisah dari file.</string>
+    <string name="key_rows_note">Catat keempat baris. Nomor menunjukkan urutannya. Jangan masukkan nomor saat memulihkan. Ketuk baris untuk menandai posisi Anda.</string>
+    <string name="key_once">Pact tidak dapat menampilkan kunci ini lagi</string>
+    <string name="key_once_body">Tidak ada yang dapat membuka arsip tanpa kunci ini. Jika Pact terkunci sebelum Anda menyimpan kunci, buat arsip baru.</string>
+    <string name="key_confirm">Apakah Anda sudah menyimpan kunci pemulihan?</string>
+    <string name="key_confirm_body">Tidak ada yang dapat membuka arsip tanpa kunci ini, dan Pact tidak dapat menampilkannya lagi.</string>
+    <string name="key_limits">Arsip tidak dapat memulihkan kunci penandatanganan atau izin. Pulihkan hanya pada instalasi baru sebelum Anda melakukan pemasangan.</string>
     <string name="archive_recorded">Saya sudah menyimpan kunci</string>
     <string name="archive_fresh">Masukkan kunci untuk memulihkan data hanya-baca pada identitas baru. Pasangkan lagi dengan tiap kontak. Kunci perangkat dan izin tetap berada di ponsel lama.</string>
     <string name="archive_digits">%1$s dari 64 karakter. Gunakan 0–9 dan a–f. Anda boleh menyertakan spasi.</string>

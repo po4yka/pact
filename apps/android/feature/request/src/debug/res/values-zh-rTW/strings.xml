@@ -81,7 +81,14 @@
     <string name="archive_restore">還原封存檔</string>
     <string name="archive_warning">任何持有此檔案及其復原金鑰的人，都能讀取已儲存的聯絡人、紀錄和回饋設定，即使你已刪除原始資料。請將金鑰分開保存。</string>
     <string name="archive_key">復原金鑰</string>
-    <string name="archive_store">檔案已儲存。請抄下此金鑰，並與檔案分開保存。Pact 無法再次顯示它。如果在你保存金鑰前 Pact 已鎖定，請建立新的封存檔。</string>
+    <string name="key_saved">檔案已儲存</string>
+    <string name="key_apart">請將金鑰與檔案分開保存。</string>
+    <string name="key_rows_note">抄下全部四列。編號表示各列的順序。還原時請勿輸入編號。點一下某一列以標記位置。</string>
+    <string name="key_once">Pact 無法再次顯示此金鑰</string>
+    <string name="key_once_body">沒有此金鑰，任何人都無法開啟封存檔。如果在你保存金鑰前 Pact 已鎖定，請建立新的封存檔。</string>
+    <string name="key_confirm">你保存復原金鑰了嗎？</string>
+    <string name="key_confirm_body">沒有此金鑰，任何人都無法開啟封存檔，Pact 也無法再次顯示它。</string>
+    <string name="key_limits">封存檔無法還原簽署金鑰或權限。請只在全新安裝且配對前還原。</string>
     <string name="archive_recorded">我已保存金鑰</string>
     <string name="archive_fresh">輸入金鑰，以新身分還原唯讀資料。請與每位聯絡人重新配對。裝置金鑰和權限保留在舊手機上。</string>
     <string name="archive_digits">%1$s/64 個字元。使用 0–9 和 a–f。可以包含空格。</string>

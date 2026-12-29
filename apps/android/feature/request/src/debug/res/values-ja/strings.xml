@@ -81,7 +81,14 @@
     <string name="archive_restore">アーカイブを復元</string>
     <string name="archive_warning">ファイルと復旧鍵を持つ人は、元のデータを削除した後でも、保存された連絡先、履歴、フィードバック設定を読めます。鍵は別に保管してください。</string>
     <string name="archive_key">復旧鍵</string>
-    <string name="archive_store">ファイルを保存しました。この鍵を書き留めて、ファイルとは別に保管してください。Pactはこの鍵を二度と表示できません。鍵を保管する前にPactがロックされた場合は、新しいアーカイブを作成してください。</string>
+    <string name="key_saved">ファイルを保存しました</string>
+    <string name="key_apart">鍵はファイルとは別に保管してください。</string>
+    <string name="key_rows_note">4行すべてを書き留めてください。番号は行の順序を示します。復元するときに番号は入力しないでください。行をタップすると、読んでいる位置に印が付きます。</string>
+    <string name="key_once">Pactはこの鍵を二度と表示できません</string>
+    <string name="key_once_body">この鍵がないと誰もアーカイブを開けません。鍵を保管する前にPactがロックされた場合は、新しいアーカイブを作成してください。</string>
+    <string name="key_confirm">復旧鍵を保管しましたか。</string>
+    <string name="key_confirm_body">この鍵がないと誰もアーカイブを開けず、Pactは鍵を二度と表示できません。</string>
+    <string name="key_limits">アーカイブでは署名鍵や権限を復元できません。復元は、新しくインストールした状態で、ペアリングの前にのみ行ってください。</string>
     <string name="archive_recorded">鍵を保管しました</string>
     <string name="archive_fresh">新しいアイデンティティに読み取り専用データを復元するには、鍵を入力してください。各連絡先ともう一度ペアリングします。端末の鍵と権限は古い端末に残ります。</string>
     <string name="archive_digits">64文字中%1$s文字。0～9とa～fを使ってください。スペースを含めてもかまいません。</string>

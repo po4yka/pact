@@ -14,6 +14,7 @@
     <string name="copy">Copiar</string>
     <string name="fingerprint_copy">Copiar a impressão digital da chave do dispositivo</string>
     <string name="fingerprint_show_large">Mostrar a impressão digital da chave do dispositivo em texto grande</string>
+    <string name="code_row">Linha %1$s</string>
     <string name="fingerprint_mark_row">Marcar a linha %1$s</string>
     <string name="fingerprint_copy_row">Copiar a linha %1$s</string>
     <string name="fingerprint_row_copied">Linha %1$s copiada.</string>

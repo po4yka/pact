@@ -14,6 +14,7 @@
     <string name="copy">Copiar</string>
     <string name="fingerprint_copy">Copiar la huella digital de clave del dispositivo</string>
     <string name="fingerprint_show_large">Mostrar la huella digital de clave del dispositivo en texto grande</string>
+    <string name="code_row">Fila %1$s</string>
     <string name="fingerprint_mark_row">Marcar la fila %1$s</string>
     <string name="fingerprint_copy_row">Copiar la fila %1$s</string>
     <string name="fingerprint_row_copied">Fila %1$s copiada.</string>

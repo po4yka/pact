@@ -14,6 +14,7 @@
     <string name="copy">העתקה</string>
     <string name="fingerprint_copy">העתקה: טביעת האצבע של המכשיר</string>
     <string name="fingerprint_show_large">הצגת טביעת האצבע של המכשיר בטקסט גדול</string>
+    <string name="code_row">שורה \u2068%1$s\u2069</string>
     <string name="fingerprint_mark_row">סימון שורה \u2068%1$s\u2069</string>
     <string name="fingerprint_copy_row">העתקת שורה \u2068%1$s\u2069</string>
     <string name="fingerprint_row_copied">שורה \u2068%1$s\u2069 הועתקה.</string>

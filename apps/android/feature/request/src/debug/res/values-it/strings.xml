@@ -81,7 +81,14 @@
     <string name="archive_restore">Ripristina archivio</string>
     <string name="archive_warning">Chiunque abbia il file e la sua chiave di recupero può leggere contatti, cronologia e impostazioni del feedback salvati, anche dopo che hai eliminato gli originali. Conserva la chiave separatamente.</string>
     <string name="archive_key">Chiave di recupero</string>
-    <string name="archive_store">File salvato. Annota questa chiave e conservala separatamente dal file. Pact non può mostrarla di nuovo. Se il blocco di Pact si attiva prima che tu abbia conservato la chiave, crea un nuovo archivio.</string>
+    <string name="key_saved">File salvato</string>
+    <string name="key_apart">Conserva la chiave separatamente dal file.</string>
+    <string name="key_rows_note">Annota le quattro righe. I numeri indicano il loro ordine. Non inserire i numeri durante il ripristino. Tocca una riga per tenere il segno.</string>
+    <string name="key_once">Pact non può mostrare di nuovo questa chiave</string>
+    <string name="key_once_body">Nessuno può aprire l’archivio senza questa chiave. Se il blocco di Pact si attiva prima che tu abbia conservato la chiave, crea un nuovo archivio.</string>
+    <string name="key_confirm">Hai conservato la chiave di recupero?</string>
+    <string name="key_confirm_body">Nessuno può aprire l’archivio senza questa chiave, e Pact non può mostrarla di nuovo.</string>
+    <string name="key_limits">Un archivio non può ripristinare chiavi di firma o permessi. Ripristina solo su una nuova installazione prima dell’abbinamento.</string>
     <string name="archive_recorded">Ho conservato la chiave</string>
     <string name="archive_fresh">Inserisci la chiave per ripristinare dati di sola lettura su una nuova identità. Rifai l’abbinamento con ogni contatto. Chiavi e permessi del dispositivo restano sul vecchio telefono.</string>
     <string name="archive_digits">%1$s di 64 caratteri. Usa 0–9 e a–f. Puoi includere spazi.</string>

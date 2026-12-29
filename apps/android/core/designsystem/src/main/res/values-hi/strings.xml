@@ -14,6 +14,7 @@
     <string name="copy">कॉपी करें</string>
     <string name="fingerprint_copy">डिवाइस फ़िंगरप्रिंट कॉपी करें</string>
     <string name="fingerprint_show_large">डिवाइस फ़िंगरप्रिंट बड़े टेक्स्ट में दिखाएँ</string>
+    <string name="code_row">पंक्ति %1$s</string>
     <string name="fingerprint_mark_row">पंक्ति %1$s पर निशान लगाएँ</string>
     <string name="fingerprint_copy_row">पंक्ति %1$s कॉपी करें</string>
     <string name="fingerprint_row_copied">पंक्ति %1$s कॉपी की गई।</string>

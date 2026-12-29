@@ -81,7 +81,14 @@
     <string name="archive_restore">Restaurează arhiva</string>
     <string name="archive_warning">Oricine are fișierul și cheia lui de recuperare poate citi contactele, istoricul și setările de feedback salvate, chiar și după ce ștergi originalele. Păstrează cheia separat.</string>
     <string name="archive_key">Cheie de recuperare</string>
-    <string name="archive_store">Fișier salvat. Notează această cheie și păstreaz-o separat de fișier. Pact nu o poate arăta din nou. Dacă Pact se încuie înainte să păstrezi cheia, creează o arhivă nouă.</string>
+    <string name="key_saved">Fișier salvat</string>
+    <string name="key_apart">Păstrează cheia separat de fișier.</string>
+    <string name="key_rows_note">Notează cele patru rânduri. Numerele arată ordinea lor. Nu introduce numerele la restaurare. Atinge un rând pentru a-ți marca locul.</string>
+    <string name="key_once">Pact nu poate arăta din nou această cheie</string>
+    <string name="key_once_body">Nimeni nu poate deschide arhiva fără această cheie. Dacă Pact se încuie înainte să păstrezi cheia, creează o arhivă nouă.</string>
+    <string name="key_confirm">Ai păstrat cheia de recuperare?</string>
+    <string name="key_confirm_body">Nimeni nu poate deschide arhiva fără această cheie, iar Pact nu o poate arăta din nou.</string>
+    <string name="key_limits">O arhivă nu poate restaura cheile de semnare sau permisiunile. Restaurează doar pe o instalare nouă, înainte de asociere.</string>
     <string name="archive_recorded">Am păstrat cheia</string>
     <string name="archive_fresh">Introdu cheia pentru a restaura datele doar pentru citire pe o identitate nouă. Fă din nou asocierea cu fiecare contact. Cheile dispozitivului și permisiunile rămân pe vechiul telefon.</string>
     <string name="archive_digits">%1$s din 64 de caractere. Folosește 0–9 și a–f. Poți include spații.</string>

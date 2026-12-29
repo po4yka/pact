@@ -27,7 +27,7 @@ class TransferSlots
 internal constructor(
     internal val tools: @Composable (ContactBook, TransferPlace) -> Unit,
     internal val manage: @Composable (ContactBook, Modifier) -> Unit,
-    internal val notice: @Composable () -> Unit,
+    internal val recoveryKey: @Composable (String, Modifier) -> Unit,
     internal val resume: @Composable (ContactBook, (() -> Unit)?) -> Unit,
     internal val trust: @Composable (ContactBook, SavedContact) -> Unit,
     internal val send: @Composable (RequestRoute.Send) -> Unit,

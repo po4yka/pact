@@ -17,7 +17,6 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.ffi.DeviceRemoval
@@ -143,19 +142,6 @@ class DirectoryToolsTest {
         show()
         compose.onNodeWithText(REMOTE).performClick()
         compose.runOnIdle { assertEquals(listOf(RemoteCommand.RESUME), commands) }
-    }
-
-    /** Pact shows the key one time only, so the notice must not depend on the scroll position. */
-    @Test
-    @Config(qualifiers = "w390dp-h400dp-xxhdpi")
-    fun theRecoveryKeyShowsWhileTheToolsAreOffTheScreen() {
-        show()
-        compose.onNodeWithText(MANAGE).assertDoesNotExist()
-        compose.runOnIdle { model.recoveryKey.value = "0123456789abcdef" }
-        compose.onNodeWithText("01234567 89abcdef").performScrollTo().assertIsDisplayed()
-        compose.runOnIdle { model.directory.openManage() }
-        compose.runOnIdle { assertEquals(RequestRoute.Manage, model.route.value) }
-        compose.onNodeWithText("01234567 89abcdef").performScrollTo().assertIsDisplayed()
     }
 
     @Test

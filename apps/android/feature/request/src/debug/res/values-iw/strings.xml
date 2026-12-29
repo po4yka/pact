@@ -81,7 +81,14 @@
     <string name="archive_restore">שחזור ארכיון</string>
     <string name="archive_warning">כל מי שיש לו את הקובץ ואת מפתח השחזור שלו יכול לקרוא את אנשי הקשר השמורים, את ההיסטוריה ואת הגדרות המשוב, גם אחרי מחיקת המקור. יש לשמור את המפתח בנפרד.</string>
     <string name="archive_key">מפתח שחזור</string>
-    <string name="archive_store">הקובץ נשמר. יש לרשום את המפתח הזה ולשמור אותו בנפרד מהקובץ. Pact לא יוכל להציג אותו שוב. אם Pact ננעל לפני ששמרת את המפתח, יש ליצור ארכיון חדש.</string>
+    <string name="key_saved">הקובץ נשמר</string>
+    <string name="key_apart">יש לשמור את המפתח בנפרד מהקובץ.</string>
+    <string name="key_rows_note">יש לרשום את ארבע השורות. המספרים מציינים את הסדר שלהן. אין להזין את המספרים בעת השחזור. אפשר להקיש על שורה כדי לסמן את המקום.</string>
+    <string name="key_once">‏Pact לא יוכל להציג שוב את המפתח הזה</string>
+    <string name="key_once_body">אף אחד לא יוכל לפתוח את הארכיון בלי המפתח הזה. אם Pact ננעל לפני ששמרת את המפתח, יש ליצור ארכיון חדש.</string>
+    <string name="key_confirm">האם שמרת את מפתח השחזור?</string>
+    <string name="key_confirm_body">אף אחד לא יוכל לפתוח את הארכיון בלי המפתח הזה, ו-Pact לא יוכל להציג אותו שוב.</string>
+    <string name="key_limits">ארכיון לא יכול לשחזר מפתחות חתימה או הרשאות. יש לשחזר רק בהתקנה חדשה לפני הצימוד.</string>
     <string name="archive_recorded">שמרתי את המפתח</string>
     <string name="archive_fresh">יש להזין את המפתח כדי לשחזר נתונים לקריאה בלבד בזהות חדשה. יש לבצע שוב צימוד עם כל איש קשר. מפתחות המכשיר וההרשאות נשארים בטלפון הישן.</string>
     <string name="archive_digits">\u200F\u2068%1$s\u2069 מתוך 64 תווים. יש להשתמש בתווים 0–9 ו-a–f. אפשר לכלול רווחים.</string>

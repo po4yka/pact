@@ -81,7 +81,14 @@
     <string name="archive_restore">Archívum visszaállítása</string>
     <string name="archive_warning">Akinél megvan a fájl és a helyreállítási kulcsa, elolvashatja a mentett névjegyeket, az előzményeket és a visszajelzési beállításokat, akkor is, ha Ön az eredetiket törölte. A kulcsot tárolja külön.</string>
     <string name="archive_key">Helyreállítási kulcs</string>
-    <string name="archive_store">A fájl mentve. Írja le ezt a kulcsot, és tárolja a fájltól külön. A Pact nem tudja újra megjeleníteni. Ha a Pact a kulcs eltárolása előtt zárolódik, készítsen új archívumot.</string>
+    <string name="key_saved">A fájl mentve</string>
+    <string name="key_apart">A kulcsot a fájltól külön tárolja.</string>
+    <string name="key_rows_note">Írja le a négy sort. A számok a sorrendet mutatják. Visszaállításkor ne írja be a számokat. Koppintson egy sorra a helye megjelöléséhez.</string>
+    <string name="key_once">A Pact nem tudja újra megjeleníteni ezt a kulcsot</string>
+    <string name="key_once_body">E kulcs nélkül az archívumot senki sem tudja megnyitni. Ha a Pact a kulcs eltárolása előtt zárolódik, készítsen új archívumot.</string>
+    <string name="key_confirm">Eltárolta a helyreállítási kulcsot?</string>
+    <string name="key_confirm_body">E kulcs nélkül az archívumot senki sem tudja megnyitni, és a Pact nem tudja újra megjeleníteni.</string>
+    <string name="key_limits">Az archívum nem tudja visszaállítani az aláírókulcsokat és a jogosultságokat. Csak új telepítésen, a párosítás előtt állítsa vissza.</string>
     <string name="archive_recorded">Eltároltam a kulcsot</string>
     <string name="archive_fresh">Adja meg a kulcsot a csak olvasható adatok új identitásra való visszaállításához. Minden névjeggyel párosítson újra. Az eszközkulcsok és a jogosultságok a régi telefonon maradnak.</string>
     <string name="archive_digits">%1$s/64 karakter. A 0–9 és az a–f karaktereket használja. Szóközök is lehetnek benne.</string>

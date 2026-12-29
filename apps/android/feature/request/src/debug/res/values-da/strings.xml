@@ -81,7 +81,14 @@
     <string name="archive_restore">Gendan arkiv</string>
     <string name="archive_warning">Alle med filen og dens gendannelsesnøgle kan læse gemte kontakter, historik og feedbackindstillinger, også efter at du har slettet originalerne. Opbevar nøglen for sig.</string>
     <string name="archive_key">Gendannelsesnøgle</string>
-    <string name="archive_store">Filen er gemt. Skriv denne nøgle ned, og opbevar den adskilt fra filen. Pact kan ikke vise den igen. Låses Pact, før du har gemt nøglen, skal du oprette et nyt arkiv.</string>
+    <string name="key_saved">Filen er gemt</string>
+    <string name="key_apart">Opbevar nøglen adskilt fra filen.</string>
+    <string name="key_rows_note">Skriv de fire rækker ned. Tallene viser rækkefølgen. Indtast ikke tallene, når du gendanner. Tryk på en række for at markere, hvor du er.</string>
+    <string name="key_once">Pact kan ikke vise denne nøgle igen</string>
+    <string name="key_once_body">Ingen kan åbne arkivet uden denne nøgle. Låses Pact, før du har gemt nøglen, så opret et nyt arkiv.</string>
+    <string name="key_confirm">Har du gemt gendannelsesnøglen?</string>
+    <string name="key_confirm_body">Ingen kan åbne arkivet uden denne nøgle, og Pact kan ikke vise den igen.</string>
+    <string name="key_limits">Et arkiv kan ikke gendanne signeringsnøgler eller tilladelser. Gendan kun på en ny installation, før du parrer.</string>
     <string name="archive_recorded">Jeg har gemt nøglen</string>
     <string name="archive_fresh">Indtast nøglen for at gendanne skrivebeskyttede data på en ny identitet. Par med hver kontakt igen. Enhedsnøgler og tilladelser bliver på den gamle telefon.</string>
     <string name="archive_digits">%1$s af 64 tegn. Brug 0–9 og a–f. Du må gerne bruge mellemrum.</string>

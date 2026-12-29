@@ -81,7 +81,14 @@
     <string name="archive_restore">Restore archive</string>
     <string name="archive_warning">Anyone with the file and its recovery key can read saved contacts, history and feedback settings, even after you delete the originals. Store the key separately.</string>
     <string name="archive_key">Recovery key</string>
-    <string name="archive_store">File saved. Write down this key and store it separately from the file. Pact cannot show it again. If Pact locks before you store the key, create a new archive.</string>
+    <string name="key_saved">File saved</string>
+    <string name="key_apart">Store the key separately from the file.</string>
+    <string name="key_rows_note">Write down the four rows. The numbers show their order. Do not enter the numbers when you restore. Tap a row to mark your place.</string>
+    <string name="key_once">Pact cannot show this key again</string>
+    <string name="key_once_body">Nobody can open the archive without this key. If Pact locks before you store the key, create a new archive.</string>
+    <string name="key_confirm">Did you store the recovery key?</string>
+    <string name="key_confirm_body">Nobody can open the archive without this key, and Pact cannot show it again.</string>
+    <string name="key_limits">An archive cannot restore signing keys or permissions. Restore only on a new installation before you pair.</string>
     <string name="archive_recorded">I stored the key</string>
     <string name="archive_fresh">Enter the key to restore read-only data on a new identity. Pair with each contact again. Device keys and permissions stay on the old phone.</string>
     <string name="archive_digits">%1$s of 64 characters. Use 0–9 and a–f. You can include spaces.</string>

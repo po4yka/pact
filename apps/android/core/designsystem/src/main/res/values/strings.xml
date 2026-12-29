@@ -14,6 +14,7 @@
     <string name="copy">Copy</string>
     <string name="fingerprint_copy">Copy device fingerprint</string>
     <string name="fingerprint_show_large">Show device fingerprint in large text</string>
+    <string name="code_row">Row %1$s</string>
     <string name="fingerprint_mark_row">Mark row %1$s</string>
     <string name="fingerprint_copy_row">Copy row %1$s</string>
     <string name="fingerprint_row_copied">Row %1$s copied.</string>
