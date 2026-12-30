@@ -61,8 +61,8 @@ fun InboxScreen(
     durable: Boolean = false,
     hasDevices: Boolean = false,
     list: LazyListState = rememberLazyListState(),
-    cancel: @Composable (headline: String) -> Unit = {},
     saved: LazyListScope.() -> Unit = {},
+    cancel: @Composable (headline: String) -> Unit = {},
 ) {
     val context = LocalContext.current
     ShowMessage(state, list)

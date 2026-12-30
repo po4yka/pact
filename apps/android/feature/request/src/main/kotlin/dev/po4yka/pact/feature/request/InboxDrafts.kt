@@ -89,7 +89,7 @@ internal class InboxDrafts(
     }
 }
 
-private val Consent.kind: RequestKind
+internal val Consent.kind: RequestKind
     get() =
         when (this) {
             is Consent.Family -> RequestKind.ActionApproval

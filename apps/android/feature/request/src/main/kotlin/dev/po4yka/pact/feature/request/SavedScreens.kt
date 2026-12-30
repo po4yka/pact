@@ -28,9 +28,9 @@ import kotlinx.collections.immutable.ImmutableList
 internal fun ConfirmAction(
     label: Int,
     body: String,
+    modifier: Modifier = Modifier,
     target: String? = null,
     icon: Int? = null,
-    modifier: Modifier = Modifier,
     action: () -> Unit,
 ) {
     var showing by remember(body) { mutableStateOf(false) }
