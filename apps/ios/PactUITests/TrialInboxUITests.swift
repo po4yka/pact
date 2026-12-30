@@ -65,7 +65,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
             )
             waitUntilStill(element(app, identifier))
             if scenario == "incoming", configuration.name == "en" {
-                assertIncomingRowIsOneTarget(app)
+                assertIncomingCardNamesItsRequest(app)
             }
             capture(app, name: "trial-\(scenario)-\(configuration.name)")
             try auditInClearView(app) { issue in
@@ -429,12 +429,12 @@ extension TrialInboxUITests {
         }
     }
 
-    /// VoiceOver reads the texts of the incoming row as one element, and it reads no chevron
-    /// ("Forward"). CI does not run this test: on the GitHub runner, VoiceOver refuses each
+    /// VoiceOver reads the texts of the incoming card as one element, and it does not read the
+    /// direction. CI does not run this test: on the GitHub runner, VoiceOver refuses each
     /// navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with
     /// `PactVoiceOver.xctestplan`.
     @MainActor
-    func testVoiceOverReadsTheIncomingRowWithoutTheChevron() throws {
+    func testVoiceOverReadsTheIncomingCardWithoutItsDirection() throws {
         let app = launch("incoming")
         let back = app.navigationBars.buttons.firstMatch
         XCTAssertTrue(back.waitForExistence(timeout: Self.timeout))
@@ -457,26 +457,23 @@ extension TrialInboxUITests {
             utterances.contains {
                 $0.hasPrefix("Contact check from") && $0.contains("The request ends")
             },
-            "VoiceOver did not read the texts of the incoming row as one element: \(utterances)"
+            "VoiceOver did not read the texts of the incoming card as one element: \(utterances)"
         )
         XCTAssertFalse(
-            utterances.contains { $0.localizedCaseInsensitiveContains("forward") },
-            "VoiceOver reads the chevron: \(utterances)"
+            utterances.contains { $0.localizedCaseInsensitiveContains("arrow") },
+            "VoiceOver reads the direction: \(utterances)"
         )
     }
 
-    /// The incoming row is one button. VoiceOver reads the label of the button:
-    /// its texts, and not the chevron at its trailing edge ("Forward").
-    ///
-    /// The test tree of XCUITest also shows the children of a button, and the
-    /// hidden chevron is one of them. VoiceOver does not move into a button,
-    /// so the test checks the label and not the children.
+    /// The button of the incoming card names its request, because the card can have more buttons.
     @MainActor
-    private func assertIncomingRowIsOneTarget(_ app: XCUIApplication) {
-        let row: XCUIElement = app.buttons["inbox.incoming"]
-        XCTAssertTrue(row.exists, "The incoming row is not a button")
-        XCTAssertTrue(row.label.hasPrefix("Contact check from"), row.label)
-        XCTAssertFalse(row.label.localizedCaseInsensitiveContains("forward"), row.label)
+    private func assertIncomingCardNamesItsRequest(_ app: XCUIApplication) {
+        let button: XCUIElement = app.buttons["inbox.incoming"]
+        XCTAssertTrue(button.exists, "The incoming card has no button")
+        XCTAssertTrue(
+            button.label.hasPrefix("Review the request. Contact check from"),
+            button.label
+        )
     }
 
     /// Waits until the frame of `element` is the same in two reads 0.3 s apart.

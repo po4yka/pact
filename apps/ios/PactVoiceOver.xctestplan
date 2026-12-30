@@ -17,7 +17,7 @@
       "selectedTests" : [
         "AboutFlowUITests\/testVoiceOverReadsTheVersionAndEachProfileRow()",
         "RequestFlowUITests\/testVoiceOverReadsTheSectionHeadersAsHeadings()",
-        "TrialInboxUITests\/testVoiceOverReadsTheIncomingRowWithoutTheChevron()"
+        "TrialInboxUITests\/testVoiceOverReadsTheIncomingCardWithoutItsDirection()"
       ],
       "target" : {
         "containerPath" : "container:Pact.xcodeproj",

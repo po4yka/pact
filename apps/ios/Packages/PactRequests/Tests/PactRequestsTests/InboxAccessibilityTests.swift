@@ -15,17 +15,24 @@ import Testing
         #expect(try accessibilityLabels(of: Image(systemName: "chevron.forward")) == ["Forward"])
     }
 
-    @Test func theChevronOfTheIncomingRowIsHidden() throws {
-        let screen = InboxScreen(
+    /// VoiceOver reads the title and the deadline as one element, and the direction not at all.
+    @Test func theDirectionOfTheIncomingCardIsHidden() throws {
+        let cards = InboxCards(
             model: InboxModel(session: FakeRequestSession()),
-            onEndSession: nil,
-            now: snapshotNow
+            directory: nil,
+            contact: "Paired device",
+            now: snapshotNow,
+            onCancel: {}
         )
         let labels = try accessibilityLabels(
-            of: screen.incomingLabel(sampleReview(terms: .contactCheck))
+            of: cards.incomingCard(sampleReview(terms: .contactCheck))
         )
         #expect(labels.count == 2, "\(labels)")
         #expect(labels.first?.hasPrefix("Contact check from") == true, "\(labels)")
-        #expect(!labels.contains("Forward"), "\(labels)")
+        #expect(labels.first?.contains("The request ends") == true, "\(labels)")
+        #expect(
+            labels.last?.hasPrefix("Review the request. Contact check from") == true,
+            "\(labels)"
+        )
     }
 }

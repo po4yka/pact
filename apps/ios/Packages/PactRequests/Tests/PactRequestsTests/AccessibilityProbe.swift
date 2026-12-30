@@ -4,8 +4,8 @@ import SwiftUI
 import Testing
 import UIKit
 
-/// The labels that SwiftUI gives to VoiceOver, with the rows of a list from top to bottom. A list
-/// makes no rows without a window, and SwiftUI makes no accessibility elements while no
+/// The labels that SwiftUI gives to VoiceOver, with the headers and rows of a list from top to bottom. A
+/// list makes no rows without a window, and SwiftUI makes no accessibility elements while no
 /// accessibility client runs. The function has no suspension point, so no other test of the main
 /// actor sees the changed state.
 @MainActor
@@ -32,7 +32,11 @@ func accessibilityLabels(of view: some View, height: CGFloat = 200) throws -> [S
     window.layoutIfNeeded()
     if let list = firstList(in: hosted) {
         list.layoutIfNeeded()
-        return list.visibleCells.sorted { $0.frame.minY < $1.frame.minY }.flatMap(labels(in:))
+        let headers = list.visibleSupplementaryViews(
+            ofKind: UICollectionView.elementKindSectionHeader
+        )
+        return (headers + list.visibleCells).sorted { $0.frame.minY < $1.frame.minY }
+            .flatMap(labels(in:))
     }
     return labels(in: hosted)
 }

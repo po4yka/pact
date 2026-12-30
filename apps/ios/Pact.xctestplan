@@ -41,7 +41,7 @@
       "skippedTests" : [
         "AboutFlowUITests\/testVoiceOverReadsTheVersionAndEachProfileRow()",
         "RequestFlowUITests\/testVoiceOverReadsTheSectionHeadersAsHeadings()",
-        "TrialInboxUITests\/testVoiceOverReadsTheIncomingRowWithoutTheChevron()",
+        "TrialInboxUITests\/testVoiceOverReadsTheIncomingCardWithoutItsDirection()",
         "MotionPerformanceUITests"
       ],
       "target" : {
