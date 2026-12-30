@@ -28,7 +28,6 @@ struct RevocationCheck: View {
     @State private var preview: RevocationPreview?
     /// The device that this screen blocked. The result replaces the ways to give a code.
     @State var blocked: RevocationPreview?
-    @Environment(\.dynamicTypeSize) private var typeSize
     #if DEBUG
         @Environment(\.nearbyScanner) private var scanner
         @State private var importing = false
@@ -104,22 +103,8 @@ struct RevocationCheck: View {
     private var code: some View {
         Section {
             VStack(alignment: .leading, spacing: 12) {
-                let layout =
-                    typeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
-                layout {
-                    SymbolRow(symbol: "doc.on.clipboard") {
-                        Text(requestsText("Paste the code"))
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    PasteButton(payloadType: String.self) { values in
-                        let text = values.first
-                        Task { @MainActor in
-                            await check(text.flatMap(RevocationText.decode))
-                        }
-                    }
-                    .systemAccent()
-                    .accessibilityIdentifier("revocation.paste")
+                PasteRow(title: requestsText("Paste the code"), identifier: "revocation.paste") {
+                    await check($0.flatMap(RevocationText.decode))
                 }
                 if let problem { errorText(problem).id(attempt) }
             }

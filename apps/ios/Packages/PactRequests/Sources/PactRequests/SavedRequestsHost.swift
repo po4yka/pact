@@ -219,7 +219,7 @@ private struct DirectoryScreen: View {
                     if model.pending != nil || model.readingFile || model.invalidFile
                         || model.fileWaiting
                     {
-                        FileActions(directory: model)
+                        Section { FileActions(directory: model) }
                     }
                 #endif
                 #if DEBUG
@@ -295,23 +295,7 @@ private struct DirectoryScreen: View {
         in snapshot: JournalSnapshot
     ) -> some View {
         Section { contactCard(contact, in: snapshot) }
-        #if DEBUG
-            Section {
-                ContactStatus(contact: contact) {
-                    ContactTrustLabel(
-                        contact: contact,
-                        trust: model.trust,
-                        rotating: snapshot.rotating(contact),
-                        textInset: 12
-                    )
-                }
-            }
-            .listSectionSpacing(0)
-        #else
-            if contact.remote != nil {
-                Section { ContactStatus(contact: contact) {} }.listSectionSpacing(0)
-            }
-        #endif
+        ContactStatusSection(contact: contact, model: model)
         Section {
             requestAction(contact, in: snapshot)
             #if DEBUG
