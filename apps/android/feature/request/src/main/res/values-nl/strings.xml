@@ -111,6 +111,9 @@
     <string name="inbox_answer">Je antwoord aan %1$s</string>
     <string name="inbox_resend_request">Dit verzoek sturen</string>
     <string name="inbox_resend_answer">Dit antwoord sturen</string>
+    <string name="inbox_waiting_for_you">Wacht op je antwoord</string>
+    <string name="inbox_waiting_for_them">Wachten op antwoord</string>
+    <string name="inbox_ready">Klaar om te sturen</string>
     <string name="inbox_review_request">Het verzoek controleren</string>
     <string name="inbox_end_session">Sessie beëindigen</string>
     <string name="inbox_end_session_title">De sessie beëindigen?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Geen geverifieerde beslissing</string>
     <string name="inbox_payment_from">Betaalverzoek van %1$s</string>
     <string name="inbox_request_to">Verzoek voor %1$s</string>
+    <string name="inbox_payment_to">Betaalverzoek voor %1$s</string>
+    <string name="consent_family_to">Gezinsactie voor %1$s</string>
+    <string name="consent_admit_to">Voorstel voor apparaattoelating voor %1$s</string>
+    <string name="consent_revoke_to">Voorstel voor apparaatintrekking voor %1$s</string>
     <string name="book_rotation_pending">Sleutelwijziging niet afgerond. Open in Contacten “Apparaten en herstel beheren” → “Ontvangstsleutel wijzigen”.</string>
     <string name="book_not_sendable">Dit bericht is verlopen of veranderd. Controleer het contact voordat je het opnieuw stuurt.</string>
     <string name="prompt_device_proof">Bewijzen dat je de goedkeuringssleutels bezit</string>

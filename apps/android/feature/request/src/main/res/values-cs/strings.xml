@@ -113,6 +113,9 @@
     <string name="inbox_answer">Vaše odpověď pro zařízení %1$s</string>
     <string name="inbox_resend_request">Poslat tuto žádost</string>
     <string name="inbox_resend_answer">Poslat tuto odpověď</string>
+    <string name="inbox_waiting_for_you">Čeká se na vaši odpověď</string>
+    <string name="inbox_waiting_for_them">Čeká se na odpověď</string>
+    <string name="inbox_ready">Připraveno k odeslání</string>
     <string name="inbox_review_request">Zkontrolovat žádost</string>
     <string name="inbox_end_session">Ukončit relaci</string>
     <string name="inbox_end_session_title">Ukončit relaci?</string>
@@ -226,6 +229,10 @@
     <string name="history_invalid">Žádné ověřené rozhodnutí</string>
     <string name="inbox_payment_from">Žádost o platbu od zařízení %1$s</string>
     <string name="inbox_request_to">Žádost pro zařízení %1$s</string>
+    <string name="inbox_payment_to">Žádost o platbu pro zařízení %1$s</string>
+    <string name="consent_family_to">Rodinná záležitost pro zařízení %1$s</string>
+    <string name="consent_admit_to">Návrh pro zařízení %1$s: přidání zařízení</string>
+    <string name="consent_revoke_to">Návrh pro zařízení %1$s: odvolání zařízení</string>
     <string name="book_rotation_pending">Změna klíče není dokončená. V sekci Kontakty otevřete „Správa zařízení a obnovení“ → „Změnit přijímací klíč“.</string>
     <string name="book_not_sendable">Platnost této zprávy vypršela nebo se zpráva změnila. Před dalším odesláním zkontrolujte kontakt.</string>
     <string name="prompt_device_proof">Prokázat kontrolu nad schvalovacími klíči</string>

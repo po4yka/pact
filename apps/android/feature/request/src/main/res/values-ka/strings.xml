@@ -111,6 +111,9 @@
     <string name="inbox_answer">თქვენი პასუხი, მიმღები: %1$s</string>
     <string name="inbox_resend_request">ამ მოთხოვნის გაგზავნა</string>
     <string name="inbox_resend_answer">ამ პასუხის გაგზავნა</string>
+    <string name="inbox_waiting_for_you">თქვენს პასუხს ველოდებით</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">პასუხს ველოდებით</string>
+    <string name="inbox_ready">მზადაა გასაგზავნად</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">მოთხოვნის განხილვა</string>
     <string name="inbox_end_session">სესიის დასრულება</string>
     <string name="inbox_end_session_title">დავასრულო სესია?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">შემოწმებული გადაწყვეტილება არ არის</string>
     <string name="inbox_payment_from">გადახდის მოთხოვნა, გამგზავნი: %1$s</string>
     <string name="inbox_request_to">მოთხოვნა, მიმღები: %1$s</string>
+    <string name="inbox_payment_to">გადახდის მოთხოვნა, ადრესატი: %1$s</string>
+    <string name="consent_family_to">საოჯახო მოქმედება, მიმღები: %1$s</string>
+    <string name="consent_admit_to">მოწყობილობის დაშვების შეთავაზება, მიმღები: %1$s</string>
+    <string name="consent_revoke_to">მოწყობილობის ნდობის გაუქმების შეთავაზება, მიმღები: %1$s</string>
     <string name="book_rotation_pending">გასაღების შეცვლა დაუსრულებელია. „კონტაქტებში“ გახსენით „მოწყობილობების მართვა და აღდგენა“ → „მიმღები გასაღების შეცვლა“.</string>
     <string name="book_not_sendable">ამ შეტყობინებას ვადა გაუვიდა ან ის შეიცვალა. ხელახლა გაგზავნამდე შეამოწმეთ კონტაქტი.</string>
     <string name="prompt_device_proof">დამტკიცების გასაღებების ფლობის დადასტურება</string>

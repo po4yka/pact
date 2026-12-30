@@ -113,6 +113,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Revisar la solicitud</string>
     <string name="inbox_resend_request">Enviar esta solicitud</string>
     <string name="inbox_resend_answer">Enviar esta respuesta</string>
+    <string name="inbox_waiting_for_you">Esperando tu respuesta</string>
+    <string name="inbox_waiting_for_them">Esperando una respuesta</string>
+    <string name="inbox_ready">Listo para enviar</string>
     <string name="inbox_end_session">Terminar la sesión</string>
     <string name="inbox_end_session_title">¿Terminar la sesión?</string>
     <string name="inbox_end_session_text">Pact olvida el dispositivo emparejado y las solicitudes abiertas. Para continuar, vuelve a emparejar.</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">Sin decisión verificada</string>
     <string name="inbox_payment_from">Solicitud de pago de %1$s</string>
     <string name="inbox_request_to">Solicitud para %1$s</string>
+    <string name="inbox_payment_to">Solicitud de pago para %1$s</string>
+    <string name="consent_family_to">Acción familiar para %1$s</string>
+    <string name="consent_admit_to">Propuesta de admisión de dispositivo para %1$s</string>
+    <string name="consent_revoke_to">Propuesta de revocación de dispositivo para %1$s</string>
     <string name="book_rotation_pending">Cambio de clave sin terminar. En Contactos, abre Administrar dispositivos y recuperación → Cambiar la clave de recepción.</string>
     <string name="book_not_sendable">Este mensaje venció o cambió. Comprueba el contacto antes de enviar de nuevo.</string>
     <string name="prompt_device_proof">Demuestra el control de las claves de aprobación</string>

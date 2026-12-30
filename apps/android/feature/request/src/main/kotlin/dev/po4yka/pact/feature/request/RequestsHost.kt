@@ -219,6 +219,7 @@ private fun InboxRoute(
         model.hasDirectory,
         hasDevices = book?.devices?.isNotEmpty() == true,
         list = list,
+        cancel = { headline -> book?.let { CancelRequest(model, it, state, headline) } },
     ) {
         book?.let {
             savedActions(

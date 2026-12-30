@@ -111,6 +111,9 @@
     <string name="inbox_answer">Ditt svar til %1$s</string>
     <string name="inbox_resend_request">Send denne forespørselen</string>
     <string name="inbox_resend_answer">Send dette svaret</string>
+    <string name="inbox_waiting_for_you">Venter på svaret ditt</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">Venter på svar</string>
+    <string name="inbox_ready">Klart til å sendes</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Gå gjennom forespørselen</string>
     <string name="inbox_end_session">Avslutt økten</string>
     <string name="inbox_end_session_title">Avslutte økten?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Ingen verifisert avgjørelse</string>
     <string name="inbox_payment_from">Betalingsforespørsel fra %1$s</string>
     <string name="inbox_request_to">Forespørsel til %1$s</string>
+    <string name="inbox_payment_to">Betalingsforespørsel til %1$s</string>
+    <string name="consent_family_to">Familiehandling til %1$s</string>
+    <string name="consent_admit_to">Forslag til %1$s om enhetsadgang</string>
+    <string name="consent_revoke_to">Forslag til %1$s om tilbakekalling av enhet</string>
     <string name="book_rotation_pending">Nøkkelbyttet er ikke fullført. Åpne Administrer enheter og gjenoppretting → Bytt mottaksnøkkel i Kontakter.</string>
     <string name="book_not_sendable">Denne meldingen er utløpt eller endret. Kontroller kontakten før du sender igjen.</string>
     <string name="prompt_device_proof">Bevis kontroll over godkjenningsnøklene</string>

@@ -3,9 +3,11 @@
 package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.Consent
+import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RequestKind
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -15,7 +17,7 @@ internal class InboxDrafts(
     private val route: MutableStateFlow<RequestRoute>,
     private val persistent: PersistentRequests?,
     private val canOpen: () -> Boolean,
-    private val sendRequest: (Freshness, suspend () -> ByteArray) -> Unit,
+    private val sendRequest: (Freshness, RequestKind, suspend () -> ByteArray) -> Unit,
 ) {
     fun propose() {
         val current = book.value ?: return
@@ -59,7 +61,9 @@ internal class InboxDrafts(
                 book.value === displayed &&
                 displayed.selected != null
         )
-            sendRequest(Freshness.Deferred) { checkNotNull(persistent).requestDeferred(null) }
+            sendRequest(Freshness.Deferred, RequestKind.ContactCheck) {
+                checkNotNull(persistent).requestDeferred(null)
+            }
     }
 
     fun sendPayment(
@@ -68,7 +72,10 @@ internal class InboxDrafts(
         deferred: Boolean = false,
     ) {
         if (screen === route.value && screen.contact === book.value?.selected)
-            sendRequest(if (deferred) Freshness.Deferred else Freshness.Interactive) {
+            sendRequest(
+                if (deferred) Freshness.Deferred else Freshness.Interactive,
+                RequestKind.ClaimConfirmation,
+            ) {
                 val api = checkNotNull(persistent)
                 if (deferred) api.requestDeferred(draft) else api.requestPayment(draft)
             }
@@ -76,6 +83,19 @@ internal class InboxDrafts(
 
     fun sendConsent(screen: RequestRoute.Proposal, terms: Consent) {
         if (screen === route.value && screen.contact === book.value?.selected)
-            sendRequest(Freshness.Interactive) { checkNotNull(persistent).requestConsent(terms) }
+            sendRequest(Freshness.Interactive, terms.kind) {
+                checkNotNull(persistent).requestConsent(terms)
+            }
     }
 }
+
+private val Consent.kind: RequestKind
+    get() =
+        when (this) {
+            is Consent.Family -> RequestKind.ActionApproval
+            is Consent.Device ->
+                when (change) {
+                    DeviceChange.Admission -> RequestKind.DeviceAdmission
+                    DeviceChange.Revocation -> RequestKind.DeviceRevocation
+                }
+        }

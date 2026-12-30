@@ -111,6 +111,9 @@
     <string name="inbox_answer">Yanıtınızın alıcısı: %1$s</string>
     <string name="inbox_resend_request">Bu isteği gönder</string>
     <string name="inbox_resend_answer">Bu yanıtı gönder</string>
+    <string name="inbox_waiting_for_you">Yanıtınız bekleniyor</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">Yanıt bekleniyor</string>
+    <string name="inbox_ready">Göndermeye hazır</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">İsteği incele</string>
     <string name="inbox_end_session">Oturumu bitir</string>
     <string name="inbox_end_session_title">Oturum bitirilsin mi?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Doğrulanmış karar yok</string>
     <string name="inbox_payment_from">Gelen ödeme isteği: %1$s</string>
     <string name="inbox_request_to">Giden istek: %1$s</string>
+    <string name="inbox_payment_to">Giden ödeme isteği: %1$s</string>
+    <string name="consent_family_to">Giden aile işlemi: %1$s</string>
+    <string name="consent_admit_to">Giden cihaz kabulü önerisi: %1$s</string>
+    <string name="consent_revoke_to">Giden cihaz güven iptali önerisi: %1$s</string>
     <string name="book_rotation_pending">Anahtar değişikliği tamamlanmadı. Kişiler’de Cihazları ve kurtarmayı yönet → Alım anahtarını değiştir yolunu açın.</string>
     <string name="book_not_sendable">Bu mesajın süresi doldu veya mesaj değişti. Yeniden göndermeden önce kişiyi kontrol edin.</string>
     <string name="prompt_device_proof">Onay anahtarlarının sizde olduğunu kanıtlayın</string>

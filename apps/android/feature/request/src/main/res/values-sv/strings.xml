@@ -111,6 +111,9 @@
     <string name="inbox_answer">Ditt svar till %1$s</string>
     <string name="inbox_resend_request">Skicka den här förfrågan</string>
     <string name="inbox_resend_answer">Skicka det här svaret</string>
+    <string name="inbox_waiting_for_you">Väntar på ditt svar</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">Väntar på svar</string>
+    <string name="inbox_ready">Klart att skicka</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Granska förfrågan</string>
     <string name="inbox_end_session">Avsluta sessionen</string>
     <string name="inbox_end_session_title">Avsluta sessionen?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Inget verifierat beslut</string>
     <string name="inbox_payment_from">Betalningsförfrågan från %1$s</string>
     <string name="inbox_request_to">Förfrågan till %1$s</string>
+    <string name="inbox_payment_to">Betalningsförfrågan till %1$s</string>
+    <string name="consent_family_to">Familjeärende till %1$s</string>
+    <string name="consent_admit_to">Förslag till %1$s om att lägga till en enhet</string>
+    <string name="consent_revoke_to">Förslag till %1$s om att återkalla en enhet</string>
     <string name="book_rotation_pending">Nyckelbytet är inte slutfört. Öppna Hantera enheter och återställning → Byt mottagningsnyckel i Kontakter.</string>
     <string name="book_not_sendable">Meddelandet har gått ut eller ändrats. Kontrollera kontakten innan du skickar igen.</string>
     <string name="prompt_device_proof">Bevisa att du har kontroll över godkännandenycklarna</string>

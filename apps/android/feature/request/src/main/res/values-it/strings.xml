@@ -113,6 +113,9 @@
     <string name="inbox_review_request">Esamina la richiesta</string>
     <string name="inbox_resend_request">Invia questa richiesta</string>
     <string name="inbox_resend_answer">Invia questa risposta</string>
+    <string name="inbox_waiting_for_you">In attesa della tua risposta</string>
+    <string name="inbox_waiting_for_them">In attesa di una risposta</string>
+    <string name="inbox_ready">Pronto per l’invio</string>
     <string name="inbox_end_session">Termina sessione</string>
     <string name="inbox_end_session_title">Terminare la sessione?</string>
     <string name="inbox_end_session_text">Pact dimentica il dispositivo abbinato e le richieste aperte. Per continuare, rifai l’abbinamento.</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">Nessuna decisione verificata</string>
     <string name="inbox_payment_from">Richiesta di pagamento da %1$s</string>
     <string name="inbox_request_to">Richiesta per %1$s</string>
+    <string name="inbox_payment_to">Richiesta di pagamento per %1$s</string>
+    <string name="consent_family_to">Azione familiare per %1$s</string>
+    <string name="consent_admit_to">Proposta di ammissione di un dispositivo per %1$s</string>
+    <string name="consent_revoke_to">Proposta di revoca di un dispositivo per %1$s</string>
     <string name="book_rotation_pending">Cambio di chiave non completato. In Contatti, apri Gestisci dispositivi e recupero → Cambia chiave di ricezione.</string>
     <string name="book_not_sendable">Questo messaggio è scaduto o è cambiato. Controlla il contatto prima di inviare di nuovo.</string>
     <string name="prompt_device_proof">Dimostra il controllo delle chiavi di approvazione</string>

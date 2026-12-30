@@ -111,6 +111,9 @@
     <string name="inbox_review_request">요청 검토하기</string>
     <string name="inbox_resend_request">이 요청 보내기</string>
     <string name="inbox_resend_answer">이 응답 보내기</string>
+    <string name="inbox_waiting_for_you">내 응답 대기 중</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">응답 대기 중</string>
+    <string name="inbox_ready">보낼 준비 완료</string>
     <string name="inbox_end_session">세션 종료</string>
     <string name="inbox_end_session_title">세션을 종료할까요?</string>
     <string name="inbox_end_session_text">Pact가 페어링한 기기와 열린 요청을 더 이상 기억하지 않아요. 계속하려면 다시 페어링하세요.</string>
@@ -212,7 +215,7 @@
     <string name="history_to">받는 사람: %1$s · %2$s\n%3$s</string>
     <string name="history_status">%1$s · %2$s</string>
     <string name="history_check">연락 확인</string>
-    <string name="history_pending">응답 대기 중</string>
+    <string name="history_pending" tools:ignore="DuplicateStrings">응답 대기 중</string>
     <string name="history_reviewing">내 결정 대기 중</string>
     <string name="history_approved">승인됨</string>
     <string name="history_declined">거절됨</string>
@@ -223,6 +226,10 @@
     <string name="history_invalid">확인된 결정 없음</string>
     <string name="inbox_payment_from">송금 요청 · 보낸 사람: %1$s</string>
     <string name="inbox_request_to">요청 · 받는 사람: %1$s</string>
+    <string name="inbox_payment_to">송금 요청 · 받는 사람: %1$s</string>
+    <string name="consent_family_to">가족 관련 행동 · 받는 사람: %1$s</string>
+    <string name="consent_admit_to">기기 추가 제안 · 받는 사람: %1$s</string>
+    <string name="consent_revoke_to">기기 신뢰 철회 제안 · 받는 사람: %1$s</string>
     <string name="book_rotation_pending">키 변경이 끝나지 않았어요. 연락처에서 ‘기기 관리 및 복구’ → ‘수신 키 변경’을 여세요.</string>
     <string name="book_not_sendable">이 메시지는 기한이 지났거나 변경됐어요. 다시 보내기 전에 연락처를 확인하세요.</string>
     <string name="prompt_device_proof">승인 키를 가지고 있음을 증명</string>

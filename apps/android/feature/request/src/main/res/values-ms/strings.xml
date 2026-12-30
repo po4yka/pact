@@ -110,6 +110,9 @@
     <string name="inbox_answer">Jawapan anda kepada %1$s</string>
     <string name="inbox_resend_request">Hantar permintaan ini</string>
     <string name="inbox_resend_answer">Hantar jawapan ini</string>
+    <string name="inbox_waiting_for_you">Menunggu jawapan anda</string>
+    <string name="inbox_waiting_for_them">Menunggu jawapan</string>
+    <string name="inbox_ready">Sedia untuk dihantar</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Semak permintaan</string>
     <string name="inbox_end_session">Tamatkan sesi</string>
     <string name="inbox_end_session_title">Tamatkan sesi?</string>
@@ -223,6 +226,10 @@
     <string name="history_invalid">Tiada keputusan yang ditentusahkan</string>
     <string name="inbox_payment_from">Permintaan bayaran daripada %1$s</string>
     <string name="inbox_request_to">Permintaan untuk %1$s</string>
+    <string name="inbox_payment_to">Permintaan bayaran untuk %1$s</string>
+    <string name="consent_family_to">Tindakan keluarga untuk %1$s</string>
+    <string name="consent_admit_to">Cadangan kemasukan peranti untuk %1$s</string>
+    <string name="consent_revoke_to">Cadangan penarikan balik kepercayaan terhadap peranti untuk %1$s</string>
     <string name="book_rotation_pending">Pertukaran kunci belum selesai. Dalam Kenalan, buka Urus peranti dan pemulihan → Tukar kunci penerimaan.</string>
     <string name="book_not_sendable">Mesej ini telah tamat tempoh atau berubah. Periksa kenalan sebelum anda menghantar semula.</string>
     <string name="prompt_device_proof">Buktikan kawalan kunci kelulusan</string>

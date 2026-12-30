@@ -117,7 +117,8 @@ private fun LazyListScope.contactItems(
 ) {
     if (actions.tools != null) item { Tools(actions, book, TransferPlace.Requests) }
     if (state.hasContact) {
-        item { key(book) { SelectedContactActions(model, book, state) } }
+        if (!state.outgoing && state.incoming == null)
+            item { key(book) { SelectedContactActions(model, book) } }
         if (actions.canPair) pairItem(model)
     }
     savedDevices(model, book)
@@ -136,23 +137,9 @@ private fun LazyListScope.pairItem(model: InboxModel) {
 }
 
 @Composable
-private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: InboxState) {
+private fun SelectedContactActions(model: InboxModel, book: ContactBook) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        if (state.outgoing)
-            ConfirmAction(
-                R.string.book_cancel,
-                stringResource(R.string.book_cancel_body),
-            ) {
-                model.withSelection(book, action = model::cancel)
-            }
-        else if (state.incoming != null)
-            ConfirmAction(
-                R.string.book_abandon,
-                stringResource(R.string.book_abandon_body),
-            ) {
-                model.withSelection(book, action = model::cancel)
-            }
-        else if (book.selected?.remote == null && book.selected?.access == ContactAccess.Ordinary) {
+        if (book.selected?.remote == null && book.selected?.access == ContactAccess.Ordinary) {
             book.selected.let { contact ->
                 ConfirmAction(
                     R.string.deferred_check,
@@ -174,6 +161,28 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
             ) {
                 Text(stringResource(R.string.consent_title))
             }
+        }
+    }
+}
+
+/** Removes the open request from this device. The card of the request shows it. */
+@Composable
+internal fun CancelRequest(
+    model: InboxModel,
+    book: ContactBook,
+    state: InboxState,
+    headline: String,
+) {
+    key(book) {
+        ConfirmAction(
+            if (state.outgoing) R.string.book_cancel else R.string.book_abandon,
+            stringResource(
+                if (state.outgoing) R.string.book_cancel_body else R.string.book_abandon_body,
+            ),
+            target = headline,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            model.withSelection(book, action = model::cancel)
         }
     }
 }

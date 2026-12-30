@@ -114,6 +114,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Przejrzyj prośbę</string>
     <string name="inbox_resend_request">Wyślij tę prośbę</string>
     <string name="inbox_resend_answer">Wyślij tę odpowiedź</string>
+    <string name="inbox_waiting_for_you">Oczekiwanie na Twoją odpowiedź</string>
+    <string name="inbox_waiting_for_them">Oczekiwanie na odpowiedź</string>
+    <string name="inbox_ready">Gotowe do wysłania</string>
     <string name="inbox_end_session">Zakończ sesję</string>
     <string name="inbox_end_session_title">Zakończyć sesję?</string>
     <string name="inbox_end_session_text">Pact zapomina sparowane urządzenie i otwarte prośby. Aby kontynuować, sparujcie się ponownie.</string>
@@ -226,6 +229,10 @@
     <string name="history_invalid">Brak zweryfikowanej decyzji</string>
     <string name="inbox_payment_from">Prośba o płatność od: %1$s</string>
     <string name="inbox_request_to">Prośba do: %1$s</string>
+    <string name="inbox_payment_to">Prośba o płatność do: %1$s</string>
+    <string name="consent_family_to">Działanie rodzinne dla: %1$s</string>
+    <string name="consent_admit_to">Propozycja dopuszczenia urządzenia dla: %1$s</string>
+    <string name="consent_revoke_to">Propozycja cofnięcia zaufania do urządzenia dla: %1$s</string>
     <string name="book_rotation_pending">Zmiana klucza niedokończona. W Kontaktach otwórz „Zarządzaj urządzeniami i odzyskiwaniem” → „Zmień klucz odbierania”.</string>
     <string name="book_not_sendable">Ta wiadomość wygasła lub się zmieniła. Przed ponownym wysłaniem sprawdź kontakt.</string>
     <string name="prompt_device_proof">Udowodnij kontrolę nad kluczami zatwierdzania</string>
