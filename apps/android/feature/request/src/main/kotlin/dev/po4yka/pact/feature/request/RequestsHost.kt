@@ -225,12 +225,13 @@ private fun InboxRoute(
         list = list,
         cancel = { headline -> book?.let { CancelRequest(model, it, state, headline) } },
         sections = book?.let { requestSections(model, it, state, actions) } ?: InboxSections(),
-    ) {
-        book?.let {
-            if (directory) directoryItems(model, it, actions, filter)
-            else requestNotifications(it, actions)
-        }
-    }
+        saved = {
+            book?.let {
+                if (directory) directoryItems(model, it, actions, filter)
+                else requestNotifications(it, actions)
+            }
+        },
+    )
 }
 
 /** A callback can outlive the row that displayed its contact. */

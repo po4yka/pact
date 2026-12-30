@@ -62,9 +62,9 @@ internal fun InboxScreen(
     durable: Boolean = false,
     hasDevices: Boolean = false,
     list: LazyListState = rememberLazyListState(),
-    cancel: @Composable (headline: String) -> Unit = {},
     sections: InboxSections = InboxSections(),
     saved: LazyListScope.() -> Unit = {},
+    cancel: @Composable (headline: String) -> Unit = {},
 ) {
     ShowMessage(state, list)
     Scaffold(

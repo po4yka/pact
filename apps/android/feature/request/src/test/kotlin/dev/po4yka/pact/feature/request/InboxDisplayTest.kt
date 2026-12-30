@@ -36,9 +36,16 @@ class InboxDisplayTest {
         val actions = InboxActions({}, {}, {}, {}, {})
         compose.setContent {
             Themed {
-                InboxScreen(state.value, "Phone", actions, durable = true, list = list) {
-                    items(40) { Text("Row $it", Modifier.height(80.dp)) }
-                }
+                InboxScreen(
+                    state.value,
+                    "Phone",
+                    actions,
+                    durable = true,
+                    list = list,
+                    saved = {
+                        items(40) { Text("Row $it", Modifier.height(80.dp)) }
+                    },
+                )
             }
         }
         compose.runOnIdle { runBlocking { list.scrollToItem(30) } }

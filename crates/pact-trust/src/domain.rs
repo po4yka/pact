@@ -15,8 +15,11 @@ pub struct Domain {
     pub(crate) trust_state: &'static str,
     pub(crate) trust_policy: &'static str,
     pub(crate) relationship_policy: &'static str,
+    pub(crate) trust_event: &'static str,
+    pub(crate) self_revocation: &'static str,
     offer: &'static str,
     transcript: &'static str,
+    admission: &'static str,
     signed_object: &'static str,
 }
 
@@ -29,14 +32,18 @@ impl Domain {
         trust_state: "Pact/TrustState/1",
         trust_policy: "Pact/TrustPolicy/1",
         relationship_policy: "Pact/RelationshipPolicy/1",
+        trust_event: "Pact/TrustEvent/1",
+        self_revocation: "Pact/SelfRevocation/1",
         offer: "Pact/PairingOffer/1",
         transcript: "Pact/Pairing/1",
+        admission: "Pact/Admission/1",
         signed_object: "Pact/SignedObject/1",
     };
 
-    /// The labels of the trial. The bundle and the state have version 2,
-    /// because version 1 has the content of the trial card and of the trial
-    /// device link. The device ID of a trial card comes from the CSPRNG.
+    /// The labels of the trial. The bundle, the state and the event have
+    /// version 2, because version 1 has the content of the trial card, of the
+    /// trial device link and of the trial self-revocation. The device ID of a
+    /// trial card comes from the CSPRNG.
     #[cfg(feature = "trial")]
     pub const TRIAL: Self = Self {
         device_id: None,
@@ -45,8 +52,11 @@ impl Domain {
         trust_state: "Pact/Trial/TrustState/2",
         trust_policy: "Pact/Trial/TrustPolicy/1",
         relationship_policy: "Pact/Trial/RelationshipPolicy/1",
+        trust_event: "Pact/Trial/TrustEvent/2",
+        self_revocation: "Pact/Trial/SelfRevocation/1",
         offer: "Pact/Trial/PairingOffer/1",
         transcript: "Pact/Trial/Pairing/1",
+        admission: "Pact/Trial/Admission/1",
         signed_object: "Pact/Trial/SignedObject/1",
     };
 
@@ -60,6 +70,12 @@ impl Domain {
     #[must_use]
     pub const fn transcript(self) -> &'static str {
         self.transcript
+    }
+
+    /// The label of an admission transcript.
+    #[must_use]
+    pub const fn admission(self) -> &'static str {
+        self.admission
     }
 
     /// The label of a signed object.

@@ -2,7 +2,7 @@
 
 # Trust state, events and policies: candidate registry
 
-This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives one encoding to the governing events of [ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events). No release crate implements it. `crates/pact-trust` has the older form of the self-revocation.
+This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives one encoding to the governing events of [ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events). `crates/pact-trust` has the codecs and the checks of the state, the event, the self-revocation and the two policies. No release code computes the [responder set](#responder-set) hash, and no release application uses the events. The crate also keeps the older form of the self-revocation, which the trial uses.
 
 Use the [encoding rules of the signed object](signed-object.md#encoding-rules).
 
@@ -107,7 +107,7 @@ The code of the trial and Stage B uses the labels `Pact/Trial/TrustEvent/1` and 
 | This registry | `[core of 8, evidence]` | `[version, policy_hash, relationship, devices]`, four values for each device, in order of the device ID |
 | [Stage B quorum](../../tools/compatibility/approval-exchange/QUORUM.md) and the [trial device link](../../crates/pact-trial/src/devices/event.rs) | The same form | The same form, but the devices are in role order |
 | [Trial device changes](../../crates/pact-trial/src/trust/event.rs) | One array of 9 elements | The third element is the event ID, and each device has three values |
-| [Self-revocation](../../crates/pact-trust/src/lib.rs) | `[1, bundle_hash]`, not the separate label | Not used. The head has version 1 and the bundle hash as its state hash |
+| [Older self-revocation](../../crates/pact-trust/src/lib.rs) | `[1, bundle_hash]`, not the separate label | Not used. The head has version 1 and the bundle hash as its state hash |
 
 The meaning also differs: in Stage B, the approval value 1 permits only test contact checks. Here it permits all intent types.
 
