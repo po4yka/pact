@@ -13,6 +13,18 @@ case "${1:-all}" in
     *) echo "usage: test.sh [app|packages|variants|address|thread]" >&2; exit 2 ;;
 esac
 if (( $# > 1 )); then exit 2; fi
+first_part=(AboutFlowUITests SavedPairingUITests TrialInboxUITests)
+part="${PACT_IOS_TEST_PART:-}"
+ui_part=()
+case "$part" in
+    "") ;;
+    1) for class in $(sed -nE 's/^.*class ([A-Za-z0-9_]+): XCTestCase.*/\1/p' "$ios"/PactUITests/*.swift); do
+           [[ " ${first_part[*]} " == *" $class "* ]] || ui_part+=("-skip-testing:PactUITests/$class")
+       done ;;
+    2) for class in "${first_part[@]}"; do ui_part+=("-skip-testing:PactUITests/$class"); done ;;
+    *) echo "PACT_IOS_TEST_PART must be 1, 2 or empty" >&2; exit 2 ;;
+esac
+if [[ "$part" == 2 && "${1:-all}" == packages ]]; then echo "Part 1 runs the package tests" >&2; exit 2; fi
 derived_data="$ios/build/DerivedData-$mode"
 results="$ios/build/TestResults/$mode"
 mkdir -p "$results"
@@ -48,9 +60,11 @@ timed() {
 build_tests() {
     local scheme="$1"
     local products="$derived_data/$scheme/Build/Products"
+    local inventory="$ios/build/TestResults/inventory/$mode-$scheme"
     shift
     rm -rf "$results/$scheme.xcresult" || return 1
-    rm -f "$ios/build/TestResults/inventory/$mode-$scheme.json" "$products"/"$scheme"CI_*.xctestrun || return 1
+    rm -f "$inventory.json" "$inventory-${part:-1}.json" "$inventory-${part:-2}.json" \
+        "$products"/"$scheme"CI_*.xctestrun || return 1
     python3 "$ios/test-workspace.py" "$scheme" "$configuration" "$derived_data/Plans" "$mode" || return 1
     timed "$scheme build-for-testing" xcodebuild build-for-testing -quiet "$@" -workspace "$derived_data/Plans/${scheme}CI.xcworkspace" \
         -scheme "${scheme}CI" -testPlan "$scheme" -destination "$destination" \
@@ -95,13 +109,14 @@ run_tests() {
         if [[ -n "${GITHUB_ACTIONS:-}" ]]; then
             warm_up "${runs[0]}"
         fi
-        if [[ "$mode" != variants ]]; then
+        if [[ "$mode" != variants && "$part" != 2 ]]; then
             test_part "PactTests test-without-building" "${runs[0]}" "$results/PactTests.xcresult" \
                 -skip-testing:PactUITests || rc=1
             parts+=("$results/PactTests.xcresult")
         fi
         test_part "PactUITests test-without-building" "${runs[0]}" "$results/PactUITests.xcresult" \
-            -skip-testing:PactTests -skip-testing:PactUITests/WarmUpUITests ${retry[@]+"${retry[@]}"} || rc=1
+            -skip-testing:PactTests -skip-testing:PactUITests/WarmUpUITests \
+            ${ui_part[@]+"${ui_part[@]}"} ${retry[@]+"${retry[@]}"} || rc=1
         parts+=("$results/PactUITests.xcresult")
         if (( ${#parts[@]} == 1 )); then
             mv "${parts[0]}" "$bundle" || return 1
@@ -122,7 +137,7 @@ built=()
 if [[ "${1:-all}" != packages ]]; then
     build_tests Pact && built+=(Pact) || status=1
 fi
-if [[ "${1:-all}" != app && "$mode" != variants ]]; then
+if [[ "${1:-all}" != app && "$mode" != variants && "$part" != 2 ]]; then
     build_tests PactPackages -onlyUsePackageVersionsFromResolvedFile \
         -clonedSourcePackagesDirPath "$ios/build/SourcePackages" && built+=(PactPackages) || status=1
 fi
