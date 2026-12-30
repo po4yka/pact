@@ -47,7 +47,7 @@ fn open<'a>(
     Ok(r)
 }
 
-fn flag(r: &mut Reader<'_>) -> Result<bool, ErrorCategory> {
+pub(crate) fn flag(r: &mut Reader<'_>) -> Result<bool, ErrorCategory> {
     match r.uint()? {
         0 => Ok(false),
         1 => Ok(true),
@@ -113,7 +113,9 @@ pub enum ApprovalPermission {
 }
 
 impl ApprovalPermission {
-    const fn value(self) -> u64 {
+    /// The number of the permission in the registry.
+    #[must_use]
+    pub const fn value(self) -> u64 {
         match self {
             Self::None => 0,
             Self::All => 1,
@@ -121,7 +123,12 @@ impl ApprovalPermission {
         }
     }
 
-    const fn from_value(value: u64) -> Result<Self, ErrorCategory> {
+    /// Reads the number of a permission.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::MalformedInput`] for another number.
+    pub const fn from_value(value: u64) -> Result<Self, ErrorCategory> {
         match value {
             0 => Ok(Self::None),
             1 => Ok(Self::All),
