@@ -3,7 +3,6 @@
 package dev.po4yka.pact.feature.request
 
 import android.app.Activity
-import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
@@ -23,7 +22,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -66,7 +64,13 @@ fun transferSlots(
             key(book) {
                 val invitation = input?.takeIf { it.invitation }
                 when (place) {
-                    TransferPlace.Requests -> RequestTools(model, book, input, consumed, platform)
+                    TransferPlace.Input ->
+                        Column(Modifier.padding(horizontal = 16.dp)) {
+                            RemoteActions(model, book, invitation, consumed, false)
+                            SharedPacket(model, book, input?.takeUnless { it.invitation }, consumed)
+                        }
+                    TransferPlace.Receive -> ReceiveTools(model, book, radio)
+                    TransferPlace.Notifications -> NotificationPreference(model, platform.activity)
                     TransferPlace.Arrival ->
                         Column(Modifier.padding(horizontal = 16.dp)) {
                             RemoteActions(model, book, invitation, consumed, false)
@@ -103,22 +107,6 @@ fun transferSlots(
         },
         revoke = { text, modifier -> RevocationCodeScreen(model, radio, text, modifier) },
     )
-}
-
-@Composable
-private fun RequestTools(
-    model: InboxModel,
-    book: ContactBook,
-    input: IncomingTransfer?,
-    consumed: () -> Unit,
-    platform: TransferPlatform,
-) {
-    Column(Modifier.padding(horizontal = 16.dp)) {
-        RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, false)
-        RecoveryActions(model, book)
-        ReceiveFiles(model, book, input?.takeUnless { it.invitation }, consumed, platform.radio)
-        NotificationPreference(model, platform.activity)
-    }
 }
 
 @Composable
@@ -217,57 +205,6 @@ internal fun savePicker(
 }
 
 @Composable
-private fun ReceiveFiles(
-    model: InboxModel,
-    book: ContactBook,
-    input: IncomingTransfer?,
-    consumed: () -> Unit,
-    radio: RadioUi,
-) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val latest by rememberUpdatedState(input)
-    var received by remember { mutableStateOf<TransferPacket?>(null) }
-    var notice by remember { mutableStateOf<Int?>(null) }
-    val failed = { notice = R.string.transfer_error }
-    fun open(packet: TransferPacket, taken: () -> Unit = {}) {
-        if (packet.revocation) {
-            taken()
-            received = packet
-        } else {
-            var started = false
-            model.withSelection(book) { started = model.openArrival(packet.packet, taken) }
-            if (!started) failed()
-        }
-    }
-    fun receive(value: IncomingTransfer) {
-        scope.launch {
-            attemptTransfer(failed) {
-                val file = context.packetFile(value)
-                if (value === input && value !== latest) return@attemptTransfer
-                open(decodeFile(file)) { if (value === input) consumed() }
-            }
-        }
-    }
-    if (input != null) {
-        Text(stringResource(R.string.transfer_waiting))
-        TransferButton(R.string.transfer_shared) { receive(input) }
-        TransferButton(R.string.confirm_cancel, consumed)
-    }
-    TransferButton(R.string.transfer_open, documentPicker() { receive(IncomingTransfer(it, null)) })
-    TransferNotice(notice) { notice = null }
-    if (book.selected == null) {
-        TransferButton(R.string.inbox_action_paste) {
-            model.withSelection(book) { model.paste(readClipboardText(context)) }
-        }
-    } else {
-        ReceiveQr(model, radio) { open(TransferPacket(it, false)) }
-    }
-    RadioActions(radio, null) { open(decodeFile(it)) }
-    received?.let { packet -> ConfirmRevocation(model, book, packet) { received = null } }
-}
-
-@Composable
 private fun RevocationFile(model: InboxModel, book: ContactBook) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -293,31 +230,6 @@ internal fun InboxModel.checkFile(book: ContactBook, file: TransferPacket) =
     withSelection(book, RequestRoute.Check) {
         previewRevocation(file.packet.takeIf { file.revocation })
     }
-
-private suspend fun Context.packetFile(value: IncomingTransfer): ByteArray {
-    if (value.uri != null) return readDocument(value.uri, Document.Packet)
-    val text = checkNotNull(value.text)
-    val revoke = RevocationText.decode(text)
-    return encodeFile(revoke ?: checkNotNull(CapsuleText.decode(text)), revoke != null)
-}
-
-@Composable
-private fun ConfirmRevocation(
-    model: InboxModel,
-    book: ContactBook,
-    packet: TransferPacket,
-    clear: () -> Unit,
-) {
-    TransferConfirm(
-        R.string.confirm_check_revocation,
-        stringResource(R.string.transfer_block),
-        {
-            clear()
-            model.withSelection(book) { model.previewRevocation(packet.packet) }
-        },
-        clear,
-    )
-}
 
 @Composable
 private fun SendFiles(

@@ -16,14 +16,18 @@ import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlin.time.Duration.Companion.minutes
 
@@ -73,26 +77,39 @@ internal fun NotificationPreference(model: InboxModel, activity: Class<out Activ
         rememberLauncherForActivityResult(RequestPermission()) {
             state = context.permission()
         }
-    if (state == Permission.NotRequested) {
-        Text(stringResource(R.string.notice_explain))
-        TransferButton(R.string.notice_enable) {
-            context.createRequestChannel()
-            launcher.launch(POST_NOTIFICATIONS)
-        }
-    } else {
-        if (state == Permission.Blocked) Text(stringResource(R.string.notice_blocked))
-        if (state == Permission.Enabled) CountPreference(model, activity)
-        TransferButton(R.string.notice_manage) {
-            val settings =
-                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            try {
-                context.startActivity(settings)
-            } catch (_: ActivityNotFoundException) {
-                state = context.permission()
-            }
+    fun manage() {
+        val settings =
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        try {
+            context.startActivity(settings)
+        } catch (_: ActivityNotFoundException) {
+            state = context.permission()
         }
     }
+    OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
+        if (state == Permission.NotRequested) {
+            NotificationRow(R.string.notice_enable, R.string.notice_explain) {
+                context.createRequestChannel()
+                launcher.launch(POST_NOTIFICATIONS)
+            }
+        } else {
+            if (state == Permission.Enabled) CountPreference(model, activity)
+            val blocked = R.string.notice_blocked.takeIf { state == Permission.Blocked }
+            NotificationRow(R.string.notice_manage, blocked, ::manage)
+        }
+    }
+}
+
+@Composable
+private fun NotificationRow(label: Int, note: Int?, action: () -> Unit) {
+    DirectoryRow(
+        label,
+        R.drawable.request_notification,
+        supporting = note?.let { stringResource(it) },
+        disclosure = false,
+        onClick = action,
+    )
 }
 
 fun notifyNewRequest(context: Context, activity: Class<out Activity>) {
@@ -124,8 +141,7 @@ fun notifyNewRequest(context: Context, activity: Class<out Activity>) {
 private fun CountPreference(model: InboxModel, activity: Class<out Activity>) {
     val context = LocalContext.current.applicationContext
     var enabled by remember(model) { mutableStateOf(model.pendingBadge != null) }
-    Text(stringResource(R.string.badge_help))
-    TransferButton(if (enabled) R.string.badge_off else R.string.badge_on) {
+    NotificationRow(if (enabled) R.string.badge_off else R.string.badge_on, R.string.badge_help) {
         enabled = !enabled
         if (enabled)
             model.badgeForSession { count, fresh -> context.updateBadge(activity, count, fresh) }

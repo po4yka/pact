@@ -53,7 +53,7 @@
     <string name="failure_expired">เลยกำหนดเวลาก่อนที่คำตอบจะพร้อม ขอคำขอใหม่จากผู้ขอ</string>
     <string name="failure_unknown_title">ไม่ทราบผล</string>
     <string name="failure_unknown_session">Pact ยืนยันไม่ได้ว่าบันทึกคำตอบแล้วหรือไม่ อย่าตัดสินใจอีกครั้ง</string>
-    <string name="failure_unknown">Pact ยืนยันไม่ได้ว่าบันทึกคำตอบแล้วหรือไม่ อย่าตัดสินใจอีกครั้ง ตรวจสอบประวัติคำขอใน “คำขอ” หากระบบขอให้ปลดล็อก ให้ปลดล็อก</string>
+    <string name="failure_unknown">Pact ยืนยันไม่ได้ว่าบันทึกคำตอบแล้วหรือไม่ อย่าตัดสินใจอีกครั้ง ตรวจสอบประวัติคำขอใน “ผู้ติดต่อ” หากระบบขอให้ปลดล็อก ให้ปลดล็อก</string>
     <string name="failure_internal_title">Pact ลงนามคำตอบไม่ได้</string>
     <string name="failure_internal">Pact มีข้อผิดพลาดภายใน ลองอีกครั้ง หากยังเกิดซ้ำ ให้รีสตาร์ต Pact</string>
     <string name="failure_no_answer">Pact ไม่ได้ส่งคำตอบ</string>
@@ -104,6 +104,8 @@
     <string name="deferred_limit">คำขอเปิดได้นานสูงสุด 24 ชั่วโมงแทน 5 นาที หลังรีสตาร์ต การตรวจสอบเวลาจะขึ้นอยู่กับนาฬิกาของอุปกรณ์</string>
     <string name="inbox_action_request">ส่งการตรวจสอบผู้ติดต่อ</string>
     <string name="inbox_action_paste">วางจากข้อความ</string>
+    <string name="inbox_other">คำขออื่นๆ</string>
+    <string name="inbox_receive">รับคำขอหรือคำตอบ</string>
     <string name="inbox_incoming">การตรวจสอบผู้ติดต่อจาก %1$s</string>
     <string name="inbox_outgoing">การตรวจสอบผู้ติดต่อสำหรับ %1$s</string>
     <string name="inbox_outgoing_waiting">ยังไม่มีคำตอบ เมื่อได้รับแล้ว ให้วางหรือเปิดไฟล์คำตอบใน “คำขอ”</string>
@@ -161,7 +163,6 @@
     <string name="payment_check">ตรวจดูรายละเอียด</string>
     <string name="payment_edit">แก้ไขรายละเอียด</string>
     <string name="book_title">ผู้ติดต่อ</string>
-    <string name="book_devices" tools:ignore="DuplicateStrings">อุปกรณ์ที่จับคู่</string>
     <string name="book_continue">อุปกรณ์ที่เลือก · %1$s</string>
     <string name="book_locked">ผู้ติดต่อและคำขอล็อกอยู่</string>
     <string name="book_locked_body">ปลดล็อกเพื่อจับคู่กับผู้ติดต่อรายแรกหรือเปิดรายการที่บันทึกไว้</string>
@@ -174,7 +175,6 @@
     <string name="book_abandon_body">ปิดการตรวจดูนี้บนโทรศัพท์เครื่องนี้หรือไม่ คุณจะตอบภายหลังไม่ได้ อีกฝ่ายจะไม่ได้รับการตัดสินใจ</string>
     <string name="book_cancel">ยกเลิกคำขอในเครื่อง</string>
     <string name="book_cancel_body">อุปกรณ์นี้จะปฏิเสธคำตอบ อุปกรณ์อีกเครื่องยังเห็นคำขออยู่</string>
-    <string name="book_selected">เลือกอยู่</string>
     <string name="book_revoke">บล็อกอุปกรณ์นี้</string>
     <string name="book_revoke_body">บล็อก %1$s (%2$s) และคำขอที่ค้างอยู่ของอุปกรณ์นี้บนโทรศัพท์เครื่องนี้หรือไม่ หากต้องการใช้อุปกรณ์นี้อีก คุณต้องนำออกจาก “อุปกรณ์ที่บล็อก” คุณยังต้องบล็อกโทรศัพท์เครื่องนี้บนอุปกรณ์อีกเครื่อง และนำออกจาก “อุปกรณ์ที่บล็อก” บนเครื่องนั้นด้วย แล้วจึงจับคู่อีกครั้ง หากอุปกรณ์อีกเครื่องนำโทรศัพท์เครื่องนี้ออกไม่ได้ คุณจะจับคู่อีกครั้งไม่ได้ โทรศัพท์เครื่องอื่นจะไม่ได้รับการเปลี่ยนแปลงนี้ คุณนำอุปกรณ์ที่เป็นส่วนหนึ่งของการเชื่อมโยงระหว่างโทรศัพท์สองเครื่องออกไม่ได้</string>
     <string name="book_history">ประวัติคำขอ</string>
@@ -278,7 +278,6 @@
     <string name="remote_status">ระยะไกล · การตรวจสอบผู้ติดต่อเท่านั้น · %1$s</string>
     <string name="remote_contact_check">ระยะไกล · การตรวจสอบผู้ติดต่อเท่านั้น</string>
     <string name="prompt_policy">ลงนามการเปลี่ยนสิทธิ์ของอุปกรณ์</string>
-    <string name="contact_person">ตรวจสอบต่อหน้าแล้ว</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">ผู้ติดต่อใหม่</string>
     <string name="contact_introduced">โทรศัพท์ที่เชื่อมโยงแนะนำให้รู้จัก</string>
     <string name="contact_paused">คำขอถูกหยุดชั่วคราว ใน “ผู้ติดต่อ” ให้เปิด “จัดการอุปกรณ์และการกู้คืน” → “ประวัติความเชื่อถือและสิทธิ์”</string>
@@ -298,7 +297,6 @@
     <string name="revoked_body">Pact ยกเลิกคำขอที่เปิดอยู่กับอุปกรณ์นั้นแล้ว โทรศัพท์เครื่องอื่นไม่ได้รับการเปลี่ยนแปลงนี้ คนอื่นที่บันทึกอุปกรณ์นี้ไว้ต้องตรวจสอบรหัสด้วยตนเอง และคุณต้องตรวจสอบบนโทรศัพท์เครื่องอื่นของคุณด้วย</string>
     <string name="book_lock">ล็อกผู้ติดต่อ</string>
     <string name="book_lock_title">ล็อกผู้ติดต่อและคำขอหรือไม่</string>
-    <string name="book_choose">เลือกอุปกรณ์</string>
     <string name="book_count">ประวัติคำขอ (%1$s)</string>
     <string name="payment_hint_amount">เช่น 1200.50 ไม่ต้องใส่ตัวคั่นหลักพัน</string>
     <string name="payment_hint_account">ตัวอักษรละตินและตัวเลขไม่เกิน 34 ตัว ใส่ช่องว่างได้</string>

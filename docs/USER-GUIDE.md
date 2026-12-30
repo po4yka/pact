@@ -91,7 +91,7 @@ If the result of a decision is unknown, do not sign again. For saved requests, s
 
 ## Send a question and check the answer
 
-1. Open **Requests**, unlock the saved contacts and select the other phone. Each contact can have one open request. Select the contact again after a lock to resume.
+1. Open **Contacts**, unlock the saved contacts and select **Open requests** on the card of the other phone. Each contact can have one open request. Select the contact again after a lock to resume.
 2. Select **Send a contact check**. It asks the other phone to confirm that it is still the phone that you paired with. It does not identify the person who holds the phone. Check the recipient, complete the system prompts and send the message. Signing and delivery are separate steps.
 3. On the other phone, open **Requests** and [import the message](#transfer-a-request-or-reply). Open the incoming request. Check the sender, how you met, the deadline and all terms. Decline an unexpected request.
 4. If you approve, check the terms again and confirm. For a payment request, scroll through all the terms. Check the payee and account even when the amount looks correct. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
@@ -111,7 +111,7 @@ Family and device proposals always have a five-minute window. A future date in a
 
 ### Transfer a request or reply
 
-- **QR.** Show the QR codes on the send screen. On the other phone, select the sender in **Requests**. Scan the request or, if you have a pending request, scan the reply. Keep the screens in view until all parts arrive. If you start a different message, close the scanner first. You must still review a request and sign your decision.
+- **QR.** Show the QR codes on the send screen. On the other phone, select **Open requests** on the card of the sender in **Contacts**. Scan the request or, if you have a pending request, scan the reply. Keep the screens in view until all parts arrive. If you start a different message, close the scanner first. You must still review a request and sign your decision.
 - **Text.** Check the device name and fingerprint. Select **Send as text** on iPhone or **Share text** on Android and choose a messenger. This step does not confirm delivery. The message starts with a short note in the language of your app. The note tells the reader how to open the message. On the receiving phone, copy the whole message. In Pact, open **Requests** and unlock the saved contacts. On iPhone, select **Receive a request or an answer** and use the paste button. On Android, select **Paste from a message**. On Android, you can also share the message to Pact and select **Open shared data**.
 - **File.** Share or save a `.pact` file. Open it in Pact on the receiving phone. A file of the same type can contain a public signed revocation. If Pact asks to apply a revocation when you expect a request, discard the file. After you confirm a revocation, Pact looks for a matching device card in the saved contacts. The signed event determines which device to block, regardless of the current selection.
 - **Bluetooth.** Select send on one phone and receive on the other. Show the Bluetooth code on Android and scan it on iPhone. With two phones on the same platform, either phone can show it. Keep the code private and both apps open. If the transfer stops, start again with a new code.
@@ -136,11 +136,11 @@ Check the intended action and the other device before opening a file. The filena
 
 ### Notifications and history
 
-The trial shortcut opens **Requests**. Unlock the directory and choose a contact before preparing a request. The shortcut cannot select a recipient or sign.
+The trial shortcut opens **Requests**. Unlock the saved contacts and choose a contact in **Contacts** before you prepare a request. The shortcut cannot select a recipient or sign.
 
 The count of incoming requests that need a decision is off by default. On iPhone, in the unlocked directory, open **Manage devices and recovery** → **Notifications** and select **Show requests awaiting review on the app icon**. On Android, allow notifications, then select **Enable the count for this session**. The launcher can show a number or a dot on a new alert. The count can be visible outside Pact until lock. Do not use it to establish delivery.
 
-In **Requests**, open the saved directory. On iPhone, select **Manage devices and recovery** → **Notifications**, then **Allow request notifications**. On Android, select **Enable request notifications**. A local alert can appear after Pact checks and saves a new request. Tap the alert to open Pact and unlock as usual. No alert can approve a request.
+On iPhone, open the saved directory in **Requests**. Select **Manage devices and recovery** → **Notifications**, then **Allow request notifications**. On Android, unlock the saved contacts in **Requests** and select **Enable request notifications** at the bottom. A local alert can appear after Pact checks and saves a new request. Tap the alert to open Pact and unlock as usual. No alert can approve a request.
 
 An [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) also supports alerts between two iPhones. Read the disclosure before you enable either direction. An alert can arrive before the request or fail to arrive. Send the actual message separately. Android has no remote push.
 

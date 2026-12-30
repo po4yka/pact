@@ -67,6 +67,7 @@ SPDX-License-Identifier = "Apache-2.0"
 path = [
   "apps/android/core/designsystem/src/main/res/drawable/symbol_*.xml",
   "apps/android/feature/request/src/debug/res/drawable/symbol_*.xml",
+  "apps/android/feature/request/src/main/res/drawable/symbol_*.xml",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "Google LLC"

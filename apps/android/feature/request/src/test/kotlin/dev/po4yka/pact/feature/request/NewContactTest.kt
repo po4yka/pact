@@ -153,12 +153,6 @@ private fun NewContactDirectory(book: ContactBook) {
         durable = true,
         list = list,
     ) {
-        savedActions(
-            model,
-            book,
-            InboxState(),
-            SavedActions(true, true, null),
-            DirectoryFilter(),
-        )
+        directoryItems(model, book, SavedActions(true, null), DirectoryFilter())
     }
 }

@@ -53,7 +53,7 @@
     <string name="failure_expired">回答の準備ができる前に期限が過ぎました。依頼者に新しいリクエストを送るよう頼んでください。</string>
     <string name="failure_unknown_title">結果不明</string>
     <string name="failure_unknown_session">回答が保存されたかどうかを、Pactは確認できません。もう一度判断しないでください。</string>
-    <string name="failure_unknown">回答が保存されたかどうかを、Pactは確認できません。もう一度判断しないでください。「リクエスト」でリクエスト履歴を確認してください。求められた場合はロックを解除してください。</string>
+    <string name="failure_unknown">回答が保存されたかどうかを、Pactは確認できません。もう一度判断しないでください。「連絡先」でリクエスト履歴を確認してください。求められた場合はロックを解除してください。</string>
     <string name="failure_internal_title">Pactは回答に署名できませんでした</string>
     <string name="failure_internal">Pactで内部エラーが発生しました。もう一度お試しください。繰り返す場合は、Pactを再起動してください。</string>
     <string name="failure_no_answer">Pactは回答を送信していません。</string>
@@ -104,6 +104,8 @@
     <string name="deferred_limit">リクエストは5分ではなく最長24時間有効です。再起動後は、時刻の確認が端末の時計に依存します。</string>
     <string name="inbox_action_request">連絡先確認を送信</string>
     <string name="inbox_action_paste">メッセージから貼り付け</string>
+    <string name="inbox_other">その他のリクエスト</string>
+    <string name="inbox_receive">リクエストまたは回答を受信</string>
     <string name="inbox_incoming">%1$s からの連絡先確認</string>
     <string name="inbox_outgoing">%1$s への連絡先確認</string>
     <string name="inbox_outgoing_waiting">まだ回答はありません。回答を受け取ったら、「リクエスト」で貼り付けるか、ファイルを開いてください。</string>
@@ -161,7 +163,6 @@
     <string name="payment_check">内容を確認</string>
     <string name="payment_edit">内容を編集</string>
     <string name="book_title">連絡先</string>
-    <string name="book_devices" tools:ignore="DuplicateStrings">ペアリングした端末</string>
     <string name="book_continue">選択中の端末・%1$s</string>
     <string name="book_locked">連絡先とリクエストはロックされています</string>
     <string name="book_locked_body">最初の連絡先とペアリングするか、保存した連絡先を開くには、ロックを解除してください。</string>
@@ -174,7 +175,6 @@
     <string name="book_abandon_body">この端末でこの確認画面を閉じますか。後で回答することはできません。相手には判断が届きません。</string>
     <string name="book_cancel">この端末でリクエストをキャンセル</string>
     <string name="book_cancel_body">この端末は回答を受け付けなくなります。相手の端末では、引き続きリクエストを表示できます。</string>
-    <string name="book_selected">選択中</string>
     <string name="book_revoke">相手の端末をブロック</string>
     <string name="book_revoke_body">この端末で %1$s（%2$s）とその保留中のリクエストをブロックしますか。相手の端末をもう一度使うには、「ブロックした端末」から削除する必要があります。さらに、相手の端末でこの端末をブロックし、そこの「ブロックした端末」から削除する必要があります。その後、もう一度ペアリングしてください。相手の端末でこの端末を削除できない場合、もう一度ペアリングすることはできません。他の端末にはこの変更は届きません。2台の端末の連携に含まれる端末は削除できません。</string>
     <string name="book_history">リクエスト履歴</string>
@@ -278,7 +278,6 @@
     <string name="remote_status">遠隔・連絡先確認のみ・%1$s</string>
     <string name="remote_contact_check">遠隔・連絡先確認のみ</string>
     <string name="prompt_policy">端末の権限の変更に署名</string>
-    <string name="contact_person">対面で検証済み</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">新しい連絡先</string>
     <string name="contact_introduced">連携した端末から紹介</string>
     <string name="contact_paused">リクエストは一時停止中です。「連絡先」で「端末と復旧を管理」→「信頼の履歴と権限」を開いてください。</string>
@@ -298,7 +297,6 @@
     <string name="revoked_body">Pactはその端末との未完了のリクエストをキャンセルしました。ほかの端末にはこの変更は届いていません。その端末を保存しているほかの人は、自分でコードを確認する必要があります。あなたのほかの端末でも確認してください。</string>
     <string name="book_lock">連絡先をロック</string>
     <string name="book_lock_title">連絡先とリクエストをロックしますか。</string>
-    <string name="book_choose">端末を選択</string>
     <string name="book_count">リクエスト履歴（%1$s）</string>
     <string name="payment_hint_amount">例：1200.50。桁区切りは入れないでください。</string>
     <string name="payment_hint_account">半角英字と数字で34文字まで。スペースを含めてもかまいません。</string>

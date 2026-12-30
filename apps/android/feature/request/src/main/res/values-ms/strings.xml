@@ -53,7 +53,7 @@
     <string name="failure_expired">Tarikh akhir berlalu sebelum jawapan sedia. Minta permintaan baharu daripada peminta.</string>
     <string name="failure_unknown_title">Hasil tidak diketahui</string>
     <string name="failure_unknown_session">Pact tidak dapat mengesahkan sama ada jawapan disimpan. Jangan buat keputusan sekali lagi.</string>
-    <string name="failure_unknown">Pact tidak dapat mengesahkan sama ada jawapan disimpan. Jangan buat keputusan sekali lagi. Semak sejarah permintaan dalam Permintaan. Buka kuncinya jika diminta.</string>
+    <string name="failure_unknown">Pact tidak dapat mengesahkan sama ada jawapan disimpan. Jangan buat keputusan sekali lagi. Semak sejarah permintaan dalam Kenalan. Buka kuncinya jika diminta.</string>
     <string name="failure_internal_title">Pact tidak dapat menandatangani jawapan</string>
     <string name="failure_internal">Pact mengalami ralat dalaman. Cuba lagi. Jika ia berulang, mulakan semula Pact.</string>
     <string name="failure_no_answer">Pact tidak menghantar jawapan.</string>
@@ -104,6 +104,8 @@
     <string name="deferred_limit">Permintaan kekal terbuka sehingga 24 jam dan bukan 5 minit. Selepas mulaan semula, semakan masa bergantung pada jam peranti.</string>
     <string name="inbox_action_request">Hantar semakan kenalan</string>
     <string name="inbox_action_paste">Tampal daripada mesej</string>
+    <string name="inbox_other">Permintaan lain</string>
+    <string name="inbox_receive">Terima permintaan atau jawapan</string>
     <string name="inbox_incoming">Semakan kenalan daripada %1$s</string>
     <string name="inbox_outgoing">Semakan kenalan untuk %1$s</string>
     <string name="inbox_outgoing_waiting">Belum ada jawapan. Apabila anda mendapatnya, tampal jawapan itu atau buka failnya dalam Permintaan.</string>
@@ -161,7 +163,6 @@
     <string name="payment_check">Semak butiran</string>
     <string name="payment_edit">Edit butiran</string>
     <string name="book_title">Kenalan</string>
-    <string name="book_devices" tools:ignore="DuplicateStrings">Peranti yang digandingkan</string>
     <string name="book_continue">Peranti dipilih · %1$s</string>
     <string name="book_locked">Kenalan dan permintaan dikunci</string>
     <string name="book_locked_body">Buka kuncinya untuk bergandingan dengan kenalan pertama anda atau membuka kenalan yang disimpan.</string>
@@ -174,7 +175,6 @@
     <string name="book_abandon_body">Tutup semakan ini pada telefon ini? Anda tidak boleh membalas kemudian. Orang yang satu lagi tidak akan menerima keputusan.</string>
     <string name="book_cancel">Batalkan permintaan secara setempat</string>
     <string name="book_cancel_body">Peranti ini akan menolak jawapan. Peranti yang satu lagi masih boleh melihat permintaan.</string>
-    <string name="book_selected">Dipilih</string>
     <string name="book_revoke">Sekat peranti ini</string>
     <string name="book_revoke_body">Sekat %1$s (%2$s) dan permintaannya yang belum selesai pada telefon ini? Untuk menggunakan peranti itu lagi, anda mesti mengalih keluarnya daripada Peranti disekat. Anda juga mesti menyekat telefon ini pada peranti yang satu lagi dan mengalih keluarnya daripada Peranti disekat di situ. Kemudian bergandingan semula. Jika peranti yang satu lagi tidak dapat mengalih keluar telefon ini, anda tidak boleh bergandingan semula. Telefon lain tidak akan menerima perubahan ini. Anda tidak boleh mengalih keluar peranti yang merupakan sebahagian daripada pautan antara dua telefon.</string>
     <string name="book_history">Sejarah permintaan</string>
@@ -278,7 +278,6 @@
     <string name="remote_status">Dari jauh · Semakan kenalan sahaja · %1$s</string>
     <string name="remote_contact_check">Dari jauh · Semakan kenalan sahaja</string>
     <string name="prompt_policy">Tandatangani perubahan pada kebenaran peranti</string>
-    <string name="contact_person">Ditentusahkan secara bersemuka</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Kenalan baharu</string>
     <string name="contact_introduced">Diperkenalkan oleh telefon terpaut</string>
     <string name="contact_paused">Permintaan dijeda. Dalam Kenalan, buka Urus peranti dan pemulihan → Sejarah kepercayaan dan kebenaran.</string>
@@ -298,7 +297,6 @@
     <string name="revoked_body">Pact telah membatalkan permintaan terbuka dengannya. Telefon lain tidak menerima perubahan ini. Orang lain yang menyimpan peranti ini mesti menyemak kod sendiri. Semak juga pada telefon anda yang lain.</string>
     <string name="book_lock">Kunci kenalan</string>
     <string name="book_lock_title">Kunci kenalan dan permintaan?</string>
-    <string name="book_choose">Pilih peranti</string>
     <string name="book_count">Sejarah permintaan (%1$s)</string>
     <string name="payment_hint_amount">Contohnya, 1200.50. Jangan asingkan ribuan.</string>
     <string name="payment_hint_account">Sehingga 34 huruf Latin dan digit. Anda boleh memasukkan ruang.</string>

@@ -56,7 +56,7 @@
     <string name="failure_expired">Termin minął, zanim odpowiedź była gotowa. Poproś nadawcę o nową prośbę.</string>
     <string name="failure_unknown_title">Wynik nieznany</string>
     <string name="failure_unknown_session">Pact nie może potwierdzić, czy odpowiedź została zapisana. Nie podejmuj decyzji ponownie.</string>
-    <string name="failure_unknown">Pact nie może potwierdzić, czy odpowiedź została zapisana. Nie podejmuj decyzji ponownie. Sprawdź historię próśb w Prośbach. Odblokuj ją, jeśli będzie to wymagane.</string>
+    <string name="failure_unknown">Pact nie może potwierdzić, czy odpowiedź została zapisana. Nie podejmuj decyzji ponownie. Sprawdź historię próśb w Kontaktach. Odblokuj ją, jeśli będzie to wymagane.</string>
     <string name="failure_internal_title">Pact nie mógł podpisać odpowiedzi</string>
     <string name="failure_internal">Wystąpił błąd wewnętrzny Pact. Spróbuj ponownie. Jeśli się powtórzy, uruchom Pact ponownie.</string>
     <string name="failure_no_answer">Pact nie wysłał odpowiedzi.</string>
@@ -107,6 +107,8 @@
     <string name="deferred_limit">Prośba pozostaje otwarta maksymalnie przez 24 godziny zamiast 5 minut. Po ponownym uruchomieniu kontrola czasu zależy od zegara urządzenia.</string>
     <string name="inbox_action_request">Wyślij sprawdzenie kontaktu</string>
     <string name="inbox_action_paste">Wklej z wiadomości</string>
+    <string name="inbox_other">Inne prośby</string>
+    <string name="inbox_receive">Odbierz prośbę lub odpowiedź</string>
     <string name="inbox_incoming">Sprawdzenie kontaktu od: %1$s</string>
     <string name="inbox_outgoing">Sprawdzenie kontaktu do: %1$s</string>
     <string name="inbox_outgoing_waiting">Nie ma jeszcze odpowiedzi. Gdy ją dostaniesz, wklej ją lub otwórz jej plik w sekcji „Prośby”.</string>
@@ -164,7 +166,6 @@
     <string name="payment_check">Przejrzyj szczegóły</string>
     <string name="payment_edit">Edytuj szczegóły</string>
     <string name="book_title">Kontakty</string>
-    <string name="book_devices">Sparowane urządzenia</string>
     <string name="book_continue">Wybrane urządzenie · %1$s</string>
     <string name="book_locked">Dostęp do kontaktów i próśb jest zablokowany</string>
     <string name="book_locked_body">Odblokuj go, aby sparować się z pierwszym kontaktem lub otworzyć zapisane.</string>
@@ -177,7 +178,6 @@
     <string name="book_abandon_body">Zamknąć przeglądanie tej prośby na tym telefonie? Nie będzie można odpowiedzieć później. Druga osoba nie otrzyma decyzji.</string>
     <string name="book_cancel">Anuluj prośbę lokalnie</string>
     <string name="book_cancel_body">To urządzenie odrzuci odpowiedź. Drugie urządzenie nadal może widzieć prośbę.</string>
-    <string name="book_selected">Wybrano</string>
     <string name="book_revoke">Zablokuj to urządzenie</string>
     <string name="book_revoke_body">Zablokować urządzenie %1$s (%2$s) i jego oczekujące prośby na tym telefonie? Aby znów używać urządzenia, trzeba usunąć je z listy „Zablokowane urządzenia”. Trzeba też zablokować ten telefon na drugim urządzeniu i usunąć go tam z listy „Zablokowane urządzenia”. Potem sparujcie się ponownie. Jeśli drugie urządzenie nie może usunąć tego telefonu, ponowne sparowanie nie będzie możliwe. Inne telefony nie otrzymają tej zmiany. Nie można usunąć urządzenia, które jest częścią powiązania dwóch telefonów.</string>
     <string name="book_history">Historia próśb</string>
@@ -281,7 +281,6 @@
     <string name="remote_status">Zdalny · Tylko sprawdzenia kontaktu · %1$s</string>
     <string name="remote_contact_check">Zdalny · Tylko sprawdzenia kontaktu</string>
     <string name="prompt_policy">Podpisz zmianę uprawnień urządzenia</string>
-    <string name="contact_person">Zweryfikowany osobiście</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Nowy kontakt</string>
     <string name="contact_introduced">Przedstawiony przez powiązany telefon</string>
     <string name="contact_paused">Prośby są wstrzymane. W Kontaktach otwórz „Zarządzaj urządzeniami i odzyskiwaniem” → „Historia zaufania i uprawnienia”.</string>
@@ -301,7 +300,6 @@
     <string name="revoked_body">Pact anulował otwarte prośby z nim związane. Inne telefony nie otrzymały tej zmiany. Inne osoby, które zapisały to urządzenie, muszą same sprawdzić kod. Sprawdź go też na swoich pozostałych telefonach.</string>
     <string name="book_lock">Zablokuj dostęp do kontaktów</string>
     <string name="book_lock_title">Zablokować dostęp do kontaktów i próśb?</string>
-    <string name="book_choose">Wybierz urządzenie</string>
     <string name="book_count">Historia próśb (%1$s)</string>
     <string name="payment_hint_amount">Na przykład 1200.50. Nie grupuj tysięcy.</string>
     <string name="payment_hint_account">Maksymalnie 34 litery łacińskie i cyfry. Możesz wstawiać spacje.</string>

@@ -54,7 +54,7 @@
     <string name="failure_expired">Die Frist lief ab, bevor die Antwort fertig war. Bitten Sie die anfragende Person um eine neue Anfrage.</string>
     <string name="failure_unknown_title">Ergebnis unbekannt</string>
     <string name="failure_unknown_session">Pact kann nicht bestätigen, ob die Antwort gespeichert wurde. Entscheiden Sie nicht erneut.</string>
-    <string name="failure_unknown">Pact kann nicht bestätigen, ob die Antwort gespeichert wurde. Entscheiden Sie nicht erneut. Prüfen Sie den Anfrageverlauf unter Anfragen. Entsperren Sie ihn, falls Sie dazu aufgefordert werden.</string>
+    <string name="failure_unknown">Pact kann nicht bestätigen, ob die Antwort gespeichert wurde. Entscheiden Sie nicht erneut. Prüfen Sie den Anfrageverlauf unter Kontakte. Entsperren Sie ihn, falls Sie dazu aufgefordert werden.</string>
     <string name="failure_internal_title">Pact konnte die Antwort nicht signieren</string>
     <string name="failure_internal">In Pact ist ein interner Fehler aufgetreten. Versuchen Sie es erneut. Tritt er wieder auf, starten Sie Pact neu.</string>
     <string name="failure_no_answer">Pact hat keine Antwort gesendet.</string>
@@ -105,6 +105,8 @@
     <string name="deferred_limit">Die Anfrage bleibt bis zu 24 Stunden statt 5 Minuten offen. Nach einem Neustart hängt die Zeitprüfung von der Geräteuhr ab.</string>
     <string name="inbox_action_request">Kontaktprüfung senden</string>
     <string name="inbox_action_paste">Aus einer Nachricht einfügen</string>
+    <string name="inbox_other">Weitere Anfragen</string>
+    <string name="inbox_receive">Anfrage oder Antwort empfangen</string>
     <string name="inbox_incoming">Kontaktprüfung von %1$s</string>
     <string name="inbox_outgoing">Kontaktprüfung für %1$s</string>
     <string name="inbox_outgoing_waiting">Noch keine Antwort. Wenn Sie sie erhalten, fügen Sie sie unter „Anfragen“ ein oder öffnen Sie dort ihre Datei.</string>
@@ -162,7 +164,6 @@
     <string name="payment_check">Angaben prüfen</string>
     <string name="payment_edit">Angaben bearbeiten</string>
     <string name="book_title">Kontakte</string>
-    <string name="book_devices">Gekoppelte Geräte</string>
     <string name="book_continue">Ausgewähltes Gerät · %1$s</string>
     <string name="book_locked">Kontakte und Anfragen sind gesperrt</string>
     <string name="book_locked_body">Entsperren Sie sie, um sich mit Ihrem ersten Kontakt zu koppeln oder gespeicherte zu öffnen.</string>
@@ -175,7 +176,6 @@
     <string name="book_abandon_body">Diese Prüfung auf diesem Telefon schließen? Sie können später nicht mehr antworten. Die andere Person erhält keine Entscheidung.</string>
     <string name="book_cancel">Anfrage lokal abbrechen</string>
     <string name="book_cancel_body">Dieses Gerät weist die Antwort dann zurück. Das andere Gerät kann die Anfrage weiterhin sehen.</string>
-    <string name="book_selected">Ausgewählt</string>
     <string name="book_revoke">Dieses Gerät blockieren</string>
     <string name="book_revoke_body">%1$s (%2$s) und die offenen Anfragen dieses Geräts auf diesem Telefon blockieren? Um das Gerät wieder zu verwenden, müssen Sie es aus „Blockierte Geräte“ entfernen. Außerdem müssen Sie dieses Telefon auf dem anderen Gerät blockieren und dort aus „Blockierte Geräte“ entfernen. Koppeln Sie dann neu. Wenn das andere Gerät dieses Telefon nicht entfernen kann, ist keine neue Kopplung möglich. Andere Telefone erhalten diese Änderung nicht. Ein Gerät, das zu einer Verknüpfung zweier Telefone gehört, können Sie nicht entfernen.</string>
     <string name="book_history">Anfrageverlauf</string>
@@ -279,7 +279,6 @@
     <string name="remote_status">Auf Distanz · Nur Kontaktprüfungen · %1$s</string>
     <string name="remote_contact_check">Auf Distanz · Nur Kontaktprüfungen</string>
     <string name="prompt_policy">Änderung der Geräteberechtigungen signieren</string>
-    <string name="contact_person">Persönlich verifiziert</string>
     <string name="contact_new">Neuer Kontakt</string>
     <string name="contact_introduced">Von einem verknüpften Telefon vorgestellt</string>
     <string name="contact_paused">Anfragen sind pausiert. Öffnen Sie unter Kontakte „Geräte und Wiederherstellung verwalten“ → „Vertrauensverlauf und Berechtigungen“.</string>
@@ -299,7 +298,6 @@
     <string name="revoked_body">Pact hat offene Anfragen mit diesem Gerät abgebrochen. Andere Telefone haben diese Änderung nicht erhalten. Andere Personen, die dieses Gerät gespeichert haben, müssen den Code selbst prüfen. Prüfen Sie ihn auch auf Ihren anderen Telefonen.</string>
     <string name="book_lock">Kontakte sperren</string>
     <string name="book_lock_title">Kontakte und Anfragen sperren?</string>
-    <string name="book_choose">Gerät wählen</string>
     <string name="book_count">Anfrageverlauf (%1$s)</string>
     <string name="payment_hint_amount">Zum Beispiel 1200.50. Keine Tausendertrennzeichen verwenden.</string>
     <string name="payment_hint_account">Bis zu 34 lateinische Buchstaben und Ziffern. Leerzeichen sind erlaubt.</string>

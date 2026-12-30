@@ -290,7 +290,7 @@ Each run is in one of two positions. **Ear:** each person holds the phone at the
 
 1. Start with both phones locked and Pact removed from the recent apps. Start both cameras.
 2. The requester calls. The responder answers and does not unlock the phone. Both take the position of the run.
-3. The requester unlocks the phone, opens Pact, opens **Requests**, unlocks the saved contacts and selects the other phone.
+3. The requester unlocks the phone, opens Pact, opens **Contacts**, unlocks the saved contacts and selects **Open requests** on the card of the other phone.
 4. The requester taps **Send a contact check**, completes the system prompts and sends the request with the carrier of the run. Do not select the 24-hour check.
 5. The requester says "I sent you a check in Pact" and nothing more about the steps. For CC1 and CC2, the requester then removes Pact from the recent apps.
 6. The responder gets the message, brings it into Pact, checks the sender, approves, confirms and completes the system prompts. The responder sends the answer with the same carrier. The requester does not help.

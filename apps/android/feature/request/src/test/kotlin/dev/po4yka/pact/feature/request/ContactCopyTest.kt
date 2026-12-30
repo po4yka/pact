@@ -18,16 +18,16 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
-class ContactChoiceTest {
+class ContactCopyTest {
     @get:Rule val compose = createComposeRule()
 
     private var selections = 0
 
     @Test
-    fun copyDoesNotSelectTheContact() {
+    fun copyDoesNotOpenTheRequests() {
         copy(ContactAccess.Ordinary)
         assertEquals(0, selections)
-        compose.onNode(hasText("Phone") and hasText("Select device")).performClick()
+        compose.onNode(hasText("Open requests")).performClick()
         compose.runOnIdle { assertEquals(1, selections) }
     }
 
@@ -40,7 +40,7 @@ class ContactChoiceTest {
     private fun copy(access: ContactAccess) {
         val contact = SavedContact(byteArrayOf(1), "Phone", "2abb36f1 76f54a93", access = access)
         compose.setContent {
-            Themed { ContactChoice(contact, false) { selections++ } }
+            Themed { ContactCard(contact, null, { selections++ }, null) {} }
         }
         compose
             .onNode(hasContentDescription("Copy device fingerprint", substring = true))

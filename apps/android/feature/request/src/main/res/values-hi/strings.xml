@@ -51,7 +51,7 @@
     <string name="failure_expired">जवाब तैयार होने से पहले समय-सीमा बीत गई। अनुरोध करने वाले से नया अनुरोध माँगें।</string>
     <string name="failure_unknown_title">नतीजा पता नहीं</string>
     <string name="failure_unknown_session">Pact पुष्टि नहीं कर सकता कि जवाब सेव हुआ या नहीं। दोबारा फ़ैसला न करें।</string>
-    <string name="failure_unknown">Pact पुष्टि नहीं कर सकता कि जवाब सेव हुआ या नहीं। दोबारा फ़ैसला न करें। “अनुरोध” में अनुरोध का इतिहास जाँचें। पूछे जाने पर अनलॉक करें।</string>
+    <string name="failure_unknown">Pact पुष्टि नहीं कर सकता कि जवाब सेव हुआ या नहीं। दोबारा फ़ैसला न करें। “संपर्क” में अनुरोध का इतिहास जाँचें। पूछे जाने पर अनलॉक करें।</string>
     <string name="failure_internal_title">Pact जवाब पर हस्ताक्षर नहीं कर सका</string>
     <string name="failure_internal">Pact में अंदरूनी गड़बड़ी हुई। फिर कोशिश करें। दोबारा हो तो Pact रीस्टार्ट करें।</string>
     <string name="failure_no_answer">Pact ने कोई जवाब नहीं भेजा।</string>
@@ -99,6 +99,8 @@
     <string name="deferred_limit">अनुरोध 5 मिनट के बजाय ज़्यादा से ज़्यादा 24 घंटे तक खुला रहता है। रीस्टार्ट के बाद समय की जाँच डिवाइस की घड़ी पर निर्भर है।</string>
     <string name="inbox_action_request">संपर्क जाँच भेजें</string>
     <string name="inbox_action_paste">संदेश से पेस्ट करें</string>
+    <string name="inbox_other">अन्य अनुरोध</string>
+    <string name="inbox_receive">अनुरोध या जवाब पाएँ</string>
     <string name="inbox_incoming">डिवाइस “%1$s” से संपर्क जाँच</string>
     <string name="inbox_outgoing">डिवाइस “%1$s” के लिए संपर्क जाँच</string>
     <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">अभी कोई जवाब नहीं आया। जवाब मिलने पर उसे पेस्ट करें या “अनुरोध” में उसकी फ़ाइल खोलें।</string>
@@ -155,7 +157,6 @@
     <string name="payment_check">विवरण देखें</string>
     <string name="payment_edit">विवरण बदलें</string>
     <string name="book_title">संपर्क</string>
-    <string name="book_devices">पेयर किए गए डिवाइस</string>
     <string name="book_continue">चुना हुआ डिवाइस · %1$s</string>
     <string name="book_locked">संपर्क और अनुरोध लॉक हैं</string>
     <string name="book_locked_body">अपने पहले संपर्क के साथ पेयर करने या सेव किए गए संपर्क खोलने के लिए उन्हें अनलॉक करें।</string>
@@ -168,7 +169,6 @@
     <string name="book_abandon_body">इस फ़ोन पर यह समीक्षा बंद करें? बाद में जवाब नहीं दिया जा सकेगा। दूसरे व्यक्ति को कोई फ़ैसला नहीं मिलेगा।</string>
     <string name="book_cancel">सिर्फ़ इस डिवाइस पर अनुरोध रद्द करें</string>
     <string name="book_cancel_body">यह डिवाइस जवाब अस्वीकार कर देगा। दूसरा डिवाइस फिर भी अनुरोध देख सकता है।</string>
-    <string name="book_selected">चुना हुआ</string>
     <string name="book_revoke">इस डिवाइस को ब्लॉक करें</string>
     <string name="book_revoke_body">इस फ़ोन पर %1$s (%2$s) और उसके लंबित अनुरोध ब्लॉक करें? डिवाइस को फिर इस्तेमाल करने के लिए, उसे “ब्लॉक किए गए डिवाइस” से हटाना होगा। आपको दूसरे डिवाइस पर इस फ़ोन को ब्लॉक भी करना होगा और वहाँ “ब्लॉक किए गए डिवाइस” से इसे हटाना होगा। फिर दोबारा पेयर करें। अगर दूसरा डिवाइस इस फ़ोन को नहीं हटा सकता, तो आप फिर पेयर नहीं कर सकते। यह बदलाव दूसरे फ़ोन तक नहीं जाएगा। जो डिवाइस दो फ़ोन के बीच के लिंक का हिस्सा है, उसे हटाया नहीं जा सकता।</string>
     <string name="book_history">अनुरोध का इतिहास</string>
@@ -272,7 +272,6 @@
     <string name="remote_status">रिमोट · सिर्फ़ संपर्क जाँच · %1$s</string>
     <string name="remote_contact_check">रिमोट · सिर्फ़ संपर्क जाँच</string>
     <string name="prompt_policy">डिवाइस अनुमतियों के बदलाव पर हस्ताक्षर करें</string>
-    <string name="contact_person">आमने-सामने सत्यापित</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">नया संपर्क</string>
     <string name="contact_introduced">लिंक किए गए फ़ोन ने परिचय कराया</string>
     <string name="contact_paused">अनुरोध रुके हुए हैं। “संपर्क” में “डिवाइस और रिकवरी प्रबंधित करें” → “भरोसे का इतिहास और अनुमतियाँ” खोलें।</string>
@@ -292,7 +291,6 @@
     <string name="revoked_body">Pact ने उसके साथ खुले अनुरोध रद्द किए। दूसरे फ़ोन को यह बदलाव नहीं मिला। जिन अन्य लोगों ने यह डिवाइस सहेजा है, उन्हें कोड खुद जाँचना होगा। इसे अपने दूसरे फ़ोन पर भी जाँचें।</string>
     <string name="book_lock">संपर्क लॉक करें</string>
     <string name="book_lock_title">संपर्क और अनुरोध लॉक करें?</string>
-    <string name="book_choose">डिवाइस चुनें</string>
     <string name="book_count">अनुरोध का इतिहास (%1$s)</string>
     <string name="payment_hint_amount">जैसे, 1200.50। हज़ार के विभाजक न डालें।</string>
     <string name="payment_hint_account">ज़्यादा से ज़्यादा 34 लैटिन अक्षर और अंक। स्पेस डाले जा सकते हैं।</string>
