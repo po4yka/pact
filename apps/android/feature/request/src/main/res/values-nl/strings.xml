@@ -54,7 +54,7 @@
     <string name="failure_expired">De deadline verstreek voordat het antwoord klaar was. Vraag de aanvrager om een nieuw verzoek.</string>
     <string name="failure_unknown_title">Resultaat onbekend</string>
     <string name="failure_unknown_session">Pact kan niet bevestigen of het antwoord is opgeslagen. Beslis niet opnieuw.</string>
-    <string name="failure_unknown">Pact kan niet bevestigen of het antwoord is opgeslagen. Beslis niet opnieuw. Controleer de verzoekgeschiedenis bij Verzoeken. Ontgrendel die als daarom wordt gevraagd.</string>
+    <string name="failure_unknown">Pact kan niet bevestigen of het antwoord is opgeslagen. Beslis niet opnieuw. Controleer de verzoekgeschiedenis bij Contacten. Ontgrendel die als daarom wordt gevraagd.</string>
     <string name="failure_internal_title">Pact kon het antwoord niet ondertekenen</string>
     <string name="failure_internal">Bij Pact is een interne fout opgetreden. Probeer het opnieuw. Gebeurt het weer, start Pact dan opnieuw.</string>
     <string name="failure_no_answer">Pact heeft geen antwoord verstuurd.</string>
@@ -105,6 +105,8 @@
     <string name="deferred_limit">Het verzoek blijft maximaal 24 uur open in plaats van 5 minuten. Na een herstart hangt de tijdcontrole af van de apparaatklok.</string>
     <string name="inbox_action_request">Een contactcontrole sturen</string>
     <string name="inbox_action_paste">Uit een bericht plakken</string>
+    <string name="inbox_other">Andere verzoeken</string>
+    <string name="inbox_receive">Verzoek of antwoord ontvangen</string>
     <string name="inbox_incoming">Contactcontrole van %1$s</string>
     <string name="inbox_outgoing">Contactcontrole voor %1$s</string>
     <string name="inbox_outgoing_waiting">Nog geen antwoord. Als je het krijgt, plak het dan of open het bestand ervan in Verzoeken.</string>
@@ -162,7 +164,6 @@
     <string name="payment_check">Gegevens controleren</string>
     <string name="payment_edit">Gegevens bewerken</string>
     <string name="book_title">Contacten</string>
-    <string name="book_devices">Gekoppelde apparaten</string>
     <string name="book_continue">Geselecteerd apparaat · %1$s</string>
     <string name="book_locked">Contacten en verzoeken zijn vergrendeld</string>
     <string name="book_locked_body">Ontgrendel ze om met je eerste contact te koppelen of opgeslagen contacten te openen.</string>
@@ -175,7 +176,6 @@
     <string name="book_abandon_body">Deze controle op deze telefoon sluiten? Je kunt later niet meer antwoorden. De andere persoon ontvangt geen beslissing.</string>
     <string name="book_cancel">Verzoek lokaal annuleren</string>
     <string name="book_cancel_body">Dit apparaat wijst het antwoord dan af. Het andere apparaat kan het verzoek nog zien.</string>
-    <string name="book_selected">Geselecteerd</string>
     <string name="book_revoke">Dit apparaat blokkeren</string>
     <string name="book_revoke_body">%1$s (%2$s) en de openstaande verzoeken ervan op deze telefoon blokkeren? Wil je het apparaat weer gebruiken, dan moet je het uit Geblokkeerde apparaten verwijderen. Je moet ook deze telefoon op het andere apparaat blokkeren en hem daar uit Geblokkeerde apparaten verwijderen. Koppel daarna opnieuw. Als het andere apparaat deze telefoon niet kan verwijderen, kun je niet opnieuw koppelen. Andere telefoons ontvangen deze wijziging niet. Je kunt een apparaat dat deel uitmaakt van een link tussen twee telefoons niet verwijderen.</string>
     <string name="book_history">Verzoekgeschiedenis</string>
@@ -279,7 +279,6 @@
     <string name="remote_status">Op afstand · Alleen contactcontroles · %1$s</string>
     <string name="remote_contact_check">Op afstand · Alleen contactcontroles</string>
     <string name="prompt_policy">Een wijziging van apparaatbevoegdheden ondertekenen</string>
-    <string name="contact_person">Persoonlijk geverifieerd</string>
     <string name="contact_new">Nieuw contact</string>
     <string name="contact_introduced">Geïntroduceerd door een gelinkte telefoon</string>
     <string name="contact_paused">Verzoeken zijn gepauzeerd. Open in Contacten “Apparaten en herstel beheren” → “Vertrouwensgeschiedenis en bevoegdheden”.</string>
@@ -299,7 +298,6 @@
     <string name="revoked_body">Pact heeft openstaande verzoeken ermee geannuleerd. Andere telefoons hebben deze wijziging niet ontvangen. Andere mensen die dit apparaat hebben opgeslagen, moeten de code zelf controleren. Controleer de code ook op je andere telefoons.</string>
     <string name="book_lock">Contacten vergrendelen</string>
     <string name="book_lock_title">Contacten en verzoeken vergrendelen?</string>
-    <string name="book_choose">Apparaat selecteren</string>
     <string name="book_count">Verzoekgeschiedenis (%1$s)</string>
     <string name="payment_hint_amount">Bijvoorbeeld 1200.50. Groepeer duizendtallen niet.</string>
     <string name="payment_hint_account">Maximaal 34 Latijnse letters en cijfers. Spaties zijn toegestaan.</string>

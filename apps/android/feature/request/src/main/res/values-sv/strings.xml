@@ -54,7 +54,7 @@
     <string name="failure_expired">Svarstiden gick ut innan svaret var klart. Be avsändaren att skicka en ny förfrågan.</string>
     <string name="failure_unknown_title">Okänt resultat</string>
     <string name="failure_unknown_session">Pact kan inte bekräfta om svaret sparades. Fatta inget nytt beslut.</string>
-    <string name="failure_unknown">Pact kan inte bekräfta om svaret sparades. Fatta inget nytt beslut. Se historiken i Förfrågningar. Lås upp den om du tillfrågas.</string>
+    <string name="failure_unknown">Pact kan inte bekräfta om svaret sparades. Fatta inget nytt beslut. Se historiken i Kontakter. Lås upp den om du tillfrågas.</string>
     <string name="failure_internal_title">Pact kunde inte signera svaret</string>
     <string name="failure_internal">Ett internt fel uppstod i Pact. Försök igen. Starta om Pact om felet upprepas.</string>
     <string name="failure_no_answer">Pact skickade inget svar.</string>
@@ -105,6 +105,8 @@
     <string name="deferred_limit">Förfrågan är öppen i upp till 24 timmar i stället för 5 minuter. Efter en omstart beror tidskontrollen på enhetens klocka.</string>
     <string name="inbox_action_request">Skicka en kontaktkontroll</string>
     <string name="inbox_action_paste">Klistra in från ett meddelande</string>
+    <string name="inbox_other">Andra förfrågningar</string>
+    <string name="inbox_receive">Ta emot en förfrågan eller ett svar</string>
     <string name="inbox_incoming">Kontaktkontroll från %1$s</string>
     <string name="inbox_outgoing">Kontaktkontroll till %1$s</string>
     <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">Inget svar ännu. När du får det, klistra in det eller öppna dess fil i Förfrågningar.</string>
@@ -162,7 +164,6 @@
     <string name="payment_check">Granska uppgifterna</string>
     <string name="payment_edit">Redigera uppgifterna</string>
     <string name="book_title">Kontakter</string>
-    <string name="book_devices">Parkopplade enheter</string>
     <string name="book_continue">Vald enhet · %1$s</string>
     <string name="book_locked">Kontakter och förfrågningar är låsta</string>
     <string name="book_locked_body">Lås upp dem för att parkoppla med din första kontakt eller öppna sparade kontakter.</string>
@@ -175,7 +176,6 @@
     <string name="book_abandon_body">Stänga granskningen på den här telefonen? Du kan inte svara senare. Den andra personen får inget beslut.</string>
     <string name="book_cancel">Avbryt förfrågan lokalt</string>
     <string name="book_cancel_body">Den här enheten kommer att avvisa svaret. Den andra enheten kan fortfarande se förfrågan.</string>
-    <string name="book_selected">Vald</string>
     <string name="book_revoke">Blockera enheten</string>
     <string name="book_revoke_body">Blockera %1$s (%2$s) och dess väntande förfrågningar på den här telefonen? För att använda enheten igen måste du ta bort den från Blockerade enheter. Du måste också blockera den här telefonen på den andra enheten och ta bort den från Blockerade enheter där. Parkoppla sedan på nytt. Om den andra enheten inte kan ta bort den här telefonen kan du inte parkoppla igen. Andra telefoner får inte ändringen. Du kan inte ta bort en enhet som ingår i en länk mellan två telefoner.</string>
     <string name="book_history">Förfrågningshistorik</string>
@@ -279,7 +279,6 @@
     <string name="remote_status">På distans · Endast kontaktkontroller · %1$s</string>
     <string name="remote_contact_check">På distans · Endast kontaktkontroller</string>
     <string name="prompt_policy">Signera en ändring av enhetens behörigheter</string>
-    <string name="contact_person">Verifierad vid personligt möte</string>
     <string name="contact_new">Ny kontakt</string>
     <string name="contact_introduced">Presenterad av en länkad telefon</string>
     <string name="contact_paused">Förfrågningar är pausade. Öppna Hantera enheter och återställning → Förtroendehistorik och behörigheter i Kontakter.</string>
@@ -299,7 +298,6 @@
     <string name="revoked_body">Pact avbröt öppna förfrågningar med den. Andra telefoner fick inte den här ändringen. Andra personer som har sparat den här enheten måste kontrollera koden själva. Kontrollera den även på dina andra telefoner.</string>
     <string name="book_lock">Lås kontakterna</string>
     <string name="book_lock_title">Låsa kontakter och förfrågningar?</string>
-    <string name="book_choose">Välj enhet</string>
     <string name="book_count">Förfrågningshistorik (%1$s)</string>
     <string name="payment_hint_amount">Till exempel 1200,50. Använd ingen tusentalsavgränsare.</string>
     <string name="payment_hint_account">Högst 34 tecken: bokstäver A–Z och siffror. Du kan ta med mellanslag.</string>

@@ -145,11 +145,11 @@ class DirectoryToolsTest {
     }
 
     @Test
-    fun theRequestsLeaveTheCheckToContacts() {
+    fun theRequestsLeaveTheToolsToContacts() {
         contacts = persistentListOf()
         directory.saved = persistentListOf(saved(blocked = true))
         show(directory = false)
-        compose.onNodeWithText(PREPARE).assertIsDisplayed()
+        compose.onNodeWithText(PREPARE).assertDoesNotExist()
         compose.onNodeWithText(CHECK).assertDoesNotExist()
         compose.onNodeWithText(MANAGE).assertDoesNotExist()
     }

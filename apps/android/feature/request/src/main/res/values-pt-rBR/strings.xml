@@ -55,7 +55,7 @@
     <string name="failure_expired">O prazo passou antes de a resposta ficar pronta. Peça uma nova solicitação a quem solicitou.</string>
     <string name="failure_unknown_title">Resultado desconhecido</string>
     <string name="failure_unknown_session">O Pact não pode confirmar se a resposta foi salva. Não decida de novo.</string>
-    <string name="failure_unknown">O Pact não pode confirmar se a resposta foi salva. Não decida de novo. Confira o histórico de solicitações em Solicitações. Destranque-o se o Pact pedir.</string>
+    <string name="failure_unknown">O Pact não pode confirmar se a resposta foi salva. Não decida de novo. Confira o histórico de solicitações em Contatos. Destranque-o se o Pact pedir.</string>
     <string name="failure_internal_title">O Pact não conseguiu assinar a resposta</string>
     <string name="failure_internal">O Pact teve um erro interno. Tente de novo. Se o erro se repetir, reinicie o Pact.</string>
     <string name="failure_no_answer">O Pact não enviou nenhuma resposta.</string>
@@ -106,6 +106,8 @@
     <string name="deferred_limit">A solicitação fica aberta por até 24 horas, em vez de 5 minutos. Após uma reinicialização, a verificação do tempo depende do relógio do dispositivo.</string>
     <string name="inbox_action_request">Enviar uma verificação de contato</string>
     <string name="inbox_action_paste">Colar de uma mensagem</string>
+    <string name="inbox_other">Outras solicitações</string>
+    <string name="inbox_receive">Receber uma solicitação ou resposta</string>
     <string name="inbox_incoming">Verificação de contato recebida de %1$s</string>
     <string name="inbox_outgoing">Verificação de contato para %1$s</string>
     <string name="inbox_outgoing_waiting">Ainda não há resposta. Quando a receber, cole-a ou abra o arquivo dela em “Solicitações”.</string>
@@ -163,7 +165,6 @@
     <string name="payment_check">Revisar dados</string>
     <string name="payment_edit">Editar dados</string>
     <string name="book_title">Contatos</string>
-    <string name="book_devices">Dispositivos emparelhados</string>
     <string name="book_continue">Dispositivo selecionado · %1$s</string>
     <string name="book_locked">Os contatos e as solicitações estão trancados</string>
     <string name="book_locked_body">Destranque-os para emparelhar com seu primeiro contato ou para abrir os salvos.</string>
@@ -176,7 +177,6 @@
     <string name="book_abandon_body">Fechar esta revisão neste celular? Não será possível responder depois. A outra pessoa não vai receber nenhuma decisão.</string>
     <string name="book_cancel">Cancelar a solicitação localmente</string>
     <string name="book_cancel_body">Este dispositivo vai rejeitar a resposta. O outro dispositivo ainda pode ver a solicitação.</string>
-    <string name="book_selected">Selecionado</string>
     <string name="book_revoke">Bloquear este dispositivo</string>
     <string name="book_revoke_body">Bloquear %1$s (%2$s) e as solicitações pendentes desse dispositivo neste celular? Para usar o dispositivo de novo, você precisa removê-lo de “Dispositivos bloqueados”. Também precisa bloquear este celular no outro dispositivo e removê-lo de “Dispositivos bloqueados” lá. Depois, emparelhe de novo. Se o outro dispositivo não puder remover este celular, não será possível emparelhar de novo. Outros celulares não vão receber essa alteração. Não é possível remover um dispositivo que faz parte de um vínculo entre dois celulares.</string>
     <string name="book_history">Histórico de solicitações</string>
@@ -280,7 +280,6 @@
     <string name="remote_status">À distância · Somente verificações de contato · %1$s</string>
     <string name="remote_contact_check">À distância · Somente verificações de contato</string>
     <string name="prompt_policy">Assinar uma alteração nas permissões de dispositivo</string>
-    <string name="contact_person">Verificado presencialmente</string>
     <string name="contact_new">Novo contato</string>
     <string name="contact_introduced">Apresentado por um celular vinculado</string>
     <string name="contact_paused">As solicitações estão em pausa. Em Contatos, abra Gerenciar dispositivos e recuperação → Histórico de confiança e permissões.</string>
@@ -300,7 +299,6 @@
     <string name="revoked_body">O Pact cancelou as solicitações abertas com ele. Outros celulares não receberam esta alteração. Outras pessoas que salvaram este dispositivo precisam verificar o código por conta própria. Verifique também nos seus outros celulares.</string>
     <string name="book_lock">Trancar contatos</string>
     <string name="book_lock_title">Trancar contatos e solicitações?</string>
-    <string name="book_choose">Selecionar dispositivo</string>
     <string name="book_count">Histórico de solicitações (%1$s)</string>
     <string name="payment_hint_amount">Por exemplo, 1200,50. Não separe os milhares.</string>
     <string name="payment_hint_account">Até 34 letras latinas e dígitos. Você pode incluir espaços.</string>

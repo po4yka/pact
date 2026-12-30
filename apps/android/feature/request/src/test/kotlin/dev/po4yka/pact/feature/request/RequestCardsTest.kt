@@ -100,7 +100,7 @@ class RequestCardsTest {
         compose.onNodeWithText(YOURS).assertIsDisplayed()
         confirm(CLOSE)
         compose.onNodeWithText(YOURS).assertDoesNotExist()
-        compose.onNodeWithText("No requests.").assertIsDisplayed()
+        compose.onNodeWithText("Send a contact check").assertIsDisplayed()
     }
 
     @Test
@@ -112,7 +112,7 @@ class RequestCardsTest {
         compose.onRoot().captureRoboImage("$SHOTS/request_card_sent_dark.png")
         confirm(REMOVE)
         compose.onNodeWithText(THEIRS).assertDoesNotExist()
-        compose.onNodeWithText("No requests.").assertIsDisplayed()
+        compose.onNodeWithText("Send a contact check").assertIsDisplayed()
     }
 
     @Test

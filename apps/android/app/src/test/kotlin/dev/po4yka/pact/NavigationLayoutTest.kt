@@ -199,6 +199,20 @@ class NavigationLayoutTest {
         assertEquals(1, leaves)
     }
 
+    /** Requests has no list of contacts, thus it opens the destination that has one. */
+    @Test
+    @Config(qualifiers = "w360dp-h800dp")
+    fun requestsCanOpenTheContacts() {
+        val requests = mutableIntStateOf(0)
+        compose.setContent {
+            PactTheme { PactNavDisplay(onLeaveVault = {}, contactRequests = requests.intValue) {} }
+        }
+        compose.onNodeWithText(requestsTab).performSemanticsAction(SemanticsActions.OnClick)
+        requests.intValue++
+        compose.waitForIdle()
+        compose.onNode(hasText(contactsTab) and hasClickAction()).assertIsSelected()
+    }
+
     private fun checkLayout(file: String, suite: NavigationSuiteType) =
         checkLayout(compose, file, suite)
 }

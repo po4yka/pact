@@ -54,7 +54,7 @@
     <string name="failure_expired">The deadline passed before the answer was ready. Ask the requester for a new request.</string>
     <string name="failure_unknown_title">Result unknown</string>
     <string name="failure_unknown_session">Pact cannot confirm whether the answer was saved. Do not decide again.</string>
-    <string name="failure_unknown">Pact cannot confirm whether the answer was saved. Do not decide again. Check the request history in Requests. Unlock it if asked.</string>
+    <string name="failure_unknown">Pact cannot confirm whether the answer was saved. Do not decide again. Check the request history in Contacts. Unlock it if asked.</string>
     <string name="failure_internal_title">Pact could not sign the answer</string>
     <string name="failure_internal">Pact had an internal error. Try again. If it repeats, restart Pact.</string>
     <string name="failure_no_answer">Pact sent no answer.</string>
@@ -105,6 +105,8 @@
     <string name="deferred_limit">The request stays open for up to 24 hours instead of 5 minutes. After a restart, the time check depends on the device clock.</string>
     <string name="inbox_action_request">Send a contact check</string>
     <string name="inbox_action_paste">Paste from a message</string>
+    <string name="inbox_other">Other requests</string>
+    <string name="inbox_receive">Receive a request or an answer</string>
     <string name="inbox_incoming">Contact check from %1$s</string>
     <string name="inbox_outgoing">Contact check for %1$s</string>
     <string name="inbox_outgoing_waiting">No answer yet. When you get it, paste it or open its file in Requests.</string>
@@ -162,7 +164,6 @@
     <string name="payment_check">Review details</string>
     <string name="payment_edit">Edit details</string>
     <string name="book_title">Contacts</string>
-    <string name="book_devices">Paired devices</string>
     <string name="book_continue">Selected device · %1$s</string>
     <string name="book_locked">Contacts and requests are locked</string>
     <string name="book_locked_body">Unlock them to pair with your first contact or to open saved ones.</string>
@@ -175,7 +176,6 @@
     <string name="book_abandon_body">Close this review on this phone? You cannot reply later. The other person will receive no decision.</string>
     <string name="book_cancel">Cancel request locally</string>
     <string name="book_cancel_body">This device will reject the answer. The other device can still see the request.</string>
-    <string name="book_selected">Selected</string>
     <string name="book_revoke">Block this device</string>
     <string name="book_revoke_body">Block %1$s (%2$s) and its pending requests on this phone? To use the device again, you must remove it from Blocked devices. You must also block this phone on the other device and remove it from Blocked devices there. Then pair again. If the other device cannot remove this phone, you cannot pair again. Other phones will not receive this change. You cannot remove a device that is part of a link between two phones.</string>
     <string name="book_history">Request history</string>
@@ -279,7 +279,6 @@
     <string name="remote_status">Remote · Contact checks only · %1$s</string>
     <string name="remote_contact_check">Remote · Contact checks only</string>
     <string name="prompt_policy">Sign a change to device permissions</string>
-    <string name="contact_person">Verified in person</string>
     <string name="contact_new">New contact</string>
     <string name="contact_introduced">Introduced by a linked phone</string>
     <string name="contact_paused">Requests are paused. In Contacts, open Manage devices and recovery → Trust history and permissions.</string>
@@ -299,7 +298,6 @@
     <string name="revoked_body">Pact canceled open requests with it. Other phones did not receive this change. Other people who saved this device, and your other phones, must check the code themselves.</string>
     <string name="book_lock">Lock contacts</string>
     <string name="book_lock_title">Lock contacts and requests?</string>
-    <string name="book_choose">Select device</string>
     <string name="book_count">Request history (%1$s)</string>
     <string name="payment_hint_amount">For example, 1200.50. Do not group thousands.</string>
     <string name="payment_hint_account">Up to 34 Latin letters and digits. You can include spaces.</string>

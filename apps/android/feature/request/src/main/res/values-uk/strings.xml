@@ -56,7 +56,7 @@
     <string name="failure_expired">Кінцевий термін минув, перш ніж відповідь була готова. Попросіть у того, хто надіслав запит, новий.</string>
     <string name="failure_unknown_title">Результат невідомий</string>
     <string name="failure_unknown_session">Pact не може підтвердити, чи збережено відповідь. Не вирішуйте ще раз.</string>
-    <string name="failure_unknown">Pact не може підтвердити, чи збережено відповідь. Не вирішуйте ще раз. Перевірте історію запитів у розділі «Запити». Якщо Pact попросить, відімкніть розділ.</string>
+    <string name="failure_unknown">Pact не може підтвердити, чи збережено відповідь. Не вирішуйте ще раз. Перевірте історію запитів у розділі «Контакти». Якщо Pact попросить, відімкніть розділ.</string>
     <string name="failure_internal_title">Pact не вдалося підписати відповідь</string>
     <string name="failure_internal">У Pact сталася внутрішня помилка. Спробуйте ще раз. Якщо помилка повториться, перезапустіть Pact.</string>
     <string name="failure_no_answer">Pact не надіслав відповіді.</string>
@@ -107,6 +107,8 @@
     <string name="deferred_limit">Запит залишається відкритим щонайбільше 24 години замість 5 хвилин. Після перезапуску перевірка часу залежить від годинника пристрою.</string>
     <string name="inbox_action_request">Надіслати перевірку контакту</string>
     <string name="inbox_action_paste">Вставити з повідомлення</string>
+    <string name="inbox_other">Інші запити</string>
+    <string name="inbox_receive">Отримати запит або відповідь</string>
     <string name="inbox_incoming">Перевірка контакту від: %1$s</string>
     <string name="inbox_outgoing">Перевірка контакту для: %1$s</string>
     <string name="inbox_outgoing_waiting">Відповіді ще немає. Коли отримаєте її, вставте її або відкрийте її файл у розділі «Запити».</string>
@@ -164,7 +166,6 @@
     <string name="payment_check">Переглянути дані</string>
     <string name="payment_edit">Змінити дані</string>
     <string name="book_title">Контакти</string>
-    <string name="book_devices">Пристрої в парі</string>
     <string name="book_continue">Вибраний пристрій · %1$s</string>
     <string name="book_locked">Контакти й запити замкнено</string>
     <string name="book_locked_body">Відімкніть їх, щоб створити пару з першим контактом або відкрити збережені.</string>
@@ -177,7 +178,6 @@
     <string name="book_abandon_body">Закрити цей перегляд на цьому телефоні? Пізніше відповісти не вийде. Інша людина не отримає жодного рішення.</string>
     <string name="book_cancel">Скасувати запит локально</string>
     <string name="book_cancel_body">Цей пристрій відхилить відповідь. Інший пристрій і далі бачитиме запит.</string>
-    <string name="book_selected">Вибрано</string>
     <string name="book_revoke">Заблокувати цей пристрій</string>
     <string name="book_revoke_body">Заблокувати пристрій «%1$s» (%2$s) і його незавершені запити на цьому телефоні? Щоб знову користуватися пристроєм, потрібно видалити його з розділу «Заблоковані пристрої». Також потрібно заблокувати цей телефон на іншому пристрої та видалити його там із розділу «Заблоковані пристрої». Потім створіть пару ще раз. Якщо інший пристрій не може видалити цей телефон, створити пару ще раз неможливо. Інші телефони не отримають цієї зміни. Неможливо видалити пристрій, який є частиною прив’язки двох телефонів.</string>
     <string name="book_history">Історія запитів</string>
@@ -281,7 +281,6 @@
     <string name="remote_status">На відстані · Лише перевірки контакту · %1$s</string>
     <string name="remote_contact_check">На відстані · Лише перевірки контакту</string>
     <string name="prompt_policy">Підпишіть зміну дозволів пристрою</string>
-    <string name="contact_person">Перевірено особисто</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Новий контакт</string>
     <string name="contact_introduced">Знайомство через прив’язаний телефон</string>
     <string name="contact_paused">Запити призупинено. У розділі «Контакти» відкрийте «Керування пристроями та відновлення» → «Історія довіри та дозволи».</string>
@@ -301,7 +300,6 @@
     <string name="revoked_body">Pact скасував відкриті запити з ним. Інші телефони не отримали цю зміну. Інші люди, які зберегли цей пристрій, мають перевірити код самостійно. Перевірте його й на інших своїх телефонах.</string>
     <string name="book_lock">Замкнути контакти</string>
     <string name="book_lock_title">Замкнути контакти та запити?</string>
-    <string name="book_choose">Вибрати пристрій</string>
     <string name="book_count">Історія запитів (%1$s)</string>
     <string name="payment_hint_amount">Наприклад, 1200.50. Не розділяйте тисячі.</string>
     <string name="payment_hint_account">До 34 латинських літер і цифр. Можна вставляти пробіли.</string>
