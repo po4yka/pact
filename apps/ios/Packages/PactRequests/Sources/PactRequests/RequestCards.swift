@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import PactDesign
 import SwiftUI
 
 /// The direction of a request or an answer. It says nothing about the delivery: Pact cannot know
