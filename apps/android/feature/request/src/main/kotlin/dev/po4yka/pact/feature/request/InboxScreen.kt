@@ -5,22 +5,18 @@ package dev.po4yka.pact.feature.request
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -31,7 +27,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -39,7 +34,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.R as DesignR
-import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.sensitiveData
 
 /**
@@ -51,7 +45,6 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
  * action, "End session", shows only when [InboxActions.endSession] is set and the inbox holds a
  * contact or a request state. It asks for a confirmation first.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun InboxScreen(
     state: InboxState,
@@ -70,25 +63,7 @@ internal fun InboxScreen(
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = {
-            TopAppBar(
-                actions = {
-                    if (directory && actions.history != null) {
-                        HistoryButton(actions.history, state.historyCount)
-                    }
-                    if (durable && actions.endSession != null) {
-                        EndSessionAction(actions.endSession, durable)
-                    }
-                },
-                title = {
-                    Text(
-                        stringResource(
-                            if (directory) R.string.book_title else R.string.inbox_title,
-                        ),
-                    )
-                },
-            )
-        },
+        topBar = { InboxBar(state.historyCount, actions, directory, durable) },
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
@@ -97,29 +72,40 @@ internal fun InboxScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             state.message?.let { item { MessageText(it, contactLabel, durable) } }
-            when {
-                directory -> directorySelection(state, contactLabel)
-                !state.hasContact -> {
-                    sections.header(this)
-                    noContact(actions, hasDevices)
-                }
-                else -> {
-                    sections.header(this)
-                    if (!durable && !state.hasRequest) {
-                        item { InfoText(stringResource(R.string.inbox_empty)) }
-                    }
-                    requestCards(state, contactLabel, actions, cancel)
-                    if (!state.outgoing && state.incoming == null) {
-                        item { ContactCheck(actions.sendContactCheck) }
-                    }
+            if (directory) directorySelection(state, contactLabel)
+            else {
+                sections.header(this)
+                if (state.hasContact) {
+                    contactItems(state, contactLabel, actions, durable, cancel)
                     sections.others(this)
-                }
+                } else noContact(actions, hasDevices)
+                receiveItems(state.canPaste(durable), actions.paste, sections.tools)
             }
-            if (!directory) receiveItems(state.canPaste(durable), actions.paste, sections.tools)
             saved()
             if (!durable) endSessionAction(actions.endSession, state.holdsSession, false)
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun InboxBar(
+    historyCount: Int?,
+    actions: InboxActions,
+    directory: Boolean,
+    durable: Boolean,
+) {
+    TopAppBar(
+        actions = {
+            if (directory && actions.history != null) HistoryButton(actions.history, historyCount)
+            if (durable && actions.endSession != null) {
+                EndSessionAction(actions.endSession, durable)
+            }
+        },
+        title = {
+            Text(stringResource(if (directory) R.string.book_title else R.string.inbox_title))
+        },
+    )
 }
 
 /**
@@ -148,19 +134,10 @@ private fun LazyListScope.directorySelection(state: InboxState, contactLabel: St
     if (state.hasContact) item { InfoText(stringResource(R.string.book_continue, contactLabel)) }
 }
 
-private fun LazyListScope.noContact(actions: InboxActions, hasDevices: Boolean) {
-    if (!hasDevices) {
-        item { EmptyDirectory(actions.pair) }
-        return
-    }
-    item { InfoText(stringResource(R.string.book_select)) }
-    actions.contacts?.let { open -> item { OpenContacts(open) } }
-}
-
 private val InboxState.holdsSession: Boolean
     get() = hasContact || hasRequest
 
-private val InboxState.hasRequest: Boolean
+internal val InboxState.hasRequest: Boolean
     get() = incoming != null || outgoing || answer
 
 /** A saved session finds the contact of a pasted item, thus it needs no selected contact. */
@@ -168,54 +145,7 @@ private fun InboxState.canPaste(durable: Boolean): Boolean =
     if (hasContact) !durable || incoming == null else durable
 
 @Composable
-private fun ContactCheck(send: () -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Button(send, Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.inbox_action_request))
-        }
-        Text(
-            stringResource(R.string.inbox_contact_check_note),
-            style = MaterialTheme.typography.bodyMedium,
-        )
-    }
-}
-
-private fun LazyListScope.receiveItems(
-    canPaste: Boolean,
-    paste: (String?) -> Unit,
-    tools: (@Composable () -> Unit)?,
-) {
-    if (!canPaste && tools == null) return
-    item { SectionTitle(stringResource(R.string.inbox_receive)) }
-    if (canPaste) {
-        item {
-            val context = LocalContext.current
-            OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                DirectoryRow(
-                    R.string.inbox_action_paste,
-                    R.drawable.symbol_content_paste,
-                    disclosure = false,
-                ) {
-                    paste(readClipboardText(context))
-                }
-            }
-        }
-    }
-    if (tools != null) item(TransferPlace.Receive.name) { tools() }
-}
-
-@Composable
-private fun OpenContacts(open: () -> Unit) {
-    Button(open, Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        Text(stringResource(R.string.loss_open))
-    }
-}
-
-@Composable
-private fun InfoText(text: String) {
+internal fun InfoText(text: String) {
     Text(
         text,
         Modifier.sensitiveData().padding(horizontal = 16.dp, vertical = 8.dp),

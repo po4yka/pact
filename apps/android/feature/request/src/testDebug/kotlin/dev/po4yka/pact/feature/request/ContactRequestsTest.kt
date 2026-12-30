@@ -49,6 +49,15 @@ private const val SCAN = "Scan the request QR code"
 private const val SHARED = "Open shared data"
 private const val NOTICES = "Enable request notifications"
 
+private fun testContact(access: ContactAccess) =
+    SavedContact(
+        byteArrayOf(1),
+        "Nino Beridze Pixel",
+        "2abb36f1 76f54a93 9dff487d 7f9d6ac1 52d0a354 a0cad884 8b696dce 99ee1186",
+        introduced = false,
+        access = access,
+    )
+
 /** The Requests destination: who the contact is, then what the user can send and receive. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -58,7 +67,7 @@ class ContactRequestsTest {
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
     private val directory = Directory()
-    private var contact = contact(ContactAccess.Ordinary)
+    private var contact = testContact(ContactAccess.Ordinary)
     private var review: PreparedRequest? = null
     private var input by mutableStateOf<IncomingTransfer?>(null)
     private var opened = 0
@@ -72,15 +81,6 @@ class ContactRequestsTest {
             }
         }
     private lateinit var model: InboxModel
-
-    private fun contact(access: ContactAccess) =
-        SavedContact(
-            byteArrayOf(1),
-            "Nino Beridze Pixel",
-            "2abb36f1 76f54a93 9dff487d 7f9d6ac1 52d0a354 a0cad884 8b696dce 99ee1186",
-            introduced = false,
-            access = access,
-        )
 
     private fun show(select: Boolean = true, dark: Boolean = false) {
         val platform = TransferPlatform(::fakeQrMatrix, PLACEHOLDER_SCANNER, Activity::class.java)
@@ -150,7 +150,7 @@ class ContactRequestsTest {
 
     @Test
     fun aContactForChecksOnlyHasNoOtherRequest() {
-        contact = contact(ContactAccess.Checks)
+        contact = testContact(ContactAccess.Checks)
         show()
         compose.onNodeWithText(CHECK).assertIsDisplayed()
         for (row in listOf(OTHER, LATER, PAYMENT, APPROVAL)) {

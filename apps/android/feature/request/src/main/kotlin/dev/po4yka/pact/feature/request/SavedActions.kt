@@ -13,10 +13,7 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import dev.po4yka.pact.core.designsystem.R as DesignR
-import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.ffi.ContactAccess
-import dev.po4yka.pact.core.ffi.SavedContact
 
 /**
  * A rotation can put this row off the screen while a system picker is open. The tools keep their
@@ -33,37 +30,8 @@ private fun KeptTools(
 }
 
 @Composable
-private fun Tools(actions: SavedActions, book: ContactBook, place: TransferPlace) {
+internal fun Tools(actions: SavedActions, book: ContactBook, place: TransferPlace) {
     KeptTools(actions, place.name) { it.tools(book, place) }
-}
-
-/** The parts of [InboxScreen] for the saved contact that the user selected in Contacts. */
-internal fun requestSections(
-    model: InboxModel,
-    book: ContactBook,
-    state: InboxState,
-    actions: SavedActions,
-): InboxSections =
-    InboxSections(
-        header = {
-            if (actions.tools != null)
-                item(TransferPlace.Input.name) { Tools(actions, book, TransferPlace.Input) }
-            book.selected?.let { item { ContactHeader(it) } }
-        },
-        others = {
-            val contact = book.selected
-            val open = state.outgoing || state.incoming != null
-            if (!open && contact?.effectiveAccess == ContactAccess.Ordinary) {
-                otherRequests(model, book, contact)
-            }
-        },
-        tools =
-            if (actions.tools == null) null else ({ Tools(actions, book, TransferPlace.Receive) }),
-    )
-
-internal fun LazyListScope.requestNotifications(book: ContactBook, actions: SavedActions) {
-    if (actions.tools != null)
-        item(TransferPlace.Notifications.name) { Tools(actions, book, TransferPlace.Notifications) }
 }
 
 internal fun LazyListScope.directoryItems(
@@ -114,36 +82,8 @@ private fun LazyListScope.pairingTools(
 }
 
 @Composable
-private fun ToolCard(content: @Composable ColumnScope.() -> Unit) {
+internal fun ToolCard(content: @Composable ColumnScope.() -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp), content = content)
-}
-
-private fun LazyListScope.otherRequests(
-    model: InboxModel,
-    book: ContactBook,
-    contact: SavedContact,
-) {
-    item { SectionTitle(stringResource(R.string.inbox_other)) }
-    item {
-        key(book) {
-            ToolCard {
-                ConfirmAction(
-                    R.string.deferred_check,
-                    contact.label + "\n\n" + stringResource(R.string.deferred_limit),
-                    target = contact.label,
-                    icon = DesignR.drawable.symbol_schedule,
-                ) {
-                    model.drafts.sendDeferredCheck(book)
-                }
-                DirectoryRow(R.string.payment_title, R.drawable.symbol_payments) {
-                    model.withSelection(book, action = model.drafts::payment)
-                }
-                DirectoryRow(R.string.consent_title, R.drawable.symbol_fact_check) {
-                    model.withSelection(book, action = model.drafts::propose)
-                }
-            }
-        }
-    }
 }
 
 /** Removes the open request from this device. The card of the request shows it. */
