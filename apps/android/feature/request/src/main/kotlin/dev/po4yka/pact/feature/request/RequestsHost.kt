@@ -220,17 +220,18 @@ private fun InboxRoute(
         hasDevices = book?.devices?.isNotEmpty() == true,
         list = list,
         cancel = { headline -> book?.let { CancelRequest(model, it, state, headline) } },
-    ) {
-        book?.let {
-            savedActions(
-                model,
-                it,
-                state,
-                SavedActions(canPair, directory, tools, kept, openRequests),
-                filter,
-            )
-        }
-    }
+        saved = {
+            book?.let {
+                savedActions(
+                    model,
+                    it,
+                    state,
+                    SavedActions(canPair, directory, tools, kept, openRequests),
+                    filter,
+                )
+            }
+        },
+    )
 }
 
 /** A callback can outlive the row that displayed its contact. */

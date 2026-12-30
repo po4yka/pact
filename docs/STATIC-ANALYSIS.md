@@ -330,7 +330,7 @@ The blocking policy:
 The CI facts that no workflow line explains:
 
 - A new push cancels the older run of the same pull request. A run on `main`, a scheduled run, and a manual run are not cancelled, but GitHub keeps only one waiting run for `main`: a newer push replaces it.
-- A merge or a close of a pull request also cancels the older iOS run of that pull request. The `ios.yml` run of the `closed` event runs no job. The concurrency group of `ios.yml` uses the pull request number for this. In that run, the aggregate job has the name `ios-test-closed`, so that a skipped check cannot stand for `ios-test`. GitHub starts no run for a pull request that has a merge conflict, so the close of such a pull request cancels nothing.
+- A merge or a close of a pull request also cancels the older iOS run of that pull request. The `ios.yml` run of the `closed` event runs no job. The concurrency group of `ios.yml` uses the pull request number for this. In that run, the aggregate job does not have the name `ios-test`, so that a skipped check cannot stand for `ios-test`. GitHub does not evaluate the name expression of a skipped job, so the run shows the expression itself. GitHub starts no run for a pull request that has a merge conflict, so the close of such a pull request cancels nothing.
 - A pull request from a fork has a read-only token, so its SARIF upload fails. The upload steps have `continue-on-error: true`, so the upload does not decide the result of the job.
 - Clippy runs for the Linux host target only. The workspace has no code under `cfg(target_os = …)`; the change that adds such code also lints it for its target.
 - A step of a test job runs also when an earlier test step failed, so one run reports each result.
