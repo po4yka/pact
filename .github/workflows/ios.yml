@@ -4,6 +4,7 @@ name: ios
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, closed]
   push:
     branches: [main]
   schedule:
@@ -13,12 +14,34 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  scope:
+    name: ios-scope
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      ios: ${{ steps.select.outputs.ios }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Select the iOS jobs from the files of the change
+        id: select
+        run: python3 tools/check.py --ios-scope >> "$GITHUB_OUTPUT"
+
   framework:
     name: ios-xcframework
+    needs: scope
+    if: needs.scope.outputs.ios == 'true'
     runs-on: xcode-27
     timeout-minutes: 45
     permissions:
@@ -95,7 +118,7 @@ jobs:
           overwrite: true
 
   checks:
-    name: ios-${{ matrix.check }}
+    name: ios-${{ matrix.check }}${{ matrix.part && format('-{0}', matrix.part) }}
     needs: framework
     runs-on: xcode-27
     timeout-minutes: ${{ (matrix.check == 'stage' || matrix.check == 'lint') && 45 || 120 }}
@@ -105,9 +128,10 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        check: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["default","tsan","asan","variants","stage","lint"]' || '["default","stage","lint"]') }}
+        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"check":"default","part":"1"},{"check":"default","part":"2"},{"check":"tsan","part":"1"},{"check":"tsan","part":"2"},{"check":"asan","part":"1"},{"check":"asan","part":"2"},{"check":"variants","part":"1"},{"check":"variants","part":"2"},{"check":"stage"},{"check":"lint"}]' || '[{"check":"default","part":"1"},{"check":"default","part":"2"},{"check":"stage"},{"check":"lint"}]') }}
     env:
       PACT_IOS_DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2
+      PACT_IOS_TEST_PART: ${{ matrix.part }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -129,7 +153,7 @@ jobs:
           digest-mismatch: error
 
       - name: Cache the locked Swift package sources
-        if: matrix.check != 'lint' && matrix.check != 'stage' && matrix.check != 'variants'
+        if: matrix.check != 'lint' && matrix.check != 'stage' && matrix.check != 'variants' && matrix.part != '2'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/ios/build/SourcePackages
@@ -204,7 +228,7 @@ jobs:
         if: (failure() || cancelled()) && matrix.check != 'lint' && matrix.check != 'stage'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ios-failed-results-${{ matrix.check }}-${{ github.run_attempt }}
+          name: ios-failed-results-${{ matrix.check }}-${{ matrix.part }}-${{ github.run_attempt }}
           path: |
             apps/ios/build/TestResults/*/*.xcresult
             apps/ios/build/TestResults/*/Snapshots
@@ -217,7 +241,7 @@ jobs:
         if: matrix.check != 'lint' && matrix.check != 'stage'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ios-tests-${{ matrix.check }}
+          name: ios-tests-${{ matrix.check }}-${{ matrix.part }}
           path: apps/ios/build/TestResults/inventory/*.json
           if-no-files-found: error
           retention-days: 3
@@ -243,17 +267,17 @@ jobs:
             -destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test-without-building
 
   ios-test:
-    name: ios-test
-    needs: [framework, checks]
-    if: always()
+    name: ${{ github.event.action == 'closed' && 'ios-test-closed' || 'ios-test' }}
+    needs: [scope, framework, checks]
+    if: always() && github.event.action != 'closed'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
     steps:
-      - name: Require each iOS job to pass
+      - name: Require each selected iOS job to pass
         env:
-          ALL_PASSED: ${{ needs.framework.result == 'success' && needs.checks.result == 'success' }}
+          ALL_PASSED: ${{ needs.scope.result == 'success' && (needs.scope.outputs.ios == 'false' || (needs.framework.result == 'success' && needs.checks.result == 'success')) }}
         run: test "$ALL_PASSED" = true
 
       - name: Check out the repository
