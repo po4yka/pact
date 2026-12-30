@@ -112,6 +112,9 @@
     <string name="inbox_answer">התשובה שלך למכשיר \u2068%1$s\u2069</string>
     <string name="inbox_resend_request">שליחת הבקשה הזו</string>
     <string name="inbox_resend_answer">שליחת התשובה הזו</string>
+    <string name="inbox_waiting_for_you">בהמתנה לתשובה שלך</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">בהמתנה לתשובה</string>
+    <string name="inbox_ready">מוכן לשליחה</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">עיון בבקשה</string>
     <string name="inbox_end_session">סיום ההפעלה</string>
     <string name="inbox_end_session_title">לסיים את ההפעלה?</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">אין החלטה מאומתת</string>
     <string name="inbox_payment_from">בקשת תשלום מאת \u2068%1$s\u2069</string>
     <string name="inbox_request_to">בקשה עבור \u2068%1$s\u2069</string>
+    <string name="inbox_payment_to">בקשת תשלום, מופנית אל \u2068%1$s\u2069</string>
+    <string name="consent_family_to">פעולה משפחתית, מופנית אל \u2068%1$s\u2069</string>
+    <string name="consent_admit_to">הצעה לצירוף מכשיר, מופנית אל \u2068%1$s\u2069</string>
+    <string name="consent_revoke_to">הצעה לביטול אמון במכשיר, מופנית אל \u2068%1$s\u2069</string>
     <string name="book_rotation_pending">החלפת המפתח לא הושלמה. באנשי הקשר יש לפתוח ״ניהול מכשירים ושחזור״ ← ״החלפת מפתח הקבלה״.</string>
     <string name="book_not_sendable">תוקף ההודעה הזו פג או שהיא השתנתה. יש לבדוק את איש הקשר לפני שליחה חוזרת.</string>
     <string name="prompt_device_proof">הוכחת שליטה במפתחות האישור</string>

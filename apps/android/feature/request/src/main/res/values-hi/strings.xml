@@ -105,6 +105,9 @@
     <string name="inbox_answer">डिवाइस “%1$s” को आपका जवाब</string>
     <string name="inbox_resend_request">यह अनुरोध भेजें</string>
     <string name="inbox_resend_answer">यह जवाब भेजें</string>
+    <string name="inbox_waiting_for_you">आपके जवाब का इंतज़ार</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">जवाब का इंतज़ार</string>
+    <string name="inbox_ready">भेजने के लिए तैयार</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">अनुरोध देखें</string>
     <string name="inbox_end_session">सेशन खत्म करें</string>
     <string name="inbox_end_session_title">सेशन खत्म करें?</string>
@@ -217,6 +220,10 @@
     <string name="history_invalid">कोई सत्यापित फ़ैसला नहीं</string>
     <string name="inbox_payment_from">डिवाइस “%1$s” से भुगतान अनुरोध</string>
     <string name="inbox_request_to">डिवाइस “%1$s” के लिए अनुरोध</string>
+    <string name="inbox_payment_to">डिवाइस “%1$s” के लिए भुगतान अनुरोध</string>
+    <string name="consent_family_to">डिवाइस “%1$s” के लिए पारिवारिक कार्रवाई</string>
+    <string name="consent_admit_to">डिवाइस “%1$s” के लिए नया डिवाइस जोड़ने का प्रस्ताव</string>
+    <string name="consent_revoke_to">डिवाइस “%1$s” के लिए किसी डिवाइस का भरोसा रद्द करने का प्रस्ताव</string>
     <string name="book_rotation_pending">कुंजी बदलाव अधूरा है। “संपर्क” में “डिवाइस और रिकवरी प्रबंधित करें” → “प्राप्त करने की कुंजी बदलें” खोलें।</string>
     <string name="book_not_sendable">यह संदेश एक्सपायर हो गया या बदल गया। दोबारा भेजने से पहले संपर्क जाँचें।</string>
     <string name="prompt_device_proof">मंज़ूरी कुंजियों पर नियंत्रण का प्रमाण दें</string>

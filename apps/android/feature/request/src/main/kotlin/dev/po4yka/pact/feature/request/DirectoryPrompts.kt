@@ -122,5 +122,5 @@ private fun PromptButton(label: Int, onClick: () -> Unit) {
     }
 }
 
-private const val LARGE_TEXT = 1.3f
+internal const val LARGE_TEXT = 1.3f
 private val MIN_DRAWING_HEIGHT = 480.dp

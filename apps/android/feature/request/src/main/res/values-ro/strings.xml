@@ -112,6 +112,9 @@
     <string name="inbox_answer">Răspunsul tău pentru dispozitivul %1$s</string>
     <string name="inbox_resend_request">Trimite această cerere</string>
     <string name="inbox_resend_answer">Trimite acest răspuns</string>
+    <string name="inbox_waiting_for_you">Se așteaptă răspunsul tău</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">Se așteaptă un răspuns</string>
+    <string name="inbox_ready">Gata de trimis</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Revizuiește cererea</string>
     <string name="inbox_end_session">Încheie sesiunea</string>
     <string name="inbox_end_session_title">Închei sesiunea?</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">Nicio decizie verificată</string>
     <string name="inbox_payment_from">Cerere de plată de la dispozitivul %1$s</string>
     <string name="inbox_request_to">Cerere pentru dispozitivul %1$s</string>
+    <string name="inbox_payment_to">Cerere de plată pentru dispozitivul %1$s</string>
+    <string name="consent_family_to">Acțiune de familie pentru dispozitivul %1$s</string>
+    <string name="consent_admit_to">Propunere de admitere a unui dispozitiv pentru dispozitivul %1$s</string>
+    <string name="consent_revoke_to">Propunere de revocare a unui dispozitiv pentru dispozitivul %1$s</string>
     <string name="book_rotation_pending">Schimbarea cheii nu este terminată. În Contacte, deschide Gestionează dispozitivele și recuperarea → Schimbă cheia de primire.</string>
     <string name="book_not_sendable">Acest mesaj a expirat sau s-a schimbat. Verifică contactul înainte de a trimite din nou.</string>
     <string name="prompt_device_proof">Dovedește controlul asupra cheilor de aprobare</string>

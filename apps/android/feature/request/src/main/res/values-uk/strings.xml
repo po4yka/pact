@@ -113,6 +113,9 @@
     <string name="inbox_answer">Ваша відповідь для: %1$s</string>
     <string name="inbox_resend_request">Надіслати цей запит</string>
     <string name="inbox_resend_answer">Надіслати цю відповідь</string>
+    <string name="inbox_waiting_for_you">Очікує вашої відповіді</string>
+    <string name="inbox_waiting_for_them">Очікування відповіді</string>
+    <string name="inbox_ready">Готово до надсилання</string>
     <string name="inbox_review_request">Переглянути запит</string>
     <string name="inbox_end_session">Завершити сеанс</string>
     <string name="inbox_end_session_title">Завершити сеанс?</string>
@@ -226,6 +229,10 @@
     <string name="history_invalid">Немає перевіреного рішення</string>
     <string name="inbox_payment_from">Запит на платіж від: %1$s</string>
     <string name="inbox_request_to">Запит для: %1$s</string>
+    <string name="inbox_payment_to">Запит на платіж для: %1$s</string>
+    <string name="consent_family_to">Сімейна дія для: %1$s</string>
+    <string name="consent_admit_to">Пропозиція допуску пристрою для: %1$s</string>
+    <string name="consent_revoke_to">Пропозиція відкликання пристрою для: %1$s</string>
     <string name="book_rotation_pending">Зміну ключа не завершено. У розділі «Контакти» відкрийте «Керування пристроями та відновлення» → «Змінити ключ отримання».</string>
     <string name="book_not_sendable">Строк дії повідомлення минув або воно змінилося. Перш ніж надсилати ще раз, перевірте контакт.</string>
     <string name="prompt_device_proof">Доведіть володіння ключами схвалення</string>

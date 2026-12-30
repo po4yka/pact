@@ -111,6 +111,9 @@
     <string name="inbox_answer">Your answer to %1$s</string>
     <string name="inbox_resend_request">Send this request</string>
     <string name="inbox_resend_answer">Send this answer</string>
+    <string name="inbox_waiting_for_you">Waiting for your answer</string>
+    <string name="inbox_waiting_for_them">Waiting for an answer</string>
+    <string name="inbox_ready">Ready to send</string>
     <string name="inbox_review_request">Review the request</string>
     <string name="inbox_end_session">End session</string>
     <string name="inbox_end_session_title">End the session?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">No verified decision</string>
     <string name="inbox_payment_from">Payment request from %1$s</string>
     <string name="inbox_request_to">Request for %1$s</string>
+    <string name="inbox_payment_to">Payment request for %1$s</string>
+    <string name="consent_family_to">Family action for %1$s</string>
+    <string name="consent_admit_to">Device admission proposal for %1$s</string>
+    <string name="consent_revoke_to">Device revocation proposal for %1$s</string>
     <string name="book_rotation_pending">Key change unfinished. In Contacts, open Manage devices and recovery → Change receive key.</string>
     <string name="book_not_sendable">This message expired or changed. Check the contact before you send again.</string>
     <string name="prompt_device_proof">Prove control of the approval keys</string>

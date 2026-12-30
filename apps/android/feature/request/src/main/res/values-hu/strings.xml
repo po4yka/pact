@@ -111,6 +111,9 @@
     <string name="inbox_answer">Az Ön válasza, címzett: %1$s</string>
     <string name="inbox_resend_request">Kérés elküldése</string>
     <string name="inbox_resend_answer">Válasz elküldése</string>
+    <string name="inbox_waiting_for_you">Az Ön válaszára vár</string>
+    <string name="inbox_waiting_for_them">Várakozás válaszra</string>
+    <string name="inbox_ready">Küldésre kész</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Kérés áttekintése</string>
     <string name="inbox_end_session">Munkamenet befejezése</string>
     <string name="inbox_end_session_title">Befejezi a munkamenetet?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Nincs ellenőrzött döntés</string>
     <string name="inbox_payment_from">Fizetési kérés, feladó: %1$s</string>
     <string name="inbox_request_to">Kérés, címzett: %1$s</string>
+    <string name="inbox_payment_to">Fizetési kérés, címzett: %1$s</string>
+    <string name="consent_family_to">Családi teendő, címzett: %1$s</string>
+    <string name="consent_admit_to">Eszközbeléptetési javaslat, címzett: %1$s</string>
+    <string name="consent_revoke_to">Eszköz-visszavonási javaslat, címzett: %1$s</string>
     <string name="book_rotation_pending">A kulcscsere nincs befejezve. A Névjegyek lapon nyissa meg: Eszközök és helyreállítás kezelése → Fogadókulcs cseréje.</string>
     <string name="book_not_sendable">Ez az üzenet lejárt vagy megváltozott. Az újbóli küldés előtt ellenőrizze a névjegyet.</string>
     <string name="prompt_device_proof">Igazolja a jóváhagyási kulcsok birtoklását</string>

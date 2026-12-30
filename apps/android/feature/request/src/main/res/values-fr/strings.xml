@@ -113,6 +113,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Examiner la demande</string>
     <string name="inbox_resend_request">Envoyer cette demande</string>
     <string name="inbox_resend_answer">Envoyer cette réponse</string>
+    <string name="inbox_waiting_for_you">En attente de votre réponse</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">En attente d’une réponse</string>
+    <string name="inbox_ready">Prêt à envoyer</string>
     <string name="inbox_end_session">Terminer la session</string>
     <string name="inbox_end_session_title">Terminer la session ?</string>
     <string name="inbox_end_session_text">Pact oublie l’appareil appairé et les demandes ouvertes. Pour continuer, refaites l’appairage.</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">Aucune décision vérifiée</string>
     <string name="inbox_payment_from">Demande de paiement — expéditeur : %1$s</string>
     <string name="inbox_request_to">Demande pour %1$s</string>
+    <string name="inbox_payment_to">Demande de paiement pour %1$s</string>
+    <string name="consent_family_to">Action familiale pour %1$s</string>
+    <string name="consent_admit_to">Proposition d’admission d’un appareil pour %1$s</string>
+    <string name="consent_revoke_to">Proposition de révocation d’un appareil pour %1$s</string>
     <string name="book_rotation_pending">Changement de clé inachevé. Dans Contacts, ouvrez Gérer les appareils et la récupération → Changer la clé de réception.</string>
     <string name="book_not_sendable">Ce message a expiré ou a changé. Vérifiez le contact avant de renvoyer.</string>
     <string name="prompt_device_proof">Prouver le contrôle des clés d’approbation</string>

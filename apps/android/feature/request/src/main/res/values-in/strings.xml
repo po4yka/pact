@@ -110,6 +110,9 @@
     <string name="inbox_answer">Jawaban Anda untuk %1$s</string>
     <string name="inbox_resend_request">Kirim permintaan ini</string>
     <string name="inbox_resend_answer">Kirim jawaban ini</string>
+    <string name="inbox_waiting_for_you">Menunggu jawaban Anda</string>
+    <string name="inbox_waiting_for_them">Menunggu jawaban</string>
+    <string name="inbox_ready">Siap dikirim</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Tinjau permintaan</string>
     <string name="inbox_end_session">Akhiri sesi</string>
     <string name="inbox_end_session_title">Akhiri sesi?</string>
@@ -223,6 +226,10 @@
     <string name="history_invalid">Tidak ada keputusan terverifikasi</string>
     <string name="inbox_payment_from">Permintaan pembayaran dari %1$s</string>
     <string name="inbox_request_to">Permintaan untuk %1$s</string>
+    <string name="inbox_payment_to">Permintaan pembayaran untuk %1$s</string>
+    <string name="consent_family_to">Tindakan keluarga untuk %1$s</string>
+    <string name="consent_admit_to">Usulan penerimaan perangkat untuk %1$s</string>
+    <string name="consent_revoke_to">Usulan pencabutan perangkat untuk %1$s</string>
     <string name="book_rotation_pending">Perubahan kunci belum selesai. Di Kontak, buka Kelola perangkat dan pemulihan → Ganti kunci penerima.</string>
     <string name="book_not_sendable">Pesan ini kedaluwarsa atau berubah. Periksa kontak sebelum Anda mengirim lagi.</string>
     <string name="prompt_device_proof">Buktikan penguasaan kunci persetujuan</string>

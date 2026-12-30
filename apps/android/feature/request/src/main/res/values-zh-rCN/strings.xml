@@ -105,6 +105,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">审核请求</string>
     <string name="inbox_resend_request">发送此请求</string>
     <string name="inbox_resend_answer">发送此答复</string>
+    <string name="inbox_waiting_for_you">正在等待你的答复</string>
+    <string name="inbox_waiting_for_them">正在等待答复</string>
+    <string name="inbox_ready">可以发送</string>
     <string name="inbox_end_session">结束会话</string>
     <string name="inbox_end_session_title">要结束会话吗？</string>
     <string name="inbox_end_session_text">Pact 会忘记已配对设备和进行中的请求。要继续，请重新配对。</string>
@@ -216,6 +219,10 @@
     <string name="history_invalid">没有经过验证的决定</string>
     <string name="inbox_payment_from">来自%1$s的付款请求</string>
     <string name="inbox_request_to">发给%1$s的请求</string>
+    <string name="inbox_payment_to">发给%1$s的付款请求</string>
+    <string name="consent_family_to">发给%1$s的家庭事务</string>
+    <string name="consent_admit_to">发给%1$s的设备准入提议</string>
+    <string name="consent_revoke_to">发给%1$s的设备撤销提议</string>
     <string name="book_rotation_pending">密钥更改尚未完成。在“联系人”中打开“管理设备和恢复 → 更换接收密钥”。</string>
     <string name="book_not_sendable">此消息已过期或已更改。再次发送前先检查联系人。</string>
     <string name="prompt_device_proof">证明你控制批准密钥</string>

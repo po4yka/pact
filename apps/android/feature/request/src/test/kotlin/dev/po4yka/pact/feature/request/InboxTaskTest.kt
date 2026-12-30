@@ -4,10 +4,16 @@ package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.DeviceChange
+import dev.po4yka.pact.core.ffi.FamilyTask
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RequestKind
+import dev.po4yka.pact.core.ffi.RequestRecord
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
@@ -169,5 +175,89 @@ class InboxTaskTest {
         runCurrent()
         assertFalse(model.sending.value)
         assertEquals(RequestRoute.Inbox, model.route.value)
+    }
+
+    @Test
+    fun aSentPaymentKeepsItsType() = runTest {
+        val model =
+            inbox(
+                object : PersistentRequests by directory {
+                    override suspend fun requestPayment(payment: PaymentInput) = byteArrayOf(1)
+                },
+            )
+        model.drafts.payment()
+        model.drafts.sendPayment(model.route.value as RequestRoute.Payment, DRAFT)
+        runCurrent()
+        assertEquals(RequestKind.ClaimConfirmation, model.state.value.outgoingKind)
+    }
+
+    @Test
+    fun aSentConsentKeepsItsType() = runTest {
+        val kinds =
+            mapOf(
+                Consent.Family(FamilyTask.HandOverKeys, "Jamie", "Home", "2027-02-01 08:45") to
+                    RequestKind.ActionApproval,
+                Consent.Device(DeviceChange.Admission, "A", "ABCD") to RequestKind.DeviceAdmission,
+                Consent.Device(DeviceChange.Revocation, "A", "ABCD") to
+                    RequestKind.DeviceRevocation,
+            )
+        val model =
+            inbox(
+                object : PersistentRequests by directory {
+                    override suspend fun requestConsent(terms: Consent) = byteArrayOf(1)
+                },
+            )
+        for ((terms, kind) in kinds) {
+            model.drafts.propose()
+            model.drafts.sendConsent(model.route.value as RequestRoute.Proposal, terms)
+            runCurrent()
+            assertEquals(kind, model.state.value.outgoingKind)
+            model.back()
+            model.cancel()
+            runCurrent()
+        }
+    }
+
+    @Test
+    fun aSavedRequestTakesItsTypeFromTheJournal() = runTest {
+        val model =
+            inbox(
+                object : PersistentRequests by directory {
+                    override suspend fun history() =
+                        persistentListOf(
+                            sentRecord(RequestKind.ContactCheck, directory.second),
+                            sentRecord(RequestKind.DeviceRevocation, directory.first),
+                        )
+                },
+                pending = true,
+            )
+        assertEquals(RequestKind.DeviceRevocation, model.state.value.outgoingKind)
+    }
+
+    /** Only the core module can make a record, so the test calls the constructor by reflection. */
+    private fun sentRecord(kind: RequestKind, contact: SavedContact): RequestRecord {
+        val intent =
+            Class.forName("dev.po4yka.pact.core.ffi.RecordedIntent")
+                .constructors
+                .single()
+                .newInstance(kind, null)
+        return RequestRecord::class
+            .java
+            .constructors
+            .first { it.parameterCount == RECORD_FIELDS }
+            .newInstance(
+                contact.name,
+                false,
+                NOW,
+                RecordStatus.Pending,
+                intent,
+                contact.deviceId,
+                null,
+                null,
+            ) as RequestRecord
+    }
+
+    private companion object {
+        const val RECORD_FIELDS = 8
     }
 }

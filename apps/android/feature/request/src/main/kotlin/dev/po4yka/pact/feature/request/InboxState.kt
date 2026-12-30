@@ -6,6 +6,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.retain.RetainedValuesStoreRegistry
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.RevocationPreview
@@ -73,6 +74,8 @@ data class InboxState(
     val incoming: PreparedRequest? = null,
     /** True when the request of this device waits for an answer. */
     val outgoing: Boolean = false,
+    /** The type of that request, or null when the journal does not have it. */
+    val outgoingKind: RequestKind? = null,
     val outgoingDeadline: SentDeadline? = null,
     /** True when a signed answer waits for the send, until the next review. */
     val answer: Boolean = false,

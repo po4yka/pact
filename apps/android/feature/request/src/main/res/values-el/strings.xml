@@ -111,6 +111,9 @@
     <string name="inbox_answer">Η απάντησή σας προς: %1$s</string>
     <string name="inbox_resend_request">Αποστολή αυτού του αιτήματος</string>
     <string name="inbox_resend_answer">Αποστολή αυτής της απάντησης</string>
+    <string name="inbox_waiting_for_you">Αναμονή για την απάντησή σας</string>
+    <string name="inbox_waiting_for_them">Αναμονή για απάντηση</string>
+    <string name="inbox_ready">Έτοιμο για αποστολή</string>
     <string name="inbox_review_request">Εξέταση του αιτήματος</string>
     <string name="inbox_end_session">Τερματισμός συνεδρίας</string>
     <string name="inbox_end_session_title">Να τερματιστεί η συνεδρία;</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Χωρίς επαληθευμένη απόφαση</string>
     <string name="inbox_payment_from">Αίτημα πληρωμής από: %1$s</string>
     <string name="inbox_request_to">Αίτημα προς: %1$s</string>
+    <string name="inbox_payment_to">Αίτημα πληρωμής προς: %1$s</string>
+    <string name="consent_family_to">Οικογενειακή ενέργεια προς: %1$s</string>
+    <string name="consent_admit_to">Πρόταση αποδοχής συσκευής προς: %1$s</string>
+    <string name="consent_revoke_to">Πρόταση ανάκλησης συσκευής προς: %1$s</string>
     <string name="book_rotation_pending">Η αλλαγή κλειδιού δεν ολοκληρώθηκε. Στις Επαφές, ανοίξτε «Διαχείριση συσκευών και ανάκτησης» → «Αλλαγή κλειδιού λήψης».</string>
     <string name="book_not_sendable">Αυτό το μήνυμα έληξε ή άλλαξε. Ελέγξτε την επαφή πριν το στείλετε ξανά.</string>
     <string name="prompt_device_proof">Απόδειξη ελέγχου των κλειδιών έγκρισης</string>

@@ -104,6 +104,9 @@
     <string name="inbox_answer">Câu trả lời của bạn gửi %1$s</string>
     <string name="inbox_resend_request">Gửi yêu cầu này</string>
     <string name="inbox_resend_answer">Gửi câu trả lời này</string>
+    <string name="inbox_waiting_for_you">Đang chờ câu trả lời của bạn</string>
+    <string name="inbox_waiting_for_them">Đang chờ câu trả lời</string>
+    <string name="inbox_ready">Sẵn sàng gửi</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Xem lại yêu cầu</string>
     <string name="inbox_end_session">Kết thúc phiên</string>
     <string name="inbox_end_session_title">Kết thúc phiên?</string>
@@ -218,6 +221,10 @@
     <string name="history_invalid">Không có quyết định đã xác minh</string>
     <string name="inbox_payment_from">Yêu cầu thanh toán từ %1$s</string>
     <string name="inbox_request_to">Yêu cầu gửi %1$s</string>
+    <string name="inbox_payment_to">Yêu cầu thanh toán gửi đến %1$s</string>
+    <string name="consent_family_to">Hành động gia đình gửi đến %1$s</string>
+    <string name="consent_admit_to">Đề xuất kết nạp thiết bị gửi đến %1$s</string>
+    <string name="consent_revoke_to">Đề xuất thu hồi thiết bị gửi đến %1$s</string>
     <string name="book_rotation_pending">Chưa đổi khóa xong. Trong Liên hệ, mở Quản lý thiết bị và khôi phục → Đổi khóa nhận.</string>
     <string name="book_not_sendable">Tin nhắn này đã hết hạn hoặc đã thay đổi. Kiểm tra liên hệ trước khi gửi lại.</string>
     <string name="prompt_device_proof">Chứng minh quyền kiểm soát các khóa chấp thuận</string>

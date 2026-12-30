@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
@@ -124,18 +125,19 @@ class InboxModel(
      * a contact, while a request of this device waits, or while a request of the peer is open: the
      * Rust core allows one operation, and it ends the session when a second one starts.
      */
-    fun sendContactCheck() = sendRequest(Freshness.Interactive) { session.request() }
+    fun sendContactCheck() =
+        sendRequest(Freshness.Interactive, RequestKind.ContactCheck) { session.request() }
 
-    private fun sendRequest(freshness: Freshness, sign: suspend () -> ByteArray) {
+    private fun sendRequest(validity: Freshness, kind: RequestKind, sign: suspend () -> ByteArray) {
         dismissMessage()
         if (!contents.canSend) return
         launchExclusive {
             val start = Instant.now().truncatedTo(ChronoUnit.SECONDS)
-            val deadline = SentDeadline(freshness, start + freshness.lifetime)
+            val deadline = SentDeadline(validity, start + validity.lifetime)
             contents.forgetDeadline()
             mutableSending.value = true
             try {
-                contents.request(session, sign(), deadline)
+                contents.request(session, sign(), kind, deadline)
                 mutableRoute.value = RequestRoute.Send(SendKind.Request, book.value?.selected)
             } catch (error: RequestException) {
                 fail(error, InboxMessage.RequestFailed)
@@ -173,8 +175,8 @@ class InboxModel(
                 return@launchExclusive
             try {
                 if (state.value.outgoing) {
-                    val request = contents.waitingRequest(persistent)
                     val contact = book.value?.selected
+                    val request = contents.waitingRequest(persistent, contact)
                     mutableRoute.value =
                         RequestRoute.Result(contents.accept(session, capsule), contact, request)
                 } else {

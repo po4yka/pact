@@ -111,6 +111,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">リクエストを確認</string>
     <string name="inbox_resend_request">このリクエストを送信</string>
     <string name="inbox_resend_answer">この回答を送信</string>
+    <string name="inbox_waiting_for_you">あなたの回答待ち</string>
+    <string name="inbox_waiting_for_them">回答を待っています</string>
+    <string name="inbox_ready">送信の準備完了</string>
     <string name="inbox_end_session">セッションを終了</string>
     <string name="inbox_end_session_title">セッションを終了しますか。</string>
     <string name="inbox_end_session_text">Pactは、ペアリングした端末と未完了のリクエストを消去します。続けるには、もう一度ペアリングしてください。</string>
@@ -223,6 +226,10 @@
     <string name="history_invalid">検証済みの判断はありません</string>
     <string name="inbox_payment_from">%1$s からの支払いリクエスト</string>
     <string name="inbox_request_to">%1$s へのリクエスト</string>
+    <string name="inbox_payment_to">%1$s への支払いリクエスト</string>
+    <string name="consent_family_to">%1$s への家族の操作</string>
+    <string name="consent_admit_to">%1$s への端末追加の提案</string>
+    <string name="consent_revoke_to">%1$s への端末取り消しの提案</string>
     <string name="book_rotation_pending">鍵の変更が完了していません。「連絡先」で「端末と復旧を管理」→「受信鍵を変更」を開いてください。</string>
     <string name="book_not_sendable">このメッセージは期限切れか、変更されています。再送する前に連絡先を確認してください。</string>
     <string name="prompt_device_proof">承認鍵を管理していることを証明</string>

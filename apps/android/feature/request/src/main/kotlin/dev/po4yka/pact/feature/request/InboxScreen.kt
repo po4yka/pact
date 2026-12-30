@@ -4,7 +4,6 @@ package dev.po4yka.pact.feature.request
 
 import android.content.ClipboardManager
 import android.content.Context
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -20,44 +19,36 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.retain.retain
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.sensitiveData
-import dev.po4yka.pact.core.ffi.Consent
-import dev.po4yka.pact.core.ffi.DeviceChange
-import dev.po4yka.pact.core.ffi.PreparedRequest
-import dev.po4yka.pact.core.ffi.RequestTerms
-
-/** The test tag of the disclosure symbol at the end of the incoming row. */
-internal const val INBOX_DISCLOSURE_TAG: String = "inbox.incoming.disclosure"
 
 /**
  * The inbox of the Requests destination (ADR-038): the requests and answers of the paired device in
- * the order incoming, outgoing, answer, and the two actions. The incoming row opens the review. It
- * ends with a disclosure symbol, as the rows of the other destinations that open a screen. The bar
- * does not collapse (docs/DESIGN.md §9.3), and the destination has no badge (docs/DESIGN.md §5.1).
- * Without a contact the screen shows [EmptyDirectory]. The last action, "End session", shows only
- * when [InboxActions.endSession] is set and the inbox holds a contact or a request state. It asks
- * for a confirmation first.
+ * the order incoming, outgoing, answer, and the two actions. Each one is a card, and [cancel] is
+ * the action of the card that removes its request from this device. The bar does not collapse
+ * (docs/DESIGN.md §9.3), and the destination has no badge (docs/DESIGN.md §5.1). Without a contact
+ * the screen shows [EmptyDirectory]. The last action, "End session", shows only when
+ * [InboxActions.endSession] is set and the inbox holds a contact or a request state. It asks for a
+ * confirmation first.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,6 +61,7 @@ fun InboxScreen(
     durable: Boolean = false,
     hasDevices: Boolean = false,
     list: LazyListState = rememberLazyListState(),
+    cancel: @Composable (headline: String) -> Unit = {},
     saved: LazyListScope.() -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -108,7 +100,7 @@ fun InboxScreen(
                 directory -> directorySelection(state, contactLabel)
                 !state.hasContact -> noContact(actions, hasDevices)
                 else -> {
-                    inboxRows(state, contactLabel, actions, durable)
+                    inboxRows(state, contactLabel, actions, durable, cancel)
                     item {
                         Actions(state, actions, durable) {
                             actions.paste(readClipboardText(context))
@@ -119,6 +111,21 @@ fun InboxScreen(
             saved()
             if (!durable) endSessionAction(actions.endSession, state.holdsSession, false)
         }
+    }
+}
+
+/**
+ * The message is the first item. An action at the end of a long list must not hide its result, also
+ * when it gives the same message again. A return to the list does not scroll to an old message.
+ */
+@Composable
+internal fun ShowMessage(state: InboxState, list: LazyListState) {
+    val current = state.message?.let { it to state.action }
+    var shown by retain { mutableStateOf<Pair<InboxMessage, Int>?>(null) }
+    LaunchedEffect(current) {
+        val isNew = current != null && current != shown
+        shown = current
+        if (isNew) list.animateScrollToItem(0)
     }
 }
 
@@ -147,96 +154,17 @@ private fun LazyListScope.inboxRows(
     contactLabel: String,
     actions: InboxActions,
     durable: Boolean,
+    cancel: @Composable (headline: String) -> Unit,
 ) {
     if (durable) item { InfoText(contactLabel) }
-    val incoming = state.incoming
-    if (incoming == null && !state.outgoing && !state.answer) {
+    if (state.incoming == null && !state.outgoing && !state.answer) {
         item { InfoText(stringResource(R.string.inbox_empty)) }
     }
-    if (incoming != null) {
-        item { IncomingRow(incoming, contactLabel, actions.openIncoming) }
-    }
-    if (state.outgoing) {
-        item { OutgoingRow(state, contactLabel, actions, durable) }
-    }
-    if (state.answer) {
-        item {
-            val answer = stringResource(R.string.inbox_answer, contactLabel)
-            ListItem(
-                modifier = Modifier.sensitiveData(),
-                supportingContent = {
-                    SendAgain(null, R.string.inbox_resend_answer, answer, actions.sendAnswerAgain)
-                },
-            ) {
-                Text(answer, Modifier.sensitiveData())
-            }
-        }
-    }
-}
-
-@Composable
-private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick: () -> Unit) {
-    val now = rememberMinuteNow(incoming.expiresAt)
-    ListItem(
-        supportingContent = {
-            Text(
-                deadlineText(incoming.freshness, incoming.expiresAt, now),
-                Modifier.sensitiveData(),
-            )
-        },
-        trailingContent = {
-            Icon(
-                painterResource(R.drawable.request_disclosure),
-                contentDescription = null,
-                modifier = Modifier.testTag(INBOX_DISCLOSURE_TAG),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
-        modifier =
-            Modifier.sensitiveData()
-                .clickable(
-                    onClickLabel = stringResource(R.string.inbox_review_request),
-                    onClick = onClick,
-                ),
-    ) {
-        Text(
-            stringResource(
-                when (val terms = incoming.terms) {
-                    RequestTerms.ContactCheck -> R.string.inbox_incoming
-                    is RequestTerms.ClaimConfirmation -> R.string.inbox_payment_from
-                    is Consent.Family -> R.string.consent_family_from
-                    is Consent.Device ->
-                        when (terms.change) {
-                            DeviceChange.Admission -> R.string.consent_admit_from
-                            DeviceChange.Revocation -> R.string.consent_revoke_from
-                        }
-                },
-                contactLabel,
-            ),
-            Modifier.sensitiveData(),
-        )
-    }
+    requestCards(state, contactLabel, actions, cancel)
 }
 
 private val InboxState.holdsSession: Boolean
     get() = hasContact || incoming != null || outgoing || answer
-
-@Composable
-internal fun SendAgain(status: Int?, action: Int, headline: String, onClick: () -> Unit) {
-    val label = stringResource(action)
-    Column {
-        if (status != null) Text(stringResource(status), Modifier.sensitiveData())
-        TextButton(onClick, Modifier.sensitiveData()) {
-            Text(
-                label,
-                Modifier.clearAndSetSemantics {
-                    isSensitiveData = true
-                    contentDescription = "$label. $headline"
-                },
-            )
-        }
-    }
-}
 
 @Composable
 private fun Actions(state: InboxState, actions: InboxActions, durable: Boolean, paste: () -> Unit) {

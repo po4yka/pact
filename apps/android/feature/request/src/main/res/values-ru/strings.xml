@@ -114,6 +114,9 @@
     <string name="inbox_review_request">Проверить запрос</string>
     <string name="inbox_resend_request">Отправить запрос</string>
     <string name="inbox_resend_answer" tools:ignore="DuplicateStrings">Отправить ответ</string>
+    <string name="inbox_waiting_for_you">Ожидает вашего ответа</string>
+    <string name="inbox_waiting_for_them">Ожидание ответа</string>
+    <string name="inbox_ready">Готово к отправке</string>
     <string name="inbox_end_session">Завершить сеанс</string>
     <string name="inbox_end_session_title">Завершить сеанс?</string>
     <string name="inbox_end_session_text">Pact забудет сопряжённое устройство и открытые запросы. Чтобы продолжить, выполните сопряжение снова.</string>
@@ -226,6 +229,10 @@
     <string name="history_invalid">Нет проверенного решения</string>
     <string name="inbox_payment_from">Запрос о переводе. От кого: %1$s</string>
     <string name="inbox_request_to">Запрос. Кому: %1$s</string>
+    <string name="inbox_payment_to">Запрос о переводе для контакта «%1$s»</string>
+    <string name="consent_family_to">Семейное действие. Кому: %1$s</string>
+    <string name="consent_admit_to">Предложение добавить устройство. Кому: %1$s</string>
+    <string name="consent_revoke_to">Предложение отозвать доверие к устройству. Кому: %1$s</string>
     <string name="book_rotation_pending">Смена ключа не завершена. В контактах откройте «Устройства и восстановление» → «Сменить ключ получения».</string>
     <string name="book_not_sendable">Срок сообщения истёк или оно изменилось. Перед повторной отправкой проверьте контакт.</string>
     <string name="prompt_device_proof">Подтвердить владение ключами подтверждения запросов</string>

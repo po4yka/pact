@@ -112,6 +112,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Anfrage prüfen</string>
     <string name="inbox_resend_request">Diese Anfrage senden</string>
     <string name="inbox_resend_answer">Diese Antwort senden</string>
+    <string name="inbox_waiting_for_you">Warten auf Ihre Antwort</string>
+    <string name="inbox_waiting_for_them">Warten auf eine Antwort</string>
+    <string name="inbox_ready">Bereit zum Senden</string>
     <string name="inbox_end_session">Sitzung beenden</string>
     <string name="inbox_end_session_title">Sitzung beenden?</string>
     <string name="inbox_end_session_text">Pact vergisst das gekoppelte Gerät und die offenen Anfragen. Um fortzufahren, koppeln Sie erneut.</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Keine verifizierte Entscheidung</string>
     <string name="inbox_payment_from">Zahlungsanfrage von %1$s</string>
     <string name="inbox_request_to">Anfrage für %1$s</string>
+    <string name="inbox_payment_to">Zahlungsanfrage für %1$s</string>
+    <string name="consent_family_to">Familienaktion für %1$s</string>
+    <string name="consent_admit_to">Vorschlag zur Geräteaufnahme für %1$s</string>
+    <string name="consent_revoke_to">Vorschlag zum Gerätewiderruf für %1$s</string>
     <string name="book_rotation_pending">Schlüsselwechsel nicht abgeschlossen. Öffnen Sie unter Kontakte „Geräte und Wiederherstellung verwalten“ → „Empfangsschlüssel ändern“.</string>
     <string name="book_not_sendable">Diese Nachricht ist abgelaufen oder wurde geändert. Prüfen Sie den Kontakt, bevor Sie erneut senden.</string>
     <string name="prompt_device_proof">Besitz der Genehmigungsschlüssel nachweisen</string>

@@ -109,6 +109,9 @@
     <string name="inbox_answer">ردك على \u2068%1$s\u2069</string>
     <string name="inbox_resend_request">إرسال هذا الطلب</string>
     <string name="inbox_resend_answer">إرسال هذا الرد</string>
+    <string name="inbox_waiting_for_you">في انتظار ردك</string>
+    <string name="inbox_waiting_for_them">في انتظار الرد</string>
+    <string name="inbox_ready">جاهز للإرسال</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">مراجعة الطلب</string>
     <string name="inbox_end_session">إنهاء الجلسة</string>
     <string name="inbox_end_session_title">هل يتم إنهاء الجلسة؟</string>
@@ -221,6 +224,10 @@
     <string name="history_invalid">لا يوجد قرار تم التحقق منه</string>
     <string name="inbox_payment_from">طلب دفع من \u2068%1$s\u2069</string>
     <string name="inbox_request_to">طلب موجه إلى \u2068%1$s\u2069</string>
+    <string name="inbox_payment_to">طلب دفع لـ \u2068%1$s\u2069</string>
+    <string name="consent_family_to">إجراء عائلي لـ \u2068%1$s\u2069</string>
+    <string name="consent_admit_to">مقترح قبول جهاز لـ \u2068%1$s\u2069</string>
+    <string name="consent_revoke_to">مقترح إلغاء الثقة بجهاز لـ \u2068%1$s\u2069</string>
     <string name="book_rotation_pending">تغيير المفتاح غير مكتمل. في جهات الاتصال، يجب فتح إدارة الأجهزة والاستعادة ← تغيير مفتاح الاستلام.</string>
     <string name="book_not_sendable">انتهت صلاحية هذه الرسالة أو تغيرت. يجب فحص جهة الاتصال قبل الإرسال مرة أخرى.</string>
     <string name="prompt_device_proof">إثبات التحكم في مفاتيح الموافقة</string>

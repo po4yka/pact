@@ -111,6 +111,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">檢視請求</string>
     <string name="inbox_resend_request">傳送此請求</string>
     <string name="inbox_resend_answer">傳送此回覆</string>
+    <string name="inbox_waiting_for_you">正在等待你的回覆</string>
+    <string name="inbox_waiting_for_them">正在等待回覆</string>
+    <string name="inbox_ready">可以傳送</string>
     <string name="inbox_end_session">結束工作階段</string>
     <string name="inbox_end_session_title">要結束工作階段嗎？</string>
     <string name="inbox_end_session_text">Pact 會忘記配對的裝置和未結束的請求。若要繼續，請重新配對。</string>
@@ -223,6 +226,10 @@
     <string name="history_invalid">沒有經驗證的決定</string>
     <string name="inbox_payment_from">來自 %1$s 的付款請求</string>
     <string name="inbox_request_to">給 %1$s 的請求</string>
+    <string name="inbox_payment_to">給 %1$s 的付款請求</string>
+    <string name="consent_family_to">給 %1$s 的家庭事務</string>
+    <string name="consent_admit_to">給 %1$s 的裝置加入提議</string>
+    <string name="consent_revoke_to">給 %1$s 的裝置撤銷提議</string>
     <string name="book_rotation_pending">金鑰變更尚未完成。請在「聯絡人」中開啟「管理裝置和復原」→「變更接收金鑰」。</string>
     <string name="book_not_sendable">此訊息已過期或已變更。再次傳送前請檢查聯絡人。</string>
     <string name="prompt_device_proof">證明你掌控核准金鑰</string>

@@ -111,6 +111,9 @@
     <string name="inbox_answer">Vastauksesi laitteelle %1$s</string>
     <string name="inbox_resend_request">Lähetä tämä pyyntö</string>
     <string name="inbox_resend_answer">Lähetä tämä vastaus</string>
+    <string name="inbox_waiting_for_you">Odottaa vastaustasi</string>
+    <string name="inbox_waiting_for_them">Odotetaan vastausta</string>
+    <string name="inbox_ready">Valmis lähetettäväksi</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Tarkastele pyyntöä</string>
     <string name="inbox_end_session">Lopeta istunto</string>
     <string name="inbox_end_session_title">Lopetetaanko istunto?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Ei varmennettua päätöstä</string>
     <string name="inbox_payment_from">Maksupyyntö laitteelta %1$s</string>
     <string name="inbox_request_to">Pyyntö laitteelle %1$s</string>
+    <string name="inbox_payment_to">Maksupyyntö laitteelle %1$s</string>
+    <string name="consent_family_to">Perheasia laitteelle %1$s</string>
+    <string name="consent_admit_to">Laitteen lisäysehdotus laitteelle %1$s</string>
+    <string name="consent_revoke_to">Laitteen mitätöintiehdotus laitteelle %1$s</string>
     <string name="book_rotation_pending">Avaimen vaihto on kesken. Avaa Yhteystiedoissa Hallitse laitteita ja palautusta → Vaihda vastaanottoavain.</string>
     <string name="book_not_sendable">Tämä viesti vanhentui tai muuttui. Tarkista yhteyshenkilö ennen kuin lähetät uudelleen.</string>
     <string name="prompt_device_proof">Todista hyväksymisavainten hallinta</string>

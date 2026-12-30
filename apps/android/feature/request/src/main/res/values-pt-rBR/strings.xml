@@ -113,6 +113,9 @@
     <string name="inbox_review_request">Revisar a solicitação</string>
     <string name="inbox_resend_request">Enviar esta solicitação</string>
     <string name="inbox_resend_answer">Enviar esta resposta</string>
+    <string name="inbox_waiting_for_you">Aguardando sua resposta</string>
+    <string name="inbox_waiting_for_them">Aguardando uma resposta</string>
+    <string name="inbox_ready">Pronto para enviar</string>
     <string name="inbox_end_session">Encerrar sessão</string>
     <string name="inbox_end_session_title">Encerrar a sessão?</string>
     <string name="inbox_end_session_text">O Pact esquece o dispositivo emparelhado e as solicitações abertas. Para continuar, emparelhe de novo.</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">Nenhuma decisão verificada</string>
     <string name="inbox_payment_from">Pedido de pagamento recebido de %1$s</string>
     <string name="inbox_request_to">Solicitação para %1$s</string>
+    <string name="inbox_payment_to">Pedido de pagamento para %1$s</string>
+    <string name="consent_family_to">Ação familiar para %1$s</string>
+    <string name="consent_admit_to">Proposta de admissão de dispositivo para %1$s</string>
+    <string name="consent_revoke_to">Proposta de revogação de dispositivo para %1$s</string>
     <string name="book_rotation_pending">Troca de chave não concluída. Em Contatos, abra Gerenciar dispositivos e recuperação → Trocar chave de recebimento.</string>
     <string name="book_not_sendable">Esta mensagem expirou ou mudou. Confira o contato antes de enviar de novo.</string>
     <string name="prompt_device_proof">Provar o controle das chaves de aprovação</string>

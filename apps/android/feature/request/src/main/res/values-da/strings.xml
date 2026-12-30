@@ -111,6 +111,9 @@
     <string name="inbox_answer">Dit svar til %1$s</string>
     <string name="inbox_resend_request">Send denne anmodning</string>
     <string name="inbox_resend_answer">Send dette svar</string>
+    <string name="inbox_waiting_for_you">Venter på dit svar</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">Venter på et svar</string>
+    <string name="inbox_ready">Klar til at sende</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Gennemgå anmodningen</string>
     <string name="inbox_end_session">Afslut sessionen</string>
     <string name="inbox_end_session_title">Vil du afslutte sessionen?</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Ingen verificeret beslutning</string>
     <string name="inbox_payment_from">Betalingsanmodning fra %1$s</string>
     <string name="inbox_request_to">Anmodning til %1$s</string>
+    <string name="inbox_payment_to">Betalingsanmodning til %1$s</string>
+    <string name="consent_family_to">Familiehandling til %1$s</string>
+    <string name="consent_admit_to">Forslag om enhedsoptagelse til %1$s</string>
+    <string name="consent_revoke_to">Forslag om tilbagekaldelse af enhed til %1$s</string>
     <string name="book_rotation_pending">Nøgleskiftet er ikke færdigt. Åbn Administrér enheder og gendannelse → Skift modtagernøgle under Kontakter.</string>
     <string name="book_not_sendable">Denne besked er udløbet eller ændret. Tjek kontakten, før du sender igen.</string>
     <string name="prompt_device_proof">Bevis kontrol over godkendelsesnøglerne</string>
