@@ -54,7 +54,7 @@ impl Identity {
     ///
     /// # Errors
     ///
-    /// [`ErrorCategory::InvalidEvidence`] if the state does not contain the policy hash or does not list a core, and the errors of [`TrustState::encode`].
+    /// [`ErrorCategory::InvalidEvidence`] if the state does not contain the policy hash or does not list a core, and the errors of [`TrustState::encode`]. A call that fails keeps each waiting entry.
     pub fn new(
         domain: Domain,
         member: MemberReference,
@@ -77,7 +77,6 @@ impl Identity {
             marks: Vec::new(),
             conflict: false,
         };
-        // The caller keeps each waiting entry if a later core fails.
         let mut rest = waiting.clone();
         for core in cores {
             identity.add_core(core, &mut rest)?;
@@ -303,7 +302,7 @@ impl Identity {
             .ok_or(ErrorCategory::InvalidEvidence)
     }
 
-    /// The state after the event, and the core of an admitted device.
+    /// The state after the event, and the core of an admitted device. A revoked device gets no permission again, and a full state admits no device.
     fn transition(
         &self,
         proposal: &Proposal<'_>,
@@ -322,14 +321,12 @@ impl Identity {
             .find(|entry| entry.bundle == event.affected);
         let mut admitted = None;
         match (event.kind, listed) {
-            // A revoked device gets no permission again.
             (EventKind::PermissionChange | EventKind::Revocation, Some(entry))
                 if entry.is_active() || event.kind == EventKind::Revocation =>
             {
                 entry.management = event.management;
                 entry.approval = event.approval;
             }
-            // A full state admits no device.
             (EventKind::Admission, None) if room => {
                 let core = self.new_device(preceding, event, admit(proposal)?)?;
                 devices.push(DeviceEntry {
@@ -348,7 +345,6 @@ impl Identity {
             policy: preceding.policy,
             devices,
         };
-        // The successor must be a valid state.
         next.encode(self.domain)?;
         Ok((next, admitted))
     }

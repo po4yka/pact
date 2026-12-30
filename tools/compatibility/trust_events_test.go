@@ -7,15 +7,11 @@ import (
 	"testing"
 )
 
-// The vectors of the trust events, the self-revocation and the admission of
-// version 1 (protocol/schemas/trust.md and admission.md). Each signature is
-// real, so the release verifier accepts or rejects each case for itself.
-
 type trustDevice struct {
 	management, approval deviceSigner
 	keys                 [][]byte
 	core                 []byte
-	id, bundleHash       []byte // encoded byte strings
+	id, bundleHash       []byte
 }
 
 func newTrustDevice(t *testing.T, seed byte) trustDevice {
@@ -31,12 +27,10 @@ func newTrustDevice(t *testing.T, seed byte) trustDevice {
 	return d
 }
 
-// signingHash is the hash of the management (1) or approval (2) bundle.
 func (d trustDevice) signingHash(purpose uint64) []byte {
 	return bstr(digest512(array(tstr("Pact/SigningBundle/1"), d.bundleHash, cborUint(purpose), d.keys[purpose-1])))
 }
 
-// signedPayload is the signed-payload map of CAPSULE-FORMAT.md without evidence.
 func signedPayload(t *testing.T, s deviceSigner, message []byte) []byte {
 	t.Helper()
 	return cborMap(cborUint(0), bstr(message), cborUint(1), bstr(s.signClassic(t, message, true)),
@@ -45,7 +39,7 @@ func signedPayload(t *testing.T, s deviceSigner, message []byte) []byte {
 
 type trustHead struct {
 	version uint64
-	hash    []byte // encoded byte string
+	hash    []byte
 }
 
 func (h trustHead) item() []byte { return array(cborUint(h.version), h.hash) }
@@ -113,7 +107,6 @@ func trustEventVectors(t *testing.T) []vector {
 	back := trustEvent{1, 0, 3, after.hash, id(0x73), c.bundleHash, 0, 2, policyHash, null}
 	ofB := trustEvent{3, 0, 2, head.hash, id(0x74), b.bundleHash, 0, 0, policyHash, null}
 
-	// The admission of the new device by device A.
 	member, admissionID := id(0x22), id(0x81)
 	name := tstr("Second phone")
 	transcript := array(tstr("Pact/Admission/1"), admissionID, member, a.bundleHash, n.bundleHash, head.hash,
@@ -136,11 +129,9 @@ func trustEventVectors(t *testing.T) []vector {
 	selfHash := digest512(array(tstr("Pact/SelfRevocation/1"), array(b.bundleHash)))
 	selfMessage := endorsementMessage(b, head, selfHash)
 	selfRevocation := signedPayload(t, b.management, selfMessage)
-	// The same message with a recipient, which the identity scope does not have.
 	zero := bstr(make([]byte, 32))
 	addressed := signedObject(4, 1, b.signingHash(1), b.id, member, zero, head.item(), array(cborUint(1), bstr(selfHash)))
 
-	// The decoders reject these events, so they need no signature.
 	reserved := func(change func(*trustEvent)) []byte {
 		e := revocation
 		change(&e)

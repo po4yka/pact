@@ -22,7 +22,6 @@ fn the_codecs_reproduce_or_refuse_each_row() {
                     "{name}"
                 );
             }
-            // The tests of the events and of the sequence have these rows.
             "ok" | "value" | "invalid" | "stale" => {}
             other => panic!("unknown outcome {other} of {name}"),
         }

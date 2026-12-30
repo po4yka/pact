@@ -64,7 +64,6 @@ fn the_admitting_device_reproduces_each_message() {
         admission.event(&own, [0x75; 32], &evidence).unwrap(),
         envelope.event
     );
-    // The evidence of one admission does not go into the event of another one.
     let (request, ..) = new_device();
     let other = Selection {
         id: [0x82; 32],
@@ -126,11 +125,11 @@ fn the_new_device_reproduces_its_messages_and_joins() {
     assert_eq!(joined.member(), member());
 }
 
+/// Device C has no management permission. The case with another core names another hash, so no other rule refuses the core.
 #[test]
 #[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn the_admitting_device_refuses_a_wrong_start() {
     let invalid = Some(ErrorCategory::InvalidEvidence);
-    // Device C has no management permission.
     assert_eq!(start(&identity(), "core C").err(), invalid);
 
     let mut marked = identity();
@@ -155,7 +154,6 @@ fn the_admitting_device_refuses_a_wrong_start() {
         .err()
     };
     let new = "core of the new device";
-    // Another core than the scanned one. The code names another hash, so no other rule refuses the core.
     let other_hash = Request {
         bundle: hash_of("core B"),
         ..request.clone()
@@ -241,7 +239,6 @@ fn a_failed_join_keeps_the_waiting_self_revocations() {
     let mut waiting = WaitingRevocations::default();
     assert!(waiting.keep(self_revocation("self-revocation")));
     let envelope = item("admission");
-    // The start conditions apply again when the device joins.
     let with_contact = Newcomer {
         has_contact: true,
         ..newcomer
@@ -250,7 +247,6 @@ fn a_failed_join_keeps_the_waiting_self_revocations() {
         joining.join(&with_contact, &mut waiting, &envelope).err(),
         Some(ErrorCategory::StaleState)
     );
-    // Another event does not admit this device.
     assert_eq!(
         joining
             .join(&newcomer, &mut waiting, &item("revocation"))
@@ -319,6 +315,7 @@ fn signed_over(change: fn(&mut Transcript)) -> Result<Outcome, ErrorCategory> {
     apply(&mut identity(), &endorsed(evidence_of(&items)))
 }
 
+/// Device A endorsed, so device B cannot be the admitting device.
 #[test]
 #[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_contact_refuses_a_wrong_transcript() {
@@ -329,10 +326,10 @@ fn a_contact_refuses_a_wrong_transcript() {
         invalid
     );
     assert_eq!(signed_over(|t| t.management = true), invalid);
-    // Device A endorsed, so device B cannot be the admitting device.
     assert_eq!(signed_over(|t| t.admitting = hash_of("core B")), invalid);
 }
 
+/// The relationship of an admission is zero (`admission.md`, "Messages").
 #[test]
 #[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_contact_refuses_wrong_evidence() {
@@ -345,7 +342,6 @@ fn a_contact_refuses_wrong_evidence() {
     let by_management = sign(NEW, &possession.message);
     assert_eq!(with_item(2, by_management.encode().unwrap()), invalid);
 
-    // The relationship of an admission is zero (`admission.md`, "Messages").
     let [_, acknowledgment] = answers();
     let mut message = acknowledgment.message;
     let zero = [&[0x58, 0x20][..], &[0; 32]].concat();

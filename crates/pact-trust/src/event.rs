@@ -69,9 +69,9 @@ impl TrustEvent {
     /// The largest size of an encoded event body in bytes.
     pub const MAX_LEN: usize = 384;
 
+    /// Refuses a body that violates the registry. No state has version 0, so no event makes version 1.
     fn check(&self) -> Result<(), ErrorCategory> {
         let revoked = !self.management && self.approval == ApprovalPermission::None;
-        // No state has version 0, so no event makes version 1.
         if self.id == [0; 32]
             || self.version.get() < 2
             || revoked != (self.kind == EventKind::Revocation)

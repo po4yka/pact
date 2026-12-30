@@ -55,6 +55,7 @@ fn a_revocation_ends_the_trust_in_the_device() {
     assert!(identity.trusted(hash_of("core A")).is_some());
 }
 
+/// The same event with another endorsement is the same transition. An admission for a used state is also a conflict.
 #[test]
 #[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_second_event_for_one_state_is_a_conflict() {
@@ -67,7 +68,6 @@ fn a_second_event_for_one_state_is_a_conflict() {
         apply(&mut identity, &item("revocation")),
         Ok(Outcome::Duplicate)
     );
-    // The same event with another endorsement is the same transition.
     assert_eq!(
         apply(&mut identity, &item("revocation endorsed by B")),
         Ok(Outcome::Duplicate)
@@ -84,7 +84,6 @@ fn a_second_event_for_one_state_is_a_conflict() {
         Ok(Outcome::Conflict)
     );
     assert_eq!(identity.state().version.get(), 2);
-    // An admission for a used state is also a conflict.
     let mut identity = self::identity();
     assert_eq!(
         apply(&mut identity, &item("revocation")),
@@ -96,11 +95,11 @@ fn a_second_event_for_one_state_is_a_conflict() {
     );
 }
 
+/// The check of the evidence passes, so only the limit can refuse the event.
 #[test]
 #[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_full_state_admits_no_device() {
     let mut full = state("state");
-    // 13 more devices make 16.
     for n in 0xf0..=0xfc_u8 {
         let mut entry = full.devices[0];
         entry.device = DeviceId::from_bytes([n; 32]);
@@ -127,7 +126,6 @@ fn a_full_state_admits_no_device() {
     )
     .unwrap();
     envelope.endorsements = vec![sign(A, &message)];
-    // The check of the evidence passes, so only the limit can refuse the event.
     let accepted = identity.accept(
         &envelope.encode().unwrap(),
         &mut WaitingRevocations::default(),
@@ -167,7 +165,6 @@ fn two_endorsements_count_only_distinct_devices() {
         apply(&mut identity(), &envelope.encode().unwrap()),
         Ok(Outcome::Applied)
     );
-    // One invalid signature refuses the envelope, although the other is valid.
     envelope.endorsements[1].classic[0] ^= 1;
     assert_eq!(
         apply(&mut identity(), &envelope.encode().unwrap()),
@@ -175,6 +172,7 @@ fn two_endorsements_count_only_distinct_devices() {
     );
 }
 
+/// The endorsement of a marked device does not count.
 #[test]
 #[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_self_revocation_marks_the_device() {
@@ -192,7 +190,6 @@ fn a_self_revocation_marks_the_device() {
         [b]
     );
     assert_eq!(identity.state(), &state("state"));
-    // The endorsement of a marked device does not count.
     assert_eq!(
         apply(&mut identity, &item("revocation endorsed by B")),
         Err(ErrorCategory::InvalidEvidence)
@@ -204,6 +201,7 @@ fn a_self_revocation_marks_the_device() {
     assert_eq!(identity.trusted(b), None);
 }
 
+/// A valid management signature over another payload also fails: B endorsed the revocation of C, not its own.
 #[test]
 #[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_self_revocation_needs_the_management_key_and_the_policy_path() {
@@ -213,7 +211,6 @@ fn a_self_revocation_needs_the_management_key_and_the_policy_path() {
         Err(ErrorCategory::InvalidEvidence)
     );
 
-    // A valid management signature over another payload: B endorsed the revocation of C, not its own.
     let mut envelope = Envelope::decode(&item("revocation endorsed by B")).unwrap();
     let other = SelfRevocation::new(DOMAIN, envelope.endorsements.remove(0)).unwrap();
     assert_eq!(

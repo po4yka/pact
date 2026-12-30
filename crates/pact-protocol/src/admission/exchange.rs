@@ -292,7 +292,6 @@ impl Admission {
         self.verify_possession(possession)?;
         let received = self.verify_acknowledgment(acknowledgment)?;
         let equal = checked(&challenge).is_ok() && challenge.matches(received);
-        // The admitting device uses the challenge once and then deletes it.
         drop(challenge);
         if !equal {
             return Err(ErrorCategory::InvalidEvidence);

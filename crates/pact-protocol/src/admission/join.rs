@@ -61,7 +61,6 @@ fn check<'a>(
     {
         return Err(ErrorCategory::InvalidEvidence);
     }
-    // Types 14 and 12 do not use the core of the admitting device.
     let admission = Admission::new(
         domain,
         transcript,
@@ -143,7 +142,7 @@ impl Joining {
     ///
     /// - [`ErrorCategory::StaleState`] if this device has a contact or another device.
     /// - [`ErrorCategory::MalformedInput`] if an item violates its registry.
-    /// - [`ErrorCategory::InvalidEvidence`] if the items do not agree with the code, with each other or with the own values.
+    /// - [`ErrorCategory::InvalidEvidence`] if the items do not agree with the code, with each other or with the own values, or if the two routes are equal. The number of cores is checked before a core is decoded.
     pub fn receive(
         domain: Domain,
         own: &Newcomer<'_>,
@@ -151,14 +150,12 @@ impl Joining {
         package: &Package,
     ) -> Result<Self, ErrorCategory> {
         own.may_join()?;
-        // The two receivers make different routes (`admission.md`).
         if grant.route == own.request.route {
             return Err(ErrorCategory::InvalidEvidence);
         }
         let transcript = Transcript::decode(domain, &package.transcript)?;
         let policy = IdentityPolicy::decode(domain, &package.policy)?;
         let state = TrustState::decode(domain, &package.state)?;
-        // Exactly one core for each device with a permission. The count limits the decodes below.
         let active = state.devices.iter().filter(|entry| entry.is_active());
         if active.count() != package.bundles.len() {
             return Err(ErrorCategory::InvalidEvidence);
@@ -203,7 +200,7 @@ impl Joining {
         &self.admission
     }
 
-    /// Verifies the event of step 7 and returns the record that replaces the first identity of this device. The caller checks the start conditions again in the same transaction through `own`.
+    /// Verifies the event of step 7 and returns the record that replaces the first identity of this device. The caller checks the start conditions again in the same transaction through `own`. A call that fails keeps each waiting entry.
     ///
     /// # Errors
     ///
@@ -217,7 +214,6 @@ impl Joining {
         own.may_join()?;
         let domain = self.admission.domain();
         let member = self.admission.transcript().member;
-        // A failed call keeps each waiting entry, so a second call sees it again.
         let mut rest = waiting.clone();
         let mut identity = Identity::new(
             domain,
@@ -234,7 +230,6 @@ impl Joining {
             }
             Ok(core)
         })?;
-        // Another type of event does not check the evidence. Only the admission of this device puts it into the state.
         let new = self.admission.transcript().new;
         if !identity
             .state()

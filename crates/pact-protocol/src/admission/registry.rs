@@ -208,7 +208,6 @@ impl Transcript {
             name: read_name(&mut r)?,
         };
         r.finish()?;
-        // The encoder also has the rules that relate the fields.
         if transcript.encode(domain)? != bytes {
             return Err(ErrorCategory::MalformedInput);
         }

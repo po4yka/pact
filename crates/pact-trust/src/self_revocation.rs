@@ -86,7 +86,7 @@ impl SelfRevocation {
             .is_ok_and(|hash| hash == self.fields.signing)
     }
 
-    /// Verifies the event against a core from the store and returns the revoked bundle hash. The core never comes from the event.
+    /// Verifies the event against a core from the store and returns the revoked bundle hash. The core never comes from the event. The whole message must be the one of this core, also in its encoding.
     ///
     /// # Errors
     ///
@@ -98,7 +98,6 @@ impl SelfRevocation {
         core: &DeviceKeyBundle,
     ) -> Result<KeyBundleHash, ErrorCategory> {
         let head = (self.fields.version, self.fields.state);
-        // The whole message must be the one of this core, also in its encoding.
         if self.signed.message != self_revocation_input(domain, core, head)? {
             return Err(ErrorCategory::InvalidEvidence);
         }
