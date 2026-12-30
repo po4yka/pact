@@ -18,7 +18,7 @@ import java.security.ProviderException
 import java.security.Signature
 import java.security.spec.ECGenParameterSpec
 
-private const val KEYSTORE = "AndroidKeyStore"
+internal const val KEYSTORE = "AndroidKeyStore"
 private const val AUTHENTICATORS =
     KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL
 private const val CLASSIC_ALGORITHM = "SHA256withECDSA"
@@ -78,8 +78,7 @@ public class ApprovalKeyStore {
                 else -> APPROVAL_CLASSIC_ALIAS
             }
         val key = checkedKey(alias, quantum)
-        val algorithm = if (quantum) KeyProperties.KEY_ALGORITHM_ML_DSA_87 else CLASSIC_ALGORITHM
-        Signature.getInstance(algorithm).apply { initSign(key) }
+        Signature.getInstance(signatureAlgorithm(quantum)).apply { initSign(key) }
     }
 
     private fun publicKeys(classicAlias: String, quantumAlias: String): ApprovalPublicKeys =
@@ -101,62 +100,16 @@ public class ApprovalKeyStore {
         val key = store.getKey(alias, null) as? PrivateKey ?: throw ProviderException()
         val info =
             KeyFactory.getInstance(key.algorithm, KEYSTORE).getKeySpec(key, KeyInfo::class.java)
-        val digest = if (quantum) KeyProperties.DIGEST_NONE else KeyProperties.DIGEST_SHA256
-        require(
-            info.securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT ||
-                info.securityLevel == KeyProperties.SECURITY_LEVEL_STRONGBOX,
-        )
-        require(
-            info.isUserAuthenticationRequired &&
-                info.isUserAuthenticationRequirementEnforcedBySecureHardware &&
-                info.userAuthenticationValidityDurationSeconds in -1..0 &&
-                info.userAuthenticationType == AUTHENTICATORS &&
-                !info.isInvalidatedByBiometricEnrollment &&
-                info.isUnlockedDeviceRequired,
-        )
-        require(
-            info.keystoreAlias == alias &&
-                info.digests.singleOrNull() == digest &&
-                info.origin == KeyProperties.ORIGIN_GENERATED &&
-                info.purposes == KeyProperties.PURPOSE_SIGN,
-        )
+        SigningKeyProtection.of(info)
+            .requireRule(alias, quantum, AUTHENTICATORS, invalidatedByEnrollment = false)
         return key
     }
 
     @Synchronized
     private fun ensure(alias: String, quantum: Boolean) {
         if (store.containsAlias(alias)) return
-        val spec =
-            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_SIGN)
-                .setUnlockedDeviceRequired(true)
-                .setUserAuthenticationRequired(true)
-                .setUserAuthenticationParameters(0, AUTHENTICATORS)
-                .setInvalidatedByBiometricEnrollment(false)
-        val algorithm =
-            if (quantum) {
-                spec.setDigests(KeyProperties.DIGEST_NONE)
-                KeyProperties.KEY_ALGORITHM_ML_DSA_87
-            } else {
-                spec.setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
-                spec.setDigests(KeyProperties.DIGEST_SHA256)
-                KeyProperties.KEY_ALGORITHM_EC
-            }
-        KeyPairGenerator.getInstance(algorithm, KEYSTORE).run {
-            initialize(spec.build())
-            generateKeyPair()
-        }
+        generateSigningKey(alias, quantum, AUTHENTICATORS, invalidatedByEnrollment = false)
     }
-
-    private fun <T> keystoreCall(block: () -> T): T =
-        try {
-            block()
-        } catch (_: GeneralSecurityException) {
-            throw DecisionException(DecisionFailure.Unavailable)
-        } catch (_: ProviderException) {
-            throw DecisionException(DecisionFailure.Unavailable)
-        } catch (_: IllegalArgumentException) {
-            throw DecisionException(DecisionFailure.Unavailable)
-        }
 
     private companion object {
         const val APPROVAL_CLASSIC_ALIAS = "pact.approval.classic"
@@ -165,3 +118,114 @@ public class ApprovalKeyStore {
         const val MANAGEMENT_QUANTUM_ALIAS = "pact.management.quantum"
     }
 }
+
+internal fun signatureAlgorithm(quantum: Boolean): String =
+    if (quantum) KeyProperties.KEY_ALGORITHM_ML_DSA_87 else CLASSIC_ALGORITHM
+
+/**
+ * Makes one Keystore signing key that needs one authorization of [authenticators] for each
+ * signature and an unlocked device: an ML-DSA-87 key for [quantum], a P-256 key otherwise.
+ */
+internal fun generateSigningKey(
+    alias: String,
+    quantum: Boolean,
+    authenticators: Int,
+    invalidatedByEnrollment: Boolean,
+) {
+    val spec =
+        KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_SIGN)
+            .setUnlockedDeviceRequired(true)
+            .setUserAuthenticationRequired(true)
+            .setUserAuthenticationParameters(0, authenticators)
+            .setInvalidatedByBiometricEnrollment(invalidatedByEnrollment)
+    val algorithm =
+        if (quantum) {
+            spec.setDigests(KeyProperties.DIGEST_NONE)
+            KeyProperties.KEY_ALGORITHM_ML_DSA_87
+        } else {
+            spec.setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
+            spec.setDigests(KeyProperties.DIGEST_SHA256)
+            KeyProperties.KEY_ALGORITHM_EC
+        }
+    KeyPairGenerator.getInstance(algorithm, KEYSTORE).run {
+        initialize(spec.build())
+        generateKeyPair()
+    }
+}
+
+/** The restrictions that KeyInfo reports for one signing key. */
+internal data class SigningKeyProtection(
+    val securityLevel: Int,
+    val authenticationRequired: Boolean,
+    val hardwareEnforced: Boolean,
+    val validitySeconds: Int,
+    val authenticators: Int,
+    val invalidatedByEnrollment: Boolean,
+    val unlockedDeviceRequired: Boolean,
+    val alias: String,
+    val digests: List<String>,
+    val origin: Int,
+    val purposes: Int,
+) {
+    /**
+     * Checks that the key is in StrongBox or the trusted execution environment and has exactly
+     * these restrictions.
+     *
+     * @throws IllegalArgumentException if it does not.
+     */
+    fun requireRule(
+        alias: String,
+        quantum: Boolean,
+        authenticators: Int,
+        invalidatedByEnrollment: Boolean,
+    ) {
+        require(
+            securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT ||
+                securityLevel == KeyProperties.SECURITY_LEVEL_STRONGBOX,
+        )
+        require(
+            authenticationRequired &&
+                hardwareEnforced &&
+                validitySeconds in -1..0 &&
+                this.authenticators == authenticators &&
+                this.invalidatedByEnrollment == invalidatedByEnrollment &&
+                unlockedDeviceRequired,
+        )
+        val digest = if (quantum) KeyProperties.DIGEST_NONE else KeyProperties.DIGEST_SHA256
+        require(
+            this.alias == alias &&
+                digests.singleOrNull() == digest &&
+                origin == KeyProperties.ORIGIN_GENERATED &&
+                purposes == KeyProperties.PURPOSE_SIGN,
+        )
+    }
+
+    companion object {
+        fun of(info: KeyInfo): SigningKeyProtection =
+            SigningKeyProtection(
+                securityLevel = info.securityLevel,
+                authenticationRequired = info.isUserAuthenticationRequired,
+                hardwareEnforced = info.isUserAuthenticationRequirementEnforcedBySecureHardware,
+                validitySeconds = info.userAuthenticationValidityDurationSeconds,
+                authenticators = info.userAuthenticationType,
+                invalidatedByEnrollment = info.isInvalidatedByBiometricEnrollment,
+                unlockedDeviceRequired = info.isUnlockedDeviceRequired,
+                alias = info.keystoreAlias,
+                digests = info.digests.toList(),
+                origin = info.origin,
+                purposes = info.purposes,
+            )
+    }
+}
+
+/** Maps each failure of a Keystore call to [DecisionFailure.Unavailable]. */
+internal fun <T> keystoreCall(block: () -> T): T =
+    try {
+        block()
+    } catch (_: GeneralSecurityException) {
+        throw DecisionException(DecisionFailure.Unavailable)
+    } catch (_: ProviderException) {
+        throw DecisionException(DecisionFailure.Unavailable)
+    } catch (_: IllegalArgumentException) {
+        throw DecisionException(DecisionFailure.Unavailable)
+    }
