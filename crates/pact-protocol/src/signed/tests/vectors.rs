@@ -73,7 +73,7 @@ fn the_verifier_gives_the_outcome_of_each_signature_vector() {
         };
         assert_eq!(result, expected, "{name}");
     }
-    assert_eq!(cases, 12);
+    assert_eq!(cases, 13);
     let (classic, quantum) = signatures(&values["message"]);
     assert_eq!(values["classic"], classic);
     assert_eq!(values["quantum"], quantum);

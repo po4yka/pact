@@ -24,6 +24,7 @@ use crate::response::Payload;
 mod contacts;
 mod messages;
 mod offers;
+mod remote;
 mod vectors;
 
 const DOMAIN: Domain = Domain::PRODUCTION;

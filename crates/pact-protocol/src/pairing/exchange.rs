@@ -11,7 +11,7 @@ use pact_types::{
 };
 use zeroize::{Zeroize, Zeroizing};
 
-use super::{Party, Role, offer::write_optional_hash};
+use super::{Party, Path, Role, offer::write_optional_hash, remote::label};
 use crate::response::Payload;
 
 const PROTOCOL_VERSION: u64 = 1;
@@ -55,6 +55,7 @@ fn secret_writer() -> Writer {
 /// pairing are over the transcript of these values.
 #[derive(Clone, Debug)]
 pub struct Exchange {
+    path: Path,
     role: Role,
     own: Party,
     peer: Party,
@@ -68,7 +69,7 @@ impl Exchange {
     pub const MAX_MESSAGE_LEN: usize = 2048;
     const MAX_TRANSCRIPT_LEN: usize = 1024;
 
-    /// Joins the two parties.
+    /// Joins the two parties of a pairing in person.
     ///
     /// # Errors
     ///
@@ -82,11 +83,23 @@ impl Exchange {
         relationship: RelationshipId,
         policy: RelationshipPolicy,
     ) -> Result<Self, ErrorCategory> {
+        Self::on(Path::InPerson, role, own, peer, relationship, policy)
+    }
+
+    pub(super) fn on(
+        path: Path,
+        role: Role,
+        own: Party,
+        peer: Party,
+        relationship: RelationshipId,
+        policy: RelationshipPolicy,
+    ) -> Result<Self, ErrorCategory> {
         own.refuse_repeated(&peer)?;
         if relationship.as_bytes() == &[0; 32] {
             return Err(ErrorCategory::InvalidEvidence);
         }
         let mut exchange = Self {
+            path,
             role,
             own,
             peer,
@@ -101,7 +114,8 @@ impl Exchange {
     /// Opens the pairing confirmation of the initiator, the first message with
     /// the relationship and the policy. Returns the challenge of the peer. The
     /// caller must also reject a relationship that this device made or
-    /// accepted before, except in an exact copy of the accepted confirmation.
+    /// accepted before ([`super::refuse_used_relationship`]), except in an
+    /// exact copy of the accepted confirmation.
     ///
     /// # Errors
     ///
@@ -114,12 +128,25 @@ impl Exchange {
         peer: Party,
         confirmation: &Payload<'_>,
     ) -> Result<(Self, SecretBytes), ErrorCategory> {
+        Self::respond_on(Path::InPerson, own, peer, confirmation)
+    }
+
+    pub(super) fn respond_on(
+        path: Path,
+        own: Party,
+        peer: Party,
+        confirmation: &Payload<'_>,
+    ) -> Result<(Self, SecretBytes), ErrorCategory> {
         let domain = own.domain();
         let body = body(confirmation.message, domain.signed_object())?;
         let (transcript, policy, ..) = confirmation_fields(body)?;
-        let relationship = transcript_relationship(transcript, domain.transcript())?;
+        let relationship = transcript_relationship(transcript, label(path, domain))?;
         let policy = RelationshipPolicy::decode(domain, policy)?;
-        let exchange = Self::new(Role::Responder, own, peer, relationship, policy)?;
+        let new = match path {
+            Path::InPerson => Self::new,
+            Path::Remote => Self::remote,
+        };
+        let exchange = new(Role::Responder, own, peer, relationship, policy)?;
         let challenge = exchange.verify_confirmation(confirmation)?;
         Ok((exchange, challenge))
     }
@@ -313,7 +340,7 @@ impl Exchange {
         let domain = self.own.domain();
         let mut w = Writer::default();
         w.array(TRANSCRIPT_FIELDS)?;
-        w.text(domain.transcript())?;
+        w.text(label(self.path, domain))?;
         w.bytes(initiator.pairing.as_bytes())?;
         w.bytes(&initiator.nonce)?;
         w.bytes(&responder.nonce)?;

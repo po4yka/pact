@@ -8,7 +8,7 @@ use pact_types::{
     TrustStateHash,
 };
 
-use super::Party;
+use super::{Party, Path};
 
 /// A device of a contact that completed a pairing with this device. Its values
 /// stay stored, and stay rejected, after a revocation or a replacement.
@@ -74,26 +74,36 @@ impl Action<'_> {
         Ok(())
     }
 
-    /// Refuses a peer of a remote pairing. The rules of [`Self::check`] apply,
-    /// and a remote pairing cannot change the biometric key of a stored
-    /// contact, because the messenger is usually behind the same passcode
-    /// (ADR-054). It also cannot replace a contact (`remote-pairing.md`).
+    /// Refuses a peer of a remote pairing. The rules of [`Self::check`] apply.
+    /// A remote pairing also cannot replace a contact, cannot touch a contact
+    /// with a pairing in person (`remote-pairing.md`), and cannot change the
+    /// biometric key of a stored contact, because the messenger is usually
+    /// behind the same passcode (ADR-054).
     ///
-    /// The caller must first refuse an action for a contact with a pairing in
-    /// person. [`KnownDevice`] does not say how a relationship was paired.
+    /// `contact` is [`Path::Remote`] only if no phone of the selected person, also
+    /// a revoked one, has a pairing in person. It has no meaning for a new
+    /// contact.
     ///
     /// # Errors
     ///
     /// [`ErrorCategory::InvalidEvidence`] for such a peer.
-    pub fn check_remote(&self, peer: &Party, known: &[KnownDevice]) -> Result<(), ErrorCategory> {
+    pub fn check_remote(
+        &self,
+        peer: &Party,
+        known: &[KnownDevice],
+        contact: Path,
+    ) -> Result<(), ErrorCategory> {
         self.check(peer, known)?;
         let permitted = match self {
             Self::NewContact => true,
-            Self::AddDevice { .. } => peer.biometric().is_none(),
+            Self::AddDevice { .. } => contact == Path::Remote && peer.biometric().is_none(),
             Self::ReplaceContact { .. } => false,
-            Self::ChangeRelationship { device, .. } => known.iter().any(|k| {
-                k.active && k.device == *device && k.biometric.as_ref() == peer.biometric()
-            }),
+            Self::ChangeRelationship { device, .. } => {
+                contact == Path::Remote
+                    && known.iter().any(|k| {
+                        k.active && k.device == *device && k.biometric.as_ref() == peer.biometric()
+                    })
+            }
         };
         if permitted {
             Ok(())
@@ -147,6 +157,26 @@ impl Action<'_> {
             || (!changes && repeats)
             || (!same_person && (listed || peer.offer().member == known.member))
     }
+}
+
+/// The rule of `pairing.md` for the `relationship_id` in the type 13 of an
+/// initiator: refuses a value that this device made or accepted before, also in
+/// a pairing that failed or ended, or that a contact has. An exact copy of the
+/// type 13 that the exchange accepted is a resend, and the caller does not
+/// check it again.
+///
+/// # Errors
+///
+/// [`ErrorCategory::InvalidEvidence`] for such a relationship.
+pub fn refuse_used_relationship(
+    relationship: RelationshipId,
+    used: &[RelationshipId],
+    known: &[KnownDevice],
+) -> Result<(), ErrorCategory> {
+    if used.contains(&relationship) {
+        return Err(ErrorCategory::InvalidEvidence);
+    }
+    refuse_known_relationship(relationship, known)
 }
 
 /// Refuses a relationship that a contact already has.
