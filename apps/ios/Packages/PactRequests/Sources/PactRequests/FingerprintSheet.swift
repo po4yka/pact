@@ -13,6 +13,9 @@ final class OpenFingerprint: Identifiable {
     let fingerprint: String
     /// The number of the row where the user reads. It is only a memory aid.
     var marked: Int?
+    /// The last code that the user pasted. It never changes the contact.
+    private(set) var pasted: PastedFingerprint?
+    var showsComparison = false
 
     init(_ contact: SavedContact) {
         self.contact = contact
@@ -25,12 +28,34 @@ final class OpenFingerprint: Identifiable {
     }
 
     func mark(_ row: Int) { marked = marked == row ? nil : row }
+
+    /// The sheet of this phone has no comparison: the user cannot get this code from a contact.
+    var canCompare: Bool { contact != nil }
+
+    func compare(_ text: String?, copiedFromPact: Bool) {
+        guard canCompare else { return }
+        let result = PastedFingerprint(text, saved: fingerprint, copiedFromPact: copiedFromPact)
+        pasted = result
+        if let problem = result.problem {
+            AccessibilityNotification.Announcement(String(localized: problem)).post()
+        } else if case .compared(let comparison) = result {
+            showsComparison = true
+            let status = comparison.status
+            let message = [status.label, status.detail].compactMap(\.self)
+                .map { String(localized: $0) }.joined(separator: ". ")
+            Task {
+                try? await Task.sleep(for: NewContact.announcementDelay)
+                guard pasted == result else { return }
+                AccessibilityNotification.Announcement(message).post()
+            }
+        }
+    }
 }
 
 /// The full fingerprint of one device in numbered rows of 16 large characters. The user can copy
 /// a row, all characters, or a selected part.
 struct FingerprintSheet: View {
-    let open: OpenFingerprint
+    @Bindable var open: OpenFingerprint
     let close: () -> Void
     /// The last copy: a row number, or 0 for all characters.
     @State private var copied: Int?
@@ -44,9 +69,7 @@ struct FingerprintSheet: View {
     var content: some View {
         List {
             Section {
-                owner
-                    .accessibilityElement(children: .combine)
-                    .listRowBackground(Color.clear)
+                FingerprintOwner(contact: open.contact)
             }
             Section {
                 ForEach(Array(rows.enumerated()), id: \.offset) { index, code in
@@ -75,6 +98,9 @@ struct FingerprintSheet: View {
             } footer: {
                 if let copied { Text(status(of: copied)).foregroundStyle(Color(uiColor: .label)) }
             }
+            if open.canCompare {
+                FingerprintPasteSection(open: open, title: requestsText("Compare a copied code"))
+            }
         }
         .tint(Color(uiColor: .label))
         .navigationTitle(Text(requestsText("Device fingerprint")))
@@ -84,27 +110,14 @@ struct FingerprintSheet: View {
                 Button(requestsText("Close")) { close() }
             }
         }
+        .navigationDestination(isPresented: $open.showsComparison) {
+            FingerprintComparisonScreen(open: open, close: close)
+        }
         .task(id: copies) {
             guard copies > 0 else { return }
             try? await Task.sleep(for: .seconds(2))
             guard !Task.isCancelled else { return }
             copied = nil
-        }
-    }
-
-    private var owner: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            if let contact = open.contact {
-                if let alias = contact.localAlias {
-                    Text(requestsText("Local name")).font(.subheadline)
-                    Text(verbatim: alias).font(.headline).padding(.bottom, 8)
-                }
-                Text(requestsText("Device name (self-reported)")).font(.subheadline)
-                Text(verbatim: contact.name)
-                    .font(contact.localAlias == nil ? .headline : .body)
-            } else {
-                Text(requestsText("This phone")).font(.headline)
-            }
         }
     }
 
@@ -200,6 +213,29 @@ struct FingerprintSheet: View {
 
     private func status(of row: Int) -> LocalizedStringResource {
         row == 0 ? requestsText("Copied") : requestsText("Row \(row) copied.")
+    }
+}
+
+/// The names of the device whose fingerprint is on the screen. Nil is this phone.
+struct FingerprintOwner: View {
+    let contact: SavedContact?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let contact {
+                if let alias = contact.localAlias {
+                    Text(requestsText("Local name")).font(.subheadline)
+                    Text(verbatim: alias).font(.headline).padding(.bottom, 8)
+                }
+                Text(requestsText("Device name (self-reported)")).font(.subheadline)
+                Text(verbatim: contact.name)
+                    .font(contact.localAlias == nil ? .headline : .body)
+            } else {
+                Text(requestsText("This phone")).font(.headline)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .listRowBackground(Color.clear)
     }
 }
 
