@@ -7,16 +7,18 @@ use pact_crypto::vault::digest;
 use pact_trust::{DeviceKeyBundle, Domain, IdentityPolicy, SigningKeys, TrustState};
 use pact_types::{ErrorCategory, KeyBundleHash, MemberReference, PairingId, RoutingReference};
 
-use super::Role;
+use super::{Path, Role};
 use crate::{CriticalText, TrustHead};
 
 const FORMAT_VERSION: u64 = 1;
 const OFFER_FIELDS: u64 = 8;
 
-/// The content of the scanned QR code of one device (steps 1 and 3).
+/// The commitment of one device to its offer (steps 1 and 3): in person the
+/// content of the scanned QR code, and on the remote path the content of the
+/// text.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Commitment {
-    /// The role of the device that shows the code.
+    /// The role of the device that made the commitment.
     pub role: Role,
     /// The pairing.
     pub pairing: PairingId,
@@ -28,35 +30,48 @@ impl Commitment {
     /// The largest size of an encoded commitment in bytes.
     pub const MAX_LEN: usize = 128;
 
-    /// Encodes the commitment.
+    /// Encodes the commitment for the QR code of the pairing in person.
     ///
     /// # Errors
     ///
     /// [`ErrorCategory::InternalFailure`] if the encoder fails.
     pub fn encode(&self) -> Result<Vec<u8>, ErrorCategory> {
+        self.encode_on(Path::InPerson)
+    }
+
+    pub(super) fn encode_on(&self, path: Path) -> Result<Vec<u8>, ErrorCategory> {
         let mut w = Writer::default();
         w.array(4)?;
         w.uint(FORMAT_VERSION)?;
-        w.uint(self.role.value())?;
+        w.uint(path.code(self.role))?;
         w.bytes(self.pairing.as_bytes())?;
         w.bytes(&self.offer_hash)?;
         Ok(w.finish())
     }
 
-    /// Decodes a commitment. The bytes prove nothing alone: the user must scan
-    /// the other phone directly.
+    /// Decodes a commitment of the pairing in person. The bytes prove nothing
+    /// alone: the user must scan the other phone directly.
     ///
     /// # Errors
     ///
-    /// [`ErrorCategory::MalformedInput`] if the bytes violate the registry.
+    /// [`ErrorCategory::MalformedInput`] if the bytes violate the registry or
+    /// have the code of another path.
     pub fn decode(bytes: &[u8]) -> Result<Self, ErrorCategory> {
+        Self::decode_on(Path::InPerson, bytes)
+    }
+
+    pub(super) fn decode_on(path: Path, bytes: &[u8]) -> Result<Self, ErrorCategory> {
         if bytes.len() > Self::MAX_LEN {
             return Err(ErrorCategory::MalformedInput);
         }
         let mut r = Reader::new(bytes);
         r.array(4)?;
         r.require(FORMAT_VERSION)?;
-        let role = Role::from_value(r.uint()?)?;
+        let code = r.uint()?;
+        let role = [Role::Initiator, Role::Responder]
+            .into_iter()
+            .find(|role| path.code(*role) == code)
+            .ok_or(ErrorCategory::MalformedInput)?;
         let pairing = PairingId::from_bytes(r.fixed()?);
         let offer_hash = r.fixed()?;
         r.finish()?;
@@ -137,7 +152,7 @@ impl Offer {
             route: RoutingReference::from_bytes(r.fixed()?),
             bundle: KeyBundleHash::from_bytes(r.fixed()?),
             name: CriticalText::new(r.text(Self::MAX_NAME_LEN)?.to_owned())?,
-            biometric: read_optional_hash(&mut r)?,
+            biometric: optional(&mut r, |r| Ok(KeyBundleHash::from_bytes(r.fixed()?)))?,
         };
         r.finish()?;
         Ok(offer)
@@ -154,13 +169,17 @@ pub(super) fn write_optional_hash(
     }
 }
 
-fn read_optional_hash(r: &mut Reader<'_>) -> Result<Option<KeyBundleHash>, ErrorCategory> {
+/// Reads null, or one value with `read`.
+pub(super) fn optional<'a, T>(
+    r: &mut Reader<'a>,
+    read: impl FnOnce(&mut Reader<'a>) -> Result<T, ErrorCategory>,
+) -> Result<Option<T>, ErrorCategory> {
     let mut absent = r.clone();
     if absent.null().is_ok() {
         *r = absent;
         return Ok(None);
     }
-    Ok(Some(KeyBundleHash::from_bytes(r.fixed()?)))
+    read(r).map(Some)
 }
 
 /// The exact bytes of the items of steps 2 and 4.
@@ -240,7 +259,7 @@ impl Party {
         })
     }
 
-    /// Accepts the items of the peer for a scanned commitment. The items stay
+    /// Accepts the items of the peer for its commitment. The items stay
     /// unauthenticated until the signed messages are verified.
     ///
     /// # Errors
@@ -293,7 +312,7 @@ impl Party {
         })
     }
 
-    /// The commitment for the QR code of this device.
+    /// The commitment of this device, for its QR code or its text.
     ///
     /// # Errors
     ///

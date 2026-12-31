@@ -1,24 +1,51 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! The in-person pairing of two devices (`protocol/schemas/pairing.md`).
+//! The pairing of two devices (`protocol/schemas/pairing.md` and
+//! `protocol/schemas/remote-pairing.md`).
 //!
-//! Each device commits to its [`Offer`] in a scanned QR code. [`Party`] is an
-//! offer together with the bundle, the identity state and the identity policy
-//! that belong to it. [`Exchange`] makes and verifies the three signed messages
-//! over the transcript of both offers. [`Action`] refuses a peer that conflicts
-//! with a stored contact.
+//! Each device commits to its [`Offer`]: in person with a scanned QR code, and
+//! on the remote path with a text in a verified chat. [`Party`] is an offer
+//! together with the bundle, the identity state and the identity policy that
+//! belong to it. [`Exchange`] makes and verifies the three signed messages over
+//! the transcript of both offers. [`Action`] refuses a peer that conflicts with
+//! a stored contact. [`File`] carries the items and the capsules of the remote
+//! path.
 //!
-//! The registry is a candidate. No release build has a pairing screen.
+//! The registries are candidates. No release build has a pairing screen.
 
 mod contacts;
 mod exchange;
 mod offer;
+mod remote;
 
-pub use contacts::{Action, KnownDevice, refuse_known_relationship};
+pub use contacts::{Action, KnownDevice, refuse_known_relationship, refuse_used_relationship};
 pub use exchange::Exchange;
 pub use offer::{Commitment, Offer, Package, Party};
+pub use remote::{File, exchange_ended};
 
 use pact_types::ErrorCategory;
+
+/// The path that the user selects before the first step.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Path {
+    /// Two phones that scan each other (`pairing.md`).
+    InPerson,
+    /// A verified chat and files (`remote-pairing.md`).
+    Remote,
+}
+
+impl Path {
+    /// The code of `role` in a commitment of this path. The device admission
+    /// has the codes 3 and 4.
+    const fn code(self, role: Role) -> u64 {
+        match (self, role) {
+            (Self::InPerson, Role::Initiator) => 1,
+            (Self::InPerson, Role::Responder) => 2,
+            (Self::Remote, Role::Initiator) => 5,
+            (Self::Remote, Role::Responder) => 6,
+        }
+    }
+}
 
 /// The role of a device in one pairing.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
