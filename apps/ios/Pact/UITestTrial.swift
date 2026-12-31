@@ -6,6 +6,7 @@
     import Foundation
     import PactCoreFFI
     import PactHandover
+    import PactPlatform
     import PactRequests
     import Synchronization
     import SwiftUI
@@ -204,6 +205,20 @@
         func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
             try quantum(message, step: step, keys: \.keys)
         }
+
+        /// The fake phone did not turn the biometric key on.
+        func biometricKeys() throws(TrialFailure) -> TrialKeys? { nil }
+        func biometricKeyProblem() -> BiometricKeyProblem { .off }
+
+        func signBiometricClassic(_ message: Data, step: AuthorizationStep)
+            throws(TrialFailure) -> Data
+        { throw .unavailable }
+
+        func signBiometricQuantum(_ message: Data, step: AuthorizationStep)
+            throws(TrialFailure) -> Data
+        { throw .unavailable }
+
+        func confirmBiometricKey(reason: String) throws(BiometricKeyError) {}
 
         func managementClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
             -> Data

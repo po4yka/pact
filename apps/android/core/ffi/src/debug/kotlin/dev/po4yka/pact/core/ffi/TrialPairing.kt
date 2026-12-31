@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyNote
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPairing
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPairingChoice
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPairingStage
@@ -28,7 +29,15 @@ internal fun TrialPairing.toModel(): PairingProgress =
             permissions.map { PairingPermission(it.kind.toModel(), it.deferred) }.toImmutableList(),
         prompts = prompts.toInt(),
         contact = contact?.toModel(),
+        keyNote = biometricNote?.toModel(),
     )
+
+private fun TrialKeyNote.toModel(): PairingKeyNote =
+    when (this) {
+        TrialKeyNote.REPORTED -> PairingKeyNote.Reported
+        TrialKeyNote.NEW -> PairingKeyNote.New
+        TrialKeyNote.REMOVED -> PairingKeyNote.Removed
+    }
 
 private fun TrialPairingStage.toModel(): PairingStage =
     when (this) {

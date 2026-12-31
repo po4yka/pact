@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialBiometricKey
 import dev.po4yka.pact.core.ffi.generated.trial.TrialContactLink
 import dev.po4yka.pact.core.ffi.generated.trial.TrialDecision
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
@@ -91,24 +92,9 @@ class TrialMappingTest {
 
     @Test
     fun reviewCopiesEachValue() {
-        val review =
-            TrialReview(
-                historyRef = id,
-                operationId = id,
-                requesterFingerprint = "A1B2 C3D4",
-                requesterDevice = "Phone",
-                requesterTrust = TrialTrustState.CHANGE_PENDING,
-                terms = TrialReviewTerms.ContactCheck,
-                freshness = TrialFreshnessProfile.DEFERRED,
-                expiresAt = DEADLINE,
-                keyData = TrialKeyDataStatus.NOT_CURRENT,
-                permittedDecisions = listOf(TrialDecision.APPROVE, TrialDecision.DECLINE),
-                authorizationPrompts = 2u,
-                firstApprovalCommitted = true,
-                trustedConfirmationRequired = false,
-            )
+        val review = trialReview()
 
-        val model = review.toModel()
+        val model = review.toModel { false }
 
         assertEquals(HistoryRef(id.copyOf()), model.historyRef)
         assertEquals(OperationId(id), model.operationId)
@@ -127,7 +113,32 @@ class TrialMappingTest {
         val claim = review.copy(terms = TrialReviewTerms.ClaimConfirmation(payment))
         assertEquals(
             RequestTerms.ClaimConfirmation("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent"),
-            claim.toModel().terms,
+            claim.toModel { false }.terms,
+        )
+    }
+
+    @Test
+    fun eachReasonOfAKeyThatCannotSignHasItsOwnModelValue() {
+        val review = trialReview()
+        val missing = review.copy(biometricKey = TrialBiometricKey.MISSING)
+        val replaced = review.copy(biometricKey = TrialBiometricKey.REPLACED)
+        assertEquals(
+            listOf(
+                    BiometricKeyProblem.Ended,
+                    BiometricKeyProblem.Off,
+                    BiometricKeyProblem.Unknown,
+                    BiometricKeyProblem.Replaced,
+                    BiometricKeyProblem.Unknown,
+                )
+                .map(BiometricUse::Unusable),
+            listOf(
+                    missing.toModel { true },
+                    missing.toModel { false },
+                    missing.toModel { throw DecisionException(DecisionFailure.Unavailable) },
+                    replaced.toModel { false },
+                    review.copy(biometricKey = TrialBiometricKey.UNREADABLE).toModel { false },
+                )
+                .map { it.biometricKey },
         )
     }
 
@@ -149,8 +160,9 @@ class TrialMappingTest {
                         authorizationPrompts = 1u,
                         firstApprovalCommitted = false,
                         trustedConfirmationRequired = false,
+                        biometricKey = TrialBiometricKey.NOT_USED,
                     )
-                    .toModel()
+                    .toModel { false }
                     .requesterTrust
             }
         assertEquals(TrustState.entries, mapped)
@@ -318,6 +330,24 @@ class TrialMappingTest {
 
     private fun fact(subject: TrialFactSubject, status: TrialFactStatus): TrialResultFact =
         TrialResultFact(subject, status)
+
+    private fun trialReview() =
+        TrialReview(
+            historyRef = id,
+            operationId = id,
+            requesterFingerprint = "A1B2 C3D4",
+            requesterDevice = "Phone",
+            requesterTrust = TrialTrustState.CHANGE_PENDING,
+            terms = TrialReviewTerms.ContactCheck,
+            freshness = TrialFreshnessProfile.DEFERRED,
+            expiresAt = DEADLINE,
+            keyData = TrialKeyDataStatus.NOT_CURRENT,
+            permittedDecisions = listOf(TrialDecision.APPROVE, TrialDecision.DECLINE),
+            authorizationPrompts = 2u,
+            firstApprovalCommitted = true,
+            trustedConfirmationRequired = false,
+            biometricKey = TrialBiometricKey.NOT_USED,
+        )
 }
 
 private const val OPERATION_ID_SIZE = 32

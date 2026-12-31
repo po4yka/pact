@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactPlatform
     import PactRequests
     import Synchronization
 
@@ -21,6 +22,9 @@
         func finish() -> ApprovalError?
         /// Cancels the open prompt.
         func retire()
+        /// Settles an unconfirmed biometric key before a pairing offers it (ADR-054). The call
+        /// blocks its thread while a prompt shows.
+        func confirmBiometricKey(reason: String) throws(BiometricKeyError)
     }
 
     /// The session of the inbox on the trial path (ADR-038). It makes the
@@ -161,6 +165,9 @@
             let call = Task { () -> Result<Data, TrialFailure> in
                 defer { continuation.finish() }
                 do throws(TrialFailure) {
+                    if decision == .approve, review.biometricKey == .skipped {
+                        return .success(try await engine.approveWithoutBiometricKey(operation))
+                    }
                     return .success(try await engine.decide(operation, decision: decision))
                 } catch {
                     return .failure(error)
@@ -274,6 +281,7 @@
             choice: PairingChoice
         ) async throws(PairingFailure) -> PairingProgress {
             let name = chosen ?? deviceName
+            try await confirmBiometricKey()
             return try await pairing { engine throws(TrialFailure) in
                 try await engine.startPairing(deviceName: name, choice: choice)
             }
@@ -285,6 +293,7 @@
             packet: Data
         ) async throws(PairingFailure) -> PairingProgress {
             let name = chosen ?? deviceName
+            try await confirmBiometricKey()
             return try await pairing { engine throws(TrialFailure) in
                 try await engine.joinPairing(deviceName: name, choice: choice, packet: packet)
             }

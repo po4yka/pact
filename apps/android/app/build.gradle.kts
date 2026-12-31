@@ -87,6 +87,7 @@ dependencies {
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.compose.material3.adaptive.navigation.suite)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.navigation3.ui)
@@ -98,7 +99,6 @@ dependencies {
     debugImplementation(libs.androidx.camera.compose)
     debugImplementation(libs.zxing.core)
     debugImplementation(libs.mlkit.barcode.scanning)
-    debugImplementation(libs.androidx.lifecycle.runtime.compose)
 
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext.junit)

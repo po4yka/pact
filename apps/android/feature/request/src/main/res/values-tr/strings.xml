@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">Pact bu yanıtla eşleştirme başlatamıyor. Kişi, iki telefon arasındaki bir bağlantının parçası ya da bu telefonda bir kişi daha için yer yok. Başka bir yanıt seçin veya önce bir kişiyi kaldırın.</string>
     <string name="pairing_paused">Eşleştirme duraklatıldı. Aynı adımdan devam etmek için Pact’in kilidini açın ve eşleştirmeyi yeniden açın.</string>
     <string name="prompt_pairing">Eşleştirmeyi onayla</string>
+    <string name="biometric_key_stopped">Bu telefondaki biyometri değiştiği için biyometrik anahtarınız artık çalışmıyor. Ayarlar’dan yeni bir anahtar oluşturun veya kapatın.</string>
+    <string name="biometric_key_stopped_title">Biyometrik anahtarınız artık çalışmıyor</string>
+    <string name="approve_without_biometric_key">Biyometrik anahtar olmadan onayla</string>
+    <string name="approve_without_biometric_key_warning">Kişi, biyometrik anahtarınızı kullanmadığınızı görecek.</string>
+    <string name="fact_authorization">Yetkilendirme</string>
+    <string name="fact_signed_biometric">Bu telefonun biyometrik anahtarıyla imzalandı.</string>
+    <string name="fact_biometric_not_used">Bu telefonun biyometrik anahtarı kullanılmadı.</string>
+    <string name="contact_reports_biometric_key">Bu telefon bir biyometrik anahtar bildiriyor.</string>
+    <string name="do_not_expect_biometric_key">Bu telefonun biyometrik anahtarını bekleme</string>
+    <string name="do_not_expect_biometric_key_effect">Bu anahtar olmadan yapılan onaylar uyarı göstermez. Kişiyle yeni bir buluşma anahtarı yeniden belirler.</string>
+    <string name="biometric_key_not_expected">Bu anahtarı beklemiyorsunuz.</string>
+    <string name="pairing_new_biometric_key">Bu telefonun yeni bir biyometrik anahtarı var.</string>
+    <string name="pairing_no_biometric_key">Bu telefon biyometrik anahtar bildirmiyor.</string>
+    <string name="pairing_side_by_side">Yalnızca iki telefon yan yanayken onaylayın.</string>
+    <string name="biometric_key_off">Biyometrik anahtar bu telefonda kapalı. Bu kişiyle yeniden anahtar kullanmak için Ayarlar’dan açın, ardından kişiyle buluşup ilişkiyi değiştirin. Eşleştirme ekranında “Aynı telefonu kullanan bir kişi” seçeneğini seçin.</string>
+    <string name="biometric_key_review_ended">Bu telefondaki biyometri değiştiği için biyometrik anahtar artık çalışmıyor. Bu kişiyle yeniden anahtar kullanmak için Ayarlar’dan yeni bir anahtar oluşturun, ardından kişiyle buluşup ilişkiyi değiştirin. Eşleştirme ekranında “Aynı telefonu kullanan bir kişi” seçeneğini seçin.</string>
+    <string name="biometric_key_replaced">Bu kişi, bu telefondakinden farklı bir biyometrik anahtar kaydetmiş. Bu anahtarı kişiyle kullanmak için buluşup ilişkiyi değiştirin. Eşleştirme ekranında “Aynı telefonu kullanan bir kişi” seçeneğini seçin.</string>
+    <string name="biometric_key_unreadable">Pact şu anda biyometrik anahtarı okuyamıyor ve nedenini bilmiyor. Daha sonra yeniden deneyin.</string>
 </resources>

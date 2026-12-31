@@ -35,7 +35,9 @@ public struct ReviewScreen: View {
             now: nil,
             onApprove: { model.requestApproval() },
             onDecline: { Task { await model.decline() } },
-            callerAdvice: model.callerAdvice
+            callerAdvice: model.callerAdvice,
+            onApproveOrdinary: model.offersOrdinaryKey
+                ? { model.requestOrdinaryApproval() } : nil
         )
         #if DEBUG
             .task { await model.lookForCaller(CallerAdvice.check) }
@@ -85,6 +87,7 @@ struct ReviewContent: View {
     let onApprove: () -> Void
     let onDecline: () -> Void
     var callerAdvice = false
+    var onApproveOrdinary: (() -> Void)? = nil
 
     @State private var place = ReadingPlace()
     @AccessibilityFocusState private var headerFocused: Bool
@@ -140,10 +143,15 @@ struct ReviewContent: View {
                 CallerAdviceSection()
             }
             Section {
-                DecisionBar(review: review, onApprove: onApprove, onDecline: onDecline)
-                    .readingRow(.decision, in: place)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+                DecisionBar(
+                    review: review,
+                    onApprove: onApprove,
+                    onDecline: onDecline,
+                    onApproveOrdinary: onApproveOrdinary
+                )
+                .readingRow(.decision, in: place)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
             }
         }
         .modifier(place)

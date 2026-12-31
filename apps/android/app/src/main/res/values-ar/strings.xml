@@ -28,4 +28,13 @@
     <string name="import_unavailable">تعذر على Pact فتح هذا العنصر. يجب إيقاف تسجيل الشاشة إذا كان قيد التشغيل، ثم فتح العنصر مرة أخرى.</string>
     <string name="import_retry">فتح مرة أخرى</string>
     <string name="import_close">إغلاق</string>
+    <string name="biometric_key_setting">المفتاح الحيوي</string>
+    <string name="biometric_key_explain">مع هذا المفتاح، تُعلم الموافقة جهة الاتصال بأنك أكدتها بوجهك أو ببصمتك. ولا يفتح رمز الدخول هذا المفتاح.</string>
+    <string name="biometric_key_unavailable">لا يمكن لـ Pact استخدام قياسات حيوية قوية على هذا الهاتف، لذا لا يمكنه تقديم هذا المفتاح.</string>
+    <string name="biometric_key_make_new">إنشاء مفتاح حيوي جديد</string>
+    <string name="biometric_key_change_failed">تعذر على Pact تغيير المفتاح. حاول مرة أخرى.</string>
+    <string name="biometric_key_after_change">بعد تشغيل المفتاح أو إنشاء مفتاح جديد، التقِ بكل جهة اتصال يجب أن تراه وغيّر العلاقة. في شاشة الإقران، اختر «جهة اتصال بالهاتف نفسه».</string>
+    <string name="biometric_key_turn_off_title">هل تريد إيقاف المفتاح الحيوي؟</string>
+    <string name="biometric_key_turn_off_message">يحذف Pact المفتاح. سترى جهة الاتصال التي تنتظر المفتاح أن موافقاتك الجديدة لا تستخدمه. لا تحصل جهة الاتصال المحفوظة على مفتاح جديد إلا عند اللقاء.</string>
+    <string name="biometric_key_turn_off">إيقاف المفتاح</string>
 </resources>

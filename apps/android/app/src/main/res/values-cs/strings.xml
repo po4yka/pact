@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact nemohl tuto položku otevřít. Pokud probíhá nahrávání obrazovky, ukončete ho a potom položku otevřete znovu.</string>
     <string name="import_retry">Otevřít znovu</string>
     <string name="import_close">Zavřít</string>
+    <string name="biometric_key_setting">Biometrický klíč</string>
+    <string name="biometric_key_explain">S tímto klíčem schválení kontaktu sdělí, že jste ho potvrdili obličejem nebo otiskem prstu. Kód tento klíč neotevře.</string>
+    <string name="biometric_key_unavailable">Pact v tomto telefonu nemůže použít silnou biometrii, proto tento klíč nenabízí.</string>
+    <string name="biometric_key_make_new">Vytvořit nový biometrický klíč</string>
+    <string name="biometric_key_change_failed">Pact nemohl klíč změnit. Zkuste to znovu.</string>
+    <string name="biometric_key_after_change">Po zapnutí klíče nebo vytvoření nového se sejděte s každým kontaktem, který ho má vidět, a změňte vztah. Na obrazovce párování vyberte „Kontakt se stejným telefonem“.</string>
+    <string name="biometric_key_turn_off_title">Vypnout biometrický klíč?</string>
+    <string name="biometric_key_turn_off_message">Pact klíč smaže. Kontakt, který ho očekává, uvidí, že vaše nové souhlasy klíč nepoužívají. Uložený kontakt může dostat nový klíč jen při setkání.</string>
+    <string name="biometric_key_turn_off">Vypnout klíč</string>
 </resources>

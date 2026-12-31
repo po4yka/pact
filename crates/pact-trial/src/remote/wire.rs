@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{Card, Id, Journal, Rejected, Result, Secret, Stale};
-use crate::{capsule, devices::proof::Authorization, pairing::fingerprint};
+use crate::{capsule, devices::proof::Authorization, identity::read_side, pairing::fingerprint};
 use pact_codec::{Reader, Writer};
 use pact_crypto::vault::digest;
 use zeroize::Zeroizing;
+
+/// An offer or an answer: a card, a biometric key (ADR-054) and the file header.
+const MAX_SIDE_FILE: usize = 12_288;
 
 pub(super) const DAY: u64 = 86_400_000;
 pub(super) const OFFER: u64 = 1;
@@ -108,8 +111,8 @@ impl Pending {
         let mut r = Reader::new(data);
         let planned = r.array_in(11..=14)? == 14;
         let value = Self {
-            offer: r.bytes(9000)?.to_vec(),
-            answer: r.bytes(9000)?.to_vec(),
+            offer: r.bytes(MAX_SIDE_FILE)?.to_vec(),
+            answer: r.bytes(MAX_SIDE_FILE)?.to_vec(),
             initiator: r.uint()? == 1,
             sent: Zeroizing::new(r.bytes(256)?.to_vec()),
             intro: r.bytes(2048)?.to_vec(),
@@ -160,11 +163,13 @@ impl Pending {
         let hash = digest(&self.statement(head, sender, "Pact/Trial/Compare/1")?);
         Ok(format!("pact-check{stage}:{}", fingerprint(&hash)))
     }
+    /// A witness knows each person by the card. The context below still binds the
+    /// whole offer and answer, and with them a biometric key.
     pub(super) fn reference(&self, now: u64) -> Result<Vec<u8>> {
         let a = read(&self.offer, now)?;
         let b = read(&self.answer, now)?;
-        let mut hashes = digest(a.content).to_vec();
-        hashes.extend_from_slice(&digest(b.content));
+        let mut hashes = digest(read_side(a.content)?.0).to_vec();
+        hashes.extend_from_slice(&digest(read_side(b.content)?.0));
         File {
             kind: REFERENCE,
             id: a.id,

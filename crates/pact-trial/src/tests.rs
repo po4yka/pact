@@ -28,6 +28,10 @@ struct Hooks {
     exchange: OnceLock<Arc<TrialExchange>>,
     /// Moves the UTC clock without the elapsed time, in two's complement.
     utc_shift: AtomicU64,
+    /// The seed of the biometric key of the phone, or nothing without one.
+    biometric: Mutex<Option<u8>>,
+    /// The phone cannot read its biometric key.
+    biometric_fails: AtomicBool,
 }
 
 /// The shared clock: the milliseconds after the start.
@@ -53,6 +57,16 @@ fn public(classic: &p256::ecdsa::SigningKey, quantum: &SigningKey<MlDsa87>) -> T
             .as_bytes()
             .to_vec(),
         quantum: quantum.expanded_key().verifying_key().encode().to_vec(),
+    }
+}
+
+impl FakeNative {
+    fn biometric(&self) -> Option<(p256::ecdsa::SigningKey, SigningKey<MlDsa87>)> {
+        let seed = (*self.hooks.biometric.lock().unwrap())?;
+        Some((
+            p256::ecdsa::SigningKey::from_slice(&[seed; 32]).unwrap(),
+            SigningKey::<MlDsa87>::from_seed(&[seed; 32].into()),
+        ))
     }
 }
 
@@ -88,6 +102,26 @@ impl TrialNative for FakeNative {
             .expanded_key()
             .sign_deterministic(&message, &[])
             .unwrap();
+        Ok(signature.encode().to_vec())
+    }
+    fn biometric_keys(&self) -> Result<Option<TrialPublicKeys>> {
+        if self.hooks.biometric_fails.load(Ordering::SeqCst) {
+            return Err(TrialError::Unavailable);
+        }
+        Ok(self.biometric().map(|(classic, pq)| public(&classic, &pq)))
+    }
+    fn sign_biometric_classic(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>> {
+        let (key, _) = self.biometric().ok_or(TrialError::Unavailable)?;
+        let prompt = ('C', step.position, step.total);
+        self.log.lock().unwrap().push(prompt);
+        let signature: Signature = key.sign(&message);
+        Ok(signature.to_der().as_bytes().to_vec())
+    }
+    fn sign_biometric_quantum(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>> {
+        let (_, pq) = self.biometric().ok_or(TrialError::Unavailable)?;
+        let prompt = ('Q', step.position, step.total);
+        self.log.lock().unwrap().push(prompt);
+        let signature = pq.expanded_key().sign_deterministic(&message, &[]).unwrap();
         Ok(signature.encode().to_vec())
     }
     fn clock(&self) -> Result<TrialClock> {

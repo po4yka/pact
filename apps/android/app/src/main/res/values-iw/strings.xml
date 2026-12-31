@@ -28,4 +28,13 @@
     <string name="import_unavailable">\u200FPact לא הצליח לפתוח את הפריט הזה. אם מתבצעת הקלטת מסך, יש לעצור אותה ואז לפתוח שוב את הפריט.</string>
     <string name="import_retry">פתיחה מחדש</string>
     <string name="import_close">סגירה</string>
+    <string name="biometric_key_setting">מפתח ביומטרי</string>
+    <string name="biometric_key_explain">עם המפתח הזה, אישור מודיע לאיש הקשר שאישרת אותו עם הפנים או טביעת האצבע. קוד הגישה לא פותח את המפתח הזה.</string>
+    <string name="biometric_key_unavailable">ל-Pact אין אפשרות להשתמש בביומטריה חזקה בטלפון הזה, ולכן הוא לא יכול להציע את המפתח.</string>
+    <string name="biometric_key_make_new">יצירת מפתח ביומטרי חדש</string>
+    <string name="biometric_key_change_failed">‏Pact לא הצליח לשנות את המפתח. נסו שוב.</string>
+    <string name="biometric_key_after_change">אחרי הפעלת המפתח או יצירת מפתח חדש, פגשו כל איש קשר שצריך לראות אותו ושנו את הקשר. במסך הצימוד, בחרו „איש קשר עם אותו טלפון”.</string>
+    <string name="biometric_key_turn_off_title">לכבות את המפתח הביומטרי?</string>
+    <string name="biometric_key_turn_off_message">המפתח יימחק. איש קשר שמצפה לו יראה שהאישורים החדשים שלכם לא משתמשים בו. איש קשר שמור יכול לקבל מפתח חדש רק כשנפגשים.</string>
+    <string name="biometric_key_turn_off">כיבוי המפתח</string>
 </resources>

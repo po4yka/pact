@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact यह आइटम नहीं खोल सका। स्क्रीन रिकॉर्डिंग चालू हो तो बंद करें, फिर आइटम दोबारा खोलें।</string>
     <string name="import_retry">दोबारा खोलें</string>
     <string name="import_close">बंद करें</string>
+    <string name="biometric_key_setting">बायोमेट्रिक कुंजी</string>
+    <string name="biometric_key_explain">इस कुंजी से, स्वीकृति आपके संपर्क को बताती है कि आपने उसे अपने चेहरे या फ़िंगरप्रिंट से पुष्ट किया। पासकोड यह कुंजी नहीं खोलता।</string>
+    <string name="biometric_key_unavailable">Pact इस फ़ोन पर मज़बूत बायोमेट्रिक का उपयोग नहीं कर सकता, इसलिए यह कुंजी नहीं दे सकता।</string>
+    <string name="biometric_key_make_new">नई बायोमेट्रिक कुंजी बनाएँ</string>
+    <string name="biometric_key_change_failed">Pact कुंजी नहीं बदल सका। फिर कोशिश करें।</string>
+    <string name="biometric_key_after_change">कुंजी चालू करने या नई बनाने के बाद, उसे देखने वाले हर संपर्क से मिलें और संबंध बदलें। पेयरिंग स्क्रीन पर “ऐसा संपर्क जिसका फ़ोन वही है” चुनें।</string>
+    <string name="biometric_key_turn_off_title">बायोमेट्रिक कुंजी बंद करें?</string>
+    <string name="biometric_key_turn_off_message">Pact कुंजी मिटा देता है। जो संपर्क इसकी अपेक्षा करता है, उसे दिखेगा कि आपकी नई मंज़ूरियों में इसका उपयोग नहीं होता। सहेजे गए संपर्क को नई कुंजी सिर्फ़ मिलने पर मिल सकती है।</string>
+    <string name="biometric_key_turn_off">कुंजी बंद करें</string>
 </resources>

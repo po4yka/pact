@@ -125,7 +125,9 @@ internal class TrialRequestSession(
     override suspend fun contacts(): ImmutableList<SavedContact> = call { it.savedContacts() }
 
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
-        it.resumeContact(contact)?.also { resumed -> resumed.review?.noteOpinion() }
+        it.resumeContact(contact, signer.value::biometricKeyEnded)?.also { resumed ->
+            resumed.review?.noteOpinion()
+        }
     }
 
     override suspend fun sender(capsule: ByteArray): SavedContact? = call { it.sender(capsule) }
@@ -134,6 +136,10 @@ internal class TrialRequestSession(
         contacts: ImmutableList<SavedContact>,
     ): ImmutableList<RecoveryTask> = call { exchange ->
         exchange.recoveryTasks().map { it.resolve(contacts) }.toImmutableList()
+    }
+
+    override suspend fun stopExpectingBiometricKey(contact: SavedContact) = call {
+        it.stopExpectingBiometricKey(contact.id())
     }
 
     override suspend fun setAlias(contact: SavedContact, alias: String?) = call {
@@ -372,6 +378,8 @@ internal class TrialRequestSession(
         text: String,
         witness: SavedContact?,
     ): RemoteProgress = call { exchange ->
+        val new = command == RemoteCommand.CREATE || command == RemoteCommand.OPEN
+        if (new && exchange.remoteStage().isEmpty()) requireUsableKey(signer.value)
         val name =
             if (command == RemoteCommand.CREATE || command == RemoteCommand.OPEN)
                 offerDeviceName(listOf(deviceName))
@@ -394,7 +402,7 @@ internal class TrialRequestSession(
     }
 
     override suspend fun review(capsule: ByteArray): PreparedRequest = call {
-        it.review(capsule).toModel().noteOpinion()
+        it.review(capsule).toModel(signer.value::biometricKeyEnded).noteOpinion()
     }
 
     override suspend fun accept(reply: ByteArray): ResponseResult = call {
@@ -406,11 +414,13 @@ internal class TrialRequestSession(
     }
 
     override suspend fun startPairing(choice: PairingChoice): PairingProgress = call {
+        requireUsableKey(signer.value)
         it.startPairing(offerDeviceName(listOf(deviceName)), choice.toTrial()).toModel()
     }
 
     override suspend fun joinPairing(choice: PairingChoice, packet: ByteArray): PairingProgress =
         call {
+            requireUsableKey(signer.value)
             it.joinPairing(offerDeviceName(listOf(deviceName)), choice.toTrial(), packet).toModel()
         }
 
@@ -432,11 +442,27 @@ internal class TrialRequestSession(
         TrialQrReader(TrialQrDecoder(kind.toTrial()))
     }
 
-    @Suppress("SwallowedException")
     override suspend fun decide(
         operationId: OperationId,
         decision: Decision,
         onStep: (AuthorizationStep) -> Unit,
+    ): SignedAnswer =
+        answer(operationId, decision, onStep) { it.decide(operationId.bytes, decision.toTrial()) }
+
+    override suspend fun approveWithoutBiometricKey(
+        operationId: OperationId,
+        onStep: (AuthorizationStep) -> Unit,
+    ): SignedAnswer =
+        answer(operationId, Decision.Approve, onStep) {
+            it.approveWithoutBiometricKey(operationId.bytes)
+        }
+
+    @Suppress("SwallowedException")
+    private suspend fun answer(
+        operationId: OperationId,
+        decision: Decision,
+        onStep: (AuthorizationStep) -> Unit,
+        sign: (TrialExchange) -> ByteArray,
     ): SignedAnswer {
         val ticket = current.ticket()
         return mutex.withLock {
@@ -445,10 +471,7 @@ internal class TrialRequestSession(
                 activeAction.set(decision.signingAction(operationId == opinionOperation))
                 stepListener.set(onStep)
                 try {
-                    val bytes =
-                        current.guard(ticket, null, createExchange) {
-                            it.decide(operationId.bytes, decision.toTrial())
-                        }
+                    val bytes = current.guard(ticket, null, createExchange, sign)
                     SignedAnswer(bytes, decision)
                 } catch (error: TrialException) {
                     throw DecisionException(
@@ -484,31 +507,3 @@ private fun Decision.signingAction(opinion: Boolean): SigningAction =
         Decision.Approve -> if (opinion) SigningAction.NoObjection else SigningAction.Approve
         Decision.Decline -> if (opinion) SigningAction.AdvisedAgainst else SigningAction.Decline
     }
-
-private fun <T> ExchangeWindow<TrialExchange>.guard(
-    ticket: AtomicReference<TrialExchange?>,
-    intent: TrialIntent?,
-    create: () -> TrialExchange,
-    block: (TrialExchange) -> T,
-): T {
-    val exchange = exchange(ticket, create)
-    return try {
-        block(exchange).also { requireCurrent(ticket) }
-    } catch (error: TrialException) {
-        val keep = intent != null && keepsExchange(intent, error)
-        if (!keep && ticket.compareAndSet(exchange, null)) exchange.close()
-        throw error
-    } catch (error: IllegalStateException) {
-        requireCurrent(ticket)
-        throw error
-    }
-}
-
-/**
- * True when the Rust core keeps the exchange open after [error] of a `request` call of [intent]
- * (`exchange.rs`). The core runs each other operation through `run`, and `run` closes the exchange
- * on each error. Only `Unavailable` for an intent that the trial path does not run returns before
- * `run`. A `Stale` error of `request` comes from inside `run`, so it closes the exchange.
- */
-internal fun keepsExchange(intent: TrialIntent, error: TrialException): Boolean =
-    intent == TrialIntent.CLAIM_CONFIRMATION && error is TrialException.Unavailable

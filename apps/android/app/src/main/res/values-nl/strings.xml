@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact kon dit item niet openen. Stop de schermopname als die loopt en open het item daarna opnieuw.</string>
     <string name="import_retry">Opnieuw openen</string>
     <string name="import_close">Sluiten</string>
+    <string name="biometric_key_setting">Biometrische sleutel</string>
+    <string name="biometric_key_explain">Met deze sleutel laat een goedkeuring je contact weten dat je die met je gezicht of vingerafdruk hebt bevestigd. De toegangscode opent deze sleutel niet.</string>
+    <string name="biometric_key_unavailable">Pact kan op deze telefoon geen sterke biometrie gebruiken en kan deze sleutel daarom niet aanbieden.</string>
+    <string name="biometric_key_make_new">Nieuwe biometrische sleutel maken</string>
+    <string name="biometric_key_change_failed">Pact kon de sleutel niet wijzigen. Probeer het opnieuw.</string>
+    <string name="biometric_key_after_change">Nadat je de sleutel hebt aangezet of een nieuwe hebt gemaakt, ontmoet je elk contact dat hem moet zien en wijzig je de relatie. Kies op het koppelscherm “Een contact met dezelfde telefoon”.</string>
+    <string name="biometric_key_turn_off_title">Biometrische sleutel uitzetten?</string>
+    <string name="biometric_key_turn_off_message">Pact verwijdert de sleutel. Een contact dat hem verwacht, ziet dat je nieuwe goedkeuringen hem niet gebruiken. Een opgeslagen contact kan alleen bij een ontmoeting een nieuwe sleutel krijgen.</string>
+    <string name="biometric_key_turn_off">Sleutel uitzetten</string>
 </resources>

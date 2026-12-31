@@ -382,4 +382,22 @@
     <string name="pairing_notice_refused">Pact เริ่มการจับคู่ด้วยคำตอบนี้ไม่ได้ ผู้ติดต่อเป็นส่วนหนึ่งของการเชื่อมโยงระหว่างโทรศัพท์สองเครื่อง หรือโทรศัพท์เครื่องนี้ไม่มีที่ว่างสำหรับผู้ติดต่อเพิ่ม เลือกคำตอบอื่น หรือนำผู้ติดต่อออกก่อน</string>
     <string name="pairing_paused">การจับคู่หยุดชั่วคราว ปลดล็อก Pact แล้วเปิดการจับคู่อีกครั้งเพื่อทำต่อจากขั้นตอนเดิม</string>
     <string name="prompt_pairing">ยืนยันการจับคู่</string>
+    <string name="biometric_key_stopped">คีย์ชีวมิติของคุณหยุดทำงานเพราะข้อมูลชีวมิติในโทรศัพท์เครื่องนี้เปลี่ยนไป สร้างคีย์ใหม่ในการตั้งค่า หรือปิดคีย์</string>
+    <string name="biometric_key_stopped_title">คีย์ชีวมิติของคุณหยุดทำงาน</string>
+    <string name="approve_without_biometric_key">อนุมัติโดยไม่ใช้คีย์ชีวมิติ</string>
+    <string name="approve_without_biometric_key_warning">ผู้ติดต่อจะเห็นว่าคุณไม่ได้ใช้คีย์ชีวมิติ</string>
+    <string name="fact_authorization">การให้อำนาจ</string>
+    <string name="fact_signed_biometric">ลงนามด้วยคีย์ชีวมิติของโทรศัพท์เครื่องนี้</string>
+    <string name="fact_biometric_not_used">ไม่ได้ใช้คีย์ชีวมิติของโทรศัพท์เครื่องนี้</string>
+    <string name="contact_reports_biometric_key">โทรศัพท์เครื่องนี้แจ้งว่ามีคีย์ชีวมิติ</string>
+    <string name="do_not_expect_biometric_key">ไม่ต้องคาดหวังคีย์ชีวมิติของโทรศัพท์เครื่องนี้</string>
+    <string name="do_not_expect_biometric_key_effect">การอนุมัติที่ไม่ใช้คีย์นี้จะไม่แสดงคำเตือน การพบกับผู้ติดต่ออีกครั้งจะตั้งคีย์ใหม่</string>
+    <string name="biometric_key_not_expected">คุณไม่คาดหวังคีย์นี้</string>
+    <string name="pairing_new_biometric_key">โทรศัพท์เครื่องนี้มีคีย์ชีวมิติใหม่</string>
+    <string name="pairing_no_biometric_key">โทรศัพท์เครื่องนี้แจ้งว่าไม่มีคีย์ชีวมิติ</string>
+    <string name="pairing_side_by_side">ยืนยันเฉพาะเมื่อโทรศัพท์ทั้งสองเครื่องอยู่ข้างกัน</string>
+    <string name="biometric_key_off">คีย์ชีวมิติในโทรศัพท์เครื่องนี้ปิดอยู่ หากต้องการใช้คีย์กับผู้ติดต่อนี้อีกครั้ง ให้เปิดในการตั้งค่า แล้วพบผู้ติดต่อและเปลี่ยนความสัมพันธ์ ในหน้าจอจับคู่ ให้เลือก “ผู้ติดต่อที่ใช้โทรศัพท์เครื่องเดิม”</string>
+    <string name="biometric_key_review_ended">ข้อมูลชีวมิติในโทรศัพท์เครื่องนี้เปลี่ยนไป คีย์ชีวมิติจึงหยุดทำงาน หากต้องการใช้คีย์กับผู้ติดต่อนี้อีกครั้ง ให้สร้างคีย์ใหม่ในการตั้งค่า แล้วพบผู้ติดต่อและเปลี่ยนความสัมพันธ์ ในหน้าจอจับคู่ ให้เลือก “ผู้ติดต่อที่ใช้โทรศัพท์เครื่องเดิม”</string>
+    <string name="biometric_key_replaced">ผู้ติดต่อรายนี้บันทึกคีย์ชีวมิติที่ต่างจากคีย์ในโทรศัพท์เครื่องนี้ หากต้องการใช้คีย์นี้กับผู้ติดต่อ ให้พบกันแล้วเปลี่ยนความสัมพันธ์ ในหน้าจอจับคู่ ให้เลือก “ผู้ติดต่อที่ใช้โทรศัพท์เครื่องเดิม”</string>
+    <string name="biometric_key_unreadable">ขณะนี้ Pact อ่านคีย์ชีวมิติไม่ได้และไม่ทราบสาเหตุ โปรดลองอีกครั้งภายหลัง</string>
 </resources>

@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">Pact kan met dit antwoord geen koppeling starten. Het contact maakt deel uit van een link tussen twee telefoons, of deze telefoon heeft geen ruimte voor nog een contact. Kies een ander antwoord of verwijder eerst een contact.</string>
     <string name="pairing_paused">De koppeling is gepauzeerd. Ontgrendel Pact en open de koppeling opnieuw om bij dezelfde stap verder te gaan.</string>
     <string name="prompt_pairing">De koppeling bevestigen</string>
+    <string name="biometric_key_stopped">Je biometrische sleutel werkt niet meer omdat de biometrie op deze telefoon is veranderd. Maak een nieuwe in Instellingen of zet hem uit.</string>
+    <string name="biometric_key_stopped_title">Je biometrische sleutel werkt niet meer</string>
+    <string name="approve_without_biometric_key">Goedkeuren zonder biometrische sleutel</string>
+    <string name="approve_without_biometric_key_warning">Het contact ziet dat je je biometrische sleutel niet hebt gebruikt.</string>
+    <string name="fact_authorization">Autorisatie</string>
+    <string name="fact_signed_biometric">Ondertekend met de biometrische sleutel van deze telefoon.</string>
+    <string name="fact_biometric_not_used">De biometrische sleutel van deze telefoon is niet gebruikt.</string>
+    <string name="contact_reports_biometric_key">Deze telefoon meldt een biometrische sleutel.</string>
+    <string name="do_not_expect_biometric_key">De biometrische sleutel van deze telefoon niet verwachten</string>
+    <string name="do_not_expect_biometric_key_effect">Een goedkeuring zonder deze sleutel toont dan geen waarschuwing. Een nieuwe ontmoeting met het contact stelt de sleutel opnieuw in.</string>
+    <string name="biometric_key_not_expected">Je verwacht deze sleutel niet.</string>
+    <string name="pairing_new_biometric_key">Deze telefoon heeft een nieuwe biometrische sleutel.</string>
+    <string name="pairing_no_biometric_key">Deze telefoon meldt geen biometrische sleutel.</string>
+    <string name="pairing_side_by_side">Bevestig alleen als de twee telefoons naast elkaar liggen.</string>
+    <string name="biometric_key_off">De biometrische sleutel staat uit op deze telefoon. Om weer een sleutel met dit contact te gebruiken, zet je hem aan in Instellingen, ontmoet je het contact en wijzig je de relatie. Kies op het koppelscherm “Een contact met dezelfde telefoon”.</string>
+    <string name="biometric_key_review_ended">De biometrie op deze telefoon is veranderd, dus de biometrische sleutel werkt niet meer. Om weer een sleutel met dit contact te gebruiken, maak je een nieuwe in Instellingen, ontmoet je het contact en wijzig je de relatie. Kies op het koppelscherm “Een contact met dezelfde telefoon”.</string>
+    <string name="biometric_key_replaced">Dit contact heeft een andere biometrische sleutel opgeslagen dan die op deze telefoon. Om deze sleutel met het contact te gebruiken, ontmoet je elkaar en wijzig je de relatie. Kies op het koppelscherm “Een contact met dezelfde telefoon”.</string>
+    <string name="biometric_key_unreadable">Pact kan de biometrische sleutel nu niet lezen en weet niet waarom. Probeer het later opnieuw.</string>
 </resources>

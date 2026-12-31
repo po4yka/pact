@@ -85,7 +85,7 @@ internal fun PactSettings(
             Switch(enabled, onCheckedChange = null)
         }
         if (TRIAL_AVAILABLE) {
-            TextButton(onClick = system) { Text(stringResource(R.string.system_settings)) }
+            TrialSettings(system)
         }
         SettingsHeading(stringResource(R.string.settings_practice))
         TextButton(onClick = { replay = true }) {

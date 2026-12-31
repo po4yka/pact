@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">Pact ei voi aloittaa parin muodostamista tällä vastauksella. Yhteyshenkilö kuuluu kahden puhelimen väliseen linkitykseen, tai tässä puhelimessa ei ole tilaa uudelle yhteyshenkilölle. Valitse toinen vastaus tai poista ensin yhteyshenkilö.</string>
     <string name="pairing_paused">Pariliitoksen muodostus on keskeytetty. Avaa Pactin lukitus ja avaa pariliitos uudelleen, niin voit jatkaa samasta vaiheesta.</string>
     <string name="prompt_pairing">Vahvista pariliitos</string>
+    <string name="biometric_key_stopped">Biometrinen avaimesi lakkasi toimimasta, koska tämän puhelimen biometriset tiedot muuttuivat. Luo uusi Asetuksissa tai poista se käytöstä.</string>
+    <string name="biometric_key_stopped_title">Biometrinen avaimesi lakkasi toimimasta</string>
+    <string name="approve_without_biometric_key">Hyväksy ilman biometrista avainta</string>
+    <string name="approve_without_biometric_key_warning">Yhteyshenkilö näkee, ettet käyttänyt biometrista avaintasi.</string>
+    <string name="fact_authorization">Valtuutus</string>
+    <string name="fact_signed_biometric">Allekirjoitettu tämän puhelimen biometrisella avaimella.</string>
+    <string name="fact_biometric_not_used">Tämän puhelimen biometrista avainta ei käytetty.</string>
+    <string name="contact_reports_biometric_key">Tämä puhelin ilmoittaa biometrisen avaimen.</string>
+    <string name="do_not_expect_biometric_key">Älä odota tämän puhelimen biometrista avainta</string>
+    <string name="do_not_expect_biometric_key_effect">Tällöin hyväksyntä ilman tätä avainta ei näytä varoitusta. Uusi tapaaminen yhteyshenkilön kanssa asettaa avaimen uudelleen.</string>
+    <string name="biometric_key_not_expected">Et odota tätä avainta.</string>
+    <string name="pairing_new_biometric_key">Tällä puhelimella on uusi biometrinen avain.</string>
+    <string name="pairing_no_biometric_key">Tämä puhelin ei ilmoita biometrista avainta.</string>
+    <string name="pairing_side_by_side">Vahvista vain, kun puhelimet ovat vierekkäin.</string>
+    <string name="biometric_key_off">Biometrinen avain on poissa käytöstä tässä puhelimessa. Jos haluat taas käyttää avainta tämän yhteyshenkilön kanssa, ota se käyttöön Asetuksissa, tapaa yhteyshenkilö ja muuta suhde. Valitse parinmuodostusnäytöllä ”Yhteyshenkilö, jolla on sama puhelin”.</string>
+    <string name="biometric_key_review_ended">Tämän puhelimen biometriset tiedot muuttuivat, joten biometrinen avain lakkasi toimimasta. Jos haluat taas käyttää avainta tämän yhteyshenkilön kanssa, luo uusi Asetuksissa, tapaa yhteyshenkilö ja muuta suhde. Valitse parinmuodostusnäytöllä ”Yhteyshenkilö, jolla on sama puhelin”.</string>
+    <string name="biometric_key_replaced">Tämä yhteyshenkilö on tallentanut eri biometrisen avaimen kuin tässä puhelimessa oleva. Jos haluat käyttää tätä avainta yhteyshenkilön kanssa, tavatkaa ja muuta suhde. Valitse parinmuodostusnäytöllä ”Yhteyshenkilö, jolla on sama puhelin”.</string>
+    <string name="biometric_key_unreadable">Pact ei voi nyt lukea biometrista avainta eikä tiedä syytä. Yritä myöhemmin uudelleen.</string>
 </resources>

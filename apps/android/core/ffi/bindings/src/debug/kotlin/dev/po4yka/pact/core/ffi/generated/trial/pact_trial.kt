@@ -734,6 +734,15 @@ internal interface UniffiCallbackInterfaceTrialNativeMethod3 : com.sun.jna.Callb
 internal interface UniffiCallbackInterfaceTrialNativeMethod4 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceTrialNativeMethod5 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`step`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceTrialNativeMethod6 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`step`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
+}
+internal interface UniffiCallbackInterfaceTrialNativeMethod7 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceTrialManagementMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`step`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
 }
@@ -765,7 +774,7 @@ internal open class UniffiVTableCallbackInterfaceTrialStore(
     }
 
 }
-@Structure.FieldOrder("uniffiFree", "uniffiClone", "keys", "managementKeys", "signClassic", "signQuantum", "clock")
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "keys", "managementKeys", "signClassic", "signQuantum", "biometricKeys", "signBiometricClassic", "signBiometricQuantum", "clock")
 internal open class UniffiVTableCallbackInterfaceTrialNative(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
@@ -773,7 +782,10 @@ internal open class UniffiVTableCallbackInterfaceTrialNative(
     @JvmField internal var `managementKeys`: UniffiCallbackInterfaceTrialNativeMethod1? = null,
     @JvmField internal var `signClassic`: UniffiCallbackInterfaceTrialNativeMethod2? = null,
     @JvmField internal var `signQuantum`: UniffiCallbackInterfaceTrialNativeMethod3? = null,
-    @JvmField internal var `clock`: UniffiCallbackInterfaceTrialNativeMethod4? = null,
+    @JvmField internal var `biometricKeys`: UniffiCallbackInterfaceTrialNativeMethod4? = null,
+    @JvmField internal var `signBiometricClassic`: UniffiCallbackInterfaceTrialNativeMethod5? = null,
+    @JvmField internal var `signBiometricQuantum`: UniffiCallbackInterfaceTrialNativeMethod6? = null,
+    @JvmField internal var `clock`: UniffiCallbackInterfaceTrialNativeMethod7? = null,
 ) : Structure() {
     class UniffiByValue(
         `uniffiFree`: UniffiCallbackInterfaceFree? = null,
@@ -782,8 +794,11 @@ internal open class UniffiVTableCallbackInterfaceTrialNative(
         `managementKeys`: UniffiCallbackInterfaceTrialNativeMethod1? = null,
         `signClassic`: UniffiCallbackInterfaceTrialNativeMethod2? = null,
         `signQuantum`: UniffiCallbackInterfaceTrialNativeMethod3? = null,
-        `clock`: UniffiCallbackInterfaceTrialNativeMethod4? = null,
-    ): UniffiVTableCallbackInterfaceTrialNative(`uniffiFree`,`uniffiClone`,`keys`,`managementKeys`,`signClassic`,`signQuantum`,`clock`,), Structure.ByValue
+        `biometricKeys`: UniffiCallbackInterfaceTrialNativeMethod4? = null,
+        `signBiometricClassic`: UniffiCallbackInterfaceTrialNativeMethod5? = null,
+        `signBiometricQuantum`: UniffiCallbackInterfaceTrialNativeMethod6? = null,
+        `clock`: UniffiCallbackInterfaceTrialNativeMethod7? = null,
+    ): UniffiVTableCallbackInterfaceTrialNative(`uniffiFree`,`uniffiClone`,`keys`,`managementKeys`,`signClassic`,`signQuantum`,`biometricKeys`,`signBiometricClassic`,`signBiometricQuantum`,`clock`,), Structure.ByValue
 
    internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceTrialNative) {
         `uniffiFree` = other.`uniffiFree`
@@ -792,6 +807,9 @@ internal open class UniffiVTableCallbackInterfaceTrialNative(
         `managementKeys` = other.`managementKeys`
         `signClassic` = other.`signClassic`
         `signQuantum` = other.`signQuantum`
+        `biometricKeys` = other.`biometricKeys`
+        `signBiometricClassic` = other.`signBiometricClassic`
+        `signBiometricQuantum` = other.`signBiometricQuantum`
         `clock` = other.`clock`
     }
 
@@ -923,6 +941,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_approve_without_biometric_key(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_contact(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_decide(
@@ -978,6 +998,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_select(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_set_contact_alias(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_stop_expecting_biometric_key(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_recovery_tasks(
     ): Int
@@ -1050,6 +1072,12 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialnative_sign_classic(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialnative_sign_quantum(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialnative_biometric_keys(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialnative_sign_biometric_classic(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialnative_sign_biometric_quantum(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialnative_clock(
     ): Int
@@ -1145,6 +1173,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_accept(`ptr`: Long,`reply`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_approve_without_biometric_key(`ptr`: Long,`operationId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_contact(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_decide(`ptr`: Long,`operationId`: RustBuffer.ByValue,`decision`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1200,6 +1230,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_select(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_set_contact_alias(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`alias`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_stop_expecting_biometric_key(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_recovery_tasks(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1536,6 +1568,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept() and 0xFFFF) != 13086) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_approve_without_biometric_key() and 0xFFFF) != 32950) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_contact() and 0xFFFF) != 2280) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1618,6 +1653,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_set_contact_alias() and 0xFFFF) != 24893) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_stop_expecting_biometric_key() and 0xFFFF) != 48134) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_recovery_tasks() and 0xFFFF) != 18492) {
@@ -1728,7 +1766,16 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialnative_sign_quantum() and 0xFFFF) != 57356) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialnative_clock() and 0xFFFF) != 37776) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialnative_biometric_keys() and 0xFFFF) != 1525) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialnative_sign_biometric_classic() and 0xFFFF) != 26920) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialnative_sign_biometric_quantum() and 0xFFFF) != 37742) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialnative_clock() and 0xFFFF) != 4539) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialmanagement_sign_management_classic() and 0xFFFF) != 37691) {
@@ -2779,6 +2826,17 @@ public interface TrialExchangeInterface {
     fun `accept`(`reply`: kotlin.ByteArray): TrialResult
 
     /**
+     * Approves with the ordinary key although the contact stored a biometric
+     * key of this phone (ADR-054). The contact sees that the biometric key
+     * was not used, so the platform says this before the call.
+     *
+     * # Errors
+     *
+     * The errors of `decide`.
+     */
+    fun `approveWithoutBiometricKey`(`operationId`: kotlin.ByteArray): kotlin.ByteArray
+
+    /**
      * Returns the selected contact, or nothing before a pairing ended and
      * after the exchange closed. It stays correct while an operation runs.
      *
@@ -3053,6 +3111,18 @@ public interface TrialExchangeInterface {
      * Rejects unknown and revoked contacts, invalid names and failed commits.
      */
     fun `setContactAlias`(`relationshipId`: kotlin.ByteArray, `alias`: kotlin.String?)
+
+    /**
+     * Stops the expectation of the biometric key of a contact (ADR-054). An
+     * approval with the ordinary key then needs no attention. This sends
+     * nothing, and the next pairing sets the expectation again.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, a contact without a biometric key
+     * and failed commits.
+     */
+    fun `stopExpectingBiometricKey`(`relationshipId`: kotlin.ByteArray)
 
     /**
      * Lists only live work after the normal clock and storage checks.
@@ -3902,6 +3972,30 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
+     * Approves with the ordinary key although the contact stored a biometric
+     * key of this phone (ADR-054). The contact sees that the biometric key
+     * was not used, so the platform says this before the call.
+     *
+     * # Errors
+     *
+     * The errors of `decide`.
+     */
+    @Throws(TrialException::class)override fun `approveWithoutBiometricKey`(`operationId`: kotlin.ByteArray): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_approve_without_biometric_key(
+        it,
+
+        FfiConverterByteArray.lower(`operationId`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
      * Returns the selected contact, or nothing before a pairing ended and
      * after the exchange closed. It stays correct while an operation runs.
      *
@@ -4526,6 +4620,30 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
         FfiConverterByteArray.lower(`relationshipId`),
         FfiConverterOptionalString.lower(`alias`),_status)
+}
+    }
+
+
+
+
+    /**
+     * Stops the expectation of the biometric key of a contact (ADR-054). An
+     * approval with the ordinary key then needs no attention. This sends
+     * nothing, and the next pairing sets the expectation again.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, a contact without a biometric key
+     * and failed commits.
+     */
+    @Throws(TrialException::class)override fun `stopExpectingBiometricKey`(`relationshipId`: kotlin.ByteArray)
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_stop_expecting_biometric_key(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),_status)
 }
     }
 
@@ -5980,6 +6098,11 @@ data class TrialContact (
      * A local label. Never part of a signed card or a peer identity.
      */
     val `localAlias`: kotlin.String?
+    ,
+    /**
+     * The biometric key that the pairing stored for this contact (ADR-054).
+     */
+    val `biometricKey`: TrialPeerKey
 
 ){
 
@@ -6003,6 +6126,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
             FfiConverterULong.read(buf),
             FfiConverterByteArray.read(buf),
             FfiConverterOptionalString.read(buf),
+            FfiConverterTypeTrialPeerKey.read(buf),
         )
     }
 
@@ -6013,7 +6137,8 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
             FfiConverterByteArray.allocationSize(value.`relationshipId`) +
             FfiConverterULong.allocationSize(value.`trustVersion`) +
             FfiConverterByteArray.allocationSize(value.`trustHash`) +
-            FfiConverterOptionalString.allocationSize(value.`localAlias`)
+            FfiConverterOptionalString.allocationSize(value.`localAlias`) +
+            FfiConverterTypeTrialPeerKey.allocationSize(value.`biometricKey`)
     )
 
     override fun write(value: TrialContact, buf: ByteBuffer) {
@@ -6024,6 +6149,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
             FfiConverterULong.write(value.`trustVersion`, buf)
             FfiConverterByteArray.write(value.`trustHash`, buf)
             FfiConverterOptionalString.write(value.`localAlias`, buf)
+            FfiConverterTypeTrialPeerKey.write(value.`biometricKey`, buf)
     }
 }
 
@@ -6591,6 +6717,12 @@ data class TrialPairing (
      * The stored contact in the last step.
      */
     val `contact`: TrialContact?
+    ,
+    /**
+     * What this pairing changes for the biometric key of the other phone,
+     * which the user must know before the confirmation.
+     */
+    val `biometricNote`: TrialKeyNote?
 
 ){
 
@@ -6617,6 +6749,7 @@ public object FfiConverterTypeTrialPairing: FfiConverterRustBuffer<TrialPairing>
             FfiConverterSequenceTypeTrialPermission.read(buf),
             FfiConverterUByte.read(buf),
             FfiConverterOptionalTypeTrialContact.read(buf),
+            FfiConverterOptionalTypeTrialKeyNote.read(buf),
         )
     }
 
@@ -6630,7 +6763,8 @@ public object FfiConverterTypeTrialPairing: FfiConverterRustBuffer<TrialPairing>
             FfiConverterBoolean.allocationSize(value.`blocksReplaced`) +
             FfiConverterSequenceTypeTrialPermission.allocationSize(value.`permissions`) +
             FfiConverterUByte.allocationSize(value.`prompts`) +
-            FfiConverterOptionalTypeTrialContact.allocationSize(value.`contact`)
+            FfiConverterOptionalTypeTrialContact.allocationSize(value.`contact`) +
+            FfiConverterOptionalTypeTrialKeyNote.allocationSize(value.`biometricNote`)
     )
 
     override fun write(value: TrialPairing, buf: ByteBuffer) {
@@ -6644,6 +6778,7 @@ public object FfiConverterTypeTrialPairing: FfiConverterRustBuffer<TrialPairing>
             FfiConverterSequenceTypeTrialPermission.write(value.`permissions`, buf)
             FfiConverterUByte.write(value.`prompts`, buf)
             FfiConverterOptionalTypeTrialContact.write(value.`contact`, buf)
+            FfiConverterOptionalTypeTrialKeyNote.write(value.`biometricNote`, buf)
     }
 }
 
@@ -7649,6 +7784,12 @@ data class TrialReview (
      * True if the pinned policy requires a trusted confirmation proof.
      */
     val `trustedConfirmationRequired`: kotlin.Boolean
+    ,
+    /**
+     * Which key an approval uses, when the contact stored a biometric key of
+     * this phone (ADR-054).
+     */
+    val `biometricKey`: TrialBiometricKey
 
 ){
 
@@ -7678,6 +7819,7 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
             FfiConverterUByte.read(buf),
             FfiConverterBoolean.read(buf),
             FfiConverterBoolean.read(buf),
+            FfiConverterTypeTrialBiometricKey.read(buf),
         )
     }
 
@@ -7694,7 +7836,8 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
             FfiConverterSequenceTypeTrialDecision.allocationSize(value.`permittedDecisions`) +
             FfiConverterUByte.allocationSize(value.`authorizationPrompts`) +
             FfiConverterBoolean.allocationSize(value.`firstApprovalCommitted`) +
-            FfiConverterBoolean.allocationSize(value.`trustedConfirmationRequired`)
+            FfiConverterBoolean.allocationSize(value.`trustedConfirmationRequired`) +
+            FfiConverterTypeTrialBiometricKey.allocationSize(value.`biometricKey`)
     )
 
     override fun write(value: TrialReview, buf: ByteBuffer) {
@@ -7711,6 +7854,7 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
             FfiConverterUByte.write(value.`authorizationPrompts`, buf)
             FfiConverterBoolean.write(value.`firstApprovalCommitted`, buf)
             FfiConverterBoolean.write(value.`trustedConfirmationRequired`, buf)
+            FfiConverterTypeTrialBiometricKey.write(value.`biometricKey`, buf)
     }
 }
 
@@ -8204,6 +8348,63 @@ public object FfiConverterTypeTrialActionKind: FfiConverterRustBuffer<TrialActio
 
 
 /**
+ * Candidate of ADR-038, for debug and trial builds only. The key of an
+ * approval of this request (ADR-054).
+ */
+
+enum class TrialBiometricKey {
+
+    /**
+     * The contact stored no biometric key, so the ordinary key signs.
+     */
+    NOT_USED,
+    /**
+     * An approval signs with the biometric key.
+     */
+    READY,
+    /**
+     * The phone has no biometric key that can sign. An approval needs the
+     * separate action with the ordinary key, as for the two variants below.
+     */
+    MISSING,
+    /**
+     * The phone has another biometric key than the contact stored.
+     */
+    REPLACED,
+    /**
+     * The phone cannot read its biometric key, so the reason is not known.
+     */
+    UNREADABLE;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialBiometricKey: FfiConverterRustBuffer<TrialBiometricKey> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialBiometricKey.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialBiometricKey) = 4UL
+
+    override fun write(value: TrialBiometricKey, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * A local block has no portable authority.
  */
 
@@ -8645,7 +8846,11 @@ enum class TrialFactStatus {
     /**
      * Rust did not check the fact, because an earlier check failed.
      */
-    NOT_CHECKED;
+    NOT_CHECKED,
+    /**
+     * Rust checked which key signed, not how the other phone protects it.
+     */
+    STATED;
 
 
 
@@ -8762,6 +8967,21 @@ sealed class TrialFactSubject {
     object TrustedDisplay : TrialFactSubject()
 
 
+    /**
+     * Which key signed an approval of a contact with a biometric key.
+     */
+    data class Authorization(
+        /**
+         * Whether the biometric key signed.
+         */
+        val `biometric`: kotlin.Boolean) : TrialFactSubject()
+
+    {
+
+
+        companion object
+    }
+
 
 
 
@@ -8794,6 +9014,9 @@ public object FfiConverterTypeTrialFactSubject : FfiConverterRustBuffer<TrialFac
                 FfiConverterTypeTrialKeyDataStatus.read(buf),
                 )
             6 -> TrialFactSubject.TrustedDisplay
+            7 -> TrialFactSubject.Authorization(
+                FfiConverterBoolean.read(buf),
+                )
             else -> throw RuntimeException("invalid enum value, something is very wrong!!")
         }
     }
@@ -8841,6 +9064,13 @@ public object FfiConverterTypeTrialFactSubject : FfiConverterRustBuffer<TrialFac
                 4UL
             )
         }
+        is TrialFactSubject.Authorization -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterBoolean.allocationSize(value.`biometric`)
+            )
+        }
     }
 
     override fun write(value: TrialFactSubject, buf: ByteBuffer) {
@@ -8873,6 +9103,11 @@ public object FfiConverterTypeTrialFactSubject : FfiConverterRustBuffer<TrialFac
             }
             is TrialFactSubject.TrustedDisplay -> {
                 buf.putInt(6)
+                Unit
+            }
+            is TrialFactSubject.Authorization -> {
+                buf.putInt(7)
+                FfiConverterBoolean.write(value.`biometric`, buf)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
@@ -9080,6 +9315,54 @@ public object FfiConverterTypeTrialKeyDataStatus: FfiConverterRustBuffer<TrialKe
 
 
 /**
+ * Candidate of ADR-038, for debug and trial builds only. The biometric key of
+ * the other phone in a pairing (ADR-054).
+ */
+
+enum class TrialKeyNote {
+
+    /**
+     * A new contact reports a biometric key.
+     */
+    REPORTED,
+    /**
+     * A stored contact has a new biometric key.
+     */
+    NEW,
+    /**
+     * A stored contact reports no biometric key any more.
+     */
+    REMOVED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialKeyNote: FfiConverterRustBuffer<TrialKeyNote> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialKeyNote.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialKeyNote) = 4UL
+
+    override fun write(value: TrialKeyNote, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * What the user selects before a pairing. The phones cannot find this out:
  * a peer can copy the identity value of another person.
  */
@@ -9242,6 +9525,55 @@ public object FfiConverterTypeTrialPairingStage: FfiConverterRustBuffer<TrialPai
     override fun allocationSize(value: TrialPairingStage) = 4UL
 
     override fun write(value: TrialPairingStage, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. The biometric key of
+ * a contact (ADR-054).
+ */
+
+enum class TrialPeerKey {
+
+    /**
+     * The contact reports no biometric key.
+     */
+    NONE,
+    /**
+     * The contact reports a biometric key, and an approval without it needs
+     * attention.
+     */
+    REPORTED,
+    /**
+     * The user does not expect the key of this contact any more.
+     */
+    NOT_EXPECTED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialPeerKey: FfiConverterRustBuffer<TrialPeerKey> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialPeerKey.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialPeerKey) = 4UL
+
+    override fun write(value: TrialPeerKey, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
     }
 }
@@ -10086,6 +10418,37 @@ public interface TrialNative {
     fun `signQuantum`(`message`: kotlin.ByteArray, `step`: TrialStep): kotlin.ByteArray
 
     /**
+     * Returns the public keys of the biometric approval key of ADR-054, or
+     * nothing when the user did not turn it on or it ended. A pairing sends
+     * these keys to the contact.
+     *
+     * # Errors
+     *
+     * `Unavailable` when the device cannot tell.
+     */
+    fun `biometricKeys`(): TrialPublicKeys?
+
+    /**
+     * Signs a message with the classic biometric approval key, which only a
+     * biometric of the current set can use. The result is a DER ECDSA
+     * signature.
+     *
+     * # Errors
+     *
+     * `Cancelled` when the user cancels. `Unavailable` when the key fails.
+     */
+    fun `signBiometricClassic`(`message`: kotlin.ByteArray, `step`: TrialStep): kotlin.ByteArray
+
+    /**
+     * Signs a message with the quantum biometric approval key.
+     *
+     * # Errors
+     *
+     * `Cancelled` when the user cancels. `Unavailable` when the key fails.
+     */
+    fun `signBiometricQuantum`(`message`: kotlin.ByteArray, `step`: TrialStep): kotlin.ByteArray
+
+    /**
      * Returns the clock readings of the device.
      *
      * # Errors
@@ -10169,7 +10532,59 @@ internal object uniffiCallbackInterfaceTrialNative {
             )
         }
     }
-    internal object `clock`: UniffiCallbackInterfaceTrialNativeMethod4 {
+    internal object `biometricKeys`: UniffiCallbackInterfaceTrialNativeMethod4 {
+        override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeTrialNative.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`biometricKeys`(
+                )
+            }
+            val writeReturn = { value: TrialPublicKeys? -> uniffiOutReturn.setValue(FfiConverterOptionalTypeTrialPublicKeys.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: TrialException -> FfiConverterTypeTrialError.lower(e) }
+            )
+        }
+    }
+    internal object `signBiometricClassic`: UniffiCallbackInterfaceTrialNativeMethod5 {
+        override fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`step`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeTrialNative.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`signBiometricClassic`(
+                    FfiConverterByteArray.lift(`message`),
+                    FfiConverterTypeTrialStep.lift(`step`),
+                )
+            }
+            val writeReturn = { value: kotlin.ByteArray -> uniffiOutReturn.setValue(FfiConverterByteArray.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: TrialException -> FfiConverterTypeTrialError.lower(e) }
+            )
+        }
+    }
+    internal object `signBiometricQuantum`: UniffiCallbackInterfaceTrialNativeMethod6 {
+        override fun callback(`uniffiHandle`: Long,`message`: RustBuffer.ByValue,`step`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeTrialNative.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`signBiometricQuantum`(
+                    FfiConverterByteArray.lift(`message`),
+                    FfiConverterTypeTrialStep.lift(`step`),
+                )
+            }
+            val writeReturn = { value: kotlin.ByteArray -> uniffiOutReturn.setValue(FfiConverterByteArray.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: TrialException -> FfiConverterTypeTrialError.lower(e) }
+            )
+        }
+    }
+    internal object `clock`: UniffiCallbackInterfaceTrialNativeMethod7 {
         override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,) {
             val uniffiObj = FfiConverterTypeTrialNative.handleMap.get(uniffiHandle)
             val makeCall = { ->
@@ -10205,6 +10620,9 @@ internal object uniffiCallbackInterfaceTrialNative {
         `managementKeys`,
         `signClassic`,
         `signQuantum`,
+        `biometricKeys`,
+        `signBiometricClassic`,
+        `signBiometricQuantum`,
         `clock`,
     )
 
@@ -10645,6 +11063,38 @@ public object FfiConverterOptionalTypeTrialPayment: FfiConverterRustBuffer<Trial
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeTrialPublicKeys: FfiConverterRustBuffer<TrialPublicKeys?> {
+    override fun read(buf: ByteBuffer): TrialPublicKeys? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTrialPublicKeys.read(buf)
+    }
+
+    override fun allocationSize(value: TrialPublicKeys?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTrialPublicKeys.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TrialPublicKeys?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTrialPublicKeys.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeTrialRemoteVerification: FfiConverterRustBuffer<TrialRemoteVerification?> {
     override fun read(buf: ByteBuffer): TrialRemoteVerification? {
         if (buf.get().toInt() == 0) {
@@ -10763,6 +11213,38 @@ public object FfiConverterOptionalTypeTrialDecision: FfiConverterRustBuffer<Tria
         } else {
             buf.put(1)
             FfiConverterTypeTrialDecision.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeTrialKeyNote: FfiConverterRustBuffer<TrialKeyNote?> {
+    override fun read(buf: ByteBuffer): TrialKeyNote? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTrialKeyNote.read(buf)
+    }
+
+    override fun allocationSize(value: TrialKeyNote?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTrialKeyNote.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TrialKeyNote?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTrialKeyNote.write(value, buf)
         }
     }
 }

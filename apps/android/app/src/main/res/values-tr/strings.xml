@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact bu öğeyi açamadı. Ekran kaydı açıksa durdurun, ardından öğeyi yeniden açın.</string>
     <string name="import_retry">Yeniden aç</string>
     <string name="import_close">Kapat</string>
+    <string name="biometric_key_setting">Biyometrik anahtar</string>
+    <string name="biometric_key_explain">Bu anahtarla bir onay, onu yüzünüz veya parmak izinizle doğruladığınızı kişiye bildirir. Parola bu anahtarı açmaz.</string>
+    <string name="biometric_key_unavailable">Pact bu telefonda güçlü biyometri kullanamadığı için bu anahtarı sunamıyor.</string>
+    <string name="biometric_key_make_new">Yeni biyometrik anahtar oluştur</string>
+    <string name="biometric_key_change_failed">Pact anahtarı değiştiremedi. Yeniden deneyin.</string>
+    <string name="biometric_key_after_change">Anahtarı açtıktan veya yenisini oluşturduktan sonra, onu görecek her kişiyle buluşup ilişkiyi değiştirin. Eşleştirme ekranında “Aynı telefonu kullanan bir kişi” seçeneğini seçin.</string>
+    <string name="biometric_key_turn_off_title">Biyometrik anahtar kapatılsın mı?</string>
+    <string name="biometric_key_turn_off_message">Pact anahtarı siler. Anahtarı bekleyen bir kişi, yeni onaylarınızda kullanılmadığını görür. Kayıtlı bir kişi yeni anahtarı yalnızca buluştuğunuzda alabilir.</string>
+    <string name="biometric_key_turn_off">Anahtarı kapat</string>
 </resources>

@@ -86,6 +86,35 @@ public interface ApprovalSigner {
         action: SigningAction,
         step: AuthorizationStep,
     ): ByteArray
+
+    /**
+     * True if the biometric key of ADR-054 ended. A pairing then stops with a reason, because a
+     * pairing without the key would remove the key that the contact stored.
+     *
+     * @throws DecisionException with [DecisionFailure.Unavailable] if the device cannot tell.
+     */
+    public fun biometricKeyEnded(): Boolean
+
+    /**
+     * The public keys of the biometric key of ADR-054, or null if the user did not turn it on or it
+     * ended.
+     *
+     * @throws DecisionException with [DecisionFailure.Unavailable] if the device cannot tell.
+     */
+    public fun biometricKeys(): ApprovalPublicKeys?
+
+    /**
+     * Signs [message] with the biometric key [kind] for [action], as [sign], after a prompt that
+     * only a strong biometric passes.
+     *
+     * @throws DecisionException if the signature fails or the user cancels.
+     */
+    public fun signBiometric(
+        kind: ApprovalKeyKind,
+        message: ByteArray,
+        action: SigningAction,
+        step: AuthorizationStep,
+    ): ByteArray
 }
 
 /** Why a request call has no result. */
@@ -110,6 +139,12 @@ public enum class RequestFailure {
 
     /** A remote contact cannot use the request type before the date of the failure. */
     NotOpen,
+
+    /** The biometric key of this phone ended, so no pairing started (ADR-054). */
+    BiometricKeyEnded,
+
+    /** This phone cannot read its biometric key now, so no pairing started. */
+    BiometricKeyUnreadable,
 }
 
 /** A request call that has no result, for the reason [failure]. */

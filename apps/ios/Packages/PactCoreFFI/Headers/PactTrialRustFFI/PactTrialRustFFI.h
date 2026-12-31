@@ -299,6 +299,27 @@ typedef void (*UniffiCallbackInterfaceTrialNativeMethod4)(uint64_t, RustBuffer* 
     );
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_NATIVE_METHOD5
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_NATIVE_METHOD5
+typedef void (*UniffiCallbackInterfaceTrialNativeMethod5)(uint64_t, RustBuffer, RustBuffer, RustBuffer* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_NATIVE_METHOD6
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_NATIVE_METHOD6
+typedef void (*UniffiCallbackInterfaceTrialNativeMethod6)(uint64_t, RustBuffer, RustBuffer, RustBuffer* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_NATIVE_METHOD7
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_NATIVE_METHOD7
+typedef void (*UniffiCallbackInterfaceTrialNativeMethod7)(uint64_t, RustBuffer* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_MANAGEMENT_METHOD0
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_MANAGEMENT_METHOD0
 typedef void (*UniffiCallbackInterfaceTrialManagementMethod0)(uint64_t, RustBuffer, RustBuffer, RustBuffer* _Nonnull,
@@ -333,7 +354,10 @@ typedef struct UniffiVTableCallbackInterfaceTrialNative {
     UniffiCallbackInterfaceTrialNativeMethod1 _Nonnull managementKeys;
     UniffiCallbackInterfaceTrialNativeMethod2 _Nonnull signClassic;
     UniffiCallbackInterfaceTrialNativeMethod3 _Nonnull signQuantum;
-    UniffiCallbackInterfaceTrialNativeMethod4 _Nonnull clock;
+    UniffiCallbackInterfaceTrialNativeMethod4 _Nonnull biometricKeys;
+    UniffiCallbackInterfaceTrialNativeMethod5 _Nonnull signBiometricClassic;
+    UniffiCallbackInterfaceTrialNativeMethod6 _Nonnull signBiometricQuantum;
+    UniffiCallbackInterfaceTrialNativeMethod7 _Nonnull clock;
 } UniffiVTableCallbackInterfaceTrialNative;
 
 #endif
@@ -507,6 +531,11 @@ RustBuffer uniffi_pact_trial_fn_method_trialexchange_emergency_copy(uint64_t ptr
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_accept(uint64_t ptr, RustBuffer reply, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_APPROVE_WITHOUT_BIOMETRIC_KEY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_APPROVE_WITHOUT_BIOMETRIC_KEY
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_approve_without_biometric_key(uint64_t ptr, RustBuffer operation_id, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_CONTACT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_CONTACT
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_contact(uint64_t ptr, RustCallStatus *_Nonnull out_status
@@ -645,6 +674,11 @@ RustBuffer uniffi_pact_trial_fn_method_trialexchange_select(uint64_t ptr, RustBu
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_SET_CONTACT_ALIAS
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_SET_CONTACT_ALIAS
 void uniffi_pact_trial_fn_method_trialexchange_set_contact_alias(uint64_t ptr, RustBuffer relationship_id, RustBuffer alias, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_STOP_EXPECTING_BIOMETRIC_KEY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_STOP_EXPECTING_BIOMETRIC_KEY
+void uniffi_pact_trial_fn_method_trialexchange_stop_expecting_biometric_key(uint64_t ptr, RustBuffer relationship_id, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_RECOVERY_TASKS
@@ -1388,6 +1422,12 @@ uint16_t uniffi_pact_trial_checksum_method_trialexchange_accept(void
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_APPROVE_WITHOUT_BIOMETRIC_KEY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_APPROVE_WITHOUT_BIOMETRIC_KEY
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_approve_without_biometric_key(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_CONTACT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_CONTACT
 uint16_t uniffi_pact_trial_checksum_method_trialexchange_contact(void
@@ -1553,6 +1593,12 @@ uint16_t uniffi_pact_trial_checksum_method_trialexchange_select(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_SET_CONTACT_ALIAS
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_SET_CONTACT_ALIAS
 uint16_t uniffi_pact_trial_checksum_method_trialexchange_set_contact_alias(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_STOP_EXPECTING_BIOMETRIC_KEY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_STOP_EXPECTING_BIOMETRIC_KEY
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_stop_expecting_biometric_key(void
 
 );
 #endif
@@ -1769,6 +1815,24 @@ uint16_t uniffi_pact_trial_checksum_method_trialnative_sign_classic(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_SIGN_QUANTUM
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_SIGN_QUANTUM
 uint16_t uniffi_pact_trial_checksum_method_trialnative_sign_quantum(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_BIOMETRIC_KEYS
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_BIOMETRIC_KEYS
+uint16_t uniffi_pact_trial_checksum_method_trialnative_biometric_keys(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_SIGN_BIOMETRIC_CLASSIC
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_SIGN_BIOMETRIC_CLASSIC
+uint16_t uniffi_pact_trial_checksum_method_trialnative_sign_biometric_classic(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_SIGN_BIOMETRIC_QUANTUM
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_SIGN_BIOMETRIC_QUANTUM
+uint16_t uniffi_pact_trial_checksum_method_trialnative_sign_biometric_quantum(void
 
 );
 #endif

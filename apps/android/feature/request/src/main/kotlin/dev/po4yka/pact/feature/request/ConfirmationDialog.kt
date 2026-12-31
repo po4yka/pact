@@ -56,7 +56,12 @@ internal const val INPUT_PROTECTION_MILLIS: Long = 1_000L
  * docs/DESIGN.md §5.2.2.
  */
 @Composable
-internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel: () -> Unit) {
+internal fun ConfirmationDialog(
+    model: ReviewModel,
+    approve: () -> Unit,
+    cancel: () -> Unit,
+    withoutBiometricKey: Boolean = false,
+) {
     val request = model.request
     val claim = request.terms as? RequestTerms.ClaimConfirmation
     AlertDialog(
@@ -83,9 +88,7 @@ internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel:
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ConfirmationTerms(model)
-                if (request.authorizationPrompts == TWO_PROMPTS) {
-                    Text(stringResource(R.string.prompts_two))
-                }
+                ConfirmationNotes(withoutBiometricKey, request.authorizationPrompts)
             }
         },
         confirmButton = {
@@ -127,6 +130,17 @@ private fun Modifier.termsScrollIndicator(scroll: ScrollState, color: Color): Mo
             cap = StrokeCap.Round,
         )
     }
+
+/** What the user learns before the decision, apart from the terms. */
+@Composable
+private fun ConfirmationNotes(withoutBiometricKey: Boolean, prompts: Int) {
+    if (withoutBiometricKey) {
+        Text(stringResource(R.string.approve_without_biometric_key_warning))
+    }
+    if (prompts == TWO_PROMPTS) {
+        Text(stringResource(R.string.prompts_two))
+    }
+}
 
 @Composable
 private fun ConfirmationTerms(model: ReviewModel) {

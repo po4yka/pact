@@ -280,6 +280,8 @@ class PairingModel(
                     RequestFailure.Rejected -> rejected
                     RequestFailure.Unavailable -> PairingNotice.Refused.takeIf { saved == null }
                     RequestFailure.Cancelled -> PairingNotice.Cancelled
+                    RequestFailure.BiometricKeyEnded -> PairingNotice.BiometricKeyEnded
+                    RequestFailure.BiometricKeyUnreadable -> PairingNotice.BiometricKeyUnreadable
                     else -> null
                 }
             if (notice == null) fail(error) else showAgain(notice)

@@ -6,6 +6,7 @@
     import Foundation
     import LocalAuthentication
     import PactCoreFFI
+    import PactPlatform
     import Security
     import Synchronization
 
@@ -41,6 +42,92 @@
         }
 
         private let state = Mutex(State())
+        /// The optional biometric key of ADR-054. The user makes it in the settings.
+        private let biometric: BiometricApprovalKey
+
+        init(biometric: BiometricApprovalKey = BiometricApprovalKey()) {
+            self.biometric = biometric
+        }
+
+        func biometricKeys() throws(TrialFailure) -> TrialKeys? {
+            do throws(BiometricKeyError) {
+                switch try biometric.state() {
+                case .ready, .unconfirmed:
+                    let keys = try biometric.publicKeys()
+                    return TrialKeys(classic: keys.classic, quantum: keys.quantum)
+                case .absent, .ended:
+                    return nil
+                }
+            } catch {
+                throw .unavailable
+            }
+        }
+
+        func biometricKeyProblem() -> BiometricKeyProblem {
+            do throws(BiometricKeyError) {
+                return try biometric.state() == .ended ? .ended : .off
+            } catch {
+                let usable = unsafe LAContext().canEvaluatePolicy(
+                    .deviceOwnerAuthenticationWithBiometrics,
+                    error: nil
+                )
+                return usable ? .unknown : .blocked
+            }
+        }
+
+        /// Settles an unconfirmed biometric key with one passed Face ID or Touch ID check, before a
+        /// pairing offers it. A signature of a fixed text that is no Pact object tells whether the
+        /// key still signs.
+        func confirmBiometricKey(reason: String) throws(BiometricKeyError) {
+            switch try biometric.state() {
+            case .absent, .ready:
+                return
+            case .ended:
+                throw .ended
+            case .unconfirmed:
+                let prompt = PromptHandle()
+                state.withLock {
+                    $0.retired = false
+                    $0.prompt = prompt
+                }
+                defer { state.withLock { $0.prompt = nil } }
+                _ = try biometric.signClassic(
+                    Data("Pact biometric key check".utf8),
+                    reason: reason,
+                    context: prompt.context
+                )
+            }
+        }
+
+        func signBiometricClassic(_ message: Data, step: AuthorizationStep)
+            throws(TrialFailure) -> Data
+        {
+            try performBiometric(step) { reason, context throws(BiometricKeyError) in
+                try biometric.signClassic(message, reason: reason, context: context)
+            }
+        }
+
+        func signBiometricQuantum(_ message: Data, step: AuthorizationStep)
+            throws(TrialFailure) -> Data
+        {
+            try performBiometric(step) { reason, context throws(BiometricKeyError) in
+                try biometric.signQuantum(message, reason: reason, context: context)
+            }
+        }
+
+        /// The biometric key shows its own prompt, which has no passcode button.
+        private func performBiometric(
+            _ step: AuthorizationStep,
+            _ sign: (String, LAContext) throws(BiometricKeyError) -> Data
+        ) throws(TrialFailure) -> Data {
+            let (context, reason) = try announce(step)
+            do throws(BiometricKeyError) {
+                return try sign(reason, context)
+            } catch {
+                let failure = ApprovalError(error)
+                throw record(failure, as: failure == .cancelled ? .cancelled : .unavailable)
+            }
+        }
 
         func approvalKeys() throws(TrialFailure) -> TrialKeys {
             try keys().publicKeys
@@ -188,11 +275,10 @@
             return .enclave(classic: classic, quantum: quantum)
         }
 
-        /// Shows the step, then one system prompt. It blocks the worker
-        /// thread of the core until the prompt ends.
-        private func authorize(_ step: AuthorizationStep) throws(TrialFailure) -> LAContext {
+        /// Shows the step and gives the context and the reason of its prompt.
+        private func announce(_ step: AuthorizationStep) throws(TrialFailure) -> (LAContext, String)
+        {
             let prompt = PromptHandle()
-            let context = prompt.context
             let decision: TrialDecisionContext? = state.withLock {
                 guard !$0.retired else { return nil }
                 $0.prompt = prompt
@@ -201,6 +287,13 @@
             guard let decision else { throw record(.cancelled, as: .cancelled) }
             decision.steps.yield(step)
             let reason = decision.reasons[step.position] ?? decision.reasons[1] ?? ""
+            return (prompt.context, reason)
+        }
+
+        /// Shows the step, then one system prompt. It blocks the worker
+        /// thread of the core until the prompt ends.
+        private func authorize(_ step: AuthorizationStep) throws(TrialFailure) -> LAContext {
+            let (context, reason) = try announce(step)
             let outcome = PromptOutcome()
             let done = DispatchSemaphore(value: 0)
             context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) {
@@ -253,6 +346,18 @@
                 .invalidContext:
                 self = .authorizationUnavailable
             default: self = .authenticationFailed
+            }
+        }
+    }
+
+    nonisolated extension ApprovalError {
+        init(_ error: BiometricKeyError) {
+            switch error {
+            case .ended: self = .biometricKeyEnded
+            case .cancelled: self = .cancelled
+            case .lockedOut: self = .lockedOut
+            case .notRecognized: self = .authenticationFailed
+            case .unavailable: self = .authorizationUnavailable
             }
         }
     }

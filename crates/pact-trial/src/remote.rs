@@ -14,7 +14,7 @@ use crate::{
     TrialExchange, TrialManagement,
     devices::proof::Authorization,
     error::Result,
-    identity::Card,
+    identity::{Card, read_side, side},
     journal::{Id, Journal, Secret, reading},
     name,
     pairing::{Pairing, fingerprint},
@@ -87,7 +87,10 @@ pub struct TrialRemoteView {
 pub(crate) fn involves(snapshot: &[u8], peer: &[u8], id: &[u8]) -> Result<bool> {
     let p = Pending::load(snapshot)?;
     let bytes = if p.initiator { &p.answer } else { &p.offer };
-    Ok(p.witness == id || (!bytes.is_empty() && read(bytes, p.last)?.content == peer))
+    Ok(
+        p.witness == id
+            || (!bytes.is_empty() && read_side(read(bytes, p.last)?.content)?.0 == peer),
+    )
 }
 
 fn now(e: &TrialExchange) -> Result<u64> {
@@ -119,7 +122,8 @@ fn start(
         last: time,
         ..Pending::default()
     };
-    let local = device(e, j, device_name)?;
+    let card = device(e, j, device_name)?;
+    let local = side(&card, e.own_biometric()?.as_ref())?;
     if input.is_empty() {
         p.initiator = true;
         p.offer = File {

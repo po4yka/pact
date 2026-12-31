@@ -2,7 +2,7 @@
 
 # ADR-054: Optional biometric approval key
 
-- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Tests of the Rust code cover the rejections of [check 2](#checks-before-acceptance), but not the revocation, because no release code applies a revocation yet. Since 30 December 2026 both applications have [platform layers](#platform-layers) with code for the key, but no build of the applications offers it. [Check 1](#results-of-check-1) passed on an iPhone with Face ID on 29 December 2026. Its repetition after a system update and its Android part are open.
+- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Tests of the Rust code cover the rejections of [check 2](#checks-before-acceptance), but not the revocation, because no release code applies a revocation yet. Since 30 December 2026 both applications have [platform layers](#platform-layers) with code for the key, and since 31 December 2026 their [trial builds](#the-trial-build) offer it. A release build has no pairing, so it offers no key. [Check 1](#results-of-check-1) passed on an iPhone with Face ID on 29 December 2026. Its repetition after a system update and its Android part are open.
 - Date: 2026-12-26
 - Register: no row yet. [Text for other documents](#text-for-other-documents) has the row for ARCHITECTURE.md §20.
 
@@ -227,7 +227,7 @@ The [biometric key check](../DEVICE-TEST-PLAN.md#biometric-key-check-adr-054-che
 
 ## Platform layers
 
-`BiometricApprovalKey` in [`PactPlatform`](../../apps/ios/Packages/PactPlatform/Sources/PactPlatform/BiometricApprovalKey.swift) and `BiometricKeyStore` in [`:core:platform`](../../apps/android/core/platform/src/main/kotlin/dev/po4yka/pact/core/platform/BiometricKeyStore.kt) make the key, sign with it, tell its state and delete it. No code of the applications calls them: the connection to the pairing, the answers, the setting and the texts is open. The feature is not complete.
+`BiometricApprovalKey` in [`PactPlatform`](../../apps/ios/Packages/PactPlatform/Sources/PactPlatform/BiometricApprovalKey.swift) and `BiometricKeyStore` in [`:core:platform`](../../apps/android/core/platform/src/main/kotlin/dev/po4yka/pact/core/platform/BiometricKeyStore.kt) make the key, sign with it, tell its state and delete it. The [trial build](#the-trial-build) calls them.
 
 | Topic | iOS | Android |
 | --- | --- | --- |
@@ -237,7 +237,7 @@ The [biometric key check](../DEVICE-TEST-PLAN.md#biometric-key-check-adr-054-che
 | Cancel and lockout | Their own errors | Results of the prompt, not of the key store |
 | A new key | Replaces an absent or ended key only, so that no call breaks a key that contacts hold | The same |
 
-An iPhone has no tested way to tell without a prompt that a key ended. A changed state hash alone gives **unconfirmed**, because a system update can change the value ([check 1](#results-of-check-1)). The next signature tells: a good key signs and the layer stores the new hash, and an ended key fails. A caller offers a key in a pairing only when the state is **ready**. How a pairing treats **unconfirmed** is open.
+An iPhone has no tested way to tell without a prompt that a key ended. A changed state hash alone gives **unconfirmed**, because a system update can change the value ([check 1](#results-of-check-1)). The next signature tells: a good key signs and the layer stores the new hash, and an ended key fails. A caller offers a key in a pairing only when the state is **ready**. Before a pairing, the iOS application asks for one Face ID or Touch ID check of an **unconfirmed** key, which settles it (owner, 31 December 2026). A key that ended stops the pairing on both systems with its reason, so that the person makes a new key or turns the option off. A pairing without a word would remove the key that the contact stored.
 
 The tests do not replace a phone:
 
@@ -245,6 +245,22 @@ The tests do not replace a phone:
 - **iOS.** The unit tests cover the decisions from the biometric state and from an error. The tests of the Keychain item run on a simulator with an enrolled biometric, so CI skips them. No test signs, because the simulator refuses a Secure Enclave key with `biometryCurrentSet` (error -1020). Only an iPhone shows that it makes the pair, that one passed prompt signs without a second one, that an ended key fails with `CryptoTokenKit` -3 also after a passed prompt, how often a system update changes the state hash, and what a good key answers to a signature that allows no prompt. If that answer differs from -3, the layer can tell without a prompt that a key ended. It is also not known whether a good key can fail with one of the two errors after a system update; the layer would then report it as ended.
 
 To run the layer of iOS on a phone, do the build steps of the [biometric key check](../DEVICE-TEST-PLAN.md#iphone-with-face-id) and give `TEST_RUNNER_PACT_BIOMETRIC_CHECK` the value `app-make`, `app-sign` or `app-delete`. The Android check runs the Keystore code of the layer, but not `BiometricKeyStore.create`; on a phone with KeyMint 5 the instrumented test `BiometricKeyStoreDeviceTest` does.
+
+## The trial build
+
+The debug and trial builds of both applications have these parts. The checks of a phone with the key in use are open, so the feature is not complete.
+
+| Part | Behaviour |
+| --- | --- |
+| Setting | Settings has the switch, off by default. It makes the key. Turning it off asks for a confirmation that says what follows, and then deletes the key (owner, 31 December 2026). A phone without a usable strong biometric says why the key is not offered |
+| Pairing in person | The offer and the transcript carry the key, as [Pairing](#pairing) says. The review says what changes before the confirmation |
+| Remote pairing of a new contact | The offer or the answer file carries the key bundle next to the card. The transcript that the two people compare binds it. This is a format of the trial path, not of the [remote pairing registry](../../protocol/schemas/remote-pairing.md). If the check of the key before it cannot read the key, the iOS application says only that the device cannot confirm the identity now |
+| Answer | An approval to a contact that stored the key signs with it. A decline and a request use the ordinary key |
+| Ordinary key | A separate action is there only when the biometric key cannot sign, or after it gave no signature for this request. Its confirmation says that the contact sees it. When the key cannot sign, the review says why and how the contact gets a key again: the key is off, the biometrics changed, the contact stored another key, Pact cannot use Face ID or Touch ID now (iOS), or the key cannot be read and the reason is not known (owner, 31 December 2026). A kept review of a stored key is read again when the person opens it, so that the reason is not old. A review that stays on the screen keeps its reason. The answer that the reasons name is refused for a contact in a device link. The trial build cannot remove a link, so such a contact cannot get a new key with that answer |
+| Contact | The result has the lines of [What the contact sees](#what-the-contact-sees). The contact details say that the phone reports a key and have the action that stops the expectation. A new meeting sets the expectation again |
+| Texts | All [languages](../../tools/languages.json) |
+
+Pact compares the key of the phone with the key that the contact stored before it signs. A key that the phone replaced signs nothing. A blocked contact gets no request and no result, so its stored key is not used again.
 
 ## Text for other documents
 

@@ -5,6 +5,18 @@ package dev.po4yka.pact.core.ffi
 import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 
+/** The biometric key of a contact (ADR-054). */
+public enum class ContactBiometricKey {
+    /** The contact reports no biometric key. */
+    None,
+
+    /** The contact reports a biometric key. */
+    Reported,
+
+    /** The user does not expect the key of this contact any more. */
+    NotExpected,
+}
+
 /** The effective limits from the local history. Rust checks each operation again. */
 public enum class ContactAccess {
     Ordinary,
@@ -27,6 +39,8 @@ public class SavedContact(
     public val requestKinds: Set<RequestKind> = emptySet(),
     /** For a remote contact in its wait: the time when more types open. */
     public val opensAt: Instant? = null,
+    /** The biometric key that the pairing stored for this contact (ADR-054). */
+    public val biometricKey: ContactBiometricKey = ContactBiometricKey.None,
 ) {
     private val relationship = id.copyOf()
 
@@ -132,6 +146,12 @@ public interface SavedDevices {
     public suspend fun sender(capsule: ByteArray): SavedContact? = null
 
     public suspend fun setAlias(contact: SavedContact, alias: String?)
+
+    /**
+     * Stops the expectation of the biometric key of [contact] (ADR-054). This sends nothing, and
+     * the next pairing sets it again.
+     */
+    public suspend fun stopExpectingBiometricKey(contact: SavedContact)
 
     public suspend fun beginPairing()
 

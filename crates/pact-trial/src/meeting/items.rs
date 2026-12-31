@@ -31,12 +31,14 @@ pub(crate) const DOMAIN: Domain = Domain::TRIAL;
 const VERSION: u64 = 1;
 const SEAL_PROFILE: u64 = 2;
 
-/// The fresh values of one offer.
-#[derive(Clone, Copy, PartialEq, Eq)]
+/// The values of one offer that are not on the card.
+#[derive(Clone, PartialEq, Eq)]
 pub(crate) struct Terms {
     pub(crate) pairing: PairingId,
     pub(crate) nonce: [u8; 32],
     pub(crate) route: RoutingReference,
+    /// The biometric approval key of this relationship (ADR-054).
+    pub(crate) biometric: Option<SigningKeys>,
 }
 
 impl Terms {
@@ -45,6 +47,7 @@ impl Terms {
             pairing,
             nonce: SystemEntropy::public_bytes()?,
             route: RoutingReference::from_bytes(SystemEntropy::public_bytes()?),
+            biometric: None,
         })
     }
 
@@ -54,6 +57,7 @@ impl Terms {
             pairing: offer.pairing,
             nonce: offer.nonce,
             route: offer.route,
+            biometric: party.biometric().cloned(),
         }
     }
 
@@ -83,8 +87,31 @@ impl Terms {
             pairing,
             nonce: enrollment.nonce,
             route: enrollment.route,
+            biometric: None,
         })
     }
+}
+
+/// Writes a biometric bundle, or no bytes.
+pub(crate) fn write_biometric(w: &mut Writer, keys: Option<&SigningKeys>) -> Result<()> {
+    match keys {
+        Some(keys) => w.bytes(&keys.encode_biometric()?)?,
+        None => w.bytes(&[])?,
+    }
+    Ok(())
+}
+
+pub(crate) fn read_biometric(r: &mut Reader<'_>) -> Result<Option<SigningKeys>> {
+    let bytes = r.bytes(SigningKeys::MAX_BIOMETRIC_LEN)?;
+    if bytes.is_empty() {
+        return Ok(None);
+    }
+    Ok(Some(SigningKeys::decode_biometric(bytes)?))
+}
+
+/// The keys that the native side gave, as a signing bundle.
+pub(crate) fn signing_keys(keys: &TrialPublicKeys) -> Result<SigningKeys> {
+    Ok(SigningKeys::new(&keys.classic, &keys.quantum, VERSION)?)
 }
 
 fn response_route(
@@ -103,12 +130,11 @@ fn response_route(
 }
 
 pub(crate) fn core(card: &Card) -> Result<DeviceKeyBundle> {
-    let keys = |keys: &TrialPublicKeys| SigningKeys::new(&keys.classic, &keys.quantum, VERSION);
     Ok(DeviceKeyBundle {
         device: card.device,
         epoch: DeviceEpoch::new(VERSION),
-        management: keys(&card.management)?,
-        approval: keys(card.approval_keys())?,
+        management: signing_keys(&card.management)?,
+        approval: signing_keys(card.approval_keys())?,
         encryption_version: GENERATION,
         encryption: card.encryption.to_bytes().to_vec(),
         confirmation: None,
@@ -142,14 +168,18 @@ pub(crate) fn party(card: &Card, terms: &Terms) -> Result<Party> {
         route: terms.route,
         bundle: core.hash(DOMAIN)?,
         name: card.name.clone(),
-        biometric: None,
+        biometric: terms
+            .biometric
+            .as_ref()
+            .map(|keys| core.biometric_hash(DOMAIN, keys))
+            .transpose()?,
     };
     let state = state(&core)?;
     Ok(Party::new(
         DOMAIN,
         offer,
         core,
-        None,
+        terms.biometric.clone(),
         state,
         IDENTITY_POLICY,
     )?)
@@ -266,14 +296,13 @@ impl Met {
     pub(crate) fn exchange(
         &self,
         relationship: RelationshipId,
-        local: (&Card, &Enrollment),
-        peer: (&Card, &Enrollment),
+        local: (&Card, &Enrollment, Option<&SigningKeys>),
+        peer: (&Card, &Enrollment, Option<&SigningKeys>),
     ) -> Result<Exchange> {
-        let side = |(card, enrollment): (&Card, &Enrollment)| {
-            party(
-                card,
-                &Terms::stored(self.pairing, relationship, enrollment)?,
-            )
+        let side = |(card, enrollment, biometric): (&Card, &Enrollment, Option<&SigningKeys>)| {
+            let mut terms = Terms::stored(self.pairing, relationship, enrollment)?;
+            terms.biometric = biometric.cloned();
+            party(card, &terms)
         };
         Ok(Exchange::new(
             self.role,

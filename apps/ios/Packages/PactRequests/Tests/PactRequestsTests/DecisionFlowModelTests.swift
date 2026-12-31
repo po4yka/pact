@@ -69,6 +69,30 @@ nonisolated func makeReview(
         DecisionFlowModel(review: review, service: service)
     }
 
+    @Test func theOrdinaryKeyIsOfferedOnlyWhenTheBiometricKeyCannotSign() {
+        var ready = makeReview()
+        ready.biometricKey = .ready
+        var unusable = makeReview()
+        unusable.biometricKey = .unusable(.off)
+        let service = FakeApprovalService()
+        #expect(!model(service, review: ready).offersOrdinaryKey)
+        #expect(
+            DecisionFlowModel(review: ready, service: service, biometricFailed: true)
+                .offersOrdinaryKey
+        )
+        #expect(
+            !DecisionFlowModel(review: makeReview(), service: service, biometricFailed: true)
+                .offersOrdinaryKey
+        )
+        let flow = model(service, review: unusable)
+        flow.requestApproval()
+        #expect(flow.state == .reviewing)
+        flow.requestOrdinaryApproval()
+        #expect(flow.state == .confirming && flow.review.biometricKey == .skipped)
+        flow.cancelConfirmation()
+        #expect(flow.state == .reviewing && flow.review.biometricKey == .unusable(.off))
+    }
+
     @Test func theCallerSignFollowsTheCheckForAPaymentClaim() async {
         let flow = model(FakeApprovalService(), review: sampleReview())
         await flow.lookForCaller(nil)

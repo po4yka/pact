@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">Pact kan ikke starte en parring med dette svar. Kontakten indgår i en tilknytning mellem to telefoner, eller der er ikke plads til flere kontakter på denne telefon. Vælg et andet svar, eller fjern først en kontakt.</string>
     <string name="pairing_paused">Parringen er sat på pause. Lås Pact op, og åbn parringen igen for at fortsætte fra samme trin.</string>
     <string name="prompt_pairing">Bekræft parringen</string>
+    <string name="biometric_key_stopped">Din biometriske nøgle virker ikke længere, fordi biometrien på denne telefon er ændret. Opret en ny i Indstillinger, eller slå den fra.</string>
+    <string name="biometric_key_stopped_title">Din biometriske nøgle virker ikke længere</string>
+    <string name="approve_without_biometric_key">Godkend uden den biometriske nøgle</string>
+    <string name="approve_without_biometric_key_warning">Kontakten kan se, at du ikke brugte din biometriske nøgle.</string>
+    <string name="fact_authorization">Godkendelse</string>
+    <string name="fact_signed_biometric">Underskrevet med denne telefons biometriske nøgle.</string>
+    <string name="fact_biometric_not_used">Denne telefons biometriske nøgle blev ikke brugt.</string>
+    <string name="contact_reports_biometric_key">Denne telefon oplyser en biometrisk nøgle.</string>
+    <string name="do_not_expect_biometric_key">Forvent ikke denne telefons biometriske nøgle</string>
+    <string name="do_not_expect_biometric_key_effect">En godkendelse uden denne nøgle viser så ingen advarsel. Et nyt møde med kontakten indstiller nøglen igen.</string>
+    <string name="biometric_key_not_expected">Du forventer ikke denne nøgle.</string>
+    <string name="pairing_new_biometric_key">Denne telefon har en ny biometrisk nøgle.</string>
+    <string name="pairing_no_biometric_key">Denne telefon oplyser ingen biometrisk nøgle.</string>
+    <string name="pairing_side_by_side">Bekræft kun, når de to telefoner ligger side om side.</string>
+    <string name="biometric_key_off">Den biometriske nøgle er slået fra på denne telefon. Hvis du vil bruge en nøgle med denne kontakt igen, skal du slå den til i Indstillinger, mødes med kontakten og ændre relationen. Vælg “En kontakt med samme telefon” på skærmen til parring.</string>
+    <string name="biometric_key_review_ended">Biometrien på denne telefon er ændret, så den biometriske nøgle virker ikke længere. Hvis du vil bruge en nøgle med denne kontakt igen, skal du oprette en ny i Indstillinger, mødes med kontakten og ændre relationen. Vælg “En kontakt med samme telefon” på skærmen til parring.</string>
+    <string name="biometric_key_replaced">Denne kontakt har gemt en anden biometrisk nøgle end den på denne telefon. Hvis du vil bruge denne nøgle med kontakten, skal I mødes, og du skal ændre relationen. Vælg “En kontakt med samme telefon” på skærmen til parring.</string>
+    <string name="biometric_key_unreadable">Pact kan ikke læse den biometriske nøgle lige nu og ved ikke hvorfor. Prøv igen senere.</string>
 </resources>

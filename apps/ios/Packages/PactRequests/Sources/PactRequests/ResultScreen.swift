@@ -66,7 +66,7 @@ enum ResultPresentation {
             }
         case .needsAttention: .attention
         case .failed: .rejected
-        case .notChecked: .neutral
+        case .notChecked, .stated: .neutral
         }
     }
 
@@ -98,7 +98,11 @@ enum ResultPresentation {
         case .attention: "exclamationmark.triangle"
         case .rejected: "xmark.octagon.fill"
         case .neutral:
-            if case .meaning = fact.subject { "minus.circle" } else { "questionmark.circle" }
+            switch fact.subject {
+            case .meaning: "minus.circle"
+            case .authorization: "key"
+            default: "questionmark.circle"
+            }
         }
     }
 
@@ -112,6 +116,7 @@ enum ResultPresentation {
         case .freshness: requestsText("Freshness")
         case .keyData: requestsText("Key data")
         case .trustedDisplay: requestsText("Display proof")
+        case .authorization: requestsText("Authorization")
         }
     }
 
@@ -151,12 +156,16 @@ enum ResultPresentation {
             return fact.status == .confirmed
                 ? requestsText("An additional display proof was verified")
                 : requestsText("The display proof could not be verified")
+        case .authorization(let biometric):
+            return biometric
+                ? requestsText("Signed with the biometric key of this phone.")
+                : requestsText("The biometric key of this phone was not used.")
         }
     }
 
     private static func keyDataText(status: ResultFactStatus) -> LocalizedStringResource {
         switch status {
-        case .confirmed, .notChecked: requestsText("The key data is current")
+        case .confirmed, .notChecked, .stated: requestsText("The key data is current")
         case .needsAttention: requestsText("A fresh check is necessary")
         case .failed: requestsText("The key data is not current")
         }

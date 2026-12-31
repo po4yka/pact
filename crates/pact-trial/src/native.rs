@@ -67,6 +67,28 @@ pub trait TrialNative: Send + Sync {
     ///
     /// `Cancelled` when the user cancels. `Unavailable` when the key fails.
     fn sign_quantum(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>>;
+    /// Returns the public keys of the biometric approval key of ADR-054, or
+    /// nothing when the user did not turn it on or it ended. A pairing sends
+    /// these keys to the contact.
+    ///
+    /// # Errors
+    ///
+    /// `Unavailable` when the device cannot tell.
+    fn biometric_keys(&self) -> Result<Option<TrialPublicKeys>>;
+    /// Signs a message with the classic biometric approval key, which only a
+    /// biometric of the current set can use. The result is a DER ECDSA
+    /// signature.
+    ///
+    /// # Errors
+    ///
+    /// `Cancelled` when the user cancels. `Unavailable` when the key fails.
+    fn sign_biometric_classic(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>>;
+    /// Signs a message with the quantum biometric approval key.
+    ///
+    /// # Errors
+    ///
+    /// `Cancelled` when the user cancels. `Unavailable` when the key fails.
+    fn sign_biometric_quantum(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>>;
     /// Returns the clock readings of the device.
     ///
     /// # Errors

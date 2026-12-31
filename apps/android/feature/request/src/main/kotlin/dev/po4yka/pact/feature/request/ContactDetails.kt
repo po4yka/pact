@@ -21,6 +21,7 @@ import dev.po4yka.pact.core.designsystem.FingerprintBlock
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
+import dev.po4yka.pact.core.ffi.ContactBiometricKey
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestKind
@@ -90,6 +91,11 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
                 editor,
                 history = { model.withSelection(book) { model.journal(contact) } },
             ) {
+                if (contact.biometricKey != ContactBiometricKey.None) {
+                    BiometricKeyOfContact(contact, editor.saving) {
+                        model.stopExpectingBiometricKey(book, contact)
+                    }
+                }
                 if (!editor.saving)
                     ConfirmAction(
                         R.string.book_revoke,
@@ -128,6 +134,25 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
             }
         },
     )
+}
+
+/**
+ * The biometric key that the phone of the contact reports, and the local action that stops the
+ * expectation of it (ADR-054). The action sends nothing.
+ */
+@Composable
+private fun BiometricKeyOfContact(contact: SavedContact, busy: Boolean, stop: () -> Unit) {
+    Text(stringResource(R.string.contact_reports_biometric_key))
+    if (contact.biometricKey == ContactBiometricKey.NotExpected) {
+        Text(stringResource(R.string.biometric_key_not_expected))
+    } else if (!busy) {
+        ConfirmAction(
+            R.string.do_not_expect_biometric_key,
+            stringResource(R.string.do_not_expect_biometric_key_effect),
+            target = contact.label,
+            action = stop,
+        )
+    }
 }
 
 internal class AliasEditor(initial: String?) {
@@ -200,6 +225,22 @@ internal fun InboxModel.saveAlias(
                 rejected()
             } finally {
                 busy(false)
+            }
+        }
+    }
+}
+
+internal fun InboxModel.stopExpectingBiometricKey(displayed: ContactBook, contact: SavedContact) {
+    val session = persistent ?: return
+    withSelection(displayed) {
+        if (contact !in displayed.devices) return@withSelection
+        launchExclusive {
+            try {
+                session.stopExpectingBiometricKey(contact)
+                refreshAfterTask(displayed)
+            } catch (failure: RequestException) {
+                if (failure.failure != RequestFailure.Rejected) throw failure
+                if (book.value === displayed) resumeDirectory(displayed.selected)
             }
         }
     }

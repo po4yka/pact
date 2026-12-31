@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact เปิดรายการนี้ไม่ได้ หยุดการบันทึกหน้าจอหากเปิดอยู่ แล้วเปิดรายการอีกครั้ง</string>
     <string name="import_retry">เปิดอีกครั้ง</string>
     <string name="import_close">ปิด</string>
+    <string name="biometric_key_setting">คีย์ชีวมิติ</string>
+    <string name="biometric_key_explain">เมื่อใช้คีย์นี้ การอนุมัติจะบอกผู้ติดต่อว่าคุณยืนยันด้วยใบหน้าหรือลายนิ้วมือ รหัสผ่านเปิดคีย์นี้ไม่ได้</string>
+    <string name="biometric_key_unavailable">Pact ใช้ชีวมิติระดับสูงในโทรศัพท์เครื่องนี้ไม่ได้ จึงเสนอคีย์นี้ไม่ได้</string>
+    <string name="biometric_key_make_new">สร้างคีย์ชีวมิติใหม่</string>
+    <string name="biometric_key_change_failed">Pact เปลี่ยนคีย์ไม่ได้ ลองอีกครั้ง</string>
+    <string name="biometric_key_after_change">หลังเปิดคีย์หรือสร้างคีย์ใหม่ ให้พบผู้ติดต่อแต่ละคนที่ต้องเห็นคีย์และเปลี่ยนความสัมพันธ์ ในหน้าจอจับคู่ ให้เลือก “ผู้ติดต่อที่ใช้โทรศัพท์เครื่องเดิม”</string>
+    <string name="biometric_key_turn_off_title">ปิดคีย์ชีวมิติใช่ไหม</string>
+    <string name="biometric_key_turn_off_message">Pact จะลบคีย์ ผู้ติดต่อที่คาดว่าจะมีการใช้คีย์นี้จะเห็นว่าการอนุมัติครั้งใหม่ของคุณไม่ได้ใช้คีย์ ผู้ติดต่อที่บันทึกไว้จะได้คีย์ใหม่เมื่อพบกันเท่านั้น</string>
+    <string name="biometric_key_turn_off">ปิดคีย์</string>
 </resources>

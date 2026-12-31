@@ -12,6 +12,16 @@ public nonisolated enum PairingFailure: Error, Sendable, Equatable {
     case unavailable
     /// The user cancelled a system prompt.
     case cancelled
+    /// The biometric key of this phone stopped, so no pairing started (ADR-054).
+    case biometricKeyEnded
+    /// The check of the biometric key before a pairing did not pass, so no pairing started.
+    case biometricCheckFailed
+    /// Too many attempts locked the biometrics, so no pairing started.
+    case biometricKeyLocked
+    /// Pact cannot use Face ID or Touch ID now, so no pairing started.
+    case biometricKeyBlocked
+    /// The biometric key cannot be read and the reason is not known, so no pairing started.
+    case biometricKeyUnreadable
     /// The store cannot confirm whether the device was added.
     case outcomeUnknown
     /// Any other failure.

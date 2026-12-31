@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact nie mógł otworzyć tego elementu. Wyłącz nagrywanie ekranu, jeśli jest aktywne, a potem otwórz element ponownie.</string>
     <string name="import_retry">Otwórz ponownie</string>
     <string name="import_close">Zamknij</string>
+    <string name="biometric_key_setting">Klucz biometryczny</string>
+    <string name="biometric_key_explain">Dzięki temu kluczowi zatwierdzenie informuje kontakt, że potwierdzono je twarzą lub odciskiem palca. Kod nie otwiera tego klucza.</string>
+    <string name="biometric_key_unavailable">Pact nie może użyć silnej biometrii na tym telefonie, więc nie może zaoferować tego klucza.</string>
+    <string name="biometric_key_make_new">Utwórz nowy klucz biometryczny</string>
+    <string name="biometric_key_change_failed">Pact nie mógł zmienić klucza. Spróbuj ponownie.</string>
+    <string name="biometric_key_after_change">Po włączeniu klucza lub utworzeniu nowego spotkaj się z każdym kontaktem, który ma go widzieć, i zmień relację. Na ekranie parowania wybierz „Kontakt z tym samym telefonem”.</string>
+    <string name="biometric_key_turn_off_title">Wyłączyć klucz biometryczny?</string>
+    <string name="biometric_key_turn_off_message">Pact usunie klucz. Kontakt, który go oczekuje, zobaczy, że nie jest używany w Twoich nowych zgodach. Zapisany kontakt może dostać nowy klucz tylko podczas spotkania.</string>
+    <string name="biometric_key_turn_off">Wyłącz klucz</string>
 </resources>

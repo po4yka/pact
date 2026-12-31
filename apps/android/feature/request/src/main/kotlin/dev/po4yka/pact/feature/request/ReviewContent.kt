@@ -49,6 +49,7 @@ internal fun ReviewContent(
     now: Instant,
     select: (Decision) -> Unit,
     padding: PaddingValues,
+    selectOrdinary: (() -> Unit)? = null,
 ) {
     val request = model.request
     val deadline = deadlineText(request.freshness, request.expiresAt, now)
@@ -94,7 +95,7 @@ internal fun ReviewContent(
         if (request.authorizationPrompts == TWO_PROMPTS) {
             item { Paragraph(stringResource(R.string.prompts_two)) }
         }
-        item { DecisionBar(request, select, Modifier.padding(16.dp)) }
+        item { DecisionBar(request, select, Modifier.padding(16.dp), selectOrdinary) }
     }
 }
 

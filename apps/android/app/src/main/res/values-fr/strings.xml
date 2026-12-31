@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact n’a pas pu ouvrir cet élément. Arrêtez l’enregistrement de l’écran s’il est actif, puis rouvrez l’élément.</string>
     <string name="import_retry">Rouvrir</string>
     <string name="import_close">Fermer</string>
+    <string name="biometric_key_setting">Clé biométrique</string>
+    <string name="biometric_key_explain">Avec cette clé, une approbation indique à votre contact que vous l’avez confirmée avec votre visage ou votre empreinte. Le code n’ouvre pas cette clé.</string>
+    <string name="biometric_key_unavailable">Pact ne peut pas utiliser de biométrie forte sur ce téléphone et ne peut donc pas proposer cette clé.</string>
+    <string name="biometric_key_make_new">Créer une nouvelle clé biométrique</string>
+    <string name="biometric_key_change_failed">Pact n’a pas pu modifier la clé. Réessayez.</string>
+    <string name="biometric_key_after_change">Après avoir activé la clé ou en avoir créé une nouvelle, rencontrez chaque contact qui doit la voir et modifiez la relation. Sur l’écran d’appairage, choisissez « Un contact avec le même téléphone ».</string>
+    <string name="biometric_key_turn_off_title">Désactiver la clé biométrique ?</string>
+    <string name="biometric_key_turn_off_message">Pact supprime la clé. Un contact qui l’attend verra que vos nouvelles approbations ne l’utilisent pas. Un contact enregistré ne peut recevoir une nouvelle clé que lors d’une rencontre.</string>
+    <string name="biometric_key_turn_off">Désactiver la clé</string>
 </resources>

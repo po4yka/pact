@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">Pact kann mit dieser Antwort keine Kopplung starten. Der Kontakt gehört zu einer Verknüpfung zweier Telefone, oder dieses Telefon hat keinen Platz für einen weiteren Kontakt. Wählen Sie eine andere Antwort oder entfernen Sie zuerst einen Kontakt.</string>
     <string name="pairing_paused">Die Kopplung ist unterbrochen. Entsperren Sie Pact und öffnen Sie die Kopplung erneut, um beim selben Schritt fortzufahren.</string>
     <string name="prompt_pairing">Kopplung bestätigen</string>
+    <string name="biometric_key_stopped">Ihr biometrischer Schlüssel funktioniert nicht mehr, weil sich die Biometrie auf diesem Telefon geändert hat. Erstellen Sie in den Einstellungen einen neuen oder schalten Sie ihn aus.</string>
+    <string name="biometric_key_stopped_title">Ihr biometrischer Schlüssel funktioniert nicht mehr</string>
+    <string name="approve_without_biometric_key">Ohne biometrischen Schlüssel zustimmen</string>
+    <string name="approve_without_biometric_key_warning">Der Kontakt sieht, dass Sie Ihren biometrischen Schlüssel nicht verwendet haben.</string>
+    <string name="fact_authorization">Autorisierung</string>
+    <string name="fact_signed_biometric">Mit dem biometrischen Schlüssel dieses Telefons signiert.</string>
+    <string name="fact_biometric_not_used">Der biometrische Schlüssel dieses Telefons wurde nicht verwendet.</string>
+    <string name="contact_reports_biometric_key">Dieses Telefon meldet einen biometrischen Schlüssel.</string>
+    <string name="do_not_expect_biometric_key">Den biometrischen Schlüssel dieses Telefons nicht erwarten</string>
+    <string name="do_not_expect_biometric_key_effect">Eine Zustimmung ohne diesen Schlüssel zeigt dann keine Warnung. Ein neues Treffen mit dem Kontakt legt den Schlüssel wieder fest.</string>
+    <string name="biometric_key_not_expected">Sie erwarten diesen Schlüssel nicht.</string>
+    <string name="pairing_new_biometric_key">Dieses Telefon hat einen neuen biometrischen Schlüssel.</string>
+    <string name="pairing_no_biometric_key">Dieses Telefon meldet keinen biometrischen Schlüssel.</string>
+    <string name="pairing_side_by_side">Bestätige nur, wenn die beiden Telefone nebeneinander liegen.</string>
+    <string name="biometric_key_off">Der biometrische Schlüssel ist auf diesem Telefon ausgeschaltet. Um mit diesem Kontakt wieder einen Schlüssel zu nutzen, schalten Sie ihn in den Einstellungen ein, treffen Sie dann den Kontakt und ändern Sie die Beziehung. Wählen Sie auf dem Kopplungsbildschirm „Ein Kontakt mit demselben Telefon“.</string>
+    <string name="biometric_key_review_ended">Die Biometrie auf diesem Telefon hat sich geändert, deshalb funktioniert der biometrische Schlüssel nicht mehr. Um mit diesem Kontakt wieder einen Schlüssel zu nutzen, erstellen Sie in den Einstellungen einen neuen, treffen Sie dann den Kontakt und ändern Sie die Beziehung. Wählen Sie auf dem Kopplungsbildschirm „Ein Kontakt mit demselben Telefon“.</string>
+    <string name="biometric_key_replaced">Dieser Kontakt hat einen anderen biometrischen Schlüssel gespeichert als den auf diesem Telefon. Um diesen Schlüssel mit dem Kontakt zu nutzen, treffen Sie sich und ändern Sie die Beziehung. Wählen Sie auf dem Kopplungsbildschirm „Ein Kontakt mit demselben Telefon“.</string>
+    <string name="biometric_key_unreadable">Pact kann den biometrischen Schlüssel gerade nicht lesen und kennt den Grund nicht. Versuchen Sie es später noch einmal.</string>
 </resources>

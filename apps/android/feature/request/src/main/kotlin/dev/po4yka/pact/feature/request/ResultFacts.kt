@@ -23,7 +23,8 @@ import dev.po4yka.pact.core.ffi.ResultFact
  * The role follows the status that the Rust core gives: confirmed is `verified`, a fact that needs
  * attention is `attention`, a failed check is `rejected`, and a fact that Rust did not check is
  * `neutral`. A declined decision and an opinion are `neutral` even when they are confirmed, because
- * they are not a positive result. The view takes no decision of its own.
+ * they are not a positive result. The view takes no decision of its own. A fact about the signing
+ * key is only a statement: Pact checked which key signed, not how the other phone protects it.
  */
 @Composable
 @ReadOnlyComposable
@@ -40,6 +41,7 @@ internal fun ResultFact.content(terms: RequestTerms? = null): StatusContent {
         when (status) {
             FactStatus.Failed -> StatusRole.Rejected
             FactStatus.NeedsAttention -> StatusRole.Attention
+            FactStatus.Stated -> StatusRole.Neutral
             else ->
                 if ((subject as? FactSubject.Meaning)?.weighsAsNeutral == true) {
                     StatusRole.Neutral
@@ -59,6 +61,9 @@ internal fun ResultFact.content(terms: RequestTerms? = null): StatusContent {
 /** A decline and an opinion must not look like a success. */
 private val FactSubject.Meaning.weighsAsNeutral: Boolean
     get() = decision == Decision.Decline || kind == RequestKind.PaymentOpinion
+
+private val FactSubject.Authorization.label: Int
+    get() = if (biometric) R.string.fact_signed_biometric else R.string.fact_biometric_not_used
 
 @Composable
 @ReadOnlyComposable
@@ -94,6 +99,7 @@ private fun ResultFact.label(terms: RequestTerms?): String {
                 if (status == FactStatus.Confirmed) R.string.fact_display
                 else R.string.fact_display_failed,
             )
+        is FactSubject.Authorization -> stringResource(subject.label)
     }
 }
 
@@ -145,6 +151,7 @@ private val FactSubject.name: Int
             is FactSubject.Fresh -> R.string.subject_fresh
             is FactSubject.Keys -> R.string.subject_keys
             FactSubject.TrustedDisplay -> R.string.subject_display
+            is FactSubject.Authorization -> R.string.fact_authorization
         }
 
 private val FactSubject.symbol: StatusSymbol
@@ -156,4 +163,5 @@ private val FactSubject.symbol: StatusSymbol
             is FactSubject.Fresh -> StatusSymbol.Schedule
             is FactSubject.Keys -> StatusSymbol.History
             FactSubject.TrustedDisplay -> StatusSymbol.Verified
+            is FactSubject.Authorization -> StatusSymbol.Smartphone
         }

@@ -382,4 +382,22 @@
     <string name="pairing_notice_refused">この回答ではペアリングを開始できません。連絡先が2台の端末の連携に含まれているか、この端末に連絡先を追加する空きがありません。別の回答を選択するか、先に連絡先を削除してください。</string>
     <string name="pairing_paused">ペアリングは一時停止中です。Pactのロックを解除し、ペアリングをもう一度開くと、同じ手順から続けられます。</string>
     <string name="prompt_pairing">ペアリングを確認</string>
+    <string name="biometric_key_stopped">この電話の生体情報が変更されたため、生体認証キーは使えなくなりました。設定で新しいキーを作るか、オフにしてください。</string>
+    <string name="biometric_key_stopped_title">生体認証キーは使えなくなりました</string>
+    <string name="approve_without_biometric_key">生体認証キーを使わずに承認</string>
+    <string name="approve_without_biometric_key_warning">生体認証キーを使わなかったことが相手に表示されます。</string>
+    <string name="fact_authorization">認証</string>
+    <string name="fact_signed_biometric">この電話の生体認証キーで署名されています。</string>
+    <string name="fact_biometric_not_used">この電話の生体認証キーは使われていません。</string>
+    <string name="contact_reports_biometric_key">この電話には生体認証キーがあると報告されています。</string>
+    <string name="do_not_expect_biometric_key">この電話の生体認証キーを求めない</string>
+    <string name="do_not_expect_biometric_key_effect">以後、このキーなしの承認には警告が表示されません。相手ともう一度会うと、キーが再び設定されます。</string>
+    <string name="biometric_key_not_expected">このキーは求めていません。</string>
+    <string name="pairing_new_biometric_key">この電話の生体認証キーは新しくなっています。</string>
+    <string name="pairing_no_biometric_key">この電話には生体認証キーがありません。</string>
+    <string name="pairing_side_by_side">2台の電話を並べているときだけ確認してください。</string>
+    <string name="biometric_key_off">この電話では生体認証キーがオフになっています。この相手でもう一度キーを使うには、設定でオンにしてから、相手に会って関係を変更してください。ペアリング画面で「同じ端末を使っている連絡先」を選んでください。</string>
+    <string name="biometric_key_review_ended">この電話の生体情報が変更されたため、生体認証キーは使えなくなりました。この相手でもう一度キーを使うには、設定で新しいキーを作ってから、相手に会って関係を変更してください。ペアリング画面で「同じ端末を使っている連絡先」を選んでください。</string>
+    <string name="biometric_key_replaced">この相手が保存しているのは、この電話にあるものとは別の生体認証キーです。このキーをこの相手で使うには、会って関係を変更してください。ペアリング画面で「同じ端末を使っている連絡先」を選んでください。</string>
+    <string name="biometric_key_unreadable">Pact は今、生体認証キーを読み取れず、理由もわかりません。しばらくしてからもう一度お試しください。</string>
 </resources>

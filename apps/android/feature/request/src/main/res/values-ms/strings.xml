@@ -382,4 +382,22 @@
     <string name="pairing_notice_refused">Pact tidak dapat memulakan gandingan dengan jawapan ini. Kenalan ini sebahagian daripada pautan antara dua telefon, atau telefon ini tiada ruang untuk satu lagi kenalan. Pilih jawapan lain atau alih keluar satu kenalan dahulu.</string>
     <string name="pairing_paused">Gandingan dijeda. Buka kunci Pact dan buka semula gandingan untuk meneruskan dari langkah yang sama.</string>
     <string name="prompt_pairing">Sahkan gandingan</string>
+    <string name="biometric_key_stopped">Kunci biometrik anda telah berhenti berfungsi kerana biometrik pada telefon ini berubah. Cipta yang baharu dalam Tetapan atau matikannya.</string>
+    <string name="biometric_key_stopped_title">Kunci biometrik anda telah berhenti berfungsi</string>
+    <string name="approve_without_biometric_key">Luluskan tanpa kunci biometrik</string>
+    <string name="approve_without_biometric_key_warning">Kenalan akan melihat bahawa anda tidak menggunakan kunci biometrik anda.</string>
+    <string name="fact_authorization">Kebenaran</string>
+    <string name="fact_signed_biometric">Ditandatangani dengan kunci biometrik telefon ini.</string>
+    <string name="fact_biometric_not_used">Kunci biometrik telefon ini tidak digunakan.</string>
+    <string name="contact_reports_biometric_key">Telefon ini melaporkan adanya kunci biometrik.</string>
+    <string name="do_not_expect_biometric_key">Jangan jangkakan kunci biometrik telefon ini</string>
+    <string name="do_not_expect_biometric_key_effect">Kelulusan tanpa kunci ini tidak akan memaparkan amaran. Pertemuan baharu dengan kenalan menetapkan kunci semula.</string>
+    <string name="biometric_key_not_expected">Anda tidak menjangkakan kunci ini.</string>
+    <string name="pairing_new_biometric_key">Telefon ini mempunyai kunci biometrik baharu.</string>
+    <string name="pairing_no_biometric_key">Telefon ini tidak melaporkan sebarang kunci biometrik.</string>
+    <string name="pairing_side_by_side">Sahkan hanya apabila kedua-dua telefon berada bersebelahan.</string>
+    <string name="biometric_key_off">Kunci biometrik dimatikan pada telefon ini. Untuk menggunakan kunci dengan kenalan ini semula, hidupkannya dalam Tetapan, kemudian temui kenalan dan ubah hubungan. Pada skrin gandingan, pilih “Kenalan dengan telefon yang sama”.</string>
+    <string name="biometric_key_review_ended">Biometrik pada telefon ini berubah, jadi kunci biometrik berhenti berfungsi. Untuk menggunakan kunci dengan kenalan ini semula, cipta yang baharu dalam Tetapan, kemudian temui kenalan dan ubah hubungan. Pada skrin gandingan, pilih “Kenalan dengan telefon yang sama”.</string>
+    <string name="biometric_key_replaced">Kenalan ini menyimpan kunci biometrik yang berbeza daripada yang ada pada telefon ini. Untuk menggunakan kunci ini dengan kenalan, bertemu dan ubah hubungan. Pada skrin gandingan, pilih “Kenalan dengan telefon yang sama”.</string>
+    <string name="biometric_key_unreadable">Pact tidak dapat membaca kunci biometrik sekarang dan tidak tahu sebabnya. Cuba lagi kemudian.</string>
 </resources>

@@ -28,4 +28,13 @@
     <string name="import_unavailable">A Pact nem tudta megnyitni ezt az elemet. Ha képernyőrögzítés fut, állítsa le, majd nyissa meg újra az elemet.</string>
     <string name="import_retry">Megnyitás újra</string>
     <string name="import_close">Bezárás</string>
+    <string name="biometric_key_setting">Biometrikus kulcs</string>
+    <string name="biometric_key_explain">Ezzel a kulccsal a jóváhagyás jelzi a kapcsolatnak, hogy arccal vagy ujjlenyomattal erősítette meg. A jelkód nem nyitja ezt a kulcsot.</string>
+    <string name="biometric_key_unavailable">A Pact ezen a telefonon nem tud erős biometriát használni, ezért nem kínálja ezt a kulcsot.</string>
+    <string name="biometric_key_make_new">Új biometrikus kulcs létrehozása</string>
+    <string name="biometric_key_change_failed">A Pact nem tudta módosítani a kulcsot. Próbálja újra.</string>
+    <string name="biometric_key_after_change">A kulcs bekapcsolása vagy új létrehozása után találkozzon minden kapcsolattal, akinek látnia kell, és módosítsa a viszonyt. A párosítás képernyőjén válassza ezt: „Névjegy ugyanazzal a telefonnal”.</string>
+    <string name="biometric_key_turn_off_title">Kikapcsolja a biometrikus kulcsot?</string>
+    <string name="biometric_key_turn_off_message">A Pact törli a kulcsot. Az a kapcsolat, amelyik elvárja, látni fogja, hogy az új jóváhagyásai nem használják. Mentett kapcsolat csak találkozáskor kaphat új kulcsot.</string>
+    <string name="biometric_key_turn_off">Kulcs kikapcsolása</string>
 </resources>

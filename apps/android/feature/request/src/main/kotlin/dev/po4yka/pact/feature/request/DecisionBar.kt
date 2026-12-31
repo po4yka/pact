@@ -19,10 +19,15 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.ffi.BiometricKeyProblem
+import dev.po4yka.pact.core.ffi.BiometricUse
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 /** Below this width per unit of font scale, the buttons stack with the same width. */
 private val ROW_WIDTH = 320.dp
@@ -35,14 +40,53 @@ private val ROW_WIDTH = 320.dp
  *
  * No button has the initial focus, and the Return key selects no decision. Decline is always
  * enabled and has no input protection (docs/DESIGN.md §5.2.2).
+ *
+ * A biometric key that cannot sign (ADR-054) removes the approve button and says why. The separate
+ * approval with the ordinary key, [selectOrdinary], is below the other buttons.
  */
 @Composable
 internal fun DecisionBar(
     request: PreparedRequest,
     select: (Decision) -> Unit,
     modifier: Modifier = Modifier,
+    selectOrdinary: (() -> Unit)? = null,
 ) {
-    BoxWithConstraints(modifier.fillMaxWidth()) {
+    val problem = (request.biometricKey as? BiometricUse.Unusable)?.problem
+    val decisions =
+        request.permittedDecisions
+            .filterNot { problem != null && it == Decision.Approve }
+            .toImmutableList()
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (problem != null) Text(stringResource(problem.reason))
+        DecisionButtons(request, decisions, select)
+        if (selectOrdinary != null) {
+            OutlinedButton(selectOrdinary, Modifier.fillMaxWidth().ignoreReturnKey()) {
+                Text(
+                    stringResource(R.string.approve_without_biometric_key),
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
+
+/** Why the key cannot sign, and how the contact gets a key again. */
+private val BiometricKeyProblem.reason: Int
+    get() =
+        when (this) {
+            BiometricKeyProblem.Off -> R.string.biometric_key_off
+            BiometricKeyProblem.Ended -> R.string.biometric_key_review_ended
+            BiometricKeyProblem.Replaced -> R.string.biometric_key_replaced
+            BiometricKeyProblem.Unknown -> R.string.biometric_key_unreadable
+        }
+
+@Composable
+private fun DecisionButtons(
+    request: PreparedRequest,
+    decisions: ImmutableList<Decision>,
+    select: (Decision) -> Unit,
+) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
         val stacked = maxWidth < ROW_WIDTH * LocalDensity.current.fontScale
         val button: @Composable (Decision, Modifier) -> Unit = { decision, buttonModifier ->
             DecisionButton(request.decisionLabel(decision), decision, buttonModifier) {
@@ -51,16 +95,14 @@ internal fun DecisionBar(
         }
         if (stacked) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                request.permittedDecisions.forEach { button(it, Modifier.fillMaxWidth()) }
+                decisions.forEach { button(it, Modifier.fillMaxWidth()) }
             }
         } else {
             Row(
                 Modifier.height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                request.permittedDecisions.forEach {
-                    button(it, Modifier.weight(1f).fillMaxHeight())
-                }
+                decisions.forEach { button(it, Modifier.weight(1f).fillMaxHeight()) }
             }
         }
     }

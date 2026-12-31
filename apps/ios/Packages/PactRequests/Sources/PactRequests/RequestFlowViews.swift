@@ -207,7 +207,7 @@ struct DecisionFailureView: View {
         switch error {
         case .expired, .outcomeUnknown, .notOpen: false
         case .cancelled, .timedOut, .authenticationFailed, .lockedOut,
-            .authorizationUnavailable, .internalFailure, .unavailable:
+            .authorizationUnavailable, .biometricKeyEnded, .internalFailure, .unavailable:
             deadlineValid
         }
     }
@@ -216,7 +216,8 @@ struct DecisionFailureView: View {
         switch error {
         case .outcomeUnknown: false
         case .cancelled, .timedOut, .authenticationFailed, .lockedOut,
-            .authorizationUnavailable, .expired, .internalFailure, .unavailable, .notOpen:
+            .authorizationUnavailable, .biometricKeyEnded, .expired, .internalFailure,
+            .unavailable, .notOpen:
             true
         }
     }
@@ -295,6 +296,7 @@ struct DecisionFailureView: View {
         case .unavailable: requestsText("Requests are not available in this build")
         case .authenticationFailed: requestsText("Authorization failed")
         case .lockedOut: requestsText("Authorization is locked")
+        case .biometricKeyEnded: requestsText("Your biometric key stopped")
         case .expired: requestsText("The request expired")
         case .notOpen: requestsText("Not open yet")
         case .outcomeUnknown: requestsText("Result unknown")
@@ -321,6 +323,7 @@ struct DecisionFailureView: View {
             requestsText(
                 "Too many attempts. Unlock the device with its passcode, then review the request again."
             )
+        case .biometricKeyEnded: biometricKeyEndedText
         case .expired:
             requestsText(
                 "The deadline passed before the answer was ready. Ask the requester for a new request."
@@ -344,6 +347,7 @@ struct DecisionFailureView: View {
         case .internalFailure, .unavailable: "exclamationmark.triangle"
         case .authenticationFailed: "person.crop.circle.badge.xmark"
         case .lockedOut: "lock"
+        case .biometricKeyEnded: "lock.slash"
         case .outcomeUnknown: "questionmark.circle"
         }
     }

@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.PairingKeyNote
 import dev.po4yka.pact.core.ffi.PairingPermission
 import dev.po4yka.pact.core.ffi.PairingProgress
 
@@ -33,11 +34,30 @@ internal fun ColumnScope.ReviewStep(
     PairingPeerName(progress)
     StepText(stringResource(R.string.pairing_name_question))
     progress.replacedName?.let { PairingEffect(it, progress.blocksReplaced) }
+    progress.keyNote?.let { PairingKeyNoteText(it) }
     StepText(stringResource(R.string.pairing_person))
     StepText(stringResource(R.string.pairing_rights))
     progress.permissions.forEach { Permission(it) }
     StepText(stringResource(R.string.pairing_prompts, progress.prompts.toString()))
     Button(confirm, Modifier.fillMaxWidth()) { Text(stringResource(R.string.prompt_pairing)) }
+}
+
+/**
+ * What this pairing changes for the biometric key of the other phone (ADR-054). A change needs a
+ * meeting: a code from a forwarded image can look like one.
+ */
+@Composable
+private fun PairingKeyNoteText(note: PairingKeyNote) {
+    val text =
+        when (note) {
+            PairingKeyNote.Reported -> R.string.contact_reports_biometric_key
+            PairingKeyNote.New -> R.string.pairing_new_biometric_key
+            PairingKeyNote.Removed -> R.string.pairing_no_biometric_key
+        }
+    StepText(stringResource(text))
+    if (note != PairingKeyNote.Reported) {
+        StepText(stringResource(R.string.pairing_side_by_side))
+    }
 }
 
 @Composable
@@ -82,6 +102,8 @@ internal fun PairingNoticeText(notice: PairingNotice?) {
             PairingNotice.Offer -> R.string.pairing_notice_offer
             PairingNotice.Refused -> R.string.pairing_notice_refused
             PairingNotice.Cancelled -> R.string.failure_cancelled
+            PairingNotice.BiometricKeyEnded -> R.string.biometric_key_stopped
+            PairingNotice.BiometricKeyUnreadable -> R.string.biometric_key_unreadable
         }
     Text(
         stringResource(text),

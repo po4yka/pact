@@ -179,6 +179,17 @@ private class TemporaryKeys : ApprovalSigner {
         action: SigningAction,
         step: AuthorizationStep,
     ): ByteArray = (if (action.management) management else approval).sign(kind, message)
+
+    override fun biometricKeyEnded(): Boolean = false
+
+    override fun biometricKeys(): ApprovalPublicKeys? = null
+
+    override fun signBiometric(
+        kind: ApprovalKeyKind,
+        message: ByteArray,
+        action: SigningAction,
+        step: AuthorizationStep,
+    ): ByteArray = throw DecisionException(DecisionFailure.Unavailable)
 }
 
 private class SigningPair {

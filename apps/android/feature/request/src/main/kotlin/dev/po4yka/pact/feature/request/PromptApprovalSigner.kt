@@ -11,6 +11,9 @@ import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.SigningAction
 import dev.po4yka.pact.core.platform.ApprovalKeyStore
+import dev.po4yka.pact.core.platform.BiometricKeyEndedException
+import dev.po4yka.pact.core.platform.BiometricKeyState
+import dev.po4yka.pact.core.platform.BiometricKeyStore
 import dev.po4yka.pact.core.platform.PromptHost
 import java.security.GeneralSecurityException
 import java.security.ProviderException
@@ -29,6 +32,7 @@ internal fun interface PromptAuthorizer {
         signature: Signature,
         action: SigningAction,
         step: AuthorizationStep,
+        biometricOnly: Boolean,
     )
 
     /** Cancels the prompt that [authorize] shows now, if there is one. */
@@ -42,9 +46,10 @@ internal fun interface PromptAuthorizer {
  */
 internal class BlockingAuthorizer(
     private val isRetired: () -> Boolean,
-    private val prompt: suspend (Activity, Signature, SigningAction, AuthorizationStep) -> Unit =
-        { activity, signature, action, step ->
-            AuthorizationPrompt(activity).authorize(signature, action, step)
+    private val prompt:
+        suspend (Activity, Signature, SigningAction, AuthorizationStep, Boolean) -> Unit =
+        { activity, signature, action, step, biometricOnly ->
+            AuthorizationPrompt(activity).authorize(signature, action, step, biometricOnly)
         },
 ) : PromptAuthorizer {
     private val active = AtomicReference<Job?>(null)
@@ -54,13 +59,14 @@ internal class BlockingAuthorizer(
         signature: Signature,
         action: SigningAction,
         step: AuthorizationStep,
+        biometricOnly: Boolean,
     ) {
         runBlocking {
             val job = coroutineContext[Job]
             active.set(job)
             try {
                 if (isRetired()) job?.cancel()
-                prompt(activity, signature, action, step)
+                prompt(activity, signature, action, step, biometricOnly)
             } finally {
                 active.set(null)
             }
@@ -73,8 +79,9 @@ internal class BlockingAuthorizer(
 }
 
 /**
- * The native signer of the trial path. It signs with the Keystore keys of [keyStore], after the
- * user authorized each signature in the system prompt of [AuthorizationPrompt].
+ * The native signer of the trial path. It signs with the Keystore keys of [keyStore], or with the
+ * biometric key of [biometric] (ADR-054), after the user authorized each signature in the system
+ * prompt of [AuthorizationPrompt].
  *
  * The Rust core calls [sign] on its own (FFI) thread, never on the main thread. The call blocks
  * until the prompt ends. Without a resumed activity there is no prompt, and the signature does not
@@ -91,6 +98,7 @@ internal constructor(
     private val host: PromptHost,
     private val authorizer: PromptAuthorizer,
     private val retired: AtomicBoolean,
+    private val biometric: BiometricKeyStore,
 ) : ApprovalSigner {
     /** Makes a signer that shows the prompts of [AuthorizationPrompt] on the activity of [host]. */
     constructor(
@@ -102,13 +110,14 @@ internal constructor(
         keyStore: ApprovalKeyStore,
         host: PromptHost,
         retired: AtomicBoolean,
-    ) : this(keyStore, host, BlockingAuthorizer(retired::get), retired)
+    ) : this(keyStore, host, BlockingAuthorizer(retired::get), retired, BiometricKeyStore())
 
     internal constructor(
         keyStore: ApprovalKeyStore,
         host: PromptHost,
         authorizer: PromptAuthorizer,
-    ) : this(keyStore, host, authorizer, AtomicBoolean(false))
+        biometric: BiometricKeyStore = BiometricKeyStore(),
+    ) : this(keyStore, host, authorizer, AtomicBoolean(false), biometric)
 
     /**
      * Cancels the active prompt, if there is one. The host calls it when the app locks, before the
@@ -123,11 +132,41 @@ internal constructor(
 
     override fun managementKeys(): ApprovalPublicKeys = keyStore.managementKeys()
 
+    override fun biometricKeyEnded(): Boolean = biometric.state() == BiometricKeyState.Ended
+
+    override fun biometricKeys(): ApprovalPublicKeys? =
+        when (biometric.state()) {
+            BiometricKeyState.Ready -> biometric.publicKeys()
+            BiometricKeyState.Absent,
+            BiometricKeyState.Ended -> null
+        }
+
     override fun sign(
         kind: ApprovalKeyKind,
         message: ByteArray,
         action: SigningAction,
         step: AuthorizationStep,
+    ): ByteArray =
+        signWithPrompt(message, action, step, biometricOnly = false) {
+            keyStore.signature(kind, management = action.management)
+        }
+
+    override fun signBiometric(
+        kind: ApprovalKeyKind,
+        message: ByteArray,
+        action: SigningAction,
+        step: AuthorizationStep,
+    ): ByteArray =
+        signWithPrompt(message, action, step, biometricOnly = true) {
+            biometric.signature(kind)
+        }
+
+    private fun signWithPrompt(
+        message: ByteArray,
+        action: SigningAction,
+        step: AuthorizationStep,
+        biometricOnly: Boolean,
+        key: () -> Signature,
     ): ByteArray {
         if (step.position == FIRST_STEP) {
             retired.set(false)
@@ -138,7 +177,9 @@ internal constructor(
             host.foregroundActivity() ?: throw DecisionException(DecisionFailure.Cancelled)
         val copy = message.copyOf()
         try {
-            return signAuthorized(activity, kind, copy, action, step)
+            return signAuthorized(key, copy) {
+                authorizer.authorize(activity, it, action, step, biometricOnly)
+            }
         } finally {
             copy.fill(0)
         }
@@ -146,17 +187,17 @@ internal constructor(
 
     @Suppress("SwallowedException")
     private fun signAuthorized(
-        activity: Activity,
-        kind: ApprovalKeyKind,
+        key: () -> Signature,
         message: ByteArray,
-        action: SigningAction,
-        step: AuthorizationStep,
+        authorize: (Signature) -> Unit,
     ): ByteArray =
         try {
-            val signature = keyStore.signature(kind, management = action.management)
-            authorizer.authorize(activity, signature, action, step)
+            val signature = key()
+            authorize(signature)
             signature.update(message)
             signature.sign()
+        } catch (failure: BiometricKeyEndedException) {
+            throw DecisionException(DecisionFailure.BiometricKeyEnded)
         } catch (failure: GeneralSecurityException) {
             throw DecisionException(DecisionFailure.Unavailable)
         } catch (failure: ProviderException) {

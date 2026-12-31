@@ -38,7 +38,9 @@ mod introduction;
 pub use introduction::TrialIntroduction;
 mod journal;
 mod meeting;
-pub use meeting::{TrialPairing, TrialPairingChoice, TrialPairingStage, TrialPermission};
+pub use meeting::{
+    TrialKeyNote, TrialPairing, TrialPairingChoice, TrialPairingStage, TrialPermission,
+};
 mod persistent;
 mod recovery;
 pub use recovery::{TrialRecoveryKind, TrialRecoveryTask};
@@ -76,11 +78,11 @@ pub use archive::{
 };
 pub use devices::TrialDeviceLink;
 pub use error::TrialError;
-pub use exchange::{TrialContact, TrialExchange, TrialIntent};
+pub use exchange::{TrialContact, TrialExchange, TrialIntent, TrialPeerKey};
 pub use model::{
-    TrialContactLink, TrialDecision, TrialFactStatus, TrialFactSubject, TrialFreshnessProfile,
-    TrialIntentKind, TrialKeyDataStatus, TrialResult, TrialResultFact, TrialReview,
-    TrialReviewTerms, TrialTrustState,
+    TrialBiometricKey, TrialContactLink, TrialDecision, TrialFactStatus, TrialFactSubject,
+    TrialFreshnessProfile, TrialIntentKind, TrialKeyDataStatus, TrialResult, TrialResultFact,
+    TrialReview, TrialReviewTerms, TrialTrustState,
 };
 pub use name::trial_device_name;
 pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};

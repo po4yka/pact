@@ -8,12 +8,15 @@ use crate::{
         Result,
         TrialError::{Cancelled, InternalFailure, Stale, Unavailable},
     },
+    journal::Biometric,
+    meeting::signing_keys,
     model::{TrialDecision, TrialResult, TrialReview},
     native::TrialNative,
     session::{Session, operation_id},
 };
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::AuthorizationPrompts;
+use pact_trust::SigningKeys;
 use std::{
     fmt,
     panic::{AssertUnwindSafe, catch_unwind},
@@ -53,6 +56,31 @@ pub struct TrialContact {
     pub trust_hash: Vec<u8>,
     /// A local label. Never part of a signed card or a peer identity.
     pub local_alias: Option<String>,
+    /// The biometric key that the pairing stored for this contact (ADR-054).
+    pub biometric_key: TrialPeerKey,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The biometric key of
+/// a contact (ADR-054).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum TrialPeerKey {
+    /// The contact reports no biometric key.
+    None,
+    /// The contact reports a biometric key, and an approval without it needs
+    /// attention.
+    Reported,
+    /// The user does not expect the key of this contact any more.
+    NotExpected,
+}
+
+impl From<&Biometric> for TrialPeerKey {
+    fn from(keys: &Biometric) -> Self {
+        match (&keys.peer, keys.ignored) {
+            (None, _) => Self::None,
+            (Some(_), false) => Self::Reported,
+            (Some(_), true) => Self::NotExpected,
+        }
+    }
 }
 
 impl fmt::Debug for TrialContact {
@@ -109,6 +137,13 @@ impl TrialExchange {
         let result = f(self.native.as_ref());
         self.check()?;
         result
+    }
+
+    /// The biometric key of this phone, for a new pairing (ADR-054).
+    pub(crate) fn own_biometric(&self) -> Result<Option<SigningKeys>> {
+        self.callback(|n| n.biometric_keys())?
+            .map(|keys| signing_keys(&keys))
+            .transpose()
     }
 
     pub(crate) fn check(&self) -> Result<()> {
@@ -287,6 +322,24 @@ impl TrialExchange {
             return Err(Stale);
         }
         self.run(|s| s.decide(self, &operation_id, decision))
+    }
+
+    /// Approves with the ordinary key although the contact stored a biometric
+    /// key of this phone (ADR-054). The contact sees that the biometric key
+    /// was not used, so the platform says this before the call.
+    ///
+    /// # Errors
+    ///
+    /// The errors of `decide`.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "UniFFI passes an owned value"
+    )]
+    pub fn approve_without_biometric_key(&self, operation_id: Vec<u8>) -> Result<Vec<u8>> {
+        if self.conflicts(&operation_id, TrialDecision::Approve)? {
+            return Err(Stale);
+        }
+        self.run(|s| s.approve_ordinary(self, &operation_id))
     }
 
     /// Opens the reply of the peer and returns the result.

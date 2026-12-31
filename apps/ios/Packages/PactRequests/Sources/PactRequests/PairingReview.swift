@@ -32,6 +32,7 @@ struct PairingReviewStep: View {
                 if let name = progress.replacedName {
                     PairingEffect(name: name, blocks: progress.blocksReplaced)
                 }
+                PairingKeyNoteText(note: progress.keyNote)
                 Text(
                     requestsText(
                         "Continue only if you scanned the codes directly from the phone of the person in front of you."
@@ -100,6 +101,31 @@ private struct PairingRights: View {
     }
 }
 
+/// What this pairing changes for the biometric key of the other phone (ADR-054).
+private struct PairingKeyNoteText: View {
+    let note: PairingKeyNote?
+
+    var body: some View {
+        if let note {
+            Text(text(note))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("pairing.review.biometricKey")
+            if note != .reported {
+                Text(requestsText("Confirm only when the two phones are side by side."))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func text(_ note: PairingKeyNote) -> LocalizedStringResource {
+        switch note {
+        case .reported: requestsText("This phone reports a biometric key.")
+        case .new: requestsText("This phone has a new biometric key.")
+        case .removed: requestsText("This phone reports no biometric key.")
+        }
+    }
+}
+
 /// The name in the offer of the other phone, and whether its keys are checked. Before that, a
 /// person between the two phones can change the name.
 struct PairingPeerName: View {
@@ -159,6 +185,18 @@ struct PairingNoticeText: View {
             )
         case .cancelled:
             requestsText("The system prompt was canceled. Try again when you are ready.")
+        case .biometricKeyEnded: biometricKeyEndedText
+        case .biometricCheckFailed:
+            requestsText("The device could not confirm your identity. Try again.")
+        case .biometricKeyLocked: ApprovalError.lockedOut.journalMessage
+        case .biometricKeyBlocked:
+            requestsText(
+                "Pact cannot use Face ID or Touch ID now. Check in Settings that it is set up and that Pact may use it, then try again."
+            )
+        case .biometricKeyUnreadable:
+            requestsText(
+                "Pact cannot read the biometric key now and does not know why. Try again later."
+            )
         }
     }
 }

@@ -376,4 +376,22 @@
     <string name="pairing_notice_refused">Pact इस जवाब के साथ पेयरिंग शुरू नहीं कर सकता। यह संपर्क दो फ़ोन के बीच के लिंक का हिस्सा है, या इस फ़ोन में एक और संपर्क के लिए जगह नहीं है। कोई दूसरा जवाब चुनें या पहले कोई संपर्क हटाएँ।</string>
     <string name="pairing_paused">पेयरिंग रुकी हुई है। उसी चरण से जारी रखने के लिए Pact अनलॉक करें और पेयरिंग दोबारा खोलें।</string>
     <string name="prompt_pairing">पेयरिंग की पुष्टि करें</string>
+    <string name="biometric_key_stopped">इस फ़ोन की बायोमेट्रिक जानकारी बदल गई है, इसलिए आपकी बायोमेट्रिक कुंजी ने काम करना बंद कर दिया है। सेटिंग में नई कुंजी बनाएँ या इसे बंद करें।</string>
+    <string name="biometric_key_stopped_title">आपकी बायोमेट्रिक कुंजी ने काम करना बंद कर दिया</string>
+    <string name="approve_without_biometric_key">बायोमेट्रिक कुंजी के बिना स्वीकृत करें</string>
+    <string name="approve_without_biometric_key_warning">संपर्क देखेगा कि आपने अपनी बायोमेट्रिक कुंजी का उपयोग नहीं किया।</string>
+    <string name="fact_authorization">प्राधिकरण</string>
+    <string name="fact_signed_biometric">इस फ़ोन की बायोमेट्रिक कुंजी से हस्ताक्षरित।</string>
+    <string name="fact_biometric_not_used">इस फ़ोन की बायोमेट्रिक कुंजी का उपयोग नहीं हुआ।</string>
+    <string name="contact_reports_biometric_key">यह फ़ोन बायोमेट्रिक कुंजी होने की सूचना देता है।</string>
+    <string name="do_not_expect_biometric_key">इस फ़ोन की बायोमेट्रिक कुंजी की अपेक्षा न करें</string>
+    <string name="do_not_expect_biometric_key_effect">इसके बाद इस कुंजी के बिना स्वीकृति पर कोई चेतावनी नहीं दिखेगी। संपर्क से नई मुलाक़ात कुंजी को फिर से तय करती है।</string>
+    <string name="biometric_key_not_expected">आप इस कुंजी की अपेक्षा नहीं करते।</string>
+    <string name="pairing_new_biometric_key">इस फ़ोन की बायोमेट्रिक कुंजी नई है।</string>
+    <string name="pairing_no_biometric_key">यह फ़ोन कोई बायोमेट्रिक कुंजी नहीं बताता।</string>
+    <string name="pairing_side_by_side">केवल तब पुष्टि करें जब दोनों फ़ोन साथ-साथ हों।</string>
+    <string name="biometric_key_off">इस फ़ोन पर बायोमेट्रिक कुंजी बंद है। इस संपर्क के साथ फिर कुंजी का उपयोग करने के लिए, इसे सेटिंग में चालू करें, फिर संपर्क से मिलें और संबंध बदलें। पेयरिंग स्क्रीन पर “ऐसा संपर्क जिसका फ़ोन वही है” चुनें।</string>
+    <string name="biometric_key_review_ended">इस फ़ोन की बायोमेट्रिक जानकारी बदल गई है, इसलिए बायोमेट्रिक कुंजी ने काम करना बंद कर दिया है। इस संपर्क के साथ फिर कुंजी का उपयोग करने के लिए, सेटिंग में नई कुंजी बनाएँ, फिर संपर्क से मिलें और संबंध बदलें। पेयरिंग स्क्रीन पर “ऐसा संपर्क जिसका फ़ोन वही है” चुनें।</string>
+    <string name="biometric_key_replaced">इस संपर्क ने इस फ़ोन की कुंजी से अलग बायोमेट्रिक कुंजी सहेजी है। संपर्क के साथ इस कुंजी का उपयोग करने के लिए, मिलें और संबंध बदलें। पेयरिंग स्क्रीन पर “ऐसा संपर्क जिसका फ़ोन वही है” चुनें।</string>
+    <string name="biometric_key_unreadable">Pact अभी बायोमेट्रिक कुंजी नहीं पढ़ पा रहा है और कारण नहीं जानता। बाद में फिर कोशिश करें।</string>
 </resources>

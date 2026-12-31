@@ -260,8 +260,19 @@
             try exchange.contacts().map { try SavedContact($0, exchange: exchange) }
         }
 
-        private static func select(_ id: Data, exchange: TrialExchange) throws
-            -> (selected: ResumedContact?, pausedRelationship: Data?)
+        /// The actions that change only what this device shows about a contact.
+        private static func note(_ action: JournalAction, in exchange: TrialExchange) throws {
+            switch action {
+            case .setAlias(let id, let alias):
+                try exchange.setContactAlias(relationshipId: id, alias: alias)
+            case .stopExpectingBiometricKey(let id):
+                try exchange.stopExpectingBiometricKey(relationshipId: id)
+            default: break
+            }
+        }
+
+        private static func select(_ id: Data, signer: any TrialSigner, exchange: TrialExchange)
+            throws -> (selected: ResumedContact?, pausedRelationship: Data?)
         {
             let rotation = try DeviceRotation(exchange.currentRotation(relationshipId: id))
             let waiting = try exchange.deviceRotation().pending.contains(id)
@@ -274,7 +285,7 @@
                 contact: try SavedContact(resumed.contact, exchange: exchange),
                 pending: resumed.pending,
                 outgoing: resumed.outgoing,
-                review: resumed.review.map(ApprovalReview.init),
+                review: resumed.review.map { ApprovalReview($0, signer: signer) },
                 reply: resumed.reply
             )
             return (selected, nil)
@@ -282,18 +293,17 @@
 
         func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot {
             let signer = management
+            let approvals = self.signer
             return try await run { exchange in
-                var selected: ResumedContact?
-                var pausedRelationship: Data?
+                var found: (selected: ResumedContact?, pausedRelationship: Data?) = (nil, nil)
                 var event: Data?
                 var preview: RevocationPreview?
                 switch action {
                 case .list: break
-                case .setAlias(let id, let alias):
-                    try exchange.setContactAlias(relationshipId: id, alias: alias)
+                case .setAlias, .stopExpectingBiometricKey: try Self.note(action, in: exchange)
                 case .pair: try exchange.beginPairing()
                 case .select(let id):
-                    (selected, pausedRelationship) = try Self.select(id, exchange: exchange)
+                    found = try Self.select(id, signer: approvals, exchange: exchange)
                 case .cancel: try exchange.cancelPending()
                 case .revoke(let id): try exchange.revoke(relationshipId: id)
                 case .remove(let id): try exchange.removeDevice(relationshipId: id)
@@ -315,8 +325,8 @@
                     contacts: contacts,
                     hasIdentity: hasIdentity,
                     records: records,
-                    selected: selected?.checked(against: tasks),
-                    pausedRelationship: pausedRelationship,
+                    selected: found.selected?.checked(against: tasks),
+                    pausedRelationship: found.pausedRelationship,
                     remoteStage: try exchange.remoteStage(),
                     recoveryTasks: tasks,
                     devices: try exchange.savedDevices().map(SavedDevice.init),
@@ -377,6 +387,7 @@
                 },
                 localAlias: value.localAlias
             )
+            biometricKey = ContactBiometricKey(value.biometricKey)
         }
     }
 

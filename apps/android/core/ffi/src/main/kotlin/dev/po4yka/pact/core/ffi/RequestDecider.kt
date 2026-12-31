@@ -38,6 +38,9 @@ public enum class DecisionFailure {
 
     /** A remote contact cannot use the request type yet. The core sent no answer. */
     NotOpen,
+
+    /** The biometric key stopped, because the biometrics on this phone changed (ADR-054). */
+    BiometricKeyEnded,
 }
 
 /** A decision that has no signed answer, for the reason [failure]. */
@@ -79,4 +82,15 @@ public fun interface RequestDecider {
         decision: Decision,
         onStep: (AuthorizationStep) -> Unit,
     ): SignedAnswer
+
+    /**
+     * Approves the operation [operationId] with the ordinary key although the contact stored a
+     * biometric key of this phone (ADR-054). The contact sees that.
+     *
+     * @throws DecisionException if the approval has no signed answer.
+     */
+    public suspend fun approveWithoutBiometricKey(
+        operationId: OperationId,
+        onStep: (AuthorizationStep) -> Unit,
+    ): SignedAnswer = throw DecisionException(DecisionFailure.Unavailable)
 }

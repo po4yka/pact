@@ -382,4 +382,22 @@
     <string name="pairing_notice_refused">Pact tidak dapat memulai pemasangan dengan jawaban ini. Kontak ini menjadi bagian dari tautan antara dua ponsel, atau ponsel ini tidak punya ruang untuk satu kontak lagi. Pilih jawaban lain atau hapus satu kontak terlebih dahulu.</string>
     <string name="pairing_paused">Pemasangan dijeda. Buka kunci Pact dan buka lagi pemasangan untuk melanjutkan dari langkah yang sama.</string>
     <string name="prompt_pairing">Konfirmasi pemasangan</string>
+    <string name="biometric_key_stopped">Kunci biometrik Anda berhenti berfungsi karena biometrik di ponsel ini berubah. Buat yang baru di Pengaturan, atau matikan.</string>
+    <string name="biometric_key_stopped_title">Kunci biometrik Anda berhenti berfungsi</string>
+    <string name="approve_without_biometric_key">Setujui tanpa kunci biometrik</string>
+    <string name="approve_without_biometric_key_warning">Kontak akan melihat bahwa Anda tidak menggunakan kunci biometrik.</string>
+    <string name="fact_authorization">Otorisasi</string>
+    <string name="fact_signed_biometric">Ditandatangani dengan kunci biometrik ponsel ini.</string>
+    <string name="fact_biometric_not_used">Kunci biometrik ponsel ini tidak digunakan.</string>
+    <string name="contact_reports_biometric_key">Ponsel ini melaporkan adanya kunci biometrik.</string>
+    <string name="do_not_expect_biometric_key">Jangan mengharapkan kunci biometrik ponsel ini</string>
+    <string name="do_not_expect_biometric_key_effect">Persetujuan tanpa kunci ini tidak akan menampilkan peringatan. Pertemuan baru dengan kontak menetapkan kunci lagi.</string>
+    <string name="biometric_key_not_expected">Anda tidak mengharapkan kunci ini.</string>
+    <string name="pairing_new_biometric_key">Ponsel ini memiliki kunci biometrik baru.</string>
+    <string name="pairing_no_biometric_key">Ponsel ini tidak melaporkan kunci biometrik.</string>
+    <string name="pairing_side_by_side">Konfirmasi hanya saat kedua ponsel berdampingan.</string>
+    <string name="biometric_key_off">Kunci biometrik dimatikan di ponsel ini. Untuk memakai kunci lagi dengan kontak ini, nyalakan di Pengaturan, lalu temui kontak dan ubah hubungannya. Di layar pemasangan, pilih “Kontak dengan ponsel yang sama”.</string>
+    <string name="biometric_key_review_ended">Biometrik di ponsel ini berubah, sehingga kunci biometrik berhenti berfungsi. Untuk memakai kunci lagi dengan kontak ini, buat yang baru di Pengaturan, lalu temui kontak dan ubah hubungannya. Di layar pemasangan, pilih “Kontak dengan ponsel yang sama”.</string>
+    <string name="biometric_key_replaced">Kontak ini menyimpan kunci biometrik yang berbeda dari yang ada di ponsel ini. Untuk memakai kunci ini dengan kontak, temui dan ubah hubungannya. Di layar pemasangan, pilih “Kontak dengan ponsel yang sama”.</string>
+    <string name="biometric_key_unreadable">Saat ini Pact tidak dapat membaca kunci biometrik dan tidak tahu penyebabnya. Coba lagi nanti.</string>
 </resources>

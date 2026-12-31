@@ -53,7 +53,9 @@ fun RequestScreen(
     ) { padding ->
         when (state) {
             DecisionState.Reviewing,
-            DecisionState.Confirming -> ActiveReview(model, state, actions, padding)
+            DecisionState.Confirming,
+            DecisionState.ConfirmingWithoutBiometricKey ->
+                ActiveReview(model, state, actions, padding)
             DecisionState.Expired -> ExpiredReview(actions.close, padding)
             is DecisionState.Authorizing -> AuthorizingContent(state, padding)
             is DecisionState.Failed -> FailureContent(model, state, actions, padding)
@@ -81,9 +83,21 @@ private fun ActiveReview(
         SideEffect(actions.expire)
         ExpiredReview(actions.close, padding)
     } else {
-        ReviewContent(model, now, { decision -> whileOpen { actions.select(decision) } }, padding)
-        if (state == DecisionState.Confirming) {
-            ConfirmationDialog(model, { whileOpen(actions.confirm) }, actions.cancelConfirmation)
+        val ordinary = actions.selectOrdinary?.let { select -> { whileOpen(select) } }
+        ReviewContent(
+            model,
+            now,
+            { decision -> whileOpen { actions.select(decision) } },
+            padding,
+            ordinary,
+        )
+        if (state.confirming) {
+            ConfirmationDialog(
+                model,
+                { whileOpen(actions.confirm) },
+                actions.cancelConfirmation,
+                withoutBiometricKey = state == DecisionState.ConfirmingWithoutBiometricKey,
+            )
         }
     }
 }
@@ -106,7 +120,7 @@ private val DecisionState.closable: Boolean
 
 /** The review and its confirmation step show the contact header. */
 private val DecisionState.reviewing: Boolean
-    get() = this == DecisionState.Reviewing || this == DecisionState.Confirming
+    get() = this == DecisionState.Reviewing || confirming
 
 /**
  * The position of the top app bar in the traversal order of TalkBack when the content comes first:

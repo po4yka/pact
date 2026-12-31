@@ -28,4 +28,13 @@
     <string name="import_unavailable">Не удалось открыть файл или текст. Остановите запись экрана, если она идёт, и повторите попытку.</string>
     <string name="import_retry">Откройте повторно</string>
     <string name="import_close">Закрыть</string>
+    <string name="biometric_key_setting">Биометрический ключ</string>
+    <string name="biometric_key_explain">С этим ключом одобрение сообщает контакту, что вы подтвердили его лицом или отпечатком пальца. Код-пароль этот ключ не открывает.</string>
+    <string name="biometric_key_unavailable">Pact не может использовать надёжную биометрию на этом телефоне и поэтому не предлагает этот ключ.</string>
+    <string name="biometric_key_make_new">Создать новый биометрический ключ</string>
+    <string name="biometric_key_change_failed">Pact не смог изменить ключ. Повторите попытку.</string>
+    <string name="biometric_key_after_change">Включив или заново создав ключ, встретьтесь с каждым контактом, который должен его видеть, и смените связь. На экране сопряжения выберите «Контакт с тем же телефоном».</string>
+    <string name="biometric_key_turn_off_title">Выключить биометрический ключ?</string>
+    <string name="biometric_key_turn_off_message">Pact удалит ключ. Контакт, который его ждёт, увидит, что в ваших новых одобрениях он не использован. Сохранённый контакт получит новый ключ только при встрече.</string>
+    <string name="biometric_key_turn_off">Выключить ключ</string>
 </resources>

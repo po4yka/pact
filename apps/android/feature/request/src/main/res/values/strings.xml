@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">Pact cannot start a pairing with this answer. The contact is part of a link between two phones, or this phone has no space for one more contact. Select another answer, or remove a contact first.</string>
     <string name="pairing_paused">The pairing is paused. Unlock Pact and open the pairing again to continue from the same step.</string>
     <string name="prompt_pairing">Confirm the pairing</string>
+    <string name="biometric_key_stopped">Your biometric key stopped, because the biometrics on this phone changed. Make a new one in Settings, or turn it off.</string>
+    <string name="biometric_key_stopped_title">Your biometric key stopped</string>
+    <string name="approve_without_biometric_key">Approve without the biometric key</string>
+    <string name="approve_without_biometric_key_warning">The contact will see that you did not use your biometric key.</string>
+    <string name="fact_authorization">Authorization</string>
+    <string name="fact_signed_biometric">Signed with the biometric key of this phone.</string>
+    <string name="fact_biometric_not_used">The biometric key of this phone was not used.</string>
+    <string name="contact_reports_biometric_key">This phone reports a biometric key.</string>
+    <string name="do_not_expect_biometric_key">Do not expect the biometric key of this phone</string>
+    <string name="do_not_expect_biometric_key_effect">An approval without this key then shows no warning. A new meeting with the contact sets the key again.</string>
+    <string name="biometric_key_not_expected">You do not expect this key.</string>
+    <string name="pairing_new_biometric_key">This phone has a new biometric key.</string>
+    <string name="pairing_no_biometric_key">This phone reports no biometric key.</string>
+    <string name="pairing_side_by_side">Confirm only when the two phones are side by side.</string>
+    <string name="biometric_key_off">The biometric key is off on this phone. To use a key with this contact again, turn it on in Settings, then meet the contact and change the relationship. On the pairing screen, select “A contact with the same phone”.</string>
+    <string name="biometric_key_review_ended">The biometrics on this phone changed, so the biometric key stopped. To use a key with this contact again, make a new one in Settings, then meet the contact and change the relationship. On the pairing screen, select “A contact with the same phone”.</string>
+    <string name="biometric_key_replaced">This contact stored another biometric key than the one on this phone. To use this key with the contact, meet and change the relationship. On the pairing screen, select “A contact with the same phone”.</string>
+    <string name="biometric_key_unreadable">Pact cannot read the biometric key now and does not know why. Try again later.</string>
 </resources>

@@ -20,7 +20,11 @@ use pact_protocol::{
 use pact_trust::{Reading, TERMS_MILLIS};
 use zeroize::Zeroizing;
 
+mod biometric;
 mod codec;
+
+pub(crate) use biometric::Biometric;
+use biometric::signing_keys;
 
 /// The native store protects one snapshot with device-bound keys outside backups.
 /// A failed read must never be treated as first use.
@@ -237,6 +241,7 @@ pub(crate) struct Pin {
     pub(crate) evidence: Vec<u8>,
     pub(crate) rotation: crate::rotation::State,
     pub(crate) live: Option<Live>,
+    pub(crate) biometric: Biometric,
 }
 
 impl Pin {
@@ -303,9 +308,18 @@ impl Journal {
         let mut pin = pairing.record()?;
         self.prepare_new_route(&mut pin)?;
         let peer = Card::read(&pin.peer)?;
+        let keys = signing_keys(&peer, pin.biometric.peer.as_ref())?;
         for saved in &self.pins {
             let old = Card::read(&saved.peer)?;
-            if saved.id == pin.id || peer.device == old.device || peer.shares_signing_key(&old) {
+            let stored = signing_keys(&old, saved.biometric.peer.as_ref())?;
+            let repeats = keys
+                .iter()
+                .any(|key| stored.iter().any(|old| key.shares(old)));
+            if saved.id == pin.id
+                || peer.device == old.device
+                || peer.shares_signing_key(&old)
+                || repeats
+            {
                 return Err(Rejected);
             }
         }

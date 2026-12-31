@@ -1,6 +1,579 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "After you turn the key on or make a new one, meet each contact who is to see it and change the relationship. On the pairing screen, select “A contact with the same phone”." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد تشغيل المفتاح أو إنشاء مفتاح جديد، التقِ بكل جهة اتصال يجب أن تراه وغيّر العلاقة. في شاشة الإقران، اختر «جهة اتصال بالهاتف نفسه»."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po zapnutí klíče nebo vytvoření nového se sejděte s každým kontaktem, který ho má vidět, a změňte vztah. Na obrazovce párování vyberte „Kontakt se stejným telefonem“."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du har slået nøglen til eller oprettet en ny, skal du mødes med hver kontakt, der skal se den, og ændre relationen. Vælg “En kontakt med samme telefon” på skærmen til parring."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachdem Sie den Schlüssel eingeschaltet oder neu erstellt haben, treffen Sie jeden Kontakt, der ihn sehen soll, und ändern Sie die Beziehung. Wählen Sie auf dem Kopplungsbildschirm „Ein Kontakt mit demselben Telefon“."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αφού ενεργοποιήσετε το κλειδί ή δημιουργήσετε νέο, συναντήστε κάθε επαφή που πρέπει να το δει και αλλάξτε τη σχέση. Στην οθόνη σύζευξης, επιλέξτε «Μια επαφή με το ίδιο τηλέφωνο»."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After you turn the key on or make a new one, meet each contact who is to see it and change the relationship. On the pairing screen, select “A contact with the same phone”."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de activar la clave o crear una nueva, reúnete con cada contacto que deba verla y cambia la relación. En la pantalla de emparejamiento, elige “Un contacto con el mismo teléfono”."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun olet ottanut avaimen käyttöön tai luonut uuden, tapaa jokainen yhteyshenkilö, jonka pitää nähdä se, ja muuta suhde. Valitse parinmuodostusnäytöllä ”Yhteyshenkilö, jolla on sama puhelin”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après avoir activé la clé ou en avoir créé une nouvelle, rencontrez chaque contact qui doit la voir et modifiez la relation. Sur l’écran d’appairage, choisissez « Un contact avec le même téléphone »."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אחרי הפעלת המפתח או יצירת מפתח חדש, פגשו כל איש קשר שצריך לראות אותו ושנו את הקשר. במסך הצימוד, בחרו „איש קשר עם אותו טלפון”."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी चालू करने या नई बनाने के बाद, उसे देखने वाले हर संपर्क से मिलें और संबंध बदलें। पेयरिंग स्क्रीन पर “ऐसा संपर्क जिसका फ़ोन वही है” चुनें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kulcs bekapcsolása vagy új létrehozása után találkozzon minden kapcsolattal, akinek látnia kell, és módosítsa a viszonyt. A párosítás képernyőjén válassza ezt: „Névjegy ugyanazzal a telefonnal”."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setelah menyalakan kunci atau membuat yang baru, temui setiap kontak yang perlu melihatnya dan ubah hubungannya. Di layar pemasangan, pilih “Kontak dengan ponsel yang sama”."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo aver attivato la chiave o averne creata una nuova, incontra ogni contatto che deve vederla e cambia la relazione. Nella schermata di abbinamento, scegli “Un contatto con lo stesso telefono”."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーをオンにするか新しく作ったら、キーを確認してもらう相手ごとに会って、関係を変更してください。ペアリング画面で「同じ端末を使っている連絡先」を選んでください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღების ჩართვის ან ახლის შექმნის შემდეგ შეხვდით ყველა კონტაქტს, ვინც ის უნდა ნახოს, და შეცვალეთ ურთიერთობა. დაწყვილების ეკრანზე აირჩიეთ „კონტაქტი იმავე ტელეფონით“."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키를 켜거나 새로 만든 뒤에는 키를 확인해야 하는 상대방을 만나 관계를 변경하세요. 페어링 화면에서 “같은 휴대전화를 쓰는 연락처” 항목을 선택하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selepas menghidupkan kunci atau mencipta yang baharu, temui setiap kenalan yang perlu melihatnya dan ubah hubungan. Pada skrin gandingan, pilih “Kenalan dengan telefon yang sama”."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du har slått på nøkkelen eller opprettet en ny, må du møte hver kontakt som skal se den, og endre relasjonen. Velg «En kontakt med samme telefon» på skjermen for parkobling."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadat je de sleutel hebt aangezet of een nieuwe hebt gemaakt, ontmoet je elk contact dat hem moet zien en wijzig je de relatie. Kies op het koppelscherm “Een contact met dezelfde telefoon”."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po włączeniu klucza lub utworzeniu nowego spotkaj się z każdym kontaktem, który ma go widzieć, i zmień relację. Na ekranie parowania wybierz „Kontakt z tym samym telefonem”."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois de ativar a chave ou criar uma nova, encontre cada contato que deve vê-la e altere o relacionamento. Na tela de emparelhamento, selecione “Um contato com o mesmo celular”."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "După ce activați cheia sau creați una nouă, întâlniți fiecare contact care trebuie s-o vadă și schimbați relația. Pe ecranul de asociere, alegeți „Un contact cu același telefon”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включив или заново создав ключ, встретьтесь с каждым контактом, который должен его видеть, и смените связь. На экране сопряжения выберите «Контакт с тем же телефоном»."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När du har slagit på nyckeln eller skapat en ny ska du träffa varje kontakt som ska se den och ändra relationen. Välj ”En kontakt med samma telefon” på parkopplingsskärmen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หลังเปิดคีย์หรือสร้างคีย์ใหม่ ให้พบผู้ติดต่อแต่ละคนที่ต้องเห็นคีย์และเปลี่ยนความสัมพันธ์ ในหน้าจอจับคู่ ให้เลือก “ผู้ติดต่อที่ใช้โทรศัพท์เครื่องเดิม”"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtarı açtıktan veya yenisini oluşturduktan sonra, onu görecek her kişiyle buluşup ilişkiyi değiştirin. Eşleştirme ekranında “Aynı telefonu kullanan bir kişi” seçeneğini seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкнувши ключ або створивши новий, зустріньтеся з кожним контактом, який має його бачити, і змініть зв’язок. На екрані створення пари виберіть «Контакт із тим самим телефоном»."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sau khi bật khóa hoặc tạo khóa mới, hãy gặp từng liên hệ cần thấy khóa và thay đổi mối quan hệ. Trên màn hình ghép đôi, hãy chọn “Một liên hệ vẫn dùng điện thoại cũ”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启或新建密钥后，请与每个需要看到它的联系人见面并更改关系。在配对界面上选择“仍用同一部手机的联系人”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟或新建金鑰後，請與每位需要看到它的聯絡人見面並變更關係。在配對畫面上選擇「仍使用同一支手機的聯絡人」。"
+          }
+        }
+      }
+    },
+    "Biometric key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المفتاح الحيوي"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrický klíč"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrisk nøgle"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrischer Schlüssel"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Βιομετρικό κλειδί"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometric key"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave biométrica"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrinen avain"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé biométrique"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתח ביומטרי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बायोमेट्रिक कुंजी"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrikus kulcs"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci biometrik"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave biometrica"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生体認証キー"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ბიომეტრიული გასაღები"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생체 인증 키"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci biometrik"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrisk nøkkel"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrische sleutel"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz biometryczny"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chave biométrica"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheie biometrică"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Биометрический ключ"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrisk nyckel"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คีย์ชีวมิติ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyometrik anahtar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Біометричний ключ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khóa sinh trắc học"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生物识别密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生物辨識金鑰"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušit"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annullér"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ακύρωση"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peruuta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביטול"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "रद्द करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mégse"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გაუქმება"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batal"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avbryt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuleren"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anuluj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulează"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avbryt"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยกเลิก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vazgeç"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасувати"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hủy"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        }
+      }
+    },
     "Compare each pair. No devices are linked." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -188,6 +761,197 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "比對每一組。沒有連結任何裝置。"
+          }
+        }
+      }
+    },
+    "Make a new biometric key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إنشاء مفتاح حيوي جديد"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytvořit nový biometrický klíč"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opret en ny biometrisk nøgle"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuen biometrischen Schlüssel erstellen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δημιουργία νέου βιομετρικού κλειδιού"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make a new biometric key"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear una nueva clave biométrica"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luo uusi biometrinen avain"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Créer une nouvelle clé biométrique"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יצירת מפתח ביומטרי חדש"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नई बायोमेट्रिक कुंजी बनाएँ"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Új biometrikus kulcs létrehozása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buat kunci biometrik baru"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea una nuova chiave biometrica"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい生体認証キーを作る"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ახალი ბიომეტრიული გასაღების შექმნა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 생체 인증 키 만들기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cipta kunci biometrik baharu"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opprett en ny biometrisk nøkkel"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe biometrische sleutel maken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utwórz nowy klucz biometryczny"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criar uma nova chave biométrica"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creați o cheie biometrică nouă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать новый биометрический ключ"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skapa en ny biometrisk nyckel"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สร้างคีย์ชีวมิติใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni biyometrik anahtar oluştur"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Створити новий біометричний ключ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạo khóa sinh trắc học mới"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建新的生物识别密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建立新的生物辨識金鑰"
           }
         }
       }
@@ -761,6 +1525,961 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "開啟請求"
+          }
+        }
+      }
+    },
+    "Pact cannot read the biometric key now and does not know why. Try again later." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يستطيع Pact قراءة المفتاح الحيوي الآن ولا يعرف السبب. حاول مرة أخرى لاحقًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact teď biometrický klíč nedokáže přečíst a neví proč. Zkuste to znovu později."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke læse den biometriske nøgle lige nu og ved ikke hvorfor. Prøv igen senere."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kann den biometrischen Schlüssel gerade nicht lesen und kennt den Grund nicht. Versuchen Sie es später noch einmal."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπορεί να διαβάσει τώρα το βιομετρικό κλειδί και δεν γνωρίζει τον λόγο. Δοκιμάστε ξανά αργότερα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cannot read the biometric key now and does not know why. Try again later."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no puede leer la clave biométrica en este momento y no sabe por qué. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voi nyt lukea biometrista avainta eikä tiedä syytä. Yritä myöhemmin uudelleen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne peut pas lire la clé biométrique pour le moment et n’en connaît pas la raison. Réessayez plus tard."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כרגע אין אפשרות לקרוא את המפתח הביומטרי, והסיבה אינה ידועה. נסו שוב מאוחר יותר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact अभी बायोमेट्रिक कुंजी नहीं पढ़ पा रहा है और कारण नहीं जानता। बाद में फिर कोशिश करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact most nem tudja beolvasni a biometrikus kulcsot, és nem tudja, miért. Próbálja újra később."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat ini Pact tidak dapat membaca kunci biometrik dan tidak tahu penyebabnya. Coba lagi nanti."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ora Pact non riesce a leggere la chiave biometrica e non ne conosce il motivo. Riprova più tardi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact は今、生体認証キーを読み取れず、理由もわかりません。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ახლა ბიომეტრიულ გასაღებს ვერ კითხულობს და მიზეზი არ იცის. სცადეთ მოგვიანებით."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 Pact가 생체 인증 키를 읽을 수 없으며 이유를 알 수 없어요. 나중에 다시 시도하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat membaca kunci biometrik sekarang dan tidak tahu sebabnya. Cuba lagi kemudian."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke lese den biometriske nøkkelen nå og vet ikke hvorfor. Prøv igjen senere."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan de biometrische sleutel nu niet lezen en weet niet waarom. Probeer het later opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może teraz odczytać klucza biometrycznego i nie zna przyczyny. Spróbuj ponownie później."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não consegue ler a chave biométrica agora e não sabe o motivo. Tente de novo mais tarde."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu poate citi acum cheia biometrică și nu știe de ce. Încercați din nou mai târziu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact сейчас не может прочитать биометрический ключ и не знает почему. Повторите попытку позже."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan inte läsa den biometriska nyckeln just nu och vet inte varför. Försök igen senare."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ขณะนี้ Pact อ่านคีย์ชีวมิติไม่ได้และไม่ทราบสาเหตุ โปรดลองอีกครั้งภายหลัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact şu anda biyometrik anahtarı okuyamıyor ve nedenini bilmiyor. Daha sonra yeniden deneyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зараз Pact не може прочитати біометричний ключ і не знає чому. Спробуйте пізніше."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện Pact không đọc được khóa sinh trắc học và không biết vì sao. Hãy thử lại sau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 现在无法读取生物识别密钥，也不知道原因。请稍后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 目前無法讀取生物辨識金鑰，也不知道原因。請稍後再試。"
+          }
+        }
+      }
+    },
+    "Pact cannot use Face ID or Touch ID on this phone, so it cannot offer this key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا يمكن لـ Pact استخدام Face ID أو Touch ID على هذا الهاتف، لذا لا يمكنه تقديم هذا المفتاح."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact v tomto telefonu nemůže použít Face ID ani Touch ID, proto tento klíč nenabízí."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke bruge Face ID eller Touch ID på denne telefon og kan derfor ikke tilbyde nøglen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kann Face ID oder Touch ID auf diesem Telefon nicht nutzen und bietet diesen Schlüssel daher nicht an."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπορεί να χρησιμοποιήσει Face ID ή Touch ID σε αυτό το τηλέφωνο, οπότε δεν μπορεί να προσφέρει αυτό το κλειδί."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact cannot use Face ID or Touch ID on this phone, so it cannot offer this key."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no puede usar Face ID ni Touch ID en este teléfono, así que no puede ofrecer esta clave."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voi käyttää Face ID:tä tai Touch ID:tä tässä puhelimessa, joten se ei voi tarjota tätä avainta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ne peut pas utiliser Face ID ou Touch ID sur ce téléphone et ne peut donc pas proposer cette clé."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ל-Pact אין אפשרות להשתמש ב-Face ID או ב-Touch ID בטלפון הזה, ולכן הוא לא יכול להציע את המפתח."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact इस फ़ोन पर Face ID या Touch ID का उपयोग नहीं कर सकता, इसलिए यह कुंजी नहीं दे सकता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact ezen a telefonon nem tudja használni a Face ID-t vagy a Touch ID-t, ezért nem kínálja ezt a kulcsot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menggunakan Face ID atau Touch ID di ponsel ini, sehingga tidak dapat menawarkan kunci ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non può usare Face ID o Touch ID su questo telefono, quindi non può offrire questa chiave."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この電話ではFace IDまたはTouch IDを使用できないため、このキーは利用できません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ამ ტელეფონზე Face ID-ს ან Touch ID-ს ვერ იყენებს, ამიტომ ამ გასაღებს ვერ შემოგთავაზებთ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대전화에서 Face ID나 Touch ID를 사용할 수 없어 이 키를 제공할 수 없어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menggunakan Face ID atau Touch ID pada telefon ini, jadi ia tidak dapat menawarkan kunci ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan ikke bruke Face ID eller Touch ID på denne telefonen og kan derfor ikke tilby nøkkelen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan Face ID of Touch ID op deze telefoon niet gebruiken en kan deze sleutel daarom niet aanbieden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie może użyć Face ID ani Touch ID na tym telefonie, więc nie może zaoferować tego klucza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não pode usar Face ID ou Touch ID neste telefone, então não pode oferecer essa chave."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu poate folosi Face ID sau Touch ID pe acest telefon, așa că nu poate oferi această cheie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не может использовать Face ID или Touch ID на этом телефоне и поэтому не предлагает этот ключ."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kan inte använda Face ID eller Touch ID på den här telefonen och kan därför inte erbjuda nyckeln."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ใช้ Face ID หรือ Touch ID ในโทรศัพท์เครื่องนี้ไม่ได้ จึงเสนอคีย์นี้ไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact bu telefonda Face ID veya Touch ID kullanamadığı için bu anahtarı sunamıyor."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не може використати Face ID або Touch ID на цьому телефоні, тому не пропонує цей ключ."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không thể dùng Face ID hoặc Touch ID trên điện thoại này nên không thể cung cấp khóa này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 无法在此手机上使用面容 ID 或触控 ID，因此无法提供此密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法在此手機上使用 Face ID 或 Touch ID，因此無法提供此金鑰。"
+          }
+        }
+      }
+    },
+    "Pact could not change the key. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذر على Pact تغيير المفتاح. حاول مرة أخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nemohl klíč změnit. Zkuste to znovu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke ændre nøglen. Prøv igen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact konnte den Schlüssel nicht ändern. Versuchen Sie es erneut."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact δεν μπόρεσε να αλλάξει το κλειδί. Δοκιμάστε ξανά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not change the key. Try again."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact no pudo cambiar la clave. Vuelve a intentarlo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact ei voinut muuttaa avainta. Yritä uudelleen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact n’a pas pu modifier la clé. Réessayez."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‏Pact לא הצליח לשנות את המפתח. נסו שוב."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact कुंजी नहीं बदल सका। फिर कोशिश करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact nem tudta módosítani a kulcsot. Próbálja újra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat mengubah kunci. Coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact non è riuscito a modificare la chiave. Riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーを変更できませんでした。もう一度お試しください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact-მა გასაღები ვერ შეცვალა. სცადეთ ხელახლა."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키를 변경하지 못했어요. 다시 시도하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact tidak dapat menukar kunci. Cuba lagi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunne ikke endre nøkkelen. Prøv igjen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kon de sleutel niet wijzigen. Probeer het opnieuw."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nie mógł zmienić klucza. Spróbuj ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact não conseguiu alterar a chave. Tente novamente."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact nu a putut schimba cheia. Încercați din nou."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не смог изменить ключ. Повторите попытку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kunde inte ändra nyckeln. Försök igen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact เปลี่ยนคีย์ไม่ได้ ลองอีกครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact anahtarı değiştiremedi. Yeniden deneyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не зміг змінити ключ. Спробуйте ще раз."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact không thể thay đổi khóa. Hãy thử lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 无法更改密钥。请重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 無法變更金鑰。請再試一次。"
+          }
+        }
+      }
+    },
+    "Pact deletes the key. A contact who expects it will see that your new approvals do not use it. A saved contact can get a new key only when you meet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحذف Pact المفتاح. سترى جهة الاتصال التي تنتظر المفتاح أن موافقاتك الجديدة لا تستخدمه. لا تحصل جهة الاتصال المحفوظة على مفتاح جديد إلا عند اللقاء."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact klíč smaže. Kontakt, který ho očekává, uvidí, že vaše nové souhlasy klíč nepoužívají. Uložený kontakt může dostat nový klíč jen při setkání."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact sletter nøglen. En kontakt, der forventer den, kan se, at dine nye godkendelser ikke bruger den. En gemt kontakt kan kun få en ny nøgle, når I mødes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact löscht den Schlüssel. Ein Kontakt, der ihn erwartet, sieht, dass Ihre neuen Zustimmungen ihn nicht verwenden. Ein gespeicherter Kontakt kann nur bei einem Treffen einen neuen Schlüssel erhalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pact διαγράφει το κλειδί. Μια επαφή που το αναμένει θα δει ότι οι νέες εγκρίσεις σας δεν το χρησιμοποιούν. Μια αποθηκευμένη επαφή μπορεί να λάβει νέο κλειδί μόνο όταν συναντηθείτε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact deletes the key. A contact who expects it will see that your new approvals do not use it. A saved contact can get a new key only when you meet."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact borra la clave. Un contacto que la espere verá que tus aprobaciones nuevas no la usan. Un contacto guardado solo puede recibir una clave nueva cuando se reúnan."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact poistaa avaimen. Yhteyshenkilö, joka odottaa sitä, näkee, ettei uusissa hyväksynnöissäsi käytetä sitä. Tallennettu yhteyshenkilö voi saada uuden avaimen vain, kun tapaatte."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact supprime la clé. Un contact qui l’attend verra que vos nouvelles approbations ne l’utilisent pas. Un contact enregistré ne peut recevoir une nouvelle clé que lors d’une rencontre."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המפתח יימחק. איש קשר שמצפה לו יראה שהאישורים החדשים שלכם לא משתמשים בו. איש קשר שמור יכול לקבל מפתח חדש רק כשנפגשים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact कुंजी मिटा देता है। जो संपर्क इसकी अपेक्षा करता है, उसे दिखेगा कि आपकी नई मंज़ूरियों में इसका उपयोग नहीं होता। सहेजे गए संपर्क को नई कुंजी सिर्फ़ मिलने पर मिल सकती है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pact törli a kulcsot. Az a kapcsolat, amelyik elvárja, látni fogja, hogy az új jóváhagyásai nem használják. Mentett kapcsolat csak találkozáskor kaphat új kulcsot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact menghapus kunci. Kontak yang mengharapkannya akan melihat bahwa persetujuan baru Anda tidak memakainya. Kontak tersimpan hanya bisa mendapat kunci baru saat Anda bertemu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact elimina la chiave. Un contatto che la aspetta vedrà che le tue nuove approvazioni non la usano. Un contatto salvato può ricevere una nuova chiave solo quando vi incontrate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact はキーを削除します。キーを求めている相手には、今後のあなたの承認でキーが使われないことがわかります。保存済みの相手が新しいキーを受け取れるのは、会ったときだけです。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact გასაღებს წაშლის. კონტაქტი, რომელიც მას ელის, დაინახავს, რომ თქვენს ახალ დასტურებში ის არ გამოიყენება. შენახულ კონტაქტს ახალი გასაღები მხოლოდ შეხვედრისას შეუძლია მიიღოს."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact가 키를 삭제해요. 이 키를 요구하는 상대방에게는 앞으로 내 승인에 키가 사용되지 않는다고 표시돼요. 저장된 상대방은 만났을 때만 새 키를 받을 수 있어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact memadamkan kunci. Kenalan yang menjangkakannya akan melihat bahawa kelulusan baharu anda tidak menggunakannya. Kenalan yang disimpan hanya boleh mendapat kunci baharu apabila anda bertemu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact sletter nøkkelen. En kontakt som forventer den, ser at de nye godkjenningene dine ikke bruker den. En lagret kontakt kan bare få en ny nøkkel når dere møtes."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verwijdert de sleutel. Een contact dat hem verwacht, ziet dat je nieuwe goedkeuringen hem niet gebruiken. Een opgeslagen contact kan alleen bij een ontmoeting een nieuwe sleutel krijgen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact usunie klucz. Kontakt, który go oczekuje, zobaczy, że nie jest używany w Twoich nowych zgodach. Zapisany kontakt może dostać nowy klucz tylko podczas spotkania."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pact apaga a chave. Um contato que a espere verá que suas novas aprovações não a usam. Um contato salvo só pode receber uma chave nova em um encontro."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact șterge cheia. Un contact care o așteaptă va vedea că noile aprobări ale dvs. nu o folosesc. Un contact salvat poate primi o cheie nouă numai când vă întâlniți."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact удалит ключ. Контакт, который его ждёт, увидит, что в ваших новых одобрениях он не использован. Сохранённый контакт получит новый ключ только при встрече."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact raderar nyckeln. En kontakt som förväntar sig den ser att dina nya godkännanden inte använder den. En sparad kontakt kan bara få en ny nyckel när ni träffas."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact จะลบคีย์ ผู้ติดต่อที่คาดว่าจะมีการใช้คีย์นี้จะเห็นว่าการอนุมัติครั้งใหม่ของคุณไม่ได้ใช้คีย์ ผู้ติดต่อที่บันทึกไว้จะได้คีย์ใหม่เมื่อพบกันเท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact anahtarı siler. Anahtarı bekleyen bir kişi, yeni onaylarınızda kullanılmadığını görür. Kayıtlı bir kişi yeni anahtarı yalnızca buluştuğunuzda alabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact видалить ключ. Контакт, який його очікує, побачить, що у ваших нових схваленнях його не використано. Збережений контакт отримає новий ключ лише під час зустрічі."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact sẽ xóa khóa. Liên hệ đang chờ khóa sẽ thấy các lần chấp thuận mới của bạn không dùng khóa. Liên hệ đã lưu chỉ nhận được khóa mới khi hai bên gặp nhau."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 会删除该密钥。期望使用该密钥的联系人会看到你之后的同意未使用它。已保存的联系人只能在见面时获得新密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact 會刪除該金鑰。預期使用該金鑰的聯絡人會看到你之後的同意未使用它。已儲存的聯絡人只能在見面時取得新金鑰。"
+          }
+        }
+      }
+    },
+    "The key is on. Pact checks it with Face ID or Touch ID before the next pairing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المفتاح قيد التشغيل. سيتحقق Pact منه باستخدام Face ID أو Touch ID قبل الإقران التالي."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klíč je zapnutý. Před dalším spárováním ho Pact zkontroluje pomocí Face ID nebo Touch ID."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøglen er slået til. Pact kontrollerer den med Face ID eller Touch ID før næste parring."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel ist eingeschaltet. Pact prüft ihn vor dem nächsten Koppeln mit Face ID oder Touch ID."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το κλειδί είναι ενεργό. Το Pact το ελέγχει με Face ID ή Touch ID πριν από την επόμενη σύζευξη."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key is on. Pact checks it with Face ID or Touch ID before the next pairing."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clave está activada. Pact la comprueba con Face ID o Touch ID antes de la próxima vinculación."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avain on käytössä. Pact tarkistaa sen Face ID:llä tai Touch ID:llä ennen seuraavaa pariliitosta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La clé est activée. Pact la vérifie avec Face ID ou Touch ID avant la prochaine association."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המפתח פעיל. Pact יבדוק אותו עם Face ID או Touch ID לפני ההתאמה הבאה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी चालू है। अगली पेयरिंग से पहले Pact इसे Face ID या Touch ID से जाँचेगा।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kulcs be van kapcsolva. A Pact a következő párosítás előtt Face ID-val vagy Touch ID-val ellenőrzi."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci aktif. Pact memeriksanya dengan Face ID atau Touch ID sebelum pemasangan berikutnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La chiave è attiva. Pact la controlla con Face ID o Touch ID prima del prossimo abbinamento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーはオンです。次のペアリングの前に、Face IDまたはTouch IDで確認します。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღები ჩართულია. შემდეგი დაწყვილების წინ Pact მას Face ID-ით ან Touch ID-ით შეამოწმებს."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키가 켜져 있어요. 다음 페어링 전에 Face ID 또는 Touch ID로 확인해요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci dihidupkan. Pact menyemaknya dengan Face ID atau Touch ID sebelum pemasangan seterusnya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nøkkelen er på. Pact kontrollerer den med Face ID eller Touch ID før neste paring."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sleutel staat aan. Pact controleert hem met Face ID of Touch ID vóór de volgende koppeling."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz jest włączony. Pact sprawdzi go za pomocą Face ID lub Touch ID przed następnym parowaniem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A chave está ativada. O Pact a verifica com Face ID ou Touch ID antes do próximo pareamento."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia este activată. Pact o verifică cu Face ID sau Touch ID înainte de următoarea asociere."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ включён. Перед следующим сопряжением Pact проверит его с помощью Face ID или Touch ID."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyckeln är på. Pact kontrollerar den med Face ID eller Touch ID före nästa parkoppling."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คีย์เปิดอยู่ Pact จะตรวจสอบด้วย Face ID หรือ Touch ID ก่อนการจับคู่ครั้งถัดไป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtar açık. Pact bir sonraki eşleştirmeden önce onu Face ID veya Touch ID ile kontrol eder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ увімкнено. Перед наступним сполученням Pact перевірить його за допомогою Face ID або Touch ID."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khóa đang bật. Pact sẽ kiểm tra bằng Face ID hoặc Touch ID trước lần ghép đôi tiếp theo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密钥已开启。下次配对前，Pact 会用面容 ID 或触控 ID 检查它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "金鑰已開啟。下次配對前，Pact 會用 Face ID 或 Touch ID 檢查它。"
           }
         }
       }
@@ -11843,6 +13562,388 @@
         }
       }
     },
+    "Turn off the biometric key?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد إيقاف المفتاح الحيوي؟"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnout biometrický klíč?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du slå den biometriske nøgle fra?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrischen Schlüssel ausschalten?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να απενεργοποιηθεί το βιομετρικό κλειδί;"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off the biometric key?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Desactivar la clave biométrica?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetaanko biometrinen avain käytöstä?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver la clé biométrique ?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לכבות את המפתח הביומטרי?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बायोमेट्रिक कुंजी बंद करें?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kikapcsolja a biometrikus kulcsot?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matikan kunci biometrik?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivare la chiave biometrica?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生体認証キーをオフにしますか？"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გამოირთოს ბიომეტრიული გასაღები?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생체 인증 키를 끌까요?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matikan kunci biometrik?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du slå av den biometriske nøkkelen?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrische sleutel uitzetten?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyłączyć klucz biometryczny?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desativar a chave biométrica?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dezactivați cheia biometrică?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить биометрический ключ?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stänga av den biometriska nyckeln?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปิดคีย์ชีวมิติใช่ไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyometrik anahtar kapatılsın mı?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимкнути біометричний ключ?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tắt khóa sinh trắc học?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要关闭生物识别密钥吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要關閉生物辨識金鑰嗎？"
+          }
+        }
+      }
+    },
+    "Turn off the key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف المفتاح"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnout klíč"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå nøglen fra"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel ausschalten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απενεργοποίηση κλειδιού"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off the key"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar la clave"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista avain käytöstä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactiver la clé"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כיבוי המפתח"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुंजी बंद करें"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kulcs kikapcsolása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matikan kunci"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva la chiave"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キーをオフにする"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "გასაღების გამორთვა"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "키 끄기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matikan kunci"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå av nøkkelen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleutel uitzetten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyłącz klucz"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desativar a chave"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dezactivează cheia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить ключ"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stäng av nyckeln"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปิดคีย์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anahtarı kapat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимкнути ключ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tắt khóa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭密钥"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉金鑰"
+          }
+        }
+      }
+    },
     "Unlock protected Pact data on this device." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12603,6 +14704,197 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "當面操作時，每支手機顯示一欄。比對編號相同的列。只要有任何字元不同就停止。"
+          }
+        }
+      }
+    },
+    "With this key, an approval tells your contact that you confirmed it with your face or fingerprint. The passcode does not open this key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مع هذا المفتاح، تُعلم الموافقة جهة الاتصال بأنك أكدتها بوجهك أو ببصمتك. ولا يفتح رمز الدخول هذا المفتاح."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S tímto klíčem schválení kontaktu sdělí, že jste ho potvrdili obličejem nebo otiskem prstu. Kód tento klíč neotevře."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Med denne nøgle fortæller en godkendelse din kontakt, at du bekræftede den med ansigt eller fingeraftryk. Adgangskoden åbner ikke denne nøgle."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit diesem Schlüssel erfährt Ihr Kontakt bei einer Zustimmung, dass Sie sie mit Gesicht oder Fingerabdruck bestätigt haben. Der Code öffnet diesen Schlüssel nicht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Με αυτό το κλειδί, μια έγκριση δείχνει στην επαφή ότι την επιβεβαιώσατε με το πρόσωπο ή το δακτυλικό σας αποτύπωμα. Ο κωδικός δεν ανοίγει αυτό το κλειδί."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With this key, an approval tells your contact that you confirmed it with your face or fingerprint. The passcode does not open this key."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con esta clave, una aprobación le indica a tu contacto que la confirmaste con tu rostro o tu huella. El código no abre esta clave."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tällä avaimella hyväksyntä kertoo yhteyshenkilölle, että vahvistit sen kasvoillasi tai sormenjäljelläsi. Pääsykoodi ei avaa tätä avainta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec cette clé, une approbation indique à votre contact que vous l’avez confirmée avec votre visage ou votre empreinte. Le code n’ouvre pas cette clé."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עם המפתח הזה, אישור מודיע לאיש הקשר שאישרת אותו עם הפנים או טביעת האצבע. קוד הגישה לא פותח את המפתח הזה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस कुंजी से, स्वीकृति आपके संपर्क को बताती है कि आपने उसे अपने चेहरे या फ़िंगरप्रिंट से पुष्ट किया। पासकोड यह कुंजी नहीं खोलता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ezzel a kulccsal a jóváhagyás jelzi a kapcsolatnak, hogy arccal vagy ujjlenyomattal erősítette meg. A jelkód nem nyitja ezt a kulcsot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dengan kunci ini, persetujuan memberi tahu kontak bahwa Anda mengonfirmasinya dengan wajah atau sidik jari. Kode sandi tidak membuka kunci ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con questa chiave, un’approvazione comunica al contatto che l’hai confermata con il volto o l’impronta. Il codice non apre questa chiave."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーを使うと、顔または指紋で確認したことが承認と一緒に相手に伝わります。パスコードではこのキーは使えません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ამ გასაღებით დამტკიცება კონტაქტს ატყობინებს, რომ ის სახით ან თითის ანაბეჭდით დაადასტურეთ. პაროლი ამ გასაღებს არ ხსნის."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 키를 사용하면 얼굴이나 지문으로 확인했다는 사실이 승인과 함께 상대방에게 전달돼요. 암호로는 이 키를 열 수 없어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dengan kunci ini, kelulusan memberitahu kenalan bahawa anda mengesahkannya dengan wajah atau cap jari. Kod laluan tidak membuka kunci ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Med denne nøkkelen forteller en godkjenning kontakten at du bekreftet den med ansikt eller fingeravtrykk. Koden åpner ikke denne nøkkelen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met deze sleutel laat een goedkeuring je contact weten dat je die met je gezicht of vingerafdruk hebt bevestigd. De toegangscode opent deze sleutel niet."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzięki temu kluczowi zatwierdzenie informuje kontakt, że potwierdzono je twarzą lub odciskiem palca. Kod nie otwiera tego klucza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com essa chave, uma aprovação informa ao contato que você a confirmou com seu rosto ou sua digital. O código não abre essa chave."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cu această cheie, o aprobare îi arată contactului că ați confirmat-o cu fața sau amprenta. Codul de acces nu deschide această cheie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С этим ключом одобрение сообщает контакту, что вы подтвердили его лицом или отпечатком пальца. Код-пароль этот ключ не открывает."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Med den här nyckeln berättar ett godkännande för din kontakt att du bekräftade det med ansikte eller fingeravtryck. Lösenkoden öppnar inte nyckeln."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อใช้คีย์นี้ การอนุมัติจะบอกผู้ติดต่อว่าคุณยืนยันด้วยใบหน้าหรือลายนิ้วมือ รหัสผ่านเปิดคีย์นี้ไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu anahtarla bir onay, onu yüzünüz veya parmak izinizle doğruladığınızı kişiye bildirir. Parola bu anahtarı açmaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З цим ключем схвалення повідомляє контакту, що ви підтвердили його обличчям або відбитком пальця. Код-пароль не відкриває цей ключ."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Với khóa này, một chấp thuận cho liên hệ biết bạn đã xác nhận bằng khuôn mặt hoặc vân tay. Mật mã không mở được khóa này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用此密钥时，批准会告诉联系人你是用面容或指纹确认的。密码无法打开此密钥。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用此金鑰時，核准會告訴聯絡人你是用臉部或指紋確認的。密碼無法開啟此金鑰。"
           }
         }
       }
@@ -14895,6 +17187,197 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "範例代碼"
+          }
+        }
+      }
+    },
+    "Your biometric key stopped, because the biometrics on this phone changed. Make a new one in Settings, or turn it off." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقف مفتاحك الحيوي لأن القياسات الحيوية على هذا الهاتف تغيّرت. أنشئ مفتاحًا جديدًا من الإعدادات أو أوقفه."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Váš biometrický klíč přestal fungovat, protože se v tomto telefonu změnila biometrie. Vytvořte nový v Nastavení, nebo ho vypněte."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din biometriske nøgle virker ikke længere, fordi biometrien på denne telefon er ændret. Opret en ny i Indstillinger, eller slå den fra."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihr biometrischer Schlüssel funktioniert nicht mehr, weil sich die Biometrie auf diesem Telefon geändert hat. Erstellen Sie in den Einstellungen einen neuen oder schalten Sie ihn aus."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το βιομετρικό σας κλειδί σταμάτησε να λειτουργεί, επειδή άλλαξαν τα βιομετρικά σε αυτό το τηλέφωνο. Δημιουργήστε νέο στις Ρυθμίσεις ή απενεργοποιήστε το."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your biometric key stopped, because the biometrics on this phone changed. Make a new one in Settings, or turn it off."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu clave biométrica dejó de funcionar porque cambiaron los datos biométricos de este teléfono. Crea una nueva en Configuración o desactívala."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrinen avaimesi lakkasi toimimasta, koska tämän puhelimen biometriset tiedot muuttuivat. Luo uusi Asetuksissa tai poista se käytöstä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre clé biométrique ne fonctionne plus, car les données biométriques de ce téléphone ont changé. Créez-en une nouvelle dans Réglages ou désactivez-la."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המפתח הביומטרי שלך הפסיק לפעול כי הנתונים הביומטריים בטלפון הזה השתנו. צרו מפתח חדש בהגדרות או כבו אותו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस फ़ोन की बायोमेट्रिक जानकारी बदल गई है, इसलिए आपकी बायोमेट्रिक कुंजी ने काम करना बंद कर दिया है। सेटिंग में नई कुंजी बनाएँ या इसे बंद करें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A biometrikus kulcsa leállt, mert a telefon biometrikus adatai megváltoztak. Hozzon létre újat a Beállításokban, vagy kapcsolja ki."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci biometrik Anda berhenti berfungsi karena biometrik di ponsel ini berubah. Buat yang baru di Pengaturan, atau matikan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua chiave biometrica non funziona più, perché i dati biometrici di questo telefono sono cambiati. Creane una nuova in Impostazioni o disattivala."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この電話の生体情報が変更されたため、生体認証キーは使えなくなりました。設定で新しいキーを作るか、オフにしてください。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "თქვენი ბიომეტრიული გასაღები აღარ მუშაობს, რადგან ამ ტელეფონის ბიომეტრია შეიცვალა. შექმენით ახალი პარამეტრებში ან გამორთეთ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 휴대전화의 생체 정보가 바뀌어 생체 인증 키를 더 이상 사용할 수 없어요. 설정에서 새 키를 만들거나 끄세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunci biometrik anda telah berhenti berfungsi kerana biometrik pada telefon ini berubah. Cipta yang baharu dalam Tetapan atau matikannya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den biometriske nøkkelen din har sluttet å virke fordi biometrien på denne telefonen er endret. Opprett en ny i Innstillinger, eller slå den av."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je biometrische sleutel werkt niet meer omdat de biometrie op deze telefoon is veranderd. Maak een nieuwe in Instellingen of zet hem uit."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twój klucz biometryczny przestał działać, ponieważ dane biometryczne na tym telefonie się zmieniły. Utwórz nowy w Ustawieniach lub wyłącz go."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua chave biométrica parou de funcionar porque a biometria deste telefone mudou. Crie uma nova nos Ajustes ou desative-a."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheia biometrică nu mai funcționează, deoarece datele biometrice de pe acest telefon s-au schimbat. Creați una nouă în Configurări sau dezactivați-o."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш биометрический ключ перестал работать: биометрия на этом телефоне изменилась. Создайте новый в настройках или выключите его."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din biometriska nyckel har slutat fungera eftersom biometrin på den här telefonen har ändrats. Skapa en ny i Inställningar eller stäng av den."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คีย์ชีวมิติของคุณหยุดทำงานเพราะข้อมูลชีวมิติในโทรศัพท์เครื่องนี้เปลี่ยนไป สร้างคีย์ใหม่ในการตั้งค่า หรือปิดคีย์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu telefondaki biyometri değiştiği için biyometrik anahtarınız artık çalışmıyor. Ayarlar’dan yeni bir anahtar oluşturun veya kapatın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш біометричний ключ перестав працювати, бо біометрія на цьому телефоні змінилася. Створіть новий у налаштуваннях або вимкніть його."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khóa sinh trắc học của bạn đã ngừng hoạt động vì dữ liệu sinh trắc học trên điện thoại này đã thay đổi. Hãy tạo khóa mới trong Cài đặt hoặc tắt khóa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由于此手机上的生物识别信息已更改，你的生物识别密钥已停用。请在设置中创建新密钥或将其关闭。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由於此手機上的生物辨識資料已變更，你的生物辨識金鑰已停用。請在設定中建立新金鑰或將其關閉。"
           }
         }
       }

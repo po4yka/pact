@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact ei voinut avata tätä kohdetta. Lopeta näytön tallennus, jos se on käynnissä, ja avaa kohde sitten uudelleen.</string>
     <string name="import_retry">Avaa uudelleen</string>
     <string name="import_close">Sulje</string>
+    <string name="biometric_key_setting">Biometrinen avain</string>
+    <string name="biometric_key_explain">Tällä avaimella hyväksyntä kertoo yhteyshenkilölle, että vahvistit sen kasvoillasi tai sormenjäljelläsi. Pääsykoodi ei avaa tätä avainta.</string>
+    <string name="biometric_key_unavailable">Pact ei voi käyttää vahvaa biometriaa tässä puhelimessa, joten se ei voi tarjota tätä avainta.</string>
+    <string name="biometric_key_make_new">Luo uusi biometrinen avain</string>
+    <string name="biometric_key_change_failed">Pact ei voinut muuttaa avainta. Yritä uudelleen.</string>
+    <string name="biometric_key_after_change">Kun olet ottanut avaimen käyttöön tai luonut uuden, tapaa jokainen yhteyshenkilö, jonka pitää nähdä se, ja muuta suhde. Valitse parinmuodostusnäytöllä ”Yhteyshenkilö, jolla on sama puhelin”.</string>
+    <string name="biometric_key_turn_off_title">Poistetaanko biometrinen avain käytöstä?</string>
+    <string name="biometric_key_turn_off_message">Pact poistaa avaimen. Yhteyshenkilö, joka odottaa sitä, näkee, ettei uusissa hyväksynnöissäsi käytetä sitä. Tallennettu yhteyshenkilö voi saada uuden avaimen vain, kun tapaatte.</string>
+    <string name="biometric_key_turn_off">Poista avain käytöstä</string>
 </resources>

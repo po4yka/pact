@@ -384,4 +384,22 @@
     <string name="pairing_notice_refused">Pact non può avviare un abbinamento con questa risposta. Il contatto fa parte di un collegamento tra due telefoni, oppure questo telefono non ha spazio per un altro contatto. Seleziona un’altra risposta o rimuovi prima un contatto.</string>
     <string name="pairing_paused">L’abbinamento è in pausa. Sblocca Pact e riapri l’abbinamento per continuare dallo stesso passaggio.</string>
     <string name="prompt_pairing">Conferma l’abbinamento</string>
+    <string name="biometric_key_stopped">La tua chiave biometrica non funziona più, perché i dati biometrici di questo telefono sono cambiati. Creane una nuova in Impostazioni o disattivala.</string>
+    <string name="biometric_key_stopped_title">La tua chiave biometrica non funziona più</string>
+    <string name="approve_without_biometric_key">Approva senza la chiave biometrica</string>
+    <string name="approve_without_biometric_key_warning">Il contatto vedrà che non hai usato la chiave biometrica.</string>
+    <string name="fact_authorization">Autorizzazione</string>
+    <string name="fact_signed_biometric">Firmato con la chiave biometrica di questo telefono.</string>
+    <string name="fact_biometric_not_used">La chiave biometrica di questo telefono non è stata usata.</string>
+    <string name="contact_reports_biometric_key">Questo telefono segnala una chiave biometrica.</string>
+    <string name="do_not_expect_biometric_key">Non aspettare la chiave biometrica di questo telefono</string>
+    <string name="do_not_expect_biometric_key_effect">Un’approvazione senza questa chiave non mostrerà avvisi. Un nuovo incontro con il contatto imposta di nuovo la chiave.</string>
+    <string name="biometric_key_not_expected">Non aspetti questa chiave.</string>
+    <string name="pairing_new_biometric_key">Questo telefono ha una nuova chiave biometrica.</string>
+    <string name="pairing_no_biometric_key">Questo telefono non segnala alcuna chiave biometrica.</string>
+    <string name="pairing_side_by_side">Conferma solo quando i due telefoni sono uno accanto all’altro.</string>
+    <string name="biometric_key_off">La chiave biometrica è disattivata su questo telefono. Per usare di nuovo una chiave con questo contatto, attivala in Impostazioni, poi incontra il contatto e cambia la relazione. Nella schermata di abbinamento, scegli “Un contatto con lo stesso telefono”.</string>
+    <string name="biometric_key_review_ended">I dati biometrici di questo telefono sono cambiati, quindi la chiave biometrica non funziona più. Per usare di nuovo una chiave con questo contatto, creane una nuova in Impostazioni, poi incontra il contatto e cambia la relazione. Nella schermata di abbinamento, scegli “Un contatto con lo stesso telefono”.</string>
+    <string name="biometric_key_replaced">Questo contatto ha salvato una chiave biometrica diversa da quella di questo telefono. Per usare questa chiave con il contatto, incontratevi e cambia la relazione. Nella schermata di abbinamento, scegli “Un contatto con lo stesso telefono”.</string>
+    <string name="biometric_key_unreadable">Ora Pact non riesce a leggere la chiave biometrica e non ne conosce il motivo. Riprova più tardi.</string>
 </resources>

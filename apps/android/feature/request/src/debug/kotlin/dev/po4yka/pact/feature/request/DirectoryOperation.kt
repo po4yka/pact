@@ -46,7 +46,9 @@ internal class DirectoryOperation(
                 } catch (error: RequestException) {
                     if (error.failure == RequestFailure.OutcomeUnknown) throw error
                     model.resumeDirectory(book.selected)
-                    if (error.failure != RequestFailure.Cancelled) notice = failure
+                    if (error.failure != RequestFailure.Cancelled) {
+                        notice = keyNotice(error.failure) ?: failure
+                    }
                 } finally {
                     busy = false
                 }
@@ -73,3 +75,11 @@ internal class DirectoryOperation(
         TransferNotice(notice) { notice = null }
     }
 }
+
+/** The message of a biometric key that stops the action (ADR-054). */
+private fun keyNotice(failure: RequestFailure): Int? =
+    when (failure) {
+        RequestFailure.BiometricKeyEnded -> R.string.biometric_key_stopped
+        RequestFailure.BiometricKeyUnreadable -> R.string.biometric_key_unreadable
+        else -> null
+    }

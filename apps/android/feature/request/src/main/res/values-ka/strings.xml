@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">Pact ამ პასუხით დაწყვილებას ვერ იწყებს. კონტაქტი ორ ტელეფონს შორის მიბმის ნაწილია, ან ამ ტელეფონში კიდევ ერთი კონტაქტის ადგილი არ არის. აირჩიეთ სხვა პასუხი ან ჯერ ამოიღეთ კონტაქტი.</string>
     <string name="pairing_paused">დაწყვილება შეჩერებულია. განბლოკეთ Pact და ხელახლა გახსენით დაწყვილება, რომ იმავე ნაბიჯიდან გააგრძელოთ.</string>
     <string name="prompt_pairing">დაწყვილების დადასტურება</string>
+    <string name="biometric_key_stopped">თქვენი ბიომეტრიული გასაღები აღარ მუშაობს, რადგან ამ ტელეფონის ბიომეტრია შეიცვალა. შექმენით ახალი პარამეტრებში ან გამორთეთ.</string>
+    <string name="biometric_key_stopped_title">თქვენი ბიომეტრიული გასაღები აღარ მუშაობს</string>
+    <string name="approve_without_biometric_key">დამტკიცება ბიომეტრიული გასაღების გარეშე</string>
+    <string name="approve_without_biometric_key_warning">კონტაქტი დაინახავს, რომ ბიომეტრიული გასაღები არ გამოგიყენებიათ.</string>
+    <string name="fact_authorization">ავტორიზაცია</string>
+    <string name="fact_signed_biometric">ხელმოწერილია ამ ტელეფონის ბიომეტრიული გასაღებით.</string>
+    <string name="fact_biometric_not_used">ამ ტელეფონის ბიომეტრიული გასაღები არ გამოყენებულა.</string>
+    <string name="contact_reports_biometric_key">ეს ტელეფონი აცხადებს ბიომეტრიულ გასაღებს.</string>
+    <string name="do_not_expect_biometric_key">არ ველოდო ამ ტელეფონის ბიომეტრიულ გასაღებს</string>
+    <string name="do_not_expect_biometric_key_effect">ამის შემდეგ ამ გასაღების გარეშე დამტკიცება გაფრთხილებას არ აჩვენებს. კონტაქტთან ახალი შეხვედრა გასაღებს ხელახლა აყენებს.</string>
+    <string name="biometric_key_not_expected">ამ გასაღებს არ ელით.</string>
+    <string name="pairing_new_biometric_key">ამ ტელეფონს ახალი ბიომეტრიული გასაღები აქვს.</string>
+    <string name="pairing_no_biometric_key">ეს ტელეფონი ბიომეტრიულ გასაღებს არ აცხადებს.</string>
+    <string name="pairing_side_by_side">დაადასტურეთ მხოლოდ მაშინ, როცა ორი ტელეფონი გვერდიგვერდაა.</string>
+    <string name="biometric_key_off">ამ ტელეფონზე ბიომეტრიული გასაღები გამორთულია. ამ კონტაქტთან გასაღების ხელახლა გამოსაყენებლად ჩართეთ ის პარამეტრებში, შემდეგ შეხვდით კონტაქტს და შეცვალეთ ურთიერთობა. დაწყვილების ეკრანზე აირჩიეთ „კონტაქტი იმავე ტელეფონით“.</string>
+    <string name="biometric_key_review_ended">ამ ტელეფონის ბიომეტრია შეიცვალა, ამიტომ ბიომეტრიული გასაღები აღარ მუშაობს. ამ კონტაქტთან გასაღების ხელახლა გამოსაყენებლად შექმენით ახალი პარამეტრებში, შემდეგ შეხვდით კონტაქტს და შეცვალეთ ურთიერთობა. დაწყვილების ეკრანზე აირჩიეთ „კონტაქტი იმავე ტელეფონით“.</string>
+    <string name="biometric_key_replaced">ამ კონტაქტმა შეინახა სხვა ბიომეტრიული გასაღები, ვიდრე ამ ტელეფონზეა. ამ გასაღების კონტაქტთან გამოსაყენებლად შეხვდით და შეცვალეთ ურთიერთობა. დაწყვილების ეკრანზე აირჩიეთ „კონტაქტი იმავე ტელეფონით“.</string>
+    <string name="biometric_key_unreadable">Pact ახლა ბიომეტრიულ გასაღებს ვერ კითხულობს და მიზეზი არ იცის. სცადეთ მოგვიანებით.</string>
 </resources>

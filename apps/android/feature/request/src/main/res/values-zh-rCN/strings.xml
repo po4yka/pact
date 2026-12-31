@@ -375,4 +375,22 @@
     <string name="pairing_notice_refused">Pact 无法用此答案开始配对。该联系人属于两部手机之间的关联，或者此手机没有空间再添加联系人。请选择其他答案，或先移除一个联系人。</string>
     <string name="pairing_paused">配对已暂停。请解锁 Pact 并重新打开配对，从同一步骤继续。</string>
     <string name="prompt_pairing">确认配对</string>
+    <string name="biometric_key_stopped">由于此手机上的生物识别信息已更改，你的生物识别密钥已停用。请在设置中创建新密钥或将其关闭。</string>
+    <string name="biometric_key_stopped_title">你的生物识别密钥已停用</string>
+    <string name="approve_without_biometric_key">不使用生物识别密钥批准</string>
+    <string name="approve_without_biometric_key_warning">联系人将看到你未使用生物识别密钥。</string>
+    <string name="fact_authorization">授权</string>
+    <string name="fact_signed_biometric">已使用此手机的生物识别密钥签名。</string>
+    <string name="fact_biometric_not_used">未使用此手机的生物识别密钥。</string>
+    <string name="contact_reports_biometric_key">此手机报告有生物识别密钥。</string>
+    <string name="do_not_expect_biometric_key">不再要求此手机的生物识别密钥</string>
+    <string name="do_not_expect_biometric_key_effect">此后，不带此密钥的批准不会显示警告。与联系人再次见面会重新设置该密钥。</string>
+    <string name="biometric_key_not_expected">你不要求此密钥。</string>
+    <string name="pairing_new_biometric_key">此手机有新的生物识别密钥。</string>
+    <string name="pairing_no_biometric_key">此手机报告没有生物识别密钥。</string>
+    <string name="pairing_side_by_side">只有当两部手机并排放在一起时才确认。</string>
+    <string name="biometric_key_off">此手机上的生物识别密钥已关闭。要再次对此联系人使用密钥，请在设置中开启，然后与联系人见面并更改关系。在配对界面上选择“仍用同一部手机的联系人”。</string>
+    <string name="biometric_key_review_ended">此手机上的生物识别信息已更改，因此生物识别密钥已停用。要再次对此联系人使用密钥，请在设置中创建新密钥，然后与联系人见面并更改关系。在配对界面上选择“仍用同一部手机的联系人”。</string>
+    <string name="biometric_key_replaced">此联系人保存的生物识别密钥与此手机上的不同。要对此联系人使用这个密钥，请见面并更改关系。在配对界面上选择“仍用同一部手机的联系人”。</string>
+    <string name="biometric_key_unreadable">Pact 现在无法读取生物识别密钥，也不知道原因。请稍后重试。</string>
 </resources>

@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact 無法開啟此項目。如果正在錄製螢幕，請停止錄製，然後再次開啟此項目。</string>
     <string name="import_retry">再次開啟</string>
     <string name="import_close">關閉</string>
+    <string name="biometric_key_setting">生物辨識金鑰</string>
+    <string name="biometric_key_explain">使用此金鑰時，核准會告訴聯絡人你是用臉部或指紋確認的。密碼無法開啟此金鑰。</string>
+    <string name="biometric_key_unavailable">Pact 無法在此手機上使用高強度生物辨識，因此無法提供此金鑰。</string>
+    <string name="biometric_key_make_new">建立新的生物辨識金鑰</string>
+    <string name="biometric_key_change_failed">Pact 無法變更金鑰。請再試一次。</string>
+    <string name="biometric_key_after_change">開啟或新建金鑰後，請與每位需要看到它的聯絡人見面並變更關係。在配對畫面上選擇「仍使用同一支手機的聯絡人」。</string>
+    <string name="biometric_key_turn_off_title">要關閉生物辨識金鑰嗎？</string>
+    <string name="biometric_key_turn_off_message">Pact 會刪除該金鑰。預期使用該金鑰的聯絡人會看到你之後的同意未使用它。已儲存的聯絡人只能在見面時取得新金鑰。</string>
+    <string name="biometric_key_turn_off">關閉金鑰</string>
 </resources>

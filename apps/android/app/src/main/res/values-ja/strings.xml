@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pactはこの項目を開けませんでした。画面収録中の場合は停止してから、項目をもう一度開いてください。</string>
     <string name="import_retry">もう一度開く</string>
     <string name="import_close">閉じる</string>
+    <string name="biometric_key_setting">生体認証キー</string>
+    <string name="biometric_key_explain">このキーを使うと、顔または指紋で確認したことが承認と一緒に相手に伝わります。パスコードではこのキーは使えません。</string>
+    <string name="biometric_key_unavailable">この電話では強力な生体認証を使用できないため、このキーは利用できません。</string>
+    <string name="biometric_key_make_new">新しい生体認証キーを作る</string>
+    <string name="biometric_key_change_failed">キーを変更できませんでした。もう一度お試しください。</string>
+    <string name="biometric_key_after_change">キーをオンにするか新しく作ったら、キーを確認してもらう相手ごとに会って、関係を変更してください。ペアリング画面で「同じ端末を使っている連絡先」を選んでください。</string>
+    <string name="biometric_key_turn_off_title">生体認証キーをオフにしますか？</string>
+    <string name="biometric_key_turn_off_message">Pact はキーを削除します。キーを求めている相手には、今後のあなたの承認でキーが使われないことがわかります。保存済みの相手が新しいキーを受け取れるのは、会ったときだけです。</string>
+    <string name="biometric_key_turn_off">キーをオフにする</string>
 </resources>

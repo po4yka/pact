@@ -29,20 +29,35 @@ public nonisolated enum DecisionFlowState: Sendable, Equatable {
 /// decides.
 @Observable
 public final class DecisionFlowModel {
-    /// The request under review.
-    public let review: ApprovalReview
+    /// The request under review. Only the key of an approval changes.
+    public private(set) var review: ApprovalReview
     /// The current state of the flow.
     public private(set) var state: DecisionFlowState = .reviewing
     /// `true` after the platform saw a sign that a caller guides the user.
     private(set) var callerAdvice = false
 
+    /// `true` if the user can approve with the ordinary key instead of the biometric key that
+    /// the contact stored (ADR-054): the biometric key cannot sign, or it failed for this request.
+    let offersOrdinaryKey: Bool
+
     @ObservationIgnored private let service: any ApprovalService
+    @ObservationIgnored private let storedKey: ApprovalBiometricKey
 
     /// Creates the flow for `review`. The reason of each system prompt names
-    /// the decision of the user (``ApprovalPromptReason``).
-    public init(review: ApprovalReview, service: any ApprovalService) {
+    /// the decision of the user (``ApprovalPromptReason``). `biometricFailed` is `true` after the
+    /// biometric key gave no signature for this request.
+    public init(
+        review: ApprovalReview,
+        service: any ApprovalService,
+        biometricFailed: Bool = false
+    ) {
         self.review = review
         self.service = service
+        storedKey = review.biometricKey
+        offersOrdinaryKey =
+            review.permittedDecisions.contains(.approve)
+            && (review.biometricKey.problem != nil
+                || (biometricFailed && review.biometricKey == .ready))
     }
 
     /// Asks for the caller sign for a payment claim that permits an approval.
@@ -67,15 +82,27 @@ public final class DecisionFlowModel {
     /// review does not permit an approval.
     public func requestApproval() {
         expireIfNeeded(at: .now)
-        guard state == .reviewing, review.permittedDecisions.contains(.approve) else {
+        guard state == .reviewing, review.permittedDecisions.contains(.approve),
+            review.biometricKey.problem == nil
+        else {
             return
         }
+        state = .confirming
+    }
+
+    /// Opens the confirmation of an approval with the ordinary key, which says that the contact
+    /// sees it. It does nothing while the biometric key can be used.
+    public func requestOrdinaryApproval() {
+        expireIfNeeded(at: .now)
+        guard state == .reviewing, offersOrdinaryKey else { return }
+        review.biometricKey = .skipped
         state = .confirming
     }
 
     /// Closes the confirmation and goes back to the review.
     public func cancelConfirmation() {
         guard state == .confirming else { return }
+        review.biometricKey = storedKey
         state = .reviewing
     }
 
@@ -100,6 +127,7 @@ public final class DecisionFlowModel {
     /// Goes back to the review after a failure. The service sent no answer.
     public func dismissFailure() {
         guard case .failed = state else { return }
+        review.biometricKey = storedKey
         state = .reviewing
     }
 
@@ -123,6 +151,18 @@ public final class DecisionFlowModel {
         switch state {
         case .authorizing, .committing: state = .authorizing(step)
         case .reviewing, .confirming, .committed, .failed: break
+        }
+    }
+}
+
+extension ApprovalError {
+    /// A failure of the prompt or of the key, not of the request or of its deadline.
+    var stopsTheKey: Bool {
+        switch self {
+        case .cancelled, .timedOut, .authenticationFailed, .lockedOut, .authorizationUnavailable,
+            .biometricKeyEnded:
+            true
+        case .expired, .notOpen, .internalFailure, .outcomeUnknown, .unavailable: false
         }
     }
 }

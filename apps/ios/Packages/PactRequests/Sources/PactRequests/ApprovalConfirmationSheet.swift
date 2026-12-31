@@ -129,11 +129,22 @@ struct ApprovalConfirmationContent: View {
         }
     }
 
+    /// What an approval with the ordinary key shows the contact (ADR-054).
+    @ViewBuilder private var ordinaryKeyWarning: some View {
+        if review.biometricKey == .skipped {
+            Section {
+                Text(requestsText("The contact will see that you did not use your biometric key."))
+                    .accessibilityIdentifier("confirm.withoutBiometricKey")
+            }
+        }
+    }
+
     var body: some View {
         NavigationStack {
             List {
                 summary
                 TermsSection(terms: review.terms)
+                ordinaryKeyWarning
                 if callerAdvice {
                     CallerAdviceSection()
                 }
