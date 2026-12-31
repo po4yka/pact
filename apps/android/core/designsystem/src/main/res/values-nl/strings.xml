@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Kopieer alle 64 tekens</string>
     <string name="fingerprint_rows_note">Tik op een rijnummer om je plaats te markeren. Een markering verifieert de rij niet. Houd je vinger op de code om een deel te selecteren.</string>
     <string name="fingerprint_copied">Gekopieerd</string>
+    <string name="fingerprint_compare">Vergelijk een gekopieerde code</string>
+    <string name="fingerprint_compare_again">Vergelijk een andere code</string>
+    <string name="fingerprint_compare_title">Vergelijk codes</string>
+    <string name="fingerprint_codes_match">De codes komen overeen</string>
+    <string name="fingerprint_codes_match_detail">Dit resultaat verandert de status van dit contact niet. Iemand anders kan een code in een bericht wijzigen.</string>
+    <string name="fingerprint_codes_different">De codes verschillen</string>
+    <string name="fingerprint_codes_different_detail">Rijen die verschillen: %1$s. De geplakte code is niet de code die Pact voor dit contact heeft opgeslagen. Gebruik de geplakte code niet. Spreek af met je contact en vergelijk de codes op beide telefoons.</string>
+    <string name="fingerprint_row_equal">Rij %1$s komt overeen.</string>
+    <string name="fingerprint_row_different">Rij %1$s is anders.</string>
+    <string name="fingerprint_saved_version">Opgeslagen voor dit contact</string>
+    <string name="fingerprint_pasted_version">In de geplakte code</string>
+    <string name="fingerprint_not_full">Dit is geen volledige code. Kopieer alle 64 tekens van de code die je contact je heeft gestuurd.</string>
+    <string name="fingerprint_own_copy">Pact heeft deze code op deze telefoon gekopieerd. Kopieer de code die je contact je heeft gestuurd.</string>
 </resources>

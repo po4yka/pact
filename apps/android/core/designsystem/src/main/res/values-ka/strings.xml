@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">64-ივე სიმბოლოს კოპირება</string>
     <string name="fingerprint_rows_note">ადგილის მოსანიშნად შეეხეთ რიგის ნომერს. ნიშანი რიგს არ ამოწმებს. კოდის ნაწილის ასარჩევად შეეხეთ მას და დააყოვნეთ.</string>
     <string name="fingerprint_copied">დაკოპირდა</string>
+    <string name="fingerprint_compare">კოპირებული კოდის შედარება</string>
+    <string name="fingerprint_compare_again">სხვა კოდის შედარება</string>
+    <string name="fingerprint_compare_title">კოდების შედარება</string>
+    <string name="fingerprint_codes_match">კოდები ემთხვევა</string>
+    <string name="fingerprint_codes_match_detail">ეს შედეგი არ ცვლის ამ კონტაქტის სტატუსს. შეტყობინებაში კოდი შეიძლება სხვა ადამიანმა შეცვალოს.</string>
+    <string name="fingerprint_codes_different">კოდები განსხვავდება</string>
+    <string name="fingerprint_codes_different_detail">განსხვავებული რიგები: %1$s. ჩასმული კოდი არ არის ის კოდი, რომელიც Pact-მა ამ კონტაქტისთვის შეინახა. არ გამოიყენოთ ჩასმული კოდი. შეხვდით თქვენს კონტაქტს და შეადარეთ კოდები ორივე ტელეფონზე.</string>
+    <string name="fingerprint_row_equal">რიგი %1$s ემთხვევა.</string>
+    <string name="fingerprint_row_different">რიგი %1$s განსხვავდება.</string>
+    <string name="fingerprint_saved_version">შენახულია ამ კონტაქტისთვის</string>
+    <string name="fingerprint_pasted_version">ჩასმულ კოდში</string>
+    <string name="fingerprint_not_full">ეს სრული კოდი არ არის. დააკოპირეთ თქვენი კონტაქტის გამოგზავნილი კოდის 64-ივე სიმბოლო.</string>
+    <string name="fingerprint_own_copy">ეს კოდი Pact-მა დააკოპირა ამ ტელეფონზე. დააკოპირეთ კოდი, რომელიც თქვენმა კონტაქტმა გამოგიგზავნათ.</string>
 </resources>

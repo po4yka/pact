@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Kopírovat všech 64 znaků</string>
     <string name="fingerprint_rows_note">Klepnutím na číslo řádku si označíte místo. Značka řádek neověřuje. Podržením prstu na kódu vyberete jeho část.</string>
     <string name="fingerprint_copied">Zkopírováno</string>
+    <string name="fingerprint_compare">Porovnat zkopírovaný kód</string>
+    <string name="fingerprint_compare_again">Porovnat jiný kód</string>
+    <string name="fingerprint_compare_title">Porovnání kódů</string>
+    <string name="fingerprint_codes_match">Kódy se shodují</string>
+    <string name="fingerprint_codes_match_detail">Tento výsledek nemění stav tohoto kontaktu. Kód ve zprávě může změnit jiná osoba.</string>
+    <string name="fingerprint_codes_different">Kódy se liší</string>
+    <string name="fingerprint_codes_different_detail">Odlišné řádky: %1$s. Vložený kód není kód, který Pact uložil pro tento kontakt. Vložený kód nepoužívejte. Sejděte se s kontaktem a porovnejte kódy na obou telefonech.</string>
+    <string name="fingerprint_row_equal">Řádek %1$s se shoduje.</string>
+    <string name="fingerprint_row_different">Řádek %1$s se liší.</string>
+    <string name="fingerprint_saved_version">Uložený pro tento kontakt</string>
+    <string name="fingerprint_pasted_version">Ve vloženém kódu</string>
+    <string name="fingerprint_not_full">Toto není úplný kód. Zkopírujte všech 64 znaků kódu, který vám kontakt poslal.</string>
+    <string name="fingerprint_own_copy">Tento kód zkopíroval Pact na tomto telefonu. Zkopírujte kód, který vám kontakt poslal.</string>
 </resources>

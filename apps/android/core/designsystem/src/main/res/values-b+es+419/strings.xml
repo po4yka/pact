@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Copiar los 64 caracteres</string>
     <string name="fingerprint_rows_note">Toca el número de una fila para marcar dónde vas. Una marca no verifica la fila. Mantén presionado el código para seleccionar una parte.</string>
     <string name="fingerprint_copied">Copiado</string>
+    <string name="fingerprint_compare">Comparar un código copiado</string>
+    <string name="fingerprint_compare_again">Comparar otro código</string>
+    <string name="fingerprint_compare_title">Comparar códigos</string>
+    <string name="fingerprint_codes_match">Los códigos coinciden</string>
+    <string name="fingerprint_codes_match_detail">Este resultado no cambia el estado de este contacto. Otra persona puede cambiar un código en un mensaje.</string>
+    <string name="fingerprint_codes_different">Los códigos son distintos</string>
+    <string name="fingerprint_codes_different_detail">Filas diferentes: %1$s. El código pegado no es el código que Pact guardó para este contacto. No uses el código pegado. Reúnete con tu contacto y comparen los códigos en los dos teléfonos.</string>
+    <string name="fingerprint_row_equal">La fila %1$s coincide.</string>
+    <string name="fingerprint_row_different">La fila %1$s es diferente.</string>
+    <string name="fingerprint_saved_version">Guardado para este contacto</string>
+    <string name="fingerprint_pasted_version">En el código pegado</string>
+    <string name="fingerprint_not_full">Este no es un código completo. Copia los 64 caracteres del código que te envió tu contacto.</string>
+    <string name="fingerprint_own_copy">Pact copió este código en este teléfono. Copia el código que te envió tu contacto.</string>
 </resources>

@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">複製全部 64 個字元</string>
     <string name="fingerprint_rows_note">點一下列號以標記位置。標記不代表該列已驗證。按住代碼可選取其中一部分。</string>
     <string name="fingerprint_copied">已複製</string>
+    <string name="fingerprint_compare">比對已複製的代碼</string>
+    <string name="fingerprint_compare_again">比對其他代碼</string>
+    <string name="fingerprint_compare_title">比對代碼</string>
+    <string name="fingerprint_codes_match">代碼相符</string>
+    <string name="fingerprint_codes_match_detail">此結果不會變更此聯絡人的狀態。其他人可以變更訊息中的代碼。</string>
+    <string name="fingerprint_codes_different">代碼不同</string>
+    <string name="fingerprint_codes_different_detail">不同的列：%1$s。貼上的代碼不是 Pact 為此聯絡人儲存的代碼。請勿使用貼上的代碼。請與聯絡人見面，並在兩部手機上比對代碼。</string>
+    <string name="fingerprint_row_equal">第 %1$s 列相符。</string>
+    <string name="fingerprint_row_different">第 %1$s 列不同。</string>
+    <string name="fingerprint_saved_version">為此聯絡人儲存的代碼</string>
+    <string name="fingerprint_pasted_version">貼上的代碼</string>
+    <string name="fingerprint_not_full">這不是完整的代碼。請複製聯絡人傳給你的代碼的全部 64 個字元。</string>
+    <string name="fingerprint_own_copy">這個代碼是 Pact 在這部手機上複製的。請複製聯絡人傳給你的代碼。</string>
 </resources>

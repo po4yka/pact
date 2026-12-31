@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Kopier alle 64 tegn</string>
     <string name="fingerprint_rows_note">Trykk på et radnummer for å markere hvor du er. En markering verifiserer ikke raden. Hold fingeren på koden for å velge en del av den.</string>
     <string name="fingerprint_copied">Kopiert</string>
+    <string name="fingerprint_compare">Sammenlign en kopiert kode</string>
+    <string name="fingerprint_compare_again">Sammenlign en annen kode</string>
+    <string name="fingerprint_compare_title">Sammenlign koder</string>
+    <string name="fingerprint_codes_match">Kodene er like</string>
+    <string name="fingerprint_codes_match_detail">Dette resultatet endrer ikke statusen til denne kontakten. En annen person kan endre en kode i en melding.</string>
+    <string name="fingerprint_codes_different">Kodene er forskjellige</string>
+    <string name="fingerprint_codes_different_detail">Rader som avviker: %1$s. Den innlimte koden er ikke koden som Pact har lagret for denne kontakten. Ikke bruk den innlimte koden. Møt kontakten din, og sammenlign kodene på begge telefonene.</string>
+    <string name="fingerprint_row_equal">Rad %1$s er lik.</string>
+    <string name="fingerprint_row_different">Rad %1$s er forskjellig.</string>
+    <string name="fingerprint_saved_version">Lagret for denne kontakten</string>
+    <string name="fingerprint_pasted_version">I den innlimte koden</string>
+    <string name="fingerprint_not_full">Dette er ikke en hel kode. Kopier alle 64 tegnene i koden som kontakten din sendte deg.</string>
+    <string name="fingerprint_own_copy">Pact kopierte denne koden på denne telefonen. Kopier koden som kontakten din sendte deg.</string>
 </resources>

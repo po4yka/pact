@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">64자 모두 복사</string>
     <string name="fingerprint_rows_note">줄 번호를 탭해 위치를 표시하세요. 표시해도 그 줄이 확인되는 것은 아니에요. 코드의 일부를 선택하려면 코드를 길게 누르세요.</string>
     <string name="fingerprint_copied">복사됨</string>
+    <string name="fingerprint_compare">복사한 코드 비교</string>
+    <string name="fingerprint_compare_again">다른 코드 비교</string>
+    <string name="fingerprint_compare_title">코드 비교</string>
+    <string name="fingerprint_codes_match">코드가 일치함</string>
+    <string name="fingerprint_codes_match_detail">이 결과는 이 연락처의 상태를 바꾸지 않아요. 다른 사람이 메시지의 코드를 바꿀 수 있어요.</string>
+    <string name="fingerprint_codes_different">코드가 다름</string>
+    <string name="fingerprint_codes_different_detail">다른 줄: %1$s. 붙여넣은 코드는 Pact가 이 연락처에 저장한 코드가 아니에요. 붙여넣은 코드를 사용하지 마세요. 연락처를 직접 만나 두 휴대폰의 코드를 비교하세요.</string>
+    <string name="fingerprint_row_equal">%1$s번 줄이 일치해요.</string>
+    <string name="fingerprint_row_different">%1$s번 줄이 달라요.</string>
+    <string name="fingerprint_saved_version">이 연락처에 저장된 코드</string>
+    <string name="fingerprint_pasted_version">붙여넣은 코드</string>
+    <string name="fingerprint_not_full">전체 코드가 아니에요. 연락처가 보낸 코드의 64자를 모두 복사하세요.</string>
+    <string name="fingerprint_own_copy">이 휴대폰의 Pact가 복사한 코드예요. 연락처가 보낸 코드를 복사하세요.</string>
 </resources>

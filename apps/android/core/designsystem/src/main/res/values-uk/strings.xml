@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Скопіювати всі 64 символи</string>
     <string name="fingerprint_rows_note">Торкніться номера рядка, щоб позначити місце. Позначка не перевіряє рядок. Щоб вибрати частину коду, торкніться його й утримуйте.</string>
     <string name="fingerprint_copied">Скопійовано</string>
+    <string name="fingerprint_compare">Порівняти скопійований код</string>
+    <string name="fingerprint_compare_again">Порівняти інший код</string>
+    <string name="fingerprint_compare_title">Порівняння кодів</string>
+    <string name="fingerprint_codes_match">Коди збігаються</string>
+    <string name="fingerprint_codes_match_detail">Цей результат не змінює статус цього контакту. Код у повідомленні може змінити інша людина.</string>
+    <string name="fingerprint_codes_different">Коди різні</string>
+    <string name="fingerprint_codes_different_detail">Відмінні рядки: %1$s. Вставлений код — не той, який Pact зберіг для цього контакту. Не використовуйте вставлений код. Зустріньтеся з контактом і порівняйте коди на обох телефонах.</string>
+    <string name="fingerprint_row_equal">Рядок %1$s збігається.</string>
+    <string name="fingerprint_row_different">Рядок %1$s відрізняється.</string>
+    <string name="fingerprint_saved_version">Збережено для цього контакту</string>
+    <string name="fingerprint_pasted_version">У вставленому коді</string>
+    <string name="fingerprint_not_full">Це не повний код. Скопіюйте всі 64 символи коду, який надіслав ваш контакт.</string>
+    <string name="fingerprint_own_copy">Цей код скопіював Pact на цьому телефоні. Скопіюйте код, який надіслав ваш контакт.</string>
 </resources>

@@ -4,6 +4,7 @@ package dev.po4yka.pact.core.designsystem
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -75,9 +76,9 @@ private const val COPIED_MILLIS = 2_000L
 
 /** The value of a copy of all characters. A copy of one row has the number of the row. */
 private const val ALL = 0
-private val NUMBER_WIDTH = 56.dp
-private val COPY_WIDTH = 48.dp
-private val ROW_PADDING = 16.dp
+internal val NUMBER_WIDTH = 56.dp
+internal val COPY_WIDTH = 48.dp
+internal val ROW_PADDING = 16.dp
 
 /** The code in rows of 16 characters. */
 internal fun fingerprintRows(fingerprint: String): List<String> =
@@ -85,7 +86,8 @@ internal fun fingerprintRows(fingerprint: String): List<String> =
 
 /**
  * The full [fingerprint] of one device in numbered rows of large characters. The user can mark a
- * row, and copy a row, all characters, or a selected part. [content] identifies the device.
+ * row, and copy a row, all characters, or a selected part. With [canCompare], the user can compare
+ * the fingerprint with a pasted code. [content] identifies the device.
  *
  * The sheet has its own window, so it sets the protection of the window (ARCHITECTURE.md §14.9).
  * The sheet applies its own secure policy again after a change, thus the properties also set it.
@@ -95,6 +97,7 @@ internal fun fingerprintRows(fingerprint: String): List<String> =
 internal fun FingerprintSheet(
     title: String,
     fingerprint: String,
+    canCompare: Boolean,
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -108,14 +111,17 @@ internal fun FingerprintSheet(
         properties = ModalBottomSheetProperties(securePolicy = SecureFlagPolicy.SecureOn),
     ) {
         ProtectDialogWindow()
-        FingerprintSheetContent(title, fingerprint, content)
+        val open = remember(fingerprint) { OpenFingerprint(fingerprint) }
+        if (open.showsComparison) FingerprintComparisonContent(open, content)
+        else FingerprintSheetContent(title, open, canCompare, content)
     }
 }
 
 @Composable
 private fun FingerprintSheetContent(
     title: String,
-    fingerprint: String,
+    open: OpenFingerprint,
+    canCompare: Boolean,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val clipboard = LocalContext.current.getSystemService(ClipboardManager::class.java)
@@ -131,36 +137,52 @@ private fun FingerprintSheetContent(
         copies += 1
     }
     Column {
-        Column(
-            Modifier.weight(1f, fill = false)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Column(
-                Modifier.padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Text(
-                    title,
-                    Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                content()
-            }
-            FingerprintRows(title, fingerprint, copied, copy)
+        FingerprintSheetColumn(title, content, Modifier.weight(1f, fill = false), open.scroll) {
+            FingerprintRows(title, open, copied, copy)
             Text(
                 stringResource(R.string.fingerprint_rows_note),
                 Modifier.padding(horizontal = 16.dp),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Button({ copy(ALL, fingerprint) }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+            Button(
+                { copy(ALL, open.fingerprint) },
+                Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) {
                 CopyIcon(copied == ALL, Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.fingerprint_copy_all))
             }
+            if (canCompare) ComparePaste(open, stringResource(R.string.fingerprint_compare))
         }
         CopyStatus(copied)
+    }
+}
+
+/** The scrolled part of the sheet: the [title], the [owner] of the code, and the [rows]. */
+@Composable
+internal fun FingerprintSheetColumn(
+    title: String,
+    owner: @Composable ColumnScope.() -> Unit,
+    modifier: Modifier = Modifier,
+    scroll: ScrollState = rememberScrollState(),
+    rows: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier.verticalScroll(scroll).padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Column(
+            Modifier.padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                title,
+                Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleLarge,
+            )
+            owner()
+        }
+        rows()
     }
 }
 
@@ -180,16 +202,40 @@ private fun CopyStatus(copied: Int?) {
     )
 }
 
-/** The rows in one card. The mark is only a memory aid, so it ends with the sheet. */
+/** The mark is only a memory aid, so it ends with the sheet. */
 @Composable
 private fun FingerprintRows(
     title: String,
-    fingerprint: String,
+    open: OpenFingerprint,
     copied: Int?,
     copy: (Int, String) -> Unit,
 ) {
-    val rows = remember(fingerprint) { fingerprintRows(fingerprint) }
-    var marked by remember { mutableStateOf<Int?>(null) }
+    val rows = remember(open) { fingerprintRows(open.fingerprint) }
+    FingerprintCard(rows.first()) { inline, groups ->
+        rows.forEachIndexed { index, code ->
+            val number = index + 1
+            val isMarked = open.marked == number
+            FingerprintRow(
+                RowState(number, isMarked, copied == number),
+                inline,
+                onMark = { open.marked = if (it) number else null },
+                onCopy = { copy(number, code) },
+            ) {
+                RowCode(title, code, groups, dimmed = open.marked != null && !isMarked)
+            }
+        }
+    }
+}
+
+/**
+ * One card with rows of a code. [rows] gets true when a full row fits between the number and the
+ * action, and the number of groups that fit on a line below them. All rows are as wide as [sample].
+ */
+@Composable
+internal fun FingerprintCard(
+    sample: String,
+    rows: @Composable ColumnScope.(inline: Boolean, groups: Int) -> Unit,
+) {
     val measurer = rememberTextMeasurer()
     val style = fingerprintStyle(large = true)
     Surface(
@@ -199,7 +245,7 @@ private fun FingerprintRows(
         BoxWithConstraints {
             val density = LocalDensity.current
             val fits = { groups: Int, room: Int ->
-                val lines = fingerprintLines(rows.first(), groups)
+                val lines = fingerprintLines(sample, groups)
                 measurer.measure(lines, style).size.width <= room
             }
             val width = constraints.maxWidth
@@ -207,20 +253,7 @@ private fun FingerprintRows(
             val below = with(density) { width - (ROW_PADDING * 2).roundToPx() }
             val inline = fits(LARGE_GROUPS, beside)
             val groups = listOf(LARGE_GROUPS, 2).firstOrNull { fits(it, below) } ?: 1
-            Column {
-                rows.forEachIndexed { index, code ->
-                    val number = index + 1
-                    val isMarked = marked == number
-                    FingerprintRow(
-                        RowState(number, isMarked, copied == number),
-                        inline,
-                        onMark = { marked = if (it) number else null },
-                        onCopy = { copy(number, code) },
-                    ) {
-                        RowCode(title, code, groups, dimmed = marked != null && !isMarked)
-                    }
-                }
-            }
+            Column { rows(inline, groups) }
         }
     }
 }

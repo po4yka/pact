@@ -181,6 +181,7 @@ class BlockedDevicesTest {
                 .onNode(hasText(text) and hasAnyAncestor(isDialog()), useUnmergedTree = true)
                 .assertExists()
         }
+        compose.onNodeWithText("Compare a copied code").assertDoesNotExist()
         compose.runOnIdle { model.lock() }
         compose.waitForIdle()
         compose.onNode(isDialog()).assertDoesNotExist()

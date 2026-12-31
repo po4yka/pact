@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Kopiera alla 64 tecken</string>
     <string name="fingerprint_rows_note">Tryck på ett radnummer för att markera var du är. Markeringen verifierar inte raden. Håll fingret på koden för att välja en del av den.</string>
     <string name="fingerprint_copied">Kopierat</string>
+    <string name="fingerprint_compare">Jämför en kopierad kod</string>
+    <string name="fingerprint_compare_again">Jämför en annan kod</string>
+    <string name="fingerprint_compare_title">Jämför koder</string>
+    <string name="fingerprint_codes_match">Koderna stämmer överens</string>
+    <string name="fingerprint_codes_match_detail">Det här resultatet ändrar inte kontaktens status. En annan person kan ändra en kod i ett meddelande.</string>
+    <string name="fingerprint_codes_different">Koderna är olika</string>
+    <string name="fingerprint_codes_different_detail">Rader som skiljer sig: %1$s. Den inklistrade koden är inte koden som Pact har sparat för den här kontakten. Använd inte den inklistrade koden. Träffa din kontakt och jämför koderna på båda telefonerna.</string>
+    <string name="fingerprint_row_equal">Rad %1$s stämmer överens.</string>
+    <string name="fingerprint_row_different">Rad %1$s skiljer sig.</string>
+    <string name="fingerprint_saved_version">Sparad för den här kontakten</string>
+    <string name="fingerprint_pasted_version">I den inklistrade koden</string>
+    <string name="fingerprint_not_full">Det här är inte en hel kod. Kopiera alla 64 tecken i koden som din kontakt skickade till dig.</string>
+    <string name="fingerprint_own_copy">Pact kopierade den här koden på den här telefonen. Kopiera koden som din kontakt skickade till dig.</string>
 </resources>
