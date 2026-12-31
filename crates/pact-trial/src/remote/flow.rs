@@ -4,7 +4,7 @@ use super::{
     Authorization, Card, Command, File, Journal, Pairing, Pending, Rejected, Result, Stale,
     TrialExchange, TrialRemoteAction as Act, TrialRemoteView, attach, fingerprint, read, wire,
 };
-use crate::{journal::reading, signer::local_time};
+use crate::{identity::read_side, journal::reading, signer::local_time};
 use pact_crypto::vault::digest;
 use wire::{ANSWER, ENDORSED, INTRO, RECEIPT, sign_pair, verify_pair};
 
@@ -106,10 +106,11 @@ impl Pending {
         } else {
             (a.content, b.content)
         };
+        let local = read_side(local)?.0;
         if j.profile.as_ref().ok_or(Stale)?.card != local {
             return Err(Stale);
         }
-        let card = Card::read(peer)?;
+        let card = Card::read(read_side(peer)?.0)?;
         if j.pins
             .iter()
             .any(|pin| pin.device == card.device && (pin.revoked || !self.finished))
@@ -264,12 +265,14 @@ impl Pending {
         pair: &mut Pairing,
         view: &mut TrialRemoteView,
     ) -> Result<bool> {
-        let peer = if self.initiator {
-            &self.answer
+        let (peer, own) = if self.initiator {
+            (&self.answer, &self.offer)
         } else {
-            &self.offer
+            (&self.offer, &self.answer)
         };
-        let first = pair.compare(read(peer, time)?.content)?;
+        let (card, biometric) = read_side(read(peer, time)?.content)?;
+        pair.keep_biometric(read_side(read(own, time)?.content)?.1, biometric);
+        let first = pair.compare(card)?;
         if self.sent.is_empty() {
             if !self.first(j, cmd, time, &first, view)? {
                 return Ok(false);

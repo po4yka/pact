@@ -34,7 +34,7 @@ public final class InboxModel {
     /// The message above the rows.
     public internal(set) var message: InboxMessage?
     /// The current screen.
-    public private(set) var route = InboxRoute.inbox
+    public internal(set) var route = InboxRoute.inbox
     /// The flow of the open review.
     public private(set) var flow: DecisionFlowModel?
     /// The result of the last answer of the contact.
@@ -53,7 +53,7 @@ public final class InboxModel {
         @ObservationIgnored var onNewRequest: (() -> Void)?
         @ObservationIgnored var onOutgoing: ((Data, Data) -> Void)?
     #endif
-    private var busy = false
+    var busy = false
     /// True while this device signs a new request.
     private(set) var preparing = false
     @ObservationIgnored private(set) var generation = 0
@@ -61,6 +61,8 @@ public final class InboxModel {
     @ObservationIgnored private var answerCapsule: Data?
     @ObservationIgnored private var incomingCapsule: Data?
     @ObservationIgnored private var incomingOpen = false
+    /// The biometric key gave no signature for the current request (ADR-054).
+    @ObservationIgnored private var biometricFailed = false
 
     /// Creates the inbox of `session`. Without `pairing`, the inbox has no
     /// pairing action.
@@ -76,7 +78,7 @@ public final class InboxModel {
 
     private(set) var selectedContact: SavedContact?
     @ObservationIgnored private var retired = false
-    private(set) var journalChanged = false
+    var journalChanged = false
 
     var canSwitch: Bool {
         guard !busy, pairing == nil else { return false }
@@ -169,6 +171,7 @@ public final class InboxModel {
                 } else {
                     let review = try await self.session.review(capsule: capsule)
                     guard start == self.generation else { return }
+                    self.biometricFailed = false
                     self.startReview(review, capsule: capsule)
                     #if DEBUG
                         self.onNewRequest?()
@@ -189,7 +192,7 @@ public final class InboxModel {
         expireIncomingIfNeeded(at: .now)
         guard let incoming else { return }
         if incomingOpen {
-            openReview(incoming)
+            await reopen(incoming)
         } else {
             await reviewAgain()
         }
@@ -198,7 +201,7 @@ public final class InboxModel {
     /// Opens a new review of the kept request after a failure.
     public func reviewAgain() async {
         message = nil
-        if incomingOpen, let incoming { return openReview(incoming) }
+        if incomingOpen, let incoming { return await reopen(incoming) }
         guard let capsule = incomingCapsule else {
             await reviewSaved()
             return
@@ -232,7 +235,7 @@ public final class InboxModel {
         packetToSend(kind) != nil
     }
 
-    private func packetToSend(_ kind: SendKind) -> Data? {
+    func packetToSend(_ kind: SendKind) -> Data? {
         kind == .request ? outgoingCapsule : answerCapsule
     }
 
@@ -341,9 +344,15 @@ public final class InboxModel {
         let service = InboxApprovalService(
             session: session,
             onSigned: { [weak self] answer in self?.signed(answer, generation: start) },
-            onFailed: { [weak self] in await self?.decisionFailed($0, generation: start) }
+            onFailed: { [weak self] in
+                await self?.decisionFailed($0, $1, generation: start)
+            }
         )
-        flow = DecisionFlowModel(review: review, service: service)
+        flow = DecisionFlowModel(
+            review: review,
+            service: service,
+            biometricFailed: biometricFailed
+        )
         route = .review
     }
 }
@@ -367,14 +376,22 @@ extension InboxModel {
         answer = true
     }
 
-    private func decisionFailed(_ error: ApprovalError, generation start: Int) async {
+    private func decisionFailed(
+        _ error: ApprovalError,
+        _ decision: ApprovalDecision,
+        generation start: Int
+    ) async {
         guard start == generation else { return }
         incomingOpen = false
+        if decision == .approve, flow?.review.biometricKey == .ready, error.stopsTheKey {
+            biometricFailed = true
+        }
         if error == .outcomeUnknown { discardIncoming() }
         await sync(leaveRoute: false)
     }
 
     private func discardIncoming() {
+        biometricFailed = false
         Self.erase(&incomingCapsule)
         incomingOpen = false
         incoming = nil
@@ -426,35 +443,6 @@ extension InboxModel {
         flow = nil
         outcome = nil
         message = nil
-    }
-
-    /// The core checks the live deadline and the exact bytes before each handoff.
-    func delivery(_ kind: SendKind) async -> Data? {
-        guard route == .send(kind), !busy, let original = packetToSend(kind) else { return nil }
-        guard let contact = selectedContact else { return original }
-        guard let journal = session as? any JournalSession else { return nil }
-        let start = generation
-        busy = true
-        defer { busy = false }
-        do {
-            let snapshot = try await journal.perform(.select(contact.id), reason: "")
-            guard start == generation, route == .send(kind),
-                let value = snapshot.selected, value.contact.id == contact.id
-            else { return nil }
-            let packet = kind == .request ? value.outgoing : value.reply
-            guard packet == original else {
-                journalChanged = true
-                restore(value, records: snapshot.records, sent: outgoingDeadline?.freshness)
-                route = .inbox
-                message = .expired
-                return nil
-            }
-            return original
-        } catch {
-            guard start == generation else { return nil }
-            await fail(error as? ApprovalError, .couldNotOpen)
-            return nil
-        }
     }
 }
 

@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">A Pact nem tud párosítást indítani ezzel a válasszal. A névjegy két telefon összekapcsolásának része, vagy ezen a telefonon nincs hely további névjegynek. Válasszon másik választ, vagy előbb távolítson el egy névjegyet.</string>
     <string name="pairing_paused">A párosítás szünetel. Oldja fel a Pactot, és nyissa meg újra a párosítást, hogy ugyanattól a lépéstől folytassa.</string>
     <string name="prompt_pairing">A párosítás megerősítése</string>
+    <string name="biometric_key_stopped">A biometrikus kulcsa leállt, mert a telefon biometrikus adatai megváltoztak. Hozzon létre újat a Beállításokban, vagy kapcsolja ki.</string>
+    <string name="biometric_key_stopped_title">A biometrikus kulcsa leállt</string>
+    <string name="approve_without_biometric_key">Jóváhagyás biometrikus kulcs nélkül</string>
+    <string name="approve_without_biometric_key_warning">A kapcsolat látni fogja, hogy nem használta a biometrikus kulcsát.</string>
+    <string name="fact_authorization">Engedélyezés</string>
+    <string name="fact_signed_biometric">A telefon biometrikus kulcsával aláírva.</string>
+    <string name="fact_biometric_not_used">A telefon biometrikus kulcsát nem használták.</string>
+    <string name="contact_reports_biometric_key">Ez a telefon biometrikus kulcsot jelez.</string>
+    <string name="do_not_expect_biometric_key">Ne várja ennek a telefonnak a biometrikus kulcsát</string>
+    <string name="do_not_expect_biometric_key_effect">Ekkor az e kulcs nélküli jóváhagyás nem jelenít meg figyelmeztetést. A kapcsolattal való új találkozás újra beállítja a kulcsot.</string>
+    <string name="biometric_key_not_expected">Nem várja ezt a kulcsot.</string>
+    <string name="pairing_new_biometric_key">Ennek a telefonnak új biometrikus kulcsa van.</string>
+    <string name="pairing_no_biometric_key">Ez a telefon nem jelez biometrikus kulcsot.</string>
+    <string name="pairing_side_by_side">Csak akkor erősítse meg, ha a két telefon egymás mellett van.</string>
+    <string name="biometric_key_off">A biometrikus kulcs ki van kapcsolva ezen a telefonon. Ha újra kulcsot szeretne használni ezzel a kapcsolattal, kapcsolja be a Beállításokban, majd találkozzon a kapcsolattal, és módosítsa a viszonyt. A párosítás képernyőjén válassza ezt: „Névjegy ugyanazzal a telefonnal”.</string>
+    <string name="biometric_key_review_ended">A telefon biometrikus adatai megváltoztak, ezért a biometrikus kulcs leállt. Ha újra kulcsot szeretne használni ezzel a kapcsolattal, hozzon létre újat a Beállításokban, majd találkozzon a kapcsolattal, és módosítsa a viszonyt. A párosítás képernyőjén válassza ezt: „Névjegy ugyanazzal a telefonnal”.</string>
+    <string name="biometric_key_replaced">Ez a kapcsolat másik biometrikus kulcsot tárol, mint ami ezen a telefonon van. Ha ezt a kulcsot szeretné használni a kapcsolattal, találkozzanak, és módosítsa a viszonyt. A párosítás képernyőjén válassza ezt: „Névjegy ugyanazzal a telefonnal”.</string>
+    <string name="biometric_key_unreadable">A Pact most nem tudja beolvasni a biometrikus kulcsot, és nem tudja, miért. Próbálja újra később.</string>
 </resources>

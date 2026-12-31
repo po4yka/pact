@@ -55,6 +55,8 @@ public final class SavedInbox {
         checkHistoryAfterUnlock = true
     }
     private(set) var failure: LocalizedStringResource?
+    /// Why a check of the biometric key or a prompt stopped the last portable action.
+    private(set) var authorizationFailure: LocalizedStringResource?
 
     #if DEBUG
         let badge = PendingBadge()
@@ -115,6 +117,7 @@ public final class SavedInbox {
         }
 
         func portable(_ action: PortableAction, reason: String = "") async -> PortableResult? {
+            authorizationFailure = nil
             guard let current = snapshot, canSwitch else { return nil }
             let name = current.hasIdentity ? nil : try? deviceName.checked.get()
             let start = generation
@@ -151,6 +154,14 @@ public final class SavedInbox {
                 return result
             } catch {
                 guard generation == start else { return nil }
+                if let stopped = error as? ApprovalError,
+                    [
+                        .biometricKeyEnded, .cancelled, .authenticationFailed, .lockedOut,
+                        .timedOut, .authorizationUnavailable,
+                    ].contains(stopped)
+                {
+                    authorizationFailure = stopped.journalMessage
+                }
                 await recover(from: error, action.failureMessage(for: error))
                 return nil
             }

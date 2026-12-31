@@ -217,8 +217,37 @@ public data class PreparedRequest(
     public val requesterFingerprint: String? = null,
     /** An opaque lookup key for local history only. */
     public val historyRef: HistoryRef? = null,
+    /** Which key an approval uses (ADR-054). */
+    public val biometricKey: BiometricUse = BiometricUse.NotUsed,
 ) {
     override fun toString(): String = "PreparedRequest(..)"
+}
+
+/** The key of an approval, when the contact stored a biometric key of this phone (ADR-054). */
+public sealed interface BiometricUse {
+    /** The contact stored no biometric key, so the ordinary key signs. */
+    public data object NotUsed : BiometricUse
+
+    /** An approval signs with the biometric key. */
+    public data object Ready : BiometricUse
+
+    /** The key that the contact stored cannot sign on this phone, because of [problem]. */
+    public data class Unusable(val problem: BiometricKeyProblem) : BiometricUse
+}
+
+/** Why the biometric key that the contact stored cannot sign on this phone. */
+public enum class BiometricKeyProblem {
+    /** The user turned the key off, or never made it on this phone. */
+    Off,
+
+    /** The biometrics on this phone changed. */
+    Ended,
+
+    /** This phone has another key than the contact stored. */
+    Replaced,
+
+    /** The key cannot be read, so the reason is not known. */
+    Unknown,
 }
 
 /** The result of a response as separate facts (docs/ARCHITECTURE.md §16.5, DESIGN.md §5.3). */
@@ -275,6 +304,9 @@ public sealed interface FactSubject {
 
     /** An additional proof of a trusted display was verified. */
     public data object TrustedDisplay : FactSubject
+
+    /** Which key signed an approval of a contact with a biometric key (ADR-054). */
+    public data class Authorization(public val biometric: Boolean) : FactSubject
 }
 
 /** The status of one fact of a result. */
@@ -290,4 +322,7 @@ public enum class FactStatus {
 
     /** Rust did not check the fact, because an earlier check failed. */
     NotChecked,
+
+    /** Rust checked which key signed, not how the other phone protects it. */
+    Stated,
 }

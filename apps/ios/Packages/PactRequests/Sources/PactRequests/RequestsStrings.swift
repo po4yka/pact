@@ -39,6 +39,11 @@ public nonisolated enum ApprovalPromptReason {
         String(localized: requestsText("Confirm the pairing"))
     }
 
+    /// The check of an unconfirmed biometric key before a pairing offers it (ADR-054).
+    public static var biometricKeyCheck: String {
+        String(localized: requestsText("Check the biometric key before pairing"))
+    }
+
     /// The unlock prompt for the authenticated contact journal.
     public static var openJournal: String {
         String(localized: requestsText("Unlock contacts and requests"))
@@ -140,6 +145,13 @@ extension ApprovalReview {
     }
 }
 
+/// What a person reads when the biometric key can never sign again (ADR-054).
+nonisolated var biometricKeyEndedText: LocalizedStringResource {
+    requestsText(
+        "Your biometric key stopped, because the biometrics on this phone changed. Make a new one in Settings, or turn it off."
+    )
+}
+
 /// The text for a request type that a remote contact cannot use yet
 /// (ADR-053, wait rule 5).
 nonisolated func notOpenText(_ date: Date) -> LocalizedStringResource {
@@ -166,6 +178,7 @@ extension ApprovalError {
             requestsText(
                 "Too many attempts. Lock the device, unlock it with its passcode, then try again."
             )
+        case .biometricKeyEnded: biometricKeyEndedText
         case .expired:
             requestsText(
                 "The request or answer is no longer available. If you still need it, start a new request or ask for one."

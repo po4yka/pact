@@ -24,6 +24,16 @@ extension InboxModel {
         return true
     }
 
+    /// Opens the kept review. A review of a contact that stored the biometric key is read again
+    /// from the journal, because the reason of the key can change in Settings.
+    func reopen(_ review: ApprovalReview) async {
+        if review.biometricKey != .notUsed, session is any JournalSession {
+            await reviewSaved()
+        } else {
+            openReview(review)
+        }
+    }
+
     /// A restored request has no capsule here. The journal keeps it and gives a fresh review.
     func reviewSaved() async {
         guard incoming != nil, let contact = selectedContact,

@@ -56,6 +56,8 @@ data class DecisionActions(
     val send: () -> Unit = {},
     val reviewable: Boolean = true,
     val hasHistory: Boolean = false,
+    /** The separate approval with the ordinary key (ADR-054), if the flow offers it. */
+    val selectOrdinary: (() -> Unit)? = null,
 ) {
     companion object {
         /**
@@ -79,6 +81,7 @@ data class DecisionActions(
                 send,
                 reviewable,
                 hasHistory,
+                flow::selectOrdinary.takeIf { flow.offersOrdinaryKey },
             )
     }
 }

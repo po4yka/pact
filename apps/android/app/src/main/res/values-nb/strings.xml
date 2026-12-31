@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact kunne ikke åpne dette elementet. Stopp skjermopptaket hvis det er aktivt, og åpne elementet igjen.</string>
     <string name="import_retry">Åpne igjen</string>
     <string name="import_close">Lukk</string>
+    <string name="biometric_key_setting">Biometrisk nøkkel</string>
+    <string name="biometric_key_explain">Med denne nøkkelen forteller en godkjenning kontakten at du bekreftet den med ansikt eller fingeravtrykk. Koden åpner ikke denne nøkkelen.</string>
+    <string name="biometric_key_unavailable">Pact kan ikke bruke sterk biometri på denne telefonen og kan derfor ikke tilby nøkkelen.</string>
+    <string name="biometric_key_make_new">Opprett en ny biometrisk nøkkel</string>
+    <string name="biometric_key_change_failed">Pact kunne ikke endre nøkkelen. Prøv igjen.</string>
+    <string name="biometric_key_after_change">Når du har slått på nøkkelen eller opprettet en ny, må du møte hver kontakt som skal se den, og endre relasjonen. Velg «En kontakt med samme telefon» på skjermen for parkobling.</string>
+    <string name="biometric_key_turn_off_title">Vil du slå av den biometriske nøkkelen?</string>
+    <string name="biometric_key_turn_off_message">Pact sletter nøkkelen. En kontakt som forventer den, ser at de nye godkjenningene dine ikke bruker den. En lagret kontakt kan bare få en ny nøkkel når dere møtes.</string>
+    <string name="biometric_key_turn_off">Slå av nøkkelen</string>
 </resources>

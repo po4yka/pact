@@ -23,7 +23,8 @@ import kotlinx.coroutines.withContext
  * The title names the action, and the subtitle names the step when an action has two prompts. The
  * prompt names no amount, payee, contact, or device, because the screen protection does not cover a
  * system prompt (docs/DESIGN.md §9.1). The key of [Signature] keeps its per-use ACL: each prompt
- * authorizes exactly one signature operation (docs/ARCHITECTURE.md §13.3).
+ * authorizes exactly one signature operation (docs/ARCHITECTURE.md §13.3). The prompt of the
+ * biometric key (ADR-054) permits only a strong biometric, without a passcode.
  */
 class AuthorizationPrompt(private val activity: Activity) {
     /**
@@ -31,12 +32,24 @@ class AuthorizationPrompt(private val activity: Activity) {
      *
      * @throws DecisionException if the prompt fails, is cancelled, times out, or is locked out.
      */
-    suspend fun authorize(signature: Signature, action: SigningAction, step: AuthorizationStep) {
+    suspend fun authorize(
+        signature: Signature,
+        action: SigningAction,
+        step: AuthorizationStep,
+        biometricOnly: Boolean = false,
+    ) {
         withContext(Dispatchers.Main) {
             suspendCancellableCoroutine { continuation ->
                 val cancel = CancellationSignal()
                 continuation.invokeOnCancellation { cancel.cancel() }
-                prompt(action, step)
+                val negative = {
+                    if (continuation.isActive) {
+                        continuation.resumeWithException(
+                            DecisionException(DecisionFailure.Cancelled),
+                        )
+                    }
+                }
+                prompt(action, step, negative.takeIf { biometricOnly })
                     .authenticate(
                         BiometricPrompt.CryptoObject(signature),
                         cancel,
@@ -65,14 +78,27 @@ class AuthorizationPrompt(private val activity: Activity) {
         }
     }
 
-    private fun builder(title: Int) =
-        BiometricPrompt.Builder(activity)
-            .setTitle(activity.getString(title))
-            .setAllowedAuthenticators(
+    /** A prompt with [negative] permits only a strong biometric, and its button cancels. */
+    private fun builder(title: Int, negative: (() -> Unit)?): BiometricPrompt.Builder {
+        val builder = BiometricPrompt.Builder(activity).setTitle(activity.getString(title))
+        if (negative == null) {
+            return builder.setAllowedAuthenticators(
                 Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL,
             )
+        }
+        return builder.setAllowedAuthenticators(Authenticators.BIOMETRIC_STRONG).setNegativeButton(
+            activity.getString(android.R.string.cancel),
+            activity.mainExecutor,
+        ) { _, _ ->
+            negative()
+        }
+    }
 
-    private fun prompt(action: SigningAction, step: AuthorizationStep): BiometricPrompt {
+    private fun prompt(
+        action: SigningAction,
+        step: AuthorizationStep,
+        negative: (() -> Unit)?,
+    ): BiometricPrompt {
         val title =
             when (action) {
                 SigningAction.Request -> R.string.prompt_request
@@ -94,7 +120,7 @@ class AuthorizationPrompt(private val activity: Activity) {
                 SigningAction.NoObjection -> R.string.opinion_approve
                 SigningAction.AdvisedAgainst -> R.string.opinion_decline
             }
-        val builder = builder(title)
+        val builder = builder(title, negative)
         if (step.total > 1) {
             builder.setSubtitle(
                 activity.getString(

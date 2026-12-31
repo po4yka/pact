@@ -382,4 +382,22 @@
     <string name="pairing_notice_refused">Pact 無法用此答案開始配對。該聯絡人屬於兩支手機之間的連結，或此手機沒有空間再加入聯絡人。請選擇其他答案，或先移除一個聯絡人。</string>
     <string name="pairing_paused">配對已暫停。請解鎖 Pact 並重新開啟配對，從同一個步驟繼續。</string>
     <string name="prompt_pairing">確認配對</string>
+    <string name="biometric_key_stopped">由於此手機上的生物辨識資料已變更，你的生物辨識金鑰已停用。請在設定中建立新金鑰或將其關閉。</string>
+    <string name="biometric_key_stopped_title">你的生物辨識金鑰已停用</string>
+    <string name="approve_without_biometric_key">不使用生物辨識金鑰核准</string>
+    <string name="approve_without_biometric_key_warning">聯絡人會看到你未使用生物辨識金鑰。</string>
+    <string name="fact_authorization">授權</string>
+    <string name="fact_signed_biometric">已使用此手機的生物辨識金鑰簽署。</string>
+    <string name="fact_biometric_not_used">未使用此手機的生物辨識金鑰。</string>
+    <string name="contact_reports_biometric_key">此手機回報有生物辨識金鑰。</string>
+    <string name="do_not_expect_biometric_key">不再要求此手機的生物辨識金鑰</string>
+    <string name="do_not_expect_biometric_key_effect">之後，不含此金鑰的核准不會顯示警告。與聯絡人再次見面會重新設定該金鑰。</string>
+    <string name="biometric_key_not_expected">你不要求此金鑰。</string>
+    <string name="pairing_new_biometric_key">此手機有新的生物辨識金鑰。</string>
+    <string name="pairing_no_biometric_key">此手機回報沒有生物辨識金鑰。</string>
+    <string name="pairing_side_by_side">只有在兩支手機並排時才確認。</string>
+    <string name="biometric_key_off">此手機上的生物辨識金鑰已關閉。若要再次對此聯絡人使用金鑰，請在設定中開啟，然後與聯絡人見面並變更關係。在配對畫面上選擇「仍使用同一支手機的聯絡人」。</string>
+    <string name="biometric_key_review_ended">此手機上的生物辨識資料已變更，因此生物辨識金鑰已停用。若要再次對此聯絡人使用金鑰，請在設定中建立新金鑰，然後與聯絡人見面並變更關係。在配對畫面上選擇「仍使用同一支手機的聯絡人」。</string>
+    <string name="biometric_key_replaced">此聯絡人儲存的生物辨識金鑰與此手機上的不同。若要對此聯絡人使用這把金鑰，請見面並變更關係。在配對畫面上選擇「仍使用同一支手機的聯絡人」。</string>
+    <string name="biometric_key_unreadable">Pact 目前無法讀取生物辨識金鑰，也不知道原因。請稍後再試。</string>
 </resources>

@@ -199,14 +199,14 @@ class InboxModel(
         if (busy) return
         dismissMessage()
         val request = mutableState.value.incoming ?: return
-        if (contents.incomingOpen) openReview(request) else reviewAgain()
+        if (contents.incomingOpen) directory.reopen(request, ::openReview) else reviewAgain()
     }
 
     /** The "Review again" action of the host: prepares the kept capsule again, if there is one. */
     fun reviewAgain() {
         dismissMessage()
         if (persistent != null && contents.incomingOpen) {
-            mutableState.value.incoming?.let(::openReview)
+            mutableState.value.incoming?.let { directory.reopen(it, ::openReview) }
             return
         }
         val capsule = contents.incomingCapsule

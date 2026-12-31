@@ -7,7 +7,7 @@ use crate::{
         Result,
         TrialError::{Rejected, Stale},
     },
-    exchange::{TrialContact, TrialExchange},
+    exchange::{TrialContact, TrialExchange, TrialPeerKey},
     pairing::{Pairing, fingerprint},
 };
 use pact_protocol::{CriticalText, Decision, PreparedApproval, binding::AddressedRequest};
@@ -101,18 +101,15 @@ impl Session {
     /// confirmed.
     pub(crate) fn contact(&self) -> Option<TrialContact> {
         let pair = self.pairing.ready().ok()?;
+        let saved = self.journal.active(pair.relationship.as_bytes()).ok()?;
         Some(TrialContact {
+            biometric_key: TrialPeerKey::from(&saved.biometric),
             local_alias: self
                 .journal
                 .aliases
                 .get(pair.relationship.as_bytes())
                 .cloned(),
-            remote: self
-                .journal
-                .active(pair.relationship.as_bytes())
-                .ok()?
-                .remote
-                .clone(),
+            remote: saved.remote.clone(),
             device_id: fingerprint(pair.peer.endpoint.device.as_bytes()),
             device_name: self.pairing.peer_name().ok()?.as_str().to_owned(),
             relationship_id: pair.relationship.as_bytes().to_vec(),

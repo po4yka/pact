@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact no pudo abrir este elemento. Detén la grabación de pantalla si está activa y abre el elemento de nuevo.</string>
     <string name="import_retry">Abrir de nuevo</string>
     <string name="import_close">Cerrar</string>
+    <string name="biometric_key_setting">Clave biométrica</string>
+    <string name="biometric_key_explain">Con esta clave, una aprobación le indica a tu contacto que la confirmaste con tu rostro o tu huella. El código no abre esta clave.</string>
+    <string name="biometric_key_unavailable">Pact no puede usar una biometría segura en este teléfono, así que no puede ofrecer esta clave.</string>
+    <string name="biometric_key_make_new">Crear una nueva clave biométrica</string>
+    <string name="biometric_key_change_failed">Pact no pudo cambiar la clave. Vuelve a intentarlo.</string>
+    <string name="biometric_key_after_change">Después de activar la clave o crear una nueva, reúnete con cada contacto que deba verla y cambia la relación. En la pantalla de emparejamiento, elige “Un contacto con el mismo teléfono”.</string>
+    <string name="biometric_key_turn_off_title">¿Desactivar la clave biométrica?</string>
+    <string name="biometric_key_turn_off_message">Pact borra la clave. Un contacto que la espere verá que tus aprobaciones nuevas no la usan. Un contacto guardado solo puede recibir una clave nueva cuando se reúnan.</string>
+    <string name="biometric_key_turn_off">Desactivar la clave</string>
 </resources>

@@ -30,7 +30,7 @@ class PromptApprovalSignerTest {
     private val activity: Activity = Robolectric.buildActivity(Activity::class.java).get()
     private val unusedSignature: Signature = Signature.getInstance("SHA256withECDSA")
 
-    private fun signer(authorizer: PromptAuthorizer = PromptAuthorizer { _, _, _, _ -> }) =
+    private fun signer(authorizer: PromptAuthorizer = PromptAuthorizer { _, _, _, _, _ -> }) =
         PromptApprovalSigner(ApprovalKeyStore(), PromptHost { activity }, authorizer)
 
     private fun cancelledAt(signer: PromptApprovalSigner, position: Int): Boolean =
@@ -72,6 +72,7 @@ class PromptApprovalSignerTest {
                         signature: Signature,
                         action: SigningAction,
                         step: AuthorizationStep,
+                        biometricOnly: Boolean,
                     ) = Unit
 
                     override fun cancel() {
@@ -87,7 +88,7 @@ class PromptApprovalSignerTest {
     fun cancellingEndsAPromptThatBlocksTheThread() {
         val started = CountDownLatch(1)
         val authorizer =
-            BlockingAuthorizer(isRetired = { false }) { _, _, _, _ ->
+            BlockingAuthorizer(isRetired = { false }) { _, _, _, _, _ ->
                 started.countDown()
                 awaitCancellation()
             }
@@ -95,7 +96,13 @@ class PromptApprovalSignerTest {
         val thread = thread {
             cancelled =
                 try {
-                    authorizer.authorize(activity, unusedSignature, SigningAction.Approve, STEP)
+                    authorizer.authorize(
+                        activity,
+                        unusedSignature,
+                        SigningAction.Approve,
+                        STEP,
+                        false,
+                    )
                     false
                 } catch (_: CancellationException) {
                     true
@@ -111,10 +118,10 @@ class PromptApprovalSignerTest {
     @Test
     fun aPromptThatStartsAfterTheRetirementIsCancelledWhenItStarts() {
         val authorizer =
-            BlockingAuthorizer(isRetired = { true }) { _, _, _, _ -> awaitCancellation() }
+            BlockingAuthorizer(isRetired = { true }) { _, _, _, _, _ -> awaitCancellation() }
         assertTrue(
             try {
-                authorizer.authorize(activity, unusedSignature, SigningAction.Approve, STEP)
+                authorizer.authorize(activity, unusedSignature, SigningAction.Approve, STEP, false)
                 false
             } catch (_: CancellationException) {
                 true

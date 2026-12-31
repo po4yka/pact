@@ -191,6 +191,15 @@ struct RootView: View {
         }
     }
 
+    /// The setting of the biometric key of the trial path (ADR-054).
+    @ViewBuilder private var biometricKeyLink: some View {
+        #if DEBUG
+            if trialEnabled {
+                NavigationLink("Biometric key") { BiometricKeySettings() }
+            }
+        #endif
+    }
+
     private func settings(practice: @escaping (WelcomePractice) -> Void) -> some View {
         @Bindable var vault = vault
         return NavigationStack {
@@ -208,6 +217,7 @@ struct RootView: View {
                             }
                         }
                     }
+                    biometricKeyLink
                 }
                 Section("Practice") {
                     WelcomeReplay(practice: practice)

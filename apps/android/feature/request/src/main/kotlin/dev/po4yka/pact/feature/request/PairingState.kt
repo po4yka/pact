@@ -23,6 +23,12 @@ enum class PairingNotice {
 
     /** The user cancelled a system prompt. */
     Cancelled,
+
+    /** The biometric key of this phone ended (ADR-054). */
+    BiometricKeyEnded,
+
+    /** This phone cannot read its biometric key now. */
+    BiometricKeyUnreadable,
 }
 
 /** The step of the pairing flow that the screen shows (ADR-049, docs/DESIGN.md §5.4). */

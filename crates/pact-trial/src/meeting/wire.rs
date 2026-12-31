@@ -12,15 +12,14 @@ use crate::{
 };
 use pact_codec::{Reader, Writer};
 use pact_protocol::pairing::{Commitment, Offer, Package, Party, Role};
-use pact_trust::{DeviceKeyBundle, IdentityPolicy, TrustState};
+use pact_trust::{DeviceKeyBundle, IdentityPolicy, SigningKeys, TrustState};
 
 const FORMAT_VERSION: u64 = 1;
 /// The capsule of one pairing message: a signature of 4,691 bytes, a short
 /// message and the header.
 const MAX_CAPSULE: usize = 10_240;
 
-/// Joins steps 1 and 2, or steps 3 and 4, in one scanned transfer. The trial
-/// has no biometric key (ADR-054), so it sends null and refuses a bundle.
+/// Joins steps 1 and 2, or steps 3 and 4, in one scanned transfer.
 pub(super) fn items(party: &Party, role: Role) -> Result<Vec<u8>> {
     let package = party.package()?;
     let mut w = Writer::default();
@@ -29,7 +28,10 @@ pub(super) fn items(party: &Party, role: Role) -> Result<Vec<u8>> {
     w.bytes(&party.commitment(role)?.encode()?)?;
     w.bytes(&package.offer)?;
     w.bytes(&package.bundle)?;
-    w.null()?;
+    match &package.biometric {
+        Some(keys) => w.bytes(keys)?,
+        None => w.null()?,
+    }
     w.bytes(&package.state)?;
     w.bytes(&package.policy)?;
     Ok(w.finish())
@@ -40,13 +42,19 @@ pub(super) fn read_items(packet: &[u8]) -> Result<(Commitment, Package)> {
     r.array(7)?;
     r.require(FORMAT_VERSION)?;
     let commitment = Commitment::decode(r.bytes(Commitment::MAX_LEN)?)?;
+    let offer = r.bytes(Offer::MAX_LEN)?.to_vec();
+    let bundle = r.bytes(DeviceKeyBundle::MAX_LEN)?.to_vec();
+    let mut absent = r.clone();
+    let biometric = if absent.null().is_ok() {
+        r = absent;
+        None
+    } else {
+        Some(r.bytes(SigningKeys::MAX_BIOMETRIC_LEN)?.to_vec())
+    };
     let package = Package {
-        offer: r.bytes(Offer::MAX_LEN)?.to_vec(),
-        bundle: r.bytes(DeviceKeyBundle::MAX_LEN)?.to_vec(),
-        biometric: {
-            r.null()?;
-            None
-        },
+        offer,
+        bundle,
+        biometric,
         state: r.bytes(TrustState::MAX_LEN)?.to_vec(),
         policy: r.bytes(IdentityPolicy::MAX_LEN)?.to_vec(),
     };

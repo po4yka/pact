@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact nu a putut deschide acest element. Oprește înregistrarea ecranului, dacă este activă, apoi deschide din nou elementul.</string>
     <string name="import_retry">Deschide din nou</string>
     <string name="import_close">Închide</string>
+    <string name="biometric_key_setting">Cheie biometrică</string>
+    <string name="biometric_key_explain">Cu această cheie, o aprobare îi arată contactului că ați confirmat-o cu fața sau amprenta. Codul de acces nu deschide această cheie.</string>
+    <string name="biometric_key_unavailable">Pact nu poate folosi o biometrie puternică pe acest telefon, așa că nu poate oferi această cheie.</string>
+    <string name="biometric_key_make_new">Creați o cheie biometrică nouă</string>
+    <string name="biometric_key_change_failed">Pact nu a putut schimba cheia. Încercați din nou.</string>
+    <string name="biometric_key_after_change">După ce activați cheia sau creați una nouă, întâlniți fiecare contact care trebuie s-o vadă și schimbați relația. Pe ecranul de asociere, alegeți „Un contact cu același telefon”.</string>
+    <string name="biometric_key_turn_off_title">Dezactivați cheia biometrică?</string>
+    <string name="biometric_key_turn_off_message">Pact șterge cheia. Un contact care o așteaptă va vedea că noile aprobări ale dvs. nu o folosesc. Un contact salvat poate primi o cheie nouă numai când vă întâlniți.</string>
+    <string name="biometric_key_turn_off">Dezactivează cheia</string>
 </resources>

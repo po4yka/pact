@@ -13,7 +13,7 @@ use crate::{
     exchange::TrialExchange,
     identity::{Card, Enrollment},
     journal::{Pin, Profile},
-    meeting::{DOMAIN, Met},
+    meeting::{DOMAIN, Met, core},
     pair::Pair,
 };
 use pact_codec::{Reader, Writer};
@@ -23,6 +23,7 @@ use pact_protocol::{
     binding::{CapsuleBinding, Route},
     pairing::Party,
 };
+use pact_trust::SigningKeys;
 use pact_types::{PolicyHash, RelationshipId};
 use std::collections::BTreeSet;
 use zeroize::Zeroizing;
@@ -57,6 +58,9 @@ pub(crate) struct Pairing {
     opened: BTreeSet<[u8; 64]>,
     confirmed: bool,
     pub(crate) used_previous: bool,
+    /// The biometric keys of this phone and of the peer in a pairing without a
+    /// meeting (ADR-054).
+    biometric: (Option<SigningKeys>, Option<SigningKeys>),
 }
 
 impl Pairing {
@@ -98,6 +102,12 @@ impl Pairing {
         Ok(())
     }
 
+    /// Sets the biometric keys of this phone and of the peer before the peer
+    /// card is compared.
+    pub(crate) fn keep_biometric(&mut self, local: Option<SigningKeys>, peer: Option<SigningKeys>) {
+        self.biometric = (local, peer);
+    }
+
     pub(crate) fn record(&self) -> Result<Pin> {
         Ok(Pin {
             remote: None,
@@ -114,6 +124,11 @@ impl Pairing {
             live: None,
             evidence: Vec::new(),
             rotation: crate::rotation::State::default(),
+            biometric: crate::journal::Biometric {
+                own: self.biometric.0.clone(),
+                peer: self.biometric.1.clone(),
+                ignored: false,
+            },
         })
     }
 
@@ -167,6 +182,7 @@ impl Pairing {
         if let Some(met) = &pin.met {
             return self.load_met(pin, met);
         }
+        self.keep_biometric(pin.biometric.own.clone(), pin.biometric.peer.clone());
         self.introduced(&pin.peer, &pin.sent, &pin.received)?;
         if self.ready()?.relationship.as_bytes() != &pin.id || self.transcript(true)? != pin.head {
             return Err(Rejected);
@@ -182,7 +198,11 @@ impl Pairing {
         let received = Enrollment::read(&pin.received)?;
         let relationship = RelationshipId::from_bytes(pin.id);
         let (local, peer) = self.cards()?;
-        let exchange = met.exchange(relationship, (local, &sent), (peer, &received))?;
+        let exchange = met.exchange(
+            relationship,
+            (local, &sent, pin.biometric.own.as_ref()),
+            (peer, &received, pin.biometric.peer.as_ref()),
+        )?;
         if exchange.transcript_hash() != pin.head {
             return Err(Rejected);
         }
@@ -253,10 +273,19 @@ impl Pairing {
         let (a, b) = self.cards()?;
         let mut w = Writer::default();
         w.array(if second { 4 } else { 2 })?;
-        let mut parties = [(a, &self.outgoing), (b, &self.incoming)];
-        parties.sort_by_key(|(card, _)| card.hash);
-        for (card, enrollment) in parties {
-            w.bytes(&card.hash)?;
+        let mut parties = [
+            (a, &self.outgoing, &self.biometric.0),
+            (b, &self.incoming, &self.biometric.1),
+        ];
+        parties.sort_by_key(|(card, ..)| card.hash);
+        for (card, enrollment, biometric) in parties {
+            if let Some(keys) = biometric {
+                w.array(2)?;
+                w.bytes(&card.hash)?;
+                w.bytes(core(card)?.biometric_hash(DOMAIN, keys)?.as_bytes())?;
+            } else {
+                w.bytes(&card.hash)?;
+            }
             if second {
                 w.bytes(enrollment.as_ref().ok_or(Stale)?.hash.as_ref())?;
             }
@@ -264,7 +293,8 @@ impl Pairing {
         Ok(digest(&Zeroizing::new(w.finish())))
     }
 
-    /// Reads the card of the peer. Returns the digest of both cards.
+    /// Reads the card of the peer. Returns the digest of both cards. A biometric
+    /// key is no other key of either card, and no key of the other side.
     pub(crate) fn compare(&mut self, bytes: &[u8]) -> Result<[u8; 64]> {
         if self.peer.is_some() {
             return Err(Stale);
@@ -275,6 +305,22 @@ impl Pairing {
             || peer.shares_signing_key(local)
             || peer.device == local.device
             || peer.encryption == local.encryption
+        {
+            return Err(Rejected);
+        }
+        let (own, theirs) = &self.biometric;
+        let cards = [core(local)?, core(&peer)?];
+        let repeats = |keys: &SigningKeys| {
+            cards
+                .iter()
+                .any(|c| keys.shares(&c.approval) || keys.shares(&c.management))
+        };
+        if own.as_ref().is_some_and(repeats)
+            || theirs.as_ref().is_some_and(repeats)
+            || own
+                .as_ref()
+                .zip(theirs.as_ref())
+                .is_some_and(|(a, b)| a.shares(b))
         {
             return Err(Rejected);
         }

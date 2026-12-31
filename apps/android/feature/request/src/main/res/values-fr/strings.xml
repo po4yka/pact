@@ -384,4 +384,22 @@
     <string name="pairing_notice_refused">Pact ne peut pas commencer un appairage avec cette réponse. Le contact fait partie d’un lien entre deux téléphones, ou ce téléphone n’a pas de place pour un contact de plus. Choisissez une autre réponse ou supprimez d’abord un contact.</string>
     <string name="pairing_paused">L’appairage est en pause. Déverrouillez Pact et rouvrez l’appairage pour continuer à la même étape.</string>
     <string name="prompt_pairing">Confirmer l’appairage</string>
+    <string name="biometric_key_stopped">Votre clé biométrique ne fonctionne plus, car les données biométriques de ce téléphone ont changé. Créez-en une nouvelle dans Réglages ou désactivez-la.</string>
+    <string name="biometric_key_stopped_title">Votre clé biométrique ne fonctionne plus</string>
+    <string name="approve_without_biometric_key">Approuver sans la clé biométrique</string>
+    <string name="approve_without_biometric_key_warning">Le contact verra que vous n’avez pas utilisé votre clé biométrique.</string>
+    <string name="fact_authorization">Autorisation</string>
+    <string name="fact_signed_biometric">Signé avec la clé biométrique de ce téléphone.</string>
+    <string name="fact_biometric_not_used">La clé biométrique de ce téléphone n’a pas été utilisée.</string>
+    <string name="contact_reports_biometric_key">Ce téléphone signale une clé biométrique.</string>
+    <string name="do_not_expect_biometric_key">Ne pas attendre la clé biométrique de ce téléphone</string>
+    <string name="do_not_expect_biometric_key_effect">Une approbation sans cette clé n’affichera alors aucun avertissement. Une nouvelle rencontre avec le contact redéfinit la clé.</string>
+    <string name="biometric_key_not_expected">Vous n’attendez pas cette clé.</string>
+    <string name="pairing_new_biometric_key">Ce téléphone a une nouvelle clé biométrique.</string>
+    <string name="pairing_no_biometric_key">Ce téléphone ne signale aucune clé biométrique.</string>
+    <string name="pairing_side_by_side">Confirmez uniquement lorsque les deux téléphones sont côte à côte.</string>
+    <string name="biometric_key_off">La clé biométrique est désactivée sur ce téléphone. Pour utiliser de nouveau une clé avec ce contact, activez-la dans Réglages, puis rencontrez le contact et modifiez la relation. Sur l’écran d’appairage, choisissez « Un contact avec le même téléphone ».</string>
+    <string name="biometric_key_review_ended">Les données biométriques de ce téléphone ont changé, la clé biométrique ne fonctionne donc plus. Pour utiliser de nouveau une clé avec ce contact, créez-en une nouvelle dans Réglages, puis rencontrez le contact et modifiez la relation. Sur l’écran d’appairage, choisissez « Un contact avec le même téléphone ».</string>
+    <string name="biometric_key_replaced">Ce contact a enregistré une autre clé biométrique que celle de ce téléphone. Pour utiliser cette clé avec le contact, rencontrez-vous et modifiez la relation. Sur l’écran d’appairage, choisissez « Un contact avec le même téléphone ».</string>
+    <string name="biometric_key_unreadable">Pact ne peut pas lire la clé biométrique pour le moment et n’en connaît pas la raison. Réessayez plus tard.</string>
 </resources>

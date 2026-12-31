@@ -40,6 +40,18 @@ public enum class PairingStage {
     Complete,
 }
 
+/** What a pairing says about the biometric key of the other phone (ADR-054). */
+public enum class PairingKeyNote {
+    /** A new contact reports a biometric key. */
+    Reported,
+
+    /** A stored contact has a new biometric key. */
+    New,
+
+    /** A stored contact reports no biometric key any more. */
+    Removed,
+}
+
 /** One type of request that the pairing permits. [deferred] is true if the answer can wait. */
 public data class PairingPermission(val kind: RequestKind, val deferred: Boolean)
 
@@ -49,7 +61,8 @@ public data class PairingPermission(val kind: RequestKind, val deferred: Boolean
  * [replacedName] is the contact whose earlier relationship ends, and [blocksReplaced] is true when
  * the core blocks the phone of that contact. [permissions] stays empty until this phone knows them.
  * [prompts] is the number of system prompts of the next confirmation. [contact] is the saved
- * contact in the last step.
+ * contact in the last step. [keyNote] is what this pairing changes for the biometric key of the
+ * other phone.
  */
 public class PairingProgress(
     public val initiator: Boolean,
@@ -62,6 +75,7 @@ public class PairingProgress(
     public val permissions: ImmutableList<PairingPermission> = persistentListOf(),
     public val prompts: Int = 0,
     public val contact: SavedContact? = null,
+    public val keyNote: PairingKeyNote? = null,
 ) {
     private val code: ByteArray = packet.copyOf()
 

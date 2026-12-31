@@ -38,7 +38,7 @@ fn describe(pin: &Pin) -> Result<Vec<KnownDevice>> {
         bundle_hash: bundle.hash(DOMAIN)?,
         state: state(&bundle)?.hash(DOMAIN)?,
         bundle,
-        biometric: None,
+        biometric: pin.biometric.peer.clone(),
         relationship: RelationshipId::from_bytes(pin.id),
         routes: routes(pin)?,
         active: !pin.revoked,
@@ -60,7 +60,7 @@ impl Pin {
     /// Whether the new relationship takes the place of this one. The peer must
     /// show the same card, with the same name. A meeting also completes a
     /// remote contact (ADR-046).
-    fn gives_way(&self, choice: &Choice, peer: &[u8]) -> bool {
+    pub(super) fn gives_way(&self, choice: &Choice, peer: &[u8]) -> bool {
         let selected = match choice {
             Choice::New => self.remote.is_some(),
             Choice::Change(id) => self.id == *id,

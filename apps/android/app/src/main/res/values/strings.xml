@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact could not open this item. Stop screen recording if active, then open the item again.</string>
     <string name="import_retry">Open again</string>
     <string name="import_close">Close</string>
+    <string name="biometric_key_setting">Biometric key</string>
+    <string name="biometric_key_explain">With this key, an approval tells your contact that you confirmed it with your face or fingerprint. The passcode does not open this key.</string>
+    <string name="biometric_key_unavailable">Pact cannot use a strong biometric on this phone, so it cannot offer this key.</string>
+    <string name="biometric_key_make_new">Make a new biometric key</string>
+    <string name="biometric_key_change_failed">Pact could not change the key. Try again.</string>
+    <string name="biometric_key_after_change">After you turn the key on or make a new one, meet each contact who is to see it and change the relationship. On the pairing screen, select “A contact with the same phone”.</string>
+    <string name="biometric_key_turn_off_title">Turn off the biometric key?</string>
+    <string name="biometric_key_turn_off_message">Pact deletes the key. A contact who expects it will see that your new approvals do not use it. A saved contact can get a new key only when you meet.</string>
+    <string name="biometric_key_turn_off">Turn off the key</string>
 </resources>

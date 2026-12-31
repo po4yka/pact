@@ -24,6 +24,16 @@ public nonisolated enum PairingNotice: Sendable, Equatable {
     case refused
     /// The user cancelled a system prompt.
     case cancelled
+    /// The biometric key of this phone stopped (ADR-054).
+    case biometricKeyEnded
+    /// The check of the biometric key did not pass.
+    case biometricCheckFailed
+    /// Too many attempts locked the biometrics.
+    case biometricKeyLocked
+    /// Pact cannot use Face ID or Touch ID now.
+    case biometricKeyBlocked
+    /// The biometric key cannot be read and the reason is not known.
+    case biometricKeyUnreadable
 }
 
 /// The step of the pairing flow (ADR-049, docs/DESIGN.md §5.4).
@@ -305,6 +315,11 @@ public final class PairingModel {
                 case .rejected: rejected
                 case .unavailable: saved == nil ? .refused : nil
                 case .cancelled: .cancelled
+                case .biometricKeyEnded: .biometricKeyEnded
+                case .biometricCheckFailed: .biometricCheckFailed
+                case .biometricKeyLocked: .biometricKeyLocked
+                case .biometricKeyBlocked: .biometricKeyBlocked
+                case .biometricKeyUnreadable: .biometricKeyUnreadable
                 case .outcomeUnknown, .failure: nil
                 }
             if let notice { await showAgain(notice) } else { stop(error) }

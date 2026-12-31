@@ -163,6 +163,9 @@ public struct ApprovalReview: Sendable, Equatable {
     public let firstApprovalCommitted: Bool
     /// True if the pinned policy requires a trusted confirmation proof.
     public let trustedConfirmationRequired: Bool
+    /// Which key an approval uses (ADR-054). The user can set
+    /// ``ApprovalBiometricKey/skipped`` for one approval.
+    public var biometricKey: ApprovalBiometricKey
 
     /// Creates a review.
     public init(
@@ -179,7 +182,8 @@ public struct ApprovalReview: Sendable, Equatable {
         authorizationPrompts: Int,
         firstApprovalCommitted: Bool,
         trustedConfirmationRequired: Bool,
-        requesterFingerprint: String? = nil
+        requesterFingerprint: String? = nil,
+        biometricKey: ApprovalBiometricKey = .notUsed
     ) {
         self.historyRef = historyRef
         self.operationID = operationID
@@ -195,7 +199,39 @@ public struct ApprovalReview: Sendable, Equatable {
         self.authorizationPrompts = authorizationPrompts
         self.firstApprovalCommitted = firstApprovalCommitted
         self.trustedConfirmationRequired = trustedConfirmationRequired
+        self.biometricKey = biometricKey
     }
+}
+
+/// The key of an approval, when the contact stored a biometric key of this device (ADR-054).
+public enum ApprovalBiometricKey: Sendable, Equatable {
+    /// The contact stored no biometric key, so the ordinary key signs.
+    case notUsed
+    /// An approval signs with the biometric key.
+    case ready
+    /// The key that the contact stored cannot sign on this device.
+    case unusable(BiometricKeyProblem)
+    /// The user chose the ordinary key for this approval, and the contact sees that.
+    case skipped
+
+    /// Why the key cannot sign, or `nil` when nothing stops it.
+    public var problem: BiometricKeyProblem? {
+        if case .unusable(let problem) = self { problem } else { nil }
+    }
+}
+
+/// Why the biometric key that the contact stored cannot sign on this device.
+public enum BiometricKeyProblem: Sendable, Equatable {
+    /// The user turned the key off, or never made it on this device.
+    case off
+    /// The biometrics on this device changed.
+    case ended
+    /// This device has another key than the contact stored.
+    case replaced
+    /// The key cannot be read, because Pact cannot use Face ID or Touch ID now.
+    case blocked
+    /// The key cannot be read, so the reason is not known.
+    case unknown
 }
 
 /// The position of one system authorization prompt in a decision.
@@ -227,6 +263,8 @@ public enum ResultFactSubject: Sendable, Equatable {
     case keyData(current: Bool)
     /// A proof of a trusted display was verified.
     case trustedDisplay
+    /// Which key signed an approval of a contact with a biometric key (ADR-054).
+    case authorization(biometric: Bool)
 }
 
 /// The status of a fact of a result.
@@ -235,6 +273,8 @@ public enum ResultFactStatus: Sendable, Equatable, Hashable {
     case needsAttention
     case failed
     case notChecked
+    /// The core checked which key signed, not how the other phone protects it.
+    case stated
 }
 
 /// One fact of a result and its status.
@@ -281,6 +321,8 @@ public enum ApprovalError: Error, Sendable, Equatable {
     case lockedOut
     /// The device cannot authenticate now.
     case authorizationUnavailable
+    /// The biometric key stopped, because the biometrics on this device changed (ADR-054).
+    case biometricKeyEnded
     /// The request expired.
     case expired
     /// A remote contact cannot use this request type before the date. The core

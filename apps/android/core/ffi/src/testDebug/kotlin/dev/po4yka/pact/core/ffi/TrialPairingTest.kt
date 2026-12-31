@@ -36,6 +36,7 @@ class TrialPairingTest {
                 ),
             prompts = PROMPTS.toUByte(),
             contact = null,
+            biometricNote = null,
         )
 
     @Test

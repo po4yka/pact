@@ -23,9 +23,11 @@ internal class SignerNative(
     override fun signManagementQuantum(message: ByteArray, step: TrialStep): ByteArray =
         sign(ApprovalKeyKind.Quantum, message, step, management = true)
 
-    override fun keys(): TrialPublicKeys = fromSigner { signer.value.approvalKeys().toTrial() }
+    override fun keys(): TrialPublicKeys = signerFailure.fromSigner {
+        signer.value.approvalKeys().toTrial()
+    }
 
-    override fun managementKeys(): TrialPublicKeys = fromSigner {
+    override fun managementKeys(): TrialPublicKeys = signerFailure.fromSigner {
         signer.value.managementKeys().toTrial()
     }
 
@@ -34,6 +36,16 @@ internal class SignerNative(
 
     override fun signQuantum(message: ByteArray, step: TrialStep): ByteArray =
         sign(ApprovalKeyKind.Quantum, message, step)
+
+    override fun biometricKeys(): TrialPublicKeys? = signerFailure.fromSigner {
+        signer.value.biometricKeys()?.toTrial()
+    }
+
+    override fun signBiometricClassic(message: ByteArray, step: TrialStep): ByteArray =
+        sign(ApprovalKeyKind.Classic, message, step, biometric = true)
+
+    override fun signBiometricQuantum(message: ByteArray, step: TrialStep): ByteArray =
+        sign(ApprovalKeyKind.Quantum, message, step, biometric = true)
 
     override fun clock(): TrialClock =
         TrialClock(
@@ -46,29 +58,34 @@ internal class SignerNative(
         message: ByteArray,
         step: TrialStep,
         management: Boolean = false,
-    ): ByteArray = fromSigner {
+        biometric: Boolean = false,
+    ): ByteArray = signerFailure.fromSigner {
         val action = activeAction.get() ?: throw DecisionException(DecisionFailure.Unavailable)
         val purpose = action.forKey(management)
         val prompt = AuthorizationStep(step.position.toInt(), step.total.toInt())
         stepListener.get()?.invoke(prompt)
-        signer.value.sign(kind, message, purpose, prompt)
-    }
-
-    @Suppress("TooGenericExceptionCaught", "SwallowedException")
-    private fun <T> fromSigner(block: () -> T): T =
-        try {
-            block()
-        } catch (error: DecisionException) {
-            signerFailure.set(error.failure)
-            throw if (error.failure == DecisionFailure.Cancelled) {
-                TrialException.Cancelled()
-            } else {
-                TrialException.Unavailable()
-            }
-        } catch (error: TrialException) {
-            throw error
-        } catch (_: Exception) {
-            signerFailure.compareAndSet(null, DecisionFailure.Unavailable)
-            throw TrialException.Unavailable()
+        if (biometric) {
+            signer.value.signBiometric(kind, message, purpose, prompt)
+        } else {
+            signer.value.sign(kind, message, purpose, prompt)
         }
+    }
 }
+
+@Suppress("TooGenericExceptionCaught", "SwallowedException")
+private fun <T> AtomicReference<DecisionFailure?>.fromSigner(block: () -> T): T =
+    try {
+        block()
+    } catch (error: DecisionException) {
+        set(error.failure)
+        throw if (error.failure == DecisionFailure.Cancelled) {
+            TrialException.Cancelled()
+        } else {
+            TrialException.Unavailable()
+        }
+    } catch (error: TrialException) {
+        throw error
+    } catch (_: Exception) {
+        compareAndSet(null, DecisionFailure.Unavailable)
+        throw TrialException.Unavailable()
+    }

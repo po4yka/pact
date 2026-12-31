@@ -6,6 +6,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialContact
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialHistory
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPayment
+import dev.po4yka.pact.core.ffi.generated.trial.TrialPeerKey
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRecoveryKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRecoveryTask
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRequestAccess
@@ -58,6 +59,12 @@ internal fun TrialContact.toModel(
             },
         requestKinds = requests?.kinds?.map { it.toModel() }?.toSet().orEmpty(),
         opensAt = requests?.opensMillis?.let { Instant.ofEpochMilli(it.toLong()) },
+        biometricKey =
+            when (biometricKey) {
+                TrialPeerKey.NONE -> ContactBiometricKey.None
+                TrialPeerKey.REPORTED -> ContactBiometricKey.Reported
+                TrialPeerKey.NOT_EXPECTED -> ContactBiometricKey.NotExpected
+            },
     )
 
 internal fun TrialHistory.toModel(): RequestRecord =

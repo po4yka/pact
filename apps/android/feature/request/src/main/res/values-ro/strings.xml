@@ -384,4 +384,22 @@
     <string name="pairing_notice_refused">Pact nu poate începe o asociere cu acest răspuns. Contactul face parte dintr-o legătură între două telefoane sau acest telefon nu mai are loc pentru încă un contact. Selectează alt răspuns sau elimină mai întâi un contact.</string>
     <string name="pairing_paused">Asocierea este în pauză. Deblochează Pact și deschide din nou asocierea pentru a continua de la același pas.</string>
     <string name="prompt_pairing">Confirmă asocierea</string>
+    <string name="biometric_key_stopped">Cheia biometrică nu mai funcționează, deoarece datele biometrice de pe acest telefon s-au schimbat. Creați una nouă în Configurări sau dezactivați-o.</string>
+    <string name="biometric_key_stopped_title">Cheia biometrică nu mai funcționează</string>
+    <string name="approve_without_biometric_key">Aprobă fără cheia biometrică</string>
+    <string name="approve_without_biometric_key_warning">Contactul va vedea că nu ați folosit cheia biometrică.</string>
+    <string name="fact_authorization">Autorizare</string>
+    <string name="fact_signed_biometric">Semnat cu cheia biometrică a acestui telefon.</string>
+    <string name="fact_biometric_not_used">Cheia biometrică a acestui telefon nu a fost folosită.</string>
+    <string name="contact_reports_biometric_key">Acest telefon raportează o cheie biometrică.</string>
+    <string name="do_not_expect_biometric_key">Nu aștepta cheia biometrică a acestui telefon</string>
+    <string name="do_not_expect_biometric_key_effect">O aprobare fără această cheie nu va mai afișa avertismente. O nouă întâlnire cu contactul stabilește din nou cheia.</string>
+    <string name="biometric_key_not_expected">Nu așteptați această cheie.</string>
+    <string name="pairing_new_biometric_key">Acest telefon are o cheie biometrică nouă.</string>
+    <string name="pairing_no_biometric_key">Acest telefon nu raportează nicio cheie biometrică.</string>
+    <string name="pairing_side_by_side">Confirmați doar când cele două telefoane sunt unul lângă altul.</string>
+    <string name="biometric_key_off">Cheia biometrică este dezactivată pe acest telefon. Pentru a folosi din nou o cheie cu acest contact, activați-o în Configurări, apoi întâlniți contactul și schimbați relația. Pe ecranul de asociere, alegeți „Un contact cu același telefon”.</string>
+    <string name="biometric_key_review_ended">Datele biometrice de pe acest telefon s-au schimbat, așa că cheia biometrică nu mai funcționează. Pentru a folosi din nou o cheie cu acest contact, creați una nouă în Configurări, apoi întâlniți contactul și schimbați relația. Pe ecranul de asociere, alegeți „Un contact cu același telefon”.</string>
+    <string name="biometric_key_replaced">Acest contact a salvat o altă cheie biometrică decât cea de pe acest telefon. Pentru a folosi această cheie cu contactul, întâlniți-vă și schimbați relația. Pe ecranul de asociere, alegeți „Un contact cu același telefon”.</string>
+    <string name="biometric_key_unreadable">Pact nu poate citi acum cheia biometrică și nu știe de ce. Încercați din nou mai târziu.</string>
 </resources>

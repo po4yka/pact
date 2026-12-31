@@ -385,4 +385,22 @@
     <string name="pairing_notice_refused">Pact nie może rozpocząć parowania z tą odpowiedzią. Kontakt jest częścią powiązania dwóch telefonów lub na tym telefonie nie ma miejsca na kolejny kontakt. Wybierz inną odpowiedź lub najpierw usuń kontakt.</string>
     <string name="pairing_paused">Parowanie jest wstrzymane. Odblokuj Pact i ponownie otwórz parowanie, aby kontynuować od tego samego kroku.</string>
     <string name="prompt_pairing">Potwierdź parowanie</string>
+    <string name="biometric_key_stopped">Twój klucz biometryczny przestał działać, ponieważ dane biometryczne na tym telefonie się zmieniły. Utwórz nowy w Ustawieniach lub wyłącz go.</string>
+    <string name="biometric_key_stopped_title">Twój klucz biometryczny przestał działać</string>
+    <string name="approve_without_biometric_key">Zatwierdź bez klucza biometrycznego</string>
+    <string name="approve_without_biometric_key_warning">Kontakt zobaczy, że nie użyto klucza biometrycznego.</string>
+    <string name="fact_authorization">Autoryzacja</string>
+    <string name="fact_signed_biometric">Podpisano kluczem biometrycznym tego telefonu.</string>
+    <string name="fact_biometric_not_used">Klucz biometryczny tego telefonu nie został użyty.</string>
+    <string name="contact_reports_biometric_key">Ten telefon zgłasza klucz biometryczny.</string>
+    <string name="do_not_expect_biometric_key">Nie oczekuj klucza biometrycznego tego telefonu</string>
+    <string name="do_not_expect_biometric_key_effect">Zatwierdzenie bez tego klucza nie pokaże wtedy ostrzeżenia. Nowe spotkanie z kontaktem ustawia klucz ponownie.</string>
+    <string name="biometric_key_not_expected">Nie oczekujesz tego klucza.</string>
+    <string name="pairing_new_biometric_key">Ten telefon ma nowy klucz biometryczny.</string>
+    <string name="pairing_no_biometric_key">Ten telefon nie zgłasza klucza biometrycznego.</string>
+    <string name="pairing_side_by_side">Potwierdzaj tylko, gdy oba telefony leżą obok siebie.</string>
+    <string name="biometric_key_off">Klucz biometryczny jest wyłączony na tym telefonie. Aby znów używać klucza z tym kontaktem, włącz go w Ustawieniach, spotkaj się z kontaktem i zmień relację. Na ekranie parowania wybierz „Kontakt z tym samym telefonem”.</string>
+    <string name="biometric_key_review_ended">Dane biometryczne na tym telefonie się zmieniły, więc klucz biometryczny przestał działać. Aby znów używać klucza z tym kontaktem, utwórz nowy w Ustawieniach, spotkaj się z kontaktem i zmień relację. Na ekranie parowania wybierz „Kontakt z tym samym telefonem”.</string>
+    <string name="biometric_key_replaced">Ten kontakt zapisał inny klucz biometryczny niż ten na tym telefonie. Aby używać tego klucza z kontaktem, spotkajcie się i zmień relację. Na ekranie parowania wybierz „Kontakt z tym samym telefonem”.</string>
+    <string name="biometric_key_unreadable">Pact nie może teraz odczytać klucza biometrycznego i nie zna przyczyny. Spróbuj ponownie później.</string>
 </resources>

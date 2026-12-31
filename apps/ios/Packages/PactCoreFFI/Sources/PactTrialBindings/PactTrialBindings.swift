@@ -1067,6 +1067,17 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func accept(reply: Data) throws  -> TrialResult
 
     /**
+     * Approves with the ordinary key although the contact stored a biometric
+     * key of this phone (ADR-054). The contact sees that the biometric key
+     * was not used, so the platform says this before the call.
+     *
+     * # Errors
+     *
+     * The errors of `decide`.
+     */
+    func approveWithoutBiometricKey(operationId: Data) throws  -> Data
+
+    /**
      * Returns the selected contact, or nothing before a pairing ended and
      * after the exchange closed. It stays correct while an operation runs.
      *
@@ -1341,6 +1352,18 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      * Rejects unknown and revoked contacts, invalid names and failed commits.
      */
     func setContactAlias(relationshipId: Data, alias: String?) throws
+
+    /**
+     * Stops the expectation of the biometric key of a contact (ADR-054). An
+     * approval with the ordinary key then needs no attention. This sends
+     * nothing, and the next pairing sets the expectation again.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, a contact without a biometric key
+     * and failed commits.
+     */
+    func stopExpectingBiometricKey(relationshipId: Data) throws
 
     /**
      * Lists only live work after the normal clock and storage checks.
@@ -2032,6 +2055,25 @@ open func accept(reply: Data)throws  -> TrialResult  {
 }
 
     /**
+     * Approves with the ordinary key although the contact stored a biometric
+     * key of this phone (ADR-054). The contact sees that the biometric key
+     * was not used, so the platform says this before the call.
+     *
+     * # Errors
+     *
+     * The errors of `decide`.
+     */
+open func approveWithoutBiometricKey(operationId: Data)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_approve_without_biometric_key(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(operationId),uniffiCallStatus
+    )
+})
+}
+
+    /**
      * Returns the selected contact, or nothing before a pairing ended and
      * after the exchange closed. It stays correct while an operation runs.
      *
@@ -2519,6 +2561,25 @@ open func setContactAlias(relationshipId: Data, alias: String?)throws   {try rus
             self.uniffiCloneHandle(),
         FfiConverterData.lower(relationshipId),
         FfiConverterOptionString.lower(alias),uniffiCallStatus
+    )
+}
+}
+
+    /**
+     * Stops the expectation of the biometric key of a contact (ADR-054). An
+     * approval with the ordinary key then needs no attention. This sends
+     * nothing, and the next pairing sets the expectation again.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, a contact without a biometric key
+     * and failed commits.
+     */
+open func stopExpectingBiometricKey(relationshipId: Data)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_stop_expecting_biometric_key(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),uniffiCallStatus
     )
 }
 }
@@ -3630,6 +3691,10 @@ public struct TrialContact: Equatable, Hashable {
      * A local label. Never part of a signed card or a peer identity.
      */
     public let localAlias: String?
+    /**
+     * The biometric key that the pairing stored for this contact (ADR-054).
+     */
+    public let biometricKey: TrialPeerKey
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -3655,7 +3720,10 @@ public struct TrialContact: Equatable, Hashable {
          */trustHash: Data,
         /**
          * A local label. Never part of a signed card or a peer identity.
-         */localAlias: String?) {
+         */localAlias: String?,
+        /**
+         * The biometric key that the pairing stored for this contact (ADR-054).
+         */biometricKey: TrialPeerKey) {
         self.remote = remote
         self.deviceId = deviceId
         self.deviceName = deviceName
@@ -3663,6 +3731,7 @@ public struct TrialContact: Equatable, Hashable {
         self.trustVersion = trustVersion
         self.trustHash = trustHash
         self.localAlias = localAlias
+        self.biometricKey = biometricKey
     }
 
 
@@ -3687,7 +3756,8 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
                 relationshipId: FfiConverterData.read(from: &buf),
                 trustVersion: FfiConverterUInt64.read(from: &buf),
                 trustHash: FfiConverterData.read(from: &buf),
-                localAlias: FfiConverterOptionString.read(from: &buf)
+                localAlias: FfiConverterOptionString.read(from: &buf),
+                biometricKey: FfiConverterTypeTrialPeerKey.read(from: &buf)
         )
     }
 
@@ -3699,6 +3769,7 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
         FfiConverterUInt64.write(value.trustVersion, into: &buf)
         FfiConverterData.write(value.trustHash, into: &buf)
         FfiConverterOptionString.write(value.localAlias, into: &buf)
+        FfiConverterTypeTrialPeerKey.write(value.biometricKey, into: &buf)
     }
 }
 
@@ -4479,6 +4550,11 @@ public struct TrialPairing: Equatable, Hashable {
      * The stored contact in the last step.
      */
     public let contact: TrialContact?
+    /**
+     * What this pairing changes for the biometric key of the other phone,
+     * which the user must know before the confirmation.
+     */
+    public let biometricNote: TrialKeyNote?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -4513,7 +4589,11 @@ public struct TrialPairing: Equatable, Hashable {
          */prompts: UInt8,
         /**
          * The stored contact in the last step.
-         */contact: TrialContact?) {
+         */contact: TrialContact?,
+        /**
+         * What this pairing changes for the biometric key of the other phone,
+         * which the user must know before the confirmation.
+         */biometricNote: TrialKeyNote?) {
         self.initiator = initiator
         self.stage = stage
         self.packet = packet
@@ -4524,6 +4604,7 @@ public struct TrialPairing: Equatable, Hashable {
         self.permissions = permissions
         self.prompts = prompts
         self.contact = contact
+        self.biometricNote = biometricNote
     }
 
 
@@ -4551,7 +4632,8 @@ public struct FfiConverterTypeTrialPairing: FfiConverterRustBuffer {
                 blocksReplaced: FfiConverterBool.read(from: &buf),
                 permissions: FfiConverterSequenceTypeTrialPermission.read(from: &buf),
                 prompts: FfiConverterUInt8.read(from: &buf),
-                contact: FfiConverterOptionTypeTrialContact.read(from: &buf)
+                contact: FfiConverterOptionTypeTrialContact.read(from: &buf),
+                biometricNote: FfiConverterOptionTypeTrialKeyNote.read(from: &buf)
         )
     }
 
@@ -4566,6 +4648,7 @@ public struct FfiConverterTypeTrialPairing: FfiConverterRustBuffer {
         FfiConverterSequenceTypeTrialPermission.write(value.permissions, into: &buf)
         FfiConverterUInt8.write(value.prompts, into: &buf)
         FfiConverterOptionTypeTrialContact.write(value.contact, into: &buf)
+        FfiConverterOptionTypeTrialKeyNote.write(value.biometricNote, into: &buf)
     }
 }
 
@@ -5970,6 +6053,11 @@ public struct TrialReview: Equatable, Hashable {
      * True if the pinned policy requires a trusted confirmation proof.
      */
     public let trustedConfirmationRequired: Bool
+    /**
+     * Which key an approval uses, when the contact stored a biometric key of
+     * this phone (ADR-054).
+     */
+    public let biometricKey: TrialBiometricKey
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -6014,7 +6102,11 @@ public struct TrialReview: Equatable, Hashable {
          */firstApprovalCommitted: Bool,
         /**
          * True if the pinned policy requires a trusted confirmation proof.
-         */trustedConfirmationRequired: Bool) {
+         */trustedConfirmationRequired: Bool,
+        /**
+         * Which key an approval uses, when the contact stored a biometric key of
+         * this phone (ADR-054).
+         */biometricKey: TrialBiometricKey) {
         self.historyRef = historyRef
         self.operationId = operationId
         self.requesterFingerprint = requesterFingerprint
@@ -6028,6 +6120,7 @@ public struct TrialReview: Equatable, Hashable {
         self.authorizationPrompts = authorizationPrompts
         self.firstApprovalCommitted = firstApprovalCommitted
         self.trustedConfirmationRequired = trustedConfirmationRequired
+        self.biometricKey = biometricKey
     }
 
 
@@ -6058,7 +6151,8 @@ public struct FfiConverterTypeTrialReview: FfiConverterRustBuffer {
                 permittedDecisions: FfiConverterSequenceTypeTrialDecision.read(from: &buf),
                 authorizationPrompts: FfiConverterUInt8.read(from: &buf),
                 firstApprovalCommitted: FfiConverterBool.read(from: &buf),
-                trustedConfirmationRequired: FfiConverterBool.read(from: &buf)
+                trustedConfirmationRequired: FfiConverterBool.read(from: &buf),
+                biometricKey: FfiConverterTypeTrialBiometricKey.read(from: &buf)
         )
     }
 
@@ -6076,6 +6170,7 @@ public struct FfiConverterTypeTrialReview: FfiConverterRustBuffer {
         FfiConverterUInt8.write(value.authorizationPrompts, into: &buf)
         FfiConverterBool.write(value.firstApprovalCommitted, into: &buf)
         FfiConverterBool.write(value.trustedConfirmationRequired, into: &buf)
+        FfiConverterTypeTrialBiometricKey.write(value.biometricKey, into: &buf)
     }
 }
 
@@ -6797,6 +6892,113 @@ public func FfiConverterTypeTrialActionKind_lift(_ buf: RustBuffer) throws -> Tr
 
 
 /**
+ * Candidate of ADR-038, for debug and trial builds only. The key of an
+ * approval of this request (ADR-054).
+ */
+
+public enum TrialBiometricKey: Equatable, Hashable {
+
+    /**
+     * The contact stored no biometric key, so the ordinary key signs.
+     */
+    case notUsed
+    /**
+     * An approval signs with the biometric key.
+     */
+    case ready
+    /**
+     * The phone has no biometric key that can sign. An approval needs the
+     * separate action with the ordinary key, as for the two variants below.
+     */
+    case missing
+    /**
+     * The phone has another biometric key than the contact stored.
+     */
+    case replaced
+    /**
+     * The phone cannot read its biometric key, so the reason is not known.
+     */
+    case unreadable
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialBiometricKey: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialBiometricKey: FfiConverterRustBuffer {
+    typealias SwiftType = TrialBiometricKey
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialBiometricKey {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .notUsed
+
+        case 2: return .ready
+
+        case 3: return .missing
+
+        case 4: return .replaced
+
+        case 5: return .unreadable
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialBiometricKey, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .notUsed:
+            writeInt(&buf, Int32(1))
+
+
+        case .ready:
+            writeInt(&buf, Int32(2))
+
+
+        case .missing:
+            writeInt(&buf, Int32(3))
+
+
+        case .replaced:
+            writeInt(&buf, Int32(4))
+
+
+        case .unreadable:
+            writeInt(&buf, Int32(5))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialBiometricKey_lift(_ buf: RustBuffer) throws -> TrialBiometricKey {
+    return try FfiConverterTypeTrialBiometricKey.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialBiometricKey_lower(_ value: TrialBiometricKey) -> RustBuffer {
+    return FfiConverterTypeTrialBiometricKey.lower(value)
+}
+
+
+
+/**
  * A local block has no portable authority.
  */
 
@@ -7295,6 +7497,10 @@ public enum TrialFactStatus: Equatable, Hashable {
      * Rust did not check the fact, because an earlier check failed.
      */
     case notChecked
+    /**
+     * Rust checked which key signed, not how the other phone protects it.
+     */
+    case stated
 
 
 
@@ -7324,6 +7530,8 @@ public struct FfiConverterTypeTrialFactStatus: FfiConverterRustBuffer {
 
         case 4: return .notChecked
 
+        case 5: return .stated
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -7346,6 +7554,10 @@ public struct FfiConverterTypeTrialFactStatus: FfiConverterRustBuffer {
 
         case .notChecked:
             writeInt(&buf, Int32(4))
+
+
+        case .stated:
+            writeInt(&buf, Int32(5))
 
         }
     }
@@ -7422,6 +7634,14 @@ public enum TrialFactSubject: Equatable, Hashable {
      * A proof of a trusted display was verified.
      */
     case trustedDisplay
+    /**
+     * Which key signed an approval of a contact with a biometric key.
+     */
+    case authorization(
+        /**
+         * Whether the biometric key signed.
+         */biometric: Bool
+    )
 
 
 
@@ -7459,6 +7679,9 @@ public struct FfiConverterTypeTrialFactSubject: FfiConverterRustBuffer {
 
         case 6: return .trustedDisplay
 
+        case 7: return .authorization(biometric: try FfiConverterBool.read(from: &buf)
+        )
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -7495,6 +7718,11 @@ public struct FfiConverterTypeTrialFactSubject: FfiConverterRustBuffer {
 
         case .trustedDisplay:
             writeInt(&buf, Int32(6))
+
+
+        case let .authorization(biometric):
+            writeInt(&buf, Int32(7))
+            FfiConverterBool.write(biometric, into: &buf)
 
         }
     }
@@ -7872,6 +8100,92 @@ public func FfiConverterTypeTrialKeyDataStatus_lift(_ buf: RustBuffer) throws ->
 
 
 /**
+ * Candidate of ADR-038, for debug and trial builds only. The biometric key of
+ * the other phone in a pairing (ADR-054).
+ */
+
+public enum TrialKeyNote: Equatable, Hashable {
+
+    /**
+     * A new contact reports a biometric key.
+     */
+    case reported
+    /**
+     * A stored contact has a new biometric key.
+     */
+    case new
+    /**
+     * A stored contact reports no biometric key any more.
+     */
+    case removed
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialKeyNote: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialKeyNote: FfiConverterRustBuffer {
+    typealias SwiftType = TrialKeyNote
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialKeyNote {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .reported
+
+        case 2: return .new
+
+        case 3: return .removed
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialKeyNote, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .reported:
+            writeInt(&buf, Int32(1))
+
+
+        case .new:
+            writeInt(&buf, Int32(2))
+
+
+        case .removed:
+            writeInt(&buf, Int32(3))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialKeyNote_lift(_ buf: RustBuffer) throws -> TrialKeyNote {
+    return try FfiConverterTypeTrialKeyNote.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialKeyNote_lower(_ value: TrialKeyNote) -> RustBuffer {
+    return FfiConverterTypeTrialKeyNote.lower(value)
+}
+
+
+
+/**
  * What the user selects before a pairing. The phones cannot find this out:
  * a peer can copy the identity value of another person.
  */
@@ -8070,6 +8384,93 @@ public func FfiConverterTypeTrialPairingStage_lift(_ buf: RustBuffer) throws -> 
 #endif
 @Sendable public func FfiConverterTypeTrialPairingStage_lower(_ value: TrialPairingStage) -> RustBuffer {
     return FfiConverterTypeTrialPairingStage.lower(value)
+}
+
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. The biometric key of
+ * a contact (ADR-054).
+ */
+
+public enum TrialPeerKey: Equatable, Hashable {
+
+    /**
+     * The contact reports no biometric key.
+     */
+    case none
+    /**
+     * The contact reports a biometric key, and an approval without it needs
+     * attention.
+     */
+    case reported
+    /**
+     * The user does not expect the key of this contact any more.
+     */
+    case notExpected
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialPeerKey: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialPeerKey: FfiConverterRustBuffer {
+    typealias SwiftType = TrialPeerKey
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialPeerKey {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .none
+
+        case 2: return .reported
+
+        case 3: return .notExpected
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialPeerKey, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .none:
+            writeInt(&buf, Int32(1))
+
+
+        case .reported:
+            writeInt(&buf, Int32(2))
+
+
+        case .notExpected:
+            writeInt(&buf, Int32(3))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialPeerKey_lift(_ buf: RustBuffer) throws -> TrialPeerKey {
+    return try FfiConverterTypeTrialPeerKey.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialPeerKey_lower(_ value: TrialPeerKey) -> RustBuffer {
+    return FfiConverterTypeTrialPeerKey.lower(value)
 }
 
 
@@ -9356,6 +9757,37 @@ public protocol TrialNative: AnyObject, Sendable {
     func signQuantum(message: Data, step: TrialStep) throws  -> Data
 
     /**
+     * Returns the public keys of the biometric approval key of ADR-054, or
+     * nothing when the user did not turn it on or it ended. A pairing sends
+     * these keys to the contact.
+     *
+     * # Errors
+     *
+     * `Unavailable` when the device cannot tell.
+     */
+    func biometricKeys() throws  -> TrialPublicKeys?
+
+    /**
+     * Signs a message with the classic biometric approval key, which only a
+     * biometric of the current set can use. The result is a DER ECDSA
+     * signature.
+     *
+     * # Errors
+     *
+     * `Cancelled` when the user cancels. `Unavailable` when the key fails.
+     */
+    func signBiometricClassic(message: Data, step: TrialStep) throws  -> Data
+
+    /**
+     * Signs a message with the quantum biometric approval key.
+     *
+     * # Errors
+     *
+     * `Cancelled` when the user cancels. `Unavailable` when the key fails.
+     */
+    func signBiometricQuantum(message: Data, step: TrialStep) throws  -> Data
+
+    /**
      * Returns the clock readings of the device.
      *
      * # Errors
@@ -9483,6 +9915,90 @@ fileprivate struct UniffiCallbackInterfaceTrialNative {
                     throw UniffiInternalError.unexpectedStaleHandle
                 }
                 return try uniffiObj.signQuantum(
+                     message: try FfiConverterData.lift(message),
+                     step: try FfiConverterTypeTrialStep_lift(step)
+                )
+            }
+
+
+            let writeReturn = { uniffiOutReturn.pointee = FfiConverterData.lower($0) }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypeTrialError_lower
+            )
+        },
+        biometricKeys: { (
+            uniffiHandle: UInt64,
+            uniffiOutReturn: UnsafeMutablePointer<RustBuffer>,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+
+            let makeCall: @Sendable () throws -> TrialPublicKeys? = {
+                () throws -> TrialPublicKeys? in
+                guard let uniffiObj = try? FfiConverterCallbackInterfaceTrialNative.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.biometricKeys(
+                )
+            }
+
+
+            let writeReturn = { uniffiOutReturn.pointee = FfiConverterOptionTypeTrialPublicKeys.lower($0) }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypeTrialError_lower
+            )
+        },
+        signBiometricClassic: { (
+            uniffiHandle: UInt64,
+            message: RustBuffer,
+            step: RustBuffer,
+            uniffiOutReturn: UnsafeMutablePointer<RustBuffer>,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let message = message
+            nonisolated(unsafe) let step = step
+
+            let makeCall: @Sendable () throws -> Data = {
+                () throws -> Data in
+                guard let uniffiObj = try? FfiConverterCallbackInterfaceTrialNative.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.signBiometricClassic(
+                     message: try FfiConverterData.lift(message),
+                     step: try FfiConverterTypeTrialStep_lift(step)
+                )
+            }
+
+
+            let writeReturn = { uniffiOutReturn.pointee = FfiConverterData.lower($0) }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypeTrialError_lower
+            )
+        },
+        signBiometricQuantum: { (
+            uniffiHandle: UInt64,
+            message: RustBuffer,
+            step: RustBuffer,
+            uniffiOutReturn: UnsafeMutablePointer<RustBuffer>,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let message = message
+            nonisolated(unsafe) let step = step
+
+            let makeCall: @Sendable () throws -> Data = {
+                () throws -> Data in
+                guard let uniffiObj = try? FfiConverterCallbackInterfaceTrialNative.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.signBiometricQuantum(
                      message: try FfiConverterData.lift(message),
                      step: try FfiConverterTypeTrialStep_lift(step)
                 )
@@ -10037,6 +10553,30 @@ fileprivate struct FfiConverterOptionTypeTrialPayment: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeTrialPublicKeys: FfiConverterRustBuffer {
+    typealias SwiftType = TrialPublicKeys?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeTrialPublicKeys.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeTrialPublicKeys.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeTrialRemoteVerification: FfiConverterRustBuffer {
     typealias SwiftType = TrialRemoteVerification?
 
@@ -10125,6 +10665,30 @@ fileprivate struct FfiConverterOptionTypeTrialDecision: FfiConverterRustBuffer {
         switch try readInt(&buf) as Int8 {
         case 0: return nil
         case 1: return try FfiConverterTypeTrialDecision.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeTrialKeyNote: FfiConverterRustBuffer {
+    typealias SwiftType = TrialKeyNote?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeTrialKeyNote.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeTrialKeyNote.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
     }
@@ -10870,6 +11434,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_accept() != 13086) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_method_trialexchange_approve_without_biometric_key() != 32950) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_method_trialexchange_contact() != 2280) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -10952,6 +11519,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_set_contact_alias() != 24893) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_stop_expecting_biometric_key() != 48134) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_recovery_tasks() != 18492) {
@@ -11062,7 +11632,16 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialnative_sign_quantum() != 57356) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialnative_clock() != 37776) {
+    if (uniffi_pact_trial_checksum_method_trialnative_biometric_keys() != 1525) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialnative_sign_biometric_classic() != 26920) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialnative_sign_biometric_quantum() != 37742) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialnative_clock() != 4539) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialmanagement_sign_management_classic() != 37691) {

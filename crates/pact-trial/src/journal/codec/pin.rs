@@ -5,7 +5,12 @@ use super::{
     status, tag,
 };
 
-use crate::{TrialRemoteVerification, journal::Id, meeting::Met, remote::Wait};
+use crate::{
+    TrialRemoteVerification,
+    journal::{Biometric, Id},
+    meeting::{Met, read_biometric, write_biometric},
+    remote::Wait,
+};
 
 /// The record of an active remote contact has the clock of its wait. A contact
 /// of the earlier statement has no wait.
@@ -56,14 +61,16 @@ type RemoteParts = (
 );
 
 impl Pin {
-    /// A contact of an earlier pairing has no values of a pairing in person.
+    /// A contact of an earlier pairing has no values of a pairing in person. A
+    /// pin with a biometric key has 10 fields, and then an empty rotation field
+    /// for a contact without one.
     pub(super) fn read(r: &mut Reader<'_>, layout: Layout) -> Result<Self> {
         let (remote, wait, previous) = Self::read_remote(r, layout)?;
         let met = Self::read_met(r, layout)?;
         if met.is_some() && remote.is_some() {
             return Err(Rejected);
         }
-        let rotated = r.array_in(8..=9)? == 9;
+        let fields = r.array_in(8..=10)?;
         let head = r.fixed()?;
         let id = r.fixed()?;
         let peer = r.bytes(8192)?.to_vec();
@@ -73,14 +80,16 @@ impl Pin {
         let revoked = flag(r)?;
         let evidence = r.bytes(8192)?.to_vec();
         let live = Self::read_live(r, revoked)?;
-        let rotation = if rotated {
+        let rotation_bytes: &[u8] = if fields == 8 { &[] } else { r.bytes(65_536)? };
+        let rotation = if fields == 9 || !rotation_bytes.is_empty() {
             if revoked {
                 return Err(Rejected);
             }
-            crate::rotation::State::decode(r.bytes(65_536)?)?
+            crate::rotation::State::decode(rotation_bytes)?
         } else {
             crate::rotation::State::default()
         };
+        let biometric = Self::read_keys(r, fields == 10)?;
         Ok(Self {
             remote,
             wait,
@@ -96,7 +105,39 @@ impl Pin {
             evidence,
             rotation,
             live,
+            biometric,
         })
+    }
+
+    fn read_keys(r: &mut Reader<'_>, present: bool) -> Result<Biometric> {
+        if !present {
+            return Ok(Biometric::default());
+        }
+        r.array(3)?;
+        Ok(Biometric {
+            own: read_biometric(r)?,
+            peer: read_biometric(r)?,
+            ignored: flag(r)?,
+        })
+    }
+
+    fn fields(&self) -> u64 {
+        match (self.biometric.is_empty(), self.rotation.is_empty()) {
+            (false, _) => 10,
+            (true, true) => 8,
+            (true, false) => 9,
+        }
+    }
+
+    fn write_keys(&self, w: &mut Writer) -> Result<()> {
+        if self.biometric.is_empty() {
+            return Ok(());
+        }
+        w.array(3)?;
+        write_biometric(w, self.biometric.own.as_ref())?;
+        write_biometric(w, self.biometric.peer.as_ref())?;
+        w.uint(u64::from(self.biometric.ignored))?;
+        Ok(())
     }
 
     fn read_remote(r: &mut Reader<'_>, layout: Layout) -> Result<RemoteParts> {
@@ -163,7 +204,7 @@ impl Pin {
             0
         };
         let mut reserve = if self.revoked { 0usize } else { 254 };
-        w.array(if self.rotation.is_empty() { 8 } else { 9 })?;
+        w.array(self.fields())?;
         w.bytes(&self.head)?;
         w.bytes(&self.id)?;
         w.bytes(&self.peer)?;
@@ -182,7 +223,10 @@ impl Pin {
         if !self.rotation.is_empty() {
             reserve = reserve.saturating_sub(clock::write_rotation(w, &self.rotation)?);
             reserve = reserve.saturating_add(self.rotation.closure_reserve());
+        } else if !self.biometric.is_empty() {
+            w.bytes(&[])?;
         }
+        self.write_keys(w)?;
         Ok(reserve.saturating_add(evidence))
     }
 }

@@ -384,4 +384,22 @@
     <string name="pairing_notice_refused">\u200FPact לא יכול להתחיל צימוד עם התשובה הזאת. איש הקשר הוא חלק מקישור בין שני טלפונים, או שאין בטלפון הזה מקום לאיש קשר נוסף. יש לבחור תשובה אחרת או להסיר קודם איש קשר.</string>
     <string name="pairing_paused">הצימוד מושהה. יש לבטל את הנעילה של Pact ולפתוח שוב את הצימוד כדי להמשיך מאותו שלב.</string>
     <string name="prompt_pairing">אישור הצימוד</string>
+    <string name="biometric_key_stopped">המפתח הביומטרי שלך הפסיק לפעול כי הנתונים הביומטריים בטלפון הזה השתנו. צרו מפתח חדש בהגדרות או כבו אותו.</string>
+    <string name="biometric_key_stopped_title">המפתח הביומטרי שלך הפסיק לפעול</string>
+    <string name="approve_without_biometric_key">אישור בלי המפתח הביומטרי</string>
+    <string name="approve_without_biometric_key_warning">איש הקשר יראה שלא השתמשת במפתח הביומטרי.</string>
+    <string name="fact_authorization">הרשאה</string>
+    <string name="fact_signed_biometric">נחתם במפתח הביומטרי של הטלפון הזה.</string>
+    <string name="fact_biometric_not_used">המפתח הביומטרי של הטלפון הזה לא היה בשימוש.</string>
+    <string name="contact_reports_biometric_key">הטלפון הזה מדווח על מפתח ביומטרי.</string>
+    <string name="do_not_expect_biometric_key">לא לצפות למפתח הביומטרי של הטלפון הזה</string>
+    <string name="do_not_expect_biometric_key_effect">אז אישור בלי המפתח הזה לא יציג אזהרה. פגישה חדשה עם איש הקשר מגדירה את המפתח שוב.</string>
+    <string name="biometric_key_not_expected">אינך מצפה למפתח הזה.</string>
+    <string name="pairing_new_biometric_key">לטלפון הזה יש מפתח ביומטרי חדש.</string>
+    <string name="pairing_no_biometric_key">הטלפון הזה לא מדווח על מפתח ביומטרי.</string>
+    <string name="pairing_side_by_side">אשרו רק כשהטלפונים זה לצד זה.</string>
+    <string name="biometric_key_off">המפתח הביומטרי כבוי בטלפון הזה. כדי להשתמש שוב במפתח עם איש הקשר הזה, הפעילו אותו בהגדרות, ואז פגשו את איש הקשר ושנו את הקשר. במסך הצימוד, בחרו „איש קשר עם אותו טלפון”.</string>
+    <string name="biometric_key_review_ended">הנתונים הביומטריים בטלפון הזה השתנו, ולכן המפתח הביומטרי הפסיק לפעול. כדי להשתמש שוב במפתח עם איש הקשר הזה, צרו מפתח חדש בהגדרות, ואז פגשו את איש הקשר ושנו את הקשר. במסך הצימוד, בחרו „איש קשר עם אותו טלפון”.</string>
+    <string name="biometric_key_replaced">איש הקשר הזה שמר מפתח ביומטרי שונה מזה שבטלפון הזה. כדי להשתמש במפתח הזה עם איש הקשר, היפגשו ושנו את הקשר. במסך הצימוד, בחרו „איש קשר עם אותו טלפון”.</string>
+    <string name="biometric_key_unreadable">כרגע אין אפשרות לקרוא את המפתח הביומטרי, והסיבה אינה ידועה. נסו שוב מאוחר יותר.</string>
 </resources>

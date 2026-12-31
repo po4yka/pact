@@ -36,4 +36,10 @@
             )
         }
     }
+
+    extension RustTrialEngine {
+        func remoteStage() async throws(TrialFailure) -> String {
+            try await run { try $0.remoteStage() }
+        }
+    }
 #endif

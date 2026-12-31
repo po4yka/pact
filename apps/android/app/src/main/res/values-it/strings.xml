@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact non è riuscito ad aprire questo elemento. Interrompi la registrazione dello schermo se è attiva, poi apri di nuovo l’elemento.</string>
     <string name="import_retry">Apri di nuovo</string>
     <string name="import_close">Chiudi</string>
+    <string name="biometric_key_setting">Chiave biometrica</string>
+    <string name="biometric_key_explain">Con questa chiave, un’approvazione comunica al contatto che l’hai confermata con il volto o l’impronta. Il codice non apre questa chiave.</string>
+    <string name="biometric_key_unavailable">Pact non può usare un dato biometrico sicuro su questo telefono, quindi non può offrire questa chiave.</string>
+    <string name="biometric_key_make_new">Crea una nuova chiave biometrica</string>
+    <string name="biometric_key_change_failed">Pact non è riuscito a modificare la chiave. Riprova.</string>
+    <string name="biometric_key_after_change">Dopo aver attivato la chiave o averne creata una nuova, incontra ogni contatto che deve vederla e cambia la relazione. Nella schermata di abbinamento, scegli “Un contatto con lo stesso telefono”.</string>
+    <string name="biometric_key_turn_off_title">Disattivare la chiave biometrica?</string>
+    <string name="biometric_key_turn_off_message">Pact elimina la chiave. Un contatto che la aspetta vedrà che le tue nuove approvazioni non la usano. Un contatto salvato può ricevere una nuova chiave solo quando vi incontrate.</string>
+    <string name="biometric_key_turn_off">Disattiva la chiave</string>
 </resources>

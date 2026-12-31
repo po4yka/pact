@@ -23,6 +23,18 @@ public struct SavedContact: Sendable, Identifiable, Equatable {
     public var requestKinds: Set<ApprovalIntent> = []
     /// For a remote contact in its wait: the time when more types open.
     public var opensAt: Date?
+    /// The biometric key that the pairing stored for this contact (ADR-054).
+    public var biometricKey: ContactBiometricKey = .none
+}
+
+/// The biometric key of a contact (ADR-054).
+public enum ContactBiometricKey: Sendable, Equatable {
+    /// The contact reports no biometric key.
+    case none
+    /// The contact reports a biometric key.
+    case reported
+    /// The user does not expect the key of this contact any more.
+    case notExpected
 }
 
 /// Local facts about a request or a device revocation.
@@ -85,6 +97,8 @@ public struct RevocationPreview: Sendable, Equatable {
 public enum JournalAction: Sendable {
     case list, pair, select(Data), cancel, revoke(Data), remove(Data), clearHistory
     case setAlias(Data, String?)
+    /// Stops the expectation of the biometric key of a contact (ADR-054).
+    case stopExpectingBiometricKey(Data)
     case createRevocation, previewRevocation(Data), applyRevocation(RevocationPreview)
 }
 
@@ -200,6 +214,9 @@ public struct JournalSnapshot: Sendable {
         /// input of the user.
         func requestTerms(_ draft: ActionDraft, deferred: Bool)
             async throws(TrialFailure) -> Data
+        /// The stage of a remote pairing. The read changes nothing, so that an expired invitation
+        /// keeps its own message.
+        func remoteStage() async throws(TrialFailure) -> String
         /// Executes the command on the engine queue.
         func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot
         /// Serializes enrollment and archive operations with journal mutations.

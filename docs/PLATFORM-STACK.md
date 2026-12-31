@@ -145,7 +145,7 @@ A feature module depends on `:core:*` modules only. It does not depend on anothe
 | --- | --- |
 | Biometric authorization | `android.hardware.biometrics.BiometricPrompt` with `CryptoObject` ([ARCHITECTURE.md §14.3](ARCHITECTURE.md#143-authorization-of-each-operation)) |
 | Keys | `AndroidKeyStore`, `KeyGenParameterSpec` |
-| Optional biometric approval key | `AUTH_BIOMETRIC_STRONG` with `setInvalidatedByBiometricEnrollment(true)` in `:core:platform` ([ADR-054](adr/0054-biometric-approval-key.md#platform-layers)). No caller yet |
+| Optional biometric approval key | `AUTH_BIOMETRIC_STRONG` with `setInvalidatedByBiometricEnrollment(true)` in `:core:platform` ([ADR-054](adr/0054-biometric-approval-key.md#platform-layers)). Only the trial build uses it |
 | Trusted display | `ConfirmationPrompt` ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)) |
 | Bluetooth LE | `android.bluetooth.le` |
 | Screen protection | `FLAG_SECURE` and `setHideOverlayWindows` on the window of the single activity, and `ACCESSIBILITY_DATA_SENSITIVE_YES` on its decor view; the semantics property `isSensitiveData` on each node that shows the data of a request, of a contact, or of the vault ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
@@ -290,7 +290,7 @@ Pact uses no DI library. The composition root in the application target creates 
 | --- | --- |
 | Hardware keys | CryptoKit `SecureEnclave` and Security (`SecAccessControl`, Keychain) ([ARCHITECTURE.md §13.2](ARCHITECTURE.md#132-secure-enclave-provider), [§13.3](ARCHITECTURE.md#133-keychain-and-biometrics)) |
 | Biometric authorization | LocalAuthentication `LAContext`. The SwiftUI `LocalAuthenticationView` is macOS only |
-| Optional biometric approval key | Secure Enclave keys with `.biometryCurrentSet` in `PactPlatform` ([ADR-054](adr/0054-biometric-approval-key.md#platform-layers)). No caller yet |
+| Optional biometric approval key | Secure Enclave keys with `.biometryCurrentSet` in `PactPlatform` ([ADR-054](adr/0054-biometric-approval-key.md#platform-layers)). Only the trial build uses it |
 | Bluetooth LE | Core Bluetooth |
 | Files and sharing | `UniformTypeIdentifiers`, `fileImporter`, `ShareLink` |
 | File protection | `FileProtectionType`. The entitlement `com.apple.developer.default-data-protection` sets the default class to Complete ([ARCHITECTURE.md §13.4](ARCHITECTURE.md#134-data-protection)) |

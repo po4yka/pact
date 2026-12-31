@@ -4,6 +4,7 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialBiometricKey
 import dev.po4yka.pact.core.ffi.generated.trial.TrialContactLink
 import dev.po4yka.pact.core.ffi.generated.trial.TrialDecision
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
@@ -22,9 +23,10 @@ import kotlinx.collections.immutable.toImmutableList
 
 /**
  * Copies the `TrialReview` record of the trial path (ADR-038) into the model of the screens. The
- * copy changes no value and takes no decision.
+ * copy changes no value and takes no decision. The core knows that the phone has no biometric key
+ * that can sign, and only the signer knows from [keyEnded] why there is none.
  */
-internal fun TrialReview.toModel(): PreparedRequest =
+internal fun TrialReview.toModel(keyEnded: () -> Boolean): PreparedRequest =
     PreparedRequest(
         historyRef = historyRef?.let(::HistoryRef),
         operationId = OperationId(operationId),
@@ -39,7 +41,22 @@ internal fun TrialReview.toModel(): PreparedRequest =
         permittedDecisions = permittedDecisions.map { it.toModel() }.toImmutableList(),
         authorizationPrompts = authorizationPrompts.toInt(),
         firstApprovalCommitted = firstApprovalCommitted,
+        biometricKey =
+            when (biometricKey) {
+                TrialBiometricKey.NOT_USED -> BiometricUse.NotUsed
+                TrialBiometricKey.READY -> BiometricUse.Ready
+                TrialBiometricKey.MISSING -> BiometricUse.Unusable(absence(keyEnded))
+                TrialBiometricKey.REPLACED -> BiometricUse.Unusable(BiometricKeyProblem.Replaced)
+                TrialBiometricKey.UNREADABLE -> BiometricUse.Unusable(BiometricKeyProblem.Unknown)
+            },
     )
+
+private fun absence(keyEnded: () -> Boolean): BiometricKeyProblem =
+    try {
+        if (keyEnded()) BiometricKeyProblem.Ended else BiometricKeyProblem.Off
+    } catch (_: DecisionException) {
+        BiometricKeyProblem.Unknown
+    }
 
 /** Copies the `TrialResult` record of the trial path into the model of the result screen. */
 internal fun TrialResult.toModel(): ResponseResult =
@@ -135,6 +152,7 @@ private fun TrialFactSubject.toModel(): FactSubject =
             FactSubject.Fresh(profile.toModel(), delaySeconds?.toLong())
         is TrialFactSubject.KeyData -> FactSubject.Keys(status.toModel())
         TrialFactSubject.TrustedDisplay -> FactSubject.TrustedDisplay
+        is TrialFactSubject.Authorization -> FactSubject.Authorization(biometric)
     }
 
 private fun TrialFactStatus.toModel(): FactStatus =
@@ -143,6 +161,7 @@ private fun TrialFactStatus.toModel(): FactStatus =
         TrialFactStatus.NEEDS_ATTENTION -> FactStatus.NeedsAttention
         TrialFactStatus.FAILED -> FactStatus.Failed
         TrialFactStatus.NOT_CHECKED -> FactStatus.NotChecked
+        TrialFactStatus.STATED -> FactStatus.Stated
     }
 
 private fun TrialTrustState.toModel(): TrustState =

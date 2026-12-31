@@ -377,4 +377,22 @@
     <string name="pairing_notice_refused">Pact không thể bắt đầu ghép đôi với câu trả lời này. Liên hệ thuộc liên kết giữa hai điện thoại, hoặc điện thoại này không còn chỗ cho thêm một liên hệ. Chọn câu trả lời khác hoặc xóa một liên hệ trước.</string>
     <string name="pairing_paused">Việc ghép đôi đang tạm dừng. Mở khóa Pact và mở lại phần ghép đôi để tiếp tục từ cùng bước đó.</string>
     <string name="prompt_pairing">Xác nhận ghép đôi</string>
+    <string name="biometric_key_stopped">Khóa sinh trắc học của bạn đã ngừng hoạt động vì dữ liệu sinh trắc học trên điện thoại này đã thay đổi. Hãy tạo khóa mới trong Cài đặt hoặc tắt khóa.</string>
+    <string name="biometric_key_stopped_title">Khóa sinh trắc học của bạn đã ngừng hoạt động</string>
+    <string name="approve_without_biometric_key">Chấp thuận không dùng khóa sinh trắc học</string>
+    <string name="approve_without_biometric_key_warning">Liên hệ sẽ thấy rằng bạn đã không dùng khóa sinh trắc học.</string>
+    <string name="fact_authorization">Ủy quyền</string>
+    <string name="fact_signed_biometric">Đã ký bằng khóa sinh trắc học của điện thoại này.</string>
+    <string name="fact_biometric_not_used">Khóa sinh trắc học của điện thoại này đã không được dùng.</string>
+    <string name="contact_reports_biometric_key">Điện thoại này báo có khóa sinh trắc học.</string>
+    <string name="do_not_expect_biometric_key">Không yêu cầu khóa sinh trắc học của điện thoại này</string>
+    <string name="do_not_expect_biometric_key_effect">Khi đó, chấp thuận không có khóa này sẽ không hiện cảnh báo. Gặp lại liên hệ sẽ đặt lại khóa.</string>
+    <string name="biometric_key_not_expected">Bạn không yêu cầu khóa này.</string>
+    <string name="pairing_new_biometric_key">Điện thoại này có khóa sinh trắc học mới.</string>
+    <string name="pairing_no_biometric_key">Điện thoại này báo không có khóa sinh trắc học.</string>
+    <string name="pairing_side_by_side">Chỉ xác nhận khi hai điện thoại đặt cạnh nhau.</string>
+    <string name="biometric_key_off">Khóa sinh trắc học đang tắt trên điện thoại này. Để dùng lại khóa với liên hệ này, hãy bật trong Cài đặt, rồi gặp liên hệ và thay đổi mối quan hệ. Trên màn hình ghép đôi, hãy chọn “Một liên hệ vẫn dùng điện thoại cũ”.</string>
+    <string name="biometric_key_review_ended">Dữ liệu sinh trắc học trên điện thoại này đã thay đổi nên khóa sinh trắc học đã ngừng hoạt động. Để dùng lại khóa với liên hệ này, hãy tạo khóa mới trong Cài đặt, rồi gặp liên hệ và thay đổi mối quan hệ. Trên màn hình ghép đôi, hãy chọn “Một liên hệ vẫn dùng điện thoại cũ”.</string>
+    <string name="biometric_key_replaced">Liên hệ này đã lưu một khóa sinh trắc học khác với khóa trên điện thoại này. Để dùng khóa này với liên hệ, hãy gặp nhau và thay đổi mối quan hệ. Trên màn hình ghép đôi, hãy chọn “Một liên hệ vẫn dùng điện thoại cũ”.</string>
+    <string name="biometric_key_unreadable">Hiện Pact không đọc được khóa sinh trắc học và không biết vì sao. Hãy thử lại sau.</string>
 </resources>

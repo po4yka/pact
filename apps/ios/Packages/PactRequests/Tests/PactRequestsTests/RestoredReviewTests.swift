@@ -8,6 +8,32 @@
     @testable import PactRequests
 
     @Suite struct RestoredReviewTests {
+        @Test func aReviewOfAStoredKeyIsReadAgainWhenTheUserOpensIt() async {
+            func saved(_ problem: BiometricKeyProblem) -> ResumedContact {
+                var review = makeReview()
+                review.biometricKey = .unusable(problem)
+                return ResumedContact(
+                    contact: savedContact(1),
+                    pending: false,
+                    outgoing: nil,
+                    review: review,
+                    reply: nil
+                )
+            }
+            let journal = FakeJournalSession()
+            let selection = saved(.off)
+            journal.state.withLock { $0.selected = selection }
+            let model = InboxModel(session: journal)
+            model.restore(selection, records: [])
+            await model.openIncoming()
+
+            let next = saved(.replaced)
+            journal.state.withLock { $0.selected = next }
+            model.back()
+            await model.openIncoming()
+            #expect(model.flow?.review.biometricKey == .unusable(.replaced))
+        }
+
         @Test(arguments: [true, false])
         func aRestoredRequestOpensAgainAfterAFailedDecision(stillOpen: Bool) async {
             func saved(_ review: ApprovalReview?) -> ResumedContact {

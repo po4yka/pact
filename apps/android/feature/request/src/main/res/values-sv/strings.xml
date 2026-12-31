@@ -383,4 +383,22 @@
     <string name="pairing_notice_refused">Pact kan inte starta en parkoppling med det här svaret. Kontakten ingår i en länk mellan två telefoner, eller så har den här telefonen inte plats för en kontakt till. Välj ett annat svar eller ta först bort en kontakt.</string>
     <string name="pairing_paused">Parkopplingen är pausad. Lås upp Pact och öppna parkopplingen igen för att fortsätta från samma steg.</string>
     <string name="prompt_pairing">Bekräfta parkopplingen</string>
+    <string name="biometric_key_stopped">Din biometriska nyckel har slutat fungera eftersom biometrin på den här telefonen har ändrats. Skapa en ny i Inställningar eller stäng av den.</string>
+    <string name="biometric_key_stopped_title">Din biometriska nyckel har slutat fungera</string>
+    <string name="approve_without_biometric_key">Godkänn utan den biometriska nyckeln</string>
+    <string name="approve_without_biometric_key_warning">Kontakten ser att du inte använde din biometriska nyckel.</string>
+    <string name="fact_authorization">Behörighet</string>
+    <string name="fact_signed_biometric">Signerat med den här telefonens biometriska nyckel.</string>
+    <string name="fact_biometric_not_used">Den här telefonens biometriska nyckel användes inte.</string>
+    <string name="contact_reports_biometric_key">Den här telefonen uppger en biometrisk nyckel.</string>
+    <string name="do_not_expect_biometric_key">Förvänta inte den här telefonens biometriska nyckel</string>
+    <string name="do_not_expect_biometric_key_effect">Ett godkännande utan nyckeln visar då ingen varning. Ett nytt möte med kontakten ställer in nyckeln igen.</string>
+    <string name="biometric_key_not_expected">Du förväntar inte den här nyckeln.</string>
+    <string name="pairing_new_biometric_key">Den här telefonen har en ny biometrisk nyckel.</string>
+    <string name="pairing_no_biometric_key">Den här telefonen uppger ingen biometrisk nyckel.</string>
+    <string name="pairing_side_by_side">Bekräfta bara när de två telefonerna ligger bredvid varandra.</string>
+    <string name="biometric_key_off">Den biometriska nyckeln är avstängd på den här telefonen. Om du vill använda en nyckel med den här kontakten igen slår du på den i Inställningar, träffar kontakten och ändrar relationen. Välj ”En kontakt med samma telefon” på parkopplingsskärmen.</string>
+    <string name="biometric_key_review_ended">Biometrin på den här telefonen har ändrats, så den biometriska nyckeln har slutat fungera. Om du vill använda en nyckel med den här kontakten igen skapar du en ny i Inställningar, träffar kontakten och ändrar relationen. Välj ”En kontakt med samma telefon” på parkopplingsskärmen.</string>
+    <string name="biometric_key_replaced">Den här kontakten har sparat en annan biometrisk nyckel än den på den här telefonen. Om du vill använda den här nyckeln med kontakten ska ni träffas och du ska ändra relationen. Välj ”En kontakt med samma telefon” på parkopplingsskärmen.</string>
+    <string name="biometric_key_unreadable">Pact kan inte läsa den biometriska nyckeln just nu och vet inte varför. Försök igen senare.</string>
 </resources>

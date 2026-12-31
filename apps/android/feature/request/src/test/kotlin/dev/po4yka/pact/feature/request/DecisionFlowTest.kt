@@ -4,6 +4,8 @@ package dev.po4yka.pact.feature.request
 
 import android.hardware.biometrics.BiometricPrompt
 import dev.po4yka.pact.core.ffi.AuthorizationStep
+import dev.po4yka.pact.core.ffi.BiometricKeyProblem
+import dev.po4yka.pact.core.ffi.BiometricUse
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
@@ -17,6 +19,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -38,6 +41,16 @@ class DecisionFlowTest {
             onStep(AuthorizationStep(2, 2))
             failure?.let { throw DecisionException(it) }
             return SignedAnswer(byteArrayOf(1, 2, 3), decision)
+        }
+
+        var withoutBiometricKey = 0
+
+        override suspend fun approveWithoutBiometricKey(
+            operationId: OperationId,
+            onStep: (AuthorizationStep) -> Unit,
+        ): SignedAnswer {
+            withoutBiometricKey++
+            return SignedAnswer(byteArrayOf(4), Decision.Approve)
         }
     }
 
@@ -64,6 +77,43 @@ class DecisionFlowTest {
             assertEquals(Decision.Approve, signed.answer.decision)
             assertEquals(listOf(OPERATION to Decision.Approve), decider.calls)
         }
+
+    @Test
+    fun theOrdinaryKeyIsOfferedOnlyWhenTheBiometricKeyCannotSign() = runTest {
+        val decider = FakeDecider()
+        fun flow(use: BiometricUse, failed: Boolean = false) =
+            DecisionFlow(request(prompts = 2).copy(biometricKey = use), decider, this, failed)
+        assertFalse(flow(BiometricUse.Ready).offersOrdinaryKey)
+        assertFalse(flow(BiometricUse.NotUsed, failed = true).offersOrdinaryKey)
+        assertTrue(flow(BiometricUse.Ready, failed = true).offersOrdinaryKey)
+
+        val unusable = flow(BiometricUse.Unusable(BiometricKeyProblem.Off))
+        unusable.select(Decision.Approve)
+        assertEquals(DecisionState.Reviewing, unusable.state.value)
+        unusable.selectOrdinary()
+        assertEquals(DecisionState.ConfirmingWithoutBiometricKey, unusable.state.value)
+        unusable.confirm()
+        advanceUntilIdle()
+        assertTrue(unusable.state.value is DecisionState.Signed)
+        assertEquals(1, decider.withoutBiometricKey)
+        assertTrue(decider.calls.isEmpty())
+    }
+
+    @Test
+    fun onlyAFailedBiometricApprovalCountsAgainstTheKey() = runTest {
+        val decider = FakeDecider().apply { failure = DecisionFailure.Cancelled }
+        decider.steps.complete(Unit)
+        val request = request(prompts = 2).copy(biometricKey = BiometricUse.Ready)
+        val declined = DecisionFlow(request, decider, this)
+        declined.select(Decision.Decline)
+        advanceUntilIdle()
+        assertFalse(declined.keyGaveNoSignature)
+        val approved = DecisionFlow(request, decider, this)
+        approved.select(Decision.Approve)
+        approved.confirm()
+        advanceUntilIdle()
+        assertTrue(approved.keyGaveNoSignature)
+    }
 
     @Test
     fun expiryStopsAnIdleDecisionAndCannotInterruptAPrompt() = runTest {

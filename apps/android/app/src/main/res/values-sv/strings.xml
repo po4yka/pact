@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact kunde inte öppna objektet. Stoppa skärminspelningen om den är igång och öppna sedan objektet igen.</string>
     <string name="import_retry">Öppna igen</string>
     <string name="import_close">Stäng</string>
+    <string name="biometric_key_setting">Biometrisk nyckel</string>
+    <string name="biometric_key_explain">Med den här nyckeln berättar ett godkännande för din kontakt att du bekräftade det med ansikte eller fingeravtryck. Lösenkoden öppnar inte nyckeln.</string>
+    <string name="biometric_key_unavailable">Pact kan inte använda stark biometri på den här telefonen och kan därför inte erbjuda nyckeln.</string>
+    <string name="biometric_key_make_new">Skapa en ny biometrisk nyckel</string>
+    <string name="biometric_key_change_failed">Pact kunde inte ändra nyckeln. Försök igen.</string>
+    <string name="biometric_key_after_change">När du har slagit på nyckeln eller skapat en ny ska du träffa varje kontakt som ska se den och ändra relationen. Välj ”En kontakt med samma telefon” på parkopplingsskärmen.</string>
+    <string name="biometric_key_turn_off_title">Stänga av den biometriska nyckeln?</string>
+    <string name="biometric_key_turn_off_message">Pact raderar nyckeln. En kontakt som förväntar sig den ser att dina nya godkännanden inte använder den. En sparad kontakt kan bara få en ny nyckel när ni träffas.</string>
+    <string name="biometric_key_turn_off">Stäng av nyckeln</string>
 </resources>

@@ -8,11 +8,11 @@ use crate::{
     capsule::{self, raw_signature},
     error::{
         Result,
-        TrialError::{Rejected, Stale},
+        TrialError::{Rejected, Stale, Unavailable},
     },
     exchange::TrialExchange,
-    journal::reading,
-    model::{TrialDecision, TrialResult, TrialReview},
+    journal::{Pin, reading},
+    model::{TrialBiometricKey, TrialDecision, TrialResult, TrialReview},
     native::TrialStep,
     pairing::fingerprint,
     session::{Decided, Operation, Reviewing, Session, operation_id},
@@ -21,7 +21,7 @@ use crate::{
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::{
     ContactLink, CriticalText, Decision, FreshnessProfile, KeyDataStatus, LocalReview,
-    PreparedApproval, ResultContext, SessionBinding, TrustState,
+    PinnedSigningBundle, PreparedApproval, ResultContext, SessionBinding, TrustState,
     binding::{Deadline, Direction},
     response::{ApprovalKey, Received},
 };
@@ -143,9 +143,30 @@ impl Session {
         };
         let approval = PreparedApproval::for_request(&mut request, now, local, binding)?;
         let mut review = TrialReview::try_from(&approval)?;
+        review.biometric_key = self.own_biometric_key(e, pair.relationship.as_bytes())?;
         self.describe_requester(&mut review, pair.relationship.as_bytes(), remote);
         self.operation = Operation::Reviewing(Box::new(Reviewing { request, approval }));
         Ok(review)
+    }
+
+    /// Whether an approval to this contact signs with the biometric key.
+    /// A key that the phone cannot read now must not stop the review: the
+    /// person can still decline, or approve with the ordinary key.
+    fn own_biometric_key(
+        &self,
+        e: &TrialExchange,
+        relationship: &[u8; 32],
+    ) -> Result<TrialBiometricKey> {
+        let Some(stored) = &self.journal.active(relationship)?.biometric.own else {
+            return Ok(TrialBiometricKey::NotUsed);
+        };
+        match e.own_biometric() {
+            Ok(Some(keys)) if keys == *stored => Ok(TrialBiometricKey::Ready),
+            Ok(Some(_)) => Ok(TrialBiometricKey::Replaced),
+            Ok(None) => Ok(TrialBiometricKey::Missing),
+            Err(Unavailable) => Ok(TrialBiometricKey::Unreadable),
+            Err(error) => Err(error),
+        }
     }
 
     fn describe_requester(&self, review: &mut TrialReview, relationship: &[u8; 32], remote: bool) {
@@ -168,11 +189,28 @@ impl Session {
     }
 
     /// Signs the decision and commits the reply before it returns the bytes.
+    /// An approval uses the biometric key that the contact stored.
     pub(crate) fn decide(
         &mut self,
         e: &TrialExchange,
         id: &[u8],
         decision: TrialDecision,
+    ) -> Result<Vec<u8>> {
+        self.sign_decision(e, id, decision, false)
+    }
+
+    /// Approves with the ordinary key although the contact stored a biometric
+    /// key. The contact sees which key signed.
+    pub(crate) fn approve_ordinary(&mut self, e: &TrialExchange, id: &[u8]) -> Result<Vec<u8>> {
+        self.sign_decision(e, id, TrialDecision::Approve, true)
+    }
+
+    fn sign_decision(
+        &mut self,
+        e: &TrialExchange,
+        id: &[u8],
+        decision: TrialDecision,
+        ordinary: bool,
     ) -> Result<Vec<u8>> {
         let id = operation_id(id)?;
         let decision = Decision::from(decision);
@@ -183,7 +221,8 @@ impl Session {
         }
         let pair = self.pairing.ready()?;
         let route = pair.route(Direction::Response, true);
-        let pins = pair.reply_pins(true);
+        let (key, biometric) = self.approval_key(e, decision, ordinary)?;
+        let pins = pair.reply_pins(true, biometric.as_ref());
         let now = reading(local_time(e)?)?;
         let Operation::Reviewing(reviewing) = &mut self.operation else {
             return Err(Stale);
@@ -192,12 +231,7 @@ impl Session {
         self.journal
             .check_remote(pair.relationship.as_bytes(), intent, now)?;
         let Reviewing { request, approval } = &mut **reviewing;
-        let pin = self.journal.active(pair.relationship.as_bytes())?;
-        let previous = pin
-            .live
-            .as_ref()
-            .filter(|live| pin.rotation.retired_operation(&live.content))
-            .map(|_| &pin.rotation);
+        let previous = previous_route(self.journal.active(pair.relationship.as_bytes())?);
         let retired = previous.is_some();
         let mut signer = NativeSigner::new(
             e,
@@ -205,7 +239,7 @@ impl Session {
             &self.journal.original,
             previous,
         );
-        let selected = (id, decision, ApprovalKey::Ordinary);
+        let selected = (id, decision, key);
         let response = approval.sign_response(request, &pins, &route, selected, &mut signer)?;
         let content = capsule::signed(
             &response.message,
@@ -226,6 +260,50 @@ impl Session {
         Ok(reply)
     }
 
+    /// The key of a decision, and for the biometric key its pinned bundle. An
+    /// approval uses the biometric key that the contact stored, unless the user
+    /// chose the ordinary key. A key that the phone replaced since the pairing
+    /// is not the key that the contact stored, so nothing is signed with it.
+    fn approval_key(
+        &self,
+        e: &TrialExchange,
+        decision: Decision,
+        ordinary: bool,
+    ) -> Result<(ApprovalKey, Option<PinnedSigningBundle>)> {
+        let pair = self.pairing.ready()?;
+        let saved = self.journal.active(pair.relationship.as_bytes())?;
+        let Some(stored) = &saved.biometric.own else {
+            return Ok((ApprovalKey::Ordinary, None));
+        };
+        if decision != Decision::Approve || ordinary {
+            return Ok((ApprovalKey::Ordinary, None));
+        }
+        if e.own_biometric()?.as_ref() != Some(stored) {
+            return Err(Unavailable);
+        }
+        let pin = pair.biometric_pin(true, self.pairing.cards()?.0, Some(stored))?;
+        Ok((ApprovalKey::Biometric, pin))
+    }
+
+    /// The facts of this device for a reply, and the biometric pin of the peer.
+    fn reply_context(&self, id: &[u8; 32]) -> Result<(ResultContext, Option<PinnedSigningBundle>)> {
+        let contact = self.journal.active(id)?;
+        let met = !self.journal.introductions.was_introduced(id) && contact.remote.is_none();
+        let keys = contact.biometric.peer.as_ref();
+        let facts = ResultContext {
+            contact: if met {
+                ContactLink::VerifiedInPerson
+            } else {
+                ContactLink::NotVerified
+            },
+            key_data: KeyDataStatus::Current,
+            expects_biometric_key: keys.is_some() && !contact.biometric.ignored,
+        };
+        let pair = self.pairing.ready()?;
+        let pin = pair.biometric_pin(false, self.pairing.cards()?.1, keys)?;
+        Ok((facts, pin))
+    }
+
     /// Opens the reply of the peer and makes the result.
     pub(crate) fn accept(&mut self, e: &TrialExchange, packet: &[u8]) -> Result<TrialResult> {
         match self.operation {
@@ -244,17 +322,8 @@ impl Session {
         };
         let id = route.relationship.as_bytes();
         let introduced = self.journal.introductions.was_introduced(id);
-        let remote = self.journal.active(id)?.remote.is_some();
-        let facts = ResultContext {
-            contact: if introduced || remote {
-                ContactLink::NotVerified
-            } else {
-                ContactLink::VerifiedInPerson
-            },
-            key_data: KeyDataStatus::Current,
-            expects_biometric_key: false,
-        };
-        let pins = self.pairing.ready()?.reply_pins(false);
+        let (facts, biometric) = self.reply_context(id)?;
+        let pins = self.pairing.ready()?.reply_pins(false, biometric.as_ref());
         let Operation::Pending(request) = &mut self.operation else {
             return Err(Stale);
         };
@@ -277,4 +346,12 @@ impl Session {
         self.operation = Operation::Done;
         Ok(outcome)
     }
+}
+
+/// The earlier route of a contact, while its open operation still uses it.
+fn previous_route(pin: &Pin) -> Option<&crate::rotation::State> {
+    pin.live
+        .as_ref()
+        .filter(|live| pin.rotation.retired_operation(&live.content))
+        .map(|_| &pin.rotation)
 }

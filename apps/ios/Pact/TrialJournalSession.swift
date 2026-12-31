@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactPlatform
     import PactRequests
     import Synchronization
 
@@ -102,6 +103,7 @@
             guard let saved = engine.withLock({ $0 as? any SavedTrialEngine }) else {
                 throw ApprovalError.cancelled
             }
+            try await confirmBiometricKey(for: action, on: saved)
             let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
             defer { continuation.finish() }
             if action.signs {
@@ -123,6 +125,25 @@
                 if failure == nil, error == .rejected { throw error }
                 throw failure ?? ApprovalError(error)
             }
+        }
+
+        /// A new remote pairing offers the biometric key, so it gets the check of a pairing in
+        /// person before its first file. A list or a resume would drop an expired invitation before
+        /// its own message, so only the stage is read.
+        private func confirmBiometricKey(
+            for action: PortableAction,
+            on saved: any SavedTrialEngine
+        ) async throws {
+            guard case .remote(let command, _, _, _) = action,
+                command == .create || command == .open
+            else { return }
+            do throws(TrialFailure) {
+                guard try await saved.remoteStage().isEmpty else { return }
+            } catch {
+                await replace(saved, after: error)
+                throw ApprovalError(error)
+            }
+            if let failure = await checkBiometricKey() { throw ApprovalError(failure) }
         }
 
         private func signRevocation(_ saved: any SavedTrialEngine, reason: String) async throws

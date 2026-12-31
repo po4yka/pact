@@ -108,6 +108,47 @@
         }
     }
 
+    /// The biometric key that the contact's phone reports, and the local action that stops the
+    /// expectation of it (ADR-054).
+    struct BiometricKeySection: View {
+        let contact: SavedContact
+        let model: SavedInbox
+        @State private var asks = false
+
+        var body: some View {
+            Section {
+                Text(requestsText("This phone reports a biometric key."))
+                    .accessibilityIdentifier("contact.biometricKey")
+                if contact.biometricKey == .reported {
+                    Button(requestsText("Do not expect the biometric key of this phone")) {
+                        asks = true
+                    }
+                    .accessibilityIdentifier("contact.stopExpectingBiometricKey")
+                    .confirmationDialog(
+                        Text(requestsText("Do not expect the biometric key of this phone")),
+                        isPresented: $asks,
+                        titleVisibility: .visible
+                    ) {
+                        Button(
+                            requestsText("Do not expect the biometric key of this phone"),
+                            role: .destructive
+                        ) {
+                            Task { await model.update(.stopExpectingBiometricKey(contact.id)) }
+                        }
+                    } message: {
+                        Text(
+                            requestsText(
+                                "An approval without this key then shows no warning. A new meeting with the contact sets the key again."
+                            )
+                        )
+                    }
+                } else {
+                    Text(requestsText("You do not expect this key."))
+                }
+            }
+        }
+    }
+
     /// The local name, the access, the actions and the requests of one contact. It closes when the
     /// contact leaves the list.
     struct ContactDetails: View {
@@ -142,6 +183,9 @@
             -> some View
         {
             Section { ContactCard(contact: contact) { enlarge(contact) } }
+            if contact.biometricKey != .none {
+                BiometricKeySection(contact: contact, model: model)
+            }
             Section {
                 LabeledContent {
                     Text(access(contact, in: snapshot).title)

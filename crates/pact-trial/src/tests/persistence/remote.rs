@@ -7,7 +7,13 @@ use crate::{
 };
 
 impl Phone {
-    fn remote(&self, action: Act, input: &[u8], text: &str, witness: &[u8]) -> Result<View> {
+    pub(super) fn remote(
+        &self,
+        action: Act,
+        input: &[u8],
+        text: &str,
+        witness: &[u8],
+    ) -> Result<View> {
         self.open().remote_pair(
             action,
             input.to_vec(),
@@ -16,11 +22,11 @@ impl Phone {
             self.native(),
         )
     }
-    fn step(&self, action: Act, bytes: &[u8]) -> View {
+    pub(super) fn step(&self, action: Act, bytes: &[u8]) -> View {
         self.remote(action, bytes, &format!("Phone {}", self.key), &[])
             .unwrap()
     }
-    fn code(&self, action: Act, other: &View) -> View {
+    pub(super) fn code(&self, action: Act, other: &View) -> View {
         self.remote(action, other.code.as_bytes(), "Signal", &[])
             .unwrap()
     }

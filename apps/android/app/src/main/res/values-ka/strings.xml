@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact-მა ეს ელემენტი ვერ გახსნა. თუ ეკრანის ჩაწერა ჩართულია, შეწყვიტეთ და ელემენტი ხელახლა გახსენით.</string>
     <string name="import_retry">ხელახლა გახსნა</string>
     <string name="import_close">დახურვა</string>
+    <string name="biometric_key_setting">ბიომეტრიული გასაღები</string>
+    <string name="biometric_key_explain">ამ გასაღებით დამტკიცება კონტაქტს ატყობინებს, რომ ის სახით ან თითის ანაბეჭდით დაადასტურეთ. პაროლი ამ გასაღებს არ ხსნის.</string>
+    <string name="biometric_key_unavailable">Pact ამ ტელეფონზე ძლიერ ბიომეტრიას ვერ იყენებს, ამიტომ ამ გასაღებს ვერ შემოგთავაზებთ.</string>
+    <string name="biometric_key_make_new">ახალი ბიომეტრიული გასაღების შექმნა</string>
+    <string name="biometric_key_change_failed">Pact-მა გასაღები ვერ შეცვალა. სცადეთ ხელახლა.</string>
+    <string name="biometric_key_after_change">გასაღების ჩართვის ან ახლის შექმნის შემდეგ შეხვდით ყველა კონტაქტს, ვინც ის უნდა ნახოს, და შეცვალეთ ურთიერთობა. დაწყვილების ეკრანზე აირჩიეთ „კონტაქტი იმავე ტელეფონით“.</string>
+    <string name="biometric_key_turn_off_title">გამოირთოს ბიომეტრიული გასაღები?</string>
+    <string name="biometric_key_turn_off_message">Pact გასაღებს წაშლის. კონტაქტი, რომელიც მას ელის, დაინახავს, რომ თქვენს ახალ დასტურებში ის არ გამოიყენება. შენახულ კონტაქტს ახალი გასაღები მხოლოდ შეხვედრისას შეუძლია მიიღოს.</string>
+    <string name="biometric_key_turn_off">გასაღების გამორთვა</string>
 </resources>

@@ -385,9 +385,11 @@
                     : requestsText("Check and sign as a remote contact")
             )
             guard case .remote(let next) = await model.portable(action, reason: reason) else {
-                editor.error = requestsText(
-                    "Cannot verify this step. Check the file, step, and selected contact. If the code from the other person does not pass the check, stop and contact them independently."
-                )
+                editor.error =
+                    model.authorizationFailure
+                    ?? requestsText(
+                        "Cannot verify this step. Check the file, step, and selected contact. If the code from the other person does not pass the check, stop and contact them independently."
+                    )
                 return
             }
             if [.open, .preview, .delegate].contains(command) && model.invitation == data {

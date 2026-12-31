@@ -6,6 +6,8 @@
 use crate::{
     capsule,
     error::{Result, TrialError::Rejected},
+    identity::Card,
+    meeting::{DOMAIN, core},
 };
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::{
@@ -17,10 +19,10 @@ use pact_protocol::{
     },
     response::ReplyPins,
 };
-use pact_trust::RelationshipPolicy;
+use pact_trust::{RelationshipPolicy, SigningKeys};
 use pact_types::{
-    Challenge, KeyBundleHash, MemberReference, PolicyHash, PolicyVersion, RelationshipId,
-    RequestId, ResponderSetHash, RoutingReference, UtcTime,
+    Challenge, KeyBundleHash, KeyPurpose, MemberReference, PolicyHash, PolicyVersion,
+    RelationshipId, RequestId, ResponderSetHash, RoutingReference, UtcTime,
 };
 use std::time::Duration;
 
@@ -184,8 +186,32 @@ impl Pair {
         Ok(bound)
     }
 
+    /// The pinned biometric bundle of one side (ADR-054). `keys` is what the
+    /// relationship stores for that side.
+    pub(crate) fn biometric_pin(
+        &self,
+        local: bool,
+        card: &Card,
+        keys: Option<&SigningKeys>,
+    ) -> Result<Option<PinnedSigningBundle>> {
+        let Some(keys) = keys else {
+            return Ok(None);
+        };
+        let device = if local { &self.local } else { &self.peer }.endpoint.device;
+        Ok(Some(PinnedSigningBundle::trial(
+            device,
+            core(card)?.biometric_hash(DOMAIN, keys)?,
+            KeyPurpose::BiometricApprovalSigning,
+            keys.verifying_key()?,
+        )))
+    }
+
     /// Returns the pins of a reply. The trial path has no confirmation key.
-    pub(crate) fn reply_pins(&self, outbound: bool) -> ReplyPins<'_> {
+    pub(crate) fn reply_pins<'a>(
+        &'a self,
+        outbound: bool,
+        biometric: Option<&'a PinnedSigningBundle>,
+    ) -> ReplyPins<'a> {
         let (sender, receiver) = if outbound {
             (&self.local, &self.peer)
         } else {
@@ -194,7 +220,7 @@ impl Pair {
         ReplyPins {
             recipient: receiver.member,
             signer: &sender.signer,
-            biometric: None,
+            biometric,
             head: sender.head,
             policy: POLICY_VERSION,
             confirmation: None,

@@ -44,6 +44,16 @@ public struct PairingPermission: Sendable, Equatable {
     }
 }
 
+/// The biometric key of the other phone in a pairing (ADR-054).
+public enum PairingKeyNote: Sendable, Equatable {
+    /// A new contact reports a biometric key.
+    case reported
+    /// A stored contact has a new biometric key.
+    case new
+    /// A stored contact reports no biometric key any more.
+    case removed
+}
+
 /// An unfinished pairing in person as the core saved it.
 public struct PairingProgress: Sendable, Equatable {
     /// The number of codes that the two phones show in turn.
@@ -69,6 +79,8 @@ public struct PairingProgress: Sendable, Equatable {
     public let prompts: Int
     /// The saved contact in the last step.
     public let contact: SavedContact?
+    /// What this pairing changes for the biometric key of the other phone (ADR-054).
+    public let keyNote: PairingKeyNote?
 
     /// Creates the state of a pairing.
     public init(
@@ -81,7 +93,8 @@ public struct PairingProgress: Sendable, Equatable {
         blocksReplaced: Bool = false,
         permissions: [PairingPermission] = [],
         prompts: Int = 0,
-        contact: SavedContact? = nil
+        contact: SavedContact? = nil,
+        keyNote: PairingKeyNote? = nil
     ) {
         self.initiator = initiator
         self.stage = stage
@@ -93,6 +106,7 @@ public struct PairingProgress: Sendable, Equatable {
         self.permissions = permissions
         self.prompts = prompts
         self.contact = contact
+        self.keyNote = keyNote
     }
 
     /// The number of the code that this phone shows now, from 1.
@@ -129,6 +143,16 @@ public struct PairingProgress: Sendable, Equatable {
         }
     }
 
+    extension PairingKeyNote {
+        init(_ note: TrialKeyNote) {
+            switch note {
+            case .reported: self = .reported
+            case .new: self = .new
+            case .removed: self = .removed
+            }
+        }
+    }
+
     extension PairingProgress {
         init(_ value: TrialPairing) {
             self.init(
@@ -143,7 +167,8 @@ public struct PairingProgress: Sendable, Equatable {
                     PairingPermission(intent: ApprovalIntent($0.kind), deferred: $0.deferred)
                 },
                 prompts: Int(value.prompts),
-                contact: value.contact.map(SavedContact.init)
+                contact: value.contact.map(SavedContact.init),
+                keyNote: value.biometricNote.map(PairingKeyNote.init)
             )
         }
     }

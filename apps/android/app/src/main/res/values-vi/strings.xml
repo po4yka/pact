@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact không mở được mục này. Nếu đang quay màn hình, hãy dừng lại, rồi mở mục này lần nữa.</string>
     <string name="import_retry">Mở lại</string>
     <string name="import_close">Đóng</string>
+    <string name="biometric_key_setting">Khóa sinh trắc học</string>
+    <string name="biometric_key_explain">Với khóa này, một chấp thuận cho liên hệ biết bạn đã xác nhận bằng khuôn mặt hoặc vân tay. Mật mã không mở được khóa này.</string>
+    <string name="biometric_key_unavailable">Pact không thể dùng sinh trắc học mạnh trên điện thoại này nên không thể cung cấp khóa này.</string>
+    <string name="biometric_key_make_new">Tạo khóa sinh trắc học mới</string>
+    <string name="biometric_key_change_failed">Pact không thể thay đổi khóa. Hãy thử lại.</string>
+    <string name="biometric_key_after_change">Sau khi bật khóa hoặc tạo khóa mới, hãy gặp từng liên hệ cần thấy khóa và thay đổi mối quan hệ. Trên màn hình ghép đôi, hãy chọn “Một liên hệ vẫn dùng điện thoại cũ”.</string>
+    <string name="biometric_key_turn_off_title">Tắt khóa sinh trắc học?</string>
+    <string name="biometric_key_turn_off_message">Pact sẽ xóa khóa. Liên hệ đang chờ khóa sẽ thấy các lần chấp thuận mới của bạn không dùng khóa. Liên hệ đã lưu chỉ nhận được khóa mới khi hai bên gặp nhau.</string>
+    <string name="biometric_key_turn_off">Tắt khóa</string>
 </resources>

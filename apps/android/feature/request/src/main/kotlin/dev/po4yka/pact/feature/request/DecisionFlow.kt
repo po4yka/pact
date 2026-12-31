@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.AuthorizationStep
+import dev.po4yka.pact.core.ffi.BiometricUse
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
@@ -25,6 +26,9 @@ sealed interface DecisionState {
 
     /** The confirmation step of an approval shows the terms again. */
     data object Confirming : DecisionState
+
+    /** The confirmation step of an approval with the ordinary key, which says that (ADR-054). */
+    data object ConfirmingWithoutBiometricKey : DecisionState
 
     /** The deadline passed before the user started a decision. */
     data object Expired : DecisionState
@@ -49,12 +53,27 @@ sealed interface DecisionState {
  * the screen never stays on the wait. After a failure the Rust core has ended the operation: the
  * host prepares the request again for a new review. It takes no protocol decision: the Rust core
  * checks the decision and the deadline again. No timer selects a decision.
+ *
+ * The biometric key of ADR-054 signs an approval when the contact stored it. The separate action
+ * with the ordinary key is there only when the biometric key cannot sign, or [biometricFailed] says
+ * that it gave no signature for this request.
  */
 class DecisionFlow(
     private val request: PreparedRequest,
     private val decider: RequestDecider,
     private val scope: CoroutineScope,
+    biometricFailed: Boolean = false,
 ) {
+    /** Whether the user can approve with the ordinary key instead of the biometric key. */
+    val offersOrdinaryKey: Boolean =
+        Decision.Approve in request.permittedDecisions &&
+            (request.biometricKey is BiometricUse.Unusable ||
+                (biometricFailed && request.biometricKey == BiometricUse.Ready))
+
+    /** True after an approval with the biometric key gave no signature. */
+    var keyGaveNoSignature: Boolean = false
+        private set
+
     private val mutableState = MutableStateFlow<DecisionState>(DecisionState.Reviewing)
 
     /** The current state. */
@@ -63,6 +82,7 @@ class DecisionFlow(
     /** Selects [decision] on the review screen. A decision that is not permitted does nothing. */
     fun select(decision: Decision) {
         if (decision !in request.permittedDecisions) return
+        if (decision == Decision.Approve && request.biometricKey is BiometricUse.Unusable) return
         if (decision == Decision.Approve) {
             mutableState.update {
                 if (it == DecisionState.Reviewing) DecisionState.Confirming else it
@@ -72,10 +92,18 @@ class DecisionFlow(
         }
     }
 
+    /** Selects the approval with the ordinary key, if the flow offers it. */
+    fun selectOrdinary() {
+        if (!offersOrdinaryKey) return
+        mutableState.update {
+            if (it == DecisionState.Reviewing) DecisionState.ConfirmingWithoutBiometricKey else it
+        }
+    }
+
     /** Only an idle review can expire here. Rust checks a decision already in progress. */
     internal fun expire() {
         mutableState.update {
-            if (it == DecisionState.Reviewing || it == DecisionState.Confirming) {
+            if (it == DecisionState.Reviewing || it.confirming) {
                 DecisionState.Expired
             } else it
         }
@@ -83,28 +111,47 @@ class DecisionFlow(
 
     /** The approve action of the confirmation step. */
     fun confirm() {
-        sign(Decision.Approve, from = DecisionState.Confirming)
+        val step = mutableState.value
+        if (step.confirming) sign(Decision.Approve, from = step)
     }
 
     /** "Cancel" of the confirmation step: back to the review, with no decision. */
     fun cancelConfirmation() {
-        mutableState.update { if (it == DecisionState.Confirming) DecisionState.Reviewing else it }
+        mutableState.update { if (it.confirming) DecisionState.Reviewing else it }
+    }
+
+    private suspend fun answer(
+        from: DecisionState,
+        decision: Decision,
+        onStep: (AuthorizationStep) -> Unit,
+    ): SignedAnswer =
+        if (from == DecisionState.ConfirmingWithoutBiometricKey) {
+            decider.approveWithoutBiometricKey(request.operationId, onStep)
+        } else {
+            decider.decide(request.operationId, decision, onStep)
+        }
+
+    /** Remembers an approval that the biometric key did not sign. */
+    private fun noteFailure(from: DecisionState, failure: DecisionFailure) {
+        if (from == DecisionState.Confirming && request.biometricKey == BiometricUse.Ready) {
+            keyGaveNoSignature = failure.stopsTheKey
+        }
     }
 
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
     private fun sign(decision: Decision, from: DecisionState) {
         if (!mutableState.compareAndSet(from, DecisionState.Authorizing(decision, null))) return
+        val onStep: (AuthorizationStep) -> Unit = { step ->
+            mutableState.update {
+                if (it is DecisionState.Authorizing) it.copy(step = step) else it
+            }
+        }
         scope.launch {
             val end =
                 try {
-                    val answer =
-                        decider.decide(request.operationId, decision) { step ->
-                            mutableState.update {
-                                if (it is DecisionState.Authorizing) it.copy(step = step) else it
-                            }
-                        }
-                    DecisionState.Signed(answer)
+                    DecisionState.Signed(answer(from, decision, onStep))
                 } catch (failure: DecisionException) {
+                    noteFailure(from, failure.failure)
                     DecisionState.Failed(failure.failure, failure.opensAt)
                 } catch (cancelled: CancellationException) {
                     mutableState.value = DecisionState.Failed(DecisionFailure.Cancelled)
@@ -116,3 +163,17 @@ class DecisionFlow(
         }
     }
 }
+
+/** One of the two confirmation steps of an approval. */
+val DecisionState.confirming: Boolean
+    get() = this == DecisionState.Confirming || this == DecisionState.ConfirmingWithoutBiometricKey
+
+/** A failure of the prompt or of the key, not of the request or of its deadline. */
+internal val DecisionFailure.stopsTheKey: Boolean
+    get() =
+        this == DecisionFailure.Cancelled ||
+            this == DecisionFailure.Failed ||
+            this == DecisionFailure.Timeout ||
+            this == DecisionFailure.Lockout ||
+            this == DecisionFailure.Unavailable ||
+            this == DecisionFailure.BiometricKeyEnded

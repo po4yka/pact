@@ -16,12 +16,13 @@ use crate::{
         TrialError::{Rejected, Stale},
     },
     identity::Card,
+    journal::Biometric,
     journal::{Id, Journal, Pin, Secret},
     pair::POLICY_VERSION,
 };
 use pact_crypto::{secret::SecretBytes, vault::digest};
 use pact_protocol::pairing::{Commitment, Exchange, Package, Party, Role};
-use pact_trust::RelationshipPolicy;
+use pact_trust::{RelationshipPolicy, SigningKeys};
 use zeroize::Zeroizing;
 
 /// The intent types of the trial path, and the types with a deferred answer.
@@ -67,19 +68,30 @@ pub(super) fn stored_policy(bytes: &[u8]) -> Result<RelationshipPolicy> {
 
 impl Pending {
     /// Makes the first code. The policy of the trial permits each intent type.
-    pub(super) fn start(local: &Local<'_>, choice: Choice) -> Result<Self> {
+    pub(super) fn start(
+        local: &Local<'_>,
+        choice: Choice,
+        biometric: Option<SigningKeys>,
+    ) -> Result<Self> {
         local.journal.check_choice(&choice)?;
         let policy = RelationshipPolicy::new(POLICY_VERSION, &INTENTS, &DEFERRED, false)?;
         let mut pending = Self::initiate(choice, policy)?;
+        pending.own.biometric = biometric;
         pending.output = wire::items(&pending.own_party(&local.card)?, pending.role)?;
         Ok(pending)
     }
 
     /// Reads the first code and makes the answer to it.
-    pub(super) fn join(local: &Local<'_>, choice: Choice, packet: &[u8]) -> Result<Self> {
+    pub(super) fn join(
+        local: &Local<'_>,
+        choice: Choice,
+        biometric: Option<SigningKeys>,
+        packet: &[u8],
+    ) -> Result<Self> {
         local.journal.check_choice(&choice)?;
         let (commitment, package) = wire::read_items(packet)?;
         let mut pending = Self::new(Role::Responder, choice, commitment.pairing)?;
+        pending.own.biometric = biometric;
         pending.accept_items(local, &commitment, &package)?;
         pending.output = wire::items(&pending.own_party(&local.card)?, pending.role)?;
         pending.input = digest(packet).to_vec();
@@ -256,6 +268,11 @@ impl Pending {
             evidence: Vec::new(),
             rotation: crate::rotation::State::default(),
             live: None,
+            biometric: Biometric {
+                own: self.own.biometric.clone(),
+                peer: terms.biometric.clone(),
+                ignored: false,
+            },
         })
     }
 }

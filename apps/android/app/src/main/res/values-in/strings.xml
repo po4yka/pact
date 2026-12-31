@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact tidak dapat membuka item ini. Hentikan perekaman layar jika aktif, lalu buka item ini lagi.</string>
     <string name="import_retry">Buka lagi</string>
     <string name="import_close">Tutup</string>
+    <string name="biometric_key_setting">Kunci biometrik</string>
+    <string name="biometric_key_explain">Dengan kunci ini, persetujuan memberi tahu kontak bahwa Anda mengonfirmasinya dengan wajah atau sidik jari. Kode sandi tidak membuka kunci ini.</string>
+    <string name="biometric_key_unavailable">Pact tidak dapat menggunakan biometrik yang kuat di ponsel ini, sehingga tidak dapat menawarkan kunci ini.</string>
+    <string name="biometric_key_make_new">Buat kunci biometrik baru</string>
+    <string name="biometric_key_change_failed">Pact tidak dapat mengubah kunci. Coba lagi.</string>
+    <string name="biometric_key_after_change">Setelah menyalakan kunci atau membuat yang baru, temui setiap kontak yang perlu melihatnya dan ubah hubungannya. Di layar pemasangan, pilih “Kontak dengan ponsel yang sama”.</string>
+    <string name="biometric_key_turn_off_title">Matikan kunci biometrik?</string>
+    <string name="biometric_key_turn_off_message">Pact menghapus kunci. Kontak yang mengharapkannya akan melihat bahwa persetujuan baru Anda tidak memakainya. Kontak tersimpan hanya bisa mendapat kunci baru saat Anda bertemu.</string>
+    <string name="biometric_key_turn_off">Matikan kunci</string>
 </resources>

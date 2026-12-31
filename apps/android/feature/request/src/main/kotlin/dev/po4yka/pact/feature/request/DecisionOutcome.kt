@@ -198,6 +198,7 @@ private val DecisionFailure.title: Int
             DecisionFailure.OutcomeUnknown -> R.string.failure_unknown_title
             DecisionFailure.Internal -> R.string.failure_internal_title
             DecisionFailure.NotOpen -> R.string.request_not_open_title
+            DecisionFailure.BiometricKeyEnded -> R.string.biometric_key_stopped_title
         }
 
 @get:StringRes
@@ -213,4 +214,5 @@ private val DecisionFailure.sentence: Int
             DecisionFailure.OutcomeUnknown -> R.string.failure_unknown
             DecisionFailure.Internal -> R.string.failure_internal
             DecisionFailure.NotOpen -> R.string.request_not_open_title
+            DecisionFailure.BiometricKeyEnded -> R.string.biometric_key_stopped
         }

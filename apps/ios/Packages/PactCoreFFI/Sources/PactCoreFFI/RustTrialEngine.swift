@@ -10,6 +10,7 @@
     final class RustTrialEngine: TrialEngine {
         let management: (any TrialManagementSigner)?
         let exchange: TrialExchange
+        let signer: any TrialSigner
         let authorizationPrompts: Int
         let journal: (any TrialJournal)?
         private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
@@ -22,6 +23,7 @@
                 self.journal = journal
                 self.authorizationPrompts = authorizationPrompts
                 management = signer as? any TrialManagementSigner
+                self.signer = signer
                 let native = TrialNativeBridge(signer: signer)
                 exchange = try TrialExchange.persistent(
                     native: native,
@@ -102,7 +104,8 @@
         }
 
         func review(capsule: Data) async throws(TrialFailure) -> ApprovalReview {
-            try await run { ApprovalReview(try $0.review(capsule: capsule)) }
+            let signer = signer
+            return try await run { ApprovalReview(try $0.review(capsule: capsule), signer: signer) }
         }
 
         func decide(
@@ -168,6 +171,24 @@
         func signQuantum(message: Data, step: TrialStep) throws -> Data {
             try bridged { () throws(TrialFailure) in
                 try signer.signQuantum(message, step: AuthorizationStep(step))
+            }
+        }
+
+        func biometricKeys() throws -> TrialPublicKeys? {
+            try bridged { () throws(TrialFailure) in
+                try signer.biometricKeys().map(TrialPublicKeys.init)
+            }
+        }
+
+        func signBiometricClassic(message: Data, step: TrialStep) throws -> Data {
+            try bridged { () throws(TrialFailure) in
+                try signer.signBiometricClassic(message, step: AuthorizationStep(step))
+            }
+        }
+
+        func signBiometricQuantum(message: Data, step: TrialStep) throws -> Data {
+            try bridged { () throws(TrialFailure) in
+                try signer.signBiometricQuantum(message, step: AuthorizationStep(step))
             }
         }
 
@@ -246,7 +267,7 @@
     }
 
     extension ApprovalReview {
-        init(_ review: TrialReview) {
+        init(_ review: TrialReview, signer: any TrialSigner) {
             let keyDataCurrent: Bool =
                 switch review.keyData {
                 case .current: true
@@ -266,7 +287,8 @@
                 authorizationPrompts: Int(review.authorizationPrompts),
                 firstApprovalCommitted: review.firstApprovalCommitted,
                 trustedConfirmationRequired: review.trustedConfirmationRequired,
-                requesterFingerprint: review.requesterFingerprint
+                requesterFingerprint: review.requesterFingerprint,
+                biometricKey: ApprovalBiometricKey(review.biometricKey, signer: signer)
             )
         }
     }
@@ -384,6 +406,7 @@
             case .needsAttention: self = .needsAttention
             case .failed: self = .failed
             case .notChecked: self = .notChecked
+            case .stated: self = .stated
             }
         }
     }
@@ -408,6 +431,7 @@
                     }
                 self = .keyData(current: current)
             case .trustedDisplay: self = .trustedDisplay
+            case .authorization(let biometric): self = .authorization(biometric: biometric)
             }
         }
     }

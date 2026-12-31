@@ -11,7 +11,9 @@ mod items;
 mod state;
 mod wire;
 
-pub(crate) use items::{DOMAIN, Met, core, state as identity_state};
+pub(crate) use items::{
+    DOMAIN, Met, core, read_biometric, signing_keys, state as identity_state, write_biometric,
+};
 pub(crate) use state::{MAX_STATE, Pending};
 
 use crate::{
@@ -98,6 +100,21 @@ pub struct TrialPairing {
     pub prompts: u8,
     /// The stored contact in the last step.
     pub contact: Option<TrialContact>,
+    /// What this pairing changes for the biometric key of the other phone,
+    /// which the user must know before the confirmation.
+    pub biometric_note: Option<TrialKeyNote>,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The biometric key of
+/// the other phone in a pairing (ADR-054).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum TrialKeyNote {
+    /// A new contact reports a biometric key.
+    Reported,
+    /// A stored contact has a new biometric key.
+    New,
+    /// A stored contact reports no biometric key any more.
+    Removed,
 }
 
 impl fmt::Debug for TrialPairing {
@@ -141,6 +158,30 @@ pub(crate) fn kind(intent: u64) -> Result<TrialIntentKind> {
 }
 
 impl Pending {
+    /// What this pairing changes for the biometric key of the other phone,
+    /// before the user confirms. A meeting with a new contact also completes a
+    /// remote contact with the same card, and ends its stored key.
+    fn key_note(&self, journal: &Journal, replaced: Option<&Pin>) -> Option<TrialKeyNote> {
+        let (card, terms) = self.peer.as_ref()?;
+        if self.stage == Stage::Done {
+            return None;
+        }
+        let replaced = replaced.or_else(|| {
+            journal
+                .pins
+                .iter()
+                .find(|pin| pin.gives_way(&self.choice, &card.bytes))
+        });
+        let stored = replaced.and_then(|pin| pin.biometric.peer.as_ref());
+        match (stored, terms.biometric.as_ref()) {
+            (Some(old), Some(new)) if old == new => None,
+            (_, Some(_)) if replaced.is_some() => Some(TrialKeyNote::New),
+            (_, Some(_)) => Some(TrialKeyNote::Reported),
+            (Some(_), None) => Some(TrialKeyNote::Removed),
+            (None, None) => None,
+        }
+    }
+
     fn view(&self, journal: &Journal, prompts: u8) -> Result<TrialPairing> {
         let stage = match self.stage {
             Stage::Items => TrialPairingStage::Offer,
@@ -157,6 +198,7 @@ impl Pending {
             (choice, _) => choice.contact().copied(),
         };
         let replaced = replaced.as_ref().and_then(pin);
+        let biometric_note = self.key_note(journal, replaced);
         let mut permissions = Vec::new();
         if let Some(policy) = self.policy.as_ref().filter(|_| peer.is_some()) {
             for intent in policy.intents() {
@@ -186,6 +228,7 @@ impl Pending {
                     .transpose()?,
                 _ => None,
             },
+            biometric_note,
         })
     }
 }
@@ -284,7 +327,8 @@ impl TrialExchange {
         let name = checked_name(&device_name)?;
         self.run(move |s| {
             s.check_new_pairing(self, &name)?;
-            let pending = Pending::start(&Local::new(&s.journal)?, choice.try_into()?)?;
+            let biometric = self.own_biometric()?;
+            let pending = Pending::start(&Local::new(&s.journal)?, choice.try_into()?, biometric)?;
             s.keep(self, pending, None)
         })
     }
@@ -309,7 +353,9 @@ impl TrialExchange {
         let name = checked_name(&device_name)?;
         self.run(move |s| {
             s.check_new_pairing(self, &name)?;
-            let pending = Pending::join(&Local::new(&s.journal)?, choice.try_into()?, &packet)?;
+            let biometric = self.own_biometric()?;
+            let local = Local::new(&s.journal)?;
+            let pending = Pending::join(&local, choice.try_into()?, biometric, &packet)?;
             s.keep(self, pending, None)
         })
     }

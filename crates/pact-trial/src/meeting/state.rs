@@ -3,7 +3,7 @@
 //! The unfinished pairing in the encrypted journal. It has the exact bytes of
 //! the last packet, so a resend makes no new signature.
 
-use super::items::{DOMAIN, Terms, party};
+use super::items::{DOMAIN, Terms, party, read_biometric, write_biometric};
 use crate::{
     capsule,
     error::{
@@ -23,6 +23,8 @@ use zeroize::{Zeroize, Zeroizing};
 pub(crate) const MAX_STATE: usize = 65_536;
 const MAX_CARD: usize = 8192;
 const FIELDS: u64 = 12;
+/// The fields with a biometric key (ADR-054).
+const KEYED_FIELDS: u64 = 13;
 
 /// What the user selected before the pairing.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -207,9 +209,16 @@ impl Pending {
         self.stage != Stage::Done
     }
 
+    /// The last field is there only with a biometric key, so that a pairing
+    /// without one keeps its form.
     pub(crate) fn encode(&self) -> Result<Secret> {
         let mut w = Writer::with_cleanup(Zeroize::zeroize);
-        w.array(FIELDS)?;
+        let biometric = [
+            self.own.biometric.as_ref(),
+            self.peer.as_ref().and_then(|(_, t)| t.biometric.as_ref()),
+        ];
+        let keyed = biometric.iter().any(Option::is_some);
+        w.array(if keyed { KEYED_FIELDS } else { FIELDS })?;
         w.uint(self.role.value())?;
         self.choice.write(&mut w)?;
         let stage = Stage::ALL.iter().position(|s| *s == self.stage);
@@ -236,6 +245,12 @@ impl Pending {
         w.bytes(self.answer.as_ref().map_or(&[][..], |id| id.as_slice()))?;
         w.bytes(&self.input)?;
         w.bytes(&self.output)?;
+        if keyed {
+            w.array(2)?;
+            for keys in biometric {
+                write_biometric(&mut w, keys)?;
+            }
+        }
         Ok(Zeroizing::new(w.finish()))
     }
 
@@ -244,12 +259,12 @@ impl Pending {
             return Err(Rejected);
         }
         let mut r = Reader::new(bytes);
-        r.array(FIELDS)?;
+        let fields = r.array_in(FIELDS..=KEYED_FIELDS)?;
         let role = Role::from_value(r.uint()?)?;
         let choice = Choice::read(&mut r)?;
         let stage = usize::try_from(r.uint()?).map_err(|_| Rejected)?;
         let pairing = PairingId::from_bytes(r.fixed()?);
-        let pending = Self {
+        let mut pending = Self {
             role,
             choice,
             stage: *Stage::ALL.get(stage).ok_or(Rejected)?,
@@ -269,6 +284,15 @@ impl Pending {
             input: r.bytes(64)?.to_vec(),
             output: r.bytes(MAX_STATE)?.to_vec(),
         };
+        if fields > FIELDS {
+            r.array(2)?;
+            pending.own.biometric = read_biometric(&mut r)?;
+            match (read_biometric(&mut r)?, &mut pending.peer) {
+                (Some(keys), Some((_, terms))) => terms.biometric = Some(keys),
+                (Some(_), None) => return Err(Rejected),
+                (None, _) => (),
+            }
+        }
         r.finish()?;
         pending.check()?;
         Ok(pending)
@@ -309,6 +333,7 @@ fn read_values(r: &mut Reader<'_>, pairing: PairingId) -> Result<Terms> {
         pairing,
         nonce: r.fixed()?,
         route: RoutingReference::from_bytes(r.fixed()?),
+        biometric: None,
     })
 }
 

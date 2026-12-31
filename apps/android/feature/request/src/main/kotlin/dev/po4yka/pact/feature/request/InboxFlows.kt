@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.HistoryRef
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.SavedContact
@@ -22,6 +23,9 @@ internal class InboxFlows(private val session: RequestSession, private val scope
     private var reviewScope: CoroutineScope? = null
     private var pairingScope: CoroutineScope? = null
     private var pairing: PairingModel? = null
+
+    /** The request for which the biometric key gave no signature (ADR-054). */
+    private var biometricFailed: HistoryRef? = null
 
     /** True when a lock pauses the pairing. */
     val pausesPairing: Boolean
@@ -56,12 +60,19 @@ internal class InboxFlows(private val session: RequestSession, private val scope
         return RequestRoute.Pairing(flow)
     }
 
+    /** The next review of a request whose biometric approval failed offers the ordinary key. */
     fun review(request: PreparedRequest, onDecision: (DecisionState) -> Unit): RequestRoute.Review {
         stopReview()
         val flowScope = childScope()
-        val flow = DecisionFlow(request, session, flowScope)
+        val failed = request.historyRef != null && request.historyRef == biometricFailed
+        val flow = DecisionFlow(request, session, flowScope, failed)
         reviewScope = flowScope
-        flowScope.launch { flow.state.collect { onDecision(it) } }
+        flowScope.launch {
+            flow.state.collect {
+                if (flow.keyGaveNoSignature) biometricFailed = request.historyRef
+                onDecision(it)
+            }
+        }
         return RequestRoute.Review(request, flow)
     }
 

@@ -15,10 +15,14 @@
         private let classicManagement = P256.Signing.PrivateKey()
         private let quantumManagement: MLDSA87.PrivateKey
         private let state = Mutex<(steps: [AuthorizationStep], cancelAt: Int?)>(([], nil))
+        /// The biometric key of ADR-054, if this phone turned it on.
+        private let biometric: (classic: P256.Signing.PrivateKey, quantum: MLDSA87.PrivateKey)?
 
         var steps: [AuthorizationStep] { state.withLock { $0.steps } }
 
-        init(cancelAt: Int? = nil) throws {
+        init(cancelAt: Int? = nil, biometricKey: Bool = false) throws {
+            biometric =
+                biometricKey ? (P256.Signing.PrivateKey(), try MLDSA87.PrivateKey()) : nil
             quantum = try MLDSA87.PrivateKey()
             quantumManagement = try MLDSA87.PrivateKey()
             state.withLock { $0.cancelAt = cancelAt }
@@ -66,6 +70,37 @@
             do { return try quantum.signature(for: message) } catch { throw .unavailable }
         }
 
+        func biometricKeyProblem() -> BiometricKeyProblem { .off }
+
+        func biometricKeys() throws(TrialFailure) -> TrialKeys? {
+            biometric.map {
+                TrialKeys(
+                    classic: $0.classic.publicKey.x963Representation,
+                    quantum: $0.quantum.publicKey.rawRepresentation
+                )
+            }
+        }
+
+        func signBiometricClassic(_ message: Data, step: AuthorizationStep)
+            throws(TrialFailure) -> Data
+        {
+            try record(step)
+            guard let biometric else { throw .unavailable }
+            do { return try biometric.classic.signature(for: message).derRepresentation } catch {
+                throw .unavailable
+            }
+        }
+
+        func signBiometricQuantum(_ message: Data, step: AuthorizationStep)
+            throws(TrialFailure) -> Data
+        {
+            try record(step)
+            guard let biometric else { throw .unavailable }
+            do { return try biometric.quantum.signature(for: message) } catch {
+                throw .unavailable
+            }
+        }
+
         /// Forgets the steps of the pairing.
         func clear() { state.withLock { $0.steps = [] } }
 
@@ -90,8 +125,12 @@
         let answerer: any TrialEngine
 
         init() throws {
+            try self.init(answererBiometricKey: false)
+        }
+
+        private init(answererBiometricKey: Bool) throws {
             requesterSigner = try SoftwareTrialSigner()
-            answererSigner = try SoftwareTrialSigner()
+            answererSigner = try SoftwareTrialSigner(biometricKey: answererBiometricKey)
             requester = try TrialEngines.make(signer: requesterSigner, authorizationPrompts: 2)
             answerer = try TrialEngines.make(signer: answererSigner, authorizationPrompts: 2)
         }
@@ -160,6 +199,29 @@
             #expect(outcome.decision == .approve)
             #expect(outcome.headline == nil)
             #expect(outcome.facts.allSatisfy { $0.status == .confirmed })
+        }
+
+        @Test func theRequesterSeesWhichKeySignedAnApproval() async throws {
+            let keyed = try TrialEngineTests(answererBiometricKey: true)
+            try await keyed.pair()
+            for biometric in [true, false] {
+                let capsule = try await keyed.requester.requestContactCheck()
+                let review = try await keyed.answerer.review(capsule: capsule)
+                #expect(review.biometricKey == .ready)
+                let reply =
+                    biometric
+                    ? try await keyed.answerer.decide(review.operationID, decision: .approve)
+                    : try await keyed.answerer.approveWithoutBiometricKey(review.operationID)
+                let outcome = try await keyed.requester.accept(reply: reply)
+                #expect(
+                    outcome.facts.contains(
+                        ResultFact(
+                            subject: .authorization(biometric: biometric),
+                            status: biometric ? .stated : .needsAttention
+                        )
+                    )
+                )
+            }
         }
 
         @Test func exactPaymentTermsReachTheResponder() async throws {

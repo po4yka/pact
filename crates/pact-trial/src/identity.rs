@@ -18,6 +18,7 @@ use pact_crypto::{
     vault::{SystemEntropy, digest},
 };
 use pact_protocol::{CriticalText, PinnedSigningBundle, TrustHead, binding::Endpoint};
+use pact_trust::SigningKeys;
 use pact_types::{
     DeviceEpoch, DeviceId, KeyBundleHash, KeyPurpose, MemberReference, RoutingReference,
     TrustStateHash, TrustStateVersion,
@@ -287,4 +288,29 @@ fn signing_hash(
     w.uint(usage)?;
     w.uint(1)?;
     Ok(KeyBundleHash::from_bytes(digest(&w.finish())))
+}
+
+/// The content of one side of a remote pairing: its card, or with a biometric
+/// key (ADR-054) the card and the key bundle. The transcript binds both.
+pub(crate) fn side(card: &[u8], biometric: Option<&SigningKeys>) -> Result<Vec<u8>> {
+    let Some(keys) = biometric else {
+        return Ok(card.to_vec());
+    };
+    let mut w = Writer::default();
+    w.array(2)?;
+    w.bytes(card)?;
+    w.bytes(&keys.encode_biometric()?)?;
+    Ok(w.finish())
+}
+
+/// The card and the biometric key of [`side`]. A card is an array of 8 items.
+pub(crate) fn read_side(content: &[u8]) -> Result<(&[u8], Option<SigningKeys>)> {
+    let mut r = Reader::new(content);
+    if r.array(2).is_err() {
+        return Ok((content, None));
+    }
+    let card = r.bytes(8192)?;
+    let keys = SigningKeys::decode_biometric(r.bytes(SigningKeys::MAX_BIOMETRIC_LEN)?)?;
+    r.finish()?;
+    Ok((card, Some(keys)))
 }

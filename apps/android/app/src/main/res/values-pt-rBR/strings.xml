@@ -28,4 +28,13 @@
     <string name="import_unavailable">O Pact não conseguiu abrir este item. Interrompa a gravação de tela, se estiver ativa, e abra o item de novo.</string>
     <string name="import_retry">Abrir de novo</string>
     <string name="import_close">Fechar</string>
+    <string name="biometric_key_setting">Chave biométrica</string>
+    <string name="biometric_key_explain">Com essa chave, uma aprovação informa ao contato que você a confirmou com seu rosto ou sua digital. O código não abre essa chave.</string>
+    <string name="biometric_key_unavailable">O Pact não pode usar uma biometria forte neste telefone, então não pode oferecer essa chave.</string>
+    <string name="biometric_key_make_new">Criar uma nova chave biométrica</string>
+    <string name="biometric_key_change_failed">O Pact não conseguiu alterar a chave. Tente novamente.</string>
+    <string name="biometric_key_after_change">Depois de ativar a chave ou criar uma nova, encontre cada contato que deve vê-la e altere o relacionamento. Na tela de emparelhamento, selecione “Um contato com o mesmo celular”.</string>
+    <string name="biometric_key_turn_off_title">Desativar a chave biométrica?</string>
+    <string name="biometric_key_turn_off_message">O Pact apaga a chave. Um contato que a espere verá que suas novas aprovações não a usam. Um contato salvo só pode receber uma chave nova em um encontro.</string>
+    <string name="biometric_key_turn_off">Desativar a chave</string>
 </resources>

@@ -123,20 +123,21 @@ impl ResponseSigner for NativeSigner<'_> {
         message: &[u8],
         step: AuthorizationStep,
     ) -> std::result::Result<Vec<u8>, ErrorCategory> {
-        if bundle != ApprovalKey::Ordinary {
-            return Err(ErrorCategory::UnsupportedCapability);
-        }
         let step = TrialStep::from(step);
-        match key {
-            SignatureKey::Classic => {
-                let der = self
-                    .exchange
-                    .callback(|n| n.sign_classic(message.to_vec(), step))?;
-                Ok(raw_signature(&der)?.to_vec())
+        let message = message.to_vec();
+        let signature = self.exchange.callback(|n| match (bundle, key) {
+            (ApprovalKey::Ordinary, SignatureKey::Classic) => n.sign_classic(message, step),
+            (ApprovalKey::Ordinary, SignatureKey::Quantum) => n.sign_quantum(message, step),
+            (ApprovalKey::Biometric, SignatureKey::Classic) => {
+                n.sign_biometric_classic(message, step)
             }
-            SignatureKey::Quantum => Ok(self
-                .exchange
-                .callback(|n| n.sign_quantum(message.to_vec(), step))?),
+            (ApprovalKey::Biometric, SignatureKey::Quantum) => {
+                n.sign_biometric_quantum(message, step)
+            }
+        })?;
+        match key {
+            SignatureKey::Classic => Ok(raw_signature(&signature)?.to_vec()),
+            SignatureKey::Quantum => Ok(signature),
         }
     }
 }

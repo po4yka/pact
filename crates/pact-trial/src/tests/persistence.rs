@@ -2,6 +2,7 @@
 
 mod actions;
 mod aliases;
+mod biometric;
 mod circle;
 mod compatibility;
 mod deferred;

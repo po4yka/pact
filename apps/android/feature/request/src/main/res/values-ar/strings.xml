@@ -380,4 +380,22 @@
     <string name="pairing_notice_refused">لا يمكن لـ Pact بدء الإقران بهذه الإجابة. جهة الاتصال جزء من ارتباط بين هاتفين، أو لا توجد في هذا الهاتف مساحة لجهة اتصال أخرى. يجب اختيار إجابة أخرى أو إزالة جهة اتصال أولًا.</string>
     <string name="pairing_paused">الإقران متوقف مؤقتًا. يجب فتح قفل Pact ثم فتح الإقران من جديد للمتابعة من الخطوة نفسها.</string>
     <string name="prompt_pairing">تأكيد الإقران</string>
+    <string name="biometric_key_stopped">توقف مفتاحك الحيوي لأن القياسات الحيوية على هذا الهاتف تغيّرت. أنشئ مفتاحًا جديدًا من الإعدادات أو أوقفه.</string>
+    <string name="biometric_key_stopped_title">توقف مفتاحك الحيوي</string>
+    <string name="approve_without_biometric_key">الموافقة دون المفتاح الحيوي</string>
+    <string name="approve_without_biometric_key_warning">ستظهر لجهة الاتصال أنك لم تستخدم مفتاحك الحيوي.</string>
+    <string name="fact_authorization">التفويض</string>
+    <string name="fact_signed_biometric">وُقّع بالمفتاح الحيوي لهذا الهاتف.</string>
+    <string name="fact_biometric_not_used">لم يُستخدم المفتاح الحيوي لهذا الهاتف.</string>
+    <string name="contact_reports_biometric_key">يُبلغ هذا الهاتف عن وجود مفتاح حيوي.</string>
+    <string name="do_not_expect_biometric_key">عدم توقع المفتاح الحيوي لهذا الهاتف</string>
+    <string name="do_not_expect_biometric_key_effect">عندها لن تعرض الموافقة دون هذا المفتاح أي تحذير. ويعيد لقاء جديد مع جهة الاتصال تعيين المفتاح.</string>
+    <string name="biometric_key_not_expected">أنت لا تتوقع هذا المفتاح.</string>
+    <string name="pairing_new_biometric_key">لدى هذا الهاتف مفتاح حيوي جديد.</string>
+    <string name="pairing_no_biometric_key">لا يُبلغ هذا الهاتف عن أي مفتاح حيوي.</string>
+    <string name="pairing_side_by_side">لا تؤكد إلا عندما يكون الهاتفان جنبًا إلى جنب.</string>
+    <string name="biometric_key_off">المفتاح الحيوي متوقف على هذا الهاتف. لاستخدام مفتاح مع جهة الاتصال هذه مجددًا، شغّله من الإعدادات، ثم التقِ بجهة الاتصال وغيّر العلاقة. في شاشة الإقران، اختر «جهة اتصال بالهاتف نفسه».</string>
+    <string name="biometric_key_review_ended">تغيّرت القياسات الحيوية على هذا الهاتف، لذا توقف المفتاح الحيوي. لاستخدام مفتاح مع جهة الاتصال هذه مجددًا، أنشئ مفتاحًا جديدًا من الإعدادات، ثم التقِ بجهة الاتصال وغيّر العلاقة. في شاشة الإقران، اختر «جهة اتصال بالهاتف نفسه».</string>
+    <string name="biometric_key_replaced">حفظت جهة الاتصال هذه مفتاحًا حيويًا غير الموجود على هذا الهاتف. لاستخدام هذا المفتاح مع جهة الاتصال، التقيا وغيّر العلاقة. في شاشة الإقران، اختر «جهة اتصال بالهاتف نفسه».</string>
+    <string name="biometric_key_unreadable">لا يستطيع Pact قراءة المفتاح الحيوي الآن ولا يعرف السبب. حاول مرة أخرى لاحقًا.</string>
 </resources>

@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact не вдалося відкрити цей елемент. Якщо триває запис екрана, зупиніть його, а потім відкрийте елемент ще раз.</string>
     <string name="import_retry">Відкрити ще раз</string>
     <string name="import_close">Закрити</string>
+    <string name="biometric_key_setting">Біометричний ключ</string>
+    <string name="biometric_key_explain">З цим ключем схвалення повідомляє контакту, що ви підтвердили його обличчям або відбитком пальця. Код-пароль не відкриває цей ключ.</string>
+    <string name="biometric_key_unavailable">Pact не може використати надійну біометрію на цьому телефоні, тому не пропонує цей ключ.</string>
+    <string name="biometric_key_make_new">Створити новий біометричний ключ</string>
+    <string name="biometric_key_change_failed">Pact не зміг змінити ключ. Спробуйте ще раз.</string>
+    <string name="biometric_key_after_change">Увімкнувши ключ або створивши новий, зустріньтеся з кожним контактом, який має його бачити, і змініть зв’язок. На екрані створення пари виберіть «Контакт із тим самим телефоном».</string>
+    <string name="biometric_key_turn_off_title">Вимкнути біометричний ключ?</string>
+    <string name="biometric_key_turn_off_message">Pact видалить ключ. Контакт, який його очікує, побачить, що у ваших нових схваленнях його не використано. Збережений контакт отримає новий ключ лише під час зустрічі.</string>
+    <string name="biometric_key_turn_off">Вимкнути ключ</string>
 </resources>

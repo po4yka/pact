@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact 无法打开此项目。如果正在录屏，请先停止，然后再次打开该项目。</string>
     <string name="import_retry">再次打开</string>
     <string name="import_close">关闭</string>
+    <string name="biometric_key_setting">生物识别密钥</string>
+    <string name="biometric_key_explain">使用此密钥时，批准会告诉联系人你是用面容或指纹确认的。密码无法打开此密钥。</string>
+    <string name="biometric_key_unavailable">Pact 无法在此手机上使用强生物识别，因此无法提供此密钥。</string>
+    <string name="biometric_key_make_new">创建新的生物识别密钥</string>
+    <string name="biometric_key_change_failed">Pact 无法更改密钥。请重试。</string>
+    <string name="biometric_key_after_change">开启或新建密钥后，请与每个需要看到它的联系人见面并更改关系。在配对界面上选择“仍用同一部手机的联系人”。</string>
+    <string name="biometric_key_turn_off_title">要关闭生物识别密钥吗？</string>
+    <string name="biometric_key_turn_off_message">Pact 会删除该密钥。期望使用该密钥的联系人会看到你之后的同意未使用它。已保存的联系人只能在见面时获得新密钥。</string>
+    <string name="biometric_key_turn_off">关闭密钥</string>
 </resources>

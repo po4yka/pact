@@ -47,7 +47,10 @@ internal fun TrialSavedDevice.toModel(): SavedDevice =
         },
     )
 
-internal fun TrialExchange.resumeContact(contact: SavedContact): ResumedContact? {
+internal fun TrialExchange.resumeContact(
+    contact: SavedContact,
+    keyEnded: () -> Boolean,
+): ResumedContact? {
     val id = contact.id()
     if (
         contact.access == ContactAccess.Paused ||
@@ -65,7 +68,7 @@ internal fun TrialExchange.resumeContact(contact: SavedContact): ResumedContact?
             requests = requestAccess(restored.contact.relationshipId),
         ),
         restored.outgoing,
-        restored.review?.toModel(),
+        restored.review?.toModel(keyEnded),
         restored.reply,
         restored.pending,
     )

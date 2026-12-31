@@ -53,6 +53,17 @@
         func signClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data
         /// An ML-DSA-87 signature of `message` with the quantum approval key.
         func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data
+        /// The public keys of the biometric key of ADR-054, or `nil` when the user did not turn it
+        /// on or it ended.
+        func biometricKeys() throws(TrialFailure) -> TrialKeys?
+        /// Why this device has no biometric key of ADR-054 that can sign.
+        func biometricKeyProblem() -> BiometricKeyProblem
+        /// A DER ECDSA signature of `message` with the classic biometric key.
+        func signBiometricClassic(_ message: Data, step: AuthorizationStep)
+            throws(TrialFailure) -> Data
+        /// An ML-DSA-87 signature of `message` with the quantum biometric key.
+        func signBiometricQuantum(_ message: Data, step: AuthorizationStep)
+            throws(TrialFailure) -> Data
     }
 
     /// Candidate of ADR-038. The device name of the pairing offer.
@@ -105,6 +116,9 @@
         /// Signs the decision of the user and gives the answer.
         func decide(_ operation: OperationID, decision: ApprovalDecision) async throws(TrialFailure)
             -> Data
+        /// Approves with the ordinary key although the contact stored a biometric key of this
+        /// device. The contact sees that (ADR-054).
+        func approveWithoutBiometricKey(_ operation: OperationID) async throws(TrialFailure) -> Data
         /// Reads the answer of the contact.
         func accept(reply: Data) async throws(TrialFailure) -> ApprovalOutcome
         /// Ends the session at once, also during a call. Later calls fail

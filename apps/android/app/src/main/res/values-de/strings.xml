@@ -28,4 +28,13 @@
     <string name="import_unavailable">Pact konnte dieses Element nicht öffnen. Beenden Sie eine laufende Bildschirmaufnahme und öffnen Sie das Element dann erneut.</string>
     <string name="import_retry">Erneut öffnen</string>
     <string name="import_close">Schließen</string>
+    <string name="biometric_key_setting">Biometrischer Schlüssel</string>
+    <string name="biometric_key_explain">Mit diesem Schlüssel erfährt Ihr Kontakt bei einer Zustimmung, dass Sie sie mit Gesicht oder Fingerabdruck bestätigt haben. Der Code öffnet diesen Schlüssel nicht.</string>
+    <string name="biometric_key_unavailable">Pact kann auf diesem Telefon keine starke Biometrie nutzen und bietet diesen Schlüssel daher nicht an.</string>
+    <string name="biometric_key_make_new">Neuen biometrischen Schlüssel erstellen</string>
+    <string name="biometric_key_change_failed">Pact konnte den Schlüssel nicht ändern. Versuchen Sie es erneut.</string>
+    <string name="biometric_key_after_change">Nachdem Sie den Schlüssel eingeschaltet oder neu erstellt haben, treffen Sie jeden Kontakt, der ihn sehen soll, und ändern Sie die Beziehung. Wählen Sie auf dem Kopplungsbildschirm „Ein Kontakt mit demselben Telefon“.</string>
+    <string name="biometric_key_turn_off_title">Biometrischen Schlüssel ausschalten?</string>
+    <string name="biometric_key_turn_off_message">Pact löscht den Schlüssel. Ein Kontakt, der ihn erwartet, sieht, dass Ihre neuen Zustimmungen ihn nicht verwenden. Ein gespeicherter Kontakt kann nur bei einem Treffen einen neuen Schlüssel erhalten.</string>
+    <string name="biometric_key_turn_off">Schlüssel ausschalten</string>
 </resources>

@@ -5,7 +5,7 @@
 use crate::{
     TrialContact,
     TrialError::{InternalFailure, OutcomeUnknown, Rejected, Stale},
-    TrialExchange, TrialHistory, TrialNative, TrialResume, TrialStatus, TrialStore,
+    TrialExchange, TrialHistory, TrialNative, TrialPeerKey, TrialResume, TrialStatus, TrialStore,
     error::Result,
     exchange::guard,
     identity::Card,
@@ -178,6 +178,7 @@ impl Pin {
         let head = journal.link_head(self.device)?;
         let peer = Card::read(&self.peer)?;
         Ok(TrialContact {
+            biometric_key: TrialPeerKey::from(&self.biometric),
             local_alias: journal.aliases.get(&self.id).cloned(),
             remote: self.remote.clone(),
             device_id: fingerprint(peer.device.as_bytes()),
@@ -274,6 +275,24 @@ impl TrialExchange {
             } else {
                 s.journal.aliases.remove(&id);
             }
+            Ok(())
+        })
+    }
+
+    /// Stops the expectation of the biometric key of a contact (ADR-054). An
+    /// approval with the ordinary key then needs no attention. This sends
+    /// nothing, and the next pairing sets the expectation again.
+    ///
+    /// # Errors
+    ///
+    /// Rejects unknown and revoked contacts, a contact without a biometric key
+    /// and failed commits.
+    pub fn stop_expecting_biometric_key(&self, relationship_id: Vec<u8>) -> Result<()> {
+        self.run(move |s| {
+            let id = s.journal.active(&relationship_id)?.id;
+            let pin = s.journal.pins.iter_mut().find(|pin| pin.id == id);
+            let pin = pin.filter(|pin| pin.biometric.peer.is_some());
+            pin.ok_or(Rejected)?.biometric.ignored = true;
             Ok(())
         })
     }

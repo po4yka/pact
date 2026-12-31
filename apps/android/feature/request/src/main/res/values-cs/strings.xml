@@ -385,4 +385,22 @@
     <string name="pairing_notice_refused">Pact nemůže s touto odpovědí zahájit párování. Kontakt je součástí propojení dvou telefonů, nebo v tomto telefonu není místo pro další kontakt. Vyberte jinou odpověď, nebo nejprve odeberte některý kontakt.</string>
     <string name="pairing_paused">Párování je pozastaveno. Odemkněte Pact a znovu otevřete párování, abyste pokračovali od stejného kroku.</string>
     <string name="prompt_pairing">Potvrdit párování</string>
+    <string name="biometric_key_stopped">Váš biometrický klíč přestal fungovat, protože se v tomto telefonu změnila biometrie. Vytvořte nový v Nastavení, nebo ho vypněte.</string>
+    <string name="biometric_key_stopped_title">Váš biometrický klíč přestal fungovat</string>
+    <string name="approve_without_biometric_key">Schválit bez biometrického klíče</string>
+    <string name="approve_without_biometric_key_warning">Kontakt uvidí, že jste biometrický klíč nepoužili.</string>
+    <string name="fact_authorization">Oprávnění</string>
+    <string name="fact_signed_biometric">Podepsáno biometrickým klíčem tohoto telefonu.</string>
+    <string name="fact_biometric_not_used">Biometrický klíč tohoto telefonu nebyl použit.</string>
+    <string name="contact_reports_biometric_key">Tento telefon hlásí biometrický klíč.</string>
+    <string name="do_not_expect_biometric_key">Neočekávat biometrický klíč tohoto telefonu</string>
+    <string name="do_not_expect_biometric_key_effect">Schválení bez tohoto klíče pak nezobrazí varování. Nové setkání s kontaktem klíč znovu nastaví.</string>
+    <string name="biometric_key_not_expected">Tento klíč neočekáváte.</string>
+    <string name="pairing_new_biometric_key">Tento telefon má nový biometrický klíč.</string>
+    <string name="pairing_no_biometric_key">Tento telefon nehlásí žádný biometrický klíč.</string>
+    <string name="pairing_side_by_side">Potvrzujte jen tehdy, když jsou oba telefony vedle sebe.</string>
+    <string name="biometric_key_off">Biometrický klíč je v tomto telefonu vypnutý. Chcete-li s tímto kontaktem klíč znovu používat, zapněte ho v Nastavení, potom se s kontaktem sejděte a změňte vztah. Na obrazovce párování vyberte „Kontakt se stejným telefonem“.</string>
+    <string name="biometric_key_review_ended">Biometrie v tomto telefonu se změnila, takže biometrický klíč přestal fungovat. Chcete-li s tímto kontaktem klíč znovu používat, vytvořte v Nastavení nový, potom se s kontaktem sejděte a změňte vztah. Na obrazovce párování vyberte „Kontakt se stejným telefonem“.</string>
+    <string name="biometric_key_replaced">Tento kontakt si uložil jiný biometrický klíč, než je v tomto telefonu. Chcete-li s kontaktem používat tento klíč, sejděte se a změňte vztah. Na obrazovce párování vyberte „Kontakt se stejným telefonem“.</string>
+    <string name="biometric_key_unreadable">Pact teď biometrický klíč nedokáže přečíst a neví proč. Zkuste to znovu později.</string>
 </resources>

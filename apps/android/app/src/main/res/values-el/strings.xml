@@ -28,4 +28,13 @@
     <string name="import_unavailable">Το Pact δεν μπόρεσε να ανοίξει αυτό το στοιχείο. Διακόψτε την εγγραφή οθόνης, αν είναι ενεργή, και μετά ανοίξτε ξανά το στοιχείο.</string>
     <string name="import_retry">Άνοιγμα ξανά</string>
     <string name="import_close">Κλείσιμο</string>
+    <string name="biometric_key_setting">Βιομετρικό κλειδί</string>
+    <string name="biometric_key_explain">Με αυτό το κλειδί, μια έγκριση δείχνει στην επαφή ότι την επιβεβαιώσατε με το πρόσωπο ή το δακτυλικό σας αποτύπωμα. Ο κωδικός δεν ανοίγει αυτό το κλειδί.</string>
+    <string name="biometric_key_unavailable">Το Pact δεν μπορεί να χρησιμοποιήσει ισχυρά βιομετρικά σε αυτό το τηλέφωνο, οπότε δεν μπορεί να προσφέρει αυτό το κλειδί.</string>
+    <string name="biometric_key_make_new">Δημιουργία νέου βιομετρικού κλειδιού</string>
+    <string name="biometric_key_change_failed">Το Pact δεν μπόρεσε να αλλάξει το κλειδί. Δοκιμάστε ξανά.</string>
+    <string name="biometric_key_after_change">Αφού ενεργοποιήσετε το κλειδί ή δημιουργήσετε νέο, συναντήστε κάθε επαφή που πρέπει να το δει και αλλάξτε τη σχέση. Στην οθόνη σύζευξης, επιλέξτε «Μια επαφή με το ίδιο τηλέφωνο».</string>
+    <string name="biometric_key_turn_off_title">Να απενεργοποιηθεί το βιομετρικό κλειδί;</string>
+    <string name="biometric_key_turn_off_message">Το Pact διαγράφει το κλειδί. Μια επαφή που το αναμένει θα δει ότι οι νέες εγκρίσεις σας δεν το χρησιμοποιούν. Μια αποθηκευμένη επαφή μπορεί να λάβει νέο κλειδί μόνο όταν συναντηθείτε.</string>
+    <string name="biometric_key_turn_off">Απενεργοποίηση κλειδιού</string>
 </resources>

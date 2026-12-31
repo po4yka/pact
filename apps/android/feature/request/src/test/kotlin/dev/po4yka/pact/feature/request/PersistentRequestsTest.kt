@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.BiometricKeyProblem
+import dev.po4yka.pact.core.ffi.BiometricUse
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.Freshness
@@ -397,6 +399,25 @@ class PersistentRequestsTest {
     }
 
     @Test
+    fun aReviewOfAStoredKeyIsReadAgainWhenTheUserOpensIt() = runTest {
+        val engine = Directory()
+        engine.key = BiometricUse.Unusable(BiometricKeyProblem.Off)
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(engine.second)
+        runCurrent()
+        model.openIncoming()
+        runCurrent()
+        engine.key = BiometricUse.Unusable(BiometricKeyProblem.Replaced)
+        model.back()
+        model.openIncoming()
+        runCurrent()
+        val review = model.route.value as RequestRoute.Review
+        assertEquals(engine.key, review.request.biometricKey)
+    }
+
+    @Test
     fun switchingDevicesReplacesRedeliveryBytesAndRestoresReview() = runTest {
         val engine = Directory()
         val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
@@ -445,6 +466,9 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
     private var pending = true
     private var reviewing = true
 
+    /** The key of an approval in the review of [second]. */
+    var key: BiometricUse = BiometricUse.NotUsed
+
     /** The contact that a pairing adds. */
     fun add(contact: SavedContact) {
         devices = devices.mutate { it.add(contact) }
@@ -466,11 +490,15 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
             ResumedContact(
                 second,
                 null,
-                if (reviewing) dev.po4yka.pact.feature.request.request(terms = CLAIM) else null,
+                if (reviewing) {
+                    dev.po4yka.pact.feature.request.request(terms = CLAIM).copy(biometricKey = key)
+                } else null,
                 null,
             )
         }
     }
+
+    override suspend fun stopExpectingBiometricKey(contact: SavedContact) = Unit
 
     override suspend fun setAlias(contact: SavedContact, alias: String?) {
         val index = devices.indexOf(contact)

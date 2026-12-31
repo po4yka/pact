@@ -7,7 +7,7 @@ use crate::{
     TrialPayment,
     error::{Result, TrialError, TrialError::Rejected},
 };
-use pact_protocol as protocol;
+use pact_protocol::{self as protocol, response::ApprovalKey};
 use std::{fmt, time::SystemTime};
 
 /// Candidate of ADR-038, for debug and trial builds only. A request that is
@@ -42,6 +42,26 @@ pub struct TrialReview {
     pub first_approval_committed: bool,
     /// True if the pinned policy requires a trusted confirmation proof.
     pub trusted_confirmation_required: bool,
+    /// Which key an approval uses, when the contact stored a biometric key of
+    /// this phone (ADR-054).
+    pub biometric_key: TrialBiometricKey,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The key of an
+/// approval of this request (ADR-054).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialBiometricKey {
+    /// The contact stored no biometric key, so the ordinary key signs.
+    NotUsed,
+    /// An approval signs with the biometric key.
+    Ready,
+    /// The phone has no biometric key that can sign. An approval needs the
+    /// separate action with the ordinary key, as for the two variants below.
+    Missing,
+    /// The phone has another biometric key than the contact stored.
+    Replaced,
+    /// The phone cannot read its biometric key, so the reason is not known.
+    Unreadable,
 }
 
 impl fmt::Debug for TrialReview {
@@ -214,6 +234,11 @@ pub enum TrialFactSubject {
     },
     /// A proof of a trusted display was verified.
     TrustedDisplay,
+    /// Which key signed an approval of a contact with a biometric key.
+    Authorization {
+        /// Whether the biometric key signed.
+        biometric: bool,
+    },
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. The status of one
@@ -228,6 +253,8 @@ pub enum TrialFactStatus {
     Failed,
     /// Rust did not check the fact, because an earlier check failed.
     NotChecked,
+    /// Rust checked which key signed, not how the other phone protects it.
+    Stated,
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. How this device
@@ -307,7 +334,7 @@ impl TryFrom<protocol::FactStatus> for TrialFactStatus {
             protocol::FactStatus::NeedsAttention => Self::NeedsAttention,
             protocol::FactStatus::Failed => Self::Failed,
             protocol::FactStatus::NotChecked => Self::NotChecked,
-            protocol::FactStatus::Stated => return Err(Rejected),
+            protocol::FactStatus::Stated => Self::Stated,
         })
     }
 }
@@ -357,7 +384,9 @@ impl TryFrom<protocol::Fact> for TrialFactSubject {
                 status: status.into(),
             },
             protocol::Fact::TrustedDisplay => Self::TrustedDisplay,
-            protocol::Fact::Authorization(_) => return Err(Rejected),
+            protocol::Fact::Authorization(key) => Self::Authorization {
+                biometric: key == ApprovalKey::Biometric,
+            },
         })
     }
 }
@@ -437,6 +466,7 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
             authorization_prompts: review.authorization_prompts.get(),
             first_approval_committed: review.first_approval_committed,
             trusted_confirmation_required: review.trusted_confirmation_required,
+            biometric_key: TrialBiometricKey::NotUsed,
         })
     }
 }

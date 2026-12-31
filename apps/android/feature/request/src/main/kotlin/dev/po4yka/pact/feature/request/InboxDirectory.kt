@@ -2,8 +2,10 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.BiometricUse
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
@@ -45,6 +47,30 @@ internal class InboxDirectory(
             currentCoroutineContext().ensureActive()
             arrive(engine, capsule, sender)
             taken()
+        }
+    }
+
+    /**
+     * Opens the kept review with [open]. A review of a contact that stored the biometric key is
+     * read again from the journal, because the reason of the key can change in Settings.
+     */
+    fun reopen(request: PreparedRequest, open: (PreparedRequest) -> Unit) {
+        val engine = persistent
+        if (engine == null || request.biometricKey == BiometricUse.NotUsed) {
+            open(request)
+            return
+        }
+        launchExclusive {
+            contents.reload(engine, book.value?.selected)
+            val fresh = mutableState.value.incoming
+            if (fresh != null) {
+                open(fresh)
+                return@launchExclusive
+            }
+            mutableRoute.value = RequestRoute.Inbox
+            if (book.value?.selected != null) {
+                mutableState.update { it.copy(message = InboxMessage.Expired) }
+            }
         }
     }
 
