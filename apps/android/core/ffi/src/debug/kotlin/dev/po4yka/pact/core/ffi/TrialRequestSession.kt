@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.trialActionPreview
 import dev.po4yka.pact.core.ffi.generated.trial.trialCheckArchive
 import dev.po4yka.pact.core.ffi.generated.trial.trialDeviceName
 import dev.po4yka.pact.core.ffi.generated.trial.trialPaymentPreview
+import dev.po4yka.pact.core.ffi.generated.trial.trialTermsPreview
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -27,9 +28,9 @@ internal inline fun <T> trialCall(block: () -> T): T {
         try {
             return block()
         } catch (error: TrialException) {
-            error.toRequestFailure()
+            error.toRequestFailure() to error.opensAt()
         }
-    throw RequestException(failure)
+    throw RequestException(failure.first, failure.second)
 }
 
 /** The number of system prompts of a decision: one for each Keystore key. */
@@ -101,6 +102,13 @@ internal class TrialRequestSession(
     private val stepListener = AtomicReference<((AuthorizationStep) -> Unit)?>(null)
     private val native = SignerNative(signer, signerFailure, activeAction, stepListener)
 
+    /** The open request for a payment opinion. Its answer has its own prompt text. */
+    @Volatile private var opinionOperation: OperationId? = null
+
+    private fun PreparedRequest.noteOpinion(): PreparedRequest = also {
+        opinionOperation = operationId.takeIf { _ -> terms is RequestTerms.PaymentOpinion }
+    }
+
     private val createExchange = { exchangeFactory(native) }
 
     override suspend fun contact(): String? = call { it.contact()?.deviceId }
@@ -117,7 +125,7 @@ internal class TrialRequestSession(
     override suspend fun contacts(): ImmutableList<SavedContact> = call { it.savedContacts() }
 
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
-        it.resumeContact(contact)
+        it.resumeContact(contact)?.also { resumed -> resumed.review?.noteOpinion() }
     }
 
     override suspend fun sender(capsule: ByteArray): SavedContact? = call { it.sender(capsule) }
@@ -162,6 +170,13 @@ internal class TrialRequestSession(
         withContext(dispatcher) {
             trialCall { trialActionPreview(action.action()).toModel() }
         }
+
+    override suspend fun preview(draft: RequestDraft): RequestTerms =
+        withContext(dispatcher) { trialCall { trialTermsPreview(draft.toTrial()).toModel() } }
+
+    override suspend fun requestTerms(draft: RequestDraft, deferred: Boolean): ByteArray = call {
+        signing(SigningAction.Request) { it.requestTerms(draft.toTrial(), deferred) }
+    }
 
     override suspend fun target(contact: SavedContact, change: DeviceChange): Consent.Device =
         call {
@@ -379,7 +394,7 @@ internal class TrialRequestSession(
     }
 
     override suspend fun review(capsule: ByteArray): PreparedRequest = call {
-        it.review(capsule).toModel()
+        it.review(capsule).toModel().noteOpinion()
     }
 
     override suspend fun accept(reply: ByteArray): ResponseResult = call {
@@ -427,10 +442,13 @@ internal class TrialRequestSession(
         return mutex.withLock {
             withContext(dispatcher) {
                 signerFailure.set(null)
+                val opinion = operationId == opinionOperation
                 activeAction.set(
                     when (decision) {
-                        Decision.Approve -> SigningAction.Approve
-                        Decision.Decline -> SigningAction.Decline
+                        Decision.Approve ->
+                            if (opinion) SigningAction.NoObjection else SigningAction.Approve
+                        Decision.Decline ->
+                            if (opinion) SigningAction.AdvisedAgainst else SigningAction.Decline
                     },
                 )
                 stepListener.set(onStep)
@@ -441,7 +459,10 @@ internal class TrialRequestSession(
                         }
                     SignedAnswer(bytes, decision)
                 } catch (error: TrialException) {
-                    throw DecisionException(error.toDecisionFailure(signerFailure.get()))
+                    throw DecisionException(
+                        error.toDecisionFailure(signerFailure.get()),
+                        error.opensAt(),
+                    )
                 } finally {
                     stepListener.set(null)
                     activeAction.set(null)

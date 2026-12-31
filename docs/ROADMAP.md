@@ -92,4 +92,4 @@ Use the [release checklist](RELEASE-READINESS.md) to track evidence. The order b
 
 ## Separate projects
 
-[Architecture §2.2](ARCHITECTURE.md#22-functions-that-need-a-separate-specification) lists work outside the first version. Group quorum, guardian recovery, messaging, a voice code, a duress signal and third-party integrations each need a separate design and review. The [trial remote procedure](adr/0046-remote-contacts.md) permits contact checks only. The [quorum experiment](../tools/compatibility/approval-exchange/QUORUM.md) is a development tool. A signed payment claim never moves money.
+[Architecture §2.2](ARCHITECTURE.md#22-functions-that-need-a-separate-specification) lists work outside the first version. Group quorum, guardian recovery, messaging, a voice code, a duress signal and third-party integrations each need a separate design and review. The [trial remote procedure](adr/0046-remote-contacts.md) permits contact checks at once and opens more requests after 24 hours. The [quorum experiment](../tools/compatibility/approval-exchange/QUORUM.md) is a development tool. A signed payment claim never moves money.

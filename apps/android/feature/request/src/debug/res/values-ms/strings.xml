@@ -157,7 +157,7 @@
     <string name="rotation_failure">Tidak dapat melengkapkan pertukaran kunci. Periksa peranti dan fail, kemudian buka semula langkah yang disimpan.</string>
     <string name="rotation_deliver">Simpan atau kongsi fail pertukaran kunci</string>
     <string name="remote_title">Tambah kenalan dari jauh</string>
-    <string name="remote_start">Hanya semakan kenalan tersedia. Bertemu secara bersemuka untuk bayaran. Jemputan sah selama 24 jam. Kongsinya secara peribadi. Ia mengandungi nama peranti, ID dan kunci awam anda. Kunci peribadi kekal di sini. Jika anda membuang kunci skrin, walaupun untuk seketika, kenalan dan kunci yang disimpan akan hilang dan tidak dapat dipulihkan.</string>
+    <string name="remote_start">Semakan kenalan berfungsi serta-merta. Permintaan bayaran, nombor dan akaun dibuka selepas 24 jam. Permintaan keluarga memerlukan pertemuan bersemuka. Jemputan sah selama 24 jam. Kongsinya secara peribadi. Ia mengandungi nama peranti, ID dan kunci awam anda. Kunci peribadi kekal di sini. Jika anda membuang kunci skrin, walaupun untuk seketika, kenalan dan kunci yang disimpan akan hilang dan tidak dapat dipulihkan.</string>
     <string name="remote_create">Cipta jemputan</string>
     <string name="remote_open">Buka fail .pactinvite</string>
     <string name="remote_shared">Semak fail yang diterima</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Semakan 2 daripada 2. Hantar kod baharu anda dalam sembang yang sama yang telah ditentusahkan. Tampal kod baharu daripada orang yang satu lagi.</string>
     <string name="remote_confirm">Semak peranti dan saksi. Kedua-dua peranti mesti menandatangani untuk selesai.</string>
     <string name="remote_receipt">Kenalan belum selesai. Tukar pengesahan yang ditandatangani dalam sembang fail asal. Kedua-dua orang mesti membuka pengesahan yang satu lagi.</string>
-    <string name="remote_saved">Disimpan pada peranti ini untuk semakan kenalan sahaja. Tanyakan sama ada orang itu turut menyimpan anda.</string>
+    <string name="remote_saved">Disimpan pada peranti ini sebagai kenalan jauh. Tanya sama ada orang itu turut menyimpan anda.</string>
     <string name="remote_preview">Kedua-dua peranti sepadan dengan kenalan yang anda jumpa secara bersemuka. Tandatangani hanya jika anda mengenali kedua-dua orang itu dan mereka meminta anda memperkenalkan mereka.</string>
     <string name="remote_endorsed">Hantar perkenalan yang ditandatangani ini kepada kedua-dua orang. Setiap orang mesti memilih anda sebagai saksi.</string>
     <string name="remote_expired">Jemputan ini telah tamat tempoh. Mula semula.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Kod daripada orang yang satu lagi</string>
     <string name="remote_channel">Saya menerima kod ini dalam sembang berasingan yang telah saya tentusahkan sebelum ini</string>
     <string name="remote_check">Bandingkan kod penuh</string>
-    <string name="remote_sign">Semak dan tandatangani untuk semakan kenalan sahaja</string>
+    <string name="remote_sign">Semak dan tandatangani sebagai kenalan jauh</string>
     <string name="remote_witness">Tanya kenalan bersama</string>
     <string name="remote_help">Hantar permintaan ini kepada seseorang yang telah menyemak kedua-dua peranti secara bersemuka. Minta orang itu membukanya dengan “Perkenalkan dua orang” dan menghantar fail yang ditandatangani kepada anda berdua.</string>
     <string name="remote_select">Pilih saksi anda dan buka failnya yang ditandatangani</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Semak perkenalan yang disimpan sebelum langkah seterusnya.</string>
     <string name="pending_trust">Permintaan dijeda. Dalam Kenalan, buka “Urus peranti dan pemulihan” → “Sejarah kepercayaan dan kebenaran”.</string>
     <string name="pending_open">Buka dalam Permintaan</string>
-    <string name="remote_limit">Semakan kenalan sahaja sehingga anda bertemu secara bersemuka.</string>
+    <string name="remote_limit">Lebih banyak permintaan dibuka selepas 24 jam. Permintaan keluarga memerlukan pertemuan bersemuka.</string>
     <string name="confirm_create_proof">Cipta bukti</string>
     <string name="confirm_share_revocation">Kongsi penarikan balik</string>
     <string name="confirm_check_revocation">Semak penarikan balik</string>

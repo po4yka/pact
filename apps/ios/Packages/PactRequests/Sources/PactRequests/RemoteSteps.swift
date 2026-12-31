@@ -31,7 +31,7 @@
             switch self {
             case .start:
                 requestsText(
-                    "Only contact checks are available. Meet in person for payments. An invitation lasts 24 hours. Share it privately. It contains your device name, ID and public keys. Private keys stay here. If you turn off the device passcode, even for a short time, your saved contacts and keys are lost and cannot be recovered."
+                    "Contact checks work at once. Payment, number and account requests open after 24 hours. Family requests need a meeting in person. An invitation lasts 24 hours. Share it privately. It contains your device name, ID and public keys. Private keys stay here. If you turn off the device passcode, even for a short time, your saved contacts and keys are lost and cannot be recovered."
                 )
             case .plan:
                 requestsText(
@@ -65,7 +65,7 @@
                 )
             case .saved:
                 requestsText(
-                    "Saved on this device for contact checks only. Ask if the other person saved you too."
+                    "Saved on this device as a remote contact. Ask if the other person saved you too."
                 )
             case .preview:
                 requestsText(
@@ -359,12 +359,12 @@
                 if !first {
                     Text(requestsText("Device and fingerprint")).font(.headline)
                     Text(verbatim: peer.inValueOrder()).font(.callout.monospaced())
-                    Text(requestsText("Remote · Contact checks only"))
+                    Text(requestsText("Remote · Keys not checked in person"))
                 }
                 Button(
                     first
                         ? requestsText("Compare the full code")
-                        : requestsText("Check and sign for contact checks only")
+                        : requestsText("Check and sign as a remote contact")
                 ) { compare(Data(draft.input.text.utf8)) }
                 .disabled(
                     draft.input.text.isEmpty || draft.input.error != nil || !draft.verified

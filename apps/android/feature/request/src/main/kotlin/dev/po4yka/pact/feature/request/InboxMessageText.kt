@@ -5,11 +5,22 @@ package dev.po4yka.pact.feature.request
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.res.stringResource
+import java.time.Instant
+import java.util.Date
 
 @Composable
 @ReadOnlyComposable
-internal fun messageText(message: InboxMessage, contactLabel: String, durable: Boolean): String =
+internal fun messageText(
+    message: InboxMessage,
+    contactLabel: String,
+    durable: Boolean,
+    opensAt: Instant? = null,
+): String =
     when (message) {
+        InboxMessage.NotOpen ->
+            opensAt?.let {
+                stringResource(R.string.request_not_open, dateTimeFormat().format(Date.from(it)))
+            } ?: stringResource(R.string.request_not_open_title)
         InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
         InboxMessage.RotationPending -> stringResource(R.string.book_rotation_pending)
         InboxMessage.ContactPaused -> stringResource(R.string.contact_paused)

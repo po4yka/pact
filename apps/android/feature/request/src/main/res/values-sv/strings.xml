@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">En länkad telefon presenterade kontakten. Nycklarna jämfördes inte vid ett personligt möte.</string>
     <string name="prompt_remote">Bekräfta distanskontakten</string>
     <string name="prompt_witness">Signera presentationen</string>
-    <string name="remote_status">På distans · Endast kontaktkontroller · %1$s</string>
-    <string name="remote_contact_check">På distans · Endast kontaktkontroller</string>
+    <string name="remote_status">På distans · Nycklarna har inte kontrollerats personligen · %1$s</string>
+    <string name="remote_contact_check">På distans · Nycklarna har inte kontrollerats personligen</string>
     <string name="prompt_policy">Signera en ändring av enhetens behörigheter</string>
     <string name="contact_new">Ny kontakt</string>
     <string name="contact_introduced">Presenterad av en länkad telefon</string>

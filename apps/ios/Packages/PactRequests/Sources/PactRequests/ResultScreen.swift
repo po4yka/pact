@@ -27,11 +27,20 @@ enum ResultPresentation {
     }
 
     /// The haptic of `outcome`. A success needs an approval and no fact that
-    /// needs attention or failed. A decline never gives a success.
-    static func feedback(for outcome: ApprovalOutcome) -> ResultFeedback {
+    /// needs attention or failed. A decline never gives a success. An opinion
+    /// without an objection is no permission and gives no haptic.
+    static func feedback(for outcome: ApprovalOutcome) -> ResultFeedback? {
         if outcome.facts.contains(where: { $0.status == .failed }) { return .error }
         if outcome.facts.contains(where: { $0.status == .needsAttention }) { return .warning }
-        return outcome.decision == .approve ? .success : .warning
+        guard outcome.decision == .approve else { return .warning }
+        return isOpinion(outcome) ? nil : .success
+    }
+
+    /// The verified facts say that the answer is an opinion. The terms can be gone already.
+    static func isOpinion(_ outcome: ApprovalOutcome) -> Bool {
+        outcome.facts.contains { fact in
+            if case .meaning(.paymentOpinion, _) = fact.subject { true } else { false }
+        }
     }
 
     /// The system feedback of `outcome`, or `nil` when the vault preference
@@ -42,15 +51,19 @@ enum ResultPresentation {
         case .success: return .success
         case .warning: return .warning
         case .error: return .error
+        case nil: return nil
         }
     }
 
-    /// The role of `fact`. A decline is never verified, because it must not
-    /// look like a success.
+    /// The role of `fact`. A decline and an opinion are never verified, because
+    /// they must not look like a success.
     static func role(of fact: ResultFact) -> StatusRole {
         switch fact.status {
         case .confirmed:
-            if case .meaning(_, .some(.decline)) = fact.subject { .neutral } else { .verified }
+            switch fact.subject {
+            case .meaning(_, .some(.decline)), .meaning(.paymentOpinion, _): .neutral
+            default: .verified
+            }
         case .needsAttention: .attention
         case .failed: .rejected
         case .notChecked: .neutral
@@ -58,7 +71,11 @@ enum ResultPresentation {
     }
 
     /// The status view of `fact`. `locale` formats the delay of a response.
-    static func content(of fact: ResultFact, locale: Locale) -> StatusContent {
+    static func content(
+        of fact: ResultFact,
+        locale: Locale,
+        terms: ApprovalTerms? = nil
+    ) -> StatusContent {
         let role = role(of: fact)
         if fact.status == .notChecked {
             return StatusContent(
@@ -71,7 +88,7 @@ enum ResultPresentation {
         return StatusContent(
             role: role,
             symbolName: symbolName(of: fact, role: role),
-            label: text(of: fact, locale: locale)
+            label: text(of: fact, locale: locale, terms: terms)
         )
     }
 
@@ -98,7 +115,11 @@ enum ResultPresentation {
         }
     }
 
-    private static func text(of fact: ResultFact, locale: Locale) -> LocalizedStringResource {
+    private static func text(
+        of fact: ResultFact,
+        locale: Locale,
+        terms: ApprovalTerms?
+    ) -> LocalizedStringResource {
         switch fact.subject {
         case .contactLink(.verifiedInPerson):
             return requestsText("The keys were verified in person")
@@ -111,7 +132,12 @@ enum ResultPresentation {
                 ? requestsText("The response is from the permitted device of this contact")
                 : requestsText("The response is not from the permitted device")
         case .meaning(let intent, let decision):
-            return meaningText(intent: intent, decision: decision, status: fact.status)
+            return meaningText(
+                intent: intent,
+                decision: decision,
+                status: fact.status,
+                terms: terms
+            )
         case .freshness(let freshness, let delaySeconds):
             return freshnessText(
                 freshness: freshness,
@@ -139,16 +165,27 @@ enum ResultPresentation {
     private static func meaningText(
         intent: ApprovalIntent,
         decision: ApprovalDecision?,
-        status: ResultFactStatus
+        status: ResultFactStatus,
+        terms: ApprovalTerms?
     ) -> LocalizedStringResource {
         guard status != .failed, let decision else {
             return requestsText("Pact could not read the decision of the response")
         }
         switch (decision, intent) {
+        case (.decline, .paymentOpinion): return requestsText("Advised against")
         case (.decline, _): return requestsText("The device declined the request")
         case (.approve, .contactCheck): return requestsText("The device answered the contact check")
         case (.approve, .claimConfirmation):
             return requestsText("The device confirmed the payment request. This is not a payment.")
+        case (.approve, .detailsConfirmation):
+            return terms.detailsResult
+        case (.approve, .paymentOpinion):
+            return requestsText(
+                """
+                The device does not object to this transfer. This is an opinion. It does not show \
+                that the request for money is real.
+                """
+            )
         #if DEBUG
             case (.approve, .actionApproval):
                 return requestsText(
@@ -234,7 +271,7 @@ public struct ResultScreen: View {
         Section {
             ForEach(Array(outcome.facts.enumerated()), id: \.offset) { index, fact in
                 StatusView(
-                    ResultPresentation.content(of: fact, locale: locale),
+                    ResultPresentation.content(of: fact, locale: locale, terms: terms),
                     compactVerification: true
                 )
                 .statusRow()
@@ -264,19 +301,34 @@ public struct ResultScreen: View {
         }
     }
 
+    private var declinedAdvice: LocalizedStringResource {
+        if ResultPresentation.isOpinion(outcome) {
+            return requestsText(
+                "The device advises against this transfer. Stop and contact the person in a way you already know."
+            )
+        }
+        return requestsText(
+            "Stop here. Do not pay or act on this request. Contact this person in a way that you already know."
+        )
+    }
+
     /// The headline and the facts.
     public var body: some View {
         List {
             if let remote {
                 Section {
-                    Text(requestsText("Remote · Contact checks only"))
+                    Text(requestsText("Remote · Keys not checked in person"))
                     Text(remoteMethod(remote))
                 }
             }
             if let headline {
                 Section {
                 } header: {
-                    let content = ResultPresentation.content(of: headline, locale: locale)
+                    let content = ResultPresentation.content(
+                        of: headline,
+                        locale: locale,
+                        terms: terms
+                    )
                     Label {
                         Text(content.label)
                             .font(.headline)
@@ -291,18 +343,14 @@ public struct ResultScreen: View {
                 }
             }
             if let summary = ResultPresentation.decisionSummary(for: outcome) {
-                Text(ResultPresentation.content(of: summary, locale: locale).label)
+                Text(ResultPresentation.content(of: summary, locale: locale, terms: terms).label)
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("result.decision")
             }
             if outcome.decision == .decline {
-                Text(
-                    requestsText(
-                        "Stop here. Do not pay or act on this request. Contact this person in a way that you already know."
-                    )
-                )
-                .accessibilityIdentifier("result.declinedAdvice")
+                Text(declinedAdvice)
+                    .accessibilityIdentifier("result.declinedAdvice")
             }
             requestSection
             if let terms { TermsSection(terms: terms) }

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Перевірка номера або рахунку</string>
+    <string name="opinion_title">Думка про платіж</string>
+    <string name="details_ask">Попросити підтвердити номер або рахунок</string>
+    <string name="opinion_ask">Запитати думку про платіж</string>
+    <string name="details_from">Перевірка номера або рахунку від %1$s</string>
+    <string name="details_for">Перевірка номера або рахунку для %1$s</string>
+    <string name="opinion_from">Прохання про думку від %1$s</string>
+    <string name="opinion_for">Прохання про думку для %1$s</string>
+    <string name="details_phone">Номер телефону</string>
+    <string name="details_account">Банківський рахунок</string>
+    <string name="details_phone_hint">Почніть із + та коду країни. Pact прибере пробіли.</string>
+    <string name="details_note">Підтвердження не змінює контакти й не зберігає номер чи рахунок.</string>
+    <string name="opinion_requester">Хто просить гроші</string>
+    <string name="opinion_requester_hint">Напишіть своїми словами. Pact не може це перевірити.</string>
+    <string name="opinion_choose_person">Запитайте не того, хто просить гроші.</string>
+    <string name="request_value_invalid">Перевірте це значення та спробуйте ще раз.</string>
+    <string name="details_question_phone">Це ваш номер телефону?</string>
+    <string name="details_question_account">Це ваш банківський рахунок?</string>
+    <string name="opinion_question">Ви заперечуєте проти цього переказу?</string>
+    <string name="details_approve_phone">Підтвердити, що це мій номер</string>
+    <string name="details_approve_account">Підтвердити, що це мій рахунок</string>
+    <string name="opinion_approve">Відповісти, що не заперечую</string>
+    <string name="opinion_decline">Відрадити від цього переказу</string>
+    <string name="opinion_not_permission">Ваша відповідь — це думка. Вона не дозволяє платити.</string>
+    <string name="details_confirm_phone">Ви підтверджуєте, що це ваш номер телефону. Pact не змінює контакти.</string>
+    <string name="details_confirm_account">Ви підтверджуєте, що це ваш банківський рахунок. Pact не змінює контакти.</string>
+    <string name="opinion_confirm">Ви відповідаєте, що не заперечуєте проти цього переказу. Це не дозволяє платити.</string>
+    <string name="details_result_phone">Пристрій підтвердив цей номер телефону. Pact не змінював контакт.</string>
+    <string name="details_result_account">Пристрій підтвердив цей банківський рахунок. Pact не змінював контакт.</string>
+    <string name="opinion_result">Пристрій не заперечує проти цього переказу. Це думка. Вона не показує, що прохання про гроші справжнє.</string>
+    <string name="opinion_advice">Пристрій радить не робити цей переказ. Зупиніться та зв’яжіться з людиною вже відомим вам способом.</string>
+    <string name="requests_open_on">Запити про платежі, номери й рахунки відкриються %1$s. Особиста зустріч відкриває їх одразу.</string>
+    <string name="request_not_open">Цей тип запиту відкриється %1$s. Контакт додано на відстані. Зустріньтеся особисто, щоб відкрити його зараз.</string>
+    <string name="request_not_open_title">Ще не відкрито</string>
+    <string name="details_recipient">Запитайте %1$s, чи належить цей номер або рахунок користувачу пристрою.</string>
+    <string name="opinion_recipient">Запитайте в %1$s думку про цей переказ.</string>
+    <string name="details_result">Пристрій підтвердив номер або рахунок. Pact не змінював контакт.</string>
+    <string name="history_no_objection">Без заперечень</string>
+    <string name="history_advised_against">Не рекомендовано</string>
+    <string name="opinion_transfer_title">Пристрій «%1$s» зможе показати вашу відповідь іншим</string>
+    <string name="opinion_transfer_body">Коли ви відповідаєте, цей пристрій підписує вашу відповідь. %1$s зберігає підписану відповідь і може показати її іншим людям. Ті люди зможуть перевірити, що її підписав цей пристрій. Pact не може забрати назад підписану відповідь. Pact не визначає, чи має підписана відповідь юридичні наслідки.</string>
+    <string name="opinion_transfer_short">%1$s може показати вашу підписану відповідь іншим.</string>
+</resources>

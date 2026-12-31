@@ -156,7 +156,7 @@
     <string name="rotation_failure">鍵の変更を完了できませんでした。端末とファイルを確認してから、保存した手順をもう一度開いてください。</string>
     <string name="rotation_deliver">鍵の変更ファイルを保存または共有</string>
     <string name="remote_title">離れた場所から連絡先を追加</string>
-    <string name="remote_start">利用できるのは連絡先確認だけです。支払いには対面で会う必要があります。招待は24時間有効です。非公開の方法で共有してください。招待には端末名、ID、公開鍵が含まれます。秘密鍵はこの端末に残ります。画面ロックを削除すると、短時間であっても、保存した連絡先と鍵は失われ、復元できません。</string>
+    <string name="remote_start">連絡先確認はすぐに使えます。支払い、番号、口座のリクエストは24時間後に利用できます。家族のリクエストには対面で会う必要があります。招待は24時間有効です。非公開の方法で共有してください。招待には端末名、ID、公開鍵が含まれます。秘密鍵はこの端末に残ります。画面ロックを削除すると、短時間であっても、保存した連絡先と鍵は失われ、復元できません。</string>
     <string name="remote_create">招待を作成</string>
     <string name="remote_open">.pactinviteファイルを開く</string>
     <string name="remote_shared">受け取ったファイルを確認</string>
@@ -171,7 +171,7 @@
     <string name="remote_second">確認 2／2。同じ検証済みチャットで新しいコードを送ってください。相手の新しいコードを貼り付けてください。</string>
     <string name="remote_confirm">端末と証人を確認してください。完了するには両方の端末の署名が必要です。</string>
     <string name="remote_receipt">連絡先は保留中です。元のファイル用チャットで署名付きの確認を交換してください。双方が相手の確認を開く必要があります。</string>
-    <string name="remote_saved">この端末に、連絡先確認専用として保存しました。相手もあなたを保存したか確認してください。</string>
+    <string name="remote_saved">この端末に遠隔の連絡先として保存しました。相手もあなたを保存したか確認してください。</string>
     <string name="remote_preview">両方の端末は、あなたが対面で確認した連絡先と一致します。2人とも知っていて、2人から紹介を頼まれた場合のみ署名してください。</string>
     <string name="remote_endorsed">この署名付きの紹介を2人に送ってください。それぞれがあなたを証人として選択する必要があります。</string>
     <string name="remote_expired">この招待は期限切れです。もう一度始めてください。</string>
@@ -180,7 +180,7 @@
     <string name="remote_paste">相手のコード</string>
     <string name="remote_channel">このコードは、以前に検証した別のチャットで受け取りました</string>
     <string name="remote_check">コード全体を照合</string>
-    <string name="remote_sign">連絡先確認専用として確認して署名</string>
+    <string name="remote_sign">確認して遠隔の連絡先として署名</string>
     <string name="remote_witness">共通の連絡先に依頼</string>
     <string name="remote_help">このリクエストを、両方の端末を対面で確認した人に送ってください。その人に「2人を紹介」で開いて、署名付きファイルを2人に送るよう依頼してください。</string>
     <string name="remote_select">証人を選択して署名付きファイルを開く</string>
@@ -354,7 +354,7 @@
     <string name="pending_intro">次の手順の前に、保存した紹介を確認してください。</string>
     <string name="pending_trust">リクエストは一時停止中です。「連絡先」で「端末と復旧を管理」→「信頼の履歴と権限」を開いてください。</string>
     <string name="pending_open">「リクエスト」で開く</string>
-    <string name="remote_limit">対面で会うまでは、連絡先確認のみです。</string>
+    <string name="remote_limit">24時間後にほかのリクエストも利用できます。家族のリクエストには対面で会う必要があります。</string>
     <string name="confirm_create_proof">証明を作成</string>
     <string name="confirm_share_revocation">取り消しを共有</string>
     <string name="confirm_check_revocation">取り消しを確認</string>

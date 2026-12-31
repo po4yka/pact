@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">Bu kişiyi bağlı bir telefon tanıştırdı. Anahtarlar yüz yüze karşılaştırılmadı.</string>
     <string name="prompt_remote">Uzaktan eklenen kişiyi teyit edin</string>
     <string name="prompt_witness">Tanıştırmayı imzalayın</string>
-    <string name="remote_status">Uzaktan · Yalnızca kişi kontrolleri · %1$s</string>
-    <string name="remote_contact_check">Uzaktan · Yalnızca kişi kontrolleri</string>
+    <string name="remote_status">Uzaktan · Anahtarlar yüz yüze kontrol edilmedi · %1$s</string>
+    <string name="remote_contact_check">Uzaktan · Anahtarlar yüz yüze kontrol edilmedi</string>
     <string name="prompt_policy">Cihaz izinlerindeki bir değişikliği imzalayın</string>
     <string name="contact_new">Yeni kişi</string>
     <string name="contact_introduced">Bağlı bir telefon tanıştırdı</string>

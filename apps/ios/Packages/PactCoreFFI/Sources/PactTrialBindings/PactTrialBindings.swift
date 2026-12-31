@@ -987,6 +987,19 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func deliveryContact(packet: Data) throws  -> Data?
 
     /**
+     * Asks a contact to confirm new details or to give an opinion on a
+     * payment. A deferred request has a deadline of 24 hours.
+     *
+     * # Errors
+     *
+     * Rejects invalid values and other request types before the first prompt.
+     * The same session remains available for a corrected draft. `NotOpen` for
+     * a remote contact in its wait. Other errors match `request` and
+     * `request_deferred`.
+     */
+    func requestTerms(terms: TrialReviewTerms, deferred: Bool) throws  -> Data
+
+    /**
      * Record a public admission between two locally verified devices.
      * A repeat of the same event does not create a second record.
      *
@@ -1354,6 +1367,15 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      * A locked or unreadable journal cannot supply progress.
      */
     func remoteStage() throws  -> String
+
+    /**
+     * Returns the request types of a saved contact and the end of its wait.
+     *
+     * # Errors
+     *
+     * Rejects an unknown or revoked contact and an unavailable clock.
+     */
+    func requestAccess(relationshipId: Data) throws  -> TrialRequestAccess
 
     /**
      * Removes the device with its routes, requests, history and private label.
@@ -1859,6 +1881,28 @@ open func deliveryContact(packet: Data)throws  -> Data?  {
     uniffi_pact_trial_fn_method_trialexchange_delivery_contact(
             self.uniffiCloneHandle(),
         FfiConverterData.lower(packet),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Asks a contact to confirm new details or to give an opinion on a
+     * payment. A deferred request has a deadline of 24 hours.
+     *
+     * # Errors
+     *
+     * Rejects invalid values and other request types before the first prompt.
+     * The same session remains available for a corrected draft. `NotOpen` for
+     * a remote contact in its wait. Other errors match `request` and
+     * `request_deferred`.
+     */
+open func requestTerms(terms: TrialReviewTerms, deferred: Bool)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_request_terms(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeTrialReviewTerms_lower(terms),
+        FfiConverterBool.lower(deferred),uniffiCallStatus
     )
 })
 }
@@ -2527,6 +2571,23 @@ open func remoteStage()throws  -> String  {
         uniffiCallStatus in
     uniffi_pact_trial_fn_method_trialexchange_remote_stage(
             self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Returns the request types of a saved contact and the end of its wait.
+     *
+     * # Errors
+     *
+     * Rejects an unknown or revoked contact and an unavailable clock.
+     */
+open func requestAccess(relationshipId: Data)throws  -> TrialRequestAccess  {
+    return try  FfiConverterTypeTrialRequestAccess_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_request_access(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),uniffiCallStatus
     )
 })
 }
@@ -4625,6 +4686,77 @@ public func FfiConverterTypeTrialPayment_lift(_ buf: RustBuffer) throws -> Trial
 
 
 /**
+ * A transfer that somebody asks the requester to make.
+ */
+public struct TrialPaymentOpinion: Equatable, Hashable {
+    /**
+     * The terms of the transfer.
+     */
+    public let payment: TrialPayment
+    /**
+     * Who asks for the money, in the words of the requester. Pact cannot
+     * check it.
+     */
+    public let claimedRequester: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The terms of the transfer.
+         */payment: TrialPayment,
+        /**
+         * Who asks for the money, in the words of the requester. Pact cannot
+         * check it.
+         */claimedRequester: String) {
+        self.payment = payment
+        self.claimedRequester = claimedRequester
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialPaymentOpinion: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialPaymentOpinion: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialPaymentOpinion {
+        return
+            try TrialPaymentOpinion(
+                payment: FfiConverterTypeTrialPayment.read(from: &buf),
+                claimedRequester: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialPaymentOpinion, into buf: inout [UInt8]) {
+        FfiConverterTypeTrialPayment.write(value.payment, into: &buf)
+        FfiConverterString.write(value.claimedRequester, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialPaymentOpinion_lift(_ buf: RustBuffer) throws -> TrialPaymentOpinion {
+    return try FfiConverterTypeTrialPaymentOpinion.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialPaymentOpinion_lower(_ value: TrialPaymentOpinion) -> RustBuffer {
+    return FfiConverterTypeTrialPaymentOpinion.lower(value)
+}
+
+
+/**
  * One type of request that the pairing permits.
  */
 public struct TrialPermission: Equatable, Hashable {
@@ -5454,6 +5586,77 @@ public func FfiConverterTypeTrialReplacement_lift(_ buf: RustBuffer) throws -> T
 #endif
 @Sendable public func FfiConverterTypeTrialReplacement_lower(_ value: TrialReplacement) -> RustBuffer {
     return FfiConverterTypeTrialReplacement.lower(value)
+}
+
+
+/**
+ * What a saved contact can ask and answer on this phone now.
+ */
+public struct TrialRequestAccess: Equatable, Hashable {
+    /**
+     * The request types that work now.
+     */
+    public let kinds: [TrialIntentKind]
+    /**
+     * For a remote contact in its wait: the time when more types open, in
+     * UTC milliseconds.
+     */
+    public let opensMillis: UInt64?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The request types that work now.
+         */kinds: [TrialIntentKind],
+        /**
+         * For a remote contact in its wait: the time when more types open, in
+         * UTC milliseconds.
+         */opensMillis: UInt64?) {
+        self.kinds = kinds
+        self.opensMillis = opensMillis
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRequestAccess: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRequestAccess: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRequestAccess {
+        return
+            try TrialRequestAccess(
+                kinds: FfiConverterSequenceTypeTrialIntentKind.read(from: &buf),
+                opensMillis: FfiConverterOptionUInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialRequestAccess, into buf: inout [UInt8]) {
+        FfiConverterSequenceTypeTrialIntentKind.write(value.kinds, into: &buf)
+        FfiConverterOptionUInt64.write(value.opensMillis, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRequestAccess_lift(_ buf: RustBuffer) throws -> TrialRequestAccess {
+    return try FfiConverterTypeTrialRequestAccess.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRequestAccess_lower(_ value: TrialRequestAccess) -> RustBuffer {
+    return FfiConverterTypeTrialRequestAccess.lower(value)
 }
 
 
@@ -6679,6 +6882,94 @@ public func FfiConverterTypeTrialCircleStatus_lift(_ buf: RustBuffer) throws -> 
 
 
 /**
+ * The value that the requester asks the contact to confirm as their own. An
+ * approval changes no contact and saves no number.
+ */
+
+public enum TrialContactDetail: Equatable, Hashable {
+
+    /**
+     * `+` and 1 to 15 digits.
+     */
+    case phoneNumber(
+        /**
+         * The exact number.
+         */number: String
+    )
+    /**
+     * A bank account number or an IBAN.
+     */
+    case bankAccount(
+        /**
+         * The exact value. Only a display value has spaces between groups.
+         */account: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialContactDetail: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialContactDetail: FfiConverterRustBuffer {
+    typealias SwiftType = TrialContactDetail
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialContactDetail {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .phoneNumber(number: try FfiConverterString.read(from: &buf)
+        )
+
+        case 2: return .bankAccount(account: try FfiConverterString.read(from: &buf)
+        )
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialContactDetail, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case let .phoneNumber(number):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(number, into: &buf)
+
+
+        case let .bankAccount(account):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(account, into: &buf)
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialContactDetail_lift(_ buf: RustBuffer) throws -> TrialContactDetail {
+    return try FfiConverterTypeTrialContactDetail.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialContactDetail_lower(_ value: TrialContactDetail) -> RustBuffer {
+    return FfiConverterTypeTrialContactDetail.lower(value)
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. How this device
  * verified the link to the contact.
  */
@@ -6874,6 +7165,15 @@ enum TrialError: Swift.Error, Equatable, Hashable, Foundation.LocalizedError {
      * The result of an operation is not known.
      */
     case OutcomeUnknown
+    /**
+     * A remote contact is in the wait of ADR-053. The request type opens
+     * later, and this phone sends no answer before that.
+     */
+    case NotOpen(
+        /**
+         * The time when the request type opens, in UTC milliseconds.
+         */opensMillis: UInt64
+    )
 
 
 
@@ -6909,6 +7209,9 @@ public struct FfiConverterTypeTrialError: FfiConverterRustBuffer {
         case 4: return .Cancelled
         case 5: return .InternalFailure
         case 6: return .OutcomeUnknown
+        case 7: return .NotOpen(
+            opensMillis: try FfiConverterUInt64.read(from: &buf)
+            )
 
          default: throw UniffiInternalError.unexpectedEnumCase
         }
@@ -6943,6 +7246,11 @@ public struct FfiConverterTypeTrialError: FfiConverterRustBuffer {
 
         case .OutcomeUnknown:
             writeInt(&buf, Int32(6))
+
+
+        case let .NotOpen(opensMillis):
+            writeInt(&buf, Int32(7))
+            FfiConverterUInt64.write(opensMillis, into: &buf)
 
         }
     }
@@ -7388,6 +7696,14 @@ public enum TrialIntentKind: Equatable, Hashable {
      * Consent for revocation of a device.
      */
     case deviceRevocation
+    /**
+     * A confirmation of a new phone number or bank account.
+     */
+    case detailsConfirmation
+    /**
+     * An opinion on a transfer that somebody asks the requester to make.
+     */
+    case paymentOpinion
 
 
 
@@ -7419,6 +7735,10 @@ public struct FfiConverterTypeTrialIntentKind: FfiConverterRustBuffer {
 
         case 5: return .deviceRevocation
 
+        case 6: return .detailsConfirmation
+
+        case 7: return .paymentOpinion
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -7445,6 +7765,14 @@ public struct FfiConverterTypeTrialIntentKind: FfiConverterRustBuffer {
 
         case .deviceRevocation:
             writeInt(&buf, Int32(5))
+
+
+        case .detailsConfirmation:
+            writeInt(&buf, Int32(6))
+
+
+        case .paymentOpinion:
+            writeInt(&buf, Int32(7))
 
         }
     }
@@ -8283,6 +8611,23 @@ public enum TrialReviewTerms: Equatable, Hashable {
          * The proposed device and its complete bundle hash.
          */device: TrialDeviceTarget
     )
+    /**
+     * "This number or account is mine". It changes no contact.
+     */
+    case detailsConfirmation(
+        /**
+         * The value that the requester asks about.
+         */detail: TrialContactDetail
+    )
+    /**
+     * "I do not object to this transfer". It is an opinion and gives no
+     * permission.
+     */
+    case paymentOpinion(
+        /**
+         * The transfer and who asks for the money.
+         */opinion: TrialPaymentOpinion
+    )
 
 
 
@@ -8318,6 +8663,12 @@ public struct FfiConverterTypeTrialReviewTerms: FfiConverterRustBuffer {
         case 5: return .deviceRevocation(device: try FfiConverterTypeTrialDeviceTarget.read(from: &buf)
         )
 
+        case 6: return .detailsConfirmation(detail: try FfiConverterTypeTrialContactDetail.read(from: &buf)
+        )
+
+        case 7: return .paymentOpinion(opinion: try FfiConverterTypeTrialPaymentOpinion.read(from: &buf)
+        )
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -8348,6 +8699,16 @@ public struct FfiConverterTypeTrialReviewTerms: FfiConverterRustBuffer {
         case let .deviceRevocation(device):
             writeInt(&buf, Int32(5))
             FfiConverterTypeTrialDeviceTarget.write(device, into: &buf)
+
+
+        case let .detailsConfirmation(detail):
+            writeInt(&buf, Int32(6))
+            FfiConverterTypeTrialContactDetail.write(detail, into: &buf)
+
+
+        case let .paymentOpinion(opinion):
+            writeInt(&buf, Int32(7))
+            FfiConverterTypeTrialPaymentOpinion.write(opinion, into: &buf)
 
         }
     }
@@ -10142,6 +10503,31 @@ fileprivate struct FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer
         return seq
     }
 }
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeTrialIntentKind: FfiConverterRustBuffer {
+    typealias SwiftType = [TrialIntentKind]
+
+    public static func write(_ value: [TrialIntentKind], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrialIntentKind.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrialIntentKind] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrialIntentKind]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrialIntentKind.read(from: &buf))
+        }
+        return seq
+    }
+}
 /**
  * Returns the exact terms that the devices will show.
  *
@@ -10169,6 +10555,22 @@ public func trialCheckArchive(file: Data)throws   {try rustCallWithError(FfiConv
         FfiConverterData.lower(file),uniffiCallStatus
     )
 }
+}
+/**
+ * Validates the draft of new details or of an opinion on a payment and returns
+ * the text that the contact will see.
+ *
+ * # Errors
+ *
+ * Rejects invalid values and other request types.
+ */
+public func trialTermsPreview(terms: TrialReviewTerms)throws  -> TrialReviewTerms  {
+    return try  FfiConverterTypeTrialReviewTerms_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_func_trial_terms_preview(
+        FfiConverterTypeTrialReviewTerms_lower(terms),uniffiCallStatus
+    )
+})
 }
 /**
  * Verify an emergency copy without a journal, even after loss of the device.
@@ -10354,6 +10756,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_func_trial_check_archive() != 28365) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_func_trial_terms_preview() != 63355) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_func_trial_read_emergency() != 33177) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -10439,6 +10844,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_delivery_contact() != 57985) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_request_terms() != 50271) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_accept_device() != 54868) {
@@ -10553,6 +10961,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_remote_stage() != 29271) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_request_access() != 31385) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_remove_device() != 1482) {

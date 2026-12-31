@@ -205,7 +205,7 @@ struct DecisionFailureView: View {
 
     private var canReviewAgain: Bool {
         switch error {
-        case .expired, .outcomeUnknown: false
+        case .expired, .outcomeUnknown, .notOpen: false
         case .cancelled, .timedOut, .authenticationFailed, .lockedOut,
             .authorizationUnavailable, .internalFailure, .unavailable:
             deadlineValid
@@ -216,7 +216,7 @@ struct DecisionFailureView: View {
         switch error {
         case .outcomeUnknown: false
         case .cancelled, .timedOut, .authenticationFailed, .lockedOut,
-            .authorizationUnavailable, .expired, .internalFailure, .unavailable:
+            .authorizationUnavailable, .expired, .internalFailure, .unavailable, .notOpen:
             true
         }
     }
@@ -296,6 +296,7 @@ struct DecisionFailureView: View {
         case .authenticationFailed: requestsText("Authorization failed")
         case .lockedOut: requestsText("Authorization is locked")
         case .expired: requestsText("The request expired")
+        case .notOpen: requestsText("Not open yet")
         case .outcomeUnknown: requestsText("Result unknown")
         }
     }
@@ -304,6 +305,7 @@ struct DecisionFailureView: View {
     private var sentence: LocalizedStringResource? {
         switch error {
         case .unavailable: nil
+        case .notOpen(let date): notOpenText(date)
         case .cancelled:
             requestsText("The system prompt was canceled. Try again when you are ready.")
         case .timedOut: requestsText("The system prompt closed after its time limit. Try again.")
@@ -337,7 +339,7 @@ struct DecisionFailureView: View {
     private var symbolName: String {
         switch error {
         case .cancelled: "xmark.circle"
-        case .timedOut, .expired: "clock"
+        case .timedOut, .expired, .notOpen: "clock"
         case .authorizationUnavailable: "lock.slash"
         case .internalFailure, .unavailable: "exclamationmark.triangle"
         case .authenticationFailed: "person.crop.circle.badge.xmark"
@@ -364,7 +366,16 @@ struct AnswerCommittedView: View {
     }
 
     private var status: StatusContent {
-        switch decision {
+        if case .paymentOpinion = review.terms {
+            return StatusContent(
+                role: .neutral,
+                symbolName: "doc.text",
+                label: decision == .approve
+                    ? requestsText("No objection") : requestsText("Advised against"),
+                detail: sendLine
+            )
+        }
+        return switch decision {
         case .approve:
             StatusContent(
                 role: .neutral,

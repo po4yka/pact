@@ -2,7 +2,7 @@
 
 # ADR-053: Request types for a call, new details and a second opinion
 
-- Status: Candidate. On 26 December 2026 the owner decided all eight [questions](#questions-for-the-owner), and on 27 December 2026 the wait after an added request type and the risk of a returned phone. The [request registry](../../protocol/schemas/approval-request.md) has the three types, and the release crates have their codec, policy rules and [vectors](../../protocol/vectors/README.md). No screen offers them, and the trial rejects them. The texts and the remote pairing registry are drafts. It has a wider scope than [ARCHITECTURE.md §2.1](../ARCHITECTURE.md#21-primary-scenarios), more requests for the remote contacts of [ADR-046](0046-remote-contacts.md), and a [remote pairing in version 1](#remote-pairing-in-version-1).
+- Status: Candidate. On 26 December 2026 the owner decided all eight [questions](#questions-for-the-owner), and on 27 December 2026 the wait after an added request type and the risk of a returned phone. The [request registry](../../protocol/schemas/approval-request.md) has the three types, and the release crates have their codec, policy rules and [vectors](../../protocol/vectors/README.md). Since 30 December 2026 the trial offers `details_confirmation` and `payment_opinion` on both platforms and applies the wait of a remote contact. It still rejects `call_check`. The texts and the remote pairing registry are drafts. It has a wider scope than [ARCHITECTURE.md §2.1](../ARCHITECTURE.md#21-primary-scenarios), more requests for the remote contacts of [ADR-046](0046-remote-contacts.md), and a [remote pairing in version 1](#remote-pairing-in-version-1).
 - Date: 2026-12-26
 - Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
@@ -56,7 +56,7 @@ The answer is an opinion. It gives no permission, and the requester makes the de
 
 ## Remote contacts
 
-The owner accepted this section on 26 December 2026. It changes the limit of [ADR-046](0046-remote-contacts.md), which permits contact checks only. People who live far apart cannot use Pact for a payment or a call under that limit. The current builds keep it until an implementation exists.
+The owner accepted this section on 26 December 2026. It changes the limit of [ADR-046](0046-remote-contacts.md), which permits contact checks only. People who live far apart cannot use Pact for a payment or a call under that limit. The trial builds have applied the new limit since 30 December 2026. A release build does not exchange requests.
 
 | Request | Paired in person | Remote, during the wait | Remote, after the wait |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Rules of the wait:
 7. The wait belongs to the contact and not to one phone. A second phone of a remote contact gets no wait of its own: it has the requests that are open for the contact at that time.
 8. An added request type starts a new wait. The owner decided this on 27 December 2026. A type is added if a remote pairing gives the contact a type of 2, 7, 8 or 9 that no current relationship with this contact permits, with "Change the relationship" or with "Add a device". Rule 7 has one wait for the contact, so all four types close until the new wait ends. A remote pairing that adds no type does not start the wait.
 
-In the trial, the rules are the same for a check through a separate chat and for a mutual witness, because a witness can also be deceived. Version 1 has no path with a witness.
+In the trial, the rules are the same for a check through a separate chat and for a mutual witness, because a witness can also be deceived. Version 1 has no path with a witness. The trial does not group the phones of one remote person: each phone is a separate contact with its own wait. This is stricter than rule 7.
 
 ## Text on the screens
 
@@ -97,7 +97,7 @@ The decline button of `payment_opinion` is "Advise against this transfer". The o
 
 - **Relay.** An attacker can call Anna as Boris and call Boris as Anna at the same time. Boris then truthfully confirms a call, and Anna gets an approval. A spoken code does not help, because the attacker can repeat it. Thus no text can say that the caller is verified. This is the relay limit of the [threat model](../ARCHITECTURE.md#32-adversaries-and-protection-limits).
 - **False confidence.** The person who gives an opinion can be wrong or deceived. The result must not look like a permission to pay.
-- **A patient attacker.** The wait stops the use of a new remote contact in the same call. It does not stop an attacker who returns the next day. A person who moves the phone clock forward and restarts the phone can also shorten the wait.
+- **A patient attacker.** The wait stops the use of a new remote contact in the same call. It does not stop an attacker who returns the next day. A person who moves the phone clock forward and restarts the phone can also shorten the wait. A phone that gives no boot identifier uses an identifier of the application process. On such a phone, a restart of the application counts as a restart of the phone.
 - **A stolen chat.** A remote pairing is only as good as the chat that carries the commitment. An attacker who controls this chat can pair as the other person.
 - **A second phone of a thief or of a person who returned the phone.** A thief who has the phone of a remote contact and its passcode can admit another phone and pair it remotely with each remote contact. After the wait of the contact, this phone can answer at once. A self-revocation of the first phone does not remove it. A person who had the phone for a short time and returned it can do the same, with access to the verified chat at that time or later. The owner of the phone can miss this, because the phone is not lost. The project owner accepted the risk of a thief with question 8, and the risk of a returned phone on 27 December 2026.
 - **Disclosure.** An opinion shows the payment to one more person. Each signed approval is [transferable](../ARCHITECTURE.md#164-history-and-transferability-of-proofs).
@@ -106,10 +106,10 @@ The decline button of `payment_opinion` is "Advise against this transfer". The o
 ## Effect on the protocol
 
 - **Both phones need the new version.** An older decoder rejects an unknown intent type as malformed input.
-- **Existing contacts must pair again.** The [relationship policy](../../protocol/schemas/trust.md#relationship-policy) pins the permitted types at the pairing, and the trial pins types 1 to 5. The same two devices can pair again in person and change only the policy ([additional decision 3](0049-protocol-freeze.md#additional-decisions)).
+- **Existing contacts must pair again.** The [relationship policy](../../protocol/schemas/trust.md#relationship-policy) pins the permitted types at the pairing. Before 30 December 2026 the trial pinned types 1 to 5; it now pins types 1 to 5, 8 and 9. The same two devices can pair again in person and change only the policy ([additional decision 3](0049-protocol-freeze.md#additional-decisions)).
 - **Deferred types.** The policy accepted only types 1 and 2 in `deferred_intents`. It now also accepts types 8 and 9.
 - **Linked phones.** The approval value 1 of a [device entry](../../protocol/schemas/trust.md) permits all intent types. It then includes the new types without a new event. Value 2 still permits only `contact_check`.
-- **Remote contacts.** Both people signed a context with the label `Pact/Trial/Remote/ContactCheck/1`, so an old confirmation MUST NOT permit more. The wider set needs a new label and a relationship policy with the types 1, 2, 7, 8 and 9. The current policy hash of a remote contact is the transcript digest, and it lists no types. An existing remote contact keeps contact checks only until the two people repeat the remote procedure or meet.
+- **Remote contacts.** Both people signed a context with the label `Pact/Trial/Remote/ContactCheck/1`, so an old confirmation MUST NOT permit more. The wider set needs a new label and a relationship policy with the types 1, 2, 7, 8 and 9. The current policy hash of a remote contact is the transcript digest, and it lists no types. An existing remote contact keeps contact checks only until the two people meet, or remove the contact on both phones and repeat the remote procedure. In the trial, the label `Pact/Trial/Remote/Requests/1` fixes the set of types 1, 2, 8 and 9, and the trial pins no policy for a remote contact.
 - **Time of the change.** Do it before step 4 of the [protocol freeze](0049-protocol-freeze.md#how-to-freeze). After that step, a change of a frozen byte is a new profile.
 
 ## Remote pairing in version 1

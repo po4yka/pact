@@ -154,7 +154,7 @@
     <string name="rotation_failure">无法完成密钥更改。检查设备和文件，然后重新打开已保存的步骤。</string>
     <string name="rotation_deliver">保存或分享密钥更改文件</string>
     <string name="remote_title">远程添加联系人</string>
-    <string name="remote_start">仅可进行联系人核查。付款需要当面会面。邀请有效期为 24 小时。请私下分享。其中包含你的设备名称、ID 和公钥。私钥保留在此处。如果你移除屏幕锁定，即使只是很短时间，已保存的联系人和密钥也会丢失且无法恢复。</string>
+    <string name="remote_start">联系人核查可立即使用。付款、号码和账户请求将在 24 小时后开放。家庭请求需要当面见面。邀请有效期为 24 小时。请私下分享。其中包含你的设备名称、ID 和公钥。私钥保留在此处。如果你移除屏幕锁定，即使只是很短时间，已保存的联系人和密钥也会丢失且无法恢复。</string>
     <string name="remote_create">创建邀请</string>
     <string name="remote_open">打开 .pactinvite 文件</string>
     <string name="remote_shared">审核收到的文件</string>
@@ -169,7 +169,7 @@
     <string name="remote_second">第 2 项核查，共 2 项。在同一个已验证聊天中发送你的新代码。粘贴对方的新代码。</string>
     <string name="remote_confirm">审核设备和见证人。两台设备都必须签名才能完成。</string>
     <string name="remote_receipt">联系人待确认。在原来的文件聊天中交换已签名的确认。双方都必须打开对方的确认。</string>
-    <string name="remote_saved">已保存在此设备上，仅用于联系人核查。请询问对方是否也保存了你。</string>
+    <string name="remote_saved">已作为远程联系人保存在此设备上。请询问对方是否也保存了你。</string>
     <string name="remote_preview">两台设备都与你当面添加的联系人匹配。仅当你认识这两个人且他们请你为其引荐时才签名。</string>
     <string name="remote_endorsed">将此已签名的引荐发送给两人。两人都必须选择你作为见证人。</string>
     <string name="remote_expired">此邀请已过期。请重新开始。</string>
@@ -178,7 +178,7 @@
     <string name="remote_paste">对方的代码</string>
     <string name="remote_channel">我是在此前验证过的另一个聊天中收到此代码的</string>
     <string name="remote_check">比对完整代码</string>
-    <string name="remote_sign">检查并仅为联系人核查签名</string>
+    <string name="remote_sign">核对并以远程联系人身份签名</string>
     <string name="remote_witness">请共同联系人协助</string>
     <string name="remote_help">将此请求发送给当面检查过两台设备的人。请对方用“为两人引荐”打开它，并将签名后的文件发送给你们两人。</string>
     <string name="remote_select">选择你的见证人并打开对方签名的文件</string>
@@ -352,7 +352,7 @@
     <string name="pending_intro">下一步之前检查已保存的引荐。</string>
     <string name="pending_trust">请求已暂停。在“联系人”中打开“管理设备和恢复”→“信任历史记录和权限”。</string>
     <string name="pending_open">在“请求”中打开</string>
-    <string name="remote_limit">当面会面之前仅限联系人核查。</string>
+    <string name="remote_limit">24 小时后开放更多请求。家庭请求需要当面见面。</string>
     <string name="confirm_create_proof">创建证明</string>
     <string name="confirm_share_revocation">分享撤销</string>
     <string name="confirm_check_revocation">检查撤销</string>

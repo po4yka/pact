@@ -7,7 +7,9 @@ import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RequestDraft
 import dev.po4yka.pact.core.ffi.RequestKind
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -32,6 +34,17 @@ internal class InboxDrafts(
             route.value = RequestRoute.Payment(selected)
     }
 
+    fun opinion() {
+        val selected = book.value?.selected ?: return
+        if (canOpen() && route.value == RequestRoute.Inbox)
+            route.value = RequestRoute.Payment(selected, PaymentEditor(opinion = true))
+    }
+
+    fun details() {
+        val selected = book.value?.selected ?: return
+        if (canOpen() && route.value == RequestRoute.Inbox) route.value = DetailsRoute(selected)
+    }
+
     /**
      * Opens the same draft again after a cancelled prompt. The reload of the directory makes new
      * contact objects, so the draft needs a new route.
@@ -47,6 +60,10 @@ internal class InboxDrafts(
                     }
                 is RequestRoute.Payment ->
                     RequestRoute.Payment(selected, screen.editor).takeIf {
+                        screen.contact.deviceId == selected.deviceId
+                    }
+                is DetailsRoute ->
+                    DetailsRoute(selected, screen.editor).takeIf {
                         screen.contact.deviceId == selected.deviceId
                     }
                 else -> null
@@ -71,13 +88,33 @@ internal class InboxDrafts(
         draft: PaymentInput,
         deferred: Boolean = false,
     ) {
-        if (screen === route.value && screen.contact === book.value?.selected)
+        val editor = screen.editor
+        if (editor.opinion) {
+            val opinion = RequestDraft.Opinion(draft, editor.claimedRequester)
+            sendTerms(screen, screen.contact, opinion, deferred)
+        } else if (screen === route.value && screen.contact === book.value?.selected)
             sendRequest(
                 if (deferred) Freshness.Deferred else Freshness.Interactive,
                 RequestKind.ClaimConfirmation,
             ) {
                 val api = checkNotNull(persistent)
                 if (deferred) api.requestDeferred(draft) else api.requestPayment(draft)
+            }
+    }
+
+    /** Signs new details or a request for an opinion from the displayed draft. */
+    fun sendTerms(
+        screen: RequestRoute,
+        contact: SavedContact,
+        draft: RequestDraft,
+        deferred: Boolean,
+    ) {
+        if (screen === route.value && contact === book.value?.selected)
+            sendRequest(
+                if (deferred) Freshness.Deferred else Freshness.Interactive,
+                draft.kind,
+            ) {
+                checkNotNull(persistent).requestTerms(draft, deferred)
             }
     }
 
@@ -98,4 +135,11 @@ internal val Consent.kind: RequestKind
                     DeviceChange.Admission -> RequestKind.DeviceAdmission
                     DeviceChange.Revocation -> RequestKind.DeviceRevocation
                 }
+        }
+
+internal val RequestDraft.kind: RequestKind
+    get() =
+        when (this) {
+            is RequestDraft.Details -> RequestKind.DetailsConfirmation
+            is RequestDraft.Opinion -> RequestKind.PaymentOpinion
         }

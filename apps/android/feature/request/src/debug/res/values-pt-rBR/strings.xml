@@ -157,7 +157,7 @@
     <string name="rotation_failure">Não foi possível concluir a troca de chave. Confira o dispositivo e o arquivo e reabra a etapa salva.</string>
     <string name="rotation_deliver">Salvar ou compartilhar arquivo de troca de chave</string>
     <string name="remote_title">Adicionar um contato à distância</string>
-    <string name="remote_start">Somente verificações de contato estão disponíveis. Encontrem-se presencialmente para pagamentos. Um convite dura 24 horas. Compartilhe-o em particular. Ele contém o nome do seu dispositivo, o ID e as chaves públicas. As chaves privadas ficam aqui. Se você remover o bloqueio de tela, mesmo por pouco tempo, os contatos salvos e as chaves serão perdidos e não poderão ser recuperados.</string>
+    <string name="remote_start">As verificações de contato funcionam na hora. Pedidos de pagamento, número e conta abrem depois de 24 horas. Pedidos de família exigem um encontro presencial. Um convite dura 24 horas. Compartilhe-o em particular. Ele contém o nome do seu dispositivo, o ID e as chaves públicas. As chaves privadas ficam aqui. Se você remover o bloqueio de tela, mesmo por pouco tempo, os contatos salvos e as chaves serão perdidos e não poderão ser recuperados.</string>
     <string name="remote_create">Criar convite</string>
     <string name="remote_open">Abrir um arquivo .pactinvite</string>
     <string name="remote_shared">Revisar arquivo recebido</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Conferência 2 de 2. Envie seu novo código na mesma conversa verificada. Cole o novo código da outra pessoa.</string>
     <string name="remote_confirm">Revise o dispositivo e a testemunha. Os dois dispositivos precisam assinar para concluir.</string>
     <string name="remote_receipt">Contato pendente. Troquem confirmações assinadas na conversa original dos arquivos. As duas pessoas precisam abrir a confirmação da outra.</string>
-    <string name="remote_saved">Salvo neste dispositivo somente para verificações de contato. Pergunte se a outra pessoa também salvou você.</string>
+    <string name="remote_saved">Salvo neste aparelho como contato remoto. Pergunte se a outra pessoa também salvou você.</string>
     <string name="remote_preview">Os dois dispositivos correspondem aos seus contatos verificados presencialmente. Assine somente se você conhecer as duas pessoas e elas tiverem pedido que você as apresente.</string>
     <string name="remote_endorsed">Envie esta apresentação assinada às duas pessoas. Cada uma precisa selecionar você como testemunha.</string>
     <string name="remote_expired">Este convite expirou. Comece de novo.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Código da outra pessoa</string>
     <string name="remote_channel">Recebi este código em uma conversa separada que verifiquei antes</string>
     <string name="remote_check">Comparar o código completo</string>
-    <string name="remote_sign">Conferir e assinar somente para verificações de contato</string>
+    <string name="remote_sign">Verificar e assinar como contato remoto</string>
     <string name="remote_witness">Pedir a um contato em comum</string>
     <string name="remote_help">Envie esta solicitação a alguém que conferiu os dois dispositivos presencialmente. Peça que essa pessoa a abra com “Apresentar duas pessoas” e envie o arquivo assinado a vocês dois.</string>
     <string name="remote_select">Selecione sua testemunha e abra o arquivo assinado por ela</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Confira a apresentação salva antes da próxima etapa.</string>
     <string name="pending_trust">As solicitações estão em pausa. Em Contatos, abra “Gerenciar dispositivos e recuperação” → “Histórico de confiança e permissões”.</string>
     <string name="pending_open">Abrir em Solicitações</string>
-    <string name="remote_limit">Somente verificações de contato até vocês se encontrarem presencialmente.</string>
+    <string name="remote_limit">Mais pedidos abrem depois de 24 horas. Pedidos de família exigem um encontro presencial.</string>
     <string name="confirm_create_proof">Criar comprovante</string>
     <string name="confirm_share_revocation">Compartilhar revogação</string>
     <string name="confirm_check_revocation">Conferir revogação</string>

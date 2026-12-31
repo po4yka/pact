@@ -151,5 +151,11 @@
         func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data {
             try await base.requestAction(terms)
         }
+
+        func requestTerms(_ draft: ActionDraft, deferred: Bool)
+            async throws(RequestFailure) -> Data
+        {
+            try await base.requestTerms(draft, deferred: deferred)
+        }
     }
 #endif

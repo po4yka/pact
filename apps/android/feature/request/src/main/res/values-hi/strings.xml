@@ -269,8 +269,8 @@
     <string name="fact_link_introduced">एक लिंक किए गए फ़ोन ने इस संपर्क का परिचय कराया। कुंजियों का आमने-सामने मिलान नहीं हुआ।</string>
     <string name="prompt_remote">रिमोट संपर्क की पुष्टि करें</string>
     <string name="prompt_witness">परिचय पर हस्ताक्षर करें</string>
-    <string name="remote_status">रिमोट · सिर्फ़ संपर्क जाँच · %1$s</string>
-    <string name="remote_contact_check">रिमोट · सिर्फ़ संपर्क जाँच</string>
+    <string name="remote_status">रिमोट · कुंजियाँ आमने-सामने नहीं जाँची गईं · %1$s</string>
+    <string name="remote_contact_check">रिमोट · कुंजियाँ आमने-सामने नहीं जाँची गईं</string>
     <string name="prompt_policy">डिवाइस अनुमतियों के बदलाव पर हस्ताक्षर करें</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">नया संपर्क</string>
     <string name="contact_introduced">लिंक किए गए फ़ोन ने परिचय कराया</string>

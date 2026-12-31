@@ -277,8 +277,8 @@
     <string name="fact_link_introduced">Un téléphone lié vous a mis en relation avec ce contact. Les clés n’ont pas été comparées en personne.</string>
     <string name="prompt_remote">Confirmer le contact à distance</string>
     <string name="prompt_witness">Signer la mise en relation</string>
-    <string name="remote_status">À distance · Vérifications de contact uniquement · %1$s</string>
-    <string name="remote_contact_check">À distance · Vérifications de contact uniquement</string>
+    <string name="remote_status">À distance · Clés non vérifiées en personne · %1$s</string>
+    <string name="remote_contact_check">À distance · Clés non vérifiées en personne</string>
     <string name="prompt_policy">Signer une modification des autorisations de l’appareil</string>
     <string name="contact_new">Nouveau contact</string>
     <string name="contact_introduced">Mise en relation par un téléphone lié</string>

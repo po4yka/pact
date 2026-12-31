@@ -57,10 +57,7 @@ impl Pair {
     fn check_permission(&self, intent: &Intent, freshness: FreshnessProfile) -> Result<()> {
         let deferred = freshness == FreshnessProfile::Deferred;
         match (intent, &self.permissions) {
-            (
-                Intent::CallCheck(_) | Intent::DetailsConfirmation(_) | Intent::PaymentOpinion(_),
-                _,
-            ) => Err(Rejected),
+            (Intent::CallCheck(_), _) => Err(Rejected),
             (_, Some(policy)) if !policy.permits(intent.type_value(), deferred) => Err(Rejected),
             _ => Ok(()),
         }
@@ -171,11 +168,11 @@ impl Pair {
             Intent::ContactCheck
             | Intent::ActionApproval(_)
             | Intent::DeviceAdmission(_)
-            | Intent::DeviceRevocation(_) => true,
+            | Intent::DeviceRevocation(_)
+            | Intent::DetailsConfirmation(_)
+            | Intent::PaymentOpinion(_) => true,
             Intent::ClaimConfirmation(claim) => claim.payer == sender.member,
-            Intent::CallCheck(_) | Intent::DetailsConfirmation(_) | Intent::PaymentOpinion(_) => {
-                return Err(Rejected);
-            }
+            Intent::CallCheck(_) => return Err(Rejected),
         };
         if bound.get().sender_trust_head != sender.head
             || !sender_matches

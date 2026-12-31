@@ -29,6 +29,7 @@ struct TermsSection: View {
                 if case .claimConfirmation(let claim) = terms {
                     PaymentTermsRows(claim: claim, place: place)
                 }
+                OpenTermsRows(terms: terms, place: place)
                 #if DEBUG
                     ActionTermsRows(terms: terms, place: place)
                 #endif

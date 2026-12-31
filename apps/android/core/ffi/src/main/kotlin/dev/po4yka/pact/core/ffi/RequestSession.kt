@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.core.ffi
 
+import java.time.Instant
+
 /**
  * The public keys of one signing key pair of the device: a classic key and a quantum key. The class
  * keeps its own copy of the bytes. [toString] does not show them.
@@ -26,6 +28,9 @@ public enum class SigningAction(public val management: Boolean = false) {
     Request,
     Approve,
     Decline,
+    /** An answer to a request for a payment opinion. It is not an approval. */
+    NoObjection,
+    AdvisedAgainst,
     Revocation(true),
     DeviceProof,
     ManagementProof(true),
@@ -102,10 +107,17 @@ public enum class RequestFailure {
 
     /** Pact had an internal error. */
     Internal,
+
+    /** A remote contact cannot use the request type before the date of the failure. */
+    NotOpen,
 }
 
 /** A request call that has no result, for the reason [failure]. */
-public class RequestException(public val failure: RequestFailure) : Exception(failure.name)
+public class RequestException(
+    public val failure: RequestFailure,
+    /** For [RequestFailure.NotOpen]: when the request type opens. */
+    public val opensAt: Instant? = null,
+) : Exception(failure.name)
 
 /** The kind of message that a QR transfer carries. A reader accepts only parts of its kind. */
 public enum class QrKind {

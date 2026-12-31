@@ -157,7 +157,7 @@
     <string name="rotation_failure">De sleutelwijziging kon niet worden voltooid. Controleer het apparaat en het bestand en open daarna de opgeslagen stap opnieuw.</string>
     <string name="rotation_deliver">Sleutelwijzigingsbestand opslaan of delen</string>
     <string name="remote_title">Een contact op afstand toevoegen</string>
-    <string name="remote_start">Alleen contactcontroles zijn beschikbaar. Ontmoet elkaar persoonlijk voor betalingen. Een uitnodiging is 24 uur geldig. Deel die privé. De uitnodiging bevat je apparaatnaam, ID en openbare sleutels. Privésleutels blijven hier. Als je de schermvergrendeling verwijdert, ook al is het maar even, gaan je opgeslagen contacten en sleutels verloren en kunnen ze niet worden hersteld.</string>
+    <string name="remote_start">Contactcontroles werken meteen. Verzoeken over betalingen, nummers en rekeningen gaan na 24 uur open. Voor familieverzoeken is een persoonlijke ontmoeting nodig. Een uitnodiging is 24 uur geldig. Deel die privé. De uitnodiging bevat je apparaatnaam, ID en openbare sleutels. Privésleutels blijven hier. Als je de schermvergrendeling verwijdert, ook al is het maar even, gaan je opgeslagen contacten en sleutels verloren en kunnen ze niet worden hersteld.</string>
     <string name="remote_create">Uitnodiging maken</string>
     <string name="remote_open">Een .pactinvite-bestand openen</string>
     <string name="remote_shared">Ontvangen bestand controleren</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Controle 2 van 2. Stuur je nieuwe code in dezelfde geverifieerde chat. Plak de nieuwe code van de andere persoon.</string>
     <string name="remote_confirm">Controleer het apparaat en de getuige. Beide apparaten moeten ondertekenen om af te ronden.</string>
     <string name="remote_receipt">Contact in afwachting. Wissel ondertekende bevestigingen uit in de oorspronkelijke bestandschat. Beide personen moeten de bevestiging van de ander openen.</string>
-    <string name="remote_saved">Op dit apparaat opgeslagen, alleen voor contactcontroles. Vraag of de andere persoon jou ook heeft opgeslagen.</string>
+    <string name="remote_saved">Op dit apparaat opgeslagen als contact op afstand. Vraag of de ander jou ook heeft opgeslagen.</string>
     <string name="remote_preview">Beide apparaten komen overeen met contacten met wie je persoonlijk hebt gekoppeld. Onderteken alleen als je beide personen kent en ze je hebben gevraagd hen te introduceren.</string>
     <string name="remote_endorsed">Stuur deze ondertekende introductie naar beide personen. Elk van hen moet jou als getuige kiezen.</string>
     <string name="remote_expired">Deze uitnodiging is verlopen. Begin opnieuw.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Code van de andere persoon</string>
     <string name="remote_channel">Ik heb deze code ontvangen in een aparte chat die ik eerder heb geverifieerd</string>
     <string name="remote_check">De volledige code vergelijken</string>
-    <string name="remote_sign">Controleren en alleen voor contactcontroles ondertekenen</string>
+    <string name="remote_sign">Controleren en ondertekenen als contact op afstand</string>
     <string name="remote_witness">Een gemeenschappelijk contact vragen</string>
     <string name="remote_help">Stuur dit verzoek naar iemand die beide apparaten persoonlijk heeft gecontroleerd. Vraag die persoon het te openen met “Twee mensen introduceren” en het ondertekende bestand naar jullie beiden te sturen.</string>
     <string name="remote_select">Kies je getuige en open het ondertekende bestand van de getuige</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Controleer de opgeslagen introductie vóór de volgende stap.</string>
     <string name="pending_trust">Verzoeken zijn gepauzeerd. Open in Contacten “Apparaten en herstel beheren” → “Vertrouwensgeschiedenis en bevoegdheden”.</string>
     <string name="pending_open">Openen in Verzoeken</string>
-    <string name="remote_limit">Alleen contactcontroles tot jullie elkaar persoonlijk ontmoeten.</string>
+    <string name="remote_limit">Na 24 uur gaan meer verzoeken open. Voor familieverzoeken is een persoonlijke ontmoeting nodig.</string>
     <string name="confirm_create_proof">Bewijs maken</string>
     <string name="confirm_share_revocation">Intrekking delen</string>
     <string name="confirm_check_revocation">Intrekking controleren</string>

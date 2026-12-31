@@ -3,11 +3,13 @@
 package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.Consent
+import dev.po4yka.pact.core.ffi.ContactDetail
 import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.FamilyTask
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RecordStatus
+import dev.po4yka.pact.core.ffi.RequestDraft
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestKind
@@ -210,6 +212,34 @@ class InboxTaskTest {
         for ((terms, kind) in kinds) {
             model.drafts.propose()
             model.drafts.sendConsent(model.route.value as RequestRoute.Proposal, terms)
+            runCurrent()
+            assertEquals(kind, model.state.value.outgoingKind)
+            model.back()
+            model.cancel()
+            runCurrent()
+        }
+    }
+
+    @Test
+    fun aSentDraftOfAnOpenTypeKeepsItsType() = runTest {
+        val drafts =
+            mapOf(
+                RequestDraft.Details(ContactDetail.PhoneNumber("+995555010203")) to
+                    RequestKind.DetailsConfirmation,
+                RequestDraft.Opinion(DRAFT, "Courier") to RequestKind.PaymentOpinion,
+            )
+        val model =
+            inbox(
+                object : PersistentRequests by directory {
+                    override suspend fun requestTerms(draft: RequestDraft, deferred: Boolean) =
+                        byteArrayOf(1)
+                },
+            )
+        for ((draft, kind) in drafts) {
+            model.drafts.details()
+            val screen = model.route.value
+            val contact = checkNotNull(model.book.value?.selected)
+            model.drafts.sendTerms(screen, contact, draft, deferred = false)
             runCurrent()
             assertEquals(kind, model.state.value.outgoingKind)
             model.back()

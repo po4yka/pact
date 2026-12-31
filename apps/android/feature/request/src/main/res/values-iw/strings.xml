@@ -277,8 +277,8 @@
     <string name="fact_link_introduced">איש הקשר הזה נוסף דרך היכרות של טלפון מקושר. המפתחות לא הושוו פנים אל פנים.</string>
     <string name="prompt_remote">אישור איש הקשר המרוחק</string>
     <string name="prompt_witness">חתימה על ההיכרות</string>
-    <string name="remote_status">מרוחק · בדיקות איש קשר בלבד · \u2068%1$s\u2069</string>
-    <string name="remote_contact_check">מרוחק · בדיקות איש קשר בלבד</string>
+    <string name="remote_status">מרוחק · המפתחות לא נבדקו פנים אל פנים · \u2068%1$s\u2069</string>
+    <string name="remote_contact_check">מרוחק · המפתחות לא נבדקו פנים אל פנים</string>
     <string name="prompt_policy">חתימה על שינוי בהרשאות מכשיר</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">איש קשר חדש</string>
     <string name="contact_introduced">היכרות דרך טלפון מקושר</string>

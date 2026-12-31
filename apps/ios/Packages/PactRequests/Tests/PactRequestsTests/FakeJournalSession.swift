@@ -232,5 +232,10 @@
         func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data {
             throw RequestFailure()
         }
+        func requestTerms(_ draft: ActionDraft, deferred: Bool)
+            async throws(RequestFailure) -> Data
+        {
+            throw RequestFailure()
+        }
     }
 #endif

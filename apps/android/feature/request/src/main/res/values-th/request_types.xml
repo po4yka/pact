@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">การตรวจสอบหมายเลขหรือบัญชี</string>
+    <string name="opinion_title">ความเห็นเกี่ยวกับการชำระเงิน</string>
+    <string name="details_ask">ขอให้ยืนยันหมายเลขหรือบัญชี</string>
+    <string name="opinion_ask">ขอความเห็นเกี่ยวกับการชำระเงิน</string>
+    <string name="details_from">การตรวจสอบหมายเลขหรือบัญชีจาก %1$s</string>
+    <string name="details_for">การตรวจสอบหมายเลขหรือบัญชีถึง %1$s</string>
+    <string name="opinion_from">คำขอความเห็นจาก %1$s</string>
+    <string name="opinion_for">คำขอความเห็นถึง %1$s</string>
+    <string name="details_phone">หมายเลขโทรศัพท์</string>
+    <string name="details_account">บัญชีธนาคาร</string>
+    <string name="details_phone_hint">เริ่มด้วย + และรหัสประเทศ Pact จะลบช่องว่างให้</string>
+    <string name="details_note">การอนุมัติไม่เปลี่ยนแปลงผู้ติดต่อใด และไม่บันทึกหมายเลขหรือบัญชี</string>
+    <string name="opinion_requester">ใครเป็นผู้ขอเงิน</string>
+    <string name="opinion_requester_hint">เขียนด้วยคำของคุณเอง Pact ตรวจสอบไม่ได้</string>
+    <string name="opinion_choose_person">ถามคนที่ไม่ใช่ผู้ที่กำลังขอเงิน</string>
+    <string name="request_value_invalid">ตรวจสอบค่านี้แล้วลองอีกครั้ง</string>
+    <string name="details_question_phone">นี่คือหมายเลขโทรศัพท์ของคุณใช่ไหม</string>
+    <string name="details_question_account">นี่คือบัญชีธนาคารของคุณใช่ไหม</string>
+    <string name="opinion_question">คุณคัดค้านการโอนเงินนี้ไหม</string>
+    <string name="details_approve_phone">ยืนยันว่านี่คือหมายเลขของฉัน</string>
+    <string name="details_approve_account">ยืนยันว่านี่คือบัญชีของฉัน</string>
+    <string name="opinion_approve">ตอบว่าฉันไม่คัดค้าน</string>
+    <string name="opinion_decline">แนะนำไม่ให้โอนเงินนี้</string>
+    <string name="opinion_not_permission">คำตอบของคุณเป็นความเห็น ไม่ใช่การอนุญาตให้จ่ายเงิน</string>
+    <string name="details_confirm_phone">คุณยืนยันว่านี่คือหมายเลขโทรศัพท์ของคุณ Pact ไม่เปลี่ยนแปลงผู้ติดต่อใด</string>
+    <string name="details_confirm_account">คุณยืนยันว่านี่คือบัญชีธนาคารของคุณ Pact ไม่เปลี่ยนแปลงผู้ติดต่อใด</string>
+    <string name="opinion_confirm">คุณตอบว่าไม่คัดค้านการโอนเงินนี้ ซึ่งไม่ใช่การอนุญาตให้จ่ายเงิน</string>
+    <string name="details_result_phone">อุปกรณ์ยืนยันหมายเลขโทรศัพท์นี้แล้ว Pact ไม่ได้เปลี่ยนแปลงผู้ติดต่อ</string>
+    <string name="details_result_account">อุปกรณ์ยืนยันบัญชีธนาคารนี้แล้ว Pact ไม่ได้เปลี่ยนแปลงผู้ติดต่อ</string>
+    <string name="opinion_result">อุปกรณ์ไม่คัดค้านการโอนเงินนี้ นี่เป็นความเห็น ไม่ได้แสดงว่าคำขอเงินนั้นเป็นของจริง</string>
+    <string name="opinion_advice">อุปกรณ์แนะนำไม่ให้โอนเงินนี้ หยุดก่อน แล้วติดต่อบุคคลนั้นด้วยวิธีที่คุณรู้จักอยู่แล้ว</string>
+    <string name="requests_open_on">คำขอเกี่ยวกับการชำระเงิน หมายเลข และบัญชีจะเปิดใช้ในวันที่ %1$s การพบกันต่อหน้าจะเปิดใช้ได้ทันที</string>
+    <string name="request_not_open">คำขอประเภทนี้จะเปิดใช้ในวันที่ %1$s ผู้ติดต่อนี้ถูกเพิ่มจากระยะไกล พบกันต่อหน้าเพื่อเปิดใช้ตอนนี้</string>
+    <string name="request_not_open_title">ยังไม่เปิดใช้</string>
+    <string name="details_recipient">ถาม %1$s ว่าหมายเลขหรือบัญชีนี้เป็นของผู้ใช้หรือไม่</string>
+    <string name="opinion_recipient">ขอความเห็นจาก %1$s เกี่ยวกับการโอนเงินนี้</string>
+    <string name="details_result">อุปกรณ์ยืนยันหมายเลขหรือบัญชีแล้ว Pact ไม่ได้เปลี่ยนแปลงผู้ติดต่อ</string>
+    <string name="history_no_objection">ไม่คัดค้าน</string>
+    <string name="history_advised_against">แนะนำไม่ให้โอน</string>
+    <string name="opinion_transfer_title">%1$s สามารถแสดงคำตอบของคุณให้ผู้อื่นดูได้</string>
+    <string name="opinion_transfer_body">เมื่อคุณตอบ อุปกรณ์นี้จะลงนามคำตอบของคุณ %1$s จะเก็บคำตอบที่ลงนามไว้และแสดงให้ผู้อื่นดูได้ ผู้อื่นตรวจสอบได้ว่าอุปกรณ์นี้เป็นผู้ลงนาม Pact เรียกคืนคำตอบที่ลงนามแล้วไม่ได้ Pact ไม่ตัดสินว่าคำตอบที่ลงนามมีผลทางกฎหมายหรือไม่</string>
+    <string name="opinion_transfer_short">%1$s สามารถแสดงคำตอบที่คุณลงนามให้ผู้อื่นดูได้</string>
+</resources>

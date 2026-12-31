@@ -278,8 +278,8 @@
     <string name="fact_link_introduced">З цим контактом вас познайомив прив’язаний телефон. Ключі не порівнювали особисто.</string>
     <string name="prompt_remote">Підтвердьте контакт на відстані</string>
     <string name="prompt_witness">Підпишіть знайомство</string>
-    <string name="remote_status">На відстані · Лише перевірки контакту · %1$s</string>
-    <string name="remote_contact_check">На відстані · Лише перевірки контакту</string>
+    <string name="remote_status">На відстані · Ключі не перевірено особисто · %1$s</string>
+    <string name="remote_contact_check">На відстані · Ключі не перевірено особисто</string>
     <string name="prompt_policy">Підпишіть зміну дозволів пристрою</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Новий контакт</string>
     <string name="contact_introduced">Знайомство через прив’язаний телефон</string>

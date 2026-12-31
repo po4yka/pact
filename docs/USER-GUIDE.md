@@ -65,9 +65,9 @@ After the pairing, Pact returns to the list and marks the entry as **New contact
 
 If you cannot meet, open **Contacts** and select **Add a contact remotely**. Exchange the invitation and reply files in a private chat. The files contain public device details. Use **How to choose a chat** for Signal, Telegram secret chats and iMessage.
 
-Use a separate conversation that you verified earlier for both code checks, or ask a mutual contact who paired with both devices in person. Stop if a code differs. Exchange the signed confirmation files and open the other person's file on each phone. The invitation expires after 24 hours. See the [steps for both phones and the witness](adr/0046-remote-contacts.md).
+Use a separate conversation that you verified earlier for both code checks, or ask a mutual contact who paired with both devices in person. Stop if a code differs. Exchange the signed confirmation files and open the other person's file on each phone. The invitation expires after 24 hours. Use the same build on both phones. A remote pairing that you started with an earlier build cannot finish: close it on both phones and start again. See the [steps for both phones and the witness](adr/0046-remote-contacts.md).
 
-A remote contact can exchange contact checks only. To enable other requests, finish open checks and [pair the same devices in person](#pair-two-phones-in-person).
+A remote contact can exchange contact checks at once. Payment requests, confirmations of a number or an account and requests for a payment opinion open 24 hours after your phone accepts the contact. Each phone counts from its own acceptance, and no button ends the wait. Pact shows the date and time when these requests open. Family requests need a meeting in person. To use all requests at once, finish open requests and [pair the same devices in person](#pair-two-phones-in-person). A remote contact that you added with an earlier build keeps contact checks only. To change this, pair the same devices in person, or remove the contact on both phones and add it again. [Removal](#remove-or-unblock-a-device) deletes the requests and the history of that contact.
 
 ## Find a contact and resume work
 
@@ -97,7 +97,7 @@ If the result of a decision is unknown, do not sign again. For saved requests, s
 4. If you approve, check the terms again and confirm. For a payment request, scroll through all the terms. Check the payee and account even when the amount looks correct. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
 5. On the first phone, the open request shows the time that is left. After the deadline, you cannot send the request again. Open the same contact and import the reply. Read **Result**. Check the device, decision, freshness and key data. A signed refusal is a decision. An invalid or expired reply gives no approval. If the details differ or a warning remains, stop and call the person on a known number.
 
-The usual deadline is five minutes. For a contact check, you can select **Send a 24-hour contact check**. For a payment request, select **Allow 24 hours to reply** before signing. A delayed result depends on the phone clock. Check the delay before you rely on it. A reply cannot extend the deadline.
+The usual deadline is five minutes. For a contact check, you can select **Send a 24-hour contact check**. For a payment request, a confirmation of a number or an account and a request for an opinion, select **Allow 24 hours to reply** before signing. A delayed result depends on the phone clock. Check the delay before you rely on it. A reply cannot extend the deadline.
 
 ### Other questions
 
@@ -105,9 +105,13 @@ The usual deadline is five minutes. For a contact check, you can select **Send a
 | --- | --- | --- | --- |
 | Did you ask for this payment? | **Payment request** | **Payment request** | Amount, currency, payee, account and purpose. You can type or paste the account with spaces. Pact removes them before you sign. A reply confirms or denies the claim. |
 | May I pick up a child or hand over keys? | **Ask for approval** | **Ask for approval** | The requester will do the action. Check the person, place and time. Pact shows the time of your phone and UTC. |
+| Is this your number or account? | **Ask to confirm a number or account** | **Ask to confirm a number or account** | The number or the account, character by character. An approval changes no contact and saves no number. |
+| Do you object to this transfer? | **Ask for a payment opinion** | **Ask for a payment opinion** | The terms of the transfer and who asks for the money. Ask a person who is not the one asking. |
 | May I add or revoke a device? | **Ask for approval** | **Ask for approval** | Compare the full device and key bundle fingerprints with the owner through an independent channel. A reply records consent only. Use a separate procedure to link or revoke a phone. |
 
 Family and device proposals always have a five-minute window. A future date in a proposal does not extend that window.
+
+The answer to a request for a payment opinion is an opinion. It gives no permission to pay, and it does not show that the request for money is real. If the other device advises against the transfer, stop and contact the person in a way you already know. A contact that you paired in person with an earlier build cannot receive these two new requests until you pair again.
 
 ### Transfer a request or reply
 

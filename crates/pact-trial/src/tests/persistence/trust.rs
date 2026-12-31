@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{Ordering, Phone, TrialIntent, TrialStore, draft};
-use crate::TrialTrustHistory;
+use crate::{TrialIntentKind as Kind, TrialTrustHistory};
 
 struct Family {
     primary: Phone,
@@ -96,6 +96,18 @@ fn update_pair_is_verified_before_commit_and_cannot_self_authorize() {
     let saved = f.observer.store.load().unwrap();
     f.observer.open().apply_trust(signed).unwrap();
     assert_eq!(f.observer.store.load().unwrap(), saved);
+}
+
+#[test]
+fn request_access_follows_the_trust_restrictions() {
+    let f = Family::setup();
+    let access = || f.observer.open().request_access(f.peer.clone());
+    assert!(access().unwrap().kinds.contains(&Kind::PaymentOpinion));
+    f.observer.open().apply_trust(f.change("checks")).unwrap();
+    assert_eq!(access().unwrap().kinds, [Kind::ContactCheck]);
+    f.observer.selected(&f.peer).request_deferred().unwrap();
+    f.observer.open().apply_trust(f.change("revoked")).unwrap();
+    assert!(access().is_err());
 }
 
 #[test]

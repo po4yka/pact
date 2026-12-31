@@ -38,6 +38,9 @@
     public enum ActionDraft: Sendable, Equatable {
         case family(FamilyAction)
         case device(DeviceChange, relationshipID: Data)
+        /// The number or the account is the input of the user.
+        case details(ContactDetailText)
+        case opinion(PaymentDraft, claimedRequester: String)
     }
 #endif
 

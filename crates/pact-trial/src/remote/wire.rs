@@ -141,7 +141,7 @@ impl Pending {
     pub(super) fn context(&self) -> Result<[u8; 64]> {
         let mut w = Writer::default();
         w.array(3)?;
-        w.text("Pact/Trial/Remote/ContactCheck/1")?;
+        w.text("Pact/Trial/Remote/Requests/1")?;
         w.bytes(&self.offer)?;
         w.bytes(&self.answer)?;
         Ok(digest(&w.finish()))

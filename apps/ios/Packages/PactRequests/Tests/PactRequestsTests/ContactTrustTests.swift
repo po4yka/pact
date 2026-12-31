@@ -22,6 +22,32 @@
             }
         }
 
+        @Test func aRemoteContactAfterItsWaitIsNotLimitedToContactChecks() {
+            var contact = SavedContact(
+                id: Data([1]),
+                name: "Phone",
+                fingerprint: "AB",
+                remote: "Chat"
+            )
+            contact.requestKinds = [.contactCheck, .claimConfirmation]
+            #expect(
+                DirectoryFilter.ordinary.includes(
+                    contact,
+                    trust: .empty,
+                    paused: false,
+                    query: "Phone"
+                )
+            )
+            #expect(
+                !DirectoryFilter.checksOnly.includes(
+                    contact,
+                    trust: .empty,
+                    paused: false,
+                    query: "Phone"
+                )
+            )
+        }
+
         @Test func searchUsesNamesAndFullFingerprintsButDoesNotBypassAccess() {
             let id = Data([1])
             let contact = SavedContact(

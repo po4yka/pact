@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">号码或账户核查</string>
+    <string name="opinion_title">对付款的意见</string>
+    <string name="details_ask">请求确认号码或账户</string>
+    <string name="opinion_ask">请求对付款的意见</string>
+    <string name="details_from">来自 %1$s 的号码或账户核查</string>
+    <string name="details_for">发给 %1$s 的号码或账户核查</string>
+    <string name="opinion_from">来自 %1$s 的意见请求</string>
+    <string name="opinion_for">发给 %1$s 的意见请求</string>
+    <string name="details_phone">电话号码</string>
+    <string name="details_account">银行账户</string>
+    <string name="details_phone_hint">以 + 和国家代码开头。Pact 会去掉空格。</string>
+    <string name="details_note">批准不会更改任何联系人，也不会保存号码或账户。</string>
+    <string name="opinion_requester">谁在要钱</string>
+    <string name="opinion_requester_hint">用你自己的话填写。Pact 无法核实。</string>
+    <string name="opinion_choose_person">请向要钱者以外的人询问。</string>
+    <string name="request_value_invalid">请检查此值后重试。</string>
+    <string name="details_question_phone">这是你的电话号码吗？</string>
+    <string name="details_question_account">这是你的银行账户吗？</string>
+    <string name="opinion_question">你反对这笔转账吗？</string>
+    <string name="details_approve_phone">确认这是我的号码</string>
+    <string name="details_approve_account">确认这是我的账户</string>
+    <string name="opinion_approve">回复我不反对</string>
+    <string name="opinion_decline">建议不要转这笔账</string>
+    <string name="opinion_not_permission">你的回复只是意见，并不授权付款。</string>
+    <string name="details_confirm_phone">你确认这是你的电话号码。Pact 不会更改任何联系人。</string>
+    <string name="details_confirm_account">你确认这是你的银行账户。Pact 不会更改任何联系人。</string>
+    <string name="opinion_confirm">你回复你不反对这笔转账。这并不授权付款。</string>
+    <string name="details_result_phone">设备已确认此电话号码。Pact 未更改联系人。</string>
+    <string name="details_result_account">设备已确认此银行账户。Pact 未更改联系人。</string>
+    <string name="opinion_result">设备不反对这笔转账。这只是意见，并不表明要钱的请求是真实的。</string>
+    <string name="opinion_advice">设备建议不要转这笔账。请先停下，用你已知的方式联系对方。</string>
+    <string name="requests_open_on">付款、号码和账户请求将于 %1$s 开放。当面见面可立即开放。</string>
+    <string name="request_not_open">此类请求将于 %1$s 开放。该联系人是远程添加的。当面见面即可立即开放。</string>
+    <string name="request_not_open_title">尚未开放</string>
+    <string name="details_recipient">询问 %1$s 这个号码或账户是否属于对方。</string>
+    <string name="opinion_recipient">请 %1$s 就这笔转账给出意见。</string>
+    <string name="details_result">设备已确认号码或账户。Pact 未更改联系人。</string>
+    <string name="history_no_objection">不反对</string>
+    <string name="history_advised_against">建议不要转账</string>
+    <string name="opinion_transfer_title">%1$s可以向他人展示你的答复</string>
+    <string name="opinion_transfer_body">你答复后，这台设备会对你的答复签名。%1$s会保留已签名的答复，并可以向他人展示。他人可以核实是这台设备签的名。Pact 无法收回已签名的答复。Pact 不判定已签名的答复是否具有法律效力。</string>
+    <string name="opinion_transfer_short">%1$s可以向他人展示你已签名的答复。</string>
+</resources>

@@ -127,13 +127,15 @@ impl TryFrom<TrialPairingChoice> for Choice {
     }
 }
 
-fn kind(intent: u64) -> Result<TrialIntentKind> {
+pub(crate) fn kind(intent: u64) -> Result<TrialIntentKind> {
     Ok(match intent {
         1 => TrialIntentKind::ContactCheck,
         2 => TrialIntentKind::ClaimConfirmation,
         3 => TrialIntentKind::ActionApproval,
         4 => TrialIntentKind::DeviceAdmission,
         5 => TrialIntentKind::DeviceRevocation,
+        8 => TrialIntentKind::DetailsConfirmation,
+        9 => TrialIntentKind::PaymentOpinion,
         _ => return Err(Rejected),
     })
 }

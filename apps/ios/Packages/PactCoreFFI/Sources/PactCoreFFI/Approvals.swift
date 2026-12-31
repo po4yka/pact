@@ -71,12 +71,45 @@ public struct PaymentClaimText: Sendable, Equatable {
     }
 }
 
+/// A value that the requester asks the addressee to confirm as their own.
+public enum ContactDetailText: Sendable, Equatable {
+    /// A phone number in international form.
+    case phoneNumber(String)
+    /// A bank account number or an IBAN.
+    case bankAccount(String)
+
+    /// The number or the account.
+    public var value: String {
+        switch self {
+        case .phoneNumber(let value), .bankAccount(let value): value
+        }
+    }
+}
+
+/// The terms of a request for an opinion on a payment.
+public struct PaymentOpinionText: Sendable, Equatable {
+    /// The terms of the transfer.
+    public let payment: PaymentClaimText
+    /// Who asks for the money, in the words of the requester.
+    public let claimedRequester: String
+
+    /// Creates the text of the terms.
+    public init(payment: PaymentClaimText, claimedRequester: String) {
+        self.payment = payment
+        self.claimedRequester = claimedRequester
+    }
+}
+
 /// The terms of an intent.
 public enum ApprovalTerms: Sendable, Equatable {
     /// A check that the contact is the right contact. It has no terms.
     case contactCheck
     /// A confirmation that the requester asked for this payment.
     case claimConfirmation(PaymentClaimText)
+    /// A confirmation that a number or an account is that of the addressee.
+    case detailsConfirmation(ContactDetailText)
+    /// The opinion of the addressee on a transfer. It is no permission.
+    case paymentOpinion(PaymentOpinionText)
     #if DEBUG
         case family(FamilyAction)
         case device(DeviceChange, DeviceTarget)
@@ -93,6 +126,8 @@ public enum ApprovalFreshness: Sendable, Equatable, Hashable {
 public enum ApprovalIntent: Sendable, Equatable, Hashable {
     case contactCheck
     case claimConfirmation
+    case detailsConfirmation
+    case paymentOpinion
     #if DEBUG
         case actionApproval, deviceAdmission, deviceRevocation
     #endif
@@ -248,6 +283,9 @@ public enum ApprovalError: Error, Sendable, Equatable {
     case authorizationUnavailable
     /// The request expired.
     case expired
+    /// A remote contact cannot use this request type before the date. The core
+    /// sent no answer.
+    case notOpen(Date)
     /// An internal failure. The core sent no answer.
     case internalFailure
     /// The core cannot tell whether the answer was committed.

@@ -9,6 +9,7 @@ import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestDecider
 import dev.po4yka.pact.core.ffi.SignedAnswer
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +36,7 @@ sealed interface DecisionState {
     data class Signed(val answer: SignedAnswer) : DecisionState
 
     /** The decision has no signed answer, for the reason [failure]. */
-    data class Failed(val failure: DecisionFailure) : DecisionState
+    data class Failed(val failure: DecisionFailure, val opensAt: Instant? = null) : DecisionState
 }
 
 /**
@@ -104,7 +105,7 @@ class DecisionFlow(
                         }
                     DecisionState.Signed(answer)
                 } catch (failure: DecisionException) {
-                    DecisionState.Failed(failure.failure)
+                    DecisionState.Failed(failure.failure, failure.opensAt)
                 } catch (cancelled: CancellationException) {
                     mutableState.value = DecisionState.Failed(DecisionFailure.Cancelled)
                     throw cancelled

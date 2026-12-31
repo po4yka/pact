@@ -66,7 +66,10 @@
                     Text(intent)
                 }
                 if let payment = record.payment { PaymentTermsRows(claim: payment) }
-                if let extra = record.extra { ActionTermsRows(terms: extra) }
+                if let extra = record.extra {
+                    OpenTermsRows(terms: extra)
+                    ActionTermsRows(terms: extra)
+                }
             } label: {
                 VStack(alignment: .leading) {
                     Text(verbatim: record.device)

@@ -273,8 +273,8 @@
     <string name="fact_link_introduced">جرى التعريف بجهة الاتصال هذه من خلال هاتف مرتبط. لم تتم مقارنة المفاتيح حضوريًا.</string>
     <string name="prompt_remote">تأكيد جهة الاتصال عن بُعد</string>
     <string name="prompt_witness">توقيع التعريف</string>
-    <string name="remote_status">عن بُعد · فحوص جهة الاتصال فقط · \u2068%1$s\u2069</string>
-    <string name="remote_contact_check">عن بُعد · فحوص جهة الاتصال فقط</string>
+    <string name="remote_status">عن بُعد · لم تُفحص المفاتيح حضوريًا · \u2068%1$s\u2069</string>
+    <string name="remote_contact_check">عن بُعد · لم تُفحص المفاتيح حضوريًا</string>
     <string name="prompt_policy">توقيع تغيير على أذونات الجهاز</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">جهة اتصال جديدة</string>
     <string name="contact_introduced">عرّف بها هاتف مرتبط</string>

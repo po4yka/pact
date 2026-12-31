@@ -26,7 +26,16 @@ impl Phone {
     }
 }
 
+fn remotes(phone: &Phone) -> Vec<Vec<u8>> {
+    let contacts = phone.open().contacts().unwrap().into_iter();
+    contacts
+        .filter(|c| c.remote.is_some())
+        .map(|c| c.relationship_id)
+        .collect()
+}
+
 pub(super) fn begin(a: &Phone, b: &Phone) -> (View, View) {
+    let before = remotes(a);
     let offer = a.step(Act::Create, &[]);
     assert_eq!(a.step(Act::Resume, &[]).packet, offer.packet);
     let answer = b.step(Act::Open, &offer.packet);
@@ -34,17 +43,13 @@ pub(super) fn begin(a: &Phone, b: &Phone) -> (View, View) {
     assert_eq!(first.stage, "first");
     assert_ne!(first.code, answer.code);
     assert_eq!(first.reference, answer.reference);
-    assert!(
-        a.open()
-            .contacts()
-            .unwrap()
-            .iter()
-            .all(|c| c.remote.is_none())
-    );
+    assert_eq!(remotes(a), before);
     (first, answer)
 }
 
-fn finish(a: &Phone, b: &Phone, left: &View, right: &View) -> Vec<u8> {
+/// `later` moves the clock of `b` before it accepts.
+fn finish(a: &Phone, b: &Phone, left: &View, right: &View, later: u64) -> Vec<u8> {
+    let before = remotes(a);
     let ac = a.step(Act::Open, &right.packet);
     let bc = b.step(Act::Open, &left.packet);
     assert_eq!(ac.stage, bc.stage);
@@ -59,21 +64,26 @@ fn finish(a: &Phone, b: &Phone, left: &View, right: &View) -> Vec<u8> {
     assert!(a.remote(Act::Open, &bad, "", &[]).is_err());
     assert_eq!(a.step(Act::Open, &br.packet).stage, "saved");
     assert_eq!(a.step(Act::Open, &br.packet).stage, "saved");
+    b.clock.fetch_add(later, Ordering::SeqCst);
     assert_eq!(b.step(Act::Open, &ar.packet).stage, "saved");
     a.step(Act::Close, &[]);
-    let contacts = a.open().contacts().unwrap();
-    let mut remote = contacts.iter().filter(|c| c.remote.is_some());
-    let saved = remote.next().unwrap();
-    assert!(remote.next().is_none());
-    saved.relationship_id.clone()
+    let mut new = remotes(a).into_iter().filter(|id| !before.contains(id));
+    let saved = new.next().unwrap();
+    assert!(new.next().is_none());
+    saved
 }
 
 /// Adds a remote contact on both phones.
 pub(super) fn contact(a: &Phone, b: &Phone) -> Vec<u8> {
+    contact_later(a, b, 0)
+}
+
+/// Adds a remote contact that `b` accepts `later` milliseconds after `a`.
+pub(super) fn contact_later(a: &Phone, b: &Phone, later: u64) -> Vec<u8> {
     let (first, answer) = begin(a, b);
     let left = a.code(Act::Compare, &answer);
     let right = b.code(Act::Compare, &first);
-    finish(a, b, &left, &right)
+    finish(a, b, &left, &right, later)
 }
 
 #[test]
@@ -93,7 +103,7 @@ fn restart_each_step_and_restrict_pins_before_signing() {
     let right = b.code(Act::Compare, &first);
     assert_eq!(first.code, left.code);
     assert!(a.remote(Act::Open, &left.packet, "", &[]).is_err());
-    let id = finish(&a, &b, &left, &right);
+    let id = finish(&a, &b, &left, &right, 0);
     assert!(a.open().recovery_tasks().unwrap().is_empty());
     assert_eq!(
         a.open().contacts().unwrap()[0]
@@ -127,7 +137,7 @@ fn a_remote_exchange_preserves_the_circle_but_cannot_join_it() {
     let (first, answer) = begin(&a, &b);
     let left = a.code(Act::Compare, &answer);
     let right = b.code(Act::Compare, &first);
-    let id = finish(&a, &b, &left, &right);
+    let id = finish(&a, &b, &left, &right, 0);
     assert!(a.open().set_circle_member(id, true).is_err());
     let members = a.open().circle_members().unwrap();
     assert_eq!(members.len(), 1);
@@ -192,7 +202,7 @@ fn one_mutual_witness_must_know_both_and_sign_this_exact_invitation() {
     assert!(a.remote(Act::Delegate, &proof.packet, "", &ad).is_err());
     let left = a.remote(Act::Delegate, &proof.packet, "", &ac).unwrap();
     let right = b.remote(Act::Delegate, &proof.packet, "", &bc).unwrap();
-    let id = finish(&a, &b, &left, &right);
+    let id = finish(&a, &b, &left, &right, 0);
     assert!(a.selected(&id).request_payment(draft()).is_err());
 }
 
@@ -306,7 +316,7 @@ fn route_is_local_and_reply_requires_an_explicit_transition() {
     let right = b.code(Act::Compare, &first);
     assert!(a.remote(Act::Plan, b"Signal", "Other", &[]).is_err());
     assert_eq!(b.step(Act::Resume, &[]).delivery, "Telegram");
-    finish(&a, &b, &left, &right);
+    finish(&a, &b, &left, &right, 0);
     assert_eq!(a.open().remote_stage().unwrap(), "");
     assert_eq!(b.open().remote_stage().unwrap(), "saved");
 }

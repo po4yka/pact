@@ -99,8 +99,11 @@ struct ApprovalConfirmationContent: View {
     }
 
     private var confirmationTitle: LocalizedStringResource {
-        if case .claimConfirmation = review.terms { return requestsText("Confirm request") }
-        return requestsText("Confirm your approval")
+        switch review.terms {
+        case .claimConfirmation: return requestsText("Confirm request")
+        case .paymentOpinion: return review.terms.intent.title
+        default: return requestsText("Confirm your approval")
+        }
     }
 
     private var sentence: LocalizedStringResource {
@@ -109,6 +112,12 @@ struct ApprovalConfirmationContent: View {
             requestsText("You are about to answer the contact check.")
         case .claimConfirmation:
             requestsText("Pact does not transfer money.")
+        case .detailsConfirmation(let detail):
+            detail.confirmation
+        case .paymentOpinion:
+            requestsText(
+                "You answer that you do not object to this transfer. This gives no permission to pay."
+            )
         #if DEBUG
             case .family:
                 requestsText("You approve this action.")

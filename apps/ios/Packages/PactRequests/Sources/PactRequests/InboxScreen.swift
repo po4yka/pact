@@ -25,6 +25,7 @@ struct InboxScreen: View {
     @State private var payment: PaymentEditor?
     #if DEBUG
         @State private var proposal: ActionEditor?
+        @State private var details: DetailsEditor?
         @State private var confirmingDeferred = false
     #endif
     @State private var confirmingEnd = false
@@ -124,7 +125,13 @@ struct InboxScreen: View {
         }
         .sheet(item: $payment) { editor in
             if let payments = model.payments, model.hasContact {
-                PaymentForm(editor: editor, model: model, contact: label, session: payments) {
+                PaymentForm(
+                    editor: editor,
+                    model: model,
+                    contact: label,
+                    session: payments,
+                    directory: directory
+                ) {
                     if payment === editor { payment = nil }
                 }
             }
@@ -134,6 +141,7 @@ struct InboxScreen: View {
             payment = nil
             #if DEBUG
                 proposal = nil
+                details = nil
             #endif
         }
         #if DEBUG
@@ -156,7 +164,21 @@ struct InboxScreen: View {
                     .privacyCover()
                 }
             }
-            .onChange(of: payment != nil || proposal != nil) { _, open in model.drafting = open }
+            .onChange(of: payment != nil || proposal != nil || details != nil) { _, open in
+                model.drafting = open
+            }
+            .sheet(item: $details) { editor in
+                if let directory, directory.inbox === model, model.hasContact {
+                    DetailsForm(
+                        editor: editor,
+                        model: model,
+                        directory: directory,
+                        contact: label
+                    ) {
+                        if details === editor { details = nil }
+                    }
+                }
+            }
             .sheet(item: $proposal) { editor in
                 if let directory, directory.inbox === model {
                     ActionForm(editor: editor, model: model, directory: directory) {
@@ -264,6 +286,11 @@ extension InboxScreen {
         }
     #endif
 
+    /// True when the core offers `kind` with the selected contact now.
+    private func opened(_ kind: ApprovalIntent) -> Bool {
+        model.selectedContact?.requestKinds.contains(kind) == true
+    }
+
     private var permitsProposals: Bool {
         #if DEBUG
             if let contact = model.selectedContact, let directory {
@@ -302,7 +329,7 @@ extension InboxScreen {
         #if DEBUG
             if directory != nil { return true }
         #endif
-        return model.payments != nil && permitsProposals
+        return model.payments != nil && (permitsProposals || opened(.claimConfirmation))
     }
 
     @ViewBuilder private var otherRequests: some View {
@@ -314,13 +341,29 @@ extension InboxScreen {
                 .accessibilityIdentifier("inbox.deferred")
             }
         #endif
-        if model.payments != nil, permitsProposals {
+        if model.payments != nil, permitsProposals || opened(.claimConfirmation) {
             requestRow(requestsText("Payment request"), symbol: "banknote") {
                 payment = PaymentEditor()
             }
             .accessibilityIdentifier("inbox.payment")
         }
         #if DEBUG
+            if directory != nil, opened(.detailsConfirmation) {
+                requestRow(
+                    requestsText("Ask to confirm a number or account"),
+                    symbol: "person.text.rectangle"
+                ) {
+                    details = DetailsEditor()
+                }
+                .accessibilityIdentifier("inbox.details")
+            }
+            if directory != nil, model.payments != nil, opened(.paymentOpinion) {
+                requestRow(requestsText("Ask for a payment opinion"), symbol: "questionmark.bubble")
+                {
+                    payment = PaymentEditor(opinion: true)
+                }
+                .accessibilityIdentifier("inbox.opinion")
+            }
             if directory != nil, permitsProposals {
                 requestRow(requestsText("Ask for approval"), symbol: "checklist") {
                     proposal = ActionEditor()
@@ -328,6 +371,7 @@ extension InboxScreen {
                 .accessibilityIdentifier("inbox.action")
             }
         #endif
+        if let opens = model.selectedContact?.opensAt { OpensAtNote(opens: opens) }
     }
 
     @ViewBuilder private var receiveRows: some View {

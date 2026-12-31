@@ -43,7 +43,7 @@ impl TrialExchange {
 }
 
 impl TrialExchange {
-    fn deferred(&self, terms: &TrialReviewTerms) -> Result<Vec<u8>> {
+    pub(crate) fn deferred(&self, terms: &TrialReviewTerms) -> Result<Vec<u8>> {
         self.check()?;
         if self.store.is_none() {
             return Err(Unavailable);

@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">ეს კონტაქტი მიბმულმა ტელეფონმა გაგაცნოთ. გასაღებები პირისპირ არ შედარებულა.</string>
     <string name="prompt_remote">დისტანციური კონტაქტის დადასტურება</string>
     <string name="prompt_witness">გაცნობის ხელმოწერა</string>
-    <string name="remote_status">დისტანციური · მხოლოდ კონტაქტის შემოწმებები · %1$s</string>
-    <string name="remote_contact_check">დისტანციური · მხოლოდ კონტაქტის შემოწმებები</string>
+    <string name="remote_status">დისტანციური · გასაღებები პირისპირ არ შემოწმებულა · %1$s</string>
+    <string name="remote_contact_check">დისტანციური · გასაღებები პირისპირ არ შემოწმებულა</string>
     <string name="prompt_policy">მოწყობილობის ნებართვების ცვლილების ხელმოწერა</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">ახალი კონტაქტი</string>
     <string name="contact_introduced">გაცნობილია მიბმული ტელეფონის მიერ</string>

@@ -278,8 +278,8 @@
     <string name="fact_link_introduced">Tento kontakt představil propojený telefon. Klíče nebyly porovnány osobně.</string>
     <string name="prompt_remote">Potvrdit vzdálený kontakt</string>
     <string name="prompt_witness">Podepsat představení</string>
-    <string name="remote_status">Na dálku · jen ověřování kontaktu · %1$s</string>
-    <string name="remote_contact_check">Na dálku · jen ověřování kontaktu</string>
+    <string name="remote_status">Na dálku · Klíče neověřeny osobně · %1$s</string>
+    <string name="remote_contact_check">Na dálku · Klíče neověřeny osobně</string>
     <string name="prompt_policy">Podepsat změnu oprávnění zařízení</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Nový kontakt</string>
     <string name="contact_introduced">Představeno propojeným telefonem</string>

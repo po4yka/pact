@@ -162,10 +162,35 @@ impl TrialHistory {
                     device: (*device).into(),
                 }),
             ),
-            Intent::CallCheck(_) | Intent::DetailsConfirmation(_) | Intent::PaymentOpinion(_) => {
-                return Err(Rejected);
-            }
+            Intent::DetailsConfirmation(detail) => (
+                TrialIntentKind::DetailsConfirmation,
+                None,
+                Some(TrialReviewTerms::DetailsConfirmation {
+                    detail: detail.into(),
+                }),
+            ),
+            Intent::PaymentOpinion(opinion) => (
+                TrialIntentKind::PaymentOpinion,
+                None,
+                Some(TrialReviewTerms::PaymentOpinion {
+                    opinion: opinion.into(),
+                }),
+            ),
+            Intent::CallCheck(_) => return Err(Rejected),
         })
+    }
+
+    /// Replaces the stored draft form of the terms with the display form.
+    pub(crate) fn display_terms(&mut self) -> Result<()> {
+        if let Some(payment) = &self.payment {
+            self.payment = Some(TrialPayment::display(&payment.claim()?));
+        }
+        self.extra = self
+            .extra
+            .take()
+            .map(TrialReviewTerms::displayed)
+            .transpose()?;
+        Ok(())
     }
 
     pub(crate) fn expire_terms(&mut self, now: u64) -> bool {
@@ -196,6 +221,9 @@ pub(crate) struct Profile {
 
 pub(crate) struct Pin {
     pub(crate) remote: Option<crate::TrialRemoteVerification>,
+    /// The wait of a remote contact. A contact without it has contact checks
+    /// only.
+    pub(crate) wait: Option<crate::remote::Wait>,
     pub(crate) previous: Option<(Id, crate::TrialRemoteVerification)>,
     /// The values of the pairing in person. A remote or introduced contact has none.
     pub(crate) met: Option<Met>,
@@ -374,6 +402,9 @@ impl Journal {
     pub(crate) fn expire(&mut self, now: Reading) {
         self.introductions.expire(now);
         for pin in &mut self.pins {
+            if let (false, Some(check), Some(wait)) = (pin.revoked, &pin.remote, &mut pin.wait) {
+                wait.advance(check.verified_millis, now);
+            }
             if let Some(live) = &mut pin.live {
                 if let Some(next) = live.window.advance(now) {
                     live.window = next;

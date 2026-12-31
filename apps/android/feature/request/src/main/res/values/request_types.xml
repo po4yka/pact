@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Number or account check</string>
+    <string name="opinion_title">Opinion on a payment</string>
+    <string name="details_ask">Ask to confirm a number or account</string>
+    <string name="opinion_ask">Ask for a payment opinion</string>
+    <string name="details_from">Number or account check from %1$s</string>
+    <string name="details_for">Number or account check for %1$s</string>
+    <string name="opinion_from">Opinion request from %1$s</string>
+    <string name="opinion_for">Opinion request for %1$s</string>
+    <string name="details_phone">Phone number</string>
+    <string name="details_account">Bank account</string>
+    <string name="details_phone_hint">Start with + and the country code. Pact removes spaces.</string>
+    <string name="details_note">An approval changes no contact and saves no number or account.</string>
+    <string name="opinion_requester">Who asks for the money</string>
+    <string name="opinion_requester_hint">Write it in your own words. Pact cannot check it.</string>
+    <string name="opinion_choose_person">Ask a person who is not the one asking for money.</string>
+    <string name="request_value_invalid">Check this value and try again.</string>
+    <string name="details_question_phone">Is this your phone number?</string>
+    <string name="details_question_account">Is this your bank account?</string>
+    <string name="opinion_question">Do you object to this transfer?</string>
+    <string name="details_approve_phone">Confirm that this is my number</string>
+    <string name="details_approve_account">Confirm that this is my account</string>
+    <string name="opinion_approve">Answer that I do not object</string>
+    <string name="opinion_decline">Advise against this transfer</string>
+    <string name="opinion_not_permission">Your answer is an opinion. It gives no permission to pay.</string>
+    <string name="details_confirm_phone">You confirm that this is your phone number. Pact changes no contact.</string>
+    <string name="details_confirm_account">You confirm that this is your bank account. Pact changes no contact.</string>
+    <string name="opinion_confirm">You answer that you do not object to this transfer. This gives no permission to pay.</string>
+    <string name="details_result_phone">The device confirmed this phone number. Pact did not change the contact.</string>
+    <string name="details_result_account">The device confirmed this bank account. Pact did not change the contact.</string>
+    <string name="opinion_result">The device does not object to this transfer. This is an opinion. It does not show that the request for money is real.</string>
+    <string name="opinion_advice">The device advises against this transfer. Stop and contact the person in a way you already know.</string>
+    <string name="requests_open_on">Payment, number and account requests open on %1$s. A meeting in person opens them now.</string>
+    <string name="request_not_open">This request type opens on %1$s. The contact was added remotely. Meet in person to open it now.</string>
+    <string name="request_not_open_title">Not open yet</string>
+    <string name="details_recipient">Ask %1$s whether this number or account is theirs.</string>
+    <string name="opinion_recipient">Ask %1$s for an opinion on this transfer.</string>
+    <string name="details_result">The device confirmed the number or account. Pact did not change the contact.</string>
+    <string name="history_no_objection">No objection</string>
+    <string name="history_advised_against">Advised against</string>
+    <string name="opinion_transfer_title">%1$s can show your answer to others</string>
+    <string name="opinion_transfer_body">When you answer, this device signs your answer. %1$s keeps the signed answer and can show it to other people. Those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.</string>
+    <string name="opinion_transfer_short">%1$s can show your signed answer to others.</string>
+</resources>

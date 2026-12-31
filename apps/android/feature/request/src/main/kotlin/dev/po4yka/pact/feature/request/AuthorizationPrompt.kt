@@ -91,6 +91,8 @@ class AuthorizationPrompt(private val activity: Activity) {
                 SigningAction.TrustPolicy -> R.string.prompt_policy
                 SigningAction.Approve -> R.string.prompt_approve
                 SigningAction.Decline -> R.string.prompt_decline
+                SigningAction.NoObjection -> R.string.opinion_approve
+                SigningAction.AdvisedAgainst -> R.string.opinion_decline
             }
         val builder = builder(title)
         if (step.total > 1) {

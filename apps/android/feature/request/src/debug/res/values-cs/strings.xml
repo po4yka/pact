@@ -157,7 +157,7 @@
     <string name="rotation_failure">Změnu klíče se nepodařilo dokončit. Zkontrolujte zařízení a soubor a potom znovu otevřete uložený krok.</string>
     <string name="rotation_deliver">Uložit nebo sdílet soubor změny klíče</string>
     <string name="remote_title">Přidat kontakt na dálku</string>
-    <string name="remote_start">K dispozici je jen ověřování kontaktu. Kvůli platbám se sejděte osobně. Pozvánka platí 24 hodin. Sdílejte ji soukromě. Obsahuje název a ID vašeho zařízení a veřejné klíče. Soukromé klíče zůstávají zde. Pokud odstraníte zámek obrazovky, i jen na krátkou dobu, uložené kontakty a klíče budou ztraceny a nelze je obnovit.</string>
+    <string name="remote_start">Ověřování kontaktu funguje hned. Žádosti o platbu, číslo a účet se otevřou po 24 hodinách. Rodinné žádosti vyžadují osobní setkání. Pozvánka platí 24 hodin. Sdílejte ji soukromě. Obsahuje název a ID vašeho zařízení a veřejné klíče. Soukromé klíče zůstávají zde. Pokud odstraníte zámek obrazovky, i jen na krátkou dobu, uložené kontakty a klíče budou ztraceny a nelze je obnovit.</string>
     <string name="remote_create">Vytvořit pozvánku</string>
     <string name="remote_open">Otevřít soubor .pactinvite</string>
     <string name="remote_shared">Zkontrolovat přijatý soubor</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Kontrola 2 ze 2. Ve stejném ověřeném chatu pošlete svůj nový kód. Vložte nový kód od druhé osoby.</string>
     <string name="remote_confirm">Zkontrolujte zařízení a svědka. K dokončení musí podepsat obě zařízení.</string>
     <string name="remote_receipt">Kontakt čeká na dokončení. Vyměňte si podepsaná potvrzení v původním chatu se soubory. Obě strany musí otevřít potvrzení té druhé.</string>
-    <string name="remote_saved">Uloženo na tomto zařízení jen pro ověřování kontaktu. Zeptejte se druhé osoby, zda si vás také uložila.</string>
+    <string name="remote_saved">Uloženo v tomto zařízení jako vzdálený kontakt. Zeptejte se, zda si vás druhá osoba také uložila.</string>
     <string name="remote_preview">Obě zařízení odpovídají vašim kontaktům ověřeným osobně. Podepište jen tehdy, když obě osoby znáte a požádaly vás o představení.</string>
     <string name="remote_endorsed">Pošlete toto podepsané představení oběma osobám. Každá z nich vás musí vybrat jako svědka.</string>
     <string name="remote_expired">Platnost této pozvánky vypršela. Začněte znovu.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Kód od druhé osoby</string>
     <string name="remote_channel">Tento kód mám ze samostatného chatu, který mám ověřený už dříve</string>
     <string name="remote_check">Porovnat celý kód</string>
-    <string name="remote_sign">Zkontrolovat a podepsat jen pro ověřování kontaktu</string>
+    <string name="remote_sign">Zkontrolovat a podepsat jako vzdálený kontakt</string>
     <string name="remote_witness">Požádat společný kontakt</string>
     <string name="remote_help">Pošlete tuto žádost někomu, kdo obě zařízení osobně ověřil. Požádejte o otevření přes „Představit dvě osoby“ a o odeslání podepsaného souboru vám oběma.</string>
     <string name="remote_select">Vyberte svého svědka a otevřete jeho podepsaný soubor</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Před dalším krokem zkontrolujte uložené představení.</string>
     <string name="pending_trust">Žádosti jsou pozastavené. V sekci Kontakty otevřete „Správa zařízení a obnovení“ → „Historie důvěry a oprávnění“.</string>
     <string name="pending_open">Otevřít v Žádostech</string>
-    <string name="remote_limit">Do osobního setkání jen ověřování kontaktu.</string>
+    <string name="remote_limit">Další žádosti se otevřou po 24 hodinách. Rodinné žádosti vyžadují osobní setkání.</string>
     <string name="confirm_create_proof">Vytvořit důkaz</string>
     <string name="confirm_share_revocation">Sdílet odvolání</string>
     <string name="confirm_check_revocation">Zkontrolovat odvolání</string>

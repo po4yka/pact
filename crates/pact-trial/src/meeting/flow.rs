@@ -25,8 +25,8 @@ use pact_trust::RelationshipPolicy;
 use zeroize::Zeroizing;
 
 /// The intent types of the trial path, and the types with a deferred answer.
-const INTENTS: [u64; 5] = [1, 2, 3, 4, 5];
-const DEFERRED: [u64; 2] = [1, 2];
+const INTENTS: [u64; 7] = [1, 2, 3, 4, 5, 8, 9];
+const DEFERRED: [u64; 4] = [1, 2, 8, 9];
 
 /// The local side of a step.
 pub(super) struct Local<'a> {
@@ -238,6 +238,7 @@ impl Pending {
         let (card, terms) = self.peer.as_ref().ok_or(Stale)?;
         Ok(Pin {
             remote: None,
+            wait: None,
             previous: None,
             met: Some(Met {
                 role: self.role,
@@ -295,9 +296,8 @@ mod tests {
         let stored = |policy: RelationshipPolicy| stored_policy(&policy.encode(DOMAIN).unwrap());
         assert!(supported(&policy(&INTENTS)));
         assert!(stored(policy(&INTENTS)).is_ok());
-        for added in [7, 8, 9] {
-            assert!(!supported(&policy(&[1, added])));
-            assert!(stored(policy(&[1, added])).is_err());
-        }
+        let call_check = policy(&[1, 7]);
+        assert!(!supported(&call_check));
+        assert!(stored(call_check).is_err());
     }
 }

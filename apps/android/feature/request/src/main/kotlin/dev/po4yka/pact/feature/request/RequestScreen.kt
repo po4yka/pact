@@ -56,7 +56,7 @@ fun RequestScreen(
             DecisionState.Confirming -> ActiveReview(model, state, actions, padding)
             DecisionState.Expired -> ExpiredReview(actions.close, padding)
             is DecisionState.Authorizing -> AuthorizingContent(state, padding)
-            is DecisionState.Failed -> FailureContent(model, state.failure, actions, padding)
+            is DecisionState.Failed -> FailureContent(model, state, actions, padding)
             is DecisionState.Signed ->
                 SignedContent(model, state, actions.send, actions.close, padding)
         }

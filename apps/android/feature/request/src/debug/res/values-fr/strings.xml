@@ -157,7 +157,7 @@
     <string name="rotation_failure">Impossible de terminer le changement de clé. Vérifiez l’appareil et le fichier, puis rouvrez l’étape enregistrée.</string>
     <string name="rotation_deliver">Enregistrer ou partager le fichier de changement de clé</string>
     <string name="remote_title">Ajouter un contact à distance</string>
-    <string name="remote_start">Seules les vérifications de contact sont disponibles. Pour les paiements, rencontrez-vous en personne. Une invitation est valable 24 heures. Partagez-la en privé. Elle contient le nom de votre appareil, son identifiant et ses clés publiques. Les clés privées restent ici. Si vous supprimez le verrouillage de l’écran, même pour un court instant, vos contacts enregistrés et vos clés sont perdus et ne peuvent pas être récupérés.</string>
+    <string name="remote_start">Les vérifications de contact fonctionnent tout de suite. Les demandes de paiement, de numéro et de compte sont disponibles après 24 heures. Les demandes familiales nécessitent une rencontre en personne. Une invitation est valable 24 heures. Partagez-la en privé. Elle contient le nom de votre appareil, son identifiant et ses clés publiques. Les clés privées restent ici. Si vous supprimez le verrouillage de l’écran, même pour un court instant, vos contacts enregistrés et vos clés sont perdus et ne peuvent pas être récupérés.</string>
     <string name="remote_create">Créer une invitation</string>
     <string name="remote_open">Ouvrir un fichier .pactinvite</string>
     <string name="remote_shared">Examiner le fichier reçu</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Vérification 2 sur 2. Envoyez votre nouveau code dans la même discussion vérifiée. Collez le nouveau code de l’autre personne.</string>
     <string name="remote_confirm">Examinez l’appareil et le témoin. Les deux appareils doivent signer pour terminer.</string>
     <string name="remote_receipt">Contact en attente. Échangez les confirmations signées dans la discussion d’origine des fichiers. Les deux personnes doivent ouvrir la confirmation de l’autre.</string>
-    <string name="remote_saved">Enregistré sur cet appareil pour les vérifications de contact uniquement. Demandez à l’autre personne si elle vous a aussi enregistré parmi ses contacts.</string>
+    <string name="remote_saved">Enregistré sur cet appareil comme contact à distance. Demandez à l’autre personne si elle vous a aussi enregistré.</string>
     <string name="remote_preview">Les deux appareils correspondent à vos contacts rencontrés en personne. Ne signez que si vous connaissez les deux personnes et qu’elles vous ont demandé de les mettre en relation.</string>
     <string name="remote_endorsed">Envoyez cette mise en relation signée aux deux personnes. Chacune doit vous sélectionner comme témoin.</string>
     <string name="remote_expired">Cette invitation a expiré. Recommencez.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Code de l’autre personne</string>
     <string name="remote_channel">J’ai reçu ce code dans une discussion séparée que j’ai vérifiée auparavant</string>
     <string name="remote_check">Comparer le code complet</string>
-    <string name="remote_sign">Vérifier et signer pour les vérifications de contact uniquement</string>
+    <string name="remote_sign">Vérifier et signer comme contact à distance</string>
     <string name="remote_witness">Demander à un contact commun</string>
     <string name="remote_help">Envoyez cette demande à une personne qui a vérifié les deux appareils en personne. Demandez-lui de l’ouvrir avec « Mettre deux personnes en relation » et d’envoyer le fichier signé aux deux personnes.</string>
     <string name="remote_select">Sélectionnez votre témoin et ouvrez son fichier signé</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Vérifiez la mise en relation enregistrée avant l’étape suivante.</string>
     <string name="pending_trust">Les demandes sont suspendues. Dans Contacts, ouvrez « Gérer les appareils et la récupération » → « Historique de confiance et autorisations ».</string>
     <string name="pending_open">Ouvrir dans Demandes</string>
-    <string name="remote_limit">Vérifications de contact uniquement jusqu’à ce que vous vous rencontriez en personne.</string>
+    <string name="remote_limit">D’autres demandes sont disponibles après 24 heures. Les demandes familiales nécessitent une rencontre en personne.</string>
     <string name="confirm_create_proof">Créer la preuve</string>
     <string name="confirm_share_revocation">Partager la révocation</string>
     <string name="confirm_check_revocation">Vérifier la révocation</string>

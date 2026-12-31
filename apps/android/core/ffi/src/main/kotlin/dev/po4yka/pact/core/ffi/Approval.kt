@@ -122,6 +122,64 @@ public sealed interface RequestTerms {
 
         override fun toString(): String = "ClaimConfirmation(..)"
     }
+
+    /**
+     * A confirmation that a number or an account is that of the addressee. An approval changes no
+     * contact. [toString] does not show the value.
+     */
+    public data class DetailsConfirmation(public val detail: ContactDetail) : RequestTerms {
+        override fun toString(): String = "DetailsConfirmation(..)"
+    }
+
+    /**
+     * The opinion of the addressee on a transfer. An approval is no permission to pay. [toString]
+     * does not show the values.
+     */
+    public class PaymentOpinion(
+        /** The terms of the transfer. */
+        public val payment: ClaimConfirmation,
+        /** Who asks for the money, in the words of the requester. */
+        public val claimedRequester: String,
+    ) : RequestTerms {
+        override fun equals(other: Any?): Boolean =
+            other is PaymentOpinion &&
+                payment == other.payment &&
+                claimedRequester == other.claimedRequester
+
+        override fun hashCode(): Int = listOf(payment, claimedRequester).hashCode()
+
+        override fun toString(): String = "PaymentOpinion(..)"
+    }
+}
+
+/** A value that the requester asks the addressee to confirm as their own. */
+public sealed interface ContactDetail {
+    /** The number or the account. */
+    public val value: String
+
+    /** A phone number in international form. */
+    public data class PhoneNumber(override val value: String) : ContactDetail {
+        override fun toString(): String = "PhoneNumber(..)"
+    }
+
+    /** A bank account number or an IBAN. */
+    public data class BankAccount(override val value: String) : ContactDetail {
+        override fun toString(): String = "BankAccount(..)"
+    }
+}
+
+/** The exact input of a user for a request of a type with its own draft. */
+public sealed interface RequestDraft {
+    /** The number or the account is the input of the user. */
+    public data class Details(public val detail: ContactDetail) : RequestDraft
+
+    /** [toString] does not show the values. */
+    public class Opinion(
+        public val payment: PaymentInput,
+        public val claimedRequester: String,
+    ) : RequestDraft {
+        override fun toString(): String = "Opinion(..)"
+    }
 }
 
 /**

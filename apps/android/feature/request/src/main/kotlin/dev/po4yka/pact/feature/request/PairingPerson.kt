@@ -112,7 +112,7 @@ internal fun PairingPersonField(person: PairingPerson) {
 }
 
 @Composable
-private fun Option(
+internal fun Option(
     text: String,
     selected: Boolean,
     modifier: Modifier = Modifier,

@@ -32,7 +32,9 @@ struct SentDeadline: Equatable {
     init?(restored record: JournalRecord, known: ApprovalFreshness?, now: Date = .now) {
         if let known {
             self.init(created: record.created, freshness: known)
-        } else if ![.contactCheck, .claimConfirmation].contains(record.intent) {
+        } else if ![.contactCheck, .claimConfirmation, .detailsConfirmation, .paymentOpinion]
+            .contains(record.intent)
+        {
             self.init(created: record.created, freshness: .interactive)
         } else if now.timeIntervalSince(record.created) > Self.interactive + Self.readTime {
             self.init(created: record.created, freshness: .deferred)

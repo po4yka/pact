@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">ნომრის ან ანგარიშის შემოწმება</string>
+    <string name="opinion_title">აზრი გადახდაზე</string>
+    <string name="details_ask">ნომრის ან ანგარიშის დადასტურების მოთხოვნა</string>
+    <string name="opinion_ask">გადახდაზე აზრის მოთხოვნა</string>
+    <string name="details_from">ნომრის ან ანგარიშის შემოწმება: %1$s-ისგან</string>
+    <string name="details_for">ნომრის ან ანგარიშის შემოწმება: %1$s-ისთვის</string>
+    <string name="opinion_from">აზრის მოთხოვნა: %1$s-ისგან</string>
+    <string name="opinion_for">აზრის მოთხოვნა: %1$s-ისთვის</string>
+    <string name="details_phone">ტელეფონის ნომერი</string>
+    <string name="details_account">საბანკო ანგარიში</string>
+    <string name="details_phone_hint">დაიწყეთ + ნიშნითა და ქვეყნის კოდით. Pact ჰარებს შლის.</string>
+    <string name="details_note">თანხმობა არ ცვლის კონტაქტს და არ ინახავს ნომერს ან ანგარიშს.</string>
+    <string name="opinion_requester">ვინ ითხოვს ფულს</string>
+    <string name="opinion_requester_hint">დაწერეთ თქვენი სიტყვებით. Pact ამას ვერ შეამოწმებს.</string>
+    <string name="opinion_choose_person">ჰკითხეთ ვინმეს, ვინც ფულს არ ითხოვს.</string>
+    <string name="request_value_invalid">შეამოწმეთ ეს მნიშვნელობა და სცადეთ ხელახლა.</string>
+    <string name="details_question_phone">ეს თქვენი ტელეფონის ნომერია?</string>
+    <string name="details_question_account">ეს თქვენი საბანკო ანგარიშია?</string>
+    <string name="opinion_question">ეწინააღმდეგებით ამ გადარიცხვას?</string>
+    <string name="details_approve_phone">დადასტურება, რომ ეს ჩემი ნომერია</string>
+    <string name="details_approve_account">დადასტურება, რომ ეს ჩემი ანგარიშია</string>
+    <string name="opinion_approve">პასუხი, რომ არ ვეწინააღმდეგები</string>
+    <string name="opinion_decline">ამ გადარიცხვის არ რეკომენდება</string>
+    <string name="opinion_not_permission">თქვენი პასუხი აზრია. ის გადახდის ნებართვას არ იძლევა.</string>
+    <string name="details_confirm_phone">ადასტურებთ, რომ ეს თქვენი ტელეფონის ნომერია. Pact კონტაქტს არ ცვლის.</string>
+    <string name="details_confirm_account">ადასტურებთ, რომ ეს თქვენი საბანკო ანგარიშია. Pact კონტაქტს არ ცვლის.</string>
+    <string name="opinion_confirm">პასუხობთ, რომ ამ გადარიცხვას არ ეწინააღმდეგებით. ეს გადახდის ნებართვას არ იძლევა.</string>
+    <string name="details_result_phone">მოწყობილობამ ეს ტელეფონის ნომერი დაადასტურა. Pact-მა კონტაქტი არ შეცვალა.</string>
+    <string name="details_result_account">მოწყობილობამ ეს საბანკო ანგარიში დაადასტურა. Pact-მა კონტაქტი არ შეცვალა.</string>
+    <string name="opinion_result">მოწყობილობა ამ გადარიცხვას არ ეწინააღმდეგება. ეს აზრია. ის არ ადასტურებს, რომ ფულის მოთხოვნა ნამდვილია.</string>
+    <string name="opinion_advice">მოწყობილობა ამ გადარიცხვას არ გირჩევთ. შეჩერდით და დაუკავშირდით ადამიანს თქვენთვის უკვე ცნობილი გზით.</string>
+    <string name="requests_open_on">გადახდის, ნომრისა და ანგარიშის მოთხოვნები გაიხსნება %1$s. პირისპირ შეხვედრა მათ ახლავე ხსნის.</string>
+    <string name="request_not_open">ამ ტიპის მოთხოვნა გაიხსნება %1$s. კონტაქტი დისტანციურად დაემატა. ახლავე გასახსნელად პირისპირ შეხვდით.</string>
+    <string name="request_not_open_title">ჯერ არ არის გახსნილი</string>
+    <string name="details_recipient">ჰკითხეთ %1$s-ს, ეკუთვნის თუ არა მის მომხმარებელს ეს ნომერი ან ანგარიში.</string>
+    <string name="opinion_recipient">სთხოვეთ %1$s-ს აზრი ამ გადარიცხვაზე.</string>
+    <string name="details_result">მოწყობილობამ ნომერი ან ანგარიში დაადასტურა. Pact-მა კონტაქტი არ შეცვალა.</string>
+    <string name="history_no_objection">წინააღმდეგობა არ არის</string>
+    <string name="history_advised_against">არ არის რეკომენდებული</string>
+    <string name="opinion_transfer_title">თქვენი პასუხის სხვებისთვის ჩვენება შეუძლია: %1$s</string>
+    <string name="opinion_transfer_body">პასუხის გაცემისას ეს მოწყობილობა თქვენს პასუხს ხელს აწერს. ხელმოწერილ პასუხს ინახავს %1$s და შეუძლია, პასუხი სხვებს აჩვენოს. მათ შეუძლიათ შეამოწმონ, რომ ხელი ამ მოწყობილობამ მოაწერა. Pact ხელმოწერილ პასუხს უკან ვერ გამოიხმობს. Pact არ წყვეტს, აქვს თუ არა ხელმოწერილ პასუხს სამართლებრივი ძალა.</string>
+    <string name="opinion_transfer_short">თქვენი ხელმოწერილი პასუხის სხვებისთვის ჩვენება შეუძლია: %1$s</string>
+</resources>

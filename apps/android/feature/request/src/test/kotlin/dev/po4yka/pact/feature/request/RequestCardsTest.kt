@@ -126,6 +126,8 @@ class RequestCardsTest {
                 RequestKind.ActionApproval to "Family action for Phone",
                 RequestKind.DeviceAdmission to "Device admission proposal for Phone",
                 RequestKind.DeviceRevocation to "Device revocation proposal for Phone",
+                RequestKind.DetailsConfirmation to "Number or account check for Phone",
+                RequestKind.PaymentOpinion to "Opinion request for Phone",
             )
         assertEquals(RequestKind.entries.size + 1, titles.size)
         for ((kind, title) in titles) {

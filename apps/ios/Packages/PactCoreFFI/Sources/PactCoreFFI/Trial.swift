@@ -8,6 +8,9 @@
     public enum TrialFailure: Error, Sendable, Equatable {
         /// The core rejected the input.
         case rejected
+        /// A remote contact cannot use this request type before the date. The
+        /// core made no answer.
+        case notOpen(Date)
         /// The operation is not open, or a different decision was committed.
         case stale
         /// The trial path cannot do this, or the device cannot give a key.

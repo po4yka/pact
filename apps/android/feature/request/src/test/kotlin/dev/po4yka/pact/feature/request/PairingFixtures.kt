@@ -56,11 +56,17 @@ internal const val PEER_DEVICE_NAME: String = "Pixel 10"
 private const val FIRST_PROMPTS = 4
 private const val SECOND_PROMPTS = 2
 
-/** The permissions of the trial path: only the first two types can have a deferred answer. */
+private val DEFERRABLE =
+    setOf(
+        RequestKind.ContactCheck,
+        RequestKind.ClaimConfirmation,
+        RequestKind.DetailsConfirmation,
+        RequestKind.PaymentOpinion,
+    )
+
+/** The permissions of the trial path: a request that changes no device can wait 24 hours. */
 internal val PAIRING_RIGHTS =
-    RequestKind.entries
-        .map { PairingPermission(it, it <= RequestKind.ClaimConfirmation) }
-        .toImmutableList()
+    RequestKind.entries.map { PairingPermission(it, it in DEFERRABLE) }.toImmutableList()
 
 /** A step of the core, with the packet of its code from the phone [id]. */
 internal fun pairingProgress(

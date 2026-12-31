@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Telefonszám vagy számla ellenőrzése</string>
+    <string name="opinion_title">Vélemény egy fizetésről</string>
+    <string name="details_ask">Szám vagy számla megerősítésének kérése</string>
+    <string name="opinion_ask">Vélemény kérése egy fizetésről</string>
+    <string name="details_from">Szám vagy számla ellenőrzése innen: %1$s</string>
+    <string name="details_for">Szám vagy számla ellenőrzése ide: %1$s</string>
+    <string name="opinion_from">Véleménykérés innen: %1$s</string>
+    <string name="opinion_for">Véleménykérés ide: %1$s</string>
+    <string name="details_phone">Telefonszám</string>
+    <string name="details_account">Bankszámla</string>
+    <string name="details_phone_hint">Kezdje a + jellel és az országkóddal. A Pact eltávolítja a szóközöket.</string>
+    <string name="details_note">A jóváhagyás nem módosít névjegyet, és nem ment el számot vagy számlát.</string>
+    <string name="opinion_requester">Ki kéri a pénzt</string>
+    <string name="opinion_requester_hint">Írja le a saját szavaival. A Pact ezt nem tudja ellenőrizni.</string>
+    <string name="opinion_choose_person">Olyasvalakit kérdezzen, aki nem a pénzt kérő személy.</string>
+    <string name="request_value_invalid">Ellenőrizze ezt az értéket, és próbálja újra.</string>
+    <string name="details_question_phone">Ez az Ön telefonszáma?</string>
+    <string name="details_question_account">Ez az Ön bankszámlája?</string>
+    <string name="opinion_question">Ellenzi ezt az átutalást?</string>
+    <string name="details_approve_phone">Megerősítem, hogy ez az én számom</string>
+    <string name="details_approve_account">Megerősítem, hogy ez az én számlám</string>
+    <string name="opinion_approve">Azt válaszolom, hogy nem ellenzem</string>
+    <string name="opinion_decline">Az átutalás ellenzése</string>
+    <string name="opinion_not_permission">A válasza vélemény. Nem ad engedélyt a fizetésre.</string>
+    <string name="details_confirm_phone">Megerősíti, hogy ez az Ön telefonszáma. A Pact nem módosít névjegyet.</string>
+    <string name="details_confirm_account">Megerősíti, hogy ez az Ön bankszámlája. A Pact nem módosít névjegyet.</string>
+    <string name="opinion_confirm">Azt válaszolja, hogy nem ellenzi ezt az átutalást. Ez nem ad engedélyt a fizetésre.</string>
+    <string name="details_result_phone">A készülék megerősítette ezt a telefonszámot. A Pact nem módosította a névjegyet.</string>
+    <string name="details_result_account">A készülék megerősítette ezt a bankszámlát. A Pact nem módosította a névjegyet.</string>
+    <string name="opinion_result">A készülék nem ellenzi ezt az átutalást. Ez vélemény. Nem bizonyítja, hogy a pénzkérés valódi.</string>
+    <string name="opinion_advice">A készülék nem javasolja ezt az átutalást. Álljon meg, és lépjen kapcsolatba a személlyel egy már ismert módon.</string>
+    <string name="requests_open_on">A fizetési, szám- és számlakérések ekkor nyílnak meg: %1$s. Egy személyes találkozó azonnal megnyitja őket.</string>
+    <string name="request_not_open">Ez a kéréstípus ekkor nyílik meg: %1$s. A névjegyet távolról adták hozzá. Az azonnali megnyitáshoz találkozzanak személyesen.</string>
+    <string name="request_not_open_title">Még nem elérhető</string>
+    <string name="details_recipient">Kérdezze meg a(z) %1$s készüléket, hogy ez a szám vagy számla a felhasználójáé-e.</string>
+    <string name="opinion_recipient">Kérjen véleményt erről az átutalásról a(z) %1$s készüléktől.</string>
+    <string name="details_result">A készülék megerősítette a számot vagy a számlát. A Pact nem módosította a névjegyet.</string>
+    <string name="history_no_objection">Nincs ellenvetés</string>
+    <string name="history_advised_against">Nem javasolt</string>
+    <string name="opinion_transfer_title">%1$s megmutathatja másoknak az Ön válaszát</string>
+    <string name="opinion_transfer_body">Válaszadáskor ez az eszköz aláírja az Ön válaszát. %1$s megőrzi az aláírt választ, és megmutathatja másoknak. Ők ellenőrizhetik, hogy ez az eszköz írta alá. A Pact nem tudja visszavenni az aláírt választ. A Pact nem dönti el, hogy egy aláírt válasznak van-e joghatása.</string>
+    <string name="opinion_transfer_short">%1$s megmutathatja másoknak az Ön aláírt válaszát.</string>
+</resources>

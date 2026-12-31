@@ -70,7 +70,7 @@
             do {
                 return try await engine.previewAction(draft)
             } catch {
-                if case .family = draft, error == .rejected { throw RequestFailure() }
+                if case .device = draft {} else if error == .rejected { throw RequestFailure() }
                 await replace(engine, after: error)
                 throw RequestFailure(error == .stale ? .unavailable : ApprovalError(error))
             }
@@ -81,6 +81,16 @@
                 engine throws(TrialFailure) in
                 guard let saved = engine as? any SavedTrialEngine else { throw .unavailable }
                 return try await saved.requestAction(terms)
+            }
+        }
+
+        func requestTerms(_ draft: ActionDraft, deferred: Bool)
+            async throws(RequestFailure) -> Data
+        {
+            try await signRequest(reason: ApprovalPromptReason.action) {
+                engine throws(TrialFailure) in
+                guard let saved = engine as? any SavedTrialEngine else { throw .unavailable }
+                return try await saved.requestTerms(draft, deferred: deferred)
             }
         }
 

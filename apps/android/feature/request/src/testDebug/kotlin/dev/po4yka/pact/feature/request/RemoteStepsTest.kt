@@ -202,7 +202,7 @@ class RemoteStepsTest {
         compose.onNodeWithText("Signal", substring = true).assertDoesNotExist()
         compose.onNodeWithText("iMessage", substring = true).assertDoesNotExist()
         val input = compose.onNodeWithText("Code from the other person")
-        val sign = compose.onNodeWithText("Check and sign for contact checks only")
+        val sign = compose.onNodeWithText("Check and sign as a remote contact")
         input.performTextReplacement(peer)
         sign.assertIsNotEnabled()
         input.performTextReplacement(second)

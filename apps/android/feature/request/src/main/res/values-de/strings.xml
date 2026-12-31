@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">Ein verknüpftes Telefon hat diesen Kontakt vorgestellt. Die Schlüssel wurden nicht persönlich verglichen.</string>
     <string name="prompt_remote">Kontakt auf Distanz bestätigen</string>
     <string name="prompt_witness">Vorstellung signieren</string>
-    <string name="remote_status">Auf Distanz · Nur Kontaktprüfungen · %1$s</string>
-    <string name="remote_contact_check">Auf Distanz · Nur Kontaktprüfungen</string>
+    <string name="remote_status">Auf Distanz · Schlüssel nicht persönlich geprüft · %1$s</string>
+    <string name="remote_contact_check">Auf Distanz · Schlüssel nicht persönlich geprüft</string>
     <string name="prompt_policy">Änderung der Geräteberechtigungen signieren</string>
     <string name="contact_new">Neuer Kontakt</string>
     <string name="contact_introduced">Von einem verknüpften Telefon vorgestellt</string>

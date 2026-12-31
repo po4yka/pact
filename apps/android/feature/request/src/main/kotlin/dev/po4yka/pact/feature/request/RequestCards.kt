@@ -213,6 +213,8 @@ private val RequestTerms.receivedTitle: Int
         when (this) {
             RequestTerms.ContactCheck -> R.string.inbox_incoming
             is RequestTerms.ClaimConfirmation -> R.string.inbox_payment_from
+            is RequestTerms.DetailsConfirmation -> R.string.details_from
+            is RequestTerms.PaymentOpinion -> R.string.opinion_from
             is Consent.Family -> R.string.consent_family_from
             is Consent.Device ->
                 when (change) {
@@ -230,5 +232,7 @@ private val RequestKind?.sentTitle: Int
             RequestKind.ActionApproval -> R.string.consent_family_to
             RequestKind.DeviceAdmission -> R.string.consent_admit_to
             RequestKind.DeviceRevocation -> R.string.consent_revoke_to
+            RequestKind.DetailsConfirmation -> R.string.details_for
+            RequestKind.PaymentOpinion -> R.string.opinion_for
             null -> R.string.inbox_request_to
         }

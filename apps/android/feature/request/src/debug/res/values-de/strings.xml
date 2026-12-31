@@ -157,7 +157,7 @@
     <string name="rotation_failure">Der Schlüsselwechsel konnte nicht abgeschlossen werden. Prüfen Sie Gerät und Datei und öffnen Sie dann den gespeicherten Schritt erneut.</string>
     <string name="rotation_deliver">Datei zum Schlüsselwechsel speichern oder teilen</string>
     <string name="remote_title">Kontakt auf Distanz hinzufügen</string>
-    <string name="remote_start">Es sind nur Kontaktprüfungen verfügbar. Für Zahlungen treffen Sie sich persönlich. Eine Einladung gilt 24 Stunden. Teilen Sie sie privat. Sie enthält Ihren Gerätenamen, Ihre ID und Ihre öffentlichen Schlüssel. Private Schlüssel bleiben hier. Wenn Sie die Displaysperre entfernen, auch nur kurz, sind Ihre gespeicherten Kontakte und Schlüssel verloren und können nicht wiederhergestellt werden.</string>
+    <string name="remote_start">Kontaktprüfungen funktionieren sofort. Anfragen zu Zahlungen, Nummern und Konten sind nach 24 Stunden möglich. Familienanfragen erfordern ein persönliches Treffen. Eine Einladung gilt 24 Stunden. Teilen Sie sie privat. Sie enthält Ihren Gerätenamen, Ihre ID und Ihre öffentlichen Schlüssel. Private Schlüssel bleiben hier. Wenn Sie die Displaysperre entfernen, auch nur kurz, sind Ihre gespeicherten Kontakte und Schlüssel verloren und können nicht wiederhergestellt werden.</string>
     <string name="remote_create">Einladung erstellen</string>
     <string name="remote_open">.pactinvite-Datei öffnen</string>
     <string name="remote_shared">Erhaltene Datei prüfen</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Prüfung 2 von 2. Senden Sie Ihren neuen Code in demselben verifizierten Chat. Fügen Sie den neuen Code der anderen Person ein.</string>
     <string name="remote_confirm">Prüfen Sie das Gerät und den bezeugenden Kontakt. Beide Geräte müssen zum Abschluss signieren.</string>
     <string name="remote_receipt">Kontakt ausstehend. Tauschen Sie signierte Bestätigungen im ursprünglichen Datei-Chat aus. Beide Personen müssen die jeweils andere Bestätigung öffnen.</string>
-    <string name="remote_saved">Auf diesem Gerät nur für Kontaktprüfungen gespeichert. Fragen Sie, ob die andere Person Sie ebenfalls gespeichert hat.</string>
+    <string name="remote_saved">Auf diesem Gerät als Fernkontakt gespeichert. Fragen Sie, ob die andere Person Sie auch gespeichert hat.</string>
     <string name="remote_preview">Beide Geräte passen zu Ihren persönlich geprüften Kontakten. Signieren Sie nur, wenn Sie beide Personen kennen und sie Sie gebeten haben, sie einander vorzustellen.</string>
     <string name="remote_endorsed">Senden Sie diese signierte Vorstellung an beide Personen. Jede muss Sie als bezeugenden Kontakt auswählen.</string>
     <string name="remote_expired">Diese Einladung ist abgelaufen. Beginnen Sie neu.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Code der anderen Person</string>
     <string name="remote_channel">Ich habe diesen Code in einem getrennten Chat erhalten, den ich früher verifiziert habe</string>
     <string name="remote_check">Vollständigen Code vergleichen</string>
-    <string name="remote_sign">Prüfen und nur für Kontaktprüfungen signieren</string>
+    <string name="remote_sign">Prüfen und als Fernkontakt signieren</string>
     <string name="remote_witness">Gemeinsamen Kontakt fragen</string>
     <string name="remote_help">Senden Sie diese Anfrage an eine Person, die beide Geräte persönlich geprüft hat. Bitten Sie sie, die Anfrage mit „Zwei Personen vorstellen“ zu öffnen und die signierte Datei an Sie beide zu senden.</string>
     <string name="remote_select">Bezeugenden Kontakt wählen und dessen signierte Datei öffnen</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Prüfen Sie die gespeicherte Vorstellung vor dem nächsten Schritt.</string>
     <string name="pending_trust">Anfragen sind pausiert. Öffnen Sie unter Kontakte „Geräte und Wiederherstellung verwalten“ → „Vertrauensverlauf und Berechtigungen“.</string>
     <string name="pending_open">In Anfragen öffnen</string>
-    <string name="remote_limit">Nur Kontaktprüfungen, bis Sie sich persönlich treffen.</string>
+    <string name="remote_limit">Weitere Anfragen sind nach 24 Stunden möglich. Familienanfragen erfordern ein persönliches Treffen.</string>
     <string name="confirm_create_proof">Nachweis erstellen</string>
     <string name="confirm_share_revocation">Widerruf teilen</string>
     <string name="confirm_check_revocation">Widerruf prüfen</string>

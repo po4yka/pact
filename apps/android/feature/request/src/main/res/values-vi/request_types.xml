@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Kiểm tra số hoặc tài khoản</string>
+    <string name="opinion_title">Ý kiến về một khoản thanh toán</string>
+    <string name="details_ask">Yêu cầu xác nhận số hoặc tài khoản</string>
+    <string name="opinion_ask">Xin ý kiến về khoản thanh toán</string>
+    <string name="details_from">Kiểm tra số hoặc tài khoản từ %1$s</string>
+    <string name="details_for">Kiểm tra số hoặc tài khoản gửi %1$s</string>
+    <string name="opinion_from">Yêu cầu cho ý kiến từ %1$s</string>
+    <string name="opinion_for">Yêu cầu cho ý kiến gửi %1$s</string>
+    <string name="details_phone">Số điện thoại</string>
+    <string name="details_account">Tài khoản ngân hàng</string>
+    <string name="details_phone_hint">Bắt đầu bằng + và mã quốc gia. Pact sẽ xóa khoảng trắng.</string>
+    <string name="details_note">Việc chấp thuận không thay đổi liên hệ nào và không lưu số hay tài khoản.</string>
+    <string name="opinion_requester">Ai đang xin tiền</string>
+    <string name="opinion_requester_hint">Viết bằng lời của bạn. Pact không thể kiểm tra.</string>
+    <string name="opinion_choose_person">Hãy hỏi người khác, không phải người đang xin tiền.</string>
+    <string name="request_value_invalid">Kiểm tra giá trị này rồi thử lại.</string>
+    <string name="details_question_phone">Đây có phải số điện thoại của bạn không?</string>
+    <string name="details_question_account">Đây có phải tài khoản ngân hàng của bạn không?</string>
+    <string name="opinion_question">Bạn có phản đối khoản chuyển tiền này không?</string>
+    <string name="details_approve_phone">Xác nhận đây là số của tôi</string>
+    <string name="details_approve_account">Xác nhận đây là tài khoản của tôi</string>
+    <string name="opinion_approve">Trả lời rằng tôi không phản đối</string>
+    <string name="opinion_decline">Khuyên không chuyển khoản này</string>
+    <string name="opinion_not_permission">Câu trả lời của bạn là một ý kiến. Nó không cho phép thanh toán.</string>
+    <string name="details_confirm_phone">Bạn xác nhận đây là số điện thoại của bạn. Pact không thay đổi liên hệ nào.</string>
+    <string name="details_confirm_account">Bạn xác nhận đây là tài khoản ngân hàng của bạn. Pact không thay đổi liên hệ nào.</string>
+    <string name="opinion_confirm">Bạn trả lời rằng bạn không phản đối khoản chuyển tiền này. Điều đó không cho phép thanh toán.</string>
+    <string name="details_result_phone">Thiết bị đã xác nhận số điện thoại này. Pact không thay đổi liên hệ.</string>
+    <string name="details_result_account">Thiết bị đã xác nhận tài khoản ngân hàng này. Pact không thay đổi liên hệ.</string>
+    <string name="opinion_result">Thiết bị không phản đối khoản chuyển tiền này. Đây là một ý kiến. Nó không cho thấy yêu cầu xin tiền là thật.</string>
+    <string name="opinion_advice">Thiết bị khuyên không chuyển khoản này. Hãy dừng lại và liên hệ với người đó bằng cách bạn đã biết từ trước.</string>
+    <string name="requests_open_on">Yêu cầu về thanh toán, số và tài khoản sẽ mở vào %1$s. Gặp trực tiếp sẽ mở ngay.</string>
+    <string name="request_not_open">Loại yêu cầu này sẽ mở vào %1$s. Liên hệ được thêm từ xa. Hãy gặp trực tiếp để mở ngay.</string>
+    <string name="request_not_open_title">Chưa mở</string>
+    <string name="details_recipient">Hỏi %1$s xem số hoặc tài khoản này có phải của người dùng đó không.</string>
+    <string name="opinion_recipient">Xin ý kiến của %1$s về khoản chuyển tiền này.</string>
+    <string name="details_result">Thiết bị đã xác nhận số hoặc tài khoản. Pact không thay đổi liên hệ.</string>
+    <string name="history_no_objection">Không phản đối</string>
+    <string name="history_advised_against">Khuyên không chuyển</string>
+    <string name="opinion_transfer_title">%1$s có thể cho người khác xem câu trả lời của bạn</string>
+    <string name="opinion_transfer_body">Khi bạn trả lời, thiết bị này ký câu trả lời của bạn. %1$s giữ câu trả lời đã ký và có thể cho người khác xem. Những người đó có thể kiểm tra rằng thiết bị này đã ký. Pact không thể lấy lại câu trả lời đã ký. Pact không quyết định câu trả lời đã ký có hiệu lực pháp lý hay không.</string>
+    <string name="opinion_transfer_short">%1$s có thể cho người khác xem câu trả lời đã ký của bạn.</string>
+</resources>

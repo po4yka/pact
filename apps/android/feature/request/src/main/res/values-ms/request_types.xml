@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Semakan nombor atau akaun</string>
+    <string name="opinion_title">Pendapat tentang bayaran</string>
+    <string name="details_ask">Minta pengesahan nombor atau akaun</string>
+    <string name="opinion_ask">Minta pendapat tentang bayaran</string>
+    <string name="details_from">Semakan nombor atau akaun daripada %1$s</string>
+    <string name="details_for">Semakan nombor atau akaun untuk %1$s</string>
+    <string name="opinion_from">Permintaan pendapat daripada %1$s</string>
+    <string name="opinion_for">Permintaan pendapat untuk %1$s</string>
+    <string name="details_phone">Nombor telefon</string>
+    <string name="details_account">Akaun bank</string>
+    <string name="details_phone_hint">Mulakan dengan + dan kod negara. Pact membuang ruang.</string>
+    <string name="details_note">Kelulusan tidak mengubah kenalan dan tidak menyimpan nombor atau akaun.</string>
+    <string name="opinion_requester">Siapa yang meminta wang</string>
+    <string name="opinion_requester_hint">Tulis dengan perkataan anda sendiri. Pact tidak dapat menyemaknya.</string>
+    <string name="opinion_choose_person">Tanya orang yang bukan peminta wang.</string>
+    <string name="request_value_invalid">Semak nilai ini dan cuba lagi.</string>
+    <string name="details_question_phone">Adakah ini nombor telefon anda?</string>
+    <string name="details_question_account">Adakah ini akaun bank anda?</string>
+    <string name="opinion_question">Adakah anda membantah pemindahan ini?</string>
+    <string name="details_approve_phone">Sahkan bahawa ini nombor saya</string>
+    <string name="details_approve_account">Sahkan bahawa ini akaun saya</string>
+    <string name="opinion_approve">Jawab bahawa saya tidak membantah</string>
+    <string name="opinion_decline">Nasihatkan supaya tidak memindahkan</string>
+    <string name="opinion_not_permission">Jawapan anda ialah pendapat. Ia tidak memberi kebenaran untuk membayar.</string>
+    <string name="details_confirm_phone">Anda mengesahkan bahawa ini nombor telefon anda. Pact tidak mengubah kenalan.</string>
+    <string name="details_confirm_account">Anda mengesahkan bahawa ini akaun bank anda. Pact tidak mengubah kenalan.</string>
+    <string name="opinion_confirm">Anda menjawab bahawa anda tidak membantah pemindahan ini. Ini tidak memberi kebenaran untuk membayar.</string>
+    <string name="details_result_phone">Peranti mengesahkan nombor telefon ini. Pact tidak mengubah kenalan.</string>
+    <string name="details_result_account">Peranti mengesahkan akaun bank ini. Pact tidak mengubah kenalan.</string>
+    <string name="opinion_result">Peranti tidak membantah pemindahan ini. Ini ialah pendapat. Ia tidak menunjukkan bahawa permintaan wang itu benar.</string>
+    <string name="opinion_advice">Peranti menasihatkan supaya tidak membuat pemindahan ini. Berhenti dan hubungi orang itu dengan cara yang sudah anda kenali.</string>
+    <string name="requests_open_on">Permintaan bayaran, nombor dan akaun dibuka pada %1$s. Pertemuan bersemuka membukanya sekarang.</string>
+    <string name="request_not_open">Jenis permintaan ini dibuka pada %1$s. Kenalan ditambah dari jauh. Bertemu secara bersemuka untuk membukanya sekarang.</string>
+    <string name="request_not_open_title">Belum dibuka</string>
+    <string name="details_recipient">Tanya %1$s sama ada nombor atau akaun ini miliknya.</string>
+    <string name="opinion_recipient">Minta pendapat %1$s tentang pemindahan ini.</string>
+    <string name="details_result">Peranti mengesahkan nombor atau akaun. Pact tidak mengubah kenalan.</string>
+    <string name="history_no_objection">Tiada bantahan</string>
+    <string name="history_advised_against">Tidak dinasihatkan</string>
+    <string name="opinion_transfer_title">%1$s boleh menunjukkan jawapan anda kepada orang lain</string>
+    <string name="opinion_transfer_body">Apabila anda menjawab, peranti ini menandatangani jawapan anda. %1$s menyimpan jawapan yang ditandatangani dan boleh menunjukkannya kepada orang lain. Orang itu boleh menyemak bahawa peranti ini yang menandatanganinya. Pact tidak dapat menarik balik jawapan yang ditandatangani. Pact tidak memutuskan sama ada jawapan yang ditandatangani mempunyai kesan undang-undang.</string>
+    <string name="opinion_transfer_short">%1$s boleh menunjukkan jawapan anda yang ditandatangani kepada orang lain.</string>
+</resources>

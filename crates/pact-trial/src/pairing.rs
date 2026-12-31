@@ -101,6 +101,7 @@ impl Pairing {
     pub(crate) fn record(&self) -> Result<Pin> {
         Ok(Pin {
             remote: None,
+            wait: None,
             previous: None,
             met: None,
             device: self.cards()?.1.device,

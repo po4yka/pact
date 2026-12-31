@@ -157,7 +157,7 @@
     <string name="rotation_failure">Nie udało się dokończyć zmiany klucza. Sprawdź urządzenie i plik, a potem otwórz ponownie zapisany krok.</string>
     <string name="rotation_deliver">Zapisz lub udostępnij plik zmiany klucza</string>
     <string name="remote_title">Dodaj kontakt zdalnie</string>
-    <string name="remote_start">Dostępne są tylko sprawdzenia kontaktu. W sprawie płatności spotkajcie się osobiście. Zaproszenie jest ważne 24 godziny. Udostępnij je prywatnie. Zawiera nazwę urządzenia, identyfikator i klucze publiczne. Klucze prywatne zostają tutaj. Jeśli usuniesz blokadę ekranu, nawet na krótko, zapisane kontakty i klucze zostaną utracone i nie będzie można ich odzyskać.</string>
+    <string name="remote_start">Sprawdzenia kontaktu działają od razu. Prośby o płatność, numer i konto otwierają się po 24 godzinach. Prośby rodzinne wymagają spotkania osobistego. Zaproszenie jest ważne 24 godziny. Udostępnij je prywatnie. Zawiera nazwę urządzenia, identyfikator i klucze publiczne. Klucze prywatne zostają tutaj. Jeśli usuniesz blokadę ekranu, nawet na krótko, zapisane kontakty i klucze zostaną utracone i nie będzie można ich odzyskać.</string>
     <string name="remote_create">Utwórz zaproszenie</string>
     <string name="remote_open">Otwórz plik .pactinvite</string>
     <string name="remote_shared">Przejrzyj otrzymany plik</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Sprawdzenie 2 z 2. Wyślij swój nowy kod w tym samym zweryfikowanym czacie. Wklej nowy kod od drugiej osoby.</string>
     <string name="remote_confirm">Sprawdź urządzenie i świadka. Aby dokończyć, oba urządzenia muszą złożyć podpis.</string>
     <string name="remote_receipt">Kontakt czeka na potwierdzenie. Wymieńcie się podpisanymi potwierdzeniami w pierwotnym czacie z plikami. Każda osoba musi otworzyć potwierdzenie drugiej osoby.</string>
-    <string name="remote_saved">Zapisano na tym urządzeniu tylko do sprawdzeń kontaktu. Zapytaj, czy druga osoba też Cię zapisała.</string>
+    <string name="remote_saved">Zapisano na tym urządzeniu jako kontakt zdalny. Zapytaj, czy druga osoba też Cię zapisała.</string>
     <string name="remote_preview">Oba urządzenia pasują do Twoich kontaktów zweryfikowanych osobiście. Podpisz tylko wtedy, gdy znasz obie osoby i obie poprosiły Cię o przedstawienie ich sobie.</string>
     <string name="remote_endorsed">Wyślij to podpisane przedstawienie urządzeń obu osobom. Każda musi wybrać Ciebie jako świadka.</string>
     <string name="remote_expired">To zaproszenie wygasło. Zacznij od nowa.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Kod od drugiej osoby</string>
     <string name="remote_channel">Ten kod pochodzi z osobnego czatu, zweryfikowanego przeze mnie wcześniej</string>
     <string name="remote_check">Porównaj pełny kod</string>
-    <string name="remote_sign">Sprawdź i podpisz tylko dla sprawdzeń kontaktu</string>
+    <string name="remote_sign">Sprawdź i podpisz jako kontakt zdalny</string>
     <string name="remote_witness">Poproś wspólny kontakt</string>
     <string name="remote_help">Wyślij tę prośbę do osoby, która sprawdziła oba urządzenia osobiście. Poproś, aby otworzyła ją przez „Przedstaw dwie osoby” i wysłała podpisany plik do Ciebie i do drugiej osoby.</string>
     <string name="remote_select">Wybierz świadka i otwórz jego podpisany plik</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Przed następnym krokiem sprawdź zapisane przedstawienie urządzenia.</string>
     <string name="pending_trust">Prośby są wstrzymane. W Kontaktach otwórz „Zarządzaj urządzeniami i odzyskiwaniem” → „Historia zaufania i uprawnienia”.</string>
     <string name="pending_open">Otwórz w Prośbach</string>
-    <string name="remote_limit">Tylko sprawdzenia kontaktu, dopóki nie spotkacie się osobiście.</string>
+    <string name="remote_limit">Więcej próśb otworzy się po 24 godzinach. Prośby rodzinne wymagają spotkania osobistego.</string>
     <string name="confirm_create_proof">Utwórz dowód</string>
     <string name="confirm_share_revocation">Udostępnij cofnięcie zaufania</string>
     <string name="confirm_check_revocation">Sprawdź cofnięcie zaufania</string>

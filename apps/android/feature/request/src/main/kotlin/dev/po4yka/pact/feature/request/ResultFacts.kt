@@ -14,6 +14,7 @@ import dev.po4yka.pact.core.ffi.FactSubject
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.RequestKind
+import dev.po4yka.pact.core.ffi.RequestTerms
 import dev.po4yka.pact.core.ffi.ResultFact
 
 /**
@@ -21,12 +22,12 @@ import dev.po4yka.pact.core.ffi.ResultFact
  *
  * The role follows the status that the Rust core gives: confirmed is `verified`, a fact that needs
  * attention is `attention`, a failed check is `rejected`, and a fact that Rust did not check is
- * `neutral`. A declined decision is `neutral` even when it is confirmed, because it is not a
- * positive result. The view takes no decision of its own.
+ * `neutral`. A declined decision and an opinion are `neutral` even when they are confirmed, because
+ * they are not a positive result. The view takes no decision of its own.
  */
 @Composable
 @ReadOnlyComposable
-internal fun ResultFact.content(): StatusContent {
+internal fun ResultFact.content(terms: RequestTerms? = null): StatusContent {
     if (status == FactStatus.NotChecked) {
         return StatusContent(
             StatusRole.Neutral,
@@ -40,7 +41,7 @@ internal fun ResultFact.content(): StatusContent {
             FactStatus.Failed -> StatusRole.Rejected
             FactStatus.NeedsAttention -> StatusRole.Attention
             else ->
-                if ((subject as? FactSubject.Meaning)?.decision == Decision.Decline) {
+                if ((subject as? FactSubject.Meaning)?.weighsAsNeutral == true) {
                     StatusRole.Neutral
                 } else {
                     StatusRole.Verified
@@ -52,12 +53,16 @@ internal fun ResultFact.content(): StatusContent {
             StatusRole.Attention -> StatusSymbol.Warning
             else -> subject.symbol
         }
-    return StatusContent(role, symbol, label())
+    return StatusContent(role, symbol, label(terms))
 }
+
+/** A decline and an opinion must not look like a success. */
+private val FactSubject.Meaning.weighsAsNeutral: Boolean
+    get() = decision == Decision.Decline || kind == RequestKind.PaymentOpinion
 
 @Composable
 @ReadOnlyComposable
-private fun ResultFact.label(): String {
+private fun ResultFact.label(terms: RequestTerms?): String {
     val failed = status == FactStatus.Failed
     return when (val subject = subject) {
         is FactSubject.ContactLink ->
@@ -73,7 +78,7 @@ private fun ResultFact.label(): String {
             stringResource(
                 if (failed) R.string.fact_owner_failed else R.string.fact_owner_confirmed,
             )
-        is FactSubject.Meaning -> meaningLabel(subject, failed)
+        is FactSubject.Meaning -> meaningLabel(subject, failed, terms)
         is FactSubject.Fresh -> freshLabel(subject, status)
         is FactSubject.Keys ->
             stringResource(
@@ -94,11 +99,17 @@ private fun ResultFact.label(): String {
 
 @Composable
 @ReadOnlyComposable
-private fun meaningLabel(subject: FactSubject.Meaning, failed: Boolean): String =
+private fun meaningLabel(
+    subject: FactSubject.Meaning,
+    failed: Boolean,
+    terms: RequestTerms?,
+): String =
     stringResource(
         when {
             failed || subject.decision == null -> R.string.fact_meaning_unknown
-            subject.decision == Decision.Decline -> R.string.fact_meaning_declined
+            subject.decision == Decision.Decline ->
+                if (subject.kind == RequestKind.PaymentOpinion) R.string.history_advised_against
+                else R.string.fact_meaning_declined
             else ->
                 when (subject.kind) {
                     RequestKind.ContactCheck -> R.string.fact_meaning_check
@@ -106,6 +117,8 @@ private fun meaningLabel(subject: FactSubject.Meaning, failed: Boolean): String 
                     RequestKind.ActionApproval -> R.string.consent_family_result
                     RequestKind.DeviceAdmission -> R.string.consent_admit_result
                     RequestKind.DeviceRevocation -> R.string.consent_revoke_result
+                    RequestKind.DetailsConfirmation -> terms.detailsResult
+                    RequestKind.PaymentOpinion -> R.string.opinion_result
                 }
         },
     )

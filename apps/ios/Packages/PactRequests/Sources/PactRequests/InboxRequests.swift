@@ -26,6 +26,19 @@ extension InboxModel {
             }
         }
 
+        /// Sends new details or a request for an opinion.
+        func sendTerms(
+            _ terms: ApprovalTerms,
+            draft: ActionDraft,
+            deferred: Bool,
+            with journal: any JournalSession
+        ) async {
+            await sendRequest(terms: terms, freshness: deferred ? .deferred : .interactive) {
+                () throws(RequestFailure) in
+                try await journal.requestTerms(draft, deferred: deferred)
+            }
+        }
+
         func sendAction(_ terms: ApprovalTerms, with journal: any JournalSession) async {
             await sendRequest(terms: terms) { () throws(RequestFailure) in
                 try await journal.requestAction(terms)

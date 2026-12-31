@@ -104,7 +104,7 @@
                 editor.selected.map { .device(.admission, relationshipID: $0.id) }
             case .deviceRevocation:
                 editor.selected.map { .device(.revocation, relationshipID: $0.id) }
-            case .contactCheck, .claimConfirmation: nil
+            case .contactCheck, .claimConfirmation, .detailsConfirmation, .paymentOpinion: nil
             }
         }
 

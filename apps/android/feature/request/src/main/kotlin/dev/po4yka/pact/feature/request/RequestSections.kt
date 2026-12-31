@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.ffi.ContactAccess
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.SavedContact
 
 /** The parts of [InboxScreen] for the saved contact that the user selected in Contacts. */
@@ -38,7 +39,7 @@ internal fun requestSections(
         others = {
             val contact = book.selected
             val open = state.outgoing || state.incoming != null
-            if (!open && contact?.effectiveAccess == ContactAccess.Ordinary) {
+            if (!open && contact != null && contact.effectiveAccess != ContactAccess.Paused) {
                 otherRequests(model, book, contact)
             }
         },
@@ -51,31 +52,51 @@ internal fun LazyListScope.requestNotifications(book: ContactBook, actions: Save
         item(TransferPlace.Notifications.name) { Tools(actions, book, TransferPlace.Notifications) }
 }
 
+/**
+ * The requests besides the immediate contact check. Each contact that is not paused has the 24-hour
+ * contact check. A contact from a meeting also has the payment and approval requests. For the other
+ * requests, the types that the core gives decide (ADR-053).
+ */
 private fun LazyListScope.otherRequests(
     model: InboxModel,
     book: ContactBook,
     contact: SavedContact,
 ) {
+    val met = contact.remote == null && contact.access == ContactAccess.Ordinary
+    val kinds = contact.requestKinds
     item { SectionTitle(stringResource(R.string.inbox_other)) }
     item {
         key(book) {
             ToolCard {
-                ConfirmAction(
-                    R.string.deferred_check,
-                    contact.label + "\n\n" + stringResource(R.string.deferred_limit),
-                    target = contact.label,
-                    icon = DesignR.drawable.symbol_schedule,
-                ) {
-                    model.drafts.sendDeferredCheck(book)
+                DeferredCheckRow(model, book, contact)
+                if (met || RequestKind.ClaimConfirmation in kinds) {
+                    DirectoryRow(R.string.payment_title, R.drawable.symbol_payments) {
+                        model.withSelection(book, action = model.drafts::payment)
+                    }
                 }
-                DirectoryRow(R.string.payment_title, R.drawable.symbol_payments) {
-                    model.withSelection(book, action = model.drafts::payment)
-                }
-                DirectoryRow(R.string.consent_title, R.drawable.symbol_fact_check) {
-                    model.withSelection(book, action = model.drafts::propose)
+                OpenRequestRows(model, book, contact)
+                if (met) {
+                    DirectoryRow(R.string.consent_title, R.drawable.symbol_fact_check) {
+                        model.withSelection(book, action = model.drafts::propose)
+                    }
                 }
             }
         }
+    }
+    if (contact.opensAt != null) {
+        item { OpensAtNote(contact, Modifier.padding(horizontal = 16.dp)) }
+    }
+}
+
+@Composable
+private fun DeferredCheckRow(model: InboxModel, book: ContactBook, contact: SavedContact) {
+    ConfirmAction(
+        R.string.deferred_check,
+        contact.label + "\n\n" + stringResource(R.string.deferred_limit),
+        target = contact.label,
+        icon = DesignR.drawable.symbol_schedule,
+    ) {
+        model.drafts.sendDeferredCheck(book)
     }
 }
 

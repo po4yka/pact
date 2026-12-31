@@ -5,39 +5,60 @@ use super::{
     status, tag,
 };
 
-use crate::{TrialRemoteVerification, meeting::Met};
+use crate::{TrialRemoteVerification, journal::Id, meeting::Met, remote::Wait};
 
+/// The record of an active remote contact has the clock of its wait. A contact
+/// of the earlier statement has no wait.
 impl TrialRemoteVerification {
     fn read(r: &mut Reader<'_>) -> Result<Self> {
-        r.array(2)?;
-        Ok(Self {
-            method: r.text(256)?.to_owned(),
-            verified_millis: r.uint()?,
-        })
+        match Self::read_with_wait(r)? {
+            (check, None) => Ok(check),
+            (_, Some(_)) => Err(Rejected),
+        }
     }
 
-    fn write(&self, w: &mut Writer) -> Result<()> {
-        w.array(2)?;
+    fn read_with_wait(r: &mut Reader<'_>) -> Result<(Self, Option<Wait>)> {
+        let fields = r.array_in(2..=5)?;
+        let check = Self {
+            method: r.text(256)?.to_owned(),
+            verified_millis: r.uint()?,
+        };
+        let wait = match fields {
+            2 => None,
+            5 => Some(Wait {
+                elapsed: r.uint()?,
+                boot: r.fixed()?,
+                last: r.uint()?,
+            }),
+            _ => return Err(Rejected),
+        };
+        Ok((check, wait))
+    }
+
+    fn write(&self, w: &mut Writer, wait: Option<&Wait>) -> Result<()> {
+        w.array(if wait.is_some() { 5 } else { 2 })?;
         w.text(&self.method)?;
         w.uint(self.verified_millis)?;
+        if let Some(wait) = wait {
+            w.uint(wait.elapsed)?;
+            w.bytes(&wait.boot)?;
+            w.uint(wait.last)?;
+        }
         Ok(())
     }
 }
 
+/// The remote check of a contact, its wait and the check before a meeting.
+type RemoteParts = (
+    Option<TrialRemoteVerification>,
+    Option<Wait>,
+    Option<(Id, TrialRemoteVerification)>,
+);
+
 impl Pin {
     /// A contact of an earlier pairing has no values of a pairing in person.
     pub(super) fn read(r: &mut Reader<'_>, layout: Layout) -> Result<Self> {
-        let mut remote = None;
-        let mut previous = None;
-        if layout.version >= 4 {
-            r.array(2)?;
-            match r.array_in(0..=2)? {
-                0 => (),
-                1 => remote = Some(TrialRemoteVerification::read(r)?),
-                2 => previous = Some((r.fixed()?, TrialRemoteVerification::read(r)?)),
-                _ => return Err(Rejected),
-            }
-        }
+        let (remote, wait, previous) = Self::read_remote(r, layout)?;
         let met = Self::read_met(r, layout)?;
         if met.is_some() && remote.is_some() {
             return Err(Rejected);
@@ -62,6 +83,7 @@ impl Pin {
         };
         Ok(Self {
             remote,
+            wait,
             previous,
             met,
             device,
@@ -75,6 +97,23 @@ impl Pin {
             rotation,
             live,
         })
+    }
+
+    fn read_remote(r: &mut Reader<'_>, layout: Layout) -> Result<RemoteParts> {
+        let mut parts: RemoteParts = (None, None, None);
+        if layout.version >= 4 {
+            r.array(2)?;
+            match r.array_in(0..=2)? {
+                0 => (),
+                1 => {
+                    let (check, clock) = TrialRemoteVerification::read_with_wait(r)?;
+                    (parts.0, parts.1) = (Some(check), clock);
+                }
+                2 => parts.2 = Some((r.fixed()?, TrialRemoteVerification::read(r)?)),
+                _ => return Err(Rejected),
+            }
+        }
+        Ok(parts)
     }
 
     fn read_met(r: &mut Reader<'_>, layout: Layout) -> Result<Option<Met>> {
@@ -109,10 +148,10 @@ impl Pin {
             if let Some((id, method)) = &self.previous {
                 w.array(2)?;
                 w.bytes(id)?;
-                method.write(w)?;
+                method.write(w, None)?;
             } else if let Some(method) = &self.remote {
                 w.array(1)?;
-                method.write(w)?;
+                method.write(w, self.wait.as_ref())?;
             } else {
                 w.array(0)?;
             }

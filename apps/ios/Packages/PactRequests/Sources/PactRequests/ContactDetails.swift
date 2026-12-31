@@ -39,8 +39,8 @@
             let matches =
                 switch self {
                 case .all: true
-                case .ordinary: !restricted && !trust.checksOnly(contact)
-                case .checksOnly: !restricted && trust.checksOnly(contact)
+                case .ordinary: !restricted && !trust.limited(contact)
+                case .checksOnly: !restricted && trust.limited(contact)
                 case .paused: restricted
                 }
             guard matches, !query.isEmpty else { return matches }
@@ -149,6 +149,7 @@
                 } label: {
                     Text(requestsText("Access"))
                 }
+                if let opens = contact.opensAt { OpensAtNote(opens: opens) }
                 if editing {
                     editor(contact)
                 } else {
@@ -182,7 +183,7 @@
             -> DirectoryFilter
         {
             if model.trust.paused(contact) || snapshot.rotating(contact) { return .paused }
-            return model.trust.checksOnly(contact) ? .checksOnly : .ordinary
+            return model.trust.limited(contact) ? .checksOnly : .ordinary
         }
 
         private func record(_ record: JournalRecord) -> some View {

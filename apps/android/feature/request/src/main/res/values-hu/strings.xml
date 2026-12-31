@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">Ezt a névjegyet egy összekapcsolt telefon mutatta be. A kulcsokat nem hasonlították össze személyesen.</string>
     <string name="prompt_remote">A távoli névjegy megerősítése</string>
     <string name="prompt_witness">A bemutatás aláírása</string>
-    <string name="remote_status">Távoli · Csak névjegy-ellenőrzés · %1$s</string>
-    <string name="remote_contact_check">Távoli · Csak névjegy-ellenőrzés</string>
+    <string name="remote_status">Távoli · A kulcsokat nem ellenőrizték személyesen · %1$s</string>
+    <string name="remote_contact_check">Távoli · A kulcsokat nem ellenőrizték személyesen</string>
     <string name="prompt_policy">Eszközjogosultság módosításának aláírása</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Új névjegy</string>
     <string name="contact_introduced">Összekapcsolt telefon mutatta be</string>

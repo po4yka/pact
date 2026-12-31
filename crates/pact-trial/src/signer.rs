@@ -35,7 +35,7 @@ impl From<TrialError> for ErrorCategory {
     fn from(error: TrialError) -> Self {
         match error {
             TrialError::Rejected => Self::MalformedInput,
-            TrialError::Stale => Self::StaleState,
+            TrialError::Stale | TrialError::NotOpen { .. } => Self::StaleState,
             TrialError::Unavailable => Self::UnsupportedCapability,
             TrialError::Cancelled => Self::Cancelled,
             TrialError::InternalFailure => Self::InternalFailure,

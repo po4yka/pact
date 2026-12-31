@@ -157,7 +157,7 @@
     <string name="rotation_failure">Impossibile completare il cambio di chiave. Controlla il dispositivo e il file, poi riapri il passaggio salvato.</string>
     <string name="rotation_deliver">Salva o condividi il file di cambio chiave</string>
     <string name="remote_title">Aggiungi un contatto a distanza</string>
-    <string name="remote_start">Sono disponibili solo i controlli del contatto. Per i pagamenti, incontratevi di persona. Un invito vale 24 ore. Condividilo in privato. Contiene il nome del tuo dispositivo, l’ID e le chiavi pubbliche. Le chiavi private restano qui. Se rimuovi il blocco schermo, anche per poco tempo, i contatti salvati e le chiavi vengono persi e non si possono recuperare.</string>
+    <string name="remote_start">I controlli del contatto funzionano subito. Le richieste di pagamento, numero e conto si aprono dopo 24 ore. Le richieste familiari richiedono un incontro di persona. Un invito vale 24 ore. Condividilo in privato. Contiene il nome del tuo dispositivo, l’ID e le chiavi pubbliche. Le chiavi private restano qui. Se rimuovi il blocco schermo, anche per poco tempo, i contatti salvati e le chiavi vengono persi e non si possono recuperare.</string>
     <string name="remote_create">Crea invito</string>
     <string name="remote_open">Apri un file .pactinvite</string>
     <string name="remote_shared">Esamina il file ricevuto</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Controllo 2 di 2. Invia il tuo nuovo codice nella stessa chat verificata. Incolla il nuovo codice dell’altra persona.</string>
     <string name="remote_confirm">Esamina il dispositivo e il testimone. Per completare, devono firmare entrambi i dispositivi.</string>
     <string name="remote_receipt">Contatto in sospeso. Scambiate le conferme firmate nella chat originale dei file. Ognuno deve aprire la conferma dell’altra persona.</string>
-    <string name="remote_saved">Salvato su questo dispositivo solo per i controlli del contatto. Chiedi se anche l’altra persona ha salvato il tuo contatto.</string>
+    <string name="remote_saved">Salvato su questo dispositivo come contatto a distanza. Chiedi se anche l’altra persona ti ha salvato.</string>
     <string name="remote_preview">Entrambi i dispositivi corrispondono a tuoi contatti verificati di persona. Firma solo se conosci entrambe le persone e ti hanno chiesto di presentarle.</string>
     <string name="remote_endorsed">Invia questa presentazione firmata a entrambe le persone. Ognuna deve selezionare te come testimone.</string>
     <string name="remote_expired">Questo invito è scaduto. Ricomincia.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Codice dell’altra persona</string>
     <string name="remote_channel">Ho ricevuto questo codice in una chat separata che avevo verificato in precedenza</string>
     <string name="remote_check">Confronta il codice completo</string>
-    <string name="remote_sign">Controlla e firma solo per i controlli del contatto</string>
+    <string name="remote_sign">Controlla e firma come contatto a distanza</string>
     <string name="remote_witness">Chiedi a un contatto in comune</string>
     <string name="remote_help">Invia questa richiesta a una persona che ha controllato entrambi i dispositivi di persona. Chiedi di aprirla con “Presenta due persone” e di inviare il file firmato a entrambi voi.</string>
     <string name="remote_select">Seleziona il testimone e apri il suo file firmato</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Controlla la presentazione salvata prima del passaggio successivo.</string>
     <string name="pending_trust">Le richieste sono in pausa. In Contatti, apri “Gestisci dispositivi e recupero” → “Cronologia della fiducia e permessi”.</string>
     <string name="pending_open">Apri in Richieste</string>
-    <string name="remote_limit">Solo controlli del contatto finché non vi incontrate di persona.</string>
+    <string name="remote_limit">Altre richieste si aprono dopo 24 ore. Le richieste familiari richiedono un incontro di persona.</string>
     <string name="confirm_create_proof">Crea prova</string>
     <string name="confirm_share_revocation">Condividi revoca</string>
     <string name="confirm_check_revocation">Controlla revoca</string>

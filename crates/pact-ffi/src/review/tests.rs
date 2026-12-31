@@ -14,8 +14,8 @@ use pact_types::{
 };
 
 use super::{
-    Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails, PreparedApproval,
-    PreparedOperationId, ReviewTerms, TrustState,
+    ContactDetail, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails,
+    PreparedApproval, PreparedOperationId, ReviewTerms, TrustState,
 };
 
 const EXPIRES: Duration = Duration::from_secs(1_796_000_000);
@@ -98,6 +98,82 @@ fn converts_a_claim_confirmation_with_formatted_terms() {
         trusted_confirmation_required: false,
     };
     assert_eq!(approval, expected);
+}
+
+const ACCOUNT: &str = "GE29NB0000000101904917";
+const GROUPED: &str = "GE29 NB00 0000 0101 9049 17";
+
+fn terms(core_terms: CoreTerms) -> ReviewTerms {
+    let decisions = [pact_protocol::Decision::Decline];
+    PreparedApproval::try_from(&core(core_terms, &decisions))
+        .unwrap()
+        .terms
+}
+
+fn opinion() -> pact_protocol::PaymentOpinion {
+    let rules = FormattingRules::V1;
+    pact_protocol::PaymentOpinion {
+        claim: CoreClaim {
+            amount: Amount::new(50_000, Currency::from_code("GEL", rules).unwrap()).unwrap(),
+            rules,
+            payee_name: text("Nino Beridze"),
+            payment_details: CoreDetails::BankAccount(
+                BankAccount::new(ACCOUNT.to_owned()).unwrap(),
+            ),
+            purpose: text("Rent"),
+        },
+        claimed_requester: text("A bank officer"),
+    }
+}
+
+#[test]
+fn converts_the_details_and_the_opinion_with_formatted_terms() {
+    let account = || BankAccount::new(ACCOUNT.to_owned()).unwrap();
+    let grouped = GROUPED.to_owned();
+
+    let detail = terms(CoreTerms::DetailsConfirmation(
+        pact_protocol::ContactDetail::BankAccount(account()),
+    ));
+    assert_eq!(
+        detail,
+        ReviewTerms::DetailsConfirmation {
+            detail: ContactDetail::BankAccount {
+                grouped: grouped.clone(),
+            },
+        }
+    );
+    let number = pact_protocol::PhoneNumber::new("+995555000111".to_owned()).unwrap();
+    let phone = terms(CoreTerms::DetailsConfirmation(
+        pact_protocol::ContactDetail::PhoneNumber(number),
+    ));
+    assert_eq!(
+        phone,
+        ReviewTerms::DetailsConfirmation {
+            detail: ContactDetail::PhoneNumber {
+                number: "+995555000111".to_owned(),
+            },
+        }
+    );
+    let shown = terms(CoreTerms::PaymentOpinion(opinion()));
+    assert_eq!(
+        shown,
+        ReviewTerms::PaymentOpinion {
+            claim: PaymentClaim {
+                amount: "500.00\u{00A0}GEL".to_owned(),
+                currency_code: "GEL".to_owned(),
+                payee_name: "Nino Beridze".to_owned(),
+                payment_details: PaymentDetails::BankAccount { grouped },
+                purpose: "Rent".to_owned(),
+            },
+            claimed_requester: "A bank officer".to_owned(),
+        }
+    );
+    for terms in [detail, phone, shown] {
+        let debug = format!("{terms:?}");
+        for value in ["GE29", "+995", "Nino", "bank officer"] {
+            assert!(!debug.contains(value), "{debug}");
+        }
+    }
 }
 
 #[test]

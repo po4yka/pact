@@ -157,7 +157,7 @@
     <string name="rotation_failure">Nyckelbytet kunde inte slutföras. Kontrollera enheten och filen och öppna sedan det sparade steget igen.</string>
     <string name="rotation_deliver">Spara eller dela nyckelbytesfilen</string>
     <string name="remote_title">Lägg till en kontakt på distans</string>
-    <string name="remote_start">Endast kontaktkontroller är tillgängliga. Träffas personligen för betalningar. En inbjudan gäller i 24 timmar. Dela den privat. Den innehåller enhetens namn, ID och offentliga nycklar. Privata nycklar stannar här. Om du tar bort skärmlåset, även för en kort stund, går dina sparade kontakter och nycklar förlorade och kan inte återställas.</string>
+    <string name="remote_start">Kontaktkontroller fungerar direkt. Begäran om betalning, nummer och konto öppnas efter 24 timmar. Familjebegäranden kräver att ni träffas personligen. En inbjudan gäller i 24 timmar. Dela den privat. Den innehåller enhetens namn, ID och offentliga nycklar. Privata nycklar stannar här. Om du tar bort skärmlåset, även för en kort stund, går dina sparade kontakter och nycklar förlorade och kan inte återställas.</string>
     <string name="remote_create">Skapa inbjudan</string>
     <string name="remote_open">Öppna en .pactinvite-fil</string>
     <string name="remote_shared">Granska den mottagna filen</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Kontroll 2 av 2. Skicka din nya kod i samma verifierade chatt. Klistra in den nya koden från den andra personen.</string>
     <string name="remote_confirm">Granska enheten och vittnet. Båda enheterna måste signera för att slutföra.</string>
     <string name="remote_receipt">Kontakten är inte bekräftad ännu. Utbyt signerade bekräftelser i den ursprungliga filchatten. Båda måste öppna den andra personens bekräftelse.</string>
-    <string name="remote_saved">Sparad på den här enheten endast för kontaktkontroller. Fråga om den andra personen också har sparat dig.</string>
+    <string name="remote_saved">Sparad på den här enheten som en distanskontakt. Fråga om den andra personen också sparade dig.</string>
     <string name="remote_preview">Båda enheterna stämmer med kontakter som du har parkopplat med på plats. Signera bara om du känner båda personerna och de har bett dig presentera dem.</string>
     <string name="remote_endorsed">Skicka den signerade presentationen till båda personerna. Båda måste välja dig som vittne.</string>
     <string name="remote_expired">Inbjudan har gått ut. Börja om.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Koden från den andra personen</string>
     <string name="remote_channel">Jag fick koden i en separat chatt som jag har verifierat tidigare</string>
     <string name="remote_check">Jämför hela koden</string>
-    <string name="remote_sign">Kontrollera och signera endast för kontaktkontroller</string>
+    <string name="remote_sign">Kontrollera och signera som distanskontakt</string>
     <string name="remote_witness">Be en gemensam kontakt</string>
     <string name="remote_help">Skicka förfrågan till någon som har kontrollerat båda enheterna vid ett personligt möte. Be personen att öppna den med ”Presentera två personer” och skicka den signerade filen till er båda.</string>
     <string name="remote_select">Välj ditt vittne och öppna vittnets signerade fil</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Kontrollera den sparade presentationen före nästa steg.</string>
     <string name="pending_trust">Förfrågningar är pausade. Öppna Hantera enheter och återställning → Förtroendehistorik och behörigheter i Kontakter.</string>
     <string name="pending_open">Öppna i Förfrågningar</string>
-    <string name="remote_limit">Endast kontaktkontroller tills ni träffas personligen.</string>
+    <string name="remote_limit">Fler begäranden öppnas efter 24 timmar. Familjebegäranden kräver att ni träffas personligen.</string>
     <string name="confirm_create_proof">Skapa beviset</string>
     <string name="confirm_share_revocation">Dela återkallelsen</string>
     <string name="confirm_check_revocation">Kontrollera återkallelsen</string>

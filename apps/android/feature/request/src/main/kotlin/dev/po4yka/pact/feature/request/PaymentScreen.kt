@@ -10,15 +10,11 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -39,13 +34,24 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PaymentField
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestTerms
 import kotlinx.coroutines.launch
 
-internal class PaymentPreview(val draft: PaymentInput, val terms: RequestTerms.ClaimConfirmation)
+internal class PaymentPreview(val draft: PaymentInput, val terms: RequestTerms)
 
 /** A late keyboard change invalidates both the pending check and any visible terms. */
-internal class PaymentEditor {
+internal class PaymentEditor(val opinion: Boolean = false) {
+    /** Who asks for the money. Only a request for an opinion has this text. */
+    var requester by mutableStateOf("")
+        private set
+
+    var requesterInvalid by mutableStateOf(false)
+        private set
+
+    val claimedRequester: String
+        get() = requester.trim()
+
     var invalid by mutableStateOf<PaymentField?>(null)
         private set
 
@@ -63,6 +69,13 @@ internal class PaymentEditor {
     var waiting by mutableStateOf(false)
         private set
 
+    fun editRequester(value: String) {
+        checked = null
+        requesterInvalid = false
+        error = false
+        requester = value.filterNot { it == '\n' || it == '\r' }
+    }
+
     fun edit(value: PaymentInput) {
         checked = null
         error = false
@@ -72,33 +85,47 @@ internal class PaymentEditor {
 
     suspend fun check(
         diagnose: suspend (PaymentInput) -> PaymentField?,
-        preview: suspend (PaymentInput) -> RequestTerms.ClaimConfirmation,
+        preview: suspend (PaymentInput) -> RequestTerms,
     ) {
         if (waiting) return
+        if (opinion && claimedRequester.encodeToByteArray().size !in 1..MAX_REQUESTER_BYTES) {
+            requesterInvalid = true
+            return
+        }
+        requesterInvalid = false
         waiting = true
         val typed = input
+        val typedRequester = requester
         val draft = typed.copy(account = typed.account.filterNot(Char::isWhitespace))
         try {
             val terms = preview(draft)
-            if (input === typed) checked = PaymentPreview(draft, terms)
-        } catch (_: RequestException) {
-            if (input === typed) {
-                val field =
+            if (input === typed && requester === typedRequester)
+                checked = PaymentPreview(draft, terms)
+        } catch (refusal: RequestException) {
+            if (input === typed && requester === typedRequester) {
+                val diagnosis =
                     try {
-                        diagnose(draft)
-                    } catch (_: RequestException) {
-                        null
+                        Result.success(diagnose(draft))
+                    } catch (failure: RequestException) {
+                        Result.failure(failure)
                     }
-                if (input === typed) {
-                    invalid = field
-                    error = field == null
-                }
+                if (input === typed && requester === typedRequester) show(refusal, diagnosis)
             }
         } finally {
             waiting = false
         }
     }
+
+    private fun show(refusal: RequestException, diagnosis: Result<PaymentField?>) {
+        invalid = diagnosis.getOrNull()
+        val rejected = opinion && refusal.failure == RequestFailure.Rejected
+        if (rejected && diagnosis.isSuccess && invalid == null) requesterInvalid = true
+        else error = invalid == null
+    }
 }
+
+/** The limit of the protocol for the name of who asks for the money. */
+private const val MAX_REQUESTER_BYTES = 128
 
 /** The local preview of a payment. Its draft ends with the screen. */
 @Composable
@@ -115,7 +142,7 @@ fun PaymentScreen(
 @Composable
 internal fun PaymentScreen(
     editor: PaymentEditor,
-    preview: suspend (PaymentInput) -> RequestTerms.ClaimConfirmation,
+    preview: suspend (PaymentInput) -> RequestTerms,
     diagnose: suspend (PaymentInput) -> PaymentField?,
     close: () -> Unit,
     modifier: Modifier = Modifier,
@@ -125,14 +152,15 @@ internal fun PaymentScreen(
 ) {
     val scope = rememberCoroutineScope()
     val check: () -> Unit = { scope.launch { editor.check(diagnose, preview) } }
-    RequestScaffold(stringResource(R.string.payment_title), close, modifier) { padding ->
+    val title = if (editor.opinion) R.string.opinion_title else R.string.payment_title
+    RequestScaffold(stringResource(title), close, modifier) { padding ->
         val result = editor.checked
         LazyColumn(
             Modifier.fillMaxSize().imePadding(),
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item { PaymentQuestion(contact) }
+            item { PaymentQuestion(contact, editor.opinion) }
             if (result == null) {
                 paymentDraft(editor, check)
             } else {
@@ -143,8 +171,13 @@ internal fun PaymentScreen(
 }
 
 @Composable
-private fun PaymentQuestion(contact: String?) {
+private fun PaymentQuestion(contact: String?, opinion: Boolean) {
     if (contact == null) Paragraph(stringResource(R.string.payment_local))
+    else if (opinion)
+        Column {
+            Paragraph(stringResource(R.string.opinion_recipient, contact), Modifier.sensitiveData())
+            Paragraph(stringResource(R.string.opinion_choose_person))
+        }
     else Paragraph(stringResource(R.string.payment_question, contact), Modifier.sensitiveData())
 }
 
@@ -153,6 +186,7 @@ private fun LazyListScope.paymentDraft(
     check: () -> Unit,
 ) {
     item { PaymentFields(editor.input, enabled = !editor.waiting, editor.invalid, editor::edit) }
+    if (editor.opinion) item { RequesterField(editor) }
     if (editor.error) {
         item {
             Text(
@@ -181,52 +215,17 @@ private fun LazyListScope.paymentActions(
     editor: PaymentEditor,
 ) {
     terms(result.terms)
-    if (send != null && contact != null) {
-        item {
-            ListItem(
-                trailingContent = {
-                    Switch(editor.deferred, onCheckedChange = null, enabled = !sending)
-                },
-                modifier =
-                    Modifier.toggleable(
-                        editor.deferred,
-                        enabled = !sending,
-                        role = Role.Switch,
-                    ) {
-                        editor.deferred = it
-                    },
-            ) {
-                Text(stringResource(R.string.deferred_reply))
-            }
-        }
-        item {
-            Paragraph(
-                stringResource(
-                    if (editor.deferred) R.string.deferred_limit
-                    else R.string.freshness_interactive,
-                ),
-            )
-        }
-        item { Paragraph(stringResource(R.string.prompts_two)) }
-        item {
-            Button(
-                { if (editor.checked === result) send(result.draft, editor.deferred) },
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                enabled = !sending,
-            ) {
-                Text(stringResource(R.string.payment_sign))
-            }
-        }
-    }
-    item {
-        TextButton(
-            { editor.edit(editor.input) },
-            Modifier.fillMaxWidth(),
-            enabled = !sending,
-        ) {
-            Text(stringResource(R.string.payment_edit))
-        }
-    }
+    signItems(
+        editor.deferred,
+        { editor.deferred = it },
+        sending,
+        if (editor.opinion) R.string.prompt_request else R.string.payment_sign,
+        sign =
+            if (send != null && contact != null)
+                ({ if (editor.checked === result) send(result.draft, editor.deferred) })
+            else null,
+        edit = { editor.edit(editor.input) },
+    )
 }
 
 @Composable

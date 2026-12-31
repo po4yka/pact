@@ -50,6 +50,8 @@ internal val RequestKind.title: Int
             RequestKind.ActionApproval -> R.string.consent_family
             RequestKind.DeviceAdmission -> R.string.consent_admit
             RequestKind.DeviceRevocation -> R.string.consent_revoke
+            RequestKind.DetailsConfirmation -> R.string.details_title
+            RequestKind.PaymentOpinion -> R.string.opinion_title
         }
 
 @Composable
@@ -62,18 +64,22 @@ internal fun HistoryTitle(kind: RequestKind, status: RecordStatus) {
             stringResource(
                 R.string.history_status,
                 stringResource(label),
-                stringResource(status.label()),
+                stringResource(status.label(kind)),
             ),
         Modifier.sensitiveData(),
     )
 }
 
-private fun RecordStatus.label(): Int =
+private fun RecordStatus.label(kind: RequestKind): Int =
     when (this) {
         RecordStatus.Pending -> R.string.history_pending
         RecordStatus.Reviewing -> R.string.history_reviewing
-        RecordStatus.Approved -> R.string.history_approved
-        RecordStatus.Declined -> R.string.history_declined
+        RecordStatus.Approved ->
+            if (kind == RequestKind.PaymentOpinion) R.string.history_no_objection
+            else R.string.history_approved
+        RecordStatus.Declined ->
+            if (kind == RequestKind.PaymentOpinion) R.string.history_advised_against
+            else R.string.history_declined
         RecordStatus.Cancelled -> R.string.history_cancelled
         RecordStatus.Expired -> R.string.history_expired
         RecordStatus.Revoked -> R.string.history_peer_revoked

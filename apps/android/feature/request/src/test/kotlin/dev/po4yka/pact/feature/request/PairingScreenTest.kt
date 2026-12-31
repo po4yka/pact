@@ -248,11 +248,13 @@ class PairingScreenTest {
                 "Family action",
                 "Consent to add a device",
                 "Consent to revoke a device",
+                "Number or account check",
+                "Opinion on a payment",
             )) {
             compose.onNodeWithText(kind).assertIsDisplayed()
         }
         val deferred = compose.onAllNodesWithText("An answer within 24 hours is possible", true)
-        assertEquals(2, deferred.fetchSemanticsNodes().size)
+        assertEquals(4, deferred.fetchSemanticsNodes().size)
         compose.onNodeWithText("Confirmations on this phone: 4").assertIsDisplayed()
         shot("pairing_review")
         compose.onNodeWithText("Confirm the pairing").performClick()

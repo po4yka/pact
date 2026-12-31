@@ -48,8 +48,8 @@ pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
 pub use result::{ApprovalResult, ContactLink, FactStatus, FactSubject, IntentKind, ResultFact};
 pub use review::{
-    Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails, PreparedApproval,
-    PreparedOperationId, ReviewTerms, TrustState,
+    ContactDetail, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails,
+    PreparedApproval, PreparedOperationId, ReviewTerms, TrustState,
 };
 pub use storage::{
     AccessPolicy, ProtectionLevel, SecretItem, SecretItemLength, SecureStorageProvider,

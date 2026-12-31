@@ -21,6 +21,12 @@ pub enum TrialError {
     InternalFailure,
     /// The result of an operation is not known.
     OutcomeUnknown,
+    /// A remote contact is in the wait of ADR-053. The request type opens
+    /// later, and this phone sends no answer before that.
+    NotOpen {
+        /// The time when the request type opens, in UTC milliseconds.
+        opens_millis: u64,
+    },
 }
 
 impl std::fmt::Display for TrialError {

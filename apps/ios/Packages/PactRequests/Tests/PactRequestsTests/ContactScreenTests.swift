@@ -19,9 +19,11 @@
                 + "52DA A354 A0CA D884 8B69 6DCE 99EE 1186"
         )
 
-        private func opened(_ permission: TrustEvent.Permission? = nil) async throws
-            -> (SavedInbox, InboxModel)
-        {
+        private func opened(
+            _ permission: TrustEvent.Permission? = nil,
+            contact other: SavedContact? = nil
+        ) async throws -> (SavedInbox, InboxModel) {
+            let contact = other ?? self.contact
             let session = FakeJournalSession(contacts: [contact], hasIdentity: true)
             session.state.withLock {
                 if let permission {
@@ -96,6 +98,27 @@
             #expect(!shown.contains("Payment request"), "\(shown)")
             #expect(!shown.contains("Ask for approval"), "\(shown)")
             #expect(shown.contains("Open a .pact file"), "\(shown)")
+        }
+
+        @Test func theNewRequestTypesFollowWhatTheContactOpens() async throws {
+            let rows = ["Ask to confirm a number or account", "Ask for a payment opinion"]
+            var open = contact
+            open.requestKinds = [.contactCheck, .detailsConfirmation, .paymentOpinion]
+            var (model, inbox) = try await opened(contact: open)
+            var shown = try accessibilityLabels(of: screen(model, inbox), height: 1800)
+            for row in rows {
+                #expect(shown.contains(row), "\(shown)")
+            }
+
+            var waiting = contact
+            waiting.requestKinds = [.contactCheck]
+            waiting.opensAt = snapshotNow.addingTimeInterval(3600)
+            (model, inbox) = try await opened(contact: waiting)
+            shown = try accessibilityLabels(of: screen(model, inbox), height: 1800)
+            for row in rows {
+                #expect(!shown.contains(row), "\(shown)")
+            }
+            #expect(shown.contains { $0.hasPrefix("Payment, number and account") }, "\(shown)")
         }
 
         @Test func aPausedContactHasNoAction() async throws {

@@ -59,20 +59,35 @@ extension ApprovalTerms {
         case .contactCheck:
             self = .contactCheck
         case .claimConfirmation(let claim):
-            let account: String
-            switch claim.paymentDetails {
-            case .bankAccount(let grouped): account = grouped
-            }
-            self = .claimConfirmation(
-                PaymentClaimText(
-                    amount: claim.amount,
-                    currencyCode: claim.currencyCode,
-                    payeeName: claim.payeeName,
-                    account: account,
-                    purpose: claim.purpose
+            self = .claimConfirmation(PaymentClaimText(claim))
+        case .detailsConfirmation(.phoneNumber(let number)):
+            self = .detailsConfirmation(.phoneNumber(number))
+        case .detailsConfirmation(.bankAccount(let grouped)):
+            self = .detailsConfirmation(.bankAccount(grouped))
+        case .paymentOpinion(let claim, let claimedRequester):
+            self = .paymentOpinion(
+                PaymentOpinionText(
+                    payment: PaymentClaimText(claim),
+                    claimedRequester: claimedRequester
                 )
             )
         }
+    }
+}
+
+extension PaymentClaimText {
+    fileprivate init(_ claim: PactCoreBindings.PaymentClaim) {
+        let account: String
+        switch claim.paymentDetails {
+        case .bankAccount(let grouped): account = grouped
+        }
+        self.init(
+            amount: claim.amount,
+            currencyCode: claim.currencyCode,
+            payeeName: claim.payeeName,
+            account: account,
+            purpose: claim.purpose
+        )
     }
 }
 
@@ -99,6 +114,8 @@ extension ApprovalIntent {
         switch kind {
         case .contactCheck: self = .contactCheck
         case .claimConfirmation: self = .claimConfirmation
+        case .detailsConfirmation: self = .detailsConfirmation
+        case .paymentOpinion: self = .paymentOpinion
         }
     }
 }

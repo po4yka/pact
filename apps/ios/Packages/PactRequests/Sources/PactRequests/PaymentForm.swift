@@ -52,6 +52,13 @@ public struct LocalPaymentPreview: View {
 struct ReviewedPayment {
     let input: PaymentDraft
     let terms: PaymentClaimText
+    /// For a request for an opinion: who asks for the money.
+    var requester: String?
+
+    var approvalTerms: ApprovalTerms {
+        guard let requester else { return .claimConfirmation(terms) }
+        return .paymentOpinion(PaymentOpinionText(payment: terms, claimedRequester: requester))
+    }
 
     func reviewedInput(for current: PaymentDraft) -> PaymentDraft? {
         current == input ? input : nil
@@ -63,6 +70,12 @@ struct ReviewedPayment {
 /// The state ends with the presentation, and ``clear()`` removes the input at background entry.
 @Observable
 final class PaymentEditor: Identifiable {
+    /// True for a request for an opinion on a payment (ADR-053).
+    let opinion: Bool
+    var requester = ""
+    var requesterInvalid = false
+    /// Counts the refused requester texts, to move the accessibility focus again.
+    var requesterRefusals = 0
     var draft = PaymentDraft()
     var preview: ReviewedPayment?
     var deferred = false
@@ -72,8 +85,14 @@ final class PaymentEditor: Identifiable {
     var invalidField: PaymentField?
     var editing: PaymentField?
 
+    init(opinion: Bool = false) { self.opinion = opinion }
+
+    var claimedRequester: String { requester.trimmingCharacters(in: .whitespacesAndNewlines) }
+
     func clear() {
         editing = nil
+        requester = ""
+        requesterInvalid = false
         draft = PaymentDraft()
         preview = nil
         deferred = false
@@ -88,12 +107,18 @@ struct PaymentForm: View {
     var model: InboxModel?
     var contact: String?
     var session: (any PaymentSession)?
+    /// Previews and signs a request for an opinion.
+    var directory: SavedInbox?
     /// Ends the presentation. The dismiss action of the environment does not work after the system
     /// built the sheet again, because a signature that continues belongs to the earlier view.
     let close: () -> Void
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var focusedField: PaymentField?
     @AccessibilityFocusState private var errorFocused: PaymentField?
+
+    private var title: LocalizedStringResource {
+        editor.opinion ? requestsText("Opinion on a payment") : requestsText("Payment request")
+    }
 
     var body: some View {
         NavigationStack {
@@ -128,7 +153,7 @@ struct PaymentForm: View {
                         errorFocused = field
                     }
             }
-            .navigationTitle(Text(requestsText("Payment request")))
+            .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -144,6 +169,12 @@ struct PaymentForm: View {
             editor.invalidField = nil
             editor.invalid = false
         }
+        .onChange(of: editor.requester) { _, _ in
+            editor.requester.removeAll(where: \.isNewline)
+            editor.preview = nil
+            editor.requesterInvalid = false
+            editor.invalid = false
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .background {
                 editor.clear()
@@ -153,21 +184,15 @@ struct PaymentForm: View {
         .task(id: editor.checkingPreview) {
             guard editor.checkingPreview else { return }
             let input = editor.draft
-            let field = try? await input.invalidField()
+            let requester = editor.claimedRequester
+            let (field, result) = await check(input, requester: requester)
             guard !Task.isCancelled, editor.checkingPreview else { return }
-            let result: PaymentClaimText?
-            if field != nil {
-                result = nil
-            } else if let session {
-                result = try? await session.preview(input)
-            } else {
-                result = try? await input.localPreview()
-            }
-            guard !Task.isCancelled, editor.checkingPreview else { return }
-            if editor.draft == input {
-                editor.preview = result.map { ReviewedPayment(input: input, terms: $0) }
+            if editor.draft == input, editor.claimedRequester == requester {
+                editor.preview = result
                 editor.invalidField = field
-                editor.invalid = result == nil && field == nil
+                editor.invalid = result == nil && field == nil && !editor.requesterInvalid
+            } else {
+                editor.requesterInvalid = false
             }
             editor.checkingPreview = false
             editor.checking = false
@@ -187,7 +212,7 @@ struct PaymentForm: View {
     }
 
     @ViewBuilder private func reviewedTerms(_ preview: ReviewedPayment) -> some View {
-        TermsSection(terms: .claimConfirmation(preview.terms))
+        TermsSection(terms: preview.approvalTerms)
         Section {
             if let model, let session {
                 #if DEBUG
@@ -218,6 +243,11 @@ struct PaymentForm: View {
     private func sign(_ reviewed: ReviewedPayment, model: InboxModel, session: any PaymentSession) {
         editor.checking = true
         #if DEBUG
+            if editor.opinion {
+                guard let directory else { return editor.checking = false }
+                signOpinion(reviewed, model: model, with: directory)
+                return
+            }
             if editor.deferred {
                 Task {
                     await model.sendDeferred(reviewed)
@@ -235,8 +265,15 @@ struct PaymentForm: View {
     private var recipient: some View {
         Section {
             if let contact {
-                Text(requestsText("Ask \(contact) whether they requested this transfer."))
-                    .font(.headline)
+                Text(
+                    editor.opinion
+                        ? requestsText("Ask \(contact) for an opinion on this transfer.")
+                        : requestsText("Ask \(contact) whether they requested this transfer.")
+                )
+                .font(.headline)
+                if editor.opinion {
+                    Text(requestsText("Ask a person who is not the one asking for money."))
+                }
                 if let saved = model?.selectedContact {
                     FingerprintBlock(fingerprint: saved.fingerprint, copyOwner: saved.name)
                 }
@@ -285,6 +322,9 @@ struct PaymentForm: View {
         Section {
             row(.purpose, requestsText("Purpose"), text: $editor.draft.purpose)
         }
+        #if DEBUG
+            if editor.opinion { RequesterSection(editor: editor) }
+        #endif
         Section {
             if editor.invalid {
                 warning(requestsText("Pact could not check the payment details. Try again."))
@@ -292,6 +332,12 @@ struct PaymentForm: View {
             Button {
                 editor.editing = nil
                 editor.draft.account.removeAll(where: \.isWhitespace)
+                if editor.opinion, !(1...128).contains(editor.claimedRequester.utf8.count) {
+                    editor.requesterInvalid = true
+                    editor.requesterRefusals += 1
+                    return
+                }
+                editor.requesterInvalid = false
                 editor.checking = true
                 editor.invalid = false
                 editor.invalidField = nil

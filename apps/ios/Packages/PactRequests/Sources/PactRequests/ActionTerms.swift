@@ -9,6 +9,8 @@ extension ApprovalTerms {
         switch self {
         case .contactCheck: .contactCheck
         case .claimConfirmation: .claimConfirmation
+        case .detailsConfirmation: .detailsConfirmation
+        case .paymentOpinion: .paymentOpinion
         #if DEBUG
             case .family: .actionApproval
             case .device(.admission, _): .deviceAdmission
@@ -23,6 +25,8 @@ extension ApprovalIntent {
         switch self {
         case .contactCheck: requestsText("Contact check")
         case .claimConfirmation: requestsText("Payment request")
+        case .detailsConfirmation: requestsText("Number or account check")
+        case .paymentOpinion: requestsText("Opinion on a payment")
         #if DEBUG
             case .actionApproval: requestsText("Family action")
             case .deviceAdmission: requestsText("Proposal to add a device")
@@ -41,6 +45,14 @@ extension ApprovalIntent {
             incoming
                 ? requestsText("Payment request from \(name)")
                 : requestsText("Payment request for \(name)")
+        case .detailsConfirmation:
+            incoming
+                ? requestsText("Number or account check from \(name)")
+                : requestsText("Number or account check for \(name)")
+        case .paymentOpinion:
+            incoming
+                ? requestsText("Opinion request from \(name)")
+                : requestsText("Opinion request for \(name)")
         #if DEBUG
             case .actionApproval:
                 incoming
@@ -158,7 +170,8 @@ extension ApprovalIntent {
                     )
                 )
                 .readingRow(.term(3), in: place)
-            case .contactCheck, .claimConfirmation: EmptyView()
+            case .contactCheck, .claimConfirmation, .detailsConfirmation, .paymentOpinion:
+                EmptyView()
             }
         }
     }

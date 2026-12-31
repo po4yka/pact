@@ -268,8 +268,8 @@
     <string name="fact_link_introduced">此联系人由已关联手机引荐。密钥未经当面比对。</string>
     <string name="prompt_remote">确认远程联系人</string>
     <string name="prompt_witness">签署引荐</string>
-    <string name="remote_status">远程 · 仅联系人核查 · %1$s</string>
-    <string name="remote_contact_check">远程 · 仅联系人核查</string>
+    <string name="remote_status">远程 · 密钥未当面核对 · %1$s</string>
+    <string name="remote_contact_check">远程 · 密钥未当面核对</string>
     <string name="prompt_policy">签署设备权限更改</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">新联系人</string>
     <string name="contact_introduced">由已关联手机引荐</string>

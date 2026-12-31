@@ -277,8 +277,8 @@
     <string name="fact_link_introduced">Un telefono collegato ha presentato questo contatto. Le chiavi non sono state confrontate di persona.</string>
     <string name="prompt_remote">Conferma il contatto a distanza</string>
     <string name="prompt_witness">Firma la presentazione</string>
-    <string name="remote_status">A distanza · Solo controlli del contatto · %1$s</string>
-    <string name="remote_contact_check">A distanza · Solo controlli del contatto</string>
+    <string name="remote_status">A distanza · Chiavi non controllate di persona · %1$s</string>
+    <string name="remote_contact_check">A distanza · Chiavi non controllate di persona</string>
     <string name="prompt_policy">Firma una modifica dei permessi del dispositivo</string>
     <string name="contact_new">Nuovo contatto</string>
     <string name="contact_introduced">Presentato da un telefono collegato</string>

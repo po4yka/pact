@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Verificarea numărului sau contului</string>
+    <string name="opinion_title">Părere despre o plată</string>
+    <string name="details_ask">Cere confirmarea unui număr sau cont</string>
+    <string name="opinion_ask">Cere o părere despre o plată</string>
+    <string name="details_from">Verificare de număr sau cont de la %1$s</string>
+    <string name="details_for">Verificare de număr sau cont pentru %1$s</string>
+    <string name="opinion_from">Cerere de părere de la %1$s</string>
+    <string name="opinion_for">Cerere de părere pentru %1$s</string>
+    <string name="details_phone">Număr de telefon</string>
+    <string name="details_account">Cont bancar</string>
+    <string name="details_phone_hint">Începe cu + și prefixul țării. Pact elimină spațiile.</string>
+    <string name="details_note">O aprobare nu modifică niciun contact și nu salvează niciun număr sau cont.</string>
+    <string name="opinion_requester">Cine cere banii</string>
+    <string name="opinion_requester_hint">Scrie cu propriile cuvinte. Pact nu poate verifica.</string>
+    <string name="opinion_choose_person">Întreabă o persoană care nu este cea care cere banii.</string>
+    <string name="request_value_invalid">Verifică această valoare și încearcă din nou.</string>
+    <string name="details_question_phone">Este acesta numărul tău de telefon?</string>
+    <string name="details_question_account">Este acesta contul tău bancar?</string>
+    <string name="opinion_question">Te opui acestui transfer?</string>
+    <string name="details_approve_phone">Confirmă că acesta este numărul meu</string>
+    <string name="details_approve_account">Confirmă că acesta este contul meu</string>
+    <string name="opinion_approve">Răspunde că nu mă opun</string>
+    <string name="opinion_decline">Sfătuiește împotriva transferului</string>
+    <string name="opinion_not_permission">Răspunsul tău este o părere. Nu dă permisiunea de a plăti.</string>
+    <string name="details_confirm_phone">Confirmi că acesta este numărul tău de telefon. Pact nu modifică niciun contact.</string>
+    <string name="details_confirm_account">Confirmi că acesta este contul tău bancar. Pact nu modifică niciun contact.</string>
+    <string name="opinion_confirm">Răspunzi că nu te opui acestui transfer. Asta nu dă permisiunea de a plăti.</string>
+    <string name="details_result_phone">Dispozitivul a confirmat acest număr de telefon. Pact nu a modificat contactul.</string>
+    <string name="details_result_account">Dispozitivul a confirmat acest cont bancar. Pact nu a modificat contactul.</string>
+    <string name="opinion_result">Dispozitivul nu se opune acestui transfer. Este o părere. Nu dovedește că cererea de bani este reală.</string>
+    <string name="opinion_advice">Dispozitivul sfătuiește împotriva acestui transfer. Oprește-te și contactează persoana într-un mod pe care îl știi deja.</string>
+    <string name="requests_open_on">Cererile de plată, număr și cont se deschid la %1$s. O întâlnire în persoană le deschide acum.</string>
+    <string name="request_not_open">Acest tip de cerere se deschide la %1$s. Contactul a fost adăugat de la distanță. Întâlniți-vă în persoană pentru a-l deschide acum.</string>
+    <string name="request_not_open_title">Încă nedisponibil</string>
+    <string name="details_recipient">Întreabă %1$s dacă acest număr sau cont îi aparține.</string>
+    <string name="opinion_recipient">Cere de la %1$s o părere despre acest transfer.</string>
+    <string name="details_result">Dispozitivul a confirmat numărul sau contul. Pact nu a modificat contactul.</string>
+    <string name="history_no_objection">Fără obiecții</string>
+    <string name="history_advised_against">Nerecomandat</string>
+    <string name="opinion_transfer_title">Dispozitivul %1$s poate arăta răspunsul tău altora</string>
+    <string name="opinion_transfer_body">Când răspunzi, acest dispozitiv îți semnează răspunsul. Dispozitivul %1$s păstrează răspunsul semnat și îl poate arăta altor persoane. Acestea pot verifica faptul că acest dispozitiv l-a semnat. Pact nu poate retrage un răspuns semnat. Pact nu decide dacă un răspuns semnat are efect juridic.</string>
+    <string name="opinion_transfer_short">Dispozitivul %1$s poate arăta altora răspunsul tău semnat.</string>
+</resources>

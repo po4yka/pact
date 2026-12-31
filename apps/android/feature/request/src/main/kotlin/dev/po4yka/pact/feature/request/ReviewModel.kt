@@ -104,12 +104,18 @@ val LocalReviewClock: ProvidableCompositionLocal<Clock> = staticCompositionLocal
 @ReadOnlyComposable
 internal fun PreparedRequest.decisionLabel(decision: Decision): String =
     when (decision) {
-        Decision.Decline -> stringResource(R.string.decision_decline)
+        Decision.Decline ->
+            stringResource(
+                if (terms is RequestTerms.PaymentOpinion) R.string.opinion_decline
+                else R.string.decision_decline,
+            )
         Decision.Approve ->
             when (val terms = terms) {
                 is Consent -> stringResource(terms.approvalLabel())
                 RequestTerms.ContactCheck -> stringResource(R.string.decision_approve_contact_check)
                 is RequestTerms.ClaimConfirmation ->
                     stringResource(R.string.decision_approve_claim, terms.amount)
+                is RequestTerms.DetailsConfirmation -> stringResource(terms.detail.approveLabel)
+                is RequestTerms.PaymentOpinion -> stringResource(R.string.opinion_approve)
             }
     }

@@ -157,7 +157,7 @@
     <string name="rotation_failure">Tidak dapat menyelesaikan perubahan kunci. Periksa perangkat dan file, lalu buka lagi langkah yang tersimpan.</string>
     <string name="rotation_deliver">Simpan atau bagikan file perubahan kunci</string>
     <string name="remote_title">Tambahkan kontak jarak jauh</string>
-    <string name="remote_start">Hanya pemeriksaan kontak yang tersedia. Bertemulah secara langsung untuk pembayaran. Undangan berlaku 24 jam. Bagikan lewat jalur privat. Undangan berisi nama perangkat, ID, dan kunci publik Anda. Kunci privat tetap di sini. Jika Anda menghapus kunci layar, meskipun hanya sebentar, kontak dan kunci tersimpan akan hilang dan tidak dapat dipulihkan.</string>
+    <string name="remote_start">Pemeriksaan kontak langsung berfungsi. Permintaan pembayaran, nomor, dan rekening dibuka setelah 24 jam. Permintaan keluarga memerlukan pertemuan langsung. Undangan berlaku 24 jam. Bagikan lewat jalur privat. Undangan berisi nama perangkat, ID, dan kunci publik Anda. Kunci privat tetap di sini. Jika Anda menghapus kunci layar, meskipun hanya sebentar, kontak dan kunci tersimpan akan hilang dan tidak dapat dipulihkan.</string>
     <string name="remote_create">Buat undangan</string>
     <string name="remote_open">Buka file .pactinvite</string>
     <string name="remote_shared">Tinjau file yang diterima</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Pemeriksaan 2 dari 2. Kirim kode baru Anda di obrolan terverifikasi yang sama. Tempel kode baru dari pihak lain.</string>
     <string name="remote_confirm">Tinjau perangkat dan saksi. Kedua perangkat harus menandatangani untuk menyelesaikan.</string>
     <string name="remote_receipt">Kontak tertunda. Tukarkan konfirmasi bertanda tangan di obrolan file semula. Kedua orang harus membuka konfirmasi dari pihak lain.</string>
-    <string name="remote_saved">Disimpan di perangkat ini hanya untuk pemeriksaan kontak. Tanyakan apakah orang tersebut juga sudah menyimpan Anda.</string>
+    <string name="remote_saved">Disimpan di perangkat ini sebagai kontak jarak jauh. Tanyakan apakah orang lain itu juga menyimpan Anda.</string>
     <string name="remote_preview">Kedua perangkat cocok dengan kontak Anda yang ditemui langsung. Tandatangani hanya jika Anda mengenal kedua orang itu dan mereka meminta Anda memperkenalkan mereka.</string>
     <string name="remote_endorsed">Kirim perkenalan bertanda tangan ini kepada kedua orang. Masing-masing harus memilih Anda sebagai saksi.</string>
     <string name="remote_expired">Undangan ini sudah kedaluwarsa. Mulai lagi.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Kode dari pihak lain</string>
     <string name="remote_channel">Saya menerima kode ini di obrolan terpisah yang sudah saya verifikasi sebelumnya</string>
     <string name="remote_check">Bandingkan seluruh kode</string>
-    <string name="remote_sign">Periksa dan tandatangani hanya untuk pemeriksaan kontak</string>
+    <string name="remote_sign">Periksa dan tanda tangani sebagai kontak jarak jauh</string>
     <string name="remote_witness">Minta bantuan kontak bersama</string>
     <string name="remote_help">Kirim permintaan ini ke seseorang yang sudah memeriksa kedua perangkat secara tatap muka. Minta orang itu membukanya dengan “Perkenalkan dua orang” dan mengirim file bertanda tangan kepada Anda berdua.</string>
     <string name="remote_select">Pilih saksi Anda dan buka file bertanda tangan darinya</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Periksa perkenalan tersimpan sebelum langkah berikutnya.</string>
     <string name="pending_trust">Permintaan dijeda. Di Kontak, buka “Kelola perangkat dan pemulihan” → “Riwayat kepercayaan dan izin”.</string>
     <string name="pending_open">Buka di Permintaan</string>
-    <string name="remote_limit">Hanya pemeriksaan kontak sampai Anda bertemu langsung.</string>
+    <string name="remote_limit">Permintaan lain dibuka setelah 24 jam. Permintaan keluarga memerlukan pertemuan langsung.</string>
     <string name="confirm_create_proof">Buat bukti</string>
     <string name="confirm_share_revocation">Bagikan pencabutan</string>
     <string name="confirm_check_revocation">Periksa pencabutan</string>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">नंबर या खाते की जाँच</string>
+    <string name="opinion_title">भुगतान पर राय</string>
+    <string name="details_ask">नंबर या खाते की पुष्टि माँगें</string>
+    <string name="opinion_ask">भुगतान पर राय माँगें</string>
+    <string name="details_from">%1$s से नंबर या खाते की जाँच</string>
+    <string name="details_for">%1$s के लिए नंबर या खाते की जाँच</string>
+    <string name="opinion_from">%1$s से राय का अनुरोध</string>
+    <string name="opinion_for">%1$s के लिए राय का अनुरोध</string>
+    <string name="details_phone">फ़ोन नंबर</string>
+    <string name="details_account">बैंक खाता</string>
+    <string name="details_phone_hint">+ और देश कोड से शुरू करें। Pact खाली जगहें हटा देता है।</string>
+    <string name="details_note">मंज़ूरी से कोई संपर्क नहीं बदलता और कोई नंबर या खाता सेव नहीं होता।</string>
+    <string name="opinion_requester">पैसे कौन माँग रहा है</string>
+    <string name="opinion_requester_hint">अपने शब्दों में लिखें। Pact इसकी जाँच नहीं कर सकता।</string>
+    <string name="opinion_choose_person">पैसे माँगने वाले के अलावा किसी और से पूछें।</string>
+    <string name="request_value_invalid">यह मान जाँचें और फिर कोशिश करें।</string>
+    <string name="details_question_phone">क्या यह आपका फ़ोन नंबर है?</string>
+    <string name="details_question_account">क्या यह आपका बैंक खाता है?</string>
+    <string name="opinion_question">क्या आपको इस ट्रांसफ़र पर आपत्ति है?</string>
+    <string name="details_approve_phone">पुष्टि करें कि यह मेरा नंबर है</string>
+    <string name="details_approve_account">पुष्टि करें कि यह मेरा खाता है</string>
+    <string name="opinion_approve">जवाब दें कि मुझे आपत्ति नहीं है</string>
+    <string name="opinion_decline">यह ट्रांसफ़र न करने की सलाह दें</string>
+    <string name="opinion_not_permission">आपका जवाब एक राय है। यह भुगतान की अनुमति नहीं देता।</string>
+    <string name="details_confirm_phone">आप पुष्टि करते हैं कि यह आपका फ़ोन नंबर है। Pact कोई संपर्क नहीं बदलता।</string>
+    <string name="details_confirm_account">आप पुष्टि करते हैं कि यह आपका बैंक खाता है। Pact कोई संपर्क नहीं बदलता।</string>
+    <string name="opinion_confirm">आप जवाब देते हैं कि आपको इस ट्रांसफ़र पर आपत्ति नहीं है। इससे भुगतान की अनुमति नहीं मिलती।</string>
+    <string name="details_result_phone">डिवाइस ने इस फ़ोन नंबर की पुष्टि की। Pact ने संपर्क नहीं बदला।</string>
+    <string name="details_result_account">डिवाइस ने इस बैंक खाते की पुष्टि की। Pact ने संपर्क नहीं बदला।</string>
+    <string name="opinion_result">डिवाइस को इस ट्रांसफ़र पर आपत्ति नहीं है। यह एक राय है। इससे यह साबित नहीं होता कि पैसे का अनुरोध असली है।</string>
+    <string name="opinion_advice">डिवाइस यह ट्रांसफ़र न करने की सलाह देता है। रुकें और उस व्यक्ति से किसी पहले से जाने हुए तरीके से संपर्क करें।</string>
+    <string name="requests_open_on">भुगतान, नंबर और खाते के अनुरोध %1$s को खुलेंगे। आमने-सामने मिलने से वे अभी खुल जाते हैं।</string>
+    <string name="request_not_open">इस तरह का अनुरोध %1$s को खुलेगा। संपर्क दूर से जोड़ा गया था। इसे अभी खोलने के लिए आमने-सामने मिलें।</string>
+    <string name="request_not_open_title">अभी उपलब्ध नहीं</string>
+    <string name="details_recipient">%1$s से पूछें कि क्या यह नंबर या खाता उनका है।</string>
+    <string name="opinion_recipient">%1$s से इस ट्रांसफ़र पर राय माँगें।</string>
+    <string name="details_result">डिवाइस ने नंबर या खाते की पुष्टि की। Pact ने संपर्क नहीं बदला।</string>
+    <string name="history_no_objection">कोई आपत्ति नहीं</string>
+    <string name="history_advised_against">न करने की सलाह</string>
+    <string name="opinion_transfer_title">%1$s आपका जवाब दूसरों को दिखा सकता है</string>
+    <string name="opinion_transfer_body">आपके जवाब देने पर यह डिवाइस आपके जवाब पर हस्ताक्षर करता है। डिवाइस “%1$s” के पास साइन किया गया जवाब रहता है और वह इसे दूसरे लोगों को दिखा सकता है। वे लोग जाँच सकते हैं कि इस पर इसी डिवाइस ने हस्ताक्षर किए। Pact साइन किया गया जवाब वापस नहीं ले सकता। Pact यह तय नहीं करता कि साइन किए गए जवाब का कोई कानूनी असर है या नहीं।</string>
+    <string name="opinion_transfer_short">%1$s आपका साइन किया गया जवाब दूसरों को दिखा सकता है।</string>
+</resources>

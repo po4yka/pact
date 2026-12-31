@@ -157,7 +157,7 @@
     <string name="rotation_failure">Could not complete the key change. Check the device and file, then reopen the saved step.</string>
     <string name="rotation_deliver">Save or share key change file</string>
     <string name="remote_title">Add a contact remotely</string>
-    <string name="remote_start">Only contact checks are available. Meet in person for payments. An invitation lasts 24 hours. Share it privately. It contains your device name, ID and public keys. Private keys stay here. If you remove the screen lock, even for a short time, your saved contacts and keys are lost and cannot be recovered.</string>
+    <string name="remote_start">Contact checks work at once. Payment, number and account requests open after 24 hours. Family requests need a meeting in person. An invitation lasts 24 hours. Share it privately. It contains your device name, ID and public keys. Private keys stay here. If you remove the screen lock, even for a short time, your saved contacts and keys are lost and cannot be recovered.</string>
     <string name="remote_create">Create invitation</string>
     <string name="remote_open">Open a .pactinvite file</string>
     <string name="remote_shared">Review received file</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Check 2 of 2. Send your new code in the same verified chat. Paste the new code from the other person.</string>
     <string name="remote_confirm">Review the device and the witness. Both devices must sign to finish.</string>
     <string name="remote_receipt">Contact pending. Exchange signed confirmations in the original file chat. Both people must open the other confirmation.</string>
-    <string name="remote_saved">Saved on this device for contact checks only. Ask if the other person saved you too.</string>
+    <string name="remote_saved">Saved on this device as a remote contact. Ask if the other person saved you too.</string>
     <string name="remote_preview">Both devices match your in-person contacts. Sign only if you know both people and they asked you to introduce them.</string>
     <string name="remote_endorsed">Send this signed introduction to both people. Each must select you as the witness.</string>
     <string name="remote_expired">This invitation expired. Start again.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Code from the other person</string>
     <string name="remote_channel">I received this code in a separate chat that I verified earlier</string>
     <string name="remote_check">Compare the full code</string>
-    <string name="remote_sign">Check and sign for contact checks only</string>
+    <string name="remote_sign">Check and sign as a remote contact</string>
     <string name="remote_witness">Ask a mutual contact</string>
     <string name="remote_help">Send this request to someone who checked both devices in person. Ask them to open it with “Introduce two people” and send the signed file to both of you.</string>
     <string name="remote_select">Select your witness and open their signed file</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Check the saved introduction before the next step.</string>
     <string name="pending_trust">Requests are paused. In Contacts, open “Manage devices and recovery” → “Trust history and permissions”.</string>
     <string name="pending_open">Open in Requests</string>
-    <string name="remote_limit">Contact checks only until you meet in person.</string>
+    <string name="remote_limit">More requests open after 24 hours. Family requests need a meeting in person.</string>
     <string name="confirm_create_proof">Create proof</string>
     <string name="confirm_share_revocation">Share revocation</string>
     <string name="confirm_check_revocation">Check revocation</string>

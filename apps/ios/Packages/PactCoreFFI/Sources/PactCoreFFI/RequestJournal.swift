@@ -19,6 +19,10 @@ public struct SavedContact: Sendable, Identifiable, Equatable {
     public internal(set) var verifiedAt: Date?
     /// Local annotation. Display it separately from the signed name.
     public internal(set) var localAlias: String?
+    /// The request types that work with this contact now.
+    public var requestKinds: Set<ApprovalIntent> = []
+    /// For a remote contact in its wait: the time when more types open.
+    public var opensAt: Date?
 }
 
 /// Local facts about a request or a device revocation.
@@ -44,7 +48,8 @@ public struct JournalRecord: Sendable {
     public let status: Status
     /// The type of request, even after the terms expire.
     public let intent: ApprovalIntent
-    /// A proposed family action or device change while the terms are available.
+    /// The terms of a family action, a device change, new details or an opinion, while they are
+    /// available.
     public let extra: ApprovalTerms?
     /// The terms that retention rules still allow.
     public let payment: PaymentClaimText?
@@ -191,6 +196,10 @@ public struct JournalSnapshot: Sendable {
         func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms
         /// Signs only the action the requester reviewed.
         func requestAction(_ terms: ApprovalTerms) async throws(TrialFailure) -> Data
+        /// Sends a request of a type with its own draft. The draft has the exact
+        /// input of the user.
+        func requestTerms(_ draft: ActionDraft, deferred: Bool)
+            async throws(TrialFailure) -> Data
         /// Executes the command on the engine queue.
         func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot
         /// Serializes enrollment and archive operations with journal mutations.

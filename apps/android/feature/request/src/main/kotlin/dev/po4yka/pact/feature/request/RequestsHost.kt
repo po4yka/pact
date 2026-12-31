@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.PaneBackHandler
 import dev.po4yka.pact.core.designsystem.backPreview
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
+import dev.po4yka.pact.core.ffi.RequestDraft
 
 /**
  * The Requests destination on the trial path: the inbox, the review of a request, the result, and
@@ -88,6 +89,7 @@ fun RequestsHost(
         is RequestRoute.Proposal ->
             ConsentScreen(current, model, modifier.backPreview(backProgress))
         is RequestRoute.Payment -> PaymentRoute(model, current, modifier.backPreview(backProgress))
+        is DetailsRoute -> DetailsRouteScreen(model, current, modifier.backPreview(backProgress))
         is RequestRoute.History ->
             HistoryScreen(
                 current.records,
@@ -151,6 +153,7 @@ private val RequestRoute.isTask: Boolean
             is RequestRoute.Pairing,
             is RequestRoute.Proposal,
             is RequestRoute.Payment,
+            is DetailsRoute,
             is RequestRoute.History,
             is RequestRoute.Export,
             RequestRoute.Blocked,
@@ -344,13 +347,38 @@ private fun PaymentRoute(
     val sending by model.sending.collectAsState()
     PaymentScreen(
         screen.editor,
-        preview = session::preview,
+        preview = { draft ->
+            if (screen.editor.opinion)
+                session.preview(RequestDraft.Opinion(draft, screen.editor.claimedRequester))
+            else session.preview(draft)
+        },
         diagnose = session::diagnosePayment,
         close = model::back,
         modifier = modifier,
         contact = screen.contact.label,
         sending = sending,
         send = { draft, deferred -> model.drafts.sendPayment(screen, draft, deferred) },
+    )
+}
+
+@Composable
+private fun DetailsRouteScreen(
+    model: InboxModel,
+    screen: DetailsRoute,
+    modifier: Modifier = Modifier,
+) {
+    val session = checkNotNull(model.persistent)
+    val sending by model.sending.collectAsState()
+    DetailsScreen(
+        screen.editor,
+        contact = screen.contact.label,
+        sending = sending,
+        preview = session::preview,
+        send = { draft, deferred ->
+            model.drafts.sendTerms(screen, screen.contact, draft, deferred)
+        },
+        close = model::back,
+        modifier = modifier,
     )
 }
 
