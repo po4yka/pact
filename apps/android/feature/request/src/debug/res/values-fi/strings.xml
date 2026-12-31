@@ -157,7 +157,7 @@
     <string name="rotation_failure">Avaimen vaihtoa ei voitu viimeistellä. Tarkista laite ja tiedosto ja avaa sitten tallennettu vaihe uudelleen.</string>
     <string name="rotation_deliver">Tallenna tai jaa vaihtotiedosto</string>
     <string name="remote_title">Lisää yhteyshenkilö etänä</string>
-    <string name="remote_start">Vain yhteyshenkilön tarkistukset ovat käytettävissä. Maksuja varten tavatkaa kasvotusten. Kutsu on voimassa 24 tuntia. Jaa se yksityisesti. Siinä on laitteesi nimi, tunnus ja julkiset avaimet. Yksityiset avaimet pysyvät täällä. Jos poistat näytön lukituksen, vaikka vain hetkeksi, tallennetut yhteyshenkilösi ja avaimesi menetetään, eikä niitä voi palauttaa.</string>
+    <string name="remote_start">Yhteyshenkilön tarkistukset toimivat heti. Maksu-, numero- ja tilipyynnöt avautuvat 24 tunnin kuluttua. Perhepyynnöt vaativat tapaamisen kasvotusten. Kutsu on voimassa 24 tuntia. Jaa se yksityisesti. Siinä on laitteesi nimi, tunnus ja julkiset avaimet. Yksityiset avaimet pysyvät täällä. Jos poistat näytön lukituksen, vaikka vain hetkeksi, tallennetut yhteyshenkilösi ja avaimesi menetetään, eikä niitä voi palauttaa.</string>
     <string name="remote_create">Luo kutsu</string>
     <string name="remote_open">Avaa .pactinvite-tiedosto</string>
     <string name="remote_shared">Tarkastele tiedostoa</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Tarkistus 2 / 2. Lähetä uusi koodisi samassa varmennetussa keskustelussa. Liitä toisen henkilön uusi koodi.</string>
     <string name="remote_confirm">Tarkista laite ja todistaja. Molempien laitteiden on allekirjoitettava, jotta lisäys valmistuu.</string>
     <string name="remote_receipt">Yhteyshenkilön lisäys on kesken. Vaihtakaa allekirjoitetut vahvistukset alkuperäisessä tiedostokeskustelussa. Kummankin on avattava toisen vahvistus.</string>
-    <string name="remote_saved">Tallennettu tälle laitteelle vain yhteyshenkilön tarkistuksia varten. Kysy, tallensiko toinenkin sinut.</string>
+    <string name="remote_saved">Tallennettu tälle laitteelle etäyhteyshenkilönä. Kysy, tallensiko toinen henkilö myös sinut.</string>
     <string name="remote_preview">Molemmat laitteet vastaavat kasvotusten lisäämiäsi yhteyshenkilöitä. Allekirjoita vain, jos tunnet molemmat ja he pyysivät sinua esittelemään heidät.</string>
     <string name="remote_endorsed">Lähetä tämä allekirjoitettu esittely molemmille. Kummankin on valittava sinut todistajaksi.</string>
     <string name="remote_expired">Kutsu on vanhentunut. Aloita uudelleen.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Toisen henkilön koodi</string>
     <string name="remote_channel">Sain tämän koodin erillisessä keskustelussa, jonka varmensin aiemmin</string>
     <string name="remote_check">Vertaa koko koodia</string>
-    <string name="remote_sign">Tarkista ja allekirjoita vain tarkistuksia varten</string>
+    <string name="remote_sign">Tarkista ja allekirjoita etäyhteyshenkilönä</string>
     <string name="remote_witness">Pyydä apua yhteiseltä yhteyshenkilöltä</string>
     <string name="remote_help">Lähetä tämä pyyntö henkilölle, joka on tarkistanut molemmat laitteet kasvotusten. Pyydä häntä avaamaan se toiminnolla ”Esittele kaksi henkilöä” ja lähettämään allekirjoitettu tiedosto teille molemmille.</string>
     <string name="remote_select">Valitse todistajasi ja avaa hänen allekirjoitettu tiedostonsa</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Tarkista tallennettu esittely ennen seuraavaa vaihetta.</string>
     <string name="pending_trust">Pyynnöt on keskeytetty. Avaa Yhteystiedoissa Hallitse laitteita ja palautusta → Luottamushistoria ja oikeudet.</string>
     <string name="pending_open">Avaa Pyynnöissä</string>
-    <string name="remote_limit">Vain yhteyshenkilön tarkistukset, kunnes tapaatte kasvotusten.</string>
+    <string name="remote_limit">Lisää pyyntöjä avautuu 24 tunnin kuluttua. Perhepyynnöt vaativat tapaamisen kasvotusten.</string>
     <string name="confirm_create_proof">Luo todiste</string>
     <string name="confirm_share_revocation">Jaa mitätöinti</string>
     <string name="confirm_check_revocation">Tarkista mitätöinti</string>

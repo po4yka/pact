@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Numeron tai tilin tarkistus</string>
+    <string name="opinion_title">Arvio maksusta</string>
+    <string name="details_ask">Pyydä vahvistusta numerolle tai tilille</string>
+    <string name="opinion_ask">Pyydä arviota maksusta</string>
+    <string name="details_from">Numeron tai tilin tarkistus laitteelta %1$s</string>
+    <string name="details_for">Numeron tai tilin tarkistus laitteelle %1$s</string>
+    <string name="opinion_from">Arviopyyntö laitteelta %1$s</string>
+    <string name="opinion_for">Arviopyyntö laitteelle %1$s</string>
+    <string name="details_phone">Puhelinnumero</string>
+    <string name="details_account">Pankkitili</string>
+    <string name="details_phone_hint">Aloita merkillä + ja maatunnuksella. Pact poistaa välilyönnit.</string>
+    <string name="details_note">Hyväksyntä ei muuta yhtään yhteyshenkilöä eikä tallenna numeroa tai tiliä.</string>
+    <string name="opinion_requester">Kuka pyytää rahaa</string>
+    <string name="opinion_requester_hint">Kirjoita omin sanoin. Pact ei voi tarkistaa sitä.</string>
+    <string name="opinion_choose_person">Kysy joltakulta muulta kuin rahan pyytäjältä.</string>
+    <string name="request_value_invalid">Tarkista tämä arvo ja yritä uudelleen.</string>
+    <string name="details_question_phone">Onko tämä puhelinnumerosi?</string>
+    <string name="details_question_account">Onko tämä pankkitilisi?</string>
+    <string name="opinion_question">Vastustatko tätä siirtoa?</string>
+    <string name="details_approve_phone">Vahvista, että numero on minun</string>
+    <string name="details_approve_account">Vahvista, että tili on minun</string>
+    <string name="opinion_approve">Vastaa, etten vastusta</string>
+    <string name="opinion_decline">Neuvo olemaan tekemättä siirtoa</string>
+    <string name="opinion_not_permission">Vastauksesi on arvio. Se ei anna lupaa maksaa.</string>
+    <string name="details_confirm_phone">Vahvistat, että tämä on puhelinnumerosi. Pact ei muuta yhtään yhteyshenkilöä.</string>
+    <string name="details_confirm_account">Vahvistat, että tämä on pankkitilisi. Pact ei muuta yhtään yhteyshenkilöä.</string>
+    <string name="opinion_confirm">Vastaat, ettet vastusta tätä siirtoa. Se ei anna lupaa maksaa.</string>
+    <string name="details_result_phone">Laite vahvisti tämän puhelinnumeron. Pact ei muuttanut yhteyshenkilöä.</string>
+    <string name="details_result_account">Laite vahvisti tämän pankkitilin. Pact ei muuttanut yhteyshenkilöä.</string>
+    <string name="opinion_result">Laite ei vastusta tätä siirtoa. Tämä on arvio. Se ei osoita, että rahapyyntö on aito.</string>
+    <string name="opinion_advice">Laite neuvoo olemaan tekemättä tätä siirtoa. Pysähdy ja ota yhteys henkilöön tavalla, jonka jo tunnet.</string>
+    <string name="requests_open_on">Maksu-, numero- ja tilipyynnöt avautuvat %1$s. Tapaaminen kasvotusten avaa ne heti.</string>
+    <string name="request_not_open">Tämä pyyntötyyppi avautuu %1$s. Yhteyshenkilö lisättiin etänä. Tavatkaa kasvotusten avataksenne sen heti.</string>
+    <string name="request_not_open_title">Ei vielä avoinna</string>
+    <string name="details_recipient">Kysy laitteelta %1$s, kuuluuko tämä numero tai tili sen käyttäjälle.</string>
+    <string name="opinion_recipient">Pyydä laitteelta %1$s arviota tästä siirrosta.</string>
+    <string name="details_result">Laite vahvisti numeron tai tilin. Pact ei muuttanut yhteyshenkilöä.</string>
+    <string name="history_no_objection">Ei vastusteta</string>
+    <string name="history_advised_against">Ei suositella</string>
+    <string name="opinion_transfer_title">Laite %1$s voi näyttää vastauksesi muille</string>
+    <string name="opinion_transfer_body">Kun vastaat, tämä laite allekirjoittaa vastauksesi. Laite %1$s säilyttää allekirjoitetun vastauksen ja voi näyttää sen muille. He voivat tarkistaa, että tämä laite allekirjoitti sen. Pact ei voi ottaa allekirjoitettua vastausta takaisin. Pact ei ratkaise, onko allekirjoitetulla vastauksella oikeudellista vaikutusta.</string>
+    <string name="opinion_transfer_short">Laite %1$s voi näyttää allekirjoitetun vastauksesi muille.</string>
+</resources>

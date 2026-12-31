@@ -11,6 +11,7 @@ use crate::{
         TrialError::{Rejected, Stale},
     },
     exchange::TrialExchange,
+    journal::reading,
     model::{TrialDecision, TrialResult, TrialReview},
     native::TrialStep,
     pairing::fingerprint,
@@ -52,25 +53,18 @@ impl Session {
         }
         let start = local_time(e)?;
         let pair = self.pairing.ready()?;
-        if self
-            .journal
-            .active(pair.relationship.as_bytes())?
-            .remote
-            .is_some()
-            && !matches!(terms, TrialReviewTerms::ContactCheck)
-        {
-            return Err(Rejected);
-        }
+        let intent = terms.intent(pair.local.member, &self.journal)?;
+        self.journal.check_remote(
+            pair.relationship.as_bytes(),
+            intent.type_value(),
+            reading(start)?,
+        )?;
         self.journal.check_operation(
             pair.local.endpoint.device,
             pair.peer.endpoint.device,
             matches!(terms, TrialReviewTerms::ContactCheck),
         )?;
-        let request = pair.request(
-            start,
-            terms.intent(pair.local.member, &self.journal)?,
-            freshness,
-        )?;
+        let request = pair.request(start, intent, freshness)?;
         let mut deadline = Deadline::start(&request.request, start)?;
         let message = request.trial_to_be_signed()?;
         let total = e.prompts.get();
@@ -116,18 +110,14 @@ impl Session {
         now: pact_protocol::binding::LocalTime,
     ) -> Result<TrialReview> {
         let pair = self.pairing.ready()?;
-        let remote = self
-            .journal
-            .active(pair.relationship.as_bytes())?
-            .remote
-            .is_some();
+        let id = pair.relationship.as_bytes();
+        let intent = request.get().request.intent.type_value();
+        self.journal.check_remote(id, intent, reading(now)?)?;
+        let remote = self.journal.active(id)?.remote.is_some();
         let check = matches!(
             request.get().request.intent,
             pact_protocol::Intent::ContactCheck
         );
-        if remote && !check {
-            return Err(Rejected);
-        }
         let route = pair.route(Direction::Request, false);
         self.journal.check_operation(
             pair.local.endpoint.device,
@@ -194,9 +184,13 @@ impl Session {
         let pair = self.pairing.ready()?;
         let route = pair.route(Direction::Response, true);
         let pins = pair.reply_pins(true);
+        let now = reading(local_time(e)?)?;
         let Operation::Reviewing(reviewing) = &mut self.operation else {
             return Err(Stale);
         };
+        let intent = reviewing.request.get().request.intent.type_value();
+        self.journal
+            .check_remote(pair.relationship.as_bytes(), intent, now)?;
         let Reviewing { request, approval } = &mut **reviewing;
         let pin = self.journal.active(pair.relationship.as_bytes())?;
         let previous = pin

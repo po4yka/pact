@@ -847,6 +847,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_func_trial_check_archive(
     ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_terms_preview(
+    ): Int
     external fun uniffi_pact_trial_checksum_func_trial_read_emergency(
     ): Int
     external fun uniffi_pact_trial_checksum_func_trial_device_name(
@@ -904,6 +906,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_request_payment_deferred(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_delivery_contact(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_request_terms(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept_device(
     ): Int
@@ -980,6 +984,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_remote_pair(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_remote_stage(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_request_access(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_remove_device(
     ): Int
@@ -1123,6 +1129,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_delivery_contact(`ptr`: Long,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_request_terms(`ptr`: Long,`terms`: RustBuffer.ByValue,`deferred`: Byte,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_accept_device(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_admit_device(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`proof`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
@@ -1199,6 +1207,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_remote_stage(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_request_access(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_remove_device(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_saved_devices(`ptr`: Long,uniffi_out_err: Pointer,
@@ -1263,6 +1273,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_check_archive(`file`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
+    external fun uniffi_pact_trial_fn_func_trial_terms_preview(`terms`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_read_emergency(`bytes`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_device_name(`raw`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1410,6 +1422,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_func_trial_check_archive() and 0xFFFF) != 28365) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_terms_preview() and 0xFFFF) != 63355) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_func_trial_read_emergency() and 0xFFFF) != 33177) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1495,6 +1510,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_delivery_contact() and 0xFFFF) != 57985) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request_terms() and 0xFFFF) != 50271) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept_device() and 0xFFFF) != 54868) {
@@ -1609,6 +1627,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_stage() and 0xFFFF) != 29271) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request_access() and 0xFFFF) != 31385) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remove_device() and 0xFFFF) != 1482) {
@@ -2678,6 +2699,19 @@ public interface TrialExchangeInterface {
     fun `deliveryContact`(`packet`: kotlin.ByteArray): kotlin.ByteArray?
 
     /**
+     * Asks a contact to confirm new details or to give an opinion on a
+     * payment. A deferred request has a deadline of 24 hours.
+     *
+     * # Errors
+     *
+     * Rejects invalid values and other request types before the first prompt.
+     * The same session remains available for a corrected draft. `NotOpen` for
+     * a remote contact in its wait. Other errors match `request` and
+     * `request_deferred`.
+     */
+    fun `requestTerms`(`terms`: TrialReviewTerms, `deferred`: kotlin.Boolean): kotlin.ByteArray
+
+    /**
      * Record a public admission between two locally verified devices.
      * A repeat of the same event does not create a second record.
      *
@@ -3045,6 +3079,15 @@ public interface TrialExchangeInterface {
      * A locked or unreadable journal cannot supply progress.
      */
     fun `remoteStage`(): kotlin.String
+
+    /**
+     * Returns the request types of a saved contact and the end of its wait.
+     *
+     * # Errors
+     *
+     * Rejects an unknown or revoked contact and an unavailable clock.
+     */
+    fun `requestAccess`(`relationshipId`: kotlin.ByteArray): TrialRequestAccess
 
     /**
      * Removes the device with its routes, requests, history and private label.
@@ -3665,6 +3708,33 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
         it,
 
         FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Asks a contact to confirm new details or to give an opinion on a
+     * payment. A deferred request has a deadline of 24 hours.
+     *
+     * # Errors
+     *
+     * Rejects invalid values and other request types before the first prompt.
+     * The same session remains available for a corrected draft. `NotOpen` for
+     * a remote contact in its wait. Other errors match `request` and
+     * `request_deferred`.
+     */
+    @Throws(TrialException::class)override fun `requestTerms`(`terms`: TrialReviewTerms, `deferred`: kotlin.Boolean): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_request_terms(
+        it,
+
+        FfiConverterTypeTrialReviewTerms.lower(`terms`),
+        FfiConverterBoolean.lower(`deferred`),_status)
 }
     }
     )
@@ -4522,6 +4592,28 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
     UniffiLib.uniffi_pact_trial_fn_method_trialexchange_remote_stage(
         it,
         _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Returns the request types of a saved contact and the end of its wait.
+     *
+     * # Errors
+     *
+     * Rejects an unknown or revoked contact and an unavailable clock.
+     */
+    @Throws(TrialException::class)override fun `requestAccess`(`relationshipId`: kotlin.ByteArray): TrialRequestAccess {
+            return FfiConverterTypeTrialRequestAccess.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_request_access(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),_status)
 }
     }
     )
@@ -6630,6 +6722,54 @@ public object FfiConverterTypeTrialPayment: FfiConverterRustBuffer<TrialPayment>
 
 
 /**
+ * A transfer that somebody asks the requester to make.
+ */
+data class TrialPaymentOpinion (
+    /**
+     * The terms of the transfer.
+     */
+    val `payment`: TrialPayment
+    ,
+    /**
+     * Who asks for the money, in the words of the requester. Pact cannot
+     * check it.
+     */
+    val `claimedRequester`: kotlin.String
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialPaymentOpinion: FfiConverterRustBuffer<TrialPaymentOpinion> {
+    override fun read(buf: ByteBuffer): TrialPaymentOpinion {
+        return TrialPaymentOpinion(
+            FfiConverterTypeTrialPayment.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialPaymentOpinion) = (
+            FfiConverterTypeTrialPayment.allocationSize(value.`payment`) +
+            FfiConverterString.allocationSize(value.`claimedRequester`)
+    )
+
+    override fun write(value: TrialPaymentOpinion, buf: ByteBuffer) {
+            FfiConverterTypeTrialPayment.write(value.`payment`, buf)
+            FfiConverterString.write(value.`claimedRequester`, buf)
+    }
+}
+
+
+
+/**
  * One type of request that the pairing permits.
  */
 data class TrialPermission (
@@ -7209,6 +7349,54 @@ public object FfiConverterTypeTrialReplacement: FfiConverterRustBuffer<TrialRepl
             FfiConverterString.write(value.`sourceName`, buf)
             FfiConverterString.write(value.`replacementId`, buf)
             FfiConverterSequenceString.write(value.`remainingIds`, buf)
+    }
+}
+
+
+
+/**
+ * What a saved contact can ask and answer on this phone now.
+ */
+data class TrialRequestAccess (
+    /**
+     * The request types that work now.
+     */
+    val `kinds`: List<TrialIntentKind>
+    ,
+    /**
+     * For a remote contact in its wait: the time when more types open, in
+     * UTC milliseconds.
+     */
+    val `opensMillis`: kotlin.ULong?
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRequestAccess: FfiConverterRustBuffer<TrialRequestAccess> {
+    override fun read(buf: ByteBuffer): TrialRequestAccess {
+        return TrialRequestAccess(
+            FfiConverterSequenceTypeTrialIntentKind.read(buf),
+            FfiConverterOptionalULong.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRequestAccess) = (
+            FfiConverterSequenceTypeTrialIntentKind.allocationSize(value.`kinds`) +
+            FfiConverterOptionalULong.allocationSize(value.`opensMillis`)
+    )
+
+    override fun write(value: TrialRequestAccess, buf: ByteBuffer) {
+            FfiConverterSequenceTypeTrialIntentKind.write(value.`kinds`, buf)
+            FfiConverterOptionalULong.write(value.`opensMillis`, buf)
     }
 }
 
@@ -8063,6 +8251,105 @@ public object FfiConverterTypeTrialCircleStatus: FfiConverterRustBuffer<TrialCir
 
 
 /**
+ * The value that the requester asks the contact to confirm as their own. An
+ * approval changes no contact and saves no number.
+ */
+sealed class TrialContactDetail {
+
+    /**
+     * `+` and 1 to 15 digits.
+     */
+    data class PhoneNumber(
+        /**
+         * The exact number.
+         */
+        val `number`: kotlin.String) : TrialContactDetail()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * A bank account number or an IBAN.
+     */
+    data class BankAccount(
+        /**
+         * The exact value. Only a display value has spaces between groups.
+         */
+        val `account`: kotlin.String) : TrialContactDetail()
+
+    {
+
+
+        companion object
+    }
+
+
+
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialContactDetail : FfiConverterRustBuffer<TrialContactDetail>{
+    override fun read(buf: ByteBuffer): TrialContactDetail {
+        return when(buf.getInt()) {
+            1 -> TrialContactDetail.PhoneNumber(
+                FfiConverterString.read(buf),
+                )
+            2 -> TrialContactDetail.BankAccount(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: TrialContactDetail): ULong = when(value) {
+        is TrialContactDetail.PhoneNumber -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`number`)
+            )
+        }
+        is TrialContactDetail.BankAccount -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`account`)
+            )
+        }
+    }
+
+    override fun write(value: TrialContactDetail, buf: ByteBuffer) {
+        when(value) {
+            is TrialContactDetail.PhoneNumber -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`number`, buf)
+                Unit
+            }
+            is TrialContactDetail.BankAccount -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`account`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. How this device
  * verified the link to the contact.
  */
@@ -8217,6 +8504,21 @@ sealed class TrialException: kotlin.Exception() {
             get() = ""
     }
 
+    /**
+     * A remote contact is in the wait of ADR-053. The request type opens
+     * later, and this phone sends no answer before that.
+     */
+    class NotOpen(
+
+        /**
+         * The time when the request type opens, in UTC milliseconds.
+         */
+        val `opensMillis`: kotlin.ULong
+        ) : TrialException() {
+        override val message
+            get() = "opensMillis=${ `opensMillis` }"
+    }
+
 
 
 
@@ -8242,6 +8544,9 @@ public object FfiConverterTypeTrialError : FfiConverterRustBuffer<TrialException
             4 -> TrialException.Cancelled()
             5 -> TrialException.InternalFailure()
             6 -> TrialException.OutcomeUnknown()
+            7 -> TrialException.NotOpen(
+                FfiConverterULong.read(buf),
+                )
             else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
         }
     }
@@ -8272,6 +8577,11 @@ public object FfiConverterTypeTrialError : FfiConverterRustBuffer<TrialException
                 // Add the size for the Int that specifies the variant plus the size needed for all fields
                 4UL
             )
+            is TrialException.NotOpen -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+                + FfiConverterULong.allocationSize(value.`opensMillis`)
+            )
         }
     }
 
@@ -8299,6 +8609,11 @@ public object FfiConverterTypeTrialError : FfiConverterRustBuffer<TrialException
             }
             is TrialException.OutcomeUnknown -> {
                 buf.putInt(6)
+                Unit
+            }
+            is TrialException.NotOpen -> {
+                buf.putInt(7)
+                FfiConverterULong.write(value.`opensMillis`, buf)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
@@ -8682,7 +8997,15 @@ enum class TrialIntentKind {
     /**
      * Consent for revocation of a device.
      */
-    DEVICE_REVOCATION;
+    DEVICE_REVOCATION,
+    /**
+     * A confirmation of a new phone number or bank account.
+     */
+    DETAILS_CONFIRMATION,
+    /**
+     * An opinion on a transfer that somebody asks the requester to make.
+     */
+    PAYMENT_OPINION;
 
 
 
@@ -9251,6 +9574,37 @@ sealed class TrialReviewTerms {
         companion object
     }
 
+    /**
+     * "This number or account is mine". It changes no contact.
+     */
+    data class DetailsConfirmation(
+        /**
+         * The value that the requester asks about.
+         */
+        val `detail`: dev.po4yka.pact.core.ffi.generated.trial.TrialContactDetail) : TrialReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * "I do not object to this transfer". It is an opinion and gives no
+     * permission.
+     */
+    data class PaymentOpinion(
+        /**
+         * The transfer and who asks for the money.
+         */
+        val `opinion`: dev.po4yka.pact.core.ffi.generated.trial.TrialPaymentOpinion) : TrialReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
 
 
 
@@ -9279,6 +9633,12 @@ public object FfiConverterTypeTrialReviewTerms : FfiConverterRustBuffer<TrialRev
                 )
             5 -> TrialReviewTerms.DeviceRevocation(
                 FfiConverterTypeTrialDeviceTarget.read(buf),
+                )
+            6 -> TrialReviewTerms.DetailsConfirmation(
+                FfiConverterTypeTrialContactDetail.read(buf),
+                )
+            7 -> TrialReviewTerms.PaymentOpinion(
+                FfiConverterTypeTrialPaymentOpinion.read(buf),
                 )
             else -> throw RuntimeException("invalid enum value, something is very wrong!!")
         }
@@ -9319,6 +9679,20 @@ public object FfiConverterTypeTrialReviewTerms : FfiConverterRustBuffer<TrialRev
                 + FfiConverterTypeTrialDeviceTarget.allocationSize(value.`device`)
             )
         }
+        is TrialReviewTerms.DetailsConfirmation -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeTrialContactDetail.allocationSize(value.`detail`)
+            )
+        }
+        is TrialReviewTerms.PaymentOpinion -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeTrialPaymentOpinion.allocationSize(value.`opinion`)
+            )
+        }
     }
 
     override fun write(value: TrialReviewTerms, buf: ByteBuffer) {
@@ -9345,6 +9719,16 @@ public object FfiConverterTypeTrialReviewTerms : FfiConverterRustBuffer<TrialRev
             is TrialReviewTerms.DeviceRevocation -> {
                 buf.putInt(5)
                 FfiConverterTypeTrialDeviceTarget.write(value.`device`, buf)
+                Unit
+            }
+            is TrialReviewTerms.DetailsConfirmation -> {
+                buf.putInt(6)
+                FfiConverterTypeTrialContactDetail.write(value.`detail`, buf)
+                Unit
+            }
+            is TrialReviewTerms.PaymentOpinion -> {
+                buf.putInt(7)
+                FfiConverterTypeTrialPaymentOpinion.write(value.`opinion`, buf)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
@@ -10806,6 +11190,34 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
         }
     }
 }
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTrialIntentKind: FfiConverterRustBuffer<List<TrialIntentKind>> {
+    override fun read(buf: ByteBuffer): List<TrialIntentKind> {
+        val len = buf.getInt()
+        return List<TrialIntentKind>(len) {
+            FfiConverterTypeTrialIntentKind.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialIntentKind>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialIntentKind.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialIntentKind>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialIntentKind.write(it, buf)
+        }
+    }
+}
         /**
          * Returns the exact terms that the devices will show.
          *
@@ -10840,6 +11252,26 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
         FfiConverterByteArray.lower(`file`),_status)
 }
 
+
+
+        /**
+         * Validates the draft of new details or of an opinion on a payment and returns
+         * the text that the contact will see.
+         *
+         * # Errors
+         *
+         * Rejects invalid values and other request types.
+         */
+    @Throws(TrialException::class) fun `trialTermsPreview`(`terms`: TrialReviewTerms): TrialReviewTerms {
+            return FfiConverterTypeTrialReviewTerms.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_terms_preview(
+
+
+        FfiConverterTypeTrialReviewTerms.lower(`terms`),_status)
+}
+    )
+    }
 
 
         /**

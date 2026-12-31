@@ -24,18 +24,6 @@
             }
         }
 
-        func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms {
-            try await run { exchange in
-                switch draft {
-                case .family(let action):
-                    return .family(FamilyAction(try trialActionPreview(action: action.binding)))
-                case .device(let change, let id):
-                    let target = try exchange.deviceTarget(relationshipId: id)
-                    return .device(change, DeviceTarget(target))
-                }
-            }
-        }
-
         func requestAction(_ terms: ApprovalTerms) async throws(TrialFailure) -> Data {
             try await run { exchange in
                 let value: TrialReviewTerms
@@ -45,7 +33,8 @@
                     value = .deviceAdmission(device: target.binding)
                 case .device(.revocation, let target):
                     value = .deviceRevocation(device: target.binding)
-                case .contactCheck, .claimConfirmation: throw TrialError.Rejected
+                case .contactCheck, .claimConfirmation, .detailsConfirmation, .paymentOpinion:
+                    throw TrialError.Rejected
                 }
                 return try exchange.requestAction(terms: value)
             }
@@ -267,6 +256,10 @@
             }
         }
 
+        private static func contacts(of exchange: TrialExchange) throws -> [SavedContact] {
+            try exchange.contacts().map { try SavedContact($0, exchange: exchange) }
+        }
+
         private static func select(_ id: Data, exchange: TrialExchange) throws
             -> (selected: ResumedContact?, pausedRelationship: Data?)
         {
@@ -278,7 +271,7 @@
             }
             let resumed = try exchange.select(relationshipId: id)
             let selected = ResumedContact(
-                contact: SavedContact(resumed.contact),
+                contact: try SavedContact(resumed.contact, exchange: exchange),
                 pending: resumed.pending,
                 outgoing: resumed.outgoing,
                 review: resumed.review.map(ApprovalReview.init),
@@ -314,7 +307,7 @@
                 case .applyRevocation(let reviewed):
                     try exchange.applyRevocation(event: reviewed.event, target: reviewed.target)
                 }
-                let contacts = try exchange.contacts().map(SavedContact.init)
+                let contacts = try Self.contacts(of: exchange)
                 let hasIdentity = try exchange.hasIdentity()
                 let records = try exchange.history().map(JournalRecord.init)
                 let tasks = try exchange.recoveryTasks().map(RecoveryTask.init)

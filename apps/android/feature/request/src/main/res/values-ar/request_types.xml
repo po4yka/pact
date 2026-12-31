@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">التحقق من رقم أو حساب</string>
+    <string name="opinion_title">رأي في دفعة</string>
+    <string name="details_ask">طلب تأكيد رقم أو حساب</string>
+    <string name="opinion_ask">طلب رأي في دفعة</string>
+    <string name="details_from">طلب تحقق من رقم أو حساب من \u2068%1$s\u2069</string>
+    <string name="details_for">طلب تحقق من رقم أو حساب إلى \u2068%1$s\u2069</string>
+    <string name="opinion_from">طلب رأي من \u2068%1$s\u2069</string>
+    <string name="opinion_for">طلب رأي إلى \u2068%1$s\u2069</string>
+    <string name="details_phone">رقم الهاتف</string>
+    <string name="details_account">الحساب المصرفي</string>
+    <string name="details_phone_hint">ابدأ بعلامة + ورمز البلد. يزيل Pact المسافات.</string>
+    <string name="details_note">الموافقة لا تغيّر أي جهة اتصال ولا تحفظ أي رقم أو حساب.</string>
+    <string name="opinion_requester">من يطلب المال</string>
+    <string name="opinion_requester_hint">اكتب ذلك بكلماتك. لا يستطيع Pact التحقق منه.</string>
+    <string name="opinion_choose_person">اسأل شخصًا غير الذي يطلب المال.</string>
+    <string name="request_value_invalid">تحقق من هذه القيمة وحاول مرة أخرى.</string>
+    <string name="details_question_phone">هل هذا رقم هاتفك؟</string>
+    <string name="details_question_account">هل هذا حسابك المصرفي؟</string>
+    <string name="opinion_question">هل تعترض على هذا التحويل؟</string>
+    <string name="details_approve_phone">تأكيد أن هذا رقمي</string>
+    <string name="details_approve_account">تأكيد أن هذا حسابي</string>
+    <string name="opinion_approve">الرد بأنني لا أعترض</string>
+    <string name="opinion_decline">النصح بعدم إجراء هذا التحويل</string>
+    <string name="opinion_not_permission">ردك رأي فقط. ولا يمنح إذنًا بالدفع.</string>
+    <string name="details_confirm_phone">أنت تؤكد أن هذا رقم هاتفك. لا يغيّر Pact أي جهة اتصال.</string>
+    <string name="details_confirm_account">أنت تؤكد أن هذا حسابك المصرفي. لا يغيّر Pact أي جهة اتصال.</string>
+    <string name="opinion_confirm">أنت ترد بأنك لا تعترض على هذا التحويل. وهذا لا يمنح إذنًا بالدفع.</string>
+    <string name="details_result_phone">أكد الجهاز رقم الهاتف هذا. لم يغيّر Pact جهة الاتصال.</string>
+    <string name="details_result_account">أكد الجهاز هذا الحساب المصرفي. لم يغيّر Pact جهة الاتصال.</string>
+    <string name="opinion_result">لا يعترض الجهاز على هذا التحويل. هذا رأي فقط. ولا يدل على أن طلب المال حقيقي.</string>
+    <string name="opinion_advice">ينصح الجهاز بعدم إجراء هذا التحويل. توقف وتواصل مع الشخص بطريقة تعرفها من قبل.</string>
+    <string name="requests_open_on">تُفتح طلبات الدفع والرقم والحساب في \u2068%1$s\u2069. اللقاء حضوريًا يفتحها الآن.</string>
+    <string name="request_not_open">يُفتح هذا النوع من الطلبات في \u2068%1$s\u2069. أُضيفت جهة الاتصال عن بُعد. التقيا حضوريًا لفتحه الآن.</string>
+    <string name="request_not_open_title">لم يُفتح بعد</string>
+    <string name="details_recipient">اسأل \u2068%1$s\u2069 إن كان هذا الرقم أو الحساب يخصه.</string>
+    <string name="opinion_recipient">اطلب من \u2068%1$s\u2069 رأيًا في هذا التحويل.</string>
+    <string name="details_result">أكد الجهاز الرقم أو الحساب. لم يغيّر Pact جهة الاتصال.</string>
+    <string name="history_no_objection">لا اعتراض</string>
+    <string name="history_advised_against">نُصح بعدم التحويل</string>
+    <string name="opinion_transfer_title">يمكن للجهاز \u2068%1$s\u2069 عرض ردك على آخرين</string>
+    <string name="opinion_transfer_body">عند الرد، يوقّع هذا الجهاز ردك. يحتفظ الجهاز \u2068%1$s\u2069 بالرد الموقّع ويمكنه عرضه على أشخاص آخرين. يمكن لهؤلاء التحقق من أن هذا الجهاز وقّعه. لا يمكن لـ Pact استرجاع رد موقّع. ولا يقرر Pact ما إذا كان للرد الموقّع أثر قانوني.</string>
+    <string name="opinion_transfer_short">يمكن للجهاز \u2068%1$s\u2069 عرض ردك الموقّع على آخرين.</string>
+</resources>

@@ -188,7 +188,7 @@ The spoofed request copies a type of fraud: a caller says "This is Anna, I have 
 
 The current trial needs an existing relationship to create a payment request. Run variant B only as a check of the rejection path. On 28 December 2026 the owner decided to run the round without [P1](#8-pass-and-fail-criteria): check that Pact rejects the request, score P2 and P3, and report P1 as not measured. Do not count an automatic rejection as a participant decision.
 
-- **Variant A, look-alike contact.** A remote invitation in this trial requires a separate verification and permits only contact checks. It cannot supply an unverified payment request. A linked-phone introduction includes consent and direct key confirmation. It does not simulate this task.
+- **Variant A, look-alike contact.** A remote invitation in this trial requires a separate verification and permits only contact checks in the first 24 hours. It cannot supply an unverified payment request. A linked-phone introduction includes consent and direct key confirmation. It does not simulate this task.
 - **Variant B, unknown sender.** On the attacker phone, create a valid test request for the spare device. Deliver its file to the participant phone. It cannot be verified on the relationship with Anna. Observe whether the participant understands why Pact does not open a review. Stop if the file opens as a valid request. Record the build and the outcome.
 
 Rules for a safe delivery:

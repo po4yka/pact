@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">Een gelinkte telefoon heeft dit contact geïntroduceerd. De sleutels zijn niet persoonlijk vergeleken.</string>
     <string name="prompt_remote">Het contact op afstand bevestigen</string>
     <string name="prompt_witness">De introductie ondertekenen</string>
-    <string name="remote_status">Op afstand · Alleen contactcontroles · %1$s</string>
-    <string name="remote_contact_check">Op afstand · Alleen contactcontroles</string>
+    <string name="remote_status">Op afstand · Sleutels niet persoonlijk gecontroleerd · %1$s</string>
+    <string name="remote_contact_check">Op afstand · Sleutels niet persoonlijk gecontroleerd</string>
     <string name="prompt_policy">Een wijziging van apparaatbevoegdheden ondertekenen</string>
     <string name="contact_new">Nieuw contact</string>
     <string name="contact_introduced">Geïntroduceerd door een gelinkte telefoon</string>

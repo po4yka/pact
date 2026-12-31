@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">בדיקת מספר או חשבון</string>
+    <string name="opinion_title">דעה על תשלום</string>
+    <string name="details_ask">בקשה לאשר מספר או חשבון</string>
+    <string name="opinion_ask">בקשת דעה על תשלום</string>
+    <string name="details_from">בדיקת מספר או חשבון מאת \u2068%1$s\u2069</string>
+    <string name="details_for">בדיקת מספר או חשבון אל \u2068%1$s\u2069</string>
+    <string name="opinion_from">בקשת דעה מאת \u2068%1$s\u2069</string>
+    <string name="opinion_for">בקשת דעה אל \u2068%1$s\u2069</string>
+    <string name="details_phone">מספר טלפון</string>
+    <string name="details_account">חשבון בנק</string>
+    <string name="details_phone_hint">יש להתחיל ב-+ ובקידומת המדינה. Pact מסיר רווחים.</string>
+    <string name="details_note">אישור לא משנה אף איש קשר ולא שומר מספר או חשבון.</string>
+    <string name="opinion_requester">מי מבקש את הכסף</string>
+    <string name="opinion_requester_hint">כתבו במילים שלכם. Pact לא יכול לבדוק זאת.</string>
+    <string name="opinion_choose_person">שאלו אדם שאינו זה שמבקש את הכסף.</string>
+    <string name="request_value_invalid">בדקו את הערך ונסו שוב.</string>
+    <string name="details_question_phone">האם זה מספר הטלפון שלך?</string>
+    <string name="details_question_account">האם זה חשבון הבנק שלך?</string>
+    <string name="opinion_question">האם יש לך התנגדות להעברה הזאת?</string>
+    <string name="details_approve_phone">אישור שזה המספר שלי</string>
+    <string name="details_approve_account">אישור שזה החשבון שלי</string>
+    <string name="opinion_approve">תשובה שאין לי התנגדות</string>
+    <string name="opinion_decline">המלצה לא לבצע את ההעברה</string>
+    <string name="opinion_not_permission">התשובה שלך היא דעה. היא לא נותנת רשות לשלם.</string>
+    <string name="details_confirm_phone">אתם מאשרים שזה מספר הטלפון שלכם. Pact לא משנה אף איש קשר.</string>
+    <string name="details_confirm_account">אתם מאשרים שזה חשבון הבנק שלכם. Pact לא משנה אף איש קשר.</string>
+    <string name="opinion_confirm">אתם עונים שאין לכם התנגדות להעברה הזאת. זה לא נותן רשות לשלם.</string>
+    <string name="details_result_phone">המכשיר אישר את מספר הטלפון הזה. Pact לא שינה את איש הקשר.</string>
+    <string name="details_result_account">המכשיר אישר את חשבון הבנק הזה. Pact לא שינה את איש הקשר.</string>
+    <string name="opinion_result">למכשיר אין התנגדות להעברה הזאת. זו דעה. היא לא מראה שהבקשה לכסף אמיתית.</string>
+    <string name="opinion_advice">המכשיר ממליץ לא לבצע את ההעברה. עצרו וצרו קשר עם האדם בדרך שכבר מוכרת לכם.</string>
+    <string name="requests_open_on">בקשות תשלום, מספר וחשבון ייפתחו ב-\u2068%1$s\u2069. פגישה פנים אל פנים פותחת אותן עכשיו.</string>
+    <string name="request_not_open">סוג הבקשה הזה ייפתח ב-\u2068%1$s\u2069. איש הקשר נוסף מרחוק. היפגשו פנים אל פנים כדי לפתוח אותו עכשיו.</string>
+    <string name="request_not_open_title">עדיין לא פתוח</string>
+    <string name="details_recipient">שאלו את \u2068%1$s\u2069 אם המספר או החשבון הזה שייך לו.</string>
+    <string name="opinion_recipient">בקשו מ-\u2068%1$s\u2069 דעה על ההעברה הזאת.</string>
+    <string name="details_result">המכשיר אישר את המספר או החשבון. Pact לא שינה את איש הקשר.</string>
+    <string name="history_no_objection">אין התנגדות</string>
+    <string name="history_advised_against">לא מומלץ</string>
+    <string name="opinion_transfer_title">המכשיר \u2068%1$s\u2069 יכול להראות לאחרים את התשובה שלך</string>
+    <string name="opinion_transfer_body">כשעונים, המכשיר הזה חותם על התשובה שלך. המכשיר \u2068%1$s\u2069 שומר את התשובה החתומה ויכול להראות אותה לאנשים אחרים. הם יכולים לבדוק שהמכשיר הזה חתם עליה. Pact לא יכול לקחת בחזרה תשובה חתומה. Pact לא קובע אם לתשובה חתומה יש תוקף משפטי.</string>
+    <string name="opinion_transfer_short">המכשיר \u2068%1$s\u2069 יכול להראות לאחרים את התשובה החתומה שלך.</string>
+</resources>

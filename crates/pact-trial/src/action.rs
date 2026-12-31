@@ -149,6 +149,8 @@ impl TrialReviewTerms {
             Self::ActionApproval { action } => Intent::ActionApproval(action.checked()?),
             Self::DeviceAdmission { device } => Intent::DeviceAdmission(device.paired(journal)?),
             Self::DeviceRevocation { device } => Intent::DeviceRevocation(device.paired(journal)?),
+            Self::DetailsConfirmation { detail } => Intent::DetailsConfirmation(detail.checked()?),
+            Self::PaymentOpinion { opinion } => Intent::PaymentOpinion(opinion.checked()?),
         })
     }
 }
@@ -204,7 +206,10 @@ impl TrialExchange {
                 | TrialReviewTerms::DeviceRevocation { device } => {
                     device.target()?;
                 }
-                TrialReviewTerms::ContactCheck | TrialReviewTerms::ClaimConfirmation { .. } => {
+                TrialReviewTerms::ContactCheck
+                | TrialReviewTerms::ClaimConfirmation { .. }
+                | TrialReviewTerms::DetailsConfirmation { .. }
+                | TrialReviewTerms::PaymentOpinion { .. } => {
                     return Err(Rejected);
                 }
             }

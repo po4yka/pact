@@ -95,6 +95,10 @@ struct ReviewContent: View {
             requestsText("The device above asks for a contact check. Do you want to answer?")
         case .claimConfirmation:
             requestsText("Did you ask for this payment?")
+        case .detailsConfirmation(let detail):
+            detail.question
+        case .paymentOpinion:
+            requestsText("Do you object to this transfer?")
         #if DEBUG
             case .family:
                 requestsText("Do you approve this action?")
@@ -126,6 +130,9 @@ struct ReviewContent: View {
                 Text(question)
                     .accessibilityIdentifier("review.question")
                     .readingRow(.question, in: place)
+                if case .paymentOpinion = review.terms {
+                    Text(requestsText("Your answer is an opinion. It gives no permission to pay."))
+                }
             }
             TermsSection(terms: review.terms, place: place)
             beforeYouDecide
@@ -199,23 +206,41 @@ struct ReviewContent: View {
 
     @ViewBuilder private var transferability: some View {
         let name = review.requesterDevice.isolated
+        let opinion = if case .paymentOpinion = review.terms { true } else { false }
         if review.firstApprovalCommitted {
-            Text(requestsText("\(name) can show your signed approval to others."))
+            Text(
+                opinion
+                    ? requestsText("\(name) can show your signed answer to others.")
+                    : requestsText("\(name) can show your signed approval to others.")
+            )
         } else {
             VStack(alignment: .leading, spacing: 4) {
-                Text(requestsText("\(name) can show your approval to others"))
-                    .font(.headline)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("review.transferability.title")
                 Text(
-                    requestsText(
-                        """
-                        When you approve, this device signs your answer. \(name) keeps the signed \
-                        answer and can show it to other people. Those people can check that this \
-                        device signed it. Pact cannot take back a signed answer. Pact does not \
-                        decide whether a signed answer has a legal effect.
-                        """
-                    )
+                    opinion
+                        ? requestsText("\(name) can show your answer to others")
+                        : requestsText("\(name) can show your approval to others")
+                )
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("review.transferability.title")
+                Text(
+                    opinion
+                        ? requestsText(
+                            """
+                            When you answer, this device signs your answer. \(name) keeps the signed \
+                            answer and can show it to other people. Those people can check that this \
+                            device signed it. Pact cannot take back a signed answer. Pact does not \
+                            decide whether a signed answer has a legal effect.
+                            """
+                        )
+                        : requestsText(
+                            """
+                            When you approve, this device signs your answer. \(name) keeps the signed \
+                            answer and can show it to other people. Those people can check that this \
+                            device signed it. Pact cannot take back a signed answer. Pact does not \
+                            decide whether a signed answer has a legal effect.
+                            """
+                        )
                 )
                 .accessibilityIdentifier("review.transferability.text")
             }

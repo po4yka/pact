@@ -68,6 +68,9 @@ internal fun ReviewContent(
             )
         }
         item { Paragraph(question(request)) }
+        if (request.terms is RequestTerms.PaymentOpinion) {
+            item { Paragraph(stringResource(R.string.opinion_not_permission)) }
+        }
         request.requesterFingerprint?.let { id ->
             item {
                 TermsRow(
@@ -85,7 +88,13 @@ internal fun ReviewContent(
             item { FactListItem(keyDataWarning()) }
         }
         if (Decision.Approve in request.permittedDecisions) {
-            item { Transferability(model.contact.deviceName, request.firstApprovalCommitted) }
+            item {
+                Transferability(
+                    model.contact.deviceName,
+                    request.firstApprovalCommitted,
+                    opinion = request.terms is RequestTerms.PaymentOpinion,
+                )
+            }
         }
         if (request.authorizationPrompts == TWO_PROMPTS) {
             item { Paragraph(stringResource(R.string.prompts_two)) }
@@ -127,6 +136,8 @@ private fun question(request: PreparedRequest): String =
         is Consent -> stringResource(terms.question())
         RequestTerms.ContactCheck -> stringResource(R.string.review_question_contact_check)
         is RequestTerms.ClaimConfirmation -> stringResource(R.string.review_question_claim)
+        is RequestTerms.DetailsConfirmation -> stringResource(terms.detail.question)
+        is RequestTerms.PaymentOpinion -> stringResource(R.string.opinion_question)
     }
 
 internal fun LazyListScope.terms(terms: RequestTerms) {
@@ -135,8 +146,12 @@ internal fun LazyListScope.terms(terms: RequestTerms) {
         item { ConsentDetails(terms) }
         return
     }
-    if (terms !is RequestTerms.ClaimConfirmation) return
+    if (terms === RequestTerms.ContactCheck) return
     item { SectionTitle(stringResource(R.string.review_terms_title)) }
+    if (terms is RequestTerms.ClaimConfirmation) claimTerms(terms) else openTerms(terms)
+}
+
+internal fun LazyListScope.claimTerms(terms: RequestTerms.ClaimConfirmation) {
     item {
         TermsRow(
             stringResource(R.string.terms_amount),
@@ -181,25 +196,33 @@ private fun keyDataWarning(): StatusContent =
     )
 
 /**
- * The explanation that a signed approval is transferable (docs/DESIGN.md §5.2.1): the full text
- * before the first committed approval, then one short line. It has no button of its own.
+ * The explanation that a signed approval or opinion is transferable (docs/DESIGN.md §5.2.1): the
+ * full text before the first committed approval, then one short line. It has no button of its own.
  */
 @Composable
-private fun Transferability(name: String, firstApprovalCommitted: Boolean) {
+private fun Transferability(name: String, firstApprovalCommitted: Boolean, opinion: Boolean) {
     if (firstApprovalCommitted) {
-        Paragraph(stringResource(R.string.transfer_short, isolated(name)), Modifier.sensitiveData())
+        val short = if (opinion) R.string.opinion_transfer_short else R.string.transfer_short
+        Paragraph(stringResource(short, isolated(name)), Modifier.sensitiveData())
     } else {
         ListItem(
             supportingContent = {
                 Text(
-                    stringResource(R.string.transfer_full_body, isolated(name)),
+                    stringResource(
+                        if (opinion) R.string.opinion_transfer_body
+                        else R.string.transfer_full_body,
+                        isolated(name),
+                    ),
                     Modifier.sensitiveData(),
                     style = MaterialTheme.typography.bodyLarge,
                 )
             },
         ) {
             Text(
-                stringResource(R.string.transfer_full_title, isolated(name)),
+                stringResource(
+                    if (opinion) R.string.opinion_transfer_title else R.string.transfer_full_title,
+                    isolated(name),
+                ),
                 Modifier.semantics { heading() }.sensitiveData(),
                 style = MaterialTheme.typography.titleMedium,
             )

@@ -5,7 +5,7 @@
 use super::{TrialRecoveredContact, TrialRecovery};
 use crate::{
     TrialError::{Rejected, Unavailable},
-    TrialHistory, TrialPayment, TrialStatus,
+    TrialHistory, TrialStatus,
     error::Result,
     identity::Card,
     journal::{Id, Journal},
@@ -286,9 +286,7 @@ impl Records {
     pub(super) fn display(self) -> Result<TrialRecovery> {
         let mut history = Vec::with_capacity(self.rows.len());
         for (_, _, mut entry) in self.rows.into_iter().rev() {
-            if let Some(p) = &entry.payment {
-                entry.payment = Some(TrialPayment::display(&p.claim()?));
-            }
+            entry.display_terms()?;
             history.push(entry);
         }
         Ok(TrialRecovery {

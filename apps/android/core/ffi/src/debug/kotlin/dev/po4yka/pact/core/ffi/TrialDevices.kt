@@ -18,7 +18,12 @@ internal fun TrialExchange.savedContacts(): ImmutableList<SavedContact> {
             val origin = members.firstOrNull { member ->
                 member.id.contentEquals(device.relationshipId)
             }
-            device.toModel(origin?.introduced, links.accessFor(device.deviceId), tasks)
+            device.toModel(
+                origin?.introduced,
+                links.accessFor(device.deviceId),
+                tasks,
+                requestAccess(device.relationshipId),
+            )
         }
         .toImmutableList()
 }
@@ -54,7 +59,11 @@ internal fun TrialExchange.resumeContact(contact: SavedContact): ResumedContact?
     }
     val restored = select(id)
     return ResumedContact(
-        restored.contact.toModel(contact.introduced, contact.access),
+        restored.contact.toModel(
+            contact.introduced,
+            contact.access,
+            requests = requestAccess(restored.contact.relationshipId),
+        ),
         restored.outgoing,
         restored.review?.toModel(),
         restored.reply,

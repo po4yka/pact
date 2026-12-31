@@ -20,6 +20,7 @@ mod rotation;
 mod tasks;
 mod transfer;
 mod trust;
+mod wait;
 
 use super::{
     Arc, AtomicBool, AtomicU64, Clock, FakeNative, Hooks, Mutex, Ordering, Result, Side, SignLog,
@@ -95,6 +96,7 @@ impl TrialManagement for FakeNative {
 struct Phone {
     store: Store,
     clock: Clock,
+    hooks: Arc<Hooks>,
     key: u8,
 }
 
@@ -103,12 +105,13 @@ impl Phone {
         Self {
             store: Store::default(),
             clock: Arc::new(AtomicU64::default()),
+            hooks: Arc::default(),
             key,
         }
     }
 
     fn native(&self) -> Box<FakeNative> {
-        native(self.key, &self.clock, &SignLog::default(), &Arc::default())
+        native(self.key, &self.clock, &SignLog::default(), &self.hooks)
     }
 
     fn open(&self) -> TrialExchange {

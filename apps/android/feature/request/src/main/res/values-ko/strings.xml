@@ -275,8 +275,8 @@
     <string name="fact_link_introduced">연동한 휴대전화가 이 연락처를 소개했어요. 직접 만나 키를 비교하지는 않았어요.</string>
     <string name="prompt_remote">원격 연락처 확인</string>
     <string name="prompt_witness">소개에 서명</string>
-    <string name="remote_status">원격 · 연락 확인만 · %1$s</string>
-    <string name="remote_contact_check">원격 · 연락 확인만</string>
+    <string name="remote_status">원격 · 키를 직접 확인하지 않음 · %1$s</string>
+    <string name="remote_contact_check">원격 · 키를 직접 확인하지 않음</string>
     <string name="prompt_policy">기기 권한 변경에 서명</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">새 연락처</string>
     <string name="contact_introduced">연동한 휴대전화가 소개함</string>

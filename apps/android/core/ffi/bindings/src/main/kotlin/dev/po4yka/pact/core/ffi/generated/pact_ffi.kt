@@ -3189,6 +3189,105 @@ public object FfiConverterTypeAccessPolicy: FfiConverterRustBuffer<AccessPolicy>
 
 
 /**
+ * A value of the responder, as text that the Rust core formatted.
+ */
+sealed class ContactDetail {
+
+    /**
+     * A phone number in international form.
+     */
+    data class PhoneNumber(
+        /**
+         * The exact number.
+         */
+        val `number`: kotlin.String) : ContactDetail()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * A bank account number or an IBAN.
+     */
+    data class BankAccount(
+        /**
+         * The full value in groups of four characters
+         * (`docs/DESIGN.md` §2.2).
+         */
+        val `grouped`: kotlin.String) : ContactDetail()
+
+    {
+
+
+        companion object
+    }
+
+
+
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeContactDetail : FfiConverterRustBuffer<ContactDetail>{
+    override fun read(buf: ByteBuffer): ContactDetail {
+        return when(buf.getInt()) {
+            1 -> ContactDetail.PhoneNumber(
+                FfiConverterString.read(buf),
+                )
+            2 -> ContactDetail.BankAccount(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: ContactDetail): ULong = when(value) {
+        is ContactDetail.PhoneNumber -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`number`)
+            )
+        }
+        is ContactDetail.BankAccount -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`grouped`)
+            )
+        }
+    }
+
+    override fun write(value: ContactDetail, buf: ByteBuffer) {
+        when(value) {
+            is ContactDetail.PhoneNumber -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`number`, buf)
+                Unit
+            }
+            is ContactDetail.BankAccount -> {
+                buf.putInt(2)
+                FfiConverterString.write(value.`grouped`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+/**
  * How this device verified the link to the contact.
  */
 
@@ -3592,7 +3691,16 @@ enum class IntentKind {
     /**
      * A confirmation that the requester asked for a payment.
      */
-    CLAIM_CONFIRMATION;
+    CLAIM_CONFIRMATION,
+    /**
+     * A confirmation that a number or an account is that of the responder.
+     */
+    DETAILS_CONFIRMATION,
+    /**
+     * The opinion of the responder on a transfer. An approval is no
+     * permission to pay.
+     */
+    PAYMENT_OPINION;
 
 
 
@@ -4435,6 +4543,43 @@ sealed class ReviewTerms {
         companion object
     }
 
+    /**
+     * A confirmation that a value is the number or the account of the
+     * responder. An approval changes no contact.
+     */
+    data class DetailsConfirmation(
+        /**
+         * The value that the requester asks about.
+         */
+        val `detail`: dev.po4yka.pact.core.ffi.generated.ContactDetail) : ReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * The opinion of the responder on a transfer. An approval is no
+     * permission to pay.
+     */
+    data class PaymentOpinion(
+        /**
+         * The terms of the transfer.
+         */
+        val `claim`: dev.po4yka.pact.core.ffi.generated.PaymentClaim,
+        /**
+         * Who asks for the money, in the words of the requester. Pact cannot
+         * check it.
+         */
+        val `claimedRequester`: kotlin.String) : ReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
 
 
 
@@ -4455,6 +4600,13 @@ public object FfiConverterTypeReviewTerms : FfiConverterRustBuffer<ReviewTerms>{
             2 -> ReviewTerms.ClaimConfirmation(
                 FfiConverterTypePaymentClaim.read(buf),
                 )
+            3 -> ReviewTerms.DetailsConfirmation(
+                FfiConverterTypeContactDetail.read(buf),
+                )
+            4 -> ReviewTerms.PaymentOpinion(
+                FfiConverterTypePaymentClaim.read(buf),
+                FfiConverterString.read(buf),
+                )
             else -> throw RuntimeException("invalid enum value, something is very wrong!!")
         }
     }
@@ -4473,6 +4625,21 @@ public object FfiConverterTypeReviewTerms : FfiConverterRustBuffer<ReviewTerms>{
                 + FfiConverterTypePaymentClaim.allocationSize(value.`claim`)
             )
         }
+        is ReviewTerms.DetailsConfirmation -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeContactDetail.allocationSize(value.`detail`)
+            )
+        }
+        is ReviewTerms.PaymentOpinion -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypePaymentClaim.allocationSize(value.`claim`)
+                + FfiConverterString.allocationSize(value.`claimedRequester`)
+            )
+        }
     }
 
     override fun write(value: ReviewTerms, buf: ByteBuffer) {
@@ -4484,6 +4651,17 @@ public object FfiConverterTypeReviewTerms : FfiConverterRustBuffer<ReviewTerms>{
             is ReviewTerms.ClaimConfirmation -> {
                 buf.putInt(2)
                 FfiConverterTypePaymentClaim.write(value.`claim`, buf)
+                Unit
+            }
+            is ReviewTerms.DetailsConfirmation -> {
+                buf.putInt(3)
+                FfiConverterTypeContactDetail.write(value.`detail`, buf)
+                Unit
+            }
+            is ReviewTerms.PaymentOpinion -> {
+                buf.putInt(4)
+                FfiConverterTypePaymentClaim.write(value.`claim`, buf)
+                FfiConverterString.write(value.`claimedRequester`, buf)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }

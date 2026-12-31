@@ -17,6 +17,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialQrProgress
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
 import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
+import java.time.Instant
 import kotlinx.collections.immutable.toImmutableList
 
 /**
@@ -76,7 +77,11 @@ internal fun TrialException.toDecisionFailure(signerFailure: DecisionFailure?): 
             is TrialException.Rejected -> DecisionFailure.Failed
             is TrialException.OutcomeUnknown -> DecisionFailure.OutcomeUnknown
             is TrialException.InternalFailure -> DecisionFailure.Internal
+            is TrialException.NotOpen -> DecisionFailure.NotOpen
         }
+
+internal fun TrialException.opensAt(): Instant? =
+    (this as? TrialException.NotOpen)?.let { Instant.ofEpochMilli(it.opensMillis.toLong()) }
 
 internal fun TrialException.toRequestFailure(): RequestFailure =
     when (this) {
@@ -86,6 +91,7 @@ internal fun TrialException.toRequestFailure(): RequestFailure =
         is TrialException.Cancelled -> RequestFailure.Cancelled
         is TrialException.OutcomeUnknown -> RequestFailure.OutcomeUnknown
         is TrialException.InternalFailure -> RequestFailure.Internal
+        is TrialException.NotOpen -> RequestFailure.NotOpen
     }
 
 /** Copies the progress of a QR transfer. */

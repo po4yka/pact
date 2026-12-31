@@ -74,6 +74,8 @@ fn all_permissions() -> Vec<TrialPermission> {
         (Kind::ActionApproval, false),
         (Kind::DeviceAdmission, false),
         (Kind::DeviceRevocation, false),
+        (Kind::DetailsConfirmation, true),
+        (Kind::PaymentOpinion, true),
     ]
     .map(|(kind, deferred)| TrialPermission { kind, deferred })
     .to_vec()
@@ -546,14 +548,18 @@ fn a_linked_phone_and_a_blocked_contact_cannot_get_a_new_relationship() {
     }
 }
 
-#[test]
-fn the_accepted_policy_limits_the_requests_of_both_phones() {
-    let (a, b) = (Phone::new(1), Phone::new(2));
+/// Pairs two phones in person with a policy of these intent types. Returns the
+/// contact and the permissions that the responder reviewed.
+pub(super) fn meet_with_policy(
+    a: &Phone,
+    b: &Phone,
+    intents: &[u64],
+) -> (Vec<u8>, Vec<TrialPermission>) {
     let first = a.start(Choice::NewContact).unwrap();
     a.open()
         .run(|s| {
             let version = PolicyVersion::new(1);
-            let policy = RelationshipPolicy::new(version, &[1], &[], false)?;
+            let policy = RelationshipPolicy::new(version, intents, &[], false)?;
             s.journal.meeting.as_mut().unwrap().limit(policy);
             Ok(())
         })
@@ -561,14 +567,20 @@ fn the_accepted_policy_limits_the_requests_of_both_phones() {
     a.scan(&b.join(Choice::NewContact, &first).unwrap())
         .unwrap();
     let review = b.scan(&a.confirm().unwrap()).unwrap();
+    a.scan(&b.confirm().unwrap()).unwrap();
+    let done = b.scan(&a.confirm().unwrap()).unwrap();
+    (done.contact.unwrap().relationship_id, review.permissions)
+}
+
+#[test]
+fn the_accepted_policy_limits_the_requests_of_both_phones() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let (id, permissions) = meet_with_policy(&a, &b, &[1]);
     let only = TrialPermission {
         kind: Kind::ContactCheck,
         deferred: false,
     };
-    assert_eq!(review.permissions, vec![only]);
-    a.scan(&b.confirm().unwrap()).unwrap();
-    let done = b.scan(&a.confirm().unwrap()).unwrap();
-    let id = done.contact.unwrap().relationship_id;
+    assert_eq!(permissions, vec![only]);
     for phone in [&a, &b] {
         let payment = phone.selected(&id).request_payment(draft());
         assert_eq!(payment, Err(TrialError::Rejected));

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Ověření čísla nebo účtu</string>
+    <string name="opinion_title">Názor na platbu</string>
+    <string name="details_ask">Požádat o potvrzení čísla nebo účtu</string>
+    <string name="opinion_ask">Požádat o názor na platbu</string>
+    <string name="details_from">Ověření čísla nebo účtu od zařízení %1$s</string>
+    <string name="details_for">Ověření čísla nebo účtu pro zařízení %1$s</string>
+    <string name="opinion_from">Žádost o názor od zařízení %1$s</string>
+    <string name="opinion_for">Žádost o názor pro zařízení %1$s</string>
+    <string name="details_phone">Telefonní číslo</string>
+    <string name="details_account">Bankovní účet</string>
+    <string name="details_phone_hint">Začněte znakem + a kódem země. Pact mezery odstraní.</string>
+    <string name="details_note">Schválení nezmění žádný kontakt a neuloží žádné číslo ani účet.</string>
+    <string name="opinion_requester">Kdo žádá o peníze</string>
+    <string name="opinion_requester_hint">Napište to vlastními slovy. Pact to nemůže ověřit.</string>
+    <string name="opinion_choose_person">Zeptejte se někoho jiného než toho, kdo žádá o peníze.</string>
+    <string name="request_value_invalid">Zkontrolujte tuto hodnotu a zkuste to znovu.</string>
+    <string name="details_question_phone">Je to vaše telefonní číslo?</string>
+    <string name="details_question_account">Je to váš bankovní účet?</string>
+    <string name="opinion_question">Máte proti tomuto převodu námitky?</string>
+    <string name="details_approve_phone">Potvrdit, že je to moje číslo</string>
+    <string name="details_approve_account">Potvrdit, že je to můj účet</string>
+    <string name="opinion_approve">Odpovědět, že nemám námitky</string>
+    <string name="opinion_decline">Nedoporučit tento převod</string>
+    <string name="opinion_not_permission">Vaše odpověď je názor. Nedává povolení k platbě.</string>
+    <string name="details_confirm_phone">Potvrzujete, že je to vaše telefonní číslo. Pact nezmění žádný kontakt.</string>
+    <string name="details_confirm_account">Potvrzujete, že je to váš bankovní účet. Pact nezmění žádný kontakt.</string>
+    <string name="opinion_confirm">Odpovídáte, že proti tomuto převodu nemáte námitky. Nedává to povolení k platbě.</string>
+    <string name="details_result_phone">Zařízení potvrdilo toto telefonní číslo. Pact kontakt nezměnil.</string>
+    <string name="details_result_account">Zařízení potvrdilo tento bankovní účet. Pact kontakt nezměnil.</string>
+    <string name="opinion_result">Zařízení nemá proti tomuto převodu námitky. Je to jen názor. Neprokazuje, že žádost o peníze je pravá.</string>
+    <string name="opinion_advice">Zařízení tento převod nedoporučuje. Zastavte se a spojte se s danou osobou způsobem, který už znáte.</string>
+    <string name="requests_open_on">Žádosti o platbu, číslo a účet se otevřou %1$s. Osobní setkání je otevře hned.</string>
+    <string name="request_not_open">Tento typ žádosti se otevře %1$s. Kontakt byl přidán na dálku. Chcete-li ho otevřít hned, sejděte se osobně.</string>
+    <string name="request_not_open_title">Zatím nedostupné</string>
+    <string name="details_recipient">Zeptejte se zařízení %1$s, zda toto číslo nebo účet patří jeho uživateli.</string>
+    <string name="opinion_recipient">Požádejte zařízení %1$s o názor na tento převod.</string>
+    <string name="details_result">Zařízení potvrdilo číslo nebo účet. Pact kontakt nezměnil.</string>
+    <string name="history_no_objection">Bez námitek</string>
+    <string name="history_advised_against">Nedoporučeno</string>
+    <string name="opinion_transfer_title">Kontakt %1$s může vaši odpověď ukázat dalším lidem</string>
+    <string name="opinion_transfer_body">Když odpovíte, toto zařízení vaši odpověď podepíše. Kontakt %1$s si podepsanou odpověď ponechá a může ji ukázat dalším lidem. Ti si mohou ověřit, že ji podepsalo toto zařízení. Pact nemůže vzít podepsanou odpověď zpět. Pact nerozhoduje o tom, zda má podepsaná odpověď právní účinek.</string>
+    <string name="opinion_transfer_short">Kontakt %1$s může vaši podepsanou odpověď ukázat dalším lidem.</string>
+</resources>

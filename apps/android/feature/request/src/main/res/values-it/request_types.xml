@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Controllo di numero o conto</string>
+    <string name="opinion_title">Parere su un pagamento</string>
+    <string name="details_ask">Chiedi conferma di un numero o conto</string>
+    <string name="opinion_ask">Chiedi un parere su un pagamento</string>
+    <string name="details_from">Controllo di numero o conto da %1$s</string>
+    <string name="details_for">Controllo di numero o conto per %1$s</string>
+    <string name="opinion_from">Richiesta di parere da %1$s</string>
+    <string name="opinion_for">Richiesta di parere per %1$s</string>
+    <string name="details_phone">Numero di telefono</string>
+    <string name="details_account">Conto bancario</string>
+    <string name="details_phone_hint">Inizia con + e il prefisso internazionale. Pact rimuove gli spazi.</string>
+    <string name="details_note">Un’approvazione non modifica alcun contatto e non salva numeri o conti.</string>
+    <string name="opinion_requester">Chi chiede il denaro</string>
+    <string name="opinion_requester_hint">Scrivilo con parole tue. Pact non può verificarlo.</string>
+    <string name="opinion_choose_person">Chiedi a una persona diversa da quella che chiede il denaro.</string>
+    <string name="request_value_invalid">Controlla questo valore e riprova.</string>
+    <string name="details_question_phone">È il tuo numero di telefono?</string>
+    <string name="details_question_account">È il tuo conto bancario?</string>
+    <string name="opinion_question">Ti opponi a questo bonifico?</string>
+    <string name="details_approve_phone">Conferma che questo è il mio numero</string>
+    <string name="details_approve_account">Conferma che questo è il mio conto</string>
+    <string name="opinion_approve">Rispondi che non mi oppongo</string>
+    <string name="opinion_decline">Sconsiglia questo bonifico</string>
+    <string name="opinion_not_permission">La tua risposta è un parere. Non autorizza il pagamento.</string>
+    <string name="details_confirm_phone">Confermi che questo è il tuo numero di telefono. Pact non modifica alcun contatto.</string>
+    <string name="details_confirm_account">Confermi che questo è il tuo conto bancario. Pact non modifica alcun contatto.</string>
+    <string name="opinion_confirm">Rispondi che non ti opponi a questo bonifico. Questo non autorizza il pagamento.</string>
+    <string name="details_result_phone">Il dispositivo ha confermato questo numero di telefono. Pact non ha modificato il contatto.</string>
+    <string name="details_result_account">Il dispositivo ha confermato questo conto bancario. Pact non ha modificato il contatto.</string>
+    <string name="opinion_result">Il dispositivo non si oppone a questo bonifico. È un parere. Non dimostra che la richiesta di denaro sia vera.</string>
+    <string name="opinion_advice">Il dispositivo sconsiglia questo bonifico. Fermati e contatta la persona in un modo che già conosci.</string>
+    <string name="requests_open_on">Le richieste di pagamento, numero e conto si aprono il %1$s. Un incontro di persona le apre subito.</string>
+    <string name="request_not_open">Questo tipo di richiesta si apre il %1$s. Il contatto è stato aggiunto a distanza. Incontratevi di persona per aprirlo subito.</string>
+    <string name="request_not_open_title">Non ancora disponibile</string>
+    <string name="details_recipient">Chiedi a %1$s se questo numero o conto è suo.</string>
+    <string name="opinion_recipient">Chiedi a %1$s un parere su questo bonifico.</string>
+    <string name="details_result">Il dispositivo ha confermato il numero o il conto. Pact non ha modificato il contatto.</string>
+    <string name="history_no_objection">Nessuna obiezione</string>
+    <string name="history_advised_against">Sconsigliato</string>
+    <string name="opinion_transfer_title">%1$s può mostrare la tua risposta ad altri</string>
+    <string name="opinion_transfer_body">Quando rispondi, questo dispositivo firma la tua risposta. %1$s conserva la risposta firmata e può mostrarla ad altre persone. Quelle persone possono controllare che l’abbia firmata questo dispositivo. Pact non può ritirare una risposta firmata. Pact non stabilisce se una risposta firmata ha effetti legali.</string>
+    <string name="opinion_transfer_short">%1$s può mostrare la tua risposta firmata ad altri.</string>
+</resources>

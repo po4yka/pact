@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Prüfung von Nummer oder Konto</string>
+    <string name="opinion_title">Einschätzung zu einer Zahlung</string>
+    <string name="details_ask">Bestätigung von Nummer oder Konto anfragen</string>
+    <string name="opinion_ask">Einschätzung zu einer Zahlung anfragen</string>
+    <string name="details_from">Prüfung von Nummer oder Konto von %1$s</string>
+    <string name="details_for">Prüfung von Nummer oder Konto für %1$s</string>
+    <string name="opinion_from">Bitte um Einschätzung von %1$s</string>
+    <string name="opinion_for">Bitte um Einschätzung für %1$s</string>
+    <string name="details_phone">Telefonnummer</string>
+    <string name="details_account">Bankkonto</string>
+    <string name="details_phone_hint">Beginnen Sie mit + und der Ländervorwahl. Pact entfernt Leerzeichen.</string>
+    <string name="details_note">Eine Zustimmung ändert keinen Kontakt und speichert weder Nummer noch Konto.</string>
+    <string name="opinion_requester">Wer das Geld verlangt</string>
+    <string name="opinion_requester_hint">Schreiben Sie es in eigenen Worten. Pact kann es nicht prüfen.</string>
+    <string name="opinion_choose_person">Fragen Sie jemanden, der nicht selbst das Geld verlangt.</string>
+    <string name="request_value_invalid">Prüfen Sie diesen Wert und versuchen Sie es erneut.</string>
+    <string name="details_question_phone">Ist das Ihre Telefonnummer?</string>
+    <string name="details_question_account">Ist das Ihr Bankkonto?</string>
+    <string name="opinion_question">Haben Sie Einwände gegen diese Überweisung?</string>
+    <string name="details_approve_phone">Bestätigen, dass dies meine Nummer ist</string>
+    <string name="details_approve_account">Bestätigen, dass dies mein Konto ist</string>
+    <string name="opinion_approve">Antworten, dass ich keine Einwände habe</string>
+    <string name="opinion_decline">Von dieser Überweisung abraten</string>
+    <string name="opinion_not_permission">Ihre Antwort ist eine Einschätzung. Sie erlaubt keine Zahlung.</string>
+    <string name="details_confirm_phone">Sie bestätigen, dass dies Ihre Telefonnummer ist. Pact ändert keinen Kontakt.</string>
+    <string name="details_confirm_account">Sie bestätigen, dass dies Ihr Bankkonto ist. Pact ändert keinen Kontakt.</string>
+    <string name="opinion_confirm">Sie antworten, dass Sie keine Einwände gegen diese Überweisung haben. Das erlaubt keine Zahlung.</string>
+    <string name="details_result_phone">Das Gerät hat diese Telefonnummer bestätigt. Pact hat den Kontakt nicht geändert.</string>
+    <string name="details_result_account">Das Gerät hat dieses Bankkonto bestätigt. Pact hat den Kontakt nicht geändert.</string>
+    <string name="opinion_result">Das Gerät hat keine Einwände gegen diese Überweisung. Das ist eine Einschätzung. Sie zeigt nicht, dass die Geldforderung echt ist.</string>
+    <string name="opinion_advice">Das Gerät rät von dieser Überweisung ab. Halten Sie an und kontaktieren Sie die Person auf einem Weg, den Sie bereits kennen.</string>
+    <string name="requests_open_on">Anfragen zu Zahlungen, Nummern und Konten sind ab %1$s möglich. Ein persönliches Treffen schaltet sie sofort frei.</string>
+    <string name="request_not_open">Diese Art von Anfrage ist ab %1$s möglich. Der Kontakt wurde aus der Ferne hinzugefügt. Treffen Sie sich persönlich, um sie sofort freizuschalten.</string>
+    <string name="request_not_open_title">Noch nicht freigeschaltet</string>
+    <string name="details_recipient">Fragen Sie %1$s, ob diese Nummer oder dieses Konto dazugehört.</string>
+    <string name="opinion_recipient">Bitten Sie %1$s um eine Einschätzung zu dieser Überweisung.</string>
+    <string name="details_result">Das Gerät hat die Nummer oder das Konto bestätigt. Pact hat den Kontakt nicht geändert.</string>
+    <string name="history_no_objection">Keine Einwände</string>
+    <string name="history_advised_against">Abgeraten</string>
+    <string name="opinion_transfer_title">%1$s kann Ihre Antwort anderen zeigen</string>
+    <string name="opinion_transfer_body">Wenn Sie antworten, signiert dieses Gerät Ihre Antwort. %1$s behält die signierte Antwort und kann sie anderen Personen zeigen. Diese können prüfen, dass dieses Gerät sie signiert hat. Pact kann eine signierte Antwort nicht zurücknehmen. Pact entscheidet nicht, ob eine signierte Antwort rechtlich wirksam ist.</string>
+    <string name="opinion_transfer_short">%1$s kann Ihre signierte Antwort anderen zeigen.</string>
+</resources>

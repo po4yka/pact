@@ -2561,6 +2561,94 @@ public func FfiConverterTypeAccessPolicy_lift(_ buf: RustBuffer) throws -> Acces
 
 
 /**
+ * A value of the responder, as text that the Rust core formatted.
+ */
+
+public enum ContactDetail: Equatable, Hashable {
+
+    /**
+     * A phone number in international form.
+     */
+    case phoneNumber(
+        /**
+         * The exact number.
+         */number: String
+    )
+    /**
+     * A bank account number or an IBAN.
+     */
+    case bankAccount(
+        /**
+         * The full value in groups of four characters
+         * (`docs/DESIGN.md` §2.2).
+         */grouped: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension ContactDetail: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeContactDetail: FfiConverterRustBuffer {
+    typealias SwiftType = ContactDetail
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ContactDetail {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .phoneNumber(number: try FfiConverterString.read(from: &buf)
+        )
+
+        case 2: return .bankAccount(grouped: try FfiConverterString.read(from: &buf)
+        )
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: ContactDetail, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case let .phoneNumber(number):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(number, into: &buf)
+
+
+        case let .bankAccount(grouped):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(grouped, into: &buf)
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeContactDetail_lift(_ buf: RustBuffer) throws -> ContactDetail {
+    return try FfiConverterTypeContactDetail.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeContactDetail_lower(_ value: ContactDetail) -> RustBuffer {
+    return FfiConverterTypeContactDetail.lower(value)
+}
+
+
+
+/**
  * How this device verified the link to the contact.
  */
 
@@ -3046,6 +3134,15 @@ public enum IntentKind: Equatable, Hashable {
      * A confirmation that the requester asked for a payment.
      */
     case claimConfirmation
+    /**
+     * A confirmation that a number or an account is that of the responder.
+     */
+    case detailsConfirmation
+    /**
+     * The opinion of the responder on a transfer. An approval is no
+     * permission to pay.
+     */
+    case paymentOpinion
 
 
 
@@ -3071,6 +3168,10 @@ public struct FfiConverterTypeIntentKind: FfiConverterRustBuffer {
 
         case 2: return .claimConfirmation
 
+        case 3: return .detailsConfirmation
+
+        case 4: return .paymentOpinion
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -3085,6 +3186,14 @@ public struct FfiConverterTypeIntentKind: FfiConverterRustBuffer {
 
         case .claimConfirmation:
             writeInt(&buf, Int32(2))
+
+
+        case .detailsConfirmation:
+            writeInt(&buf, Int32(3))
+
+
+        case .paymentOpinion:
+            writeInt(&buf, Int32(4))
 
         }
     }
@@ -4320,6 +4429,28 @@ public enum ReviewTerms: Equatable, Hashable {
          * The terms of the payment request.
          */claim: PaymentClaim
     )
+    /**
+     * A confirmation that a value is the number or the account of the
+     * responder. An approval changes no contact.
+     */
+    case detailsConfirmation(
+        /**
+         * The value that the requester asks about.
+         */detail: ContactDetail
+    )
+    /**
+     * The opinion of the responder on a transfer. An approval is no
+     * permission to pay.
+     */
+    case paymentOpinion(
+        /**
+         * The terms of the transfer.
+         */claim: PaymentClaim,
+        /**
+         * Who asks for the money, in the words of the requester. Pact cannot
+         * check it.
+         */claimedRequester: String
+    )
 
 
 
@@ -4346,6 +4477,12 @@ public struct FfiConverterTypeReviewTerms: FfiConverterRustBuffer {
         case 2: return .claimConfirmation(claim: try FfiConverterTypePaymentClaim.read(from: &buf)
         )
 
+        case 3: return .detailsConfirmation(detail: try FfiConverterTypeContactDetail.read(from: &buf)
+        )
+
+        case 4: return .paymentOpinion(claim: try FfiConverterTypePaymentClaim.read(from: &buf), claimedRequester: try FfiConverterString.read(from: &buf)
+        )
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -4361,6 +4498,17 @@ public struct FfiConverterTypeReviewTerms: FfiConverterRustBuffer {
         case let .claimConfirmation(claim):
             writeInt(&buf, Int32(2))
             FfiConverterTypePaymentClaim.write(claim, into: &buf)
+
+
+        case let .detailsConfirmation(detail):
+            writeInt(&buf, Int32(3))
+            FfiConverterTypeContactDetail.write(detail, into: &buf)
+
+
+        case let .paymentOpinion(claim,claimedRequester):
+            writeInt(&buf, Int32(4))
+            FfiConverterTypePaymentClaim.write(claim, into: &buf)
+            FfiConverterString.write(claimedRequester, into: &buf)
 
         }
     }

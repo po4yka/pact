@@ -8,6 +8,8 @@ public enum class RequestKind {
     ActionApproval,
     DeviceAdmission,
     DeviceRevocation,
+    DetailsConfirmation,
+    PaymentOpinion,
 }
 
 public enum class FamilyTask {

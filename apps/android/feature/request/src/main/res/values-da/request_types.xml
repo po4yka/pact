@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Tjek af nummer eller konto</string>
+    <string name="opinion_title">Vurdering af en betaling</string>
+    <string name="details_ask">Bed om bekræftelse af nummer eller konto</string>
+    <string name="opinion_ask">Bed om en vurdering af en betaling</string>
+    <string name="details_from">Tjek af nummer eller konto fra %1$s</string>
+    <string name="details_for">Tjek af nummer eller konto til %1$s</string>
+    <string name="opinion_from">Anmodning om vurdering fra %1$s</string>
+    <string name="opinion_for">Anmodning om vurdering til %1$s</string>
+    <string name="details_phone">Telefonnummer</string>
+    <string name="details_account">Bankkonto</string>
+    <string name="details_phone_hint">Start med + og landekoden. Pact fjerner mellemrum.</string>
+    <string name="details_note">En godkendelse ændrer ingen kontakt og gemmer intet nummer eller konto.</string>
+    <string name="opinion_requester">Hvem beder om pengene</string>
+    <string name="opinion_requester_hint">Skriv det med dine egne ord. Pact kan ikke kontrollere det.</string>
+    <string name="opinion_choose_person">Spørg en anden end den, der beder om penge.</string>
+    <string name="request_value_invalid">Kontrollér værdien, og prøv igen.</string>
+    <string name="details_question_phone">Er det dit telefonnummer?</string>
+    <string name="details_question_account">Er det din bankkonto?</string>
+    <string name="opinion_question">Har du indvendinger mod denne overførsel?</string>
+    <string name="details_approve_phone">Bekræft, at det er mit nummer</string>
+    <string name="details_approve_account">Bekræft, at det er min konto</string>
+    <string name="opinion_approve">Svar, at jeg ikke har indvendinger</string>
+    <string name="opinion_decline">Fraråd denne overførsel</string>
+    <string name="opinion_not_permission">Dit svar er en vurdering. Det giver ikke tilladelse til at betale.</string>
+    <string name="details_confirm_phone">Du bekræfter, at dette er dit telefonnummer. Pact ændrer ingen kontakt.</string>
+    <string name="details_confirm_account">Du bekræfter, at dette er din bankkonto. Pact ændrer ingen kontakt.</string>
+    <string name="opinion_confirm">Du svarer, at du ikke har indvendinger mod denne overførsel. Det giver ikke tilladelse til at betale.</string>
+    <string name="details_result_phone">Enheden bekræftede telefonnummeret. Pact ændrede ikke kontakten.</string>
+    <string name="details_result_account">Enheden bekræftede bankkontoen. Pact ændrede ikke kontakten.</string>
+    <string name="opinion_result">Enheden har ingen indvendinger mod denne overførsel. Det er en vurdering. Den viser ikke, at anmodningen om penge er ægte.</string>
+    <string name="opinion_advice">Enheden fraråder denne overførsel. Stop, og kontakt personen på en måde, du allerede kender.</string>
+    <string name="requests_open_on">Anmodninger om betaling, nummer og konto åbner %1$s. Et personligt møde åbner dem nu.</string>
+    <string name="request_not_open">Denne type anmodning åbner %1$s. Kontakten blev tilføjet på afstand. Mødes personligt for at åbne den nu.</string>
+    <string name="request_not_open_title">Ikke åben endnu</string>
+    <string name="details_recipient">Spørg %1$s, om dette nummer eller denne konto er brugerens.</string>
+    <string name="opinion_recipient">Bed %1$s om en vurdering af denne overførsel.</string>
+    <string name="details_result">Enheden bekræftede nummeret eller kontoen. Pact ændrede ikke kontakten.</string>
+    <string name="history_no_objection">Ingen indvendinger</string>
+    <string name="history_advised_against">Frarådet</string>
+    <string name="opinion_transfer_title">%1$s kan vise dit svar til andre</string>
+    <string name="opinion_transfer_body">Når du svarer, signerer denne enhed dit svar. %1$s gemmer det signerede svar og kan vise det til andre. De kan tjekke, at denne enhed har signeret det. Pact kan ikke trække et signeret svar tilbage. Pact afgør ikke, om et signeret svar har retsvirkning.</string>
+    <string name="opinion_transfer_short">%1$s kan vise dit signerede svar til andre.</string>
+</resources>

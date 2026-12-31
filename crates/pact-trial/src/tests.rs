@@ -26,6 +26,8 @@ struct Hooks {
     revoke_on_sign: OnceLock<(TrialExchange, Vec<u8>)>,
     fail_clock: AtomicBool,
     exchange: OnceLock<Arc<TrialExchange>>,
+    /// Moves the UTC clock without the elapsed time, in two's complement.
+    utc_shift: AtomicU64,
 }
 
 /// The shared clock: the milliseconds after the start.
@@ -95,7 +97,9 @@ impl TrialNative for FakeNative {
         let offset = self.clock.load(Ordering::SeqCst);
         Ok(TrialClock {
             elapsed_millis: 3000_u64.saturating_add(offset),
-            utc_millis: 1_800_000_000_000_u64.saturating_add(offset),
+            utc_millis: 1_800_000_000_000_u64
+                .saturating_add(offset)
+                .wrapping_add(self.hooks.utc_shift.load(Ordering::SeqCst)),
         })
     }
 }

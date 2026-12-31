@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Έλεγχος αριθμού ή λογαριασμού</string>
+    <string name="opinion_title">Γνώμη για μια πληρωμή</string>
+    <string name="details_ask">Αίτημα επιβεβαίωσης αριθμού ή λογαριασμού</string>
+    <string name="opinion_ask">Αίτημα γνώμης για πληρωμή</string>
+    <string name="details_from">Έλεγχος αριθμού ή λογαριασμού από %1$s</string>
+    <string name="details_for">Έλεγχος αριθμού ή λογαριασμού προς %1$s</string>
+    <string name="opinion_from">Αίτημα γνώμης από %1$s</string>
+    <string name="opinion_for">Αίτημα γνώμης προς %1$s</string>
+    <string name="details_phone">Αριθμός τηλεφώνου</string>
+    <string name="details_account">Τραπεζικός λογαριασμός</string>
+    <string name="details_phone_hint">Ξεκινήστε με + και τον κωδικό χώρας. Το Pact αφαιρεί τα κενά.</string>
+    <string name="details_note">Η έγκριση δεν αλλάζει καμία επαφή και δεν αποθηκεύει αριθμό ή λογαριασμό.</string>
+    <string name="opinion_requester">Ποιος ζητά τα χρήματα</string>
+    <string name="opinion_requester_hint">Γράψτε το με δικά σας λόγια. Το Pact δεν μπορεί να το ελέγξει.</string>
+    <string name="opinion_choose_person">Ρωτήστε κάποιον που δεν είναι αυτός που ζητά χρήματα.</string>
+    <string name="request_value_invalid">Ελέγξτε αυτήν την τιμή και δοκιμάστε ξανά.</string>
+    <string name="details_question_phone">Είναι αυτός ο αριθμός τηλεφώνου σας;</string>
+    <string name="details_question_account">Είναι αυτός ο τραπεζικός σας λογαριασμός;</string>
+    <string name="opinion_question">Έχετε αντίρρηση για αυτήν τη μεταφορά;</string>
+    <string name="details_approve_phone">Επιβεβαίωση ότι είναι ο αριθμός μου</string>
+    <string name="details_approve_account">Επιβεβαίωση ότι είναι ο λογαριασμός μου</string>
+    <string name="opinion_approve">Απάντηση ότι δεν έχω αντίρρηση</string>
+    <string name="opinion_decline">Αποτροπή αυτής της μεταφοράς</string>
+    <string name="opinion_not_permission">Η απάντησή σας είναι γνώμη. Δεν δίνει άδεια πληρωμής.</string>
+    <string name="details_confirm_phone">Επιβεβαιώνετε ότι αυτός είναι ο αριθμός τηλεφώνου σας. Το Pact δεν αλλάζει καμία επαφή.</string>
+    <string name="details_confirm_account">Επιβεβαιώνετε ότι αυτός είναι ο τραπεζικός σας λογαριασμός. Το Pact δεν αλλάζει καμία επαφή.</string>
+    <string name="opinion_confirm">Απαντάτε ότι δεν έχετε αντίρρηση για αυτήν τη μεταφορά. Αυτό δεν δίνει άδεια πληρωμής.</string>
+    <string name="details_result_phone">Η συσκευή επιβεβαίωσε αυτόν τον αριθμό τηλεφώνου. Το Pact δεν άλλαξε την επαφή.</string>
+    <string name="details_result_account">Η συσκευή επιβεβαίωσε αυτόν τον τραπεζικό λογαριασμό. Το Pact δεν άλλαξε την επαφή.</string>
+    <string name="opinion_result">Η συσκευή δεν έχει αντίρρηση για αυτήν τη μεταφορά. Πρόκειται για γνώμη. Δεν δείχνει ότι το αίτημα για χρήματα είναι γνήσιο.</string>
+    <string name="opinion_advice">Η συσκευή συμβουλεύει να μη γίνει αυτή η μεταφορά. Σταματήστε και επικοινωνήστε με το άτομο με τρόπο που ήδη γνωρίζετε.</string>
+    <string name="requests_open_on">Τα αιτήματα πληρωμής, αριθμού και λογαριασμού ανοίγουν στις %1$s. Μια συνάντηση διά ζώσης τα ανοίγει τώρα.</string>
+    <string name="request_not_open">Αυτός ο τύπος αιτήματος ανοίγει στις %1$s. Η επαφή προστέθηκε εξ αποστάσεως. Συναντηθείτε διά ζώσης για να ανοίξει τώρα.</string>
+    <string name="request_not_open_title">Δεν είναι ακόμη ανοιχτό</string>
+    <string name="details_recipient">Ρωτήστε τη συσκευή %1$s αν αυτός ο αριθμός ή λογαριασμός ανήκει στον χρήστη της.</string>
+    <string name="opinion_recipient">Ζητήστε από τη συσκευή %1$s γνώμη για αυτήν τη μεταφορά.</string>
+    <string name="details_result">Η συσκευή επιβεβαίωσε τον αριθμό ή τον λογαριασμό. Το Pact δεν άλλαξε την επαφή.</string>
+    <string name="history_no_objection">Χωρίς αντίρρηση</string>
+    <string name="history_advised_against">Δεν συνιστάται</string>
+    <string name="opinion_transfer_title">Η επαφή %1$s μπορεί να δείξει την απάντησή σας σε άλλους</string>
+    <string name="opinion_transfer_body">Όταν απαντάτε, αυτή η συσκευή υπογράφει την απάντησή σας. Η επαφή %1$s κρατά την υπογεγραμμένη απάντηση και μπορεί να τη δείξει σε άλλα άτομα. Αυτά τα άτομα μπορούν να ελέγξουν ότι την υπέγραψε αυτή η συσκευή. Το Pact δεν μπορεί να πάρει πίσω μια υπογεγραμμένη απάντηση. Το Pact δεν κρίνει αν μια υπογεγραμμένη απάντηση έχει νομική ισχύ.</string>
+    <string name="opinion_transfer_short">Η επαφή %1$s μπορεί να δείξει την υπογεγραμμένη απάντησή σας σε άλλους.</string>
+</resources>

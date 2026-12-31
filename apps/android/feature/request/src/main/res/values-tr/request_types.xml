@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Numara veya hesap kontrolü</string>
+    <string name="opinion_title">Ödeme hakkında görüş</string>
+    <string name="details_ask">Numara veya hesap onayı iste</string>
+    <string name="opinion_ask">Ödeme hakkında görüş iste</string>
+    <string name="details_from">%1$s cihazından numara veya hesap kontrolü</string>
+    <string name="details_for">%1$s cihazına numara veya hesap kontrolü</string>
+    <string name="opinion_from">%1$s cihazından görüş isteği</string>
+    <string name="opinion_for">%1$s cihazına görüş isteği</string>
+    <string name="details_phone">Telefon numarası</string>
+    <string name="details_account">Banka hesabı</string>
+    <string name="details_phone_hint">+ ve ülke koduyla başlayın. Pact boşlukları kaldırır.</string>
+    <string name="details_note">Onay hiçbir kişiyi değiştirmez, numara veya hesap kaydetmez.</string>
+    <string name="opinion_requester">Parayı kim istiyor</string>
+    <string name="opinion_requester_hint">Kendi sözlerinizle yazın. Pact bunu doğrulayamaz.</string>
+    <string name="opinion_choose_person">Para isteyen kişiden başka birine sorun.</string>
+    <string name="request_value_invalid">Bu değeri kontrol edip tekrar deneyin.</string>
+    <string name="details_question_phone">Bu sizin telefon numaranız mı?</string>
+    <string name="details_question_account">Bu sizin banka hesabınız mı?</string>
+    <string name="opinion_question">Bu transfere itirazınız var mı?</string>
+    <string name="details_approve_phone">Bunun benim numaram olduğunu onayla</string>
+    <string name="details_approve_account">Bunun benim hesabım olduğunu onayla</string>
+    <string name="opinion_approve">İtirazım olmadığını yanıtla</string>
+    <string name="opinion_decline">Bu transferin yapılmamasını öner</string>
+    <string name="opinion_not_permission">Yanıtınız bir görüştür. Ödeme izni vermez.</string>
+    <string name="details_confirm_phone">Bunun sizin telefon numaranız olduğunu onaylıyorsunuz. Pact hiçbir kişiyi değiştirmez.</string>
+    <string name="details_confirm_account">Bunun sizin banka hesabınız olduğunu onaylıyorsunuz. Pact hiçbir kişiyi değiştirmez.</string>
+    <string name="opinion_confirm">Bu transfere itirazınız olmadığını yanıtlıyorsunuz. Bu, ödeme izni vermez.</string>
+    <string name="details_result_phone">Cihaz bu telefon numarasını onayladı. Pact kişiyi değiştirmedi.</string>
+    <string name="details_result_account">Cihaz bu banka hesabını onayladı. Pact kişiyi değiştirmedi.</string>
+    <string name="opinion_result">Cihazın bu transfere itirazı yok. Bu bir görüştür. Para isteğinin gerçek olduğunu göstermez.</string>
+    <string name="opinion_advice">Cihaz bu transferin yapılmamasını öneriyor. Durun ve kişiye zaten bildiğiniz bir yoldan ulaşın.</string>
+    <string name="requests_open_on">Ödeme, numara ve hesap istekleri %1$s tarihinde açılır. Yüz yüze buluşmak onları hemen açar.</string>
+    <string name="request_not_open">Bu istek türü %1$s tarihinde açılır. Kişi uzaktan eklendi. Hemen açmak için yüz yüze buluşun.</string>
+    <string name="request_not_open_title">Henüz açık değil</string>
+    <string name="details_recipient">%1$s cihazına bu numaranın veya hesabın kullanıcısına ait olup olmadığını sorun.</string>
+    <string name="opinion_recipient">%1$s cihazından bu transfer hakkında görüş isteyin.</string>
+    <string name="details_result">Cihaz numarayı veya hesabı onayladı. Pact kişiyi değiştirmedi.</string>
+    <string name="history_no_objection">İtiraz yok</string>
+    <string name="history_advised_against">Önerilmiyor</string>
+    <string name="opinion_transfer_title">%1$s, yanıtınızı başkalarına gösterebilir</string>
+    <string name="opinion_transfer_body">Yanıt verdiğinizde bu cihaz yanıtınızı imzalar. %1$s, imzalı yanıtı saklar ve başkalarına gösterebilir. Bu kişiler yanıtı bu cihazın imzaladığını kontrol edebilir. Pact imzalı bir yanıtı geri alamaz. Pact imzalı bir yanıtın hukuki sonuç doğurup doğurmadığına karar vermez.</string>
+    <string name="opinion_transfer_short">%1$s, imzalı yanıtınızı başkalarına gösterebilir.</string>
+</resources>

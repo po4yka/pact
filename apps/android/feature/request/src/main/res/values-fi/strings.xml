@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">Linkitetty puhelin esitteli tämän yhteyshenkilön. Avaimia ei verrattu kasvotusten.</string>
     <string name="prompt_remote">Vahvista etäyhteyshenkilö</string>
     <string name="prompt_witness">Allekirjoita esittely</string>
-    <string name="remote_status">Etä · Vain tarkistukset · %1$s</string>
-    <string name="remote_contact_check">Etä · Vain tarkistukset</string>
+    <string name="remote_status">Etä · Avaimia ei tarkistettu kasvotusten · %1$s</string>
+    <string name="remote_contact_check">Etä · Avaimia ei tarkistettu kasvotusten</string>
     <string name="prompt_policy">Allekirjoita laiteoikeuksien muutos</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Uusi yhteyshenkilö</string>
     <string name="contact_introduced">Linkitetyn puhelimen esittelemä</string>

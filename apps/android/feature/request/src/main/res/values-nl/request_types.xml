@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Controle van nummer of rekening</string>
+    <string name="opinion_title">Oordeel over een betaling</string>
+    <string name="details_ask">Vraag bevestiging van een nummer of rekening</string>
+    <string name="opinion_ask">Vraag een oordeel over een betaling</string>
+    <string name="details_from">Controle van nummer of rekening van %1$s</string>
+    <string name="details_for">Controle van nummer of rekening voor %1$s</string>
+    <string name="opinion_from">Verzoek om een oordeel van %1$s</string>
+    <string name="opinion_for">Verzoek om een oordeel voor %1$s</string>
+    <string name="details_phone">Telefoonnummer</string>
+    <string name="details_account">Bankrekening</string>
+    <string name="details_phone_hint">Begin met + en de landcode. Pact verwijdert spaties.</string>
+    <string name="details_note">Goedkeuring wijzigt geen contact en bewaart geen nummer of rekening.</string>
+    <string name="opinion_requester">Wie om het geld vraagt</string>
+    <string name="opinion_requester_hint">Schrijf het in je eigen woorden. Pact kan het niet controleren.</string>
+    <string name="opinion_choose_person">Vraag het aan iemand anders dan degene die om geld vraagt.</string>
+    <string name="request_value_invalid">Controleer deze waarde en probeer het opnieuw.</string>
+    <string name="details_question_phone">Is dit jouw telefoonnummer?</string>
+    <string name="details_question_account">Is dit jouw bankrekening?</string>
+    <string name="opinion_question">Heb je bezwaar tegen deze overboeking?</string>
+    <string name="details_approve_phone">Bevestig dat dit mijn nummer is</string>
+    <string name="details_approve_account">Bevestig dat dit mijn rekening is</string>
+    <string name="opinion_approve">Antwoord dat ik geen bezwaar heb</string>
+    <string name="opinion_decline">Deze overboeking afraden</string>
+    <string name="opinion_not_permission">Je antwoord is een oordeel. Het geeft geen toestemming om te betalen.</string>
+    <string name="details_confirm_phone">Je bevestigt dat dit jouw telefoonnummer is. Pact wijzigt geen contact.</string>
+    <string name="details_confirm_account">Je bevestigt dat dit jouw bankrekening is. Pact wijzigt geen contact.</string>
+    <string name="opinion_confirm">Je antwoordt dat je geen bezwaar hebt tegen deze overboeking. Dit geeft geen toestemming om te betalen.</string>
+    <string name="details_result_phone">Het apparaat heeft dit telefoonnummer bevestigd. Pact heeft het contact niet gewijzigd.</string>
+    <string name="details_result_account">Het apparaat heeft deze bankrekening bevestigd. Pact heeft het contact niet gewijzigd.</string>
+    <string name="opinion_result">Het apparaat heeft geen bezwaar tegen deze overboeking. Dit is een oordeel. Het toont niet aan dat het geldverzoek echt is.</string>
+    <string name="opinion_advice">Het apparaat raadt deze overboeking af. Stop en neem contact op met de persoon op een manier die je al kent.</string>
+    <string name="requests_open_on">Verzoeken over betalingen, nummers en rekeningen gaan open op %1$s. Een persoonlijke ontmoeting opent ze nu.</string>
+    <string name="request_not_open">Dit type verzoek gaat open op %1$s. Het contact is op afstand toegevoegd. Ontmoet elkaar persoonlijk om het nu te openen.</string>
+    <string name="request_not_open_title">Nog niet beschikbaar</string>
+    <string name="details_recipient">Vraag %1$s of dit nummer of deze rekening van de gebruiker is.</string>
+    <string name="opinion_recipient">Vraag %1$s om een oordeel over deze overboeking.</string>
+    <string name="details_result">Het apparaat heeft het nummer of de rekening bevestigd. Pact heeft het contact niet gewijzigd.</string>
+    <string name="history_no_objection">Geen bezwaar</string>
+    <string name="history_advised_against">Afgeraden</string>
+    <string name="opinion_transfer_title">%1$s kan je antwoord aan anderen tonen</string>
+    <string name="opinion_transfer_body">Als je antwoordt, ondertekent dit apparaat je antwoord. %1$s bewaart het ondertekende antwoord en kan het aan anderen tonen. Zij kunnen controleren dat dit apparaat het heeft ondertekend. Pact kan een ondertekend antwoord niet terugnemen. Pact bepaalt niet of een ondertekend antwoord rechtsgevolg heeft.</string>
+    <string name="opinion_transfer_short">%1$s kan je ondertekende antwoord aan anderen tonen.</string>
+</resources>

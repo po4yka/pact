@@ -278,8 +278,8 @@
     <string name="fact_link_introduced">Kontakt przedstawiony przez powiązany telefon. Kluczy nie porównano osobiście.</string>
     <string name="prompt_remote">Potwierdź kontakt zdalny</string>
     <string name="prompt_witness">Podpisz przedstawienie urządzeń</string>
-    <string name="remote_status">Zdalny · Tylko sprawdzenia kontaktu · %1$s</string>
-    <string name="remote_contact_check">Zdalny · Tylko sprawdzenia kontaktu</string>
+    <string name="remote_status">Zdalny · Kluczy nie sprawdzono osobiście · %1$s</string>
+    <string name="remote_contact_check">Zdalny · Kluczy nie sprawdzono osobiście</string>
     <string name="prompt_policy">Podpisz zmianę uprawnień urządzenia</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Nowy kontakt</string>
     <string name="contact_introduced">Przedstawiony przez powiązany telefon</string>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">番号・口座の確認</string>
+    <string name="opinion_title">支払いへの意見</string>
+    <string name="details_ask">番号・口座の確認を依頼</string>
+    <string name="opinion_ask">支払いへの意見を依頼</string>
+    <string name="details_from">%1$sからの番号・口座の確認</string>
+    <string name="details_for">%1$sへの番号・口座の確認</string>
+    <string name="opinion_from">%1$sからの意見の依頼</string>
+    <string name="opinion_for">%1$sへの意見の依頼</string>
+    <string name="details_phone">電話番号</string>
+    <string name="details_account">銀行口座</string>
+    <string name="details_phone_hint">+と国番号から入力してください。空白はPactが取り除きます。</string>
+    <string name="details_note">承認しても連絡先は変わらず、番号や口座は保存されません。</string>
+    <string name="opinion_requester">お金を求めている人</string>
+    <string name="opinion_requester_hint">自分の言葉で書いてください。Pactは確認できません。</string>
+    <string name="opinion_choose_person">お金を求めている本人ではない人に尋ねてください。</string>
+    <string name="request_value_invalid">この値を確認して、もう一度お試しください。</string>
+    <string name="details_question_phone">これはあなたの電話番号ですか？</string>
+    <string name="details_question_account">これはあなたの銀行口座ですか？</string>
+    <string name="opinion_question">この送金に反対しますか？</string>
+    <string name="details_approve_phone">自分の番号だと確認する</string>
+    <string name="details_approve_account">自分の口座だと確認する</string>
+    <string name="opinion_approve">反対しないと回答する</string>
+    <string name="opinion_decline">この送金をやめるよう勧める</string>
+    <string name="opinion_not_permission">回答は意見です。支払いの許可にはなりません。</string>
+    <string name="details_confirm_phone">これがあなたの電話番号であることを確認します。Pactは連絡先を変更しません。</string>
+    <string name="details_confirm_account">これがあなたの銀行口座であることを確認します。Pactは連絡先を変更しません。</string>
+    <string name="opinion_confirm">この送金に反対しないと回答します。支払いの許可にはなりません。</string>
+    <string name="details_result_phone">端末がこの電話番号を確認しました。Pactは連絡先を変更していません。</string>
+    <string name="details_result_account">端末がこの銀行口座を確認しました。Pactは連絡先を変更していません。</string>
+    <string name="opinion_result">端末はこの送金に反対していません。これは意見です。お金の依頼が本物であることを示すものではありません。</string>
+    <string name="opinion_advice">端末はこの送金をやめるよう勧めています。いったん止めて、すでに知っている方法で本人に連絡してください。</string>
+    <string name="requests_open_on">支払い、番号、口座のリクエストは%1$sから利用できます。対面で会うと今すぐ利用できます。</string>
+    <string name="request_not_open">この種類のリクエストは%1$sから利用できます。この連絡先は遠隔で追加されました。今すぐ利用するには対面で会ってください。</string>
+    <string name="request_not_open_title">まだ利用できません</string>
+    <string name="details_recipient">この番号・口座が相手のものか%1$sに尋ねます。</string>
+    <string name="opinion_recipient">この送金への意見を%1$sに依頼します。</string>
+    <string name="details_result">端末が番号・口座を確認しました。Pactは連絡先を変更していません。</string>
+    <string name="history_no_objection">反対なし</string>
+    <string name="history_advised_against">やめるよう勧告</string>
+    <string name="opinion_transfer_title">%1$s はあなたの回答を他の人に見せることができます</string>
+    <string name="opinion_transfer_body">回答すると、この端末があなたの回答に署名します。%1$s は署名付きの回答を保持し、他の人に見せることができます。見た人は、この端末が署名したことを確認できます。Pactは署名付きの回答を取り戻せません。署名付きの回答に法的効力があるかどうかを、Pactは判断しません。</string>
+    <string name="opinion_transfer_short">%1$s はあなたの署名付き回答を他の人に見せることができます。</string>
+</resources>

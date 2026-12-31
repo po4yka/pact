@@ -5,7 +5,7 @@
 use crate::{
     TrialContact,
     TrialError::{InternalFailure, OutcomeUnknown, Rejected, Stale},
-    TrialExchange, TrialHistory, TrialNative, TrialPayment, TrialResume, TrialStatus, TrialStore,
+    TrialExchange, TrialHistory, TrialNative, TrialResume, TrialStatus, TrialStore,
     error::Result,
     exchange::guard,
     identity::Card,
@@ -326,9 +326,7 @@ impl TrialExchange {
                 .rev()
                 .cloned()
                 .map(|mut row| {
-                    if let Some(p) = &row.payment {
-                        row.payment = Some(TrialPayment::display(&p.claim()?));
-                    }
+                    row.display_terms()?;
                     Ok(row)
                 })
                 .collect()

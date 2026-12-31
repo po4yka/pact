@@ -193,6 +193,12 @@
         }
     }
 
+    extension Date {
+        static func milliseconds(_ value: UInt64) -> Date {
+            Date(timeIntervalSince1970: Double(value) / 1000)
+        }
+    }
+
     extension TrialFailure {
         /// Maps an error of a call of the core.
         init(_ error: any Error) {
@@ -202,6 +208,7 @@
             }
             switch error {
             case .Rejected: self = .rejected
+            case .NotOpen(let opens): self = .notOpen(.milliseconds(opens))
             case .Stale: self = .stale
             case .Unavailable: self = .unavailable
             case .Cancelled: self = .cancelled
@@ -215,6 +222,8 @@
         init(_ failure: TrialFailure) {
             switch failure {
             case .rejected: self = .Rejected
+            case .notOpen(let date):
+                self = .NotOpen(opensMillis: UInt64(date.timeIntervalSince1970 * 1000))
             case .stale: self = .Stale
             case .unavailable: self = .Unavailable
             case .cancelled: self = .Cancelled
@@ -308,6 +317,17 @@
             case .contactCheck: self = .contactCheck
             case .claimConfirmation(let payment):
                 self = .claimConfirmation(PaymentClaimText(payment))
+            case .detailsConfirmation(.phoneNumber(let number)):
+                self = .detailsConfirmation(.phoneNumber(number))
+            case .detailsConfirmation(.bankAccount(let account)):
+                self = .detailsConfirmation(.bankAccount(account))
+            case .paymentOpinion(let opinion):
+                self = .paymentOpinion(
+                    PaymentOpinionText(
+                        payment: PaymentClaimText(opinion.payment),
+                        claimedRequester: opinion.claimedRequester
+                    )
+                )
             case .actionApproval(let action): self = .family(FamilyAction(action))
             case .deviceAdmission(let device): self = .device(.admission, DeviceTarget(device))
             case .deviceRevocation(let device): self = .device(.revocation, DeviceTarget(device))
@@ -338,6 +358,8 @@
             switch intent {
             case .contactCheck: self = .contactCheck
             case .claimConfirmation: self = .claimConfirmation
+            case .detailsConfirmation: self = .detailsConfirmation
+            case .paymentOpinion: self = .paymentOpinion
             case .actionApproval: self = .actionApproval
             case .deviceAdmission: self = .deviceAdmission
             case .deviceRevocation: self = .deviceRevocation

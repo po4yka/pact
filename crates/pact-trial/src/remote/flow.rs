@@ -4,6 +4,7 @@ use super::{
     Authorization, Card, Command, File, Journal, Pairing, Pending, Rejected, Result, Stale,
     TrialExchange, TrialRemoteAction as Act, TrialRemoteView, attach, fingerprint, read, wire,
 };
+use crate::{journal::reading, signer::local_time};
 use pact_crypto::vault::digest;
 use wire::{ANSWER, ENDORSED, INTRO, RECEIPT, sign_pair, verify_pair};
 
@@ -194,11 +195,18 @@ impl Pending {
             &self.statement(head, !self.initiator, "Pact/Trial/RemoteConfirm/1")?,
         )?;
         if !self.finished {
+            let start = reading(local_time(ctx.exchange)?)?;
             ctx.pair.pair()?;
             ctx.j.add(&ctx.pair)?;
-            ctx.j.pins.last_mut().ok_or(Stale)?.remote = Some(crate::TrialRemoteVerification {
+            let pin = ctx.j.pins.last_mut().ok_or(Stale)?;
+            pin.remote = Some(crate::TrialRemoteVerification {
                 method: self.method.clone(),
                 verified_millis: ctx.time,
+            });
+            pin.wait = Some(super::Wait {
+                elapsed: start.elapsed,
+                boot: start.boot,
+                last: ctx.time,
             });
             self.finished = true;
         }

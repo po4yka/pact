@@ -270,8 +270,8 @@
     <string name="fact_link_introduced">Một điện thoại đã liên kết giới thiệu liên hệ này. Các khóa chưa được so sánh khi gặp mặt.</string>
     <string name="prompt_remote">Xác nhận liên hệ từ xa</string>
     <string name="prompt_witness">Ký bản giới thiệu</string>
-    <string name="remote_status">Từ xa · Chỉ kiểm tra liên hệ · %1$s</string>
-    <string name="remote_contact_check">Từ xa · Chỉ kiểm tra liên hệ</string>
+    <string name="remote_status">Từ xa · Khóa chưa được kiểm tra trực tiếp · %1$s</string>
+    <string name="remote_contact_check">Từ xa · Khóa chưa được kiểm tra trực tiếp</string>
     <string name="prompt_policy">Ký thay đổi quyền của thiết bị</string>
     <string name="contact_new">Liên hệ mới</string>
     <string name="contact_introduced">Được điện thoại đã liên kết giới thiệu</string>

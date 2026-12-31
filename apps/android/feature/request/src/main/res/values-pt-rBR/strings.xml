@@ -277,8 +277,8 @@
     <string name="fact_link_introduced">Um celular vinculado apresentou este contato. As chaves não foram comparadas presencialmente.</string>
     <string name="prompt_remote">Confirmar o contato à distância</string>
     <string name="prompt_witness">Assinar a apresentação</string>
-    <string name="remote_status">À distância · Somente verificações de contato · %1$s</string>
-    <string name="remote_contact_check">À distância · Somente verificações de contato</string>
+    <string name="remote_status">À distância · Chaves não verificadas pessoalmente · %1$s</string>
+    <string name="remote_contact_check">À distância · Chaves não verificadas pessoalmente</string>
     <string name="prompt_policy">Assinar uma alteração nas permissões de dispositivo</string>
     <string name="contact_new">Novo contato</string>
     <string name="contact_introduced">Apresentado por um celular vinculado</string>

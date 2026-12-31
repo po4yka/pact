@@ -23,15 +23,17 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.SavedContact
 
 private const val ALIAS_BYTES = 64
 
+/** The access label. A remote contact after its wait has more than contact checks. */
 internal val SavedContact.effectiveAccess: ContactAccess
     get() =
         when {
             access == ContactAccess.Paused || rotationPending -> ContactAccess.Paused
-            remote != null -> ContactAccess.Checks
+            remote != null && RequestKind.ClaimConfirmation !in requestKinds -> ContactAccess.Checks
             else -> access
         }
 
@@ -160,6 +162,7 @@ private fun ContactProfile(
         DialogTerm(stringResource(R.string.device_reported), contact.name)
         FingerprintBlock(stringResource(R.string.device_fingerprint), contact.deviceId)
         Text(stringResource(contact.effectiveAccess.filterLabel()), Modifier.sensitiveData())
+        OpensAtNote(contact)
         TextButton(onClick = history, enabled = !editor.saving) {
             Text(stringResource(R.string.directory_history))
         }

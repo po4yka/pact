@@ -157,7 +157,7 @@
     <string name="rotation_failure">Schimbarea cheii nu a putut fi finalizată. Verifică dispozitivul și fișierul, apoi redeschide pasul salvat.</string>
     <string name="rotation_deliver">Salvează sau partajează fișierul de schimbare a cheii</string>
     <string name="remote_title">Adaugă un contact de la distanță</string>
-    <string name="remote_start">Sunt disponibile doar verificările de contact. Pentru plăți, întâlniți-vă în persoană. O invitație este valabilă 24 de ore. Partajeaz-o în privat. Ea conține numele dispozitivului tău, ID-ul și cheile publice. Cheile private rămân aici. Dacă elimini blocarea ecranului, chiar și pentru scurt timp, contactele și cheile salvate se pierd și nu pot fi recuperate.</string>
+    <string name="remote_start">Verificările de contact funcționează imediat. Cererile de plată, număr și cont se deschid după 24 de ore. Cererile de familie necesită o întâlnire în persoană. O invitație este valabilă 24 de ore. Partajeaz-o în privat. Ea conține numele dispozitivului tău, ID-ul și cheile publice. Cheile private rămân aici. Dacă elimini blocarea ecranului, chiar și pentru scurt timp, contactele și cheile salvate se pierd și nu pot fi recuperate.</string>
     <string name="remote_create">Creează invitația</string>
     <string name="remote_open">Deschide un fișier .pactinvite</string>
     <string name="remote_shared">Revizuiește fișierul primit</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Verificarea 2 din 2. Trimite noul tău cod în aceeași conversație verificată. Lipește noul cod de la cealaltă persoană.</string>
     <string name="remote_confirm">Revizuiește dispozitivul și martorul. Ambele dispozitive trebuie să semneze pentru a termina.</string>
     <string name="remote_receipt">Contact în așteptare. Faceți schimb de confirmări semnate în conversația inițială pentru fișiere. Ambele persoane trebuie să deschidă confirmarea celeilalte.</string>
-    <string name="remote_saved">Salvat pe acest dispozitiv doar pentru verificări de contact. Întreabă cealaltă persoană dacă te-a salvat și ea.</string>
+    <string name="remote_saved">Salvat pe acest dispozitiv ca persoană de contact la distanță. Întreabă dacă și cealaltă persoană te-a salvat.</string>
     <string name="remote_preview">Ambele dispozitive corespund contactelor tale verificate în persoană. Semnează doar dacă le cunoști pe ambele persoane și ți-au cerut să faci prezentarea.</string>
     <string name="remote_endorsed">Trimite această prezentare semnată ambelor persoane. Fiecare trebuie să te selecteze ca martor.</string>
     <string name="remote_expired">Această invitație a expirat. Ia-o de la început.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Cod de la cealaltă persoană</string>
     <string name="remote_channel">Am primit acest cod într-o conversație separată pe care am verificat-o anterior</string>
     <string name="remote_check">Compară codul complet</string>
-    <string name="remote_sign">Verifică și semnează doar pentru verificări de contact</string>
+    <string name="remote_sign">Verifică și semnează ca persoană de contact la distanță</string>
     <string name="remote_witness">Apelează la un contact comun</string>
     <string name="remote_help">Trimite această cerere cuiva care a verificat ambele dispozitive în persoană. Cere-i să o deschidă cu „Prezintă două persoane” și să vă trimită amândurora fișierul semnat.</string>
     <string name="remote_select">Selectează martorul tău și deschide fișierul semnat de acesta</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Verifică prezentarea salvată înainte de pasul următor.</string>
     <string name="pending_trust">Cererile sunt în pauză. În Contacte, deschide „Gestionează dispozitivele și recuperarea” → „Istoricul încrederii și permisiunile”.</string>
     <string name="pending_open">Deschide în Cereri</string>
-    <string name="remote_limit">Doar verificări de contact până vă întâlniți în persoană.</string>
+    <string name="remote_limit">Mai multe cereri se deschid după 24 de ore. Cererile de familie necesită o întâlnire în persoană.</string>
     <string name="confirm_create_proof">Creează dovada</string>
     <string name="confirm_share_revocation">Partajează revocarea</string>
     <string name="confirm_check_revocation">Verifică revocarea</string>

@@ -446,6 +446,7 @@
             case .rejected: self = .internalFailure
             case .outcomeUnknown: self = .outcomeUnknown
             case .internalFailure: self = .internalFailure
+            case .notOpen(let date): self = .notOpen(date)
             }
         }
     }

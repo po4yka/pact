@@ -96,7 +96,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     static let measuredRussianTexts: Set<String> = [
         "deviceName.note", "pairing.camera.unsupported", "pairing.last.text", "pairing.name",
         "pairing.name.verified", "pairing.review.name", "pairing.review.person",
-        "pairing.review.rights",
+        "pairing.review.replyNote", "pairing.review.rights",
     ]
 
     /// The inset of a pairing text from each edge of the window in a compact
@@ -122,7 +122,8 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         inset: CGFloat
     ) -> Bool {
         guard issue.auditType == .textClipped, let element = issue.element else { return false }
-        let subheadline = element.identifier == "deviceName.note"
+        let subheadline = ["deviceName.note", "pairing.review.replyNote"]
+            .contains(element.identifier)
         let measuredRussian =
             configuration.russian && !configuration.largeText
             && measuredRussianTexts.contains(element.identifier)
@@ -179,6 +180,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             tap(app, "pairing.show.scan")
             checkName(app, "pairing.name")
             try audit(app, "review", configuration, still: "pairing.title")
+            if configuration.name == "en" { checkDeferredRow(app) }
             tap(app, "pairing.review.confirm")
             tap(app, "pairing.show.scan", timeout: Self.pairingTimeout)
             checkName(app, "pairing.name.verified")
@@ -216,6 +218,17 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             )
             app.terminate()
         }
+    }
+
+    /// The clock is the only sign on the row, so VoiceOver must say what it means.
+    @MainActor
+    private func checkDeferredRow(_ app: XCUIApplication) {
+        let row = NSPredicate(
+            format: "label CONTAINS %@ AND label CONTAINS %@",
+            "Contact check",
+            "An answer within 24 hours is possible"
+        )
+        XCTAssertTrue(app.descendants(matching: .any).matching(row).firstMatch.exists)
     }
 
     @MainActor

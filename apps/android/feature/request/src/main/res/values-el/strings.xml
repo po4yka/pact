@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">Αυτή την επαφή τη σύστησε ένα συνδεδεμένο τηλέφωνο. Τα κλειδιά δεν συγκρίθηκαν διά ζώσης.</string>
     <string name="prompt_remote">Επιβεβαίωση επαφής που προστέθηκε εξ αποστάσεως</string>
     <string name="prompt_witness">Υπογραφή της σύστασης</string>
-    <string name="remote_status">Εξ αποστάσεως · Μόνο έλεγχοι επαφής · %1$s</string>
-    <string name="remote_contact_check">Εξ αποστάσεως · Μόνο έλεγχοι επαφής</string>
+    <string name="remote_status">Εξ αποστάσεως · Τα κλειδιά δεν ελέγχθηκαν διά ζώσης · %1$s</string>
+    <string name="remote_contact_check">Εξ αποστάσεως · Τα κλειδιά δεν ελέγχθηκαν διά ζώσης</string>
     <string name="prompt_policy">Υπογραφή αλλαγής στις άδειες συσκευής</string>
     <string name="contact_new">Νέα επαφή</string>
     <string name="contact_introduced">Σύσταση από συνδεδεμένο τηλέφωνο</string>

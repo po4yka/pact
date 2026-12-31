@@ -275,8 +275,8 @@
     <string name="fact_link_introduced">Ponsel tertaut memperkenalkan kontak ini. Kunci tidak dibandingkan secara tatap muka.</string>
     <string name="prompt_remote">Konfirmasi kontak jarak jauh</string>
     <string name="prompt_witness">Tandatangani perkenalan</string>
-    <string name="remote_status">Jarak jauh · Hanya pemeriksaan kontak · %1$s</string>
-    <string name="remote_contact_check">Jarak jauh · Hanya pemeriksaan kontak</string>
+    <string name="remote_status">Jarak jauh · Kunci belum diperiksa langsung · %1$s</string>
+    <string name="remote_contact_check">Jarak jauh · Kunci belum diperiksa langsung</string>
     <string name="prompt_policy">Tandatangani perubahan izin perangkat</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Kontak baru</string>
     <string name="contact_introduced">Diperkenalkan oleh ponsel tertaut</string>

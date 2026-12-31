@@ -106,4 +106,9 @@ pub enum IntentKind {
     ContactCheck,
     /// A confirmation that the requester asked for a payment.
     ClaimConfirmation,
+    /// A confirmation that a number or an account is that of the responder.
+    DetailsConfirmation,
+    /// The opinion of the responder on a transfer. An approval is no
+    /// permission to pay.
+    PaymentOpinion,
 }

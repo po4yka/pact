@@ -65,10 +65,10 @@ fun ResultScreen(
     kind: RequestKind? = null,
     terms: RequestTerms? = null,
 ) {
-    val facts = result.facts.map { it.content() }.toImmutableList()
+    val facts = result.facts.map { it.content(terms) }.toImmutableList()
     val headline = result.headline?.let { facts.getOrNull(it) }
     val answer = result.verifiedAnswer()
-    val decision = answer?.content()
+    val decision = answer?.content(terms)
     val declined = result.decision == Decision.Decline
     ResultFeedback(result, facts, haptics)
     Scaffold(
@@ -105,7 +105,12 @@ fun ResultScreen(
                     )
                 }
             }
-            if (declined) item { Paragraph(stringResource(R.string.result_declined_advice)) }
+            if (declined) {
+                val advice =
+                    if (result.isOpinion) R.string.opinion_advice
+                    else R.string.result_declined_advice
+                item { Paragraph(stringResource(advice)) }
+            }
             if (contact != null) answeredRequest(contact, kind, terms)
             item { SectionTitle(stringResource(R.string.result_facts_title)) }
             items(facts) { ResultFactItem(it) }
@@ -135,6 +140,9 @@ private fun LazyListScope.answeredRequest(
     terms?.let { terms(it) }
 }
 
+private val ResponseResult.isOpinion: Boolean
+    get() = facts.any { (it.subject as? FactSubject.Meaning)?.kind == RequestKind.PaymentOpinion }
+
 internal fun ResponseResult.verifiedAnswer(): ResultFact? {
     val answer = decision
     val hasWarning = facts.any {
@@ -149,8 +157,9 @@ internal fun ResponseResult.verifiedAnswer(): ResultFact? {
 
 /**
  * One system feedback pattern when the result appears (docs/DESIGN.md §2.5): `CONFIRM` only when no
- * fact is `attention` or `rejected` and the contact did not decline, else `REJECT`. Pact adds no
- * custom pattern, and the vault preference can turn the feedback off.
+ * fact is `attention` or `rejected` and the contact did not decline, else `REJECT`. An opinion
+ * without an objection is no permission and plays nothing. Pact adds no custom pattern, and the
+ * vault preference can turn the feedback off.
  */
 @Composable
 private fun ResultFeedback(
@@ -163,7 +172,7 @@ private fun ResultFeedback(
         result.decision == Decision.Approve &&
             facts.none { it.role == StatusRole.Attention || it.role == StatusRole.Rejected }
     LaunchedEffect(result) {
-        if (enabled) {
+        if (enabled && !(success && result.isOpinion)) {
             view.performHapticFeedback(
                 if (success) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.REJECT,
             )

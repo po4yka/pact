@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Sprawdzenie numeru lub konta</string>
+    <string name="opinion_title">Opinia o płatności</string>
+    <string name="details_ask">Poproś o potwierdzenie numeru lub konta</string>
+    <string name="opinion_ask">Poproś o opinię o płatności</string>
+    <string name="details_from">Sprawdzenie numeru lub konta od urządzenia %1$s</string>
+    <string name="details_for">Sprawdzenie numeru lub konta dla urządzenia %1$s</string>
+    <string name="opinion_from">Prośba o opinię od urządzenia %1$s</string>
+    <string name="opinion_for">Prośba o opinię dla urządzenia %1$s</string>
+    <string name="details_phone">Numer telefonu</string>
+    <string name="details_account">Konto bankowe</string>
+    <string name="details_phone_hint">Zacznij od + i kodu kraju. Pact usuwa spacje.</string>
+    <string name="details_note">Zatwierdzenie nie zmienia żadnego kontaktu i nie zapisuje numeru ani konta.</string>
+    <string name="opinion_requester">Kto prosi o pieniądze</string>
+    <string name="opinion_requester_hint">Napisz to własnymi słowami. Pact nie może tego sprawdzić.</string>
+    <string name="opinion_choose_person">Zapytaj kogoś innego niż osoba, która prosi o pieniądze.</string>
+    <string name="request_value_invalid">Sprawdź tę wartość i spróbuj ponownie.</string>
+    <string name="details_question_phone">Czy to Twój numer telefonu?</string>
+    <string name="details_question_account">Czy to Twoje konto bankowe?</string>
+    <string name="opinion_question">Czy masz zastrzeżenia do tego przelewu?</string>
+    <string name="details_approve_phone">Potwierdź, że to mój numer</string>
+    <string name="details_approve_account">Potwierdź, że to moje konto</string>
+    <string name="opinion_approve">Odpowiedz, że nie mam zastrzeżeń</string>
+    <string name="opinion_decline">Odradź ten przelew</string>
+    <string name="opinion_not_permission">Twoja odpowiedź to opinia. Nie daje pozwolenia na płatność.</string>
+    <string name="details_confirm_phone">Potwierdzasz, że to Twój numer telefonu. Pact nie zmienia żadnego kontaktu.</string>
+    <string name="details_confirm_account">Potwierdzasz, że to Twoje konto bankowe. Pact nie zmienia żadnego kontaktu.</string>
+    <string name="opinion_confirm">Odpowiadasz, że nie masz zastrzeżeń do tego przelewu. To nie daje pozwolenia na płatność.</string>
+    <string name="details_result_phone">Urządzenie potwierdziło ten numer telefonu. Pact nie zmienił kontaktu.</string>
+    <string name="details_result_account">Urządzenie potwierdziło to konto bankowe. Pact nie zmienił kontaktu.</string>
+    <string name="opinion_result">Urządzenie nie ma zastrzeżeń do tego przelewu. To opinia. Nie dowodzi, że prośba o pieniądze jest prawdziwa.</string>
+    <string name="opinion_advice">Urządzenie odradza ten przelew. Zatrzymaj się i skontaktuj z tą osobą w sposób, który już znasz.</string>
+    <string name="requests_open_on">Prośby o płatność, numer i konto otworzą się %1$s. Spotkanie osobiste otwiera je od razu.</string>
+    <string name="request_not_open">Ten rodzaj prośby otworzy się %1$s. Kontakt dodano zdalnie. Aby otworzyć go teraz, spotkajcie się osobiście.</string>
+    <string name="request_not_open_title">Jeszcze niedostępne</string>
+    <string name="details_recipient">Zapytaj urządzenie %1$s, czy ten numer lub konto należy do jego użytkownika.</string>
+    <string name="opinion_recipient">Poproś urządzenie %1$s o opinię o tym przelewie.</string>
+    <string name="details_result">Urządzenie potwierdziło numer lub konto. Pact nie zmienił kontaktu.</string>
+    <string name="history_no_objection">Bez zastrzeżeń</string>
+    <string name="history_advised_against">Odradzone</string>
+    <string name="opinion_transfer_title">Urządzenie %1$s może pokazać Twoją odpowiedź innym</string>
+    <string name="opinion_transfer_body">Gdy odpowiadasz, to urządzenie podpisuje Twoją odpowiedź. Urządzenie %1$s zachowuje podpisaną odpowiedź i może ją pokazać innym osobom. Te osoby mogą sprawdzić, że to urządzenie ją podpisało. Pact nie może wycofać podpisanej odpowiedzi. Pact nie rozstrzyga, czy podpisana odpowiedź ma skutek prawny.</string>
+    <string name="opinion_transfer_short">Urządzenie %1$s może pokazać Twoją podpisaną odpowiedź innym.</string>
+</resources>

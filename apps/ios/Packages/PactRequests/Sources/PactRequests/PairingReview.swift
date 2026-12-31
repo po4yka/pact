@@ -56,9 +56,13 @@ struct PairingReviewStep: View {
     }
 }
 
-/// Each request that the pairing permits, for both phones.
+/// Each request that the pairing permits, for both phones. A clock marks a request
+/// that allows an answer within 24 hours, and one line below says what it means, so
+/// that the list stays on one screen.
 private struct PairingRights: View {
     let permissions: [PairingPermission]
+
+    private var replyNote: Text { Text(requestsText("An answer within 24 hours is possible")) }
 
     var body: some View {
         PairingCard {
@@ -69,17 +73,28 @@ private struct PairingRights: View {
             )
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("pairing.review.rights")
-            ForEach(permissions, id: \.intent) { permission in
-                Divider()
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(permission.intent.title).font(.headline)
-                    if permission.deferred {
-                        Text(requestsText("An answer within 24 hours is possible"))
-                            .font(.subheadline)
+            Divider()
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(permissions, id: \.intent) { permission in
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(permission.intent.title).font(.headline)
+                        Spacer()
+                        if permission.deferred {
+                            Image(systemName: "clock").accessibilityLabel(replyNote)
+                        }
                     }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityElement(children: .combine)
                 }
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityElement(children: .combine)
+            }
+            if permissions.contains(where: \.deferred) {
+                HStack(alignment: .firstTextBaseline) {
+                    Image(systemName: "clock").accessibilityHidden(true)
+                    replyNote
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("pairing.review.replyNote")
+                }
+                .font(.subheadline)
             }
         }
     }

@@ -275,8 +275,8 @@
     <string name="fact_link_introduced">โทรศัพท์ที่เชื่อมโยงแนะนำผู้ติดต่อนี้ให้รู้จัก ไม่ได้เปรียบเทียบคีย์ต่อหน้า</string>
     <string name="prompt_remote">ยืนยันผู้ติดต่อระยะไกล</string>
     <string name="prompt_witness">ลงนามการแนะนำให้รู้จัก</string>
-    <string name="remote_status">ระยะไกล · การตรวจสอบผู้ติดต่อเท่านั้น · %1$s</string>
-    <string name="remote_contact_check">ระยะไกล · การตรวจสอบผู้ติดต่อเท่านั้น</string>
+    <string name="remote_status">ระยะไกล · ยังไม่ได้ตรวจสอบคีย์ต่อหน้า · %1$s</string>
+    <string name="remote_contact_check">ระยะไกล · ยังไม่ได้ตรวจสอบคีย์ต่อหน้า</string>
     <string name="prompt_policy">ลงนามการเปลี่ยนสิทธิ์ของอุปกรณ์</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">ผู้ติดต่อใหม่</string>
     <string name="contact_introduced">โทรศัพท์ที่เชื่อมโยงแนะนำให้รู้จัก</string>

@@ -278,8 +278,8 @@
     <string name="fact_link_introduced">Контакт получен через связанный телефон. Ключи не сверены при личной встрече.</string>
     <string name="prompt_remote">Подтвердить контакт, добавляемый на расстоянии</string>
     <string name="prompt_witness">Подписать файл знакомства</string>
-    <string name="remote_status">Добавлен на расстоянии · Только проверка контакта · %1$s</string>
-    <string name="remote_contact_check">Добавлен на расстоянии · Только проверка контакта</string>
+    <string name="remote_status">Добавлен на расстоянии · Ключи не проверены лично · %1$s</string>
+    <string name="remote_contact_check">Добавлен на расстоянии · Ключи не проверены лично</string>
     <string name="prompt_policy">Подписать изменение прав устройства</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Новый контакт</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>

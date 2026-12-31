@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import java.time.Instant
 
 /**
  * The inbox of the Requests destination (ADR-038): the requests and answers of the paired device in
@@ -71,7 +72,9 @@ internal fun InboxScreen(
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            state.message?.let { item { MessageText(it, contactLabel, durable) } }
+            state.message?.let {
+                item { MessageText(it, contactLabel, durable, state.opensAt) }
+            }
             if (directory) directorySelection(state, contactLabel)
             else {
                 sections.header(this)
@@ -154,9 +157,14 @@ internal fun InfoText(text: String) {
 }
 
 @Composable
-internal fun MessageText(message: InboxMessage, contactLabel: String, durable: Boolean) {
+internal fun MessageText(
+    message: InboxMessage,
+    contactLabel: String,
+    durable: Boolean,
+    opensAt: Instant? = null,
+) {
     Text(
-        messageText(message, contactLabel, durable),
+        messageText(message, contactLabel, durable, opensAt),
         Modifier.sensitiveData().padding(horizontal = 16.dp, vertical = 8.dp).semantics {
             liveRegion = LiveRegionMode.Polite
         },

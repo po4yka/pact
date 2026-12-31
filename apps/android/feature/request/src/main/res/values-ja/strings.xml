@@ -275,8 +275,8 @@
     <string name="fact_link_introduced">連携した端末がこの連絡先を紹介しました。鍵は対面で照合されていません。</string>
     <string name="prompt_remote">遠隔の連絡先を確認</string>
     <string name="prompt_witness">紹介に署名</string>
-    <string name="remote_status">遠隔・連絡先確認のみ・%1$s</string>
-    <string name="remote_contact_check">遠隔・連絡先確認のみ</string>
+    <string name="remote_status">遠隔 · 鍵は対面で未確認 · %1$s</string>
+    <string name="remote_contact_check">遠隔 · 鍵は対面で未確認</string>
     <string name="prompt_policy">端末の権限の変更に署名</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">新しい連絡先</string>
     <string name="contact_introduced">連携した端末から紹介</string>

@@ -14,6 +14,8 @@ public protocol JournalSession: PairingSession, PaymentSession {
         func previewAction(_ draft: ActionDraft) async throws(RequestFailure) -> ApprovalTerms
         /// Signs the action that the user reviewed.
         func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data
+        /// Signs a request of a type with its own draft.
+        func requestTerms(_ draft: ActionDraft, deferred: Bool) async throws(RequestFailure) -> Data
         /// Runs a device or archive operation while the journal is open.
         /// `deviceName` is for an action that makes the first card of this device.
         func portable(_ action: PortableAction, deviceName: String?, reason: String) async throws
@@ -84,7 +86,7 @@ public final class SavedInbox {
                 return try await session.previewAction(draft)
             } catch {
                 guard inbox === model else { return nil }
-                if case .family = draft, error.reason == nil { return nil }
+                if case .device = draft {} else if error.reason == nil { return nil }
                 let reason = error.reason ?? .unavailable
                 await recover(from: reason, reason.journalMessage)
                 return nil

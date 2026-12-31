@@ -3,6 +3,7 @@
 package dev.po4yka.pact.core.ffi
 
 import dev.po4yka.pact.core.ffi.generated.ApprovalResult as FfiApprovalResult
+import dev.po4yka.pact.core.ffi.generated.ContactDetail as FfiContactDetail
 import dev.po4yka.pact.core.ffi.generated.ContactLink as FfiContactLink
 import dev.po4yka.pact.core.ffi.generated.Decision as FfiDecision
 import dev.po4yka.pact.core.ffi.generated.FactStatus as FfiFactStatus
@@ -55,6 +56,15 @@ private fun FfiReviewTerms.toModel(): RequestTerms =
     when (this) {
         FfiReviewTerms.ContactCheck -> RequestTerms.ContactCheck
         is FfiReviewTerms.ClaimConfirmation -> claim.toModel()
+        is FfiReviewTerms.DetailsConfirmation -> RequestTerms.DetailsConfirmation(detail.toModel())
+        is FfiReviewTerms.PaymentOpinion ->
+            RequestTerms.PaymentOpinion(claim.toModel(), claimedRequester)
+    }
+
+private fun FfiContactDetail.toModel(): ContactDetail =
+    when (this) {
+        is FfiContactDetail.PhoneNumber -> ContactDetail.PhoneNumber(number)
+        is FfiContactDetail.BankAccount -> ContactDetail.BankAccount(grouped)
     }
 
 internal fun PaymentClaim.toModel(): RequestTerms.ClaimConfirmation =
@@ -91,6 +101,8 @@ private fun FfiFactSubject.toModel(): FactSubject =
                 when (intent) {
                     FfiIntentKind.CONTACT_CHECK -> RequestKind.ContactCheck
                     FfiIntentKind.CLAIM_CONFIRMATION -> RequestKind.ClaimConfirmation
+                    FfiIntentKind.DETAILS_CONFIRMATION -> RequestKind.DetailsConfirmation
+                    FfiIntentKind.PAYMENT_OPINION -> RequestKind.PaymentOpinion
                 },
                 decision?.toModel(),
             )

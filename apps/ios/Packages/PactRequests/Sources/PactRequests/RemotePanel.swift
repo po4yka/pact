@@ -225,8 +225,8 @@
                 } label: {
                     Text(requestsText("Verification method"))
                 }
-                Text(requestsText("Remote · Contact checks only"))
-                Button(requestsText("Check and sign for contact checks only")) {
+                Text(requestsText("Remote · Keys not checked in person"))
+                Button(requestsText("Check and sign as a remote contact")) {
                     Task { await run(.sign) }
                 }.buttonStyle(.borderedProminent)
             }
@@ -382,7 +382,7 @@
             let reason = String(
                 localized: command == .endorse
                     ? requestsText("Sign this introduction")
-                    : requestsText("Check and sign for contact checks only")
+                    : requestsText("Check and sign as a remote contact")
             )
             guard case .remote(let next) = await model.portable(action, reason: reason) else {
                 editor.error = requestsText(

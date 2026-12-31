@@ -47,8 +47,14 @@
             permission == .revoked || [.missing, .conflict, .rollback].contains(status)
         }
 
+        /// True when this phone cannot propose a family action to the contact.
         func checksOnly(_ contact: SavedContact) -> Bool {
             contact.remote != nil || restrictions(for: contact).contains { $0.applied == .checks }
+        }
+
+        /// The access label. A remote contact after its wait has more than contact checks.
+        func limited(_ contact: SavedContact) -> Bool {
+            checksOnly(contact) && !contact.requestKinds.contains(.claimConfirmation)
         }
     }
 

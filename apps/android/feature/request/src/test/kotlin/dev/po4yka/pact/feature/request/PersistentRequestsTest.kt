@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PaymentField
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RequestDraft
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestRecord
@@ -230,6 +231,26 @@ class PersistentRequestsTest {
         assertEquals(initial, editor.checked?.draft)
         editor.edit(initial.copy(beneficiary = "Other"))
         assertNull(editor.checked)
+    }
+
+    @Test
+    fun aRequesterEditedDuringTheCheckDiscardsThePreviewAndAnOldError() = runTest {
+        val editor = PaymentEditor(opinion = true)
+        editor.edit(PaymentInput("500", "GEL", "Dana", "Ab010012", "Rent"))
+        editor.editRequester("A bank officer")
+        editor.check({ null }) {
+            editor.editRequester("A courier")
+            CLAIM
+        }
+        assertNull(editor.checked)
+        editor.check({ null }) {
+            editor.editRequester("A bank officer")
+            throw RequestException(RequestFailure.Rejected)
+        }
+        assertFalse(editor.requesterInvalid)
+        editor.check({ null }) { throw RequestException(RequestFailure.Unavailable) }
+        assertFalse(editor.requesterInvalid)
+        assertTrue(editor.error)
     }
 
     @Test
@@ -496,6 +517,11 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
     override suspend fun preview(payment: PaymentInput) = error("Unexpected preview")
 
     override suspend fun preview(action: Consent.Family) = action
+
+    override suspend fun preview(draft: RequestDraft) = error("Unexpected preview")
+
+    override suspend fun requestTerms(draft: RequestDraft, deferred: Boolean) =
+        error("Unexpected request")
 
     override suspend fun target(contact: SavedContact, change: DeviceChange) =
         Consent.Device(change, contact.deviceId, "ABCD")

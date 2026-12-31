@@ -69,6 +69,7 @@ struct RequestHistory: View {
                     if let claim = record.payment {
                         PaymentTermsRows(claim: claim)
                     }
+                    if let extra = record.extra { OpenTermsRows(terms: extra) }
                     #if DEBUG
                         if let extra = record.extra { ActionTermsRows(terms: extra) }
                     #endif
@@ -154,8 +155,10 @@ extension JournalRecord.Status {
         switch self {
         case .pending: requestsText("Waiting for an answer")
         case .reviewing: requestsText("Needs review")
-        case .approved: requestsText("Approved")
-        case .declined: requestsText("Declined")
+        case .approved:
+            intent == .paymentOpinion ? requestsText("No objection") : requestsText("Approved")
+        case .declined:
+            intent == .paymentOpinion ? requestsText("Advised against") : requestsText("Declined")
         case .cancelled: requestsText("Canceled")
         case .expired: requestsText("Expired")
         case .revoked:
@@ -182,7 +185,7 @@ struct RemoteVerificationLabel: View {
 
     var body: some View {
         if let method {
-            if showsStatus { Text(requestsText("Remote · Contact checks only")) }
+            if showsStatus { Text(requestsText("Remote · Keys not checked in person")) }
             Text(remoteMethod(method))
             if let verifiedAt {
                 Text(

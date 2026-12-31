@@ -120,7 +120,7 @@ class ReviewScreenTest {
             model(request, ReviewContact(request.requesterDevice, request.requesterTrust)),
             DecisionState.Reviewing,
         )
-        compose.onNodeWithText("Remote · Contact checks only").assertIsDisplayed()
+        compose.onNodeWithText("Remote · Keys not checked in person").assertIsDisplayed()
         compose.onNodeWithText("Verified in person").assertDoesNotExist()
     }
 

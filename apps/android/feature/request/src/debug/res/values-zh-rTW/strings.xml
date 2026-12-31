@@ -157,7 +157,7 @@
     <string name="rotation_failure">無法完成金鑰變更。請檢查裝置和檔案，然後重新開啟已儲存的步驟。</string>
     <string name="rotation_deliver">儲存或分享金鑰變更檔案</string>
     <string name="remote_title">遠端新增聯絡人</string>
-    <string name="remote_start">只能進行聯絡人查核。若要使用付款請求，請當面配對。邀請有效期 24 小時。請私下分享。邀請包含你的裝置名稱、ID 和公開金鑰。私密金鑰保留在此。如果你移除螢幕鎖定，即使只是很短的時間，已儲存的聯絡人和金鑰也會遺失且無法復原。</string>
+    <string name="remote_start">聯絡人查核可立即使用。付款、號碼和帳戶請求將在 24 小時後開放。家庭請求需要當面見面。邀請有效期 24 小時。請私下分享。邀請包含你的裝置名稱、ID 和公開金鑰。私密金鑰保留在此。如果你移除螢幕鎖定，即使只是很短的時間，已儲存的聯絡人和金鑰也會遺失且無法復原。</string>
     <string name="remote_create">建立邀請</string>
     <string name="remote_open">開啟 .pactinvite 檔案</string>
     <string name="remote_shared">檢視收到的檔案</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">第 2/2 次查核。在同一個已驗證的聊天中傳送你的新代碼，然後貼上對方傳來的新代碼。</string>
     <string name="remote_confirm">檢視裝置和見證人。兩支裝置都必須簽署才能完成。</string>
     <string name="remote_receipt">聯絡人待確認。請在原本傳檔案的聊天中交換已簽署的確認。雙方都必須開啟對方的確認。</string>
-    <string name="remote_saved">已儲存在此裝置，僅供聯絡人查核。請詢問對方是否也已將你存為聯絡人。</string>
+    <string name="remote_saved">已作為遠端聯絡人儲存在此裝置上。請詢問對方是否也儲存了你。</string>
     <string name="remote_preview">兩支裝置均與你當面配對的聯絡人相符。只有在你認識兩人、且兩人都請你為他們引介時才簽署。</string>
     <string name="remote_endorsed">將此已簽署的引介傳送給兩人。兩人都必須選取你作為見證人。</string>
     <string name="remote_expired">此邀請已過期。請重新開始。</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">對方傳來的代碼</string>
     <string name="remote_channel">我是在先前已驗證的獨立聊天中收到此代碼</string>
     <string name="remote_check">比對完整代碼</string>
-    <string name="remote_sign">檢查並簽署（僅限聯絡人查核）</string>
+    <string name="remote_sign">核對並以遠端聯絡人身分簽署</string>
     <string name="remote_witness">請共同聯絡人協助</string>
     <string name="remote_help">將此請求傳送給當面查核過兩支裝置的人。請對方用「引介兩個人」開啟它，並將已簽署的檔案傳送給你們雙方。</string>
     <string name="remote_select">選取你的見證人並開啟其已簽署的檔案</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">進行下一步前，請先檢查已儲存的引介。</string>
     <string name="pending_trust">請求已暫停。請在「聯絡人」中開啟「管理裝置和復原」→「信任紀錄和權限」。</string>
     <string name="pending_open">在「請求」中開啟</string>
-    <string name="remote_limit">在你們見面配對前，僅限聯絡人查核。</string>
+    <string name="remote_limit">24 小時後開放更多請求。家庭請求需要當面見面。</string>
     <string name="confirm_create_proof">建立證明</string>
     <string name="confirm_share_revocation">分享撤銷資料</string>
     <string name="confirm_check_revocation">檢查撤銷資料</string>

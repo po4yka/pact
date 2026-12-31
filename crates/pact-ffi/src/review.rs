@@ -67,7 +67,7 @@ pub struct PreparedOperationId {
 }
 
 /// The terms of the intent, by intent type (`docs/ARCHITECTURE.md` §7.1).
-#[derive(Clone, Debug, PartialEq, Eq, uniffi::Enum)]
+#[derive(Clone, PartialEq, Eq, uniffi::Enum)]
 pub enum ReviewTerms {
     /// A response of a trusted device to a fresh request. It has no terms.
     ContactCheck,
@@ -75,6 +75,37 @@ pub enum ReviewTerms {
     ClaimConfirmation {
         /// The terms of the payment request.
         claim: PaymentClaim,
+    },
+    /// A confirmation that a value is the number or the account of the
+    /// responder. An approval changes no contact.
+    DetailsConfirmation {
+        /// The value that the requester asks about.
+        detail: ContactDetail,
+    },
+    /// The opinion of the responder on a transfer. An approval is no
+    /// permission to pay.
+    PaymentOpinion {
+        /// The terms of the transfer.
+        claim: PaymentClaim,
+        /// Who asks for the money, in the words of the requester. Pact cannot
+        /// check it.
+        claimed_requester: String,
+    },
+}
+
+/// A value of the responder, as text that the Rust core formatted.
+#[derive(Clone, PartialEq, Eq, uniffi::Enum)]
+pub enum ContactDetail {
+    /// A phone number in international form.
+    PhoneNumber {
+        /// The exact number.
+        number: String,
+    },
+    /// A bank account number or an IBAN.
+    BankAccount {
+        /// The full value in groups of four characters
+        /// (`docs/DESIGN.md` §2.2).
+        grouped: String,
     },
 }
 
@@ -173,9 +204,33 @@ impl fmt::Debug for PreparedApproval {
     }
 }
 
+impl fmt::Debug for ReviewTerms {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::ContactCheck => f.write_str("ContactCheck"),
+            Self::ClaimConfirmation { claim } => {
+                write!(f, "ClaimConfirmation {{ claim: {claim:?} }}")
+            }
+            Self::DetailsConfirmation { detail } => {
+                write!(f, "DetailsConfirmation {{ detail: {detail:?} }}")
+            }
+            Self::PaymentOpinion { .. } => f.write_str("PaymentOpinion(..)"),
+        }
+    }
+}
+
 impl fmt::Debug for PaymentClaim {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("PaymentClaim(..)")
+    }
+}
+
+impl fmt::Debug for ContactDetail {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::PhoneNumber { .. } => f.write_str("PhoneNumber(..)"),
+            Self::BankAccount { .. } => f.write_str("BankAccount(..)"),
+        }
     }
 }
 
@@ -235,13 +290,31 @@ fn terms(terms: &CoreReviewTerms) -> Result<ReviewTerms, PactError> {
         CoreReviewTerms::ClaimConfirmation(claim) => ReviewTerms::ClaimConfirmation {
             claim: claim.into(),
         },
+        CoreReviewTerms::DetailsConfirmation(detail) => ReviewTerms::DetailsConfirmation {
+            detail: detail.into(),
+        },
+        CoreReviewTerms::PaymentOpinion(opinion) => ReviewTerms::PaymentOpinion {
+            claim: (&opinion.claim).into(),
+            claimed_requester: opinion.claimed_requester.as_str().to_owned(),
+        },
         CoreReviewTerms::ActionApproval(_)
         | CoreReviewTerms::DeviceAdmission(_)
         | CoreReviewTerms::DeviceRevocation(_)
-        | CoreReviewTerms::CallCheck(_)
-        | CoreReviewTerms::DetailsConfirmation(_)
-        | CoreReviewTerms::PaymentOpinion(_) => return Err(PactError::UnsupportedCapability),
+        | CoreReviewTerms::CallCheck(_) => return Err(PactError::UnsupportedCapability),
     })
+}
+
+impl From<&pact_protocol::ContactDetail> for ContactDetail {
+    fn from(detail: &pact_protocol::ContactDetail) -> Self {
+        match detail {
+            pact_protocol::ContactDetail::PhoneNumber(number) => Self::PhoneNumber {
+                number: number.as_str().to_owned(),
+            },
+            pact_protocol::ContactDetail::BankAccount(account) => Self::BankAccount {
+                grouped: account.grouped(),
+            },
+        }
+    }
 }
 
 impl From<&pact_protocol::PaymentClaim> for PaymentClaim {

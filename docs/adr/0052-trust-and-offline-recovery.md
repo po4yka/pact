@@ -15,7 +15,7 @@ The [event reader](../../crates/pact-trial/src/trust/event.rs) reconstructs the 
 | Change | Effect on this installation after acceptance |
 | --- | --- |
 | Contact checks only | Stop other requests involving the secondary. The restriction applies to every contact on the secondary phone. |
-| Allow ordinary requests | Restore only what the pairing permits. A remote pairing still allows contact checks only. |
+| Allow ordinary requests | Restore only what the pairing permits. A remote pairing permits only what [ADR-053](0053-new-request-types.md#remote-contacts) permits. |
 | Revoke | Close affected operations and block the secondary. No later change can restore it. A primary that already blocked its secondary locally can still issue this change. |
 
 The [local log](../../crates/pact-trial/src/trust/policy.rs) orders changes by version and checks each previous hash. Keep a later signed event across a gap. Show the first missing version. Filling a gap can activate later changes that the recipient already accepted. Show those changes before confirmation. An identical event has no second effect. A different state at the same version is a conflict. A divergent event below a later known version indicates possible rollback. Suspend affected requests during a gap, conflict or possible rollback. Never use arrival time to choose a branch.

@@ -304,6 +304,8 @@ Before the list, repeat the first rejected check. If no check failed, repeat the
 
 Before the fact list, show the contact and the terms of the request that the answer is for. An old answer must not look like the answer to a different request.
 
+An approved opinion on a payment (`payment_opinion`) uses the `neutral` role and plays no success haptic. The screen does not show it as a success or as a permission to pay. The decline button of this type is "Advise against this transfer", and the result of a decline tells the sender to stop and contact the person in a known way. The question, button and result texts of a confirmation of new details and of an opinion are in [ADR-053](adr/0053-new-request-types.md#text-on-the-screens). No text claims who holds the phone or that the person acts freely.
+
 The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results). For the deferred profile, it also shows the delay between the request and the response, and that freshness depends on the clock of the device ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)).
 
 ### 5.4. Pairing

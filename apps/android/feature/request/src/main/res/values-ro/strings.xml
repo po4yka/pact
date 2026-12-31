@@ -277,8 +277,8 @@
     <string name="fact_link_introduced">Un telefon legat a prezentat acest contact. Cheile nu au fost comparate în persoană.</string>
     <string name="prompt_remote">Confirmă contactul la distanță</string>
     <string name="prompt_witness">Semnează prezentarea</string>
-    <string name="remote_status">La distanță · Doar verificări de contact · %1$s</string>
-    <string name="remote_contact_check">La distanță · Doar verificări de contact</string>
+    <string name="remote_status">La distanță · Cheile nu au fost verificate în persoană · %1$s</string>
+    <string name="remote_contact_check">La distanță · Cheile nu au fost verificate în persoană</string>
     <string name="prompt_policy">Semnează o modificare a permisiunilor dispozitivului</string>
     <string name="contact_new">Contact nou</string>
     <string name="contact_introduced">Prezentat de un telefon legat</string>

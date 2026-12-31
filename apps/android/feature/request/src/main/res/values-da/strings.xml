@@ -276,8 +276,8 @@
     <string name="fact_link_introduced">En tilknyttet telefon har introduceret denne kontakt. Nøglerne blev ikke sammenlignet personligt.</string>
     <string name="prompt_remote">Bekræft kontakten på afstand</string>
     <string name="prompt_witness">Signér introduktionen</string>
-    <string name="remote_status">På afstand · Kun kontakttjek · %1$s</string>
-    <string name="remote_contact_check">På afstand · Kun kontakttjek</string>
+    <string name="remote_status">På afstand · Nøgler ikke kontrolleret personligt · %1$s</string>
+    <string name="remote_contact_check">På afstand · Nøgler ikke kontrolleret personligt</string>
     <string name="prompt_policy">Signér en ændring af enhedstilladelser</string>
     <string name="contact_new">Ny kontakt</string>
     <string name="contact_introduced">Introduceret af en tilknyttet telefon</string>

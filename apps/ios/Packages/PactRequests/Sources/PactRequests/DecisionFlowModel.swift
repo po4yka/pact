@@ -108,7 +108,9 @@ public final class DecisionFlowModel {
             try await service.decide(
                 review,
                 decision: decision,
-                reason: { ApprovalPromptReason.text(for: decision, step: $0) },
+                reason: { [terms = review.terms] in
+                    ApprovalPromptReason.text(for: decision, step: $0, terms: terms)
+                },
                 progress: { [weak self] step in await self?.showStep(step) }
             )
             state = .committed(decision)

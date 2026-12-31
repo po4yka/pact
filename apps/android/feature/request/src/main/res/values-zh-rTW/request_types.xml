@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">號碼或帳戶查核</string>
+    <string name="opinion_title">對付款的意見</string>
+    <string name="details_ask">請求確認號碼或帳戶</string>
+    <string name="opinion_ask">請求對付款的意見</string>
+    <string name="details_from">來自 %1$s 的號碼或帳戶查核</string>
+    <string name="details_for">傳給 %1$s 的號碼或帳戶查核</string>
+    <string name="opinion_from">來自 %1$s 的意見請求</string>
+    <string name="opinion_for">傳給 %1$s 的意見請求</string>
+    <string name="details_phone">電話號碼</string>
+    <string name="details_account">銀行帳戶</string>
+    <string name="details_phone_hint">以 + 和國碼開頭。Pact 會移除空格。</string>
+    <string name="details_note">核准不會變更任何聯絡人，也不會儲存號碼或帳戶。</string>
+    <string name="opinion_requester">誰在要錢</string>
+    <string name="opinion_requester_hint">用你自己的話填寫。Pact 無法查證。</string>
+    <string name="opinion_choose_person">請詢問要錢者以外的人。</string>
+    <string name="request_value_invalid">請檢查此值後再試一次。</string>
+    <string name="details_question_phone">這是你的電話號碼嗎？</string>
+    <string name="details_question_account">這是你的銀行帳戶嗎？</string>
+    <string name="opinion_question">你反對這筆轉帳嗎？</string>
+    <string name="details_approve_phone">確認這是我的號碼</string>
+    <string name="details_approve_account">確認這是我的帳戶</string>
+    <string name="opinion_approve">回覆我不反對</string>
+    <string name="opinion_decline">建議不要轉這筆帳</string>
+    <string name="opinion_not_permission">你的回覆只是意見，並未授權付款。</string>
+    <string name="details_confirm_phone">你確認這是你的電話號碼。Pact 不會變更任何聯絡人。</string>
+    <string name="details_confirm_account">你確認這是你的銀行帳戶。Pact 不會變更任何聯絡人。</string>
+    <string name="opinion_confirm">你回覆你不反對這筆轉帳。這並未授權付款。</string>
+    <string name="details_result_phone">裝置已確認此電話號碼。Pact 未變更聯絡人。</string>
+    <string name="details_result_account">裝置已確認此銀行帳戶。Pact 未變更聯絡人。</string>
+    <string name="opinion_result">裝置不反對這筆轉帳。這只是意見，並不表示要錢的請求是真的。</string>
+    <string name="opinion_advice">裝置建議不要轉這筆帳。請先停下，用你已知的方式聯絡對方。</string>
+    <string name="requests_open_on">付款、號碼和帳戶請求將於 %1$s 開放。當面見面可立即開放。</string>
+    <string name="request_not_open">此類請求將於 %1$s 開放。這位聯絡人是遠端加入的。當面見面即可立即開放。</string>
+    <string name="request_not_open_title">尚未開放</string>
+    <string name="details_recipient">詢問 %1$s 這個號碼或帳戶是否屬於對方。</string>
+    <string name="opinion_recipient">請 %1$s 就這筆轉帳提供意見。</string>
+    <string name="details_result">裝置已確認號碼或帳戶。Pact 未變更聯絡人。</string>
+    <string name="history_no_objection">不反對</string>
+    <string name="history_advised_against">建議不要轉帳</string>
+    <string name="opinion_transfer_title">%1$s 可以向他人出示你的回覆</string>
+    <string name="opinion_transfer_body">當你回覆時，此裝置會簽署你的回覆。%1$s 會保留已簽署的回覆，並可向他人出示；那些人可以查驗此回覆由此裝置簽署。Pact 無法收回已簽署的回覆。Pact 不判斷已簽署的回覆是否具有法律效力。</string>
+    <string name="opinion_transfer_short">%1$s 可以向他人出示你已簽署的回覆。</string>
+</resources>

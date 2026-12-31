@@ -31,6 +31,8 @@ import dev.po4yka.pact.core.designsystem.StatusSymbol
 import dev.po4yka.pact.core.designsystem.StatusView
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.RequestTerms
+import java.util.Date
 
 /**
  * The number of system prompts of a decision that needs two (docs/DESIGN.md §5.2.3). The core asks
@@ -70,15 +72,17 @@ internal fun AuthorizingContent(state: DecisionState.Authorizing, padding: Paddi
 @Composable
 internal fun FailureContent(
     model: ReviewModel,
-    failure: DecisionFailure,
+    failed: DecisionState.Failed,
     actions: DecisionActions,
     padding: PaddingValues,
 ) {
+    val failure = failed.failure
     val now = rememberMinuteNow(model.request.expiresAt)
     val open =
         now.isBefore(model.request.expiresAt) &&
             failure != DecisionFailure.Expired &&
             failure != DecisionFailure.OutcomeUnknown &&
+            failure != DecisionFailure.NotOpen &&
             actions.reviewable
     OutcomeColumn(padding) {
         Text(
@@ -90,7 +94,12 @@ internal fun FailureContent(
             if (failure == DecisionFailure.OutcomeUnknown && !actions.hasHistory)
                 R.string.failure_unknown_session
             else failure.sentence
-        Text(stringResource(sentence), style = MaterialTheme.typography.bodyLarge)
+        val opens = failed.opensAt?.let { dateTimeFormat().format(Date.from(it)) }
+        Text(
+            if (opens == null) stringResource(sentence)
+            else stringResource(R.string.request_not_open, opens),
+            style = MaterialTheme.typography.bodyLarge,
+        )
         if (failure != DecisionFailure.OutcomeUnknown) {
             Text(
                 stringResource(R.string.failure_no_answer),
@@ -133,10 +142,13 @@ internal fun SignedContent(
     done: () -> Unit,
     padding: PaddingValues,
 ) {
+    val opinion = model.request.terms is RequestTerms.PaymentOpinion
     val label =
         when (state.answer.decision) {
-            Decision.Approve -> R.string.signed_approved
-            Decision.Decline -> R.string.signed_declined
+            Decision.Approve ->
+                if (opinion) R.string.history_no_objection else R.string.signed_approved
+            Decision.Decline ->
+                if (opinion) R.string.history_advised_against else R.string.signed_declined
         }
     OutcomeColumn(padding) {
         StatusView(
@@ -182,6 +194,7 @@ private val DecisionFailure.title: Int
             DecisionFailure.Expired -> R.string.failure_expired_title
             DecisionFailure.OutcomeUnknown -> R.string.failure_unknown_title
             DecisionFailure.Internal -> R.string.failure_internal_title
+            DecisionFailure.NotOpen -> R.string.request_not_open_title
         }
 
 @get:StringRes
@@ -196,4 +209,5 @@ private val DecisionFailure.sentence: Int
             DecisionFailure.Expired -> R.string.failure_expired
             DecisionFailure.OutcomeUnknown -> R.string.failure_unknown
             DecisionFailure.Internal -> R.string.failure_internal
+            DecisionFailure.NotOpen -> R.string.request_not_open_title
         }

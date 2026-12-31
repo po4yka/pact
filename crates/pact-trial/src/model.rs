@@ -115,6 +115,17 @@ pub enum TrialReviewTerms {
         /// The proposed device and its complete bundle hash.
         device: crate::TrialDeviceTarget,
     },
+    /// "This number or account is mine". It changes no contact.
+    DetailsConfirmation {
+        /// The value that the requester asks about.
+        detail: crate::TrialContactDetail,
+    },
+    /// "I do not object to this transfer". It is an opinion and gives no
+    /// permission.
+    PaymentOpinion {
+        /// The transfer and who asks for the money.
+        opinion: crate::TrialPaymentOpinion,
+    },
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. A decision of the
@@ -245,6 +256,10 @@ pub enum TrialIntentKind {
     DeviceAdmission,
     /// Consent for revocation of a device.
     DeviceRevocation,
+    /// A confirmation of a new phone number or bank account.
+    DetailsConfirmation,
+    /// An opinion on a transfer that somebody asks the requester to make.
+    PaymentOpinion,
 }
 
 impl From<protocol::Decision> for TrialDecision {
@@ -316,11 +331,9 @@ impl TryFrom<protocol::IntentKind> for TrialIntentKind {
             protocol::IntentKind::ActionApproval => Self::ActionApproval,
             protocol::IntentKind::DeviceAdmission => Self::DeviceAdmission,
             protocol::IntentKind::DeviceRevocation => Self::DeviceRevocation,
-            protocol::IntentKind::CallCheck
-            | protocol::IntentKind::DetailsConfirmation
-            | protocol::IntentKind::PaymentOpinion => {
-                return Err(Rejected);
-            }
+            protocol::IntentKind::DetailsConfirmation => Self::DetailsConfirmation,
+            protocol::IntentKind::PaymentOpinion => Self::PaymentOpinion,
+            protocol::IntentKind::CallCheck => return Err(Rejected),
         })
     }
 }
@@ -386,11 +399,15 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
             .ok_or(Rejected)?;
         let terms = match &review.terms {
             protocol::ReviewTerms::ContactCheck => TrialReviewTerms::ContactCheck,
-            protocol::ReviewTerms::CallCheck(_)
-            | protocol::ReviewTerms::DetailsConfirmation(_)
-            | protocol::ReviewTerms::PaymentOpinion(_) => {
-                return Err(Rejected);
+            protocol::ReviewTerms::CallCheck(_) => return Err(Rejected),
+            protocol::ReviewTerms::DetailsConfirmation(detail) => {
+                TrialReviewTerms::DetailsConfirmation {
+                    detail: crate::TrialContactDetail::display(detail),
+                }
             }
+            protocol::ReviewTerms::PaymentOpinion(opinion) => TrialReviewTerms::PaymentOpinion {
+                opinion: crate::TrialPaymentOpinion::display(opinion),
+            },
             protocol::ReviewTerms::ActionApproval(action) => TrialReviewTerms::ActionApproval {
                 action: action.into(),
             },

@@ -29,10 +29,7 @@ struct DecisionBar: View {
                     .accessibilityIdentifier("review.decision.approve")
                 case .decline:
                     Button(action: onDecline) {
-                        DecisionLabel(
-                            title: requestsText("Decline request"),
-                            terms: review.terms
-                        )
+                        DecisionLabel(title: review.declineLabel, terms: review.terms)
                     }
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.roundedRectangle(radius: 16))

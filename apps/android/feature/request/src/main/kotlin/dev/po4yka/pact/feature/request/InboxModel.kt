@@ -318,7 +318,8 @@ class InboxModel(
             is RequestRoute.Review -> closeReview(current.flow.state.value)
             is RequestRoute.Pairing -> current.model.back()
             is RequestRoute.Proposal,
-            is RequestRoute.Payment -> if (!sending.value) mutableRoute.value = RequestRoute.Inbox
+            is RequestRoute.Payment,
+            is DetailsRoute -> if (!sending.value) mutableRoute.value = RequestRoute.Inbox
             is RequestRoute.History,
             is RequestRoute.Export,
             RequestRoute.Blocked,
@@ -392,8 +393,7 @@ class InboxModel(
             mutableRoute.value = RequestRoute.Inbox
             if (persistent == null) sync() else contents.reload(persistent, book.value?.selected)
         }
-        val notice = if (cancelled) InboxMessage.PromptCancelled else message
-        mutableState.update { it.copy(message = notice) }
+        mutableState.update { it.failed(error, message) }
     }
 
     private fun startReview(request: PreparedRequest, capsule: ByteArray) {
@@ -517,7 +517,7 @@ class InboxModel(
 }
 
 internal val RequestRoute.isDraft: Boolean
-    get() = this is RequestRoute.Proposal || this is RequestRoute.Payment
+    get() = this is RequestRoute.Proposal || this is RequestRoute.Payment || this is DetailsRoute
 
 internal val Freshness.lifetime: Duration
     get() =

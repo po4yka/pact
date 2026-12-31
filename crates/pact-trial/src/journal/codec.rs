@@ -5,6 +5,7 @@ mod clock;
 mod history;
 mod layout;
 mod pin;
+mod terms;
 mod used;
 
 use super::{
@@ -15,7 +16,6 @@ use super::{
 use super::{TrialIntentKind, TrialReviewTerms, Window};
 use crate::meeting::Pending;
 use layout::{BIOMETRIC_BUNDLE, Layout, fields, read_layout};
-use pact_protocol::{DeviceTarget, FamilyAction};
 
 const STATES: [TrialStatus; 8] = [
     TrialStatus::Pending,
@@ -303,108 +303,5 @@ impl Journal {
             self.write_used(w)?;
         }
         Ok(growth)
-    }
-}
-
-impl TrialHistory {
-    pub(crate) fn read_terms(
-        r: &mut Reader<'_>,
-    ) -> Result<(
-        TrialIntentKind,
-        Option<TrialPayment>,
-        Option<TrialReviewTerms>,
-    )> {
-        let kind = match r.uint()? {
-            0 => TrialIntentKind::ContactCheck,
-            1 => TrialIntentKind::ClaimConfirmation,
-            2 => TrialIntentKind::ActionApproval,
-            3 => TrialIntentKind::DeviceAdmission,
-            4 => TrialIntentKind::DeviceRevocation,
-            _ => return Err(Rejected),
-        };
-        match (kind, r.array_in(0..=5)?) {
-            (_, 0) => Ok((kind, None, None)),
-            (TrialIntentKind::ActionApproval, 1) => Ok((
-                kind,
-                None,
-                Some(TrialReviewTerms::ActionApproval {
-                    action: (&FamilyAction::read(r)?).into(),
-                }),
-            )),
-            (TrialIntentKind::DeviceAdmission, 1) => Ok((
-                kind,
-                None,
-                Some(TrialReviewTerms::DeviceAdmission {
-                    device: DeviceTarget::read(r)?.into(),
-                }),
-            )),
-            (TrialIntentKind::DeviceRevocation, 1) => Ok((
-                kind,
-                None,
-                Some(TrialReviewTerms::DeviceRevocation {
-                    device: DeviceTarget::read(r)?.into(),
-                }),
-            )),
-            (TrialIntentKind::ClaimConfirmation, 5) => {
-                let draft = TrialPayment {
-                    amount: r.text(21)?.to_owned(),
-                    currency: r.text(3)?.to_owned(),
-                    beneficiary: r.text(CriticalText::MAX_LEN)?.to_owned(),
-                    account: r.text(34)?.to_owned(),
-                    purpose: r.text(CriticalText::MAX_LEN)?.to_owned(),
-                };
-                draft.claim()?;
-                Ok((kind, Some(draft), None))
-            }
-            _ => Err(Rejected),
-        }
-    }
-
-    pub(crate) fn write_terms(&self, w: &mut Writer) -> Result<()> {
-        w.uint(match self.kind {
-            TrialIntentKind::ContactCheck => 0,
-            TrialIntentKind::ClaimConfirmation => 1,
-            TrialIntentKind::ActionApproval => 2,
-            TrialIntentKind::DeviceAdmission => 3,
-            TrialIntentKind::DeviceRevocation => 4,
-        })?;
-        match (self.kind, &self.payment, &self.extra) {
-            (_, None, None) => w.array(0)?,
-            (
-                TrialIntentKind::ActionApproval,
-                None,
-                Some(TrialReviewTerms::ActionApproval { action }),
-            ) => {
-                w.array(1)?;
-                action.checked()?.write(w)?;
-            }
-            (
-                TrialIntentKind::DeviceAdmission,
-                None,
-                Some(TrialReviewTerms::DeviceAdmission { device }),
-            )
-            | (
-                TrialIntentKind::DeviceRevocation,
-                None,
-                Some(TrialReviewTerms::DeviceRevocation { device }),
-            ) => {
-                w.array(1)?;
-                device.target()?.write(w)?;
-            }
-            (TrialIntentKind::ClaimConfirmation, Some(draft), None) => {
-                w.array(5)?;
-                for text in [
-                    &draft.amount,
-                    &draft.currency,
-                    &draft.beneficiary,
-                    &draft.account,
-                    &draft.purpose,
-                ] {
-                    w.text(text)?;
-                }
-            }
-            _ => return Err(Rejected),
-        }
-        Ok(())
     }
 }

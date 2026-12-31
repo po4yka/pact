@@ -65,7 +65,11 @@ internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel:
         title = {
             Text(
                 stringResource(
-                    if (claim == null) R.string.confirm_title else R.string.confirm_question,
+                    when {
+                        request.terms is RequestTerms.PaymentOpinion -> R.string.opinion_title
+                        claim == null -> R.string.confirm_title
+                        else -> R.string.confirm_question
+                    },
                 ),
             )
         },
@@ -163,6 +167,8 @@ private fun ConfirmationTerms(model: ReviewModel) {
             DialogTerm(stringResource(R.string.terms_account), terms.account)
             DialogTerm(stringResource(R.string.terms_purpose), terms.purpose)
         }
+        is RequestTerms.DetailsConfirmation,
+        is RequestTerms.PaymentOpinion -> OpenConfirmationTerms(terms)
     }
 }
 

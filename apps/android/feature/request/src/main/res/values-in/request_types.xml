@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Pemeriksaan nomor atau rekening</string>
+    <string name="opinion_title">Pendapat tentang pembayaran</string>
+    <string name="details_ask">Minta konfirmasi nomor atau rekening</string>
+    <string name="opinion_ask">Minta pendapat tentang pembayaran</string>
+    <string name="details_from">Pemeriksaan nomor atau rekening dari %1$s</string>
+    <string name="details_for">Pemeriksaan nomor atau rekening untuk %1$s</string>
+    <string name="opinion_from">Permintaan pendapat dari %1$s</string>
+    <string name="opinion_for">Permintaan pendapat untuk %1$s</string>
+    <string name="details_phone">Nomor telepon</string>
+    <string name="details_account">Rekening bank</string>
+    <string name="details_phone_hint">Awali dengan + dan kode negara. Pact menghapus spasi.</string>
+    <string name="details_note">Persetujuan tidak mengubah kontak dan tidak menyimpan nomor atau rekening.</string>
+    <string name="opinion_requester">Siapa yang meminta uang</string>
+    <string name="opinion_requester_hint">Tulis dengan kata-kata Anda sendiri. Pact tidak dapat memeriksanya.</string>
+    <string name="opinion_choose_person">Tanyakan kepada orang yang bukan peminta uang.</string>
+    <string name="request_value_invalid">Periksa nilai ini dan coba lagi.</string>
+    <string name="details_question_phone">Apakah ini nomor telepon Anda?</string>
+    <string name="details_question_account">Apakah ini rekening bank Anda?</string>
+    <string name="opinion_question">Apakah Anda keberatan dengan transfer ini?</string>
+    <string name="details_approve_phone">Konfirmasi bahwa ini nomor saya</string>
+    <string name="details_approve_account">Konfirmasi bahwa ini rekening saya</string>
+    <string name="opinion_approve">Jawab bahwa saya tidak keberatan</string>
+    <string name="opinion_decline">Sarankan agar tidak mentransfer</string>
+    <string name="opinion_not_permission">Jawaban Anda adalah pendapat. Jawaban ini tidak memberi izin untuk membayar.</string>
+    <string name="details_confirm_phone">Anda mengonfirmasi bahwa ini nomor telepon Anda. Pact tidak mengubah kontak.</string>
+    <string name="details_confirm_account">Anda mengonfirmasi bahwa ini rekening bank Anda. Pact tidak mengubah kontak.</string>
+    <string name="opinion_confirm">Anda menjawab bahwa Anda tidak keberatan dengan transfer ini. Ini tidak memberi izin untuk membayar.</string>
+    <string name="details_result_phone">Perangkat mengonfirmasi nomor telepon ini. Pact tidak mengubah kontak.</string>
+    <string name="details_result_account">Perangkat mengonfirmasi rekening bank ini. Pact tidak mengubah kontak.</string>
+    <string name="opinion_result">Perangkat tidak keberatan dengan transfer ini. Ini adalah pendapat. Ini tidak menunjukkan bahwa permintaan uang itu asli.</string>
+    <string name="opinion_advice">Perangkat menyarankan agar tidak melakukan transfer ini. Berhenti dan hubungi orang tersebut dengan cara yang sudah Anda kenal.</string>
+    <string name="requests_open_on">Permintaan pembayaran, nomor, dan rekening dibuka pada %1$s. Bertemu langsung akan membukanya sekarang.</string>
+    <string name="request_not_open">Jenis permintaan ini dibuka pada %1$s. Kontak ditambahkan dari jarak jauh. Bertemulah langsung untuk membukanya sekarang.</string>
+    <string name="request_not_open_title">Belum dibuka</string>
+    <string name="details_recipient">Tanyakan kepada %1$s apakah nomor atau rekening ini miliknya.</string>
+    <string name="opinion_recipient">Minta pendapat %1$s tentang transfer ini.</string>
+    <string name="details_result">Perangkat mengonfirmasi nomor atau rekening. Pact tidak mengubah kontak.</string>
+    <string name="history_no_objection">Tidak keberatan</string>
+    <string name="history_advised_against">Tidak disarankan</string>
+    <string name="opinion_transfer_title">%1$s dapat menunjukkan jawaban Anda kepada orang lain</string>
+    <string name="opinion_transfer_body">Saat Anda menjawab, perangkat ini menandatangani jawaban Anda. %1$s menyimpan jawaban bertanda tangan itu dan dapat menunjukkannya kepada orang lain. Orang-orang itu dapat memeriksa bahwa perangkat ini yang menandatanganinya. Pact tidak dapat menarik kembali jawaban yang sudah ditandatangani. Pact tidak menentukan apakah jawaban bertanda tangan memiliki akibat hukum.</string>
+    <string name="opinion_transfer_short">%1$s dapat menunjukkan jawaban bertanda tangan Anda kepada orang lain.</string>
+</resources>

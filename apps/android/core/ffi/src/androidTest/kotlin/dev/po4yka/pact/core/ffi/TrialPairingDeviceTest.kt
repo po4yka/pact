@@ -92,6 +92,19 @@ class TrialPairingDeviceTest {
         val review = to.session.review(from.session.request())
         val answer = to.session.decide(review.operationId, Decision.Approve) {}
         assertEquals(Decision.Approve, from.session.accept(answer.bytes).decision)
+        val number = ContactDetail.PhoneNumber("+995555123456")
+        ask(from, to, RequestDraft.Details(number), Decision.Approve)
+        val payment = PaymentInput("500", "GEL", "Dana", "Ab010012", "Rent")
+        ask(from, to, RequestDraft.Opinion(payment, "A bank officer"), Decision.Decline)
+    }
+
+    /** A request of ADR-053 from its draft to the result on the phone of the sender. */
+    private suspend fun ask(from: TestPhone, to: TestPhone, draft: RequestDraft, answer: Decision) {
+        val preview = from.session.preview(draft)
+        val review = to.session.review(from.session.requestTerms(draft, deferred = false))
+        assertEquals(preview::class, review.terms::class)
+        val signed = to.session.decide(review.operationId, answer) {}
+        assertEquals(answer, from.session.accept(signed.bytes).decision)
     }
 }
 

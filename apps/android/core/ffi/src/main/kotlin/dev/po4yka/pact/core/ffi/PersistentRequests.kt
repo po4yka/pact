@@ -23,6 +23,10 @@ public class SavedContact(
     public val access: ContactAccess = ContactAccess.Ordinary,
     public val localAlias: String? = null,
     public val rotationPending: Boolean = false,
+    /** The request types that work with this contact now. */
+    public val requestKinds: Set<RequestKind> = emptySet(),
+    /** For a remote contact in its wait: the time when more types open. */
+    public val opensAt: Instant? = null,
 ) {
     private val relationship = id.copyOf()
 
@@ -162,6 +166,12 @@ public interface PersistentRequests : RequestSession, SavedDevices {
     public suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation
 
     public suspend fun preview(action: Consent.Family): Consent.Family
+
+    /** Checks a draft of a new request type and returns the terms that the screen shows. */
+    public suspend fun preview(draft: RequestDraft): RequestTerms
+
+    /** Signs a request of a type with its own draft. */
+    public suspend fun requestTerms(draft: RequestDraft, deferred: Boolean): ByteArray
 
     public suspend fun target(contact: SavedContact, change: DeviceChange): Consent.Device
 

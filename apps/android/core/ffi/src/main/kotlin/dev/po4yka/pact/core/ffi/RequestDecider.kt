@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.core.ffi
 
+import java.time.Instant
+
 /**
  * One system authorization prompt of a decision: [position] of [total] (docs/DESIGN.md §5.2.3). The
  * Rust core gives both numbers.
@@ -33,10 +35,17 @@ public enum class DecisionFailure {
 
     /** Pact had an internal error. */
     Internal,
+
+    /** A remote contact cannot use the request type yet. The core sent no answer. */
+    NotOpen,
 }
 
 /** A decision that has no signed answer, for the reason [failure]. */
-public class DecisionException(public val failure: DecisionFailure) : Exception(failure.name)
+public class DecisionException(
+    public val failure: DecisionFailure,
+    /** For [DecisionFailure.NotOpen]: when the request type opens. */
+    public val opensAt: Instant? = null,
+) : Exception(failure.name)
 
 /**
  * The signed answer of a decision, as opaque bytes for the capsule send (docs/DESIGN.md §5.5).

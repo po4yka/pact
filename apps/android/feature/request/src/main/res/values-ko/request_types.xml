@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">번호 또는 계좌 확인</string>
+    <string name="opinion_title">송금에 대한 의견</string>
+    <string name="details_ask">번호 또는 계좌 확인 요청하기</string>
+    <string name="opinion_ask">송금에 대한 의견 요청하기</string>
+    <string name="details_from">%1$s에서 보낸 번호 또는 계좌 확인</string>
+    <string name="details_for">%1$s에 보낸 번호 또는 계좌 확인</string>
+    <string name="opinion_from">%1$s에서 보낸 의견 요청</string>
+    <string name="opinion_for">%1$s에 보낸 의견 요청</string>
+    <string name="details_phone">전화번호</string>
+    <string name="details_account">은행 계좌</string>
+    <string name="details_phone_hint">+와 국가 번호로 시작하세요. 공백은 Pact가 제거해요.</string>
+    <string name="details_note">승인해도 연락처는 바뀌지 않고 번호나 계좌는 저장되지 않아요.</string>
+    <string name="opinion_requester">돈을 요청하는 사람</string>
+    <string name="opinion_requester_hint">직접 설명해 적으세요. Pact는 이를 확인할 수 없어요.</string>
+    <string name="opinion_choose_person">돈을 요청하는 당사자가 아닌 사람에게 물어보세요.</string>
+    <string name="request_value_invalid">이 값을 확인하고 다시 시도하세요.</string>
+    <string name="details_question_phone">이 전화번호가 본인 번호인가요?</string>
+    <string name="details_question_account">이 은행 계좌가 본인 계좌인가요?</string>
+    <string name="opinion_question">이 송금에 반대하시나요?</string>
+    <string name="details_approve_phone">내 번호가 맞다고 확인</string>
+    <string name="details_approve_account">내 계좌가 맞다고 확인</string>
+    <string name="opinion_approve">반대하지 않는다고 답하기</string>
+    <string name="opinion_decline">이 송금을 하지 말라고 권하기</string>
+    <string name="opinion_not_permission">답변은 의견이에요. 지급을 허락하는 것이 아니에요.</string>
+    <string name="details_confirm_phone">이 번호가 본인의 전화번호임을 확인해요. Pact는 연락처를 바꾸지 않아요.</string>
+    <string name="details_confirm_account">이 계좌가 본인의 은행 계좌임을 확인해요. Pact는 연락처를 바꾸지 않아요.</string>
+    <string name="opinion_confirm">이 송금에 반대하지 않는다고 답해요. 지급을 허락하는 것은 아니에요.</string>
+    <string name="details_result_phone">기기가 이 전화번호를 확인했어요. Pact는 연락처를 바꾸지 않았어요.</string>
+    <string name="details_result_account">기기가 이 은행 계좌를 확인했어요. Pact는 연락처를 바꾸지 않았어요.</string>
+    <string name="opinion_result">기기가 이 송금에 반대하지 않아요. 이는 의견이에요. 돈 요청이 진짜라는 뜻은 아니에요.</string>
+    <string name="opinion_advice">기기가 이 송금을 하지 말라고 권해요. 멈추고 이미 알고 있는 방법으로 그 사람에게 연락하세요.</string>
+    <string name="requests_open_on">송금, 번호, 계좌 요청은 %1$s에 열려요. 직접 만나면 지금 열 수 있어요.</string>
+    <string name="request_not_open">이 유형의 요청은 %1$s에 열려요. 원격으로 추가한 연락처예요. 지금 열려면 직접 만나세요.</string>
+    <string name="request_not_open_title">아직 열리지 않았어요</string>
+    <string name="details_recipient">%1$s에 이 번호나 계좌가 본인 것인지 물어봐요.</string>
+    <string name="opinion_recipient">%1$s에 이 송금에 대한 의견을 요청해요.</string>
+    <string name="details_result">기기가 번호 또는 계좌를 확인했어요. Pact는 연락처를 바꾸지 않았어요.</string>
+    <string name="history_no_objection">반대 없음</string>
+    <string name="history_advised_against">하지 말라고 권함</string>
+    <string name="opinion_transfer_title">“%1$s” 연락처는 내 응답을 다른 사람에게 보여 줄 수 있음</string>
+    <string name="opinion_transfer_body">응답하면 이 기기가 내 응답에 서명해요. “%1$s” 연락처는 서명된 응답을 보관하며 다른 사람에게 보여 줄 수 있어요. 그 사람들은 이 기기가 서명했다는 것을 확인할 수 있어요. Pact는 서명된 응답을 회수할 수 없어요. Pact는 서명된 응답에 법적 효력이 있는지 판단하지 않아요.</string>
+    <string name="opinion_transfer_short">“%1$s” 연락처는 내 서명된 응답을 다른 사람에게 보여 줄 수 있어요.</string>
+</resources>

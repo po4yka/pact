@@ -275,8 +275,8 @@
     <string name="fact_link_introduced">由已連結的手機引介此聯絡人。金鑰未經當面比對。</string>
     <string name="prompt_remote">確認遠端聯絡人</string>
     <string name="prompt_witness">簽署引介</string>
-    <string name="remote_status">遠端 · 僅限聯絡人查核 · %1$s</string>
-    <string name="remote_contact_check">遠端 · 僅限聯絡人查核</string>
+    <string name="remote_status">遠端 · 金鑰未當面核對 · %1$s</string>
+    <string name="remote_contact_check">遠端 · 金鑰未當面核對</string>
     <string name="prompt_policy">簽署裝置權限變更</string>
     <string name="contact_new">新聯絡人</string>
     <string name="contact_introduced">由已連結的手機引介</string>

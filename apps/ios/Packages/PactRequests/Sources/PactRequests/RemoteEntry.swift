@@ -27,7 +27,12 @@
                     requestsText("Add a contact remotely")
                 }
             let details =
-                [stage, requestsText("Contact checks only until you meet in person.")]
+                [
+                    stage,
+                    requestsText(
+                        "More requests open after 24 hours. Family requests need a meeting in person."
+                    ),
+                ]
                 .compactMap(\.self)
             DirectoryRow(
                 title: title,

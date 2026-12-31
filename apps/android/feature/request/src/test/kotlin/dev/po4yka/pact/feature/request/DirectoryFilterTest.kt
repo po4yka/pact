@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -55,6 +56,23 @@ class DirectoryFilterTest {
         assertEquals(listOf(paused), filter.matching(devices))
         filter.reset()
         assertEquals(devices, filter.matching(devices))
+    }
+
+    @Test
+    fun aRemoteContactAfterItsWaitIsNotLimitedToContactChecks() {
+        val opened =
+            SavedContact(
+                byteArrayOf(1),
+                "Phone",
+                "A",
+                remote = "Signal",
+                requestKinds = setOf(RequestKind.ContactCheck, RequestKind.ClaimConfirmation),
+            )
+        val filter = DirectoryFilter()
+        filter.access = ContactAccess.Checks
+        assertTrue(filter.matching(listOf(opened)).isEmpty())
+        filter.access = ContactAccess.Ordinary
+        assertEquals(listOf(opened), filter.matching(listOf(opened)))
     }
 
     @Test

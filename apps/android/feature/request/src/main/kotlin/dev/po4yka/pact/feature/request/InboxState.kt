@@ -8,6 +8,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.retain.RetainedValuesStoreRegistry
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.ResponseResult
@@ -61,6 +63,8 @@ enum class InboxMessage {
     Expired,
     PairingInterrupted,
     RecoveryKeyLost,
+    /** The request type of a remote contact does not open before [InboxState.opensAt]. */
+    NotOpen,
 }
 
 /**
@@ -85,6 +89,8 @@ data class InboxState(
     val answerDeadline: SentDeadline? = null,
     /** The message of the last action, or null. */
     val message: InboxMessage? = null,
+    /** For [InboxMessage.NotOpen]. */
+    val opensAt: Instant? = null,
     /** Each action adds one. The same message after a second action is thus a new message. */
     internal val action: Int = 0,
     /** A request on a retired route can only receive an answer. */
@@ -94,6 +100,18 @@ data class InboxState(
     val checkHistoryAfterUnlock: Boolean = false,
     internal val historyRef: dev.po4yka.pact.core.ffi.HistoryRef? = null,
 )
+
+/** The message of a failed request. A type that is not open yet names its time. */
+internal fun InboxState.failed(error: RequestException, message: InboxMessage): InboxState {
+    val opensAt = error.opensAt.takeIf { error.failure == RequestFailure.NotOpen }
+    val notice =
+        when {
+            error.failure == RequestFailure.Cancelled -> InboxMessage.PromptCancelled
+            opensAt != null -> InboxMessage.NotOpen
+            else -> message
+        }
+    return copy(message = notice, opensAt = opensAt)
+}
 
 @Immutable data class SentDeadline(val freshness: Freshness, val at: Instant)
 

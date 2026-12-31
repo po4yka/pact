@@ -157,7 +157,7 @@
     <string name="rotation_failure">A kulcscserét nem sikerült befejezni. Ellenőrizze az eszközt és a fájlt, majd nyissa meg újra a mentett lépést.</string>
     <string name="rotation_deliver">Kulcscserefájl mentése vagy megosztása</string>
     <string name="remote_title">Névjegy hozzáadása távolról</string>
-    <string name="remote_start">Csak névjegy-ellenőrzés érhető el. Fizetésekhez találkozzanak személyesen. A meghívó 24 óráig érvényes. Privát módon ossza meg. Tartalmazza az eszköz nevét, azonosítóját és nyilvános kulcsait. A privát kulcsok itt maradnak. Ha eltávolítja a képernyőzárat, akár csak rövid időre is, a mentett névjegyei és kulcsai elvesznek, és nem állíthatók helyre.</string>
+    <string name="remote_start">A névjegy-ellenőrzés azonnal működik. A fizetési, szám- és számlakérések 24 óra után nyílnak meg. A családi kérésekhez személyes találkozó kell. A meghívó 24 óráig érvényes. Privát módon ossza meg. Tartalmazza az eszköz nevét, azonosítóját és nyilvános kulcsait. A privát kulcsok itt maradnak. Ha eltávolítja a képernyőzárat, akár csak rövid időre is, a mentett névjegyei és kulcsai elvesznek, és nem állíthatók helyre.</string>
     <string name="remote_create">Meghívó létrehozása</string>
     <string name="remote_open">.pactinvite fájl megnyitása</string>
     <string name="remote_shared">Kapott fájl áttekintése</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">2. ellenőrzés a 2-ből. Küldje el az új kódját ugyanabban az ellenőrzött csevegésben. Illessze be a másik személy új kódját.</string>
     <string name="remote_confirm">Tekintse át az eszközt és a tanút. A befejezéshez mindkét eszköznek alá kell írnia.</string>
     <string name="remote_receipt">A névjegy függőben van. Cseréljenek aláírt megerősítést az eredeti fájlcsevegésben. Mindkét személynek meg kell nyitnia a másik megerősítését.</string>
-    <string name="remote_saved">Mentve ezen az eszközön, kizárólag névjegy-ellenőrzésekhez. Kérdezze meg, hogy a másik személy is mentette-e Önt.</string>
+    <string name="remote_saved">Távoli névjegyként mentve ezen a készüléken. Kérdezze meg, hogy a másik személy is elmentette-e Önt.</string>
     <string name="remote_preview">Mindkét eszköz megegyezik a személyesen felvett névjegyeivel. Csak akkor írja alá, ha mindkét személyt ismeri, és ők kérték, hogy mutassa be őket.</string>
     <string name="remote_endorsed">Küldje el ezt az aláírt bemutatást mindkét személynek. Mindkettőjüknek Önt kell tanúként kiválasztania.</string>
     <string name="remote_expired">A meghívó lejárt. Kezdje újra.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">A másik személy kódja</string>
     <string name="remote_channel">Ezt a kódot egy korábban ellenőrzött, külön csevegésben kaptam</string>
     <string name="remote_check">Teljes kód összehasonlítása</string>
-    <string name="remote_sign">Ellenőrzés és aláírás, csak névjegy-ellenőrzésekhez</string>
+    <string name="remote_sign">Ellenőrzés és aláírás távoli névjegyként</string>
     <string name="remote_witness">Közös ismerős megkérése</string>
     <string name="remote_help">Küldje el ezt a kérést valakinek, aki mindkét eszközt személyesen ellenőrizte. Kérje meg, hogy a „Két személy bemutatása” lehetőséggel nyissa meg, és küldje el az aláírt fájlt Önnek és a másik személynek is.</string>
     <string name="remote_select">Válassza ki a tanút, és nyissa meg az aláírt fájlját</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">A következő lépés előtt ellenőrizze a mentett bemutatást.</string>
     <string name="pending_trust">A kérések szünetelnek. A Névjegyek lapon nyissa meg: Eszközök és helyreállítás kezelése → Bizalmi előzmények és jogosultságok.</string>
     <string name="pending_open">Megnyitás a Kérések lapon</string>
-    <string name="remote_limit">Csak névjegy-ellenőrzés, amíg nem találkoznak személyesen.</string>
+    <string name="remote_limit">További kérések 24 óra után nyílnak meg. A családi kérésekhez személyes találkozó kell.</string>
     <string name="confirm_create_proof">Bizonyíték létrehozása</string>
     <string name="confirm_share_revocation">Visszavonás megosztása</string>
     <string name="confirm_check_revocation">Visszavonás ellenőrzése</string>

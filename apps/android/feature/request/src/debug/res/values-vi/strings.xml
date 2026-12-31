@@ -156,7 +156,7 @@
     <string name="rotation_failure">Không hoàn tất được việc đổi khóa. Kiểm tra thiết bị và tệp, rồi mở lại bước đã lưu.</string>
     <string name="rotation_deliver">Lưu hoặc chia sẻ tệp đổi khóa</string>
     <string name="remote_title">Thêm liên hệ từ xa</string>
-    <string name="remote_start">Chỉ có kiểm tra liên hệ. Với thanh toán, hãy gặp trực tiếp. Lời mời có hiệu lực 24 giờ. Chia sẻ riêng tư. Lời mời chứa tên thiết bị, ID và khóa công khai của bạn. Khóa riêng ở lại đây. Nếu bạn gỡ khóa màn hình, dù chỉ trong thời gian ngắn, các liên hệ và khóa đã lưu sẽ bị mất và không thể khôi phục.</string>
+    <string name="remote_start">Kiểm tra liên hệ dùng được ngay. Yêu cầu về thanh toán, số và tài khoản mở sau 24 giờ. Yêu cầu trong gia đình cần gặp trực tiếp. Lời mời có hiệu lực 24 giờ. Chia sẻ riêng tư. Lời mời chứa tên thiết bị, ID và khóa công khai của bạn. Khóa riêng ở lại đây. Nếu bạn gỡ khóa màn hình, dù chỉ trong thời gian ngắn, các liên hệ và khóa đã lưu sẽ bị mất và không thể khôi phục.</string>
     <string name="remote_create">Tạo lời mời</string>
     <string name="remote_open">Mở tệp .pactinvite</string>
     <string name="remote_shared">Xem tệp đã nhận</string>
@@ -171,7 +171,7 @@
     <string name="remote_second">Kiểm tra 2 trên 2. Gửi mã mới của bạn trong cùng cuộc trò chuyện đã xác minh. Dán mã mới của người kia.</string>
     <string name="remote_confirm">Xem lại thiết bị và người làm chứng. Cả hai thiết bị phải ký để hoàn tất.</string>
     <string name="remote_receipt">Liên hệ đang chờ. Trao đổi xác nhận đã ký trong cuộc trò chuyện gửi tệp ban đầu. Cả hai người phải mở xác nhận của người kia.</string>
-    <string name="remote_saved">Đã lưu trên thiết bị này, chỉ để kiểm tra liên hệ. Hỏi xem người kia cũng đã lưu bạn chưa.</string>
+    <string name="remote_saved">Đã lưu trên thiết bị này dưới dạng liên hệ từ xa. Hỏi xem người kia đã lưu bạn chưa.</string>
     <string name="remote_preview">Cả hai thiết bị khớp với các liên hệ bạn đã gặp trực tiếp. Chỉ ký nếu bạn quen cả hai người và họ đã nhờ bạn giới thiệu.</string>
     <string name="remote_endorsed">Gửi bản giới thiệu đã ký này cho cả hai người. Mỗi người phải chọn bạn làm người làm chứng.</string>
     <string name="remote_expired">Lời mời này đã hết hạn. Hãy bắt đầu lại.</string>
@@ -180,7 +180,7 @@
     <string name="remote_paste">Mã từ người kia</string>
     <string name="remote_channel">Tôi đã nhận mã này trong một cuộc trò chuyện riêng mà tôi đã xác minh trước đó</string>
     <string name="remote_check">So sánh toàn bộ mã</string>
-    <string name="remote_sign">Kiểm tra và ký, chỉ để kiểm tra liên hệ</string>
+    <string name="remote_sign">Kiểm tra và ký với tư cách liên hệ từ xa</string>
     <string name="remote_witness">Nhờ một liên hệ chung</string>
     <string name="remote_help">Gửi yêu cầu này cho người đã kiểm tra cả hai thiết bị khi gặp mặt trực tiếp. Nhờ người đó mở bằng “Giới thiệu hai người” và gửi tệp đã ký cho cả hai bạn.</string>
     <string name="remote_select">Chọn người làm chứng và mở tệp đã ký của họ</string>
@@ -354,7 +354,7 @@
     <string name="pending_intro">Kiểm tra lượt giới thiệu đã lưu trước bước tiếp theo.</string>
     <string name="pending_trust">Yêu cầu đang tạm dừng. Trong Liên hệ, mở “Quản lý thiết bị và khôi phục” → “Lịch sử tin cậy và quyền”.</string>
     <string name="pending_open">Mở trong Yêu cầu</string>
-    <string name="remote_limit">Chỉ kiểm tra liên hệ cho đến khi bạn gặp trực tiếp.</string>
+    <string name="remote_limit">Thêm nhiều loại yêu cầu mở sau 24 giờ. Yêu cầu trong gia đình cần gặp trực tiếp.</string>
     <string name="confirm_create_proof">Tạo bằng chứng</string>
     <string name="confirm_share_revocation">Chia sẻ bản thu hồi</string>
     <string name="confirm_check_revocation">Kiểm tra bản thu hồi</string>

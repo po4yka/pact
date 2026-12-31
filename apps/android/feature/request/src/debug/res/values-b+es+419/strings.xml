@@ -157,7 +157,7 @@
     <string name="rotation_failure">No se pudo completar el cambio de clave. Comprueba el dispositivo y el archivo, y vuelve a abrir el paso guardado.</string>
     <string name="rotation_deliver">Guardar o compartir el archivo de cambio de clave</string>
     <string name="remote_title">Agregar un contacto a distancia</string>
-    <string name="remote_start">Solo están disponibles las comprobaciones de contacto. Para pagos, reúnanse en persona. Una invitación dura 24 horas. Compártela en privado. Contiene el nombre de tu dispositivo, el ID y las claves públicas. Las claves privadas permanecen aquí. Si quitas el bloqueo de pantalla, aunque sea por poco tiempo, los contactos guardados y las claves se pierden y no se pueden recuperar.</string>
+    <string name="remote_start">Las comprobaciones de contacto funcionan de inmediato. Las solicitudes de pago, número y cuenta se abren después de 24 horas. Las solicitudes familiares requieren reunirse en persona. Una invitación dura 24 horas. Compártela en privado. Contiene el nombre de tu dispositivo, el ID y las claves públicas. Las claves privadas permanecen aquí. Si quitas el bloqueo de pantalla, aunque sea por poco tiempo, los contactos guardados y las claves se pierden y no se pueden recuperar.</string>
     <string name="remote_create">Crear una invitación</string>
     <string name="remote_open">Abrir un archivo .pactinvite</string>
     <string name="remote_shared">Revisar el archivo recibido</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Comprobación 2 de 2. Envía tu código nuevo en el mismo chat verificado. Pega el código nuevo de la otra persona.</string>
     <string name="remote_confirm">Revisa el dispositivo y el testigo. Ambos dispositivos deben firmar para terminar.</string>
     <string name="remote_receipt">Contacto pendiente. Intercambien las confirmaciones firmadas en el chat de archivos original. Ambas personas deben abrir la otra confirmación.</string>
-    <string name="remote_saved">Guardado en este dispositivo solo para comprobaciones de contacto. Pregunta si la otra persona también te guardó.</string>
+    <string name="remote_saved">Guardado en este dispositivo como contacto remoto. Pregunta si la otra persona también te guardó.</string>
     <string name="remote_preview">Ambos dispositivos corresponden a tus contactos en persona. Firma solo si conoces a ambas personas y te pidieron que las presentes.</string>
     <string name="remote_endorsed">Envía esta presentación firmada a ambas personas. Cada una debe seleccionarte como testigo.</string>
     <string name="remote_expired">Esta invitación venció. Comienza de nuevo.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Código de la otra persona</string>
     <string name="remote_channel">Recibí este código en un chat aparte que verifiqué antes</string>
     <string name="remote_check">Compara el código completo</string>
-    <string name="remote_sign">Comprobar y firmar solo para comprobaciones de contacto</string>
+    <string name="remote_sign">Revisar y firmar como contacto remoto</string>
     <string name="remote_witness">Pedir ayuda a un contacto en común</string>
     <string name="remote_help">Envía esta solicitud a alguien que haya comprobado ambos dispositivos en persona. Pídele que la abra con “Presentar a dos personas” y que les envíe el archivo firmado a ustedes dos.</string>
     <string name="remote_select">Selecciona a tu testigo y abre su archivo firmado</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Revisa la presentación guardada antes del siguiente paso.</string>
     <string name="pending_trust">Las solicitudes están en pausa. En Contactos, abre “Administrar dispositivos y recuperación” → “Historial de confianza y permisos”.</string>
     <string name="pending_open">Abrir en Solicitudes</string>
-    <string name="remote_limit">Solo comprobaciones de contacto hasta que se reúnan en persona.</string>
+    <string name="remote_limit">Se abren más solicitudes después de 24 horas. Las solicitudes familiares requieren reunirse en persona.</string>
     <string name="confirm_create_proof">Crear la prueba</string>
     <string name="confirm_share_revocation">Compartir la revocación</string>
     <string name="confirm_check_revocation">Comprobar la revocación</string>

@@ -25,8 +25,10 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.SavedContact
+import java.time.Instant
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -42,6 +44,8 @@ private const val OTHER = "Other requests"
 private const val LATER = "Send a 24-hour contact check"
 private const val PAYMENT = "Payment request"
 private const val APPROVAL = "Ask for approval"
+private const val DETAILS = "Ask to confirm a number or account"
+private const val OPINION = "Ask for a payment opinion"
 private const val RECEIVE = "Receive a request or an answer"
 private const val PASTE = "Paste from a message"
 private const val OPEN = "Open a .pact file"
@@ -49,13 +53,19 @@ private const val SCAN = "Scan the request QR code"
 private const val SHARED = "Open shared data"
 private const val NOTICES = "Enable request notifications"
 
-private fun testContact(access: ContactAccess) =
+private fun testContact(
+    access: ContactAccess,
+    rotationPending: Boolean = false,
+    requestKinds: Set<RequestKind> = emptySet(),
+) =
     SavedContact(
         byteArrayOf(1),
         "Nino Beridze Pixel",
         "2abb36f1 76f54a93 9dff487d 7f9d6ac1 52d0a354 a0cad884 8b696dce 99ee1186",
         introduced = false,
         access = access,
+        rotationPending = rotationPending,
+        requestKinds = requestKinds,
     )
 
 /** The Requests destination: who the contact is, then what the user can send and receive. */
@@ -149,14 +159,99 @@ class ContactRequestsTest {
     }
 
     @Test
-    fun aContactForChecksOnlyHasNoOtherRequest() {
+    fun aContactForChecksOnlyHasOnlyContactChecks() {
         contact = testContact(ContactAccess.Checks)
         show()
-        compose.onNodeWithText(CHECK).assertIsDisplayed()
-        for (row in listOf(OTHER, LATER, PAYMENT, APPROVAL)) {
+        compose.assertOrder(CHECK, OTHER, LATER)
+        for (row in listOf(PAYMENT, APPROVAL, DETAILS, OPINION)) {
             compose.onNodeWithText(row).assertDoesNotExist()
         }
     }
+
+    /** A key change pauses the contact and keeps it selected, thus the screen reaches its guard. */
+    @Test
+    fun aPausedContactFromAMeetingHasNoOtherRequest() {
+        contact = testContact(ContactAccess.Ordinary, rotationPending = true)
+        show()
+        compose.onNodeWithText(contact.name).assertIsDisplayed()
+        for (row in listOf(OTHER, LATER)) compose.onNodeWithText(row).assertDoesNotExist()
+    }
+
+    @Test
+    fun aContactFromAMeetingHasTheRowsOfTheNewTypes() {
+        contact = testContact(ContactAccess.Ordinary, requestKinds = RequestKind.entries.toSet())
+        show()
+        compose.assertOrder(LATER, PAYMENT, DETAILS, OPINION, APPROVAL)
+    }
+
+    /** The types of a meeting stay closed for a remote contact, also after the wait. */
+    @Test
+    fun aRemoteContactGetsTheTypesThatAreOpen() {
+        contact =
+            remoteContact(
+                setOf(
+                    RequestKind.ContactCheck,
+                    RequestKind.ClaimConfirmation,
+                    RequestKind.DetailsConfirmation,
+                    RequestKind.PaymentOpinion,
+                ),
+                opensAt = null,
+            )
+        show()
+        compose.assertOrder(OTHER, LATER, PAYMENT, DETAILS, OPINION)
+        compose.onNodeWithText(APPROVAL).assertDoesNotExist()
+    }
+
+    @Test
+    fun aRemoteContactInItsWaitShowsWhenMoreOpens() {
+        contact =
+            remoteContact(setOf(RequestKind.ContactCheck), Instant.parse("2027-03-14T12:00:00Z"))
+        show()
+        compose.onNodeWithText(CHECK).assertIsDisplayed()
+        val note = hasText("requests open on", substring = true)
+        compose.onNode(note and hasText("2027", substring = true)).assertIsDisplayed()
+        compose.assertOrder(CHECK, OTHER, LATER)
+        for (row in listOf(PAYMENT, DETAILS, OPINION, APPROVAL)) {
+            compose.onNodeWithText(row).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun eachTypeFollowsItsOwnEntry() {
+        contact = remoteContact(setOf(RequestKind.DetailsConfirmation), opensAt = null)
+        show()
+        compose.onNodeWithText(DETAILS).assertIsDisplayed()
+        for (row in listOf(PAYMENT, OPINION)) compose.onNodeWithText(row).assertDoesNotExist()
+    }
+
+    @Test
+    fun aPausedContactGetsNoOtherRequest() {
+        contact =
+            remoteContact(
+                setOf(RequestKind.DetailsConfirmation),
+                Instant.EPOCH,
+                rotationPending = true,
+            )
+        show()
+        compose.onNodeWithText(contact.name).assertIsDisplayed()
+        for (row in listOf(OTHER, LATER, DETAILS)) compose.onNodeWithText(row).assertDoesNotExist()
+        compose.onNodeWithText("requests open on", substring = true).assertDoesNotExist()
+    }
+
+    private fun remoteContact(
+        kinds: Set<RequestKind>,
+        opensAt: Instant?,
+        rotationPending: Boolean = false,
+    ) =
+        SavedContact(
+            byteArrayOf(1),
+            "Nino Beridze Pixel",
+            "2abb36f1",
+            remote = "Signal",
+            rotationPending = rotationPending,
+            requestKinds = kinds,
+            opensAt = opensAt,
+        )
 
     @Test
     fun anOpenRequestHidesTheNewOnes() {

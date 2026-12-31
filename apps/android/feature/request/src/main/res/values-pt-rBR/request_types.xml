@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Verificação de número ou conta</string>
+    <string name="opinion_title">Opinião sobre um pagamento</string>
+    <string name="details_ask">Pedir confirmação de um número ou conta</string>
+    <string name="opinion_ask">Pedir uma opinião sobre um pagamento</string>
+    <string name="details_from">Verificação de número ou conta de %1$s</string>
+    <string name="details_for">Verificação de número ou conta para %1$s</string>
+    <string name="opinion_from">Pedido de opinião de %1$s</string>
+    <string name="opinion_for">Pedido de opinião para %1$s</string>
+    <string name="details_phone">Número de telefone</string>
+    <string name="details_account">Conta bancária</string>
+    <string name="details_phone_hint">Comece com + e o código do país. O Pact remove os espaços.</string>
+    <string name="details_note">Uma aprovação não altera nenhum contato e não salva número nem conta.</string>
+    <string name="opinion_requester">Quem está pedindo o dinheiro</string>
+    <string name="opinion_requester_hint">Escreva com suas palavras. O Pact não pode verificar.</string>
+    <string name="opinion_choose_person">Pergunte a alguém que não seja quem está pedindo o dinheiro.</string>
+    <string name="request_value_invalid">Verifique este valor e tente novamente.</string>
+    <string name="details_question_phone">Este é o seu número de telefone?</string>
+    <string name="details_question_account">Esta é a sua conta bancária?</string>
+    <string name="opinion_question">Você se opõe a esta transferência?</string>
+    <string name="details_approve_phone">Confirmar que este número é meu</string>
+    <string name="details_approve_account">Confirmar que esta conta é minha</string>
+    <string name="opinion_approve">Responder que não me oponho</string>
+    <string name="opinion_decline">Desaconselhar esta transferência</string>
+    <string name="opinion_not_permission">Sua resposta é uma opinião. Ela não autoriza o pagamento.</string>
+    <string name="details_confirm_phone">Você confirma que este é o seu número de telefone. O Pact não altera nenhum contato.</string>
+    <string name="details_confirm_account">Você confirma que esta é a sua conta bancária. O Pact não altera nenhum contato.</string>
+    <string name="opinion_confirm">Você responde que não se opõe a esta transferência. Isso não autoriza o pagamento.</string>
+    <string name="details_result_phone">O aparelho confirmou este número de telefone. O Pact não alterou o contato.</string>
+    <string name="details_result_account">O aparelho confirmou esta conta bancária. O Pact não alterou o contato.</string>
+    <string name="opinion_result">O aparelho não se opõe a esta transferência. É uma opinião. Ela não mostra que o pedido de dinheiro é verdadeiro.</string>
+    <string name="opinion_advice">O aparelho desaconselha esta transferência. Pare e fale com a pessoa por um meio que você já conhece.</string>
+    <string name="requests_open_on">Pedidos de pagamento, número e conta abrem em %1$s. Um encontro presencial os libera agora.</string>
+    <string name="request_not_open">Este tipo de pedido abre em %1$s. O contato foi adicionado à distância. Encontrem-se pessoalmente para liberar agora.</string>
+    <string name="request_not_open_title">Ainda não disponível</string>
+    <string name="details_recipient">Pergunte a %1$s se este número ou conta é dele.</string>
+    <string name="opinion_recipient">Peça a %1$s uma opinião sobre esta transferência.</string>
+    <string name="details_result">O aparelho confirmou o número ou a conta. O Pact não alterou o contato.</string>
+    <string name="history_no_objection">Sem objeção</string>
+    <string name="history_advised_against">Desaconselhado</string>
+    <string name="opinion_transfer_title">%1$s pode mostrar sua resposta a outras pessoas</string>
+    <string name="opinion_transfer_body">Quando você responde, este dispositivo assina sua resposta. %1$s guarda a resposta assinada e pode mostrá-la a outras pessoas. Essas pessoas podem conferir que este dispositivo a assinou. O Pact não pode retirar uma resposta assinada. O Pact não decide se uma resposta assinada tem efeito legal.</string>
+    <string name="opinion_transfer_short">%1$s pode mostrar sua resposta assinada a outras pessoas.</string>
+</resources>

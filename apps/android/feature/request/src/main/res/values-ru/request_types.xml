@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="details_title">Проверка номера или счёта</string>
+    <string name="opinion_title">Мнение о платеже</string>
+    <string name="details_ask">Попросить подтвердить номер или счёт</string>
+    <string name="opinion_ask">Спросить мнение о платеже</string>
+    <string name="details_from">Проверка номера или счёта от %1$s</string>
+    <string name="details_for">Проверка номера или счёта для %1$s</string>
+    <string name="opinion_from">Просьба о мнении от %1$s</string>
+    <string name="opinion_for">Просьба о мнении для %1$s</string>
+    <string name="details_phone">Номер телефона</string>
+    <string name="details_account">Банковский счёт</string>
+    <string name="details_phone_hint">Начните с + и кода страны. Pact уберёт пробелы.</string>
+    <string name="details_note">Подтверждение не меняет контакты и не сохраняет номер или счёт.</string>
+    <string name="opinion_requester">Кто просит деньги</string>
+    <string name="opinion_requester_hint">Напишите своими словами. Pact не может это проверить.</string>
+    <string name="opinion_choose_person">Спросите не того, кто просит деньги.</string>
+    <string name="request_value_invalid">Проверьте это значение и повторите попытку.</string>
+    <string name="details_question_phone">Это ваш номер телефона?</string>
+    <string name="details_question_account">Это ваш банковский счёт?</string>
+    <string name="opinion_question">Вы возражаете против этого перевода?</string>
+    <string name="details_approve_phone">Подтвердить, что это мой номер</string>
+    <string name="details_approve_account">Подтвердить, что это мой счёт</string>
+    <string name="opinion_approve">Ответить, что не возражаю</string>
+    <string name="opinion_decline">Отсоветовать этот перевод</string>
+    <string name="opinion_not_permission">Ваш ответ — это мнение. Он не разрешает платить.</string>
+    <string name="details_confirm_phone">Вы подтверждаете, что это ваш номер телефона. Pact не меняет контакты.</string>
+    <string name="details_confirm_account">Вы подтверждаете, что это ваш банковский счёт. Pact не меняет контакты.</string>
+    <string name="opinion_confirm">Вы отвечаете, что не возражаете против этого перевода. Это не разрешает платить.</string>
+    <string name="details_result_phone">Устройство подтвердило этот номер телефона. Pact не менял контакт.</string>
+    <string name="details_result_account">Устройство подтвердило этот банковский счёт. Pact не менял контакт.</string>
+    <string name="opinion_result">Устройство не возражает против этого перевода. Это мнение. Оно не показывает, что просьба о деньгах настоящая.</string>
+    <string name="opinion_advice">Устройство советует не делать этот перевод. Остановитесь и свяжитесь с человеком уже знакомым вам способом.</string>
+    <string name="requests_open_on">Запросы о платежах, номерах и счетах откроются %1$s. Личная встреча открывает их сразу.</string>
+    <string name="request_not_open">Этот тип запроса откроется %1$s. Контакт добавлен на расстоянии. Встретьтесь лично, чтобы открыть его сейчас.</string>
+    <string name="request_not_open_title">Ещё не открыто</string>
+    <string name="details_recipient">Спросите %1$s, принадлежит ли этот номер или счёт пользователю устройства.</string>
+    <string name="opinion_recipient">Спросите у %1$s мнение об этом переводе.</string>
+    <string name="details_result">Устройство подтвердило номер или счёт. Pact не менял контакт.</string>
+    <string name="history_no_objection">Без возражений</string>
+    <string name="history_advised_against">Не рекомендуется</string>
+    <string name="opinion_transfer_title">%1$s может показать ваш ответ другим</string>
+    <string name="opinion_transfer_body">Когда вы отвечаете, это устройство подписывает ваш ответ. %1$s сохраняет подписанный ответ и может показать его другим людям. Они могут проверить, что ответ подписало это устройство. Pact не может отозвать подписанный ответ. Pact не решает, имеет ли подписанный ответ юридическую силу.</string>
+    <string name="opinion_transfer_short">%1$s может показать другим ваш подписанный ответ.</string>
+</resources>

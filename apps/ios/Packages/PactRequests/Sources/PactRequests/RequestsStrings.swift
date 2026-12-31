@@ -51,7 +51,24 @@ public nonisolated enum ApprovalPromptReason {
 
     /// The localized reason of the prompt for `step` of `decision`. With one
     /// prompt the text has no step. With two prompts it names the step.
-    public static func text(for decision: ApprovalDecision, step: AuthorizationStep) -> String {
+    /// An answer to a request for a payment opinion is not an approval.
+    public static func text(
+        for decision: ApprovalDecision,
+        step: AuthorizationStep,
+        terms: ApprovalTerms? = nil
+    ) -> String {
+        if case .paymentOpinion = terms {
+            let answer = String(
+                localized: decision == .approve
+                    ? requestsText("Answer that I do not object")
+                    : requestsText("Advise against this transfer")
+            )
+            guard step.total > 1 else { return answer }
+            let count = String(
+                localized: requestsText("Step \(step.position) of \(step.total)")
+            )
+            return "\(answer). \(count)"
+        }
         let resource: LocalizedStringResource
         switch (decision, step.total > 1) {
         case (.approve, false): resource = requestsText("Approve the request")
@@ -78,7 +95,7 @@ extension RequesterTrust {
             StatusContent(
                 role: .attention,
                 symbolName: "exclamationmark.triangle",
-                label: requestsText("Remote · Contact checks only")
+                label: requestsText("Remote · Keys not checked in person")
             )
         case .introduced:
             StatusContent(
@@ -104,6 +121,8 @@ extension ApprovalReview {
         switch terms {
         case .contactCheck: requestsText("Answer the contact check")
         case .claimConfirmation: requestsText("Confirm that I asked for")
+        case .detailsConfirmation(let detail): detail.approveLabel
+        case .paymentOpinion: requestsText("Answer that I do not object")
         #if DEBUG
             case .family(let action):
                 action.kind == .collectChild
@@ -113,11 +132,26 @@ extension ApprovalReview {
         #endif
         }
     }
+
+    /// The decline button. For an opinion, a decline is advice against the transfer.
+    var declineLabel: LocalizedStringResource {
+        if case .paymentOpinion = terms { return requestsText("Advise against this transfer") }
+        return requestsText("Decline request")
+    }
+}
+
+/// The text for a request type that a remote contact cannot use yet
+/// (ADR-053, wait rule 5).
+nonisolated func notOpenText(_ date: Date) -> LocalizedStringResource {
+    requestsText(
+        "This request type opens on \(openingTime(date)). The contact was added remotely. Meet in person to open it now."
+    )
 }
 
 extension ApprovalError {
     var journalMessage: LocalizedStringResource {
         switch self {
+        case .notOpen(let date): notOpenText(date)
         case .outcomeUnknown: requestsText("Result unknown. Unlock and check the saved state.")
         case .cancelled:
             requestsText("The system prompt was canceled. Try again when you are ready.")

@@ -80,7 +80,7 @@ SPDX-FileCopyrightText = "Google LLC"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["apps/android/**/res/values-*/strings.xml", "apps/android/**/res/values-*/practice.xml"]
+path = ["apps/android/**/res/values-*/strings.xml", "apps/android/**/res/values-*/practice.xml", "apps/android/**/res/values-*/request_types.xml"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 SPDX-License-Identifier = "MPL-2.0"

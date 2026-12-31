@@ -177,7 +177,9 @@ class DirectoryToolsTest {
         stage = "reply"
         show()
         compose.onNodeWithText(REMOTE).assertDoesNotExist()
-        compose.onNodeWithText("Contact checks only", substring = true).assertIsDisplayed()
+        compose
+            .onNodeWithText("More requests open after 24 hours", substring = true)
+            .assertIsDisplayed()
         compose.onNodeWithText("Resume remote pairing").performClick()
         compose.runOnIdle { assertEquals(listOf(RemoteCommand.RESUME), commands) }
     }

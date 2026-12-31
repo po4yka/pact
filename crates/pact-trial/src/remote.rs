@@ -3,7 +3,11 @@
 //! Remote contact checks in persistent trial sessions. No carrier grants trust.
 
 mod flow;
+mod wait;
 mod wire;
+
+pub use wait::TrialRequestAccess;
+pub(crate) use wait::Wait;
 
 use crate::{
     TrialError::{Rejected, Stale},

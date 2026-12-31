@@ -157,7 +157,7 @@
     <string name="rotation_failure">Kunne ikke fullføre nøkkelbyttet. Kontroller enheten og filen, og åpne deretter det lagrede trinnet igjen.</string>
     <string name="rotation_deliver">Lagre eller del filen for nøkkelbytte</string>
     <string name="remote_title">Legg til en kontakt på avstand</string>
-    <string name="remote_start">Bare kontaktkontroller er tilgjengelige. Møt hverandre personlig for betalinger. En invitasjon varer i 24 timer. Del den privat. Den inneholder enhetsnavnet, ID-en og de offentlige nøklene dine. Private nøkler blir værende her. Hvis du fjerner skjermlåsen, selv for en kort stund, går de lagrede kontaktene og nøklene dine tapt og kan ikke gjenopprettes.</string>
+    <string name="remote_start">Kontaktkontroller virker med en gang. Forespørsler om betaling, nummer og konto åpnes etter 24 timer. Familieforespørsler krever at dere møtes personlig. En invitasjon varer i 24 timer. Del den privat. Den inneholder enhetsnavnet, ID-en og de offentlige nøklene dine. Private nøkler blir værende her. Hvis du fjerner skjermlåsen, selv for en kort stund, går de lagrede kontaktene og nøklene dine tapt og kan ikke gjenopprettes.</string>
     <string name="remote_create">Opprett invitasjon</string>
     <string name="remote_open">Åpne en .pactinvite-fil</string>
     <string name="remote_shared">Gå gjennom mottatt fil</string>
@@ -172,7 +172,7 @@
     <string name="remote_second">Kontroll 2 av 2. Send den nye koden din i den samme verifiserte chatten. Lim inn den nye koden fra den andre personen.</string>
     <string name="remote_confirm">Gå gjennom enheten og vitnet. Begge enhetene må signere for å fullføre.</string>
     <string name="remote_receipt">Kontakten er ikke lagt til ennå. Utveksle signerte bekreftelser i den opprinnelige filchatten. Begge personer må åpne den andres bekreftelse.</string>
-    <string name="remote_saved">Lagret på denne enheten bare for kontaktkontroller. Spør om den andre personen også har lagret deg.</string>
+    <string name="remote_saved">Lagret på denne enheten som en ekstern kontakt. Spør om den andre personen også lagret deg.</string>
     <string name="remote_preview">Begge enhetene samsvarer med kontaktene du verifiserte personlig. Signer bare hvis du kjenner begge personene og de har bedt deg om å introdusere dem.</string>
     <string name="remote_endorsed">Send denne signerte introduksjonen til begge personene. Hver av dem må velge deg som vitne.</string>
     <string name="remote_expired">Denne invitasjonen er utløpt. Start på nytt.</string>
@@ -181,7 +181,7 @@
     <string name="remote_paste">Kode fra den andre personen</string>
     <string name="remote_channel">Jeg fikk denne koden i en separat chat som jeg har verifisert tidligere</string>
     <string name="remote_check">Sammenlign hele koden</string>
-    <string name="remote_sign">Kontroller og signer bare for kontaktkontroller</string>
+    <string name="remote_sign">Kontroller og signer som ekstern kontakt</string>
     <string name="remote_witness">Spør en felles kontakt</string>
     <string name="remote_help">Send denne forespørselen til noen som har kontrollert begge enhetene ved personlig møte. Be vedkommende åpne den med «Introduser to personer» og sende den signerte filen til dere begge.</string>
     <string name="remote_select">Velg vitnet ditt og åpne den signerte filen fra vitnet</string>
@@ -355,7 +355,7 @@
     <string name="pending_intro">Kontroller den lagrede introduksjonen før neste trinn.</string>
     <string name="pending_trust">Forespørsler er satt på pause. Åpne Administrer enheter og gjenoppretting → Tillitshistorikk og tillatelser i Kontakter.</string>
     <string name="pending_open">Åpne i Forespørsler</string>
-    <string name="remote_limit">Bare kontaktkontroller til dere møtes personlig.</string>
+    <string name="remote_limit">Flere forespørsler åpnes etter 24 timer. Familieforespørsler krever at dere møtes personlig.</string>
     <string name="confirm_create_proof">Lag bevis</string>
     <string name="confirm_share_revocation">Del tilbakekalling</string>
     <string name="confirm_check_revocation">Kontroller tilbakekallingen</string>

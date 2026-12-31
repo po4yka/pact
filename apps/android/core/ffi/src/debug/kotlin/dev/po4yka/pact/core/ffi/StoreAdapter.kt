@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialHistory
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPayment
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRecoveryKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRecoveryTask
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRequestAccess
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStore
 import java.time.Instant
@@ -39,6 +40,7 @@ internal fun TrialContact.toModel(
     introduced: Boolean? = null,
     access: ContactAccess = ContactAccess.Ordinary,
     tasks: List<TrialRecoveryTask> = emptyList(),
+    requests: TrialRequestAccess? = null,
 ): SavedContact =
     SavedContact(
         relationshipId,
@@ -54,6 +56,8 @@ internal fun TrialContact.toModel(
                 it.kind == TrialRecoveryKind.ROTATION &&
                     it.relationshipId.contentEquals(relationshipId)
             },
+        requestKinds = requests?.kinds?.map { it.toModel() }?.toSet().orEmpty(),
+        opensAt = requests?.opensMillis?.let { Instant.ofEpochMilli(it.toLong()) },
     )
 
 internal fun TrialHistory.toModel(): RequestRecord =
