@@ -148,6 +148,96 @@ prio:
 deprio:
   regex "!Contact\( " | regex "!KU\( aenc\(" | regex "\b(I1|I1b|I2|R1|R2)\( "
 
+// The order for the secrecy of a challenge: first the knowledge of the
+// challenge, then the keys. The knowledge of a public key or of a hash is
+// last, because the attacker can always compute it and it never gives a
+// contradiction.
+tactic: secret
+presort: s
+prio:
+  regex "∥"
+prio:
+  regex "!KU\( ~ch"
+prio:
+  regex "Register\( " | regex "SentChal\( "
+prio:
+  regex "!KU\( ~sk"
+prio:
+  regex "\b(I1|I1b|I2|R1|R2|AdmA1|AdmN1|AdmN2)\( "
+prio:
+  regex "!KU\( sign\("
+prio:
+  regex "!KU\( aenc\("
+deprio:
+  regex "!KU\( pk\(" | regex "!KU\( h\(" | regex "!KU\( ~(did|rt|m|aid|eid|pid|n[IR]|rel|skB)"
+
+// The order for the possession of the encryption key: the signed message with
+// the challenge first, then the other goals of the secrecy order.
+tactic: possess
+presort: s
+prio:
+  regex "∥"
+prio:
+  regex "!KU\( ~ch"
+prio:
+  regex "!KU\( (aenc|sign)\([\s\S]*'12'"
+prio:
+  regex "Register\( " | regex "SentChal\( "
+prio:
+  regex "!KU\( ~sk"
+prio:
+  regex "\b(I1|I1b|I2|R1|R2|AdmA1|AdmN1|AdmN2)\( "
+prio:
+  regex "!KU\( sign\("
+prio:
+  regex "!KU\( aenc\("
+deprio:
+  regex "!KU\( pk\(" | regex "!KU\( h\(" | regex "!KU\( ~(did|rt|m|aid|eid|pid|n[IR]|rel|skB)"
+
+// The order for the weak secrecy of the challenge of the initiator: the
+// message that the device sends first (it shows that the challenge is from
+// the initiator), then the goals with a challenge.
+tactic: secret2
+presort: s
+prio:
+  regex "∥" | regex "Sent\( "
+prio:
+  regex "!KU\( ~ch"
+prio:
+  regex "Challenge\( " | regex "SentChal\( " | regex "Register\( "
+prio:
+  regex "!KU\( (aenc|sign)\([\s\S]*~ch"
+prio:
+  regex "!KU\( ~sk"
+prio:
+  regex "\b(I1|I1b|I2|R1|R2)\( "
+prio:
+  regex "!KU\( sign\(" | regex "!KU\( aenc\("
+deprio:
+  regex "!KU\( pk\(" | regex "!KU\( h\(" | regex "!KU\( ~(did|rt|m|aid|eid|pid|n[IR]|rel|skB)"
+
+// The same for the challenge of the responder: the message 13 of the
+// responder first. The messages of the initiator are last: they do not carry
+// this challenge.
+tactic: secretR
+presort: s
+prio:
+  regex "∥"
+prio:
+  regex "!KU\( ~chR"
+prio:
+  regex "Challenge\( " | regex "SentChal\( " | regex "Register\( "
+prio:
+  regex "!KU\( (aenc|sign)\([\s\S]*'2', ~chR"
+prio:
+  regex "!KU\( ~sk"
+prio:
+  regex "\b(I1|I1b|I2|R1|R2)\( "
+prio:
+  regex "!KU\( sign\(" | regex "!KU\( aenc\("
+deprio:
+  regex "!KU\( (aenc|sign)\([\s\S]*('14'|'1', ~ch)" | regex "!KU\( pk\(" | regex "!KU\( h\(" | regex "!KU\( ~(did|rt|m|aid|eid|pid|n[IR]|rel|skB)"
+
 tactic: relationship
 presort: s
 prio:
@@ -411,7 +501,7 @@ lemma adm_possession_approval [heuristic={pact}, hide_lemma=challenge_sources]:
    & not(Ex #r. RevealA(dN) @ #r)
    ==> Ex #s. AdmSigned(dN, '14', ah) @ #s & #s < #i"
 
-lemma adm_possession_encryption [heuristic={pact}, hide_lemma=challenge_sources]:
+lemma adm_possession_encryption [heuristic={possess}, hide_lemma=challenge_sources]:
   "All dA bhN ah ch Q dN #i #g.
      AdmProven(dA, bhN, ah, ch) @ #i
    & Register(Q, dN, bhN) @ #g
@@ -420,7 +510,7 @@ lemma adm_possession_encryption [heuristic={pact}, hide_lemma=challenge_sources]
    ==> Ex #s. AdmDecrypted(dN, ch) @ #s & #s < #i"
 
 // The challenge is secret until the admitting device publishes the evidence.
-lemma adm_challenge_secrecy [heuristic={pact}]:
+lemma adm_challenge_secrecy [heuristic={secret}]:
   "All dA P bhN ch Q dN #i #g #k.
      AdmChallenge(dA, P, bhN, ch) @ #i
    & Register(Q, dN, bhN) @ #g
@@ -790,6 +880,27 @@ lemma challenge_secrecy [heuristic={pact}]:
    & not(Ex #r. RevealE(d) @ #r)
    & not(Ex #r. RevealE(dP) @ #r)
    ==> not(Ex #k. K(ch) @ #k)"
+
+// The part of the secrecy of the challenge that the prover proves: the
+// attacker knows a challenge only after the honest peer device decrypted it,
+// or with the encryption key of a device. The lemmas split by the role of the
+// device that made the challenge (the fourth part of the message that it
+// sends, 1 for the initiator and 2 for the responder). They are not used
+// by other lemmas. What is missing for challenge_secrecy is the echo: the
+// peer device sends the challenge back, encrypted for the device that made it.
+lemma challenge_flow_initiator [heuristic={secret2}, use_induction]:
+  "All d P bh ch tr Q dP #i #g #k.
+     Challenge(d, P, bh, ch) @ #i & Sent(d, tr, '13', '1') @ #i
+   & Register(Q, dP, bh) @ #g & K(ch) @ #k
+   ==> (Ex #c. Corrupt(Q) @ #c) | (Ex #r. RevealE(dP) @ #r)
+     | (Ex #s. Decrypted(dP, ch) @ #s & #s < #k)"
+
+lemma challenge_flow_responder [heuristic={secretR}, hide_lemma=challenge_sources]:
+  "All d P bh ch tr Q dP #i #g #k.
+     Challenge(d, P, bh, ch) @ #i & Sent(d, tr, '13', '2') @ #i
+   & Register(Q, dP, bh) @ #g & K(ch) @ #k
+   ==> (Ex #c. Corrupt(Q) @ #c) | (Ex #r. RevealE(dP) @ #r)
+     | (Ex #s. Decrypted(dP, ch) @ #s & #s < #k)"
 
 // A device never accepts a message that it signed itself.
 lemma no_reflection:

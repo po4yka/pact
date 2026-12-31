@@ -31,17 +31,26 @@ mkdir -p "$results"
 
 print_failures() {
     echo "== Test failures in $1"
-    xcrun xcresulttool get test-results summary --path "$1" --compact |
+    xcrun xcresulttool get test-results tests --path "$1" --compact |
         python3 -c '
 import json
 import sys
 
-failures = json.load(sys.stdin).get("testFailures", [])
-for failure in failures:
-    name = failure.get("testIdentifierString") or failure.get("testName", "?")
-    print(name + ": " + failure.get("failureText", ""))
-if not failures:
-    print("No test failed. Read the xcodebuild output above.")
+
+def failures(node, test="?"):
+    if node.get("nodeType") == "Test Case":
+        test = node.get("nodeIdentifier") or node.get("name", "?")
+    if node.get("nodeType") == "Failure Message":
+        source = node.get("sourceLocation") or {}
+        name = source.get("filePath", "").rsplit("/", 1)[-1]
+        place = " (" + name + ":" + str(source.get("lineNumber", "?")) + ")" if name else ""
+        yield test + place + ": " + node.get("name", "")
+    for child in node.get("children", []):
+        yield from failures(child, test)
+
+
+found = [line for node in json.load(sys.stdin).get("testNodes", []) for line in failures(node)]
+print("\n".join(found) or "No test failed. Read the xcodebuild output above.")
 ' || echo "The result bundle has no readable summary."
 }
 

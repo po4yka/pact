@@ -17,6 +17,17 @@ struct FingerprintClip {
 
     func write(to pasteboard: UIPasteboard) {
         pasteboard.setItems(items, options: options)
+        Self.last = (pasteboard.name, pasteboard.changeCount)
+    }
+
+    /// The pasteboard and its change count after the last copy.
+    private static var last: (UIPasteboard.Name, Int)?
+
+    /// True until another copy replaces the clip. This does not read the clip, so the system shows
+    /// no message. A restart of Pact forgets the copy.
+    static func isLast(on pasteboard: UIPasteboard) -> Bool {
+        guard let last else { return false }
+        return last == (pasteboard.name, pasteboard.changeCount)
     }
 }
 
