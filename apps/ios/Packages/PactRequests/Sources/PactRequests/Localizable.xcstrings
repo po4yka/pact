@@ -65033,7 +65033,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "בקשת תשלום, נשלחה אל ⁨%@⁩"
+            "value" : "בקשת תשלום, מופנית אל ⁨%@⁩"
           }
         },
         "hi" : {
@@ -65135,7 +65135,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gönderilen ödeme isteği: %@"
+            "value" : "Giden ödeme isteği: %@"
           }
         },
         "uk" : {
@@ -86998,7 +86998,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פעולה משפחתית, נשלחה אל ⁨%@⁩"
+            "value" : "פעולה משפחתית, מופנית אל ⁨%@⁩"
           }
         },
         "hi" : {
@@ -87380,7 +87380,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצעה לצירוף מכשיר, נשלחה אל ⁨%@⁩"
+            "value" : "הצעה לצירוף מכשיר, מופנית אל ⁨%@⁩"
           }
         },
         "hi" : {
@@ -87762,7 +87762,7 @@
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הצעה לביטול אמון במכשיר, נשלחה אל ⁨%@⁩"
+            "value" : "הצעה לביטול אמון במכשיר, מופנית אל ⁨%@⁩"
           }
         },
         "hi" : {
@@ -142537,13 +142537,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Række %lld er forskellig."
+            "value" : "Række %lld afviger."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeile %lld ist unterschiedlich."
+            "value" : "Zeile %lld weicht ab."
           }
         },
         "el" : {
@@ -142728,7 +142728,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Række %lld er ens."
+            "value" : "Række %lld stemmer overens."
           }
         },
         "de" : {
@@ -143427,7 +143427,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Это не полный код. Скопируйте все 64 символа кода, который прислал ваш контакт."
+            "value" : "Это не полный код. Скопируйте все 64 знака кода, который прислал ваш контакт."
           }
         },
         "sv" : {
@@ -143874,7 +143874,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forskellige rækker: %@. Den indsatte kode er ikke den kode, som Pact har gemt for denne kontakt. Brug ikke den indsatte kode. Mød din kontakt, og sammenlign koderne på begge telefoner."
+            "value" : "Rækker, der afviger: %@. Den indsatte kode er ikke den kode, som Pact har gemt for denne kontakt. Brug ikke den indsatte kode. Mød din kontakt, og sammenlign koderne på begge telefoner."
           }
         },
         "de" : {
@@ -143910,7 +143910,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lignes différentes : %@. Le code collé n’est pas le code que Pact a enregistré pour ce contact. N’utilisez pas le code collé. Rencontrez votre contact et comparez les codes sur les deux téléphones."
+            "value" : "Lignes différentes : %@. Le code collé n’est pas le code que Pact a enregistré pour ce contact. N’utilisez pas le code collé. Rencontrez votre contact et comparez les codes sur les deux téléphones."
           }
         },
         "he" : {
@@ -143970,19 +143970,19 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Forskjellige rader: %@. Den innlimte koden er ikke koden som Pact har lagret for denne kontakten. Ikke bruk den innlimte koden. Møt kontakten din, og sammenlign kodene på begge telefonene."
+            "value" : "Rader som avviker: %@. Den innlimte koden er ikke koden som Pact har lagret for denne kontakten. Ikke bruk den innlimte koden. Møt kontakten din, og sammenlign kodene på begge telefonene."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verschillende rijen: %@. De geplakte code is niet de code die Pact voor dit contact heeft opgeslagen. Gebruik de geplakte code niet. Spreek af met je contact en vergelijk de codes op beide telefoons."
+            "value" : "Rijen die verschillen: %@. De geplakte code is niet de code die Pact voor dit contact heeft opgeslagen. Gebruik de geplakte code niet. Spreek af met je contact en vergelijk de codes op beide telefoons."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Różne wiersze: %@. Wklejony kod nie jest kodem, który Pact zapisał dla tego kontaktu. Nie używaj wklejonego kodu. Spotkaj się z kontaktem i porównajcie kody na obu telefonach."
+            "value" : "Wiersze, które się różnią: %@. Wklejony kod nie jest kodem, który Pact zapisał dla tego kontaktu. Nie używaj wklejonego kodu. Spotkaj się z kontaktem i porównajcie kody na obu telefonach."
           }
         },
         "pt-BR" : {
@@ -144006,13 +144006,13 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Olika rader: %@. Den inklistrade koden är inte koden som Pact har sparat för den här kontakten. Använd inte den inklistrade koden. Träffa din kontakt och jämför koderna på båda telefonerna."
+            "value" : "Rader som skiljer sig: %@. Den inklistrade koden är inte koden som Pact har sparat för den här kontakten. Använd inte den inklistrade koden. Träffa din kontakt och jämför koderna på båda telefonerna."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แถวที่แตกต่าง: %@ รหัสที่วางไม่ใช่รหัสที่ Pact บันทึกไว้สำหรับผู้ติดต่อนี้ อย่าใช้รหัสที่วาง พบผู้ติดต่อของคุณและเปรียบเทียบรหัสบนโทรศัพท์ทั้งสองเครื่อง"
+            "value" : "มีแถวที่แตกต่าง (%@) รหัสที่วางไม่ใช่รหัสที่ Pact บันทึกไว้สำหรับผู้ติดต่อนี้ อย่าใช้รหัสที่วาง พบผู้ติดต่อของคุณและเปรียบเทียบรหัสบนโทรศัพท์ทั้งสองเครื่อง"
           }
         },
         "tr" : {
