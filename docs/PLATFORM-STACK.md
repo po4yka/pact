@@ -115,6 +115,7 @@ The versions of Navigation 3 and of the `ViewModel` scope of an entry (`lifecycl
 The versions of Hilt and of Hilt ViewModel for Compose are in `apps/android/gradle/libs.versions.toml`.
 
 - The annotation processors run with KSP. The build has no kapt, because KSP cannot see the types that kapt generates.
+- `apps/android/gradle.properties` sets `ksp.classloader.cache.processors` to `false`, so each KSP task loads the processors in its own class loader. With one shared class loader, the default of KSP 2.3.16, two parallel Hilt tasks can deadlock in class initialization, and the build never ends. Dagger recommends this setting ([google/dagger#5467](https://github.com/google/dagger/issues/5467)).
 - `hiltViewModel()` comes from `hilt-lifecycle-viewmodel-compose`. `hilt-navigation-compose` is for Navigation 2 and is not used.
 - A `ViewModel` that needs its navigation key uses assisted injection: `@HiltViewModel(assistedFactory = …)`, an `@AssistedInject` constructor with an `@Assisted` key, and `hiltViewModel<VM, VM.Factory>(creationCallback = { it.create(key) })` in the entry.
 - Hilt modules in `:core:platform` provide the native providers of [ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces). A provider that cannot work on the device is not replaced by a weaker one. It reports the unsupported capability.
