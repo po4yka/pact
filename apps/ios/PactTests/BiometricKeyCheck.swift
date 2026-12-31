@@ -6,9 +6,13 @@ import LocalAuthentication
 import Security
 import Testing
 
+@testable import PactPlatform
+
 /// Check 1 of ADR-054: does a Secure Enclave key with `biometryCurrentSet` still sign after a
 /// change of the biometric set. The steps are in docs/DEVICE-TEST-PLAN.md. A refusal of the system
-/// is a result: the test prints it and passes.
+/// is a result: the test prints it and passes. The values `app-make`, `app-sign` and `app-delete` do
+/// the same steps with `BiometricApprovalKey`, the key of the application, in its own Keychain
+/// service (ADR-054, platform layers).
 nonisolated struct BiometricKeyCheck {
     @Test(.enabled(if: phase != nil))
     @concurrent
@@ -23,7 +27,39 @@ nonisolated struct BiometricKeyCheck {
         case "delete":
             try FileManager.default.removeItem(at: file)
             say("deleted")
-        default: Issue.record("Set PACT_BIOMETRIC_CHECK to make, sign or delete")
+        case "app-make":
+            try appKey.delete()
+            attempt("app make") { try appKey.create().quantum.count }
+            appSign()
+        case "app-sign": appSign()
+        case "app-delete":
+            try appKey.delete()
+            say("app key deleted")
+        default:
+            Issue.record("Set PACT_BIOMETRIC_CHECK to make, sign, delete or an app- value")
+        }
+    }
+
+    private func appSign() {
+        attempt("app state before") { try appKey.state() }
+        prompted("app p256 sign") { context in
+            let signature = try appKey.signClassic(message, reason: "p256", context: context)
+            let key = try P256.Signing.PublicKey(x963Representation: appKey.publicKeys().classic)
+            return key.isValidSignature(try .init(derRepresentation: signature), for: message)
+        }
+        prompted("app mldsa87 sign") { context in
+            let signature = try appKey.signQuantum(message, reason: "mldsa87", context: context)
+            let key = try MLDSA87.PublicKey(rawRepresentation: appKey.publicKeys().quantum)
+            return key.isValidSignature(signature, for: message)
+        }
+        attempt("app state after") { try appKey.state() }
+    }
+
+    private func attempt<T>(_ step: String, _ body: () throws -> T) {
+        do {
+            say("\(step): \(try body())")
+        } catch {
+            say("\(step): FAILED, \(describe(error))")
         }
     }
 
@@ -69,7 +105,7 @@ nonisolated struct BiometricKeyCheck {
         let saved = try PropertyListDecoder().decode(Saved.self, from: data)
         say("keys made on: \(saved.system)")
         compare(saved, "before signing")
-        attempt("p256 sign") { context in
+        prompted("p256 sign") { context in
             let key = try SecureEnclave.P256.Signing.PrivateKey(
                 dataRepresentation: saved.classic,
                 authenticationContext: context
@@ -78,7 +114,7 @@ nonisolated struct BiometricKeyCheck {
             return key.publicKey.isValidSignature(signature, for: message)
         }
         if let handle = saved.quantum {
-            attempt("mldsa87 sign") { context in
+            prompted("mldsa87 sign") { context in
                 let key = try SecureEnclave.MLDSA87.PrivateKey(
                     dataRepresentation: handle,
                     authenticationContext: context
@@ -93,7 +129,7 @@ nonisolated struct BiometricKeyCheck {
     }
 
     /// One prompt for each signature, as for the approval keys.
-    private func attempt(_ step: String, _ body: (LAContext) throws -> Bool) {
+    private func prompted(_ step: String, _ body: (LAContext) throws -> Bool) {
         let context = LAContext()
         context.localizedReason = step
         do {
@@ -139,8 +175,72 @@ nonisolated struct BiometricKeyCheck {
     }
 }
 
+/// The Keychain item of `BiometricApprovalKey`. No test shows a prompt. The simulator stores such
+/// an item only with an enrolled biometric.
+nonisolated struct BiometricKeyItemTests {
+    private let service = "dev.po4yka.pact.tests.\(UUID().uuidString)"
+    private let record = BiometricApprovalKey.Record(
+        classic: Data([1]),
+        quantum: Data([2]),
+        biometrics: Data([3])
+    )
+
+    private var key: BiometricApprovalKey { BiometricApprovalKey(service: service) }
+
+    /// The simulator makes Secure Enclave keys only without a biometric rule. Such keys show what
+    /// `create` does with an item that is there.
+    @Test(.enabled(if: deviceAllows(.deviceOwnerAuthenticationWithBiometrics)))
+    func aKeyThatDidNotEndStaysAndItsItemKeepsTheEnd() throws {
+        defer { try? key.delete() }
+        #expect(try key.state() == .absent)
+        let classic = try SecureEnclave.P256.Signing.PrivateKey()
+        let made = BiometricApprovalKey.Record(
+            classic: classic.dataRepresentation,
+            quantum: try SecureEnclave.MLDSA87.PrivateKey().dataRepresentation,
+            biometrics: Data([3])
+        )
+        try key.add(made)
+        #expect(try key.create().classic == classic.publicKey.x963Representation)
+        #expect(try key.read() == made)
+
+        var ended = made
+        ended.ended = true
+        key.keep(ended)
+        #expect(try key.state() == .ended)
+        key.keep(.init(classic: Data([9]), quantum: Data([9]), biometrics: Data([3])))
+        #expect(try key.read() == ended)
+
+        try key.delete()
+        try key.delete()
+        key.keep(ended)
+        #expect(try key.state() == .absent)
+    }
+
+    /// The share extension can write to the Keychain through the App Group (ADR-056).
+    @Test(.enabled(if: deviceAllows(.deviceOwnerAuthentication)))
+    func anItemOfTheAppGroupIsRejected() throws {
+        defer { try? key.delete() }
+        let item: [CFString: Any] = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: service,
+            kSecAttrAccount: "approval",
+            kSecAttrSynchronizable: false,
+            kSecUseDataProtectionKeychain: true,
+            kSecAttrAccessGroup: "group.dev.po4yka.pact",
+            kSecValueData: try PropertyListEncoder().encode(record),
+        ]
+        try #require(SecItemAdd(item as CFDictionary, nil) == errSecSuccess)
+        #expect(throws: BiometricKeyError.unavailable) { try key.read() }
+    }
+}
+
+nonisolated private func deviceAllows(_ policy: LAPolicy) -> Bool {
+    unsafe LAContext().canEvaluatePolicy(policy, error: nil)
+}
+
 nonisolated private let phase = ProcessInfo.processInfo.environment["PACT_BIOMETRIC_CHECK"]
 nonisolated private let message = Data("Pact ADR-054 check 1".utf8)
+nonisolated private let appKey = BiometricApprovalKey(service: "dev.po4yka.pact.check.biometric")
 
 nonisolated private struct Saved: Codable {
     let classic: Data

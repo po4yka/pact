@@ -111,6 +111,7 @@ extension XCTestCase {
             !$0.isEmpty
         }
         for attempt in 1...3 {
+            if types.contains(.contrast) { try scrollPastSlivers(app) }
             do {
                 for part in parts {
                     try app.performAccessibilityAudit(for: part, handler)
@@ -120,6 +121,43 @@ extension XCTestCase {
                 reset()
             }
         }
+    }
+
+    /// Scrolls the page until no element is at the edge of the screen as `leavesSliver` says.
+    /// The contrast check crops the screenshot at the frame of an element, grown on each side by
+    /// 1/330 of the long side of the screen. On iOS 27, the color routine of Apple does not
+    /// return from a crop that is less than 5 px high, for example of a label that ends 2 pt
+    /// above the screen. The audit then fails with error -56, a thread of testmanagerd spins for
+    /// the rest of the run, and the later tests time out.
+    @MainActor
+    static func scrollPastSlivers(_ app: XCUIApplication) throws {
+        let screen = app.windows.firstMatch.frame
+        for drags in 0...3 {
+            var pending: [any XCUIElementSnapshot] = [try app.snapshot()]
+            var found: (any XCUIElementSnapshot)?
+            while found == nil, let node = pending.popLast() {
+                pending += node.children
+                if !node.label.isEmpty, leavesSliver(node.frame, on: screen) { found = node }
+            }
+            guard let found else { return }
+            guard drags < 3 else {
+                let message = "\(found.label) stays at the edge of the screen: \(found.frame)"
+                throw NSError(
+                    domain: "PactUITests",
+                    code: 1,
+                    userInfo: [NSLocalizedDescriptionKey: message]
+                )
+            }
+            dragPage(app, up: found.frame.midY > screen.midY, by: 30)
+        }
+    }
+
+    /// True if the crop that the contrast check takes for `frame` has less than 3 pt, but more
+    /// than nothing, of its height on the screen. 5 px are 2.5 pt on a 2x screen.
+    nonisolated static func leavesSliver(_ frame: CGRect, on screen: CGRect) -> Bool {
+        let outset = max(screen.width, screen.height) / 330
+        let shown = frame.insetBy(dx: -outset, dy: -outset).intersection(screen)
+        return shown.height > 0 && shown.height < 3
     }
 
     /// True for the error of an audit that did not complete in time.
@@ -249,14 +287,14 @@ extension XCTestCase {
         return "\(issue.compactDescription) (\(element?.label ?? "-"))"
     }
 
-    /// Scrolls the page by 200 pt without momentum. The audit after it needs a still page: during
-    /// a scroll, the contrast check measures blurred text.
+    /// Scrolls the page by `distance` points without momentum. The audit after it needs a still
+    /// page: during a scroll, the contrast check measures blurred text.
     @MainActor
-    static func dragPage(_ app: XCUIApplication, up: Bool) {
+    static func dragPage(_ app: XCUIApplication, up: Bool, by distance: CGFloat = 200) {
         let start = app.windows.firstMatch.coordinate(
             withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)
         )
-        let end = start.withOffset(CGVector(dx: 0, dy: up ? -200 : 200))
+        let end = start.withOffset(CGVector(dx: 0, dy: up ? -distance : distance))
         start.press(
             forDuration: 0.1,
             thenDragTo: end,

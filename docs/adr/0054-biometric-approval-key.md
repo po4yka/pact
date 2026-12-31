@@ -2,7 +2,7 @@
 
 # ADR-054: Optional biometric approval key
 
-- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Tests of the Rust code cover the rejections of [check 2](#checks-before-acceptance), but not the revocation, because no release code applies a revocation yet. No build of the applications offers the key. [Check 1](#results-of-check-1) passed on an iPhone with Face ID on 29 December 2026. Its repetition after a system update and its Android part are open.
+- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Tests of the Rust code cover the rejections of [check 2](#checks-before-acceptance), but not the revocation, because no release code applies a revocation yet. Since 30 December 2026 both applications have [platform layers](#platform-layers) with code for the key, but no build of the applications offers it. [Check 1](#results-of-check-1) passed on an iPhone with Face ID on 29 December 2026. Its repetition after a system update and its Android part are open.
 - Date: 2026-12-26
 - Register: no row yet. [Text for other documents](#text-for-other-documents) has the row for ARCHITECTURE.md §20.
 
@@ -141,7 +141,7 @@ Nothing changes for this person. The option stays off, the offer carries null, a
 | Which biometrics work | Face ID and Touch ID | Class 3 only. A Class 2 face unlock cannot use a key with one authorization for each use ([AOSP](https://source.android.com/docs/security/features/biometric)) |
 | Face without an action of the person | Face ID asks for attention, and the person can turn this off | `BiometricPrompt` asks for a confirmation press by default, but this is a hint that the system can ignore ([Android](https://developer.android.com/reference/android/hardware/biometrics/BiometricPrompt.Builder)) |
 | Evidence of the key policy for another device | None found | Attestation shows the type of authentication, not the reaction to an enrollment |
-| Cause of a failure | The signature fails with a general error and no prompt ([check 1](#results-of-check-1)). `LAContext` gives a state hash of the biometric set, but the hash can also change with no change of the set (check 1) | `KeyPermanentlyInvalidatedException` ([Android](https://developer.android.com/reference/android/security/keystore/KeyPermanentlyInvalidatedException)). The current store maps each Keystore error to one kind, so it needs a new kind |
+| Cause of a failure | The signature fails with a general error and no prompt ([check 1](#results-of-check-1)). `LAContext` gives a state hash of the biometric set, but the hash can also change with no change of the set (check 1) | `KeyPermanentlyInvalidatedException` ([Android](https://developer.android.com/reference/android/security/keystore/KeyPermanentlyInvalidatedException)). `BiometricKeyStore` reports it as its own exception |
 | Theft protection of the system | [Stolen Device Protection](https://support.apple.com/en-us/120340), by default only away from familiar locations | [Identity Check](https://support.google.com/android/answer/15146908), on some phones and only outside trusted places |
 
 The theft protections of the last row make it harder for a thief to use the passcode away from home. By default they do not apply at home, where a family member can know the passcode. Pact does not check them, so they do not replace the key.
@@ -224,6 +224,27 @@ The [biometric key check](../DEVICE-TEST-PLAN.md#biometric-key-check-adr-054-che
 - **Alternate appearance.** One person did the run, so the alternate appearance in I2 was a second scan of the same face, not the face of a second person. The keys failed before the phone looked at a face, thus the result does not depend on whose face it is.
 - **Cause of a failure.** Each failure is the general error `CryptoTokenKit` -3. It does not name the biometrics. The key stops without the help of Pact, so Pact needs the state hash only to tell the person why.
 - **Not run.** The repetition after a system update, an iPhone with Touch ID, and an Android phone. A rehearsal on an Android 17 emulator is not a result: a P-256 key in software behaved as the [test plan](../DEVICE-TEST-PLAN.md#android-phone) expects in A1 to A6, and the emulator could not make the ML-DSA-87 key.
+
+## Platform layers
+
+`BiometricApprovalKey` in [`PactPlatform`](../../apps/ios/Packages/PactPlatform/Sources/PactPlatform/BiometricApprovalKey.swift) and `BiometricKeyStore` in [`:core:platform`](../../apps/android/core/platform/src/main/kotlin/dev/po4yka/pact/core/platform/BiometricKeyStore.kt) make the key, sign with it, tell its state and delete it. No code of the applications calls them: the connection to the pairing, the answers, the setting and the texts is open. The feature is not complete.
+
+| Topic | iOS | Android |
+| --- | --- | --- |
+| Prompt | The layer shows one prompt for each signature, with no passcode button. The caller gives a new `LAContext` and can invalidate it | The caller shows one prompt for each signature and allows only a strong biometric |
+| State without a prompt | Absent, ready, unconfirmed or ended | Absent, ready or ended |
+| A key that ended | A signature that fails after a passed biometric check with `CryptoTokenKit` -3, or with its error for an invalidated device key, while the state hash differs from the hash at the creation. The layer keeps this result. A phone with no enrolled biometric also has an ended key | `KeyPermanentlyInvalidatedException` becomes `BiometricKeyEndedException` |
+| Cancel and lockout | Their own errors | Results of the prompt, not of the key store |
+| A new key | Replaces an absent or ended key only, so that no call breaks a key that contacts hold | The same |
+
+An iPhone has no tested way to tell without a prompt that a key ended. A changed state hash alone gives **unconfirmed**, because a system update can change the value ([check 1](#results-of-check-1)). The next signature tells: a good key signs and the layer stores the new hash, and an ended key fails. A caller offers a key in a pairing only when the state is **ready**. How a pairing treats **unconfirmed** is open.
+
+The tests do not replace a phone:
+
+- **Android.** The unit tests use a fake Keystore. The instrumented tests ran on an Android 17 emulator with KeyMint 4, which has no ML-DSA-87 and no trusted hardware: a second P-256 key in software stood for the ML-DSA-87 key, and the test told the store that the keys are in hardware. The stand-in has no ML-DSA-87 public key, so `create` and `publicKeys` did not run there. The store reported ready after the creation and after five wrong fingers, and ended after a new fingerprint, while the ordinary key and the wrapping key stayed. Android 17 answered five wrong fingers with its PIN screen, and a dismissal of that screen reached the application as a cancel, not as a lockout. Only a phone with KeyMint 5 shows the composite key, its security level and the prompt of a real sensor.
+- **iOS.** The unit tests cover the decisions from the biometric state and from an error. The tests of the Keychain item run on a simulator with an enrolled biometric, so CI skips them. No test signs, because the simulator refuses a Secure Enclave key with `biometryCurrentSet` (error -1020). Only an iPhone shows that it makes the pair, that one passed prompt signs without a second one, that an ended key fails with `CryptoTokenKit` -3 also after a passed prompt, how often a system update changes the state hash, and what a good key answers to a signature that allows no prompt. If that answer differs from -3, the layer can tell without a prompt that a key ended. It is also not known whether a good key can fail with one of the two errors after a system update; the layer would then report it as ended.
+
+To run the layer of iOS on a phone, do the build steps of the [biometric key check](../DEVICE-TEST-PLAN.md#iphone-with-face-id) and give `TEST_RUNNER_PACT_BIOMETRIC_CHECK` the value `app-make`, `app-sign` or `app-delete`. The Android check runs the Keystore code of the layer, but not `BiometricKeyStore.create`; on a phone with KeyMint 5 the instrumented test `BiometricKeyStoreDeviceTest` does.
 
 ## Text for other documents
 

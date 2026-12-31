@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import UIKit
 import XCTest
 
 /// The saved directory of the trial path with the scenario `savedPairing` of `UITestTrial`: the
@@ -117,61 +118,6 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         try checkTheContactScreen(app, configuration)
         app.terminate()
     }
-
-    /// The screen of the contact in the Requests tab. Its back button returns to the list.
-    @MainActor
-    private func checkTheContactScreen(
-        _ app: XCUIApplication,
-        _ configuration: FlowConfiguration
-    ) throws {
-        scrollTo(element(app, "directory.openContact"), in: app)
-        tap(app, "directory.openContact")
-        let back = app.buttons["inbox.back"]
-        XCTAssertTrue(back.waitForExistence(timeout: Self.pairingTimeout))
-        capture(app, name: "contact-actions-\(configuration.name)")
-        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
-        scrollTo(element(app, "inbox.paste"), in: app)
-        app.swipeUp()
-        capture(app, name: "contact-actions-end-\(configuration.name)")
-        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
-        back.tap()
-        XCTAssertTrue(back.waitForNonExistence(timeout: Self.pairingTimeout))
-        XCTAssertTrue(app.buttons["directory.lock"].waitForExistence(timeout: Self.timeout))
-    }
-
-    @MainActor
-    private func checkTheFingerprintSheet(
-        _ app: XCUIApplication,
-        _ configuration: FlowConfiguration
-    ) throws {
-        app.buttons["fingerprint.enlarge"].firstMatch.tap()
-        let mark = app.buttons["fingerprint.sheet.mark.2"]
-        XCTAssertTrue(mark.waitForExistence(timeout: Self.timeout))
-        mark.tap()
-        XCTAssertTrue(mark.wait(for: \.isSelected, toEqual: true, timeout: Self.timeout))
-        app.buttons["fingerprint.sheet.copy.1"].tap()
-        capture(app, name: "fingerprint-sheet-\(configuration.name)")
-        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
-        if configuration.isEnglishAtDefaultSize {
-            element(app, "fingerprint.sheet.row.1").press(forDuration: 1)
-            XCTAssertTrue(app.menuItems["Copy"].waitForExistence(timeout: Self.timeout))
-            capture(app, name: "fingerprint-selection")
-            let actions = Set(app.menuItems.allElementsBoundByIndex.map(\.label))
-            XCTAssertTrue(actions.isSubset(of: ["Copy", "Select", "Select All"]), "\(actions)")
-            app.menuItems["Copy"].tap()
-        }
-        app.buttons[configuration.russian ? "Закрыть" : "Close"].firstMatch.tap()
-        XCTAssertTrue(mark.waitForNonExistence(timeout: Self.timeout))
-    }
-
-    /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.
-    private static let upperRows = [
-        "Access", "New contact", "Verified in person",
-    ]
-    private static let lowerRows = [
-        "Manage devices and recovery", "If you lose your phone",
-        "Prepare a revocation code", "Check a revocation code",
-    ]
 
     /// Audits the page without a scroll. The page is longer than two screens, so a scroll of
     /// `auditInClearView` puts other rows below the bars, and they fail there. This audit ignores
@@ -350,6 +296,98 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(error.wait(for: \.isHittable, toEqual: true, timeout: Self.timeout))
         capture(app, name: "remote-name-blank-ax")
     }
+}
+
+/// The checks of the contact card and of the sheet with its fingerprint.
+extension SavedPairingUITests {
+    /// The screen of the contact in the Requests tab. Its back button returns to the list.
+    @MainActor
+    private func checkTheContactScreen(
+        _ app: XCUIApplication,
+        _ configuration: FlowConfiguration
+    ) throws {
+        let entry = element(app, "directory.openContact")
+        scrollTo(entry, in: app)
+        dragOutOfTheBars(entry, in: app)
+        tap(app, "directory.openContact")
+        let back = app.buttons["inbox.back"]
+        XCTAssertTrue(back.waitForExistence(timeout: Self.pairingTimeout))
+        capture(app, name: "contact-actions-\(configuration.name)")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        scrollTo(element(app, "inbox.paste"), in: app)
+        app.swipeUp()
+        capture(app, name: "contact-actions-end-\(configuration.name)")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        back.tap()
+        XCTAssertTrue(back.waitForNonExistence(timeout: Self.pairingTimeout))
+        XCTAssertTrue(app.buttons["directory.lock"].waitForExistence(timeout: Self.timeout))
+    }
+
+    /// XCTest reports a row below a translucent bar as hittable, but the bar receives the tap. At
+    /// large text a swipe can stop with the full row there.
+    @MainActor
+    private func dragOutOfTheBars(_ row: XCUIElement, in app: XCUIApplication) {
+        let top = Self.fadedArea(of: app.navigationBars.firstMatch).maxY
+        let bottom = Self.fadedArea(of: app.tabBars.firstMatch).minY
+        for _ in 0..<3 where !(top...bottom).contains(row.frame.midY) {
+            Self.dragPage(app, up: row.frame.midY > bottom)
+        }
+        XCTAssertTrue((top...bottom).contains(row.frame.midY), "The row is between the bars")
+    }
+
+    /// The clip has a part of the fingerprint that Pact copied.
+    @MainActor
+    private func checkTheComparison(_ app: XCUIApplication) {
+        let paste = app.buttons["fingerprint.compare.paste"]
+        scrollTo(paste, in: app)
+        paste.tap()
+        let problem = element(app, "fingerprint.compare.problem")
+        XCTAssertTrue(problem.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(problem.label.contains("Pact copied this code"), problem.label)
+        UIPasteboard.general.string = String(repeating: "b170 4ec9 ", count: 8)
+        paste.tap()
+        let result = text(app, "The codes are different")
+        XCTAssertTrue(result.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(element(app, "fingerprint.compare.row.1").exists)
+        capture(app, name: "fingerprint-comparison")
+        app.navigationBars["Compare codes"].buttons.firstMatch.tap()
+        XCTAssertTrue(result.waitForNonExistence(timeout: Self.timeout))
+    }
+
+    @MainActor
+    private func checkTheFingerprintSheet(
+        _ app: XCUIApplication,
+        _ configuration: FlowConfiguration
+    ) throws {
+        app.buttons["fingerprint.enlarge"].firstMatch.tap()
+        let mark = app.buttons["fingerprint.sheet.mark.2"]
+        XCTAssertTrue(mark.waitForExistence(timeout: Self.timeout))
+        mark.tap()
+        XCTAssertTrue(mark.wait(for: \.isSelected, toEqual: true, timeout: Self.timeout))
+        app.buttons["fingerprint.sheet.copy.1"].tap()
+        capture(app, name: "fingerprint-sheet-\(configuration.name)")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        if configuration.isEnglishAtDefaultSize {
+            element(app, "fingerprint.sheet.row.1").press(forDuration: 1)
+            XCTAssertTrue(app.menuItems["Copy"].waitForExistence(timeout: Self.timeout))
+            capture(app, name: "fingerprint-selection")
+            let actions = Set(app.menuItems.allElementsBoundByIndex.map(\.label))
+            XCTAssertTrue(actions.isSubset(of: ["Copy", "Select", "Select All"]), "\(actions)")
+            app.menuItems["Copy"].tap()
+            checkTheComparison(app)
+        }
+        app.buttons[configuration.russian ? "Закрыть" : "Close"].firstMatch.tap()
+        XCTAssertTrue(mark.waitForNonExistence(timeout: Self.timeout))
+    }
+
+    /// The rows in clear view after the pairing, and the rows in clear view at the end of the list.
+    private static let upperRows = [
+        "Access", "New contact", "Verified in person",
+    ]
+    private static let lowerRows = [
+        "Manage devices and recovery", "If you lose your phone",
+        "Prepare a revocation code", "Check a revocation code",
+    ]
 }
 
 extension FlowConfiguration {
