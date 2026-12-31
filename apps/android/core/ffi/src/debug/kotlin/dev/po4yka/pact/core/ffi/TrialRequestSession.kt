@@ -442,15 +442,7 @@ internal class TrialRequestSession(
         return mutex.withLock {
             withContext(dispatcher) {
                 signerFailure.set(null)
-                val opinion = operationId == opinionOperation
-                activeAction.set(
-                    when (decision) {
-                        Decision.Approve ->
-                            if (opinion) SigningAction.NoObjection else SigningAction.Approve
-                        Decision.Decline ->
-                            if (opinion) SigningAction.AdvisedAgainst else SigningAction.Decline
-                    },
-                )
+                activeAction.set(decision.signingAction(operationId == opinionOperation))
                 stepListener.set(onStep)
                 try {
                     val bytes =
@@ -485,6 +477,13 @@ internal class TrialRequestSession(
         }
     }
 }
+
+/** The answer to a payment opinion has its own prompt text. */
+private fun Decision.signingAction(opinion: Boolean): SigningAction =
+    when (this) {
+        Decision.Approve -> if (opinion) SigningAction.NoObjection else SigningAction.Approve
+        Decision.Decline -> if (opinion) SigningAction.AdvisedAgainst else SigningAction.Decline
+    }
 
 private fun <T> ExchangeWindow<TrialExchange>.guard(
     ticket: AtomicReference<TrialExchange?>,

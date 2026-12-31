@@ -68,6 +68,19 @@ internal fun AuthorizingContent(state: DecisionState.Authorizing, padding: Paddi
     }
 }
 
+private val NOT_REVIEWABLE =
+    setOf(DecisionFailure.Expired, DecisionFailure.OutcomeUnknown, DecisionFailure.NotOpen)
+
+@Composable
+private fun failureSentence(failed: DecisionState.Failed, hasHistory: Boolean): String {
+    val opens = failed.opensAt?.let { dateTimeFormat().format(Date.from(it)) }
+    if (opens != null) return stringResource(R.string.request_not_open, opens)
+    val unknown = failed.failure == DecisionFailure.OutcomeUnknown && !hasHistory
+    return stringResource(
+        if (unknown) R.string.failure_unknown_session else failed.failure.sentence,
+    )
+}
+
 /** Never offer a new decision if the result is unknown. */
 @Composable
 internal fun FailureContent(
@@ -79,25 +92,15 @@ internal fun FailureContent(
     val failure = failed.failure
     val now = rememberMinuteNow(model.request.expiresAt)
     val open =
-        now.isBefore(model.request.expiresAt) &&
-            failure != DecisionFailure.Expired &&
-            failure != DecisionFailure.OutcomeUnknown &&
-            failure != DecisionFailure.NotOpen &&
-            actions.reviewable
+        now.isBefore(model.request.expiresAt) && failure !in NOT_REVIEWABLE && actions.reviewable
     OutcomeColumn(padding) {
         Text(
             stringResource(failure.title),
             Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineSmall,
         )
-        val sentence =
-            if (failure == DecisionFailure.OutcomeUnknown && !actions.hasHistory)
-                R.string.failure_unknown_session
-            else failure.sentence
-        val opens = failed.opensAt?.let { dateTimeFormat().format(Date.from(it)) }
         Text(
-            if (opens == null) stringResource(sentence)
-            else stringResource(R.string.request_not_open, opens),
+            failureSentence(failed, actions.hasHistory),
             style = MaterialTheme.typography.bodyLarge,
         )
         if (failure != DecisionFailure.OutcomeUnknown) {

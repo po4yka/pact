@@ -89,9 +89,9 @@ internal class DetailsEditor {
             )
         try {
             val terms = preview(draft)
-            if (value === typedValue && phone == typedPhone) checked = DetailsPreview(draft, terms)
+            if (value == typedValue && phone == typedPhone) checked = DetailsPreview(draft, terms)
         } catch (_: RequestException) {
-            if (value === typedValue && phone == typedPhone) error = true
+            if (value == typedValue && phone == typedPhone) error = true
         } finally {
             waiting = false
         }
@@ -103,11 +103,11 @@ internal class DetailsEditor {
 internal fun DetailsScreen(
     editor: DetailsEditor,
     contact: String,
-    sending: Boolean,
     preview: suspend (RequestDraft) -> RequestTerms,
     send: (RequestDraft, Boolean) -> Unit,
     close: () -> Unit,
     modifier: Modifier = Modifier,
+    sending: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
     RequestScaffold(stringResource(R.string.details_title), close, modifier) { padding ->
@@ -146,7 +146,7 @@ internal fun LazyListScope.signItems(
     onDeferred: (Boolean) -> Unit,
     sending: Boolean,
     label: Int,
-    sign: (() -> Unit)?,
+    sign: (() -> Unit)? = null,
     edit: () -> Unit,
 ) {
     if (sign != null) {

@@ -69,7 +69,6 @@ fun ResultScreen(
     val headline = result.headline?.let { facts.getOrNull(it) }
     val answer = result.verifiedAnswer()
     val decision = answer?.content(terms)
-    val declined = result.decision == Decision.Decline
     ResultFeedback(result, facts, haptics)
     Scaffold(
         modifier = modifier,
@@ -93,30 +92,44 @@ fun ResultScreen(
                 item {
                     SectionTitle(stringResource(R.string.remote_status, remoteMethodLabel(remote)))
                 }
-            if (headline != null) {
-                item { FactHeadline(headline) }
-            }
-            if (decision != null) {
-                item {
-                    Text(
-                        decision.label,
-                        Modifier.padding(16.dp).semantics { heading() }.sensitiveData(),
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                }
-            }
-            if (declined) {
-                val advice =
-                    if (result.isOpinion) R.string.opinion_advice
-                    else R.string.result_declined_advice
-                item { Paragraph(stringResource(advice)) }
-            }
+            answerSummary(headline, decision, result.advice)
             if (contact != null) answeredRequest(contact, kind, terms)
             item { SectionTitle(stringResource(R.string.result_facts_title)) }
             items(facts) { ResultFactItem(it) }
         }
     }
 }
+
+/** The headline fact, the signed answer and the advice after an answer against. */
+private fun LazyListScope.answerSummary(
+    headline: StatusContent?,
+    decision: StatusContent?,
+    advice: Int?,
+) {
+    if (headline != null) {
+        item { FactHeadline(headline) }
+    }
+    if (decision != null) {
+        item {
+            Text(
+                decision.label,
+                Modifier.padding(16.dp).semantics { heading() }.sensitiveData(),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+        }
+    }
+    if (advice != null) {
+        item { Paragraph(stringResource(advice)) }
+    }
+}
+
+private val ResponseResult.advice: Int?
+    get() =
+        when {
+            decision != Decision.Decline -> null
+            isOpinion -> R.string.opinion_advice
+            else -> R.string.result_declined_advice
+        }
 
 /** An old answer must not look like the answer to a different request. */
 private fun LazyListScope.answeredRequest(

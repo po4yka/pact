@@ -99,22 +99,24 @@ internal class PaymentEditor(val opinion: Boolean = false) {
         val draft = typed.copy(account = typed.account.filterNot(Char::isWhitespace))
         try {
             val terms = preview(draft)
-            if (input === typed && requester === typedRequester)
-                checked = PaymentPreview(draft, terms)
+            if (unchanged(typed, typedRequester)) checked = PaymentPreview(draft, terms)
         } catch (refusal: RequestException) {
-            if (input === typed && requester === typedRequester) {
+            if (unchanged(typed, typedRequester)) {
                 val diagnosis =
                     try {
                         Result.success(diagnose(draft))
                     } catch (failure: RequestException) {
                         Result.failure(failure)
                     }
-                if (input === typed && requester === typedRequester) show(refusal, diagnosis)
+                if (unchanged(typed, typedRequester)) show(refusal, diagnosis)
             }
         } finally {
             waiting = false
         }
     }
+
+    private fun unchanged(typed: PaymentInput, typedRequester: String) =
+        input === typed && requester == typedRequester
 
     private fun show(refusal: RequestException, diagnosis: Result<PaymentField?>) {
         invalid = diagnosis.getOrNull()
