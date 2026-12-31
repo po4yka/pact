@@ -2,7 +2,7 @@
 
 # Remote pairing: draft registry
 
-This is a draft for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It defines how two people who cannot meet pair their devices in version 1. On 26 December 2026 the owner included this path in version 1 and selected the full commitment in a verified chat ([ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). No code implements this page and no vector fixes its bytes. The [Tamarin model](../models/README.md) verifies a part of its properties. The [trial procedure](../../docs/adr/0046-remote-contacts.md) uses other files, codes and signatures.
+This is a draft for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It defines how two people who cannot meet pair their devices in version 1. On 26 December 2026 the owner included this path in version 1 and selected the full commitment in a verified chat ([ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). The crate `pact-protocol` implements its formats and the checks of their bytes, and the [vectors](../vectors/remote-pairing.txt) fix these bytes. No code keeps the state of an exchange or applies the wait of 24 hours, and no release build has a screen for this path. The [Tamarin model](../models/README.md) verifies a part of its properties. The [trial procedure](../../docs/adr/0046-remote-contacts.md) uses other files, codes and signatures.
 
 This page contains only the differences from the [pairing registry](pairing.md). All rules of that registry apply, except where this page replaces them. Use the [encoding rules of the signed object](signed-object.md#encoding-rules). Role 1 is the initiator and role 2 is the responder.
 
@@ -48,7 +48,7 @@ The [pairing in person](pairing.md#sequence) uses the codes 1 and 2, and the [de
 
 Rules for the receiver:
 
-1. The user can paste a complete message. White space separates its words, and exactly one word starts with `pactpair1:`. No such word, or more than one, is a rejection. The message has at most 4 KiB.
+1. The user can paste a complete message. The characters with the Unicode property `White_Space` separate its words, and exactly one word starts with `pactpair1:`. No such word, or more than one, is a rejection. The message has at most 4 KiB.
 2. The word has exactly 148 characters. Another length, a character outside base64url or an unused bit that is not zero is a rejection. The screen MUST NOT accept a part of the text or a comparison by eye.
 3. The initiator accepts only code 6, and the responder accepts only code 5. Its own code is a reflected text and a rejection.
 4. The initiator accepts only its own `pairing_id`.
@@ -69,7 +69,7 @@ file = C([1, kind, [item, ...]])
 | 4 | Capsules with types 13, 14 and 12, in this order | 3 |
 | 5 | Capsule with type 12 | 1 |
 
-Each item is a byte string with the exact bytes. The file has at most 32 KiB. The decoder checks this limit first, and rejects an unknown kind, a different number of items and trailing bytes. Each item keeps the limit of its own registry.
+Each item is a byte string with the exact bytes. An offer without a biometric bundle has null in the place of the bundle. The file has at most 32 KiB. The decoder checks this limit first, and rejects an unknown kind, a different number of items and trailing bytes. Each item keeps the limit of its own registry.
 
 The file is not signed. `kind` helps the application to select the step, and it proves nothing. The receiver uses the content only after the checks of this page and of the [pairing registry](pairing.md). Before the device verified the first signed messages of the peer (kind 3 or 4), the screen MUST NOT show the name or the keys of the peer as verified.
 
@@ -117,7 +117,7 @@ This table replaces the three actions of the [offer rules](pairing.md#offer) for
 
 The messenger that carries a remote pairing is usually on the same phone, behind the same passcode. Thus only a meeting can add, replace or remove the biometric key of a stored contact ([ADR-054](../../docs/adr/0054-biometric-approval-key.md#pairing)).
 
-A contact is remote if no phone of this person has a pairing in person. If one phone has it, each other phone of this person also needs a pairing in person. A completed pairing in person of one phone thus ends the remote relationships with the other phones, until they also pair in person. A remote pairing MUST NOT change a relationship from a pairing in person. A pairing in person can change a remote relationship with the action "Change the relationship".
+A contact is remote if no phone of this person has a pairing in person. A revoked phone also counts. If one phone has it, each other phone of this person also needs a pairing in person. A completed pairing in person of one phone thus ends the remote relationships with the other phones, until they also pair in person. A remote pairing MUST NOT change a relationship from a pairing in person. A pairing in person can change a remote relationship with the action "Change the relationship".
 
 A remote contact who lost the only phone has a new identity, so the pairing makes a new contact with a new wait. The old contact stays trusted until the user ends it. Thus the application asks if this person already has a contact. If the old contact is remote, it tells the user to end the trust in it. If the old contact is from a pairing in person, it tells the user to keep it and to speak to the person in a different way. An attacker could otherwise push out the real contact.
 
@@ -126,7 +126,7 @@ The [trust registry](trust.md#self-revocation) can tell a contact to select "Rep
 ## End of an exchange
 
 - An exchange that is not complete ends 24 hours after the device created its offer. The device measures this time with its own clock. No file contains a time, so a late file only finds an exchange that ended.
-- In the same boot, the exchange ends when the UTC clock or the elapsed time reaches 24 hours. After a restart, only UTC is available. A UTC reading that is earlier than the last stored reading ends the exchange.
+- In the same boot, the exchange ends when the UTC clock or the elapsed time reaches 24 hours. It also ends when the elapsed time is earlier than at the creation of the offer. After a restart, only UTC is available. In each case, a UTC reading that is earlier than the last stored reading ends the exchange.
 - The end deletes the pending challenge and the provisional routes. The device MUST NOT use the `pairing_id`, the nonce or the route again.
 - A device keeps the exact bytes of its last text and file, and a resend uses them. A resend needs no new signature.
 - A rejection of a file or a text changes no contact.
@@ -142,7 +142,6 @@ The [trust registry](trust.md#self-revocation) can tell a contact to select "Rep
 
 ## Open
 
-- The vectors ([row 10](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)).
 - The [results that the model does not have](../models/README.md#what-the-results-show).
 - An independent review of this page. No person or tool other than the author has reviewed it.
 - A test that each supported messenger keeps the text. Some messengers use `_` for formatting. A changed text gives a rejection and not a false match, but the user cannot continue. If a messenger changes the text, use base32: 165 characters without `_` and `-`.

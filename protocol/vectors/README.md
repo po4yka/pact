@@ -8,17 +8,19 @@ These files are the candidate vectors of [CRYPTOGRAPHY.md §15](../../docs/CRYPT
 | --- | --- | --- |
 | [signed-request.txt](signed-request.txt) | 12 valid requests, 1 unsupported request and 45 malformed requests | The [request decoder](../../crates/pact-protocol/src/signed.rs) gives the same outcome |
 | [signed-response.txt](signed-response.txt) | An approval and a decline of the first request with the approval bundle, and an approval with the [biometric bundle](../schemas/key-bundle.md#biometric-bundle) | The [response encoder](../../crates/pact-protocol/src/signed/response.rs) gives the same bytes |
-| [signatures.txt](signatures.txt) | Named keys and signatures, then 1 valid and 11 invalid combinations | The [verifier](../../crates/pact-crypto/src/signature.rs) gives the same outcome |
+| [signatures.txt](signatures.txt) | Named keys and signatures, then 1 valid and 12 invalid combinations | The [verifier](../../crates/pact-crypto/src/signature.rs) gives the same outcome |
 | [items.txt](items.txt) | The [key bundle](../schemas/key-bundle.md), [pairing](../schemas/pairing.md), [admission](../schemas/admission.md) and [trust](../schemas/trust.md) items with their SHA-512 hashes | The [codec](../../crates/pact-codec/src/lib.rs) builds the same bytes in a test. In the [pairing tests](../../crates/pact-protocol/src/pairing/tests/vectors.rs), the release decoders read the core of the device key bundle, the biometric bundle, the two offers, the trust states, the identity policy and the relationship policy. The release code also builds the same pairing transcript and the same messages of the initiator. The [admission tests](../../crates/pact-protocol/src/admission/tests/vectors.rs) read the admission transcript, the evidence and the two trust events with the release decoders, and the release code builds the same endorsement messages of the revocation and of the self-revocation. The two other signing bundles, the responder set and the capsule `info` are only inputs of a hash or of HPKE |
 | [key-bundle.txt](key-bundle.txt) | Two cores of the [key bundle](../schemas/key-bundle.md) with a confirmation key: one with the correct device ID, and one with the device ID of the bundle in `items.txt`, which has the same other keys but no confirmation key | In the [pairing tests](../../crates/pact-protocol/src/pairing/tests/vectors.rs), the [release code](../../crates/pact-trust/src/bundle.rs) accepts the first device ID and rejects the second |
 | [trust-events.txt](trust-events.txt) | Trust event envelopes, a self-revocation and the items of an [admission](../schemas/admission.md) with real signatures, and the items that the release code rejects | The [release decoders and checks](../../crates/pact-protocol/src/admission/tests.rs) accept or reject each case |
+| [remote-pairing.txt](remote-pairing.txt) | The [remote pairing](../schemas/remote-pairing.md): commitment texts, files, transcripts and messages, with and without a biometric bundle, the inputs that a device refuses, and readings of the clocks at the end of an exchange | In the [pairing tests](../../crates/pact-protocol/src/pairing/tests/remote.rs), the release code gives the same bytes and the same outcome |
 
-[A Go test](../../tools/compatibility/vectors_test.go) builds each file from the schema tables with the Go standard library, and [a second test](../../tools/compatibility/trust_events_test.go) builds `trust-events.txt`. They do not use Pact code. It writes the expected outcome of each request and key bundle, but it has no decoder, so only Rust checks the rejections. The [Rust tests](../../crates/pact-protocol/src/signed/tests/vectors.rs) read the files. A row has three fields with the separator `|`. Lines that start with `#` are comments.
+[A Go test](../../tools/compatibility/vectors_test.go) builds each file from the schema tables with the Go standard library, and [a second test](../../tools/compatibility/trust_events_test.go) builds `trust-events.txt`. They do not use Pact code. It writes the expected outcome of each request, key bundle and remote pairing row, but it has no decoder, so only Rust checks the rejections. The [Rust tests](../../crates/pact-protocol/src/signed/tests/vectors.rs) read the files. A row has three fields with the separator `|`. Lines that start with `#` are comments.
 
 ```sh
 go test -count=1 tools/compatibility/*_test.go
 cargo test -p pact-protocol --locked vectors
 cargo test -p pact-protocol --locked admission
+cargo test -p pact-protocol --locked pairing::tests::remote
 ```
 
 After an approved schema change, write the files again and review the difference:
@@ -40,12 +42,12 @@ go test -count=1 -run ProtocolVectors tools/compatibility/*_test.go -args -updat
 | No trust head, and trust head version 0 | Yes | `signed-request.txt` |
 | A changed trust head under valid signatures of another object | Yes | `signatures.txt` |
 | One missing signature | Yes | `signatures.txt` |
-| ML-DSA with a different context | Yes | `signatures.txt`. The prehash variant is missing |
+| ML-DSA with a different context or with a prehash | Yes | `signatures.txt` |
 | P-256 low-S, length and range | Yes | `signatures.txt`. DER conversion is test only |
 | X-Wing and HPKE bytes, `info` and AAD | Test only | [Reference capsule](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule). `items.txt` has one `info` input |
 | Two decisions for one request ID | Test only | [Journal tests](../../crates/pact-vault/src/controller/tests/journal.rs) |
 | Proof for the opposite decision | Test only | [Binding tests](../../crates/pact-protocol/src/signed/tests/bindings.rs) |
-| Swapped routes in the pairing transcript | Test only | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs). `items.txt` has only a placeholder hash for the bundle of the responder |
+| Swapped routes in the pairing transcript | Yes | `remote-pairing.txt`. For the pairing in person it is test only, in the [message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs) |
 | Possession of the approval keys signed only by management | Test only | [Message tests](../../crates/pact-protocol/src/pairing/tests/messages.rs). `items.txt` has the statement of the initiator without signatures |
 | Admission of a second device | Yes | `trust-events.txt` has a valid admission and one with permissions other than the transcript. The other refusals are in the [admission tests](../../crates/pact-protocol/src/admission/tests/sequence.rs) |
 | Same version with another hash, or an older head | No | A release decoder of the trust state exists. No release code compares the head of a signed object with an earlier head. For trust events, `trust-events.txt` has two events with one preceding state, which the release record reports as a conflict |
@@ -55,3 +57,16 @@ go test -count=1 -run ProtocolVectors tools/compatibility/*_test.go -args -updat
 | Same capsule bytes from file, QR and text | No | Trial tests cover the forms. No shared file exists |
 | iOS signature verified on Android and in Rust, and the reverse | No | Needs physical phones |
 | Two different ML-DSA signatures of one message from one provider | No | Needs physical phones |
+
+## Remote pairing rules without a row
+
+Each rule of the [remote pairing registry](../schemas/remote-pairing.md) that refuses bytes has a row in `remote-pairing.txt`. The other rules have no row for these reasons:
+
+- The screen rules, for example the confirmation of the source of a text, the check of the name and the warning before a file, are not visible in bytes.
+- The wait of 24 hours for a remote contact is a local rule that no message carries.
+- The kept bytes for a resend, the deletion at the end of an exchange, the replacement of a file after the text and the file agree, the end of remote relationships after a pairing in person and the list of used `relationship_id` values are stored state of a device. The release code has the check against the list, and no store for the remote pairing yet.
+- A second commitment for one `pairing_id` shows only against the stored first one. The row `commitment to another offer` has such a text, and the [test](../../crates/pact-protocol/src/pairing/tests/remote.rs) refuses it after the first one.
+- Some contact rules depend on the stored contact. A contact row that is `ok` is `invalid` for a contact with a pairing in person, and an added phone is `invalid` if the stored identity state does not list it. The [test](../../crates/pact-protocol/src/pairing/tests/remote.rs) has both cases. The other stored values, for example the unknown values of a new contact and the identity state of a change, have the rules of the pairing in person.
+- The order of the capsules in a file shows only after a device opens them. The message checks of the pairing refuse a message of another type.
+- The limit of 32 KiB has a [test](../../crates/pact-protocol/src/pairing/tests/remote.rs) with its own data, because a row would add 64 KiB of text. The limit of each item is a rule of its own registry.
+- The decoders of the other paths accept only their own codes, so they reject the codes 5 and 6. The [test](../../crates/pact-protocol/src/pairing/tests/remote.rs) has this for the pairing in person, and the [admission decoders](../../crates/pact-protocol/src/admission/registry.rs) require the codes 3 and 4.

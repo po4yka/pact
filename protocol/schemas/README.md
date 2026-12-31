@@ -11,7 +11,7 @@ These candidate registries use [deterministic CBOR](../../docs/CRYPTOGRAPHY.md#5
 | [Signed object](signed-object.md) | [Signed requests](../../crates/pact-protocol/src/signed.rs) and [route binding](../../crates/pact-protocol/src/signed/binding.rs). The registry also identifies the separate device management procedures |
 | [Key bundle](key-bundle.md) | [Codec, key checks and hashes](../../crates/pact-trust/src/bundle.rs) |
 | [Pairing](pairing.md) | [Commitment and offer](../../crates/pact-protocol/src/pairing/offer.rs), [signed messages](../../crates/pact-protocol/src/pairing/exchange.rs) and [checks against stored contacts](../../crates/pact-protocol/src/pairing/contacts.rs) |
-| [Remote pairing](remote-pairing.md) | None. A draft without vectors |
+| [Remote pairing](remote-pairing.md) | [Commitment text, file and end of an exchange](../../crates/pact-protocol/src/pairing/remote.rs), with the codec and the checks of the pairing. A draft: no release code stores its state |
 | [Device admission](admission.md) | None. [Vectors](../vectors/README.md) fix the bytes |
 | [Trust](trust.md) | [Identity state, identity policy and relationship policy](../../crates/pact-trust/src/state.rs). None for the events and the responder set. [Vectors](../vectors/README.md) fix their bytes |
 

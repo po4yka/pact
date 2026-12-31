@@ -199,7 +199,11 @@ fn only_a_meeting_changes_the_biometric_key_of_a_contact() {
         for peer in [&plain, &first, &second] {
             assert_eq!(change.check(peer, &known), Ok(()));
             let expected = if peer == stored { Ok(()) } else { Err(INVALID) };
-            assert_eq!(change.check_remote(peer, &known), expected);
+            assert_eq!(change.check_remote(peer, &known, Path::Remote), expected);
+            assert_eq!(
+                change.check_remote(peer, &known, Path::InPerson),
+                Err(INVALID)
+            );
         }
     }
 }
@@ -218,11 +222,20 @@ fn a_remote_pairing_adds_a_biometric_key_only_with_a_new_contact() {
     };
     let keyed = with_biometric(&second, FINGER);
     assert_eq!(add.check(&keyed, &stored), Ok(()));
-    assert_eq!(add.check_remote(&second, &stored), Ok(()));
-    assert_eq!(add.check_remote(&keyed, &stored), Err(INVALID));
+    assert_eq!(add.check_remote(&second, &stored, Path::Remote), Ok(()));
+    assert_eq!(
+        add.check_remote(&second, &stored, Path::InPerson),
+        Err(INVALID)
+    );
+    assert_eq!(
+        add.check_remote(&keyed, &stored, Path::Remote),
+        Err(INVALID)
+    );
     let carol = with_biometric(&device(CAROL).party, FINGER);
-    assert_eq!(Action::NewContact.check_remote(&carol, &stored), Ok(()));
+    let new = Action::NewContact.check_remote(&carol, &stored, Path::Remote);
+    assert_eq!(new, Ok(()));
     let replace = Action::ReplaceContact { member };
     assert_eq!(replace.check(&carol, &stored), Ok(()));
-    assert_eq!(replace.check_remote(&carol, &stored), Err(INVALID));
+    let replaced = replace.check_remote(&carol, &stored, Path::Remote);
+    assert_eq!(replaced, Err(INVALID));
 }
