@@ -14,7 +14,7 @@ struct InboxCards: View {
     let onCancel: () -> Void
 
     var body: some View {
-        if model.incoming == nil, !model.outgoing, !model.answer {
+        if directory == nil, model.incoming == nil, !model.outgoing, !model.answer {
             Section {
                 Text(requestsText("No requests."))
                     .accessibilityIdentifier("inbox.empty")

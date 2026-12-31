@@ -60,6 +60,7 @@ class MainActivity : ComponentActivity() {
     private var importNotice by mutableStateOf<Int?>(null)
     private var incoming by mutableStateOf<IncomingTransfer?>(null)
     private var transferRequests by mutableIntStateOf(0)
+    private var contactRequests by mutableIntStateOf(0)
     private var vaultRequests by mutableIntStateOf(0)
     private var contacts: RequestArea? by mutableStateOf(null)
     private var requests: RequestArea? by mutableStateOf(null)
@@ -121,6 +122,7 @@ class MainActivity : ComponentActivity() {
                     onLeaveVault = vault::lock,
                     vaultRequests = vaultRequests,
                     transferRequests = transferRequests,
+                    contactRequests = contactRequests,
                     contacts = contacts,
                     requests = requests,
                 ) { welcome ->
@@ -164,6 +166,7 @@ class MainActivity : ComponentActivity() {
                     haptics = haptics,
                     directory = directory,
                     openRequests = if (directory) ({ transferRequests++ }) else null,
+                    openContacts = if (directory) null else ({ contactRequests++ }),
                     transfers =
                         trialTransfers(
                             active.model,

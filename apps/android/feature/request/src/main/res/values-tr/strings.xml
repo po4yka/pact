@@ -54,7 +54,7 @@
     <string name="failure_expired">Yanıt hazır olmadan süre doldu. İsteği gönderenden yeni bir istek isteyin.</string>
     <string name="failure_unknown_title">Sonuç bilinmiyor</string>
     <string name="failure_unknown_session">Pact yanıtın kaydedilip kaydedilmediğini teyit edemiyor. Yeniden karar vermeyin.</string>
-    <string name="failure_unknown">Pact yanıtın kaydedilip kaydedilmediğini teyit edemiyor. Yeniden karar vermeyin. İstekler’de istek geçmişini kontrol edin. İstenirse kilidini açın.</string>
+    <string name="failure_unknown">Pact yanıtın kaydedilip kaydedilmediğini teyit edemiyor. Yeniden karar vermeyin. Kişiler’de istek geçmişini kontrol edin. İstenirse kilidini açın.</string>
     <string name="failure_internal_title">Pact yanıtı imzalayamadı</string>
     <string name="failure_internal">Pact’te bir iç hata oluştu. Yeniden deneyin. Tekrarlanırsa Pact’i yeniden başlatın.</string>
     <string name="failure_no_answer">Pact yanıt göndermedi.</string>
@@ -105,12 +105,17 @@
     <string name="deferred_limit">İstek 5 dakika yerine en fazla 24 saat açık kalır. Yeniden başlatmadan sonra zaman kontrolü cihaz saatine bağlıdır.</string>
     <string name="inbox_action_request">Kişi kontrolü gönder</string>
     <string name="inbox_action_paste">Mesajdan yapıştır</string>
+    <string name="inbox_other">Diğer istekler</string>
+    <string name="inbox_receive">İstek veya yanıt al</string>
     <string name="inbox_incoming">Gelen kişi kontrolü: %1$s</string>
     <string name="inbox_outgoing">Giden kişi kontrolü: %1$s</string>
     <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">Henüz yanıt yok. Yanıtı aldığınızda yapıştırın veya dosyasını İstekler bölümünde açın.</string>
     <string name="inbox_answer">Yanıtınızın alıcısı: %1$s</string>
     <string name="inbox_resend_request">Bu isteği gönder</string>
     <string name="inbox_resend_answer">Bu yanıtı gönder</string>
+    <string name="inbox_waiting_for_you">Yanıtınız bekleniyor</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">Yanıt bekleniyor</string>
+    <string name="inbox_ready">Göndermeye hazır</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">İsteği incele</string>
     <string name="inbox_end_session">Oturumu bitir</string>
     <string name="inbox_end_session_title">Oturum bitirilsin mi?</string>
@@ -159,7 +164,6 @@
     <string name="payment_check">Bilgileri incele</string>
     <string name="payment_edit">Bilgileri düzenle</string>
     <string name="book_title">Kişiler</string>
-    <string name="book_devices">Eşleştirilen cihazlar</string>
     <string name="book_continue">Seçilen cihaz · %1$s</string>
     <string name="book_locked">Kişiler ve istekler kilitli</string>
     <string name="book_locked_body">İlk kişinizle eşleşmek veya kayıtlı olanları açmak için kilidi açın.</string>
@@ -172,7 +176,6 @@
     <string name="book_abandon_body">Bu telefonda bu inceleme kapatılsın mı? Sonradan yanıtlayamazsınız. Diğer kişiye bir karar ulaşmaz.</string>
     <string name="book_cancel">İsteği yerel olarak iptal et</string>
     <string name="book_cancel_body">Bu cihaz yanıtı kabul etmeyecek. Diğer cihaz isteği yine de görebilir.</string>
-    <string name="book_selected">Seçildi</string>
     <string name="book_revoke">Bu cihazı engelle</string>
     <string name="book_revoke_body">%1$s (%2$s) ve bekleyen istekleri bu telefonda engellensin mi? Cihazı yeniden kullanmak için onu Engellenen cihazlar bölümünden kaldırmanız gerekir. Ayrıca diğer cihazda bu telefonu engellemeniz ve oradaki Engellenen cihazlar bölümünden kaldırmanız gerekir. Ardından yeniden eşleşin. Diğer cihaz bu telefonu kaldıramıyorsa yeniden eşleşemezsiniz. Diğer telefonlar bu değişikliği almaz. İki telefon arasındaki bir bağlantının parçası olan cihazı kaldıramazsınız.</string>
     <string name="book_history">İstek geçmişi</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Doğrulanmış karar yok</string>
     <string name="inbox_payment_from">Gelen ödeme isteği: %1$s</string>
     <string name="inbox_request_to">Giden istek: %1$s</string>
+    <string name="inbox_payment_to">Giden ödeme isteği: %1$s</string>
+    <string name="consent_family_to">Giden aile işlemi: %1$s</string>
+    <string name="consent_admit_to">Giden cihaz kabulü önerisi: %1$s</string>
+    <string name="consent_revoke_to">Giden cihaz güven iptali önerisi: %1$s</string>
     <string name="book_rotation_pending">Anahtar değişikliği tamamlanmadı. Kişiler’de Cihazları ve kurtarmayı yönet → Alım anahtarını değiştir yolunu açın.</string>
     <string name="book_not_sendable">Bu mesajın süresi doldu veya mesaj değişti. Yeniden göndermeden önce kişiyi kontrol edin.</string>
     <string name="prompt_device_proof">Onay anahtarlarının sizde olduğunu kanıtlayın</string>
@@ -272,7 +279,6 @@
     <string name="remote_status">Uzaktan · Yalnızca kişi kontrolleri · %1$s</string>
     <string name="remote_contact_check">Uzaktan · Yalnızca kişi kontrolleri</string>
     <string name="prompt_policy">Cihaz izinlerindeki bir değişikliği imzalayın</string>
-    <string name="contact_person">Yüz yüze doğrulandı</string>
     <string name="contact_new">Yeni kişi</string>
     <string name="contact_introduced">Bağlı bir telefon tanıştırdı</string>
     <string name="contact_paused">İstekler duraklatıldı. Kişiler’de Cihazları ve kurtarmayı yönet → Güven geçmişi ve izinler yolunu açın.</string>
@@ -292,7 +298,6 @@
     <string name="revoked_body">Pact onunla olan açık istekleri iptal etti. Diğer telefonlar bu değişikliği almadı. Bu cihazı kaydeden diğer kişiler kodu kendileri kontrol etmelidir. Kodu diğer telefonlarınızda da kontrol edin.</string>
     <string name="book_lock">Kişileri kilitle</string>
     <string name="book_lock_title">Kişiler ve istekler kilitlensin mi?</string>
-    <string name="book_choose">Cihaz seç</string>
     <string name="book_count">İstek geçmişi (%1$s)</string>
     <string name="payment_hint_amount">Örneğin 1200.50. Ondalık için nokta kullanın. Binlik ayırıcı kullanmayın.</string>
     <string name="payment_hint_account">En fazla 34 Latin harfi ve rakam. Boşluk ekleyebilirsiniz.</string>

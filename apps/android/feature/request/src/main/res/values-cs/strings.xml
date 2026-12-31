@@ -56,7 +56,7 @@
     <string name="failure_expired">Lhůta uplynula dřív, než byla odpověď připravena. Vyžádejte si od druhé strany novou žádost.</string>
     <string name="failure_unknown_title">Výsledek není znám</string>
     <string name="failure_unknown_session">Pact nemůže potvrdit, zda se odpověď uložila. Nerozhodujte znovu.</string>
-    <string name="failure_unknown">Pact nemůže potvrdit, zda se odpověď uložila. Nerozhodujte znovu. Zkontrolujte historii v sekci Žádosti. Pokud se zobrazí výzva k odemknutí, odemkněte ji.</string>
+    <string name="failure_unknown">Pact nemůže potvrdit, zda se odpověď uložila. Nerozhodujte znovu. Zkontrolujte historii v sekci Kontakty. Pokud se zobrazí výzva k odemknutí, odemkněte ji.</string>
     <string name="failure_internal_title">Pact nemohl odpověď podepsat</string>
     <string name="failure_internal">V aplikaci Pact došlo k vnitřní chybě. Zkuste to znovu. Pokud se chyba opakuje, restartujte Pact.</string>
     <string name="failure_no_answer">Pact neodeslal žádnou odpověď.</string>
@@ -107,12 +107,17 @@
     <string name="deferred_limit">Žádost zůstane otevřená až 24 hodin místo 5 minut. Po restartu závisí kontrola času na hodinách zařízení.</string>
     <string name="inbox_action_request">Požádat o ověření kontaktu</string>
     <string name="inbox_action_paste">Vložit ze zprávy</string>
+    <string name="inbox_other">Další žádosti</string>
+    <string name="inbox_receive">Přijmout žádost nebo odpověď</string>
     <string name="inbox_incoming">Ověření kontaktu od zařízení %1$s</string>
     <string name="inbox_outgoing">Ověření kontaktu pro zařízení %1$s</string>
     <string name="inbox_outgoing_waiting">Zatím žádná odpověď. Až ji dostanete, vložte ji nebo otevřete její soubor v sekci „Žádosti“.</string>
     <string name="inbox_answer">Vaše odpověď pro zařízení %1$s</string>
     <string name="inbox_resend_request">Poslat tuto žádost</string>
     <string name="inbox_resend_answer">Poslat tuto odpověď</string>
+    <string name="inbox_waiting_for_you">Čeká se na vaši odpověď</string>
+    <string name="inbox_waiting_for_them">Čeká se na odpověď</string>
+    <string name="inbox_ready">Připraveno k odeslání</string>
     <string name="inbox_review_request">Zkontrolovat žádost</string>
     <string name="inbox_end_session">Ukončit relaci</string>
     <string name="inbox_end_session_title">Ukončit relaci?</string>
@@ -161,7 +166,6 @@
     <string name="payment_check">Zkontrolovat údaje</string>
     <string name="payment_edit">Upravit údaje</string>
     <string name="book_title">Kontakty</string>
-    <string name="book_devices">Spárovaná zařízení</string>
     <string name="book_continue">Vybrané zařízení · %1$s</string>
     <string name="book_locked">Kontakty a žádosti jsou zamčené</string>
     <string name="book_locked_body">Odemkněte je a spárujte se s prvním kontaktem, nebo otevřete uložené.</string>
@@ -174,7 +178,6 @@
     <string name="book_abandon_body">Zavřít tuto kontrolu na tomto telefonu? Později už nebude možné odpovědět. Druhá osoba nedostane žádné rozhodnutí.</string>
     <string name="book_cancel">Zrušit žádost místně</string>
     <string name="book_cancel_body">Toto zařízení odpověď zamítne. Druhé zařízení žádost stále uvidí.</string>
-    <string name="book_selected">Vybráno</string>
     <string name="book_revoke">Zablokovat toto zařízení</string>
     <string name="book_revoke_body">Zablokovat na tomto telefonu zařízení %1$s (%2$s) a jeho čekající žádosti? Chcete-li zařízení znovu používat, musíte ho odebrat ze Zablokovaných zařízení. Musíte také na druhém zařízení zablokovat tento telefon a odebrat ho tam ze Zablokovaných zařízení. Potom se spárujte znovu. Pokud druhé zařízení tento telefon odebrat nemůže, nelze se znovu spárovat. Ostatní telefony tuto změnu nedostanou. Zařízení, které je součástí propojení dvou telefonů, odebrat nelze.</string>
     <string name="book_history">Historie žádostí</string>
@@ -226,6 +229,10 @@
     <string name="history_invalid">Žádné ověřené rozhodnutí</string>
     <string name="inbox_payment_from">Žádost o platbu od zařízení %1$s</string>
     <string name="inbox_request_to">Žádost pro zařízení %1$s</string>
+    <string name="inbox_payment_to">Žádost o platbu pro zařízení %1$s</string>
+    <string name="consent_family_to">Rodinná záležitost pro zařízení %1$s</string>
+    <string name="consent_admit_to">Návrh pro zařízení %1$s: přidání zařízení</string>
+    <string name="consent_revoke_to">Návrh pro zařízení %1$s: odvolání zařízení</string>
     <string name="book_rotation_pending">Změna klíče není dokončená. V sekci Kontakty otevřete „Správa zařízení a obnovení“ → „Změnit přijímací klíč“.</string>
     <string name="book_not_sendable">Platnost této zprávy vypršela nebo se zpráva změnila. Před dalším odesláním zkontrolujte kontakt.</string>
     <string name="prompt_device_proof">Prokázat kontrolu nad schvalovacími klíči</string>
@@ -274,7 +281,6 @@
     <string name="remote_status">Na dálku · jen ověřování kontaktu · %1$s</string>
     <string name="remote_contact_check">Na dálku · jen ověřování kontaktu</string>
     <string name="prompt_policy">Podepsat změnu oprávnění zařízení</string>
-    <string name="contact_person">Ověřeno osobně</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Nový kontakt</string>
     <string name="contact_introduced">Představeno propojeným telefonem</string>
     <string name="contact_paused">Žádosti jsou pozastavené. V sekci Kontakty otevřete „Správa zařízení a obnovení“ → „Historie důvěry a oprávnění“.</string>
@@ -294,7 +300,6 @@
     <string name="revoked_body">Pact zrušil otevřené žádosti s ním. Ostatní telefony tuto změnu nedostaly. Další lidé, kteří si toto zařízení uložili, musí kód zkontrolovat sami. Zkontrolujte ho i na svých ostatních telefonech.</string>
     <string name="book_lock">Zamknout kontakty</string>
     <string name="book_lock_title">Zamknout kontakty a žádosti?</string>
-    <string name="book_choose">Vybrat zařízení</string>
     <string name="book_count">Historie žádostí (%1$s)</string>
     <string name="payment_hint_amount">Například 1200.50. Tisíce neoddělujte.</string>
     <string name="payment_hint_account">Nejvýše 34 latinských písmen a číslic. Mezery jsou povoleny.</string>

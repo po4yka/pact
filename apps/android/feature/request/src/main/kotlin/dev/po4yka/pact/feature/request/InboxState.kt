@@ -2,10 +2,13 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.retain.RetainedValuesStoreRegistry
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.RevocationPreview
@@ -73,6 +76,8 @@ data class InboxState(
     val incoming: PreparedRequest? = null,
     /** True when the request of this device waits for an answer. */
     val outgoing: Boolean = false,
+    /** The type of that request, or null when the journal does not have it. */
+    val outgoingKind: RequestKind? = null,
     val outgoingDeadline: SentDeadline? = null,
     /** True when a signed answer waits for the send, until the next review. */
     val answer: Boolean = false,
@@ -171,11 +176,22 @@ data class InboxActions(
     val endSession: (() -> Unit)? = null,
     val pair: (() -> Unit)? = null,
     val history: (() -> Unit)? = null,
+    val contacts: (() -> Unit)? = null,
+)
+
+/**
+ * The parts of the Requests destination that only a saved contact has. [header] shows who the
+ * contact is, [others] the requests below the contact check, and [tools] the ways to receive an
+ * item below the paste action.
+ */
+internal class InboxSections(
+    val header: LazyListScope.() -> Unit = {},
+    val others: LazyListScope.() -> Unit = {},
+    val tools: (@Composable () -> Unit)? = null,
 )
 
 internal class SavedActions(
     val canPair: Boolean,
-    val directory: Boolean,
     val tools: TransferSlots?,
     val kept: RetainedValuesStoreRegistry? = null,
     val openRequests: (() -> Unit)? = null,

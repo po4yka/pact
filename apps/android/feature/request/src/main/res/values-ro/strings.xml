@@ -55,7 +55,7 @@
     <string name="failure_expired">Termenul a trecut înainte ca răspunsul să fie gata. Cere-i persoanei solicitante o cerere nouă.</string>
     <string name="failure_unknown_title">Rezultat necunoscut</string>
     <string name="failure_unknown_session">Pact nu poate confirma dacă răspunsul a fost salvat. Nu decide din nou.</string>
-    <string name="failure_unknown">Pact nu poate confirma dacă răspunsul a fost salvat. Nu decide din nou. Verifică istoricul cererilor în Cereri. Descuie-l, dacă ți se cere.</string>
+    <string name="failure_unknown">Pact nu poate confirma dacă răspunsul a fost salvat. Nu decide din nou. Verifică istoricul cererilor în Contacte. Descuie-l, dacă ți se cere.</string>
     <string name="failure_internal_title">Pact nu a putut semna răspunsul</string>
     <string name="failure_internal">Pact a avut o eroare internă. Încearcă din nou. Dacă se repetă, repornește Pact.</string>
     <string name="failure_no_answer">Pact nu a trimis niciun răspuns.</string>
@@ -106,12 +106,17 @@
     <string name="deferred_limit">Cererea rămâne deschisă cel mult 24 de ore în loc de 5 minute. După o repornire, verificarea timpului depinde de ceasul dispozitivului.</string>
     <string name="inbox_action_request">Trimite o verificare de contact</string>
     <string name="inbox_action_paste">Lipește dintr-un mesaj</string>
+    <string name="inbox_other">Alte cereri</string>
+    <string name="inbox_receive">Primește o cerere sau un răspuns</string>
     <string name="inbox_incoming">Verificare de contact de la dispozitivul %1$s</string>
     <string name="inbox_outgoing">Verificare de contact pentru dispozitivul %1$s</string>
     <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">Încă niciun răspuns. Când îl primești, lipește-l sau deschide fișierul lui în Cereri.</string>
     <string name="inbox_answer">Răspunsul tău pentru dispozitivul %1$s</string>
     <string name="inbox_resend_request">Trimite această cerere</string>
     <string name="inbox_resend_answer">Trimite acest răspuns</string>
+    <string name="inbox_waiting_for_you">Se așteaptă răspunsul tău</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">Se așteaptă un răspuns</string>
+    <string name="inbox_ready">Gata de trimis</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Revizuiește cererea</string>
     <string name="inbox_end_session">Încheie sesiunea</string>
     <string name="inbox_end_session_title">Închei sesiunea?</string>
@@ -160,7 +165,6 @@
     <string name="payment_check">Revizuiește detaliile</string>
     <string name="payment_edit">Editează detaliile</string>
     <string name="book_title">Contacte</string>
-    <string name="book_devices">Dispozitive asociate</string>
     <string name="book_continue">Dispozitiv selectat · %1$s</string>
     <string name="book_locked">Contactele și cererile sunt încuiate</string>
     <string name="book_locked_body">Descuie-le pentru a face asocierea cu primul contact sau pentru a le deschide pe cele salvate.</string>
@@ -173,7 +177,6 @@
     <string name="book_abandon_body">Închizi această revizuire pe acest telefon? Nu vei mai putea răspunde. Cealaltă persoană nu va primi nicio decizie.</string>
     <string name="book_cancel">Anulează cererea local</string>
     <string name="book_cancel_body">Acest dispozitiv va respinge răspunsul. Celălalt dispozitiv poate vedea în continuare cererea.</string>
-    <string name="book_selected">Selectat</string>
     <string name="book_revoke">Blochează acest dispozitiv</string>
     <string name="book_revoke_body">Blochezi pe acest telefon dispozitivul %1$s (%2$s) și cererile lui în așteptare? Pentru a folosi din nou dispozitivul, trebuie să îl elimini din Dispozitive blocate. Trebuie, de asemenea, să blochezi acest telefon pe celălalt dispozitiv și să îl elimini acolo din Dispozitive blocate. Apoi faceți din nou asocierea. Dacă celălalt dispozitiv nu poate elimina acest telefon, nu puteți face din nou asocierea. Alte telefoane nu vor primi această modificare. Nu poți elimina un dispozitiv care face parte dintr-o legătură între două telefoane.</string>
     <string name="book_history">Istoricul cererilor</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">Nicio decizie verificată</string>
     <string name="inbox_payment_from">Cerere de plată de la dispozitivul %1$s</string>
     <string name="inbox_request_to">Cerere pentru dispozitivul %1$s</string>
+    <string name="inbox_payment_to">Cerere de plată pentru dispozitivul %1$s</string>
+    <string name="consent_family_to">Acțiune de familie pentru dispozitivul %1$s</string>
+    <string name="consent_admit_to">Propunere de admitere a unui dispozitiv pentru dispozitivul %1$s</string>
+    <string name="consent_revoke_to">Propunere de revocare a unui dispozitiv pentru dispozitivul %1$s</string>
     <string name="book_rotation_pending">Schimbarea cheii nu este terminată. În Contacte, deschide Gestionează dispozitivele și recuperarea → Schimbă cheia de primire.</string>
     <string name="book_not_sendable">Acest mesaj a expirat sau s-a schimbat. Verifică contactul înainte de a trimite din nou.</string>
     <string name="prompt_device_proof">Dovedește controlul asupra cheilor de aprobare</string>
@@ -273,7 +280,6 @@
     <string name="remote_status">La distanță · Doar verificări de contact · %1$s</string>
     <string name="remote_contact_check">La distanță · Doar verificări de contact</string>
     <string name="prompt_policy">Semnează o modificare a permisiunilor dispozitivului</string>
-    <string name="contact_person">Verificat în persoană</string>
     <string name="contact_new">Contact nou</string>
     <string name="contact_introduced">Prezentat de un telefon legat</string>
     <string name="contact_paused">Cererile sunt în pauză. În Contacte, deschide Gestionează dispozitivele și recuperarea → Istoricul încrederii și permisiunile.</string>
@@ -293,7 +299,6 @@
     <string name="revoked_body">Pact a anulat cererile deschise cu el. Alte telefoane nu au primit această modificare. Alte persoane care au salvat acest dispozitiv trebuie să verifice singure codul. Verifică-l și pe celelalte telefoane ale tale.</string>
     <string name="book_lock">Încuie contactele</string>
     <string name="book_lock_title">Încui contactele și cererile?</string>
-    <string name="book_choose">Selectează dispozitivul</string>
     <string name="book_count">Istoricul cererilor (%1$s)</string>
     <string name="payment_hint_amount">De exemplu, 1200.50. Nu grupa miile.</string>
     <string name="payment_hint_account">Cel mult 34 de litere latine și cifre. Poți include spații.</string>

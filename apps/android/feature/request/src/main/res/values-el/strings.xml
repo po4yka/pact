@@ -54,7 +54,7 @@
     <string name="failure_expired">Η προθεσμία πέρασε πριν ετοιμαστεί η απάντηση. Ζητήστε νέο αίτημα από τον αιτούντα.</string>
     <string name="failure_unknown_title">Άγνωστο αποτέλεσμα</string>
     <string name="failure_unknown_session">Το Pact δεν μπορεί να επιβεβαιώσει αν η απάντηση αποθηκεύτηκε. Μην αποφασίσετε ξανά.</string>
-    <string name="failure_unknown">Το Pact δεν μπορεί να επιβεβαιώσει αν η απάντηση αποθηκεύτηκε. Μην αποφασίσετε ξανά. Ελέγξτε το «Ιστορικό αιτημάτων» στα Αιτήματα. Ξεκλειδώστε το αν σας ζητηθεί.</string>
+    <string name="failure_unknown">Το Pact δεν μπορεί να επιβεβαιώσει αν η απάντηση αποθηκεύτηκε. Μην αποφασίσετε ξανά. Ελέγξτε το «Ιστορικό αιτημάτων» στις Επαφές. Ξεκλειδώστε το αν σας ζητηθεί.</string>
     <string name="failure_internal_title">Το Pact δεν μπόρεσε να υπογράψει την απάντηση</string>
     <string name="failure_internal">Παρουσιάστηκε εσωτερικό σφάλμα στο Pact. Δοκιμάστε ξανά. Αν επαναληφθεί, κάντε επανεκκίνηση του Pact.</string>
     <string name="failure_no_answer">Το Pact δεν έστειλε απάντηση.</string>
@@ -105,12 +105,17 @@
     <string name="deferred_limit">Το αίτημα μένει ανοιχτό για έως 24 ώρες αντί για 5 λεπτά. Μετά από επανεκκίνηση, ο έλεγχος του χρόνου εξαρτάται από το ρολόι της συσκευής.</string>
     <string name="inbox_action_request">Αποστολή ελέγχου επαφής</string>
     <string name="inbox_action_paste">Επικόλληση από μήνυμα</string>
+    <string name="inbox_other">Άλλα αιτήματα</string>
+    <string name="inbox_receive">Λήψη αιτήματος ή απάντησης</string>
     <string name="inbox_incoming">Έλεγχος επαφής από: %1$s</string>
     <string name="inbox_outgoing">Έλεγχος επαφής προς: %1$s</string>
     <string name="inbox_outgoing_waiting">Δεν υπάρχει ακόμη απάντηση. Όταν τη λάβετε, επικολλήστε την ή ανοίξτε το αρχείο της στα Αιτήματα.</string>
     <string name="inbox_answer">Η απάντησή σας προς: %1$s</string>
     <string name="inbox_resend_request">Αποστολή αυτού του αιτήματος</string>
     <string name="inbox_resend_answer">Αποστολή αυτής της απάντησης</string>
+    <string name="inbox_waiting_for_you">Αναμονή για την απάντησή σας</string>
+    <string name="inbox_waiting_for_them">Αναμονή για απάντηση</string>
+    <string name="inbox_ready">Έτοιμο για αποστολή</string>
     <string name="inbox_review_request">Εξέταση του αιτήματος</string>
     <string name="inbox_end_session">Τερματισμός συνεδρίας</string>
     <string name="inbox_end_session_title">Να τερματιστεί η συνεδρία;</string>
@@ -159,7 +164,6 @@
     <string name="payment_check">Έλεγχος στοιχείων</string>
     <string name="payment_edit">Επεξεργασία στοιχείων</string>
     <string name="book_title">Επαφές</string>
-    <string name="book_devices">Συζευγμένες συσκευές</string>
     <string name="book_continue">Επιλεγμένη συσκευή · %1$s</string>
     <string name="book_locked">Οι επαφές και τα αιτήματα είναι κλειδωμένα</string>
     <string name="book_locked_body">Ξεκλειδώστε τα για να κάνετε σύζευξη με την πρώτη σας επαφή ή για να ανοίξετε τις αποθηκευμένες.</string>
@@ -172,7 +176,6 @@
     <string name="book_abandon_body">Να κλείσει αυτή η εξέταση σε αυτό το τηλέφωνο; Δεν θα μπορείτε να απαντήσετε αργότερα. Το άλλο άτομο δεν θα λάβει καμία απόφαση.</string>
     <string name="book_cancel">Τοπική ακύρωση αιτήματος</string>
     <string name="book_cancel_body">Αυτή η συσκευή θα απορρίψει την απάντηση. Η άλλη συσκευή μπορεί ακόμη να δει το αίτημα.</string>
-    <string name="book_selected">Επιλεγμένη</string>
     <string name="book_revoke">Αποκλεισμός αυτής της συσκευής</string>
     <string name="book_revoke_body">Να αποκλειστούν σε αυτό το τηλέφωνο η συσκευή %1$s (%2$s) και τα αιτήματά της σε εκκρεμότητα; Για να χρησιμοποιήσετε ξανά τη συσκευή, πρέπει να την αφαιρέσετε από τις Αποκλεισμένες συσκευές. Πρέπει επίσης να αποκλείσετε αυτό το τηλέφωνο στην άλλη συσκευή και να το αφαιρέσετε εκεί από τις Αποκλεισμένες συσκευές. Έπειτα κάντε ξανά σύζευξη. Αν η άλλη συσκευή δεν μπορεί να αφαιρέσει αυτό το τηλέφωνο, δεν μπορείτε να κάνετε ξανά σύζευξη. Τα άλλα τηλέφωνα δεν θα λάβουν αυτή την αλλαγή. Δεν μπορείτε να αφαιρέσετε συσκευή που είναι μέρος σύνδεσης μεταξύ δύο τηλεφώνων.</string>
     <string name="book_history">Ιστορικό αιτημάτων</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Χωρίς επαληθευμένη απόφαση</string>
     <string name="inbox_payment_from">Αίτημα πληρωμής από: %1$s</string>
     <string name="inbox_request_to">Αίτημα προς: %1$s</string>
+    <string name="inbox_payment_to">Αίτημα πληρωμής προς: %1$s</string>
+    <string name="consent_family_to">Οικογενειακή ενέργεια προς: %1$s</string>
+    <string name="consent_admit_to">Πρόταση αποδοχής συσκευής προς: %1$s</string>
+    <string name="consent_revoke_to">Πρόταση ανάκλησης συσκευής προς: %1$s</string>
     <string name="book_rotation_pending">Η αλλαγή κλειδιού δεν ολοκληρώθηκε. Στις Επαφές, ανοίξτε «Διαχείριση συσκευών και ανάκτησης» → «Αλλαγή κλειδιού λήψης».</string>
     <string name="book_not_sendable">Αυτό το μήνυμα έληξε ή άλλαξε. Ελέγξτε την επαφή πριν το στείλετε ξανά.</string>
     <string name="prompt_device_proof">Απόδειξη ελέγχου των κλειδιών έγκρισης</string>
@@ -272,7 +279,6 @@
     <string name="remote_status">Εξ αποστάσεως · Μόνο έλεγχοι επαφής · %1$s</string>
     <string name="remote_contact_check">Εξ αποστάσεως · Μόνο έλεγχοι επαφής</string>
     <string name="prompt_policy">Υπογραφή αλλαγής στις άδειες συσκευής</string>
-    <string name="contact_person">Επαληθεύτηκε διά ζώσης</string>
     <string name="contact_new">Νέα επαφή</string>
     <string name="contact_introduced">Σύσταση από συνδεδεμένο τηλέφωνο</string>
     <string name="contact_paused">Τα αιτήματα είναι σε παύση. Στις Επαφές, ανοίξτε «Διαχείριση συσκευών και ανάκτησης» → «Ιστορικό εμπιστοσύνης και άδειες».</string>
@@ -292,7 +298,6 @@
     <string name="revoked_body">Το Pact ακύρωσε τα ανοιχτά αιτήματα με αυτήν. Τα άλλα τηλέφωνα δεν έλαβαν αυτή την αλλαγή. Άλλα άτομα που αποθήκευσαν αυτή τη συσκευή πρέπει να ελέγξουν μόνα τους τον κωδικό. Ελέγξτε τον και στα άλλα τηλέφωνά σας.</string>
     <string name="book_lock">Κλείδωμα επαφών</string>
     <string name="book_lock_title">Να κλειδωθούν οι επαφές και τα αιτήματα;</string>
-    <string name="book_choose">Επιλογή συσκευής</string>
     <string name="book_count">Ιστορικό αιτημάτων (%1$s)</string>
     <string name="payment_hint_amount">Για παράδειγμα, 1200.50. Μη χωρίζετε τις χιλιάδες.</string>
     <string name="payment_hint_account">Έως 34 λατινικά γράμματα και ψηφία. Μπορείτε να βάλετε κενά.</string>

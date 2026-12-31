@@ -223,3 +223,47 @@ class ResultsTest(unittest.TestCase):
                 (path / f"{mode}-Pact.json").write_text('{"Tests":[["A","Passed"],["V","Passed"]]}')
             with self.assertRaises(ValueError):
                 results.compare(path)
+
+    @patch("ios_results.ui_test_variants", return_value={"UI": {"V", "W"}})
+    @patch("ios_results.report")
+    def test_two_parts_give_one_inventory(self, report, _) -> None:
+        with TemporaryDirectory() as folder:
+            path = Path(folder)
+            for mode in results.CONFIGURATIONS:
+                (path / f"{mode}-PactPackages.json").write_text('{"Tests":[["A","Passed"]]}')
+                (path / f"{mode}-Pact-1.json").write_text('{"Unit":[["A","Passed"]],"UI":[["B","Passed"]]}')
+                (path / f"{mode}-Pact-2.json").write_text('{"UI":[["C","Passed"]]}')
+            (path / "variants-Pact-1.json").write_text('{"UI":[["V","Passed"]]}')
+            with self.assertRaises(FileNotFoundError):
+                results.compare(path)
+            (path / "variants-Pact-2.json").write_text('{"UI":[["W","Passed"]]}')
+            results.compare(path)
+            self.assertIn("ran the same 3 tests", report.call_args_list[0].args[0])
+            self.assertIn("ran 2 more", report.call_args_list[0].args[0])
+            (path / "thread-Pact-2.json").write_text('{"UI":[["B","Passed"],["C","Passed"]]}')
+            with self.assertRaises(ValueError):
+                results.compare(path)
+            (path / "thread-Pact-2.json").unlink()
+            with self.assertRaises(FileNotFoundError):
+                results.compare(path)
+
+    def test_each_matrix_of_ios_yml_has_both_parts_of_each_ui_test_check(self) -> None:
+        """A pull request does not join the parts, so a part that the matrix does not list is not noticed there."""
+        def legs(*split: str) -> list[dict]:
+            parts = [{"check": check, "part": part} for check in split for part in ("1", "2")]
+            return [*parts, {"check": "stage"}, {"check": "lint"}]
+        text = (results.IOS.parents[1] / ".github/workflows/ios.yml").read_text(encoding="utf-8")
+        matrices = [json.loads(found) for found in re.findall(r"'(\[\{[^']*\}\])'", text)]
+        self.assertEqual(matrices, [legs("default", "tsan", "asan", "variants"), legs("default")])
+
+    def test_the_ui_test_split_finds_each_ui_test_class(self) -> None:
+        """test.sh finds the classes by their XCTestCase superclass. A class that it misses runs in both parts."""
+        script = (results.IOS / "test.sh").read_text(encoding="utf-8")
+        listed = re.search(r"^first_part=\(([^)]*)\)$", script, re.MULTILINE)
+        classes = listed.group(1).split() if listed else []
+        sources = "".join(p.read_text(encoding="utf-8") for p in (results.IOS / "PactUITests").glob("*.swift"))
+        declared = dict(re.findall(r"\bclass (\w+)\s*:\s*(\w+)", sources))
+        self.assertEqual(set(declared.values()), {"XCTestCase"})
+        self.assertTrue(classes)
+        self.assertEqual(len(classes), len(set(classes)))
+        self.assertLessEqual(set(classes), declared.keys())

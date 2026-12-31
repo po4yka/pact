@@ -56,7 +56,7 @@
     <string name="failure_expired">Срок истёк до того, как ответ был готов. Попросите отправителя прислать новый запрос.</string>
     <string name="failure_unknown_title">Результат неизвестен</string>
     <string name="failure_unknown_session">Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно.</string>
-    <string name="failure_unknown">Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно. Проверьте историю в разделе «Запросы». При необходимости откройте контакты и запросы.</string>
+    <string name="failure_unknown">Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно. Проверьте историю в разделе «Контакты». При необходимости откройте контакты и запросы.</string>
     <string name="failure_internal_title">Pact не смог подписать ответ</string>
     <string name="failure_internal">В Pact произошла внутренняя ошибка. Повторите попытку. Если ошибка повторится, перезапустите Pact.</string>
     <string name="failure_no_answer">Pact не отправил ответ.</string>
@@ -107,6 +107,8 @@
     <string name="deferred_limit">Запрос действует до 24 часов вместо 5 минут. После перезапуска время проверяется по часам устройства.</string>
     <string name="inbox_action_request">Отправить проверку контакта</string>
     <string name="inbox_action_paste">Вставить из сообщения</string>
+    <string name="inbox_other">Другие запросы</string>
+    <string name="inbox_receive">Принять запрос или ответ</string>
     <string name="inbox_incoming">Проверка контакта от: %1$s</string>
     <string name="inbox_outgoing">Проверка контакта для: %1$s</string>
     <string name="inbox_outgoing_waiting">Ответа пока нет. Когда получите его, вставьте его или откройте файл в разделе «Запросы».</string>
@@ -114,6 +116,9 @@
     <string name="inbox_review_request">Проверить запрос</string>
     <string name="inbox_resend_request">Отправить запрос</string>
     <string name="inbox_resend_answer" tools:ignore="DuplicateStrings">Отправить ответ</string>
+    <string name="inbox_waiting_for_you">Ожидает вашего ответа</string>
+    <string name="inbox_waiting_for_them">Ожидание ответа</string>
+    <string name="inbox_ready">Готово к отправке</string>
     <string name="inbox_end_session">Завершить сеанс</string>
     <string name="inbox_end_session_title">Завершить сеанс?</string>
     <string name="inbox_end_session_text">Pact забудет сопряжённое устройство и открытые запросы. Чтобы продолжить, выполните сопряжение снова.</string>
@@ -161,7 +166,6 @@
     <string name="payment_check">Проверить данные</string>
     <string name="payment_edit">Изменить данные</string>
     <string name="book_title">Контакты</string>
-    <string name="book_devices">Сопряжённые устройства</string>
     <string name="book_continue">Выбрано устройство · %1$s</string>
     <string name="book_locked">Контакты и запросы закрыты</string>
     <string name="book_locked_body">Откройте их, чтобы выполнить сопряжение с первым контактом или посмотреть сохранённые.</string>
@@ -174,7 +178,6 @@
     <string name="book_abandon_body">Закрыть проверку на этом телефоне? Ответить позже будет нельзя. Контакт не получит решения.</string>
     <string name="book_cancel">Отменить запрос на этом устройстве</string>
     <string name="book_cancel_body">Это устройство не примет ответ. На другом устройстве запрос останется виден.</string>
-    <string name="book_selected">Выбрано</string>
     <string name="book_revoke">Заблокировать это устройство</string>
     <string name="book_revoke_body">Заблокировать %1$s (%2$s) и его незавершённые запросы на этом телефоне? Чтобы снова использовать устройство, нужно удалить его из раздела «Заблокированные устройства», на другом устройстве заблокировать этот телефон и удалить его из того же раздела, а затем выполнить сопряжение заново. Если другое устройство не может удалить этот телефон, повторное сопряжение невозможно. На другие телефоны изменение не передаётся. Устройство, которое участвует в привязке двух телефонов, удалить нельзя.</string>
     <string name="book_history">История запросов</string>
@@ -226,6 +229,10 @@
     <string name="history_invalid">Нет проверенного решения</string>
     <string name="inbox_payment_from">Запрос о переводе. От кого: %1$s</string>
     <string name="inbox_request_to">Запрос. Кому: %1$s</string>
+    <string name="inbox_payment_to">Запрос о переводе для контакта «%1$s»</string>
+    <string name="consent_family_to">Семейное действие. Кому: %1$s</string>
+    <string name="consent_admit_to">Предложение добавить устройство. Кому: %1$s</string>
+    <string name="consent_revoke_to">Предложение отозвать доверие к устройству. Кому: %1$s</string>
     <string name="book_rotation_pending">Смена ключа не завершена. В контактах откройте «Устройства и восстановление» → «Сменить ключ получения».</string>
     <string name="book_not_sendable">Срок сообщения истёк или оно изменилось. Перед повторной отправкой проверьте контакт.</string>
     <string name="prompt_device_proof">Подтвердить владение ключами подтверждения запросов</string>
@@ -274,7 +281,6 @@
     <string name="remote_status">Добавлен на расстоянии · Только проверка контакта · %1$s</string>
     <string name="remote_contact_check">Добавлен на расстоянии · Только проверка контакта</string>
     <string name="prompt_policy">Подписать изменение прав устройства</string>
-    <string name="contact_person">Сверено при личной встрече</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Новый контакт</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>
     <string name="contact_paused">Запросы приостановлены. В контактах откройте «Устройства и восстановление» → «История доверия и права».</string>
@@ -294,7 +300,6 @@
     <string name="revoked_body">Pact отменил все открытые запросы с ним. Другие телефоны не получили это изменение. Другие люди, которые сохранили это устройство, должны проверить код сами. Проверьте его и на других своих телефонах.</string>
     <string name="book_lock">Закрыть контакты</string>
     <string name="book_lock_title">Закрыть контакты и запросы?</string>
-    <string name="book_choose">Выбрать устройство</string>
     <string name="book_count">История запросов (%1$s)</string>
     <string name="payment_hint_amount">Например, 1200,50. Без разделителей тысяч.</string>
     <string name="payment_hint_account">До 34 латинских букв и цифр. Пробелы допускаются.</string>

@@ -53,7 +53,7 @@
     <string name="failure_expired">回覆就緒前期限已過。請向請求者索取新請求。</string>
     <string name="failure_unknown_title">結果不明</string>
     <string name="failure_unknown_session">Pact 無法確認回覆是否已儲存。請勿重新決定。</string>
-    <string name="failure_unknown">Pact 無法確認回覆是否已儲存。請勿重新決定。請在「請求」中查看請求紀錄。如有提示，請解鎖。</string>
+    <string name="failure_unknown">Pact 無法確認回覆是否已儲存。請勿重新決定。請在「聯絡人」中查看請求紀錄。如有提示，請解鎖。</string>
     <string name="failure_internal_title">Pact 無法簽署回覆</string>
     <string name="failure_internal">Pact 發生內部錯誤。請再試一次。如果持續發生，請重新啟動 Pact。</string>
     <string name="failure_no_answer">Pact 未傳送任何回覆。</string>
@@ -104,6 +104,8 @@
     <string name="deferred_limit">請求最多開放 24 小時，而非 5 分鐘。重新啟動後，時間查核取決於裝置時鐘。</string>
     <string name="inbox_action_request">傳送聯絡人查核</string>
     <string name="inbox_action_paste">從訊息貼上</string>
+    <string name="inbox_other">其他請求</string>
+    <string name="inbox_receive">接收請求或回覆</string>
     <string name="inbox_incoming">來自 %1$s 的聯絡人查核</string>
     <string name="inbox_outgoing">給 %1$s 的聯絡人查核</string>
     <string name="inbox_outgoing_waiting">尚無回覆。收到後，請在「請求」中貼上或開啟其檔案。</string>
@@ -111,6 +113,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">檢視請求</string>
     <string name="inbox_resend_request">傳送此請求</string>
     <string name="inbox_resend_answer">傳送此回覆</string>
+    <string name="inbox_waiting_for_you">正在等待你的回覆</string>
+    <string name="inbox_waiting_for_them">正在等待回覆</string>
+    <string name="inbox_ready">可以傳送</string>
     <string name="inbox_end_session">結束工作階段</string>
     <string name="inbox_end_session_title">要結束工作階段嗎？</string>
     <string name="inbox_end_session_text">Pact 會忘記配對的裝置和未結束的請求。若要繼續，請重新配對。</string>
@@ -158,7 +163,6 @@
     <string name="payment_check">檢視詳細資料</string>
     <string name="payment_edit">編輯詳細資料</string>
     <string name="book_title">聯絡人</string>
-    <string name="book_devices" tools:ignore="DuplicateStrings">配對的裝置</string>
     <string name="book_continue">選取的裝置 · %1$s</string>
     <string name="book_locked">聯絡人和請求已鎖定</string>
     <string name="book_locked_body">解鎖後即可與第一位聯絡人配對或開啟已儲存的聯絡人。</string>
@@ -171,7 +175,6 @@
     <string name="book_abandon_body">要在此手機上關閉此檢視嗎？之後無法回覆。對方不會收到任何決定。</string>
     <string name="book_cancel">在本機取消請求</string>
     <string name="book_cancel_body">此裝置將拒收回覆。另一支裝置仍看得到請求。</string>
-    <string name="book_selected">已選取</string>
     <string name="book_revoke">封鎖此裝置</string>
     <string name="book_revoke_body">要在此手機上封鎖 %1$s（%2$s）及其待處理請求嗎？如要再次使用該裝置，你必須將其從「已封鎖的裝置」中移除。你還必須在對方裝置上封鎖此手機，並在該裝置的「已封鎖的裝置」中移除。然後重新配對。如果對方裝置無法移除此手機，則無法重新配對。其他手機不會收到此變更。如果裝置屬於兩支手機之間的連結，則無法移除。</string>
     <string name="book_history">請求紀錄</string>
@@ -223,6 +226,10 @@
     <string name="history_invalid">沒有經驗證的決定</string>
     <string name="inbox_payment_from">來自 %1$s 的付款請求</string>
     <string name="inbox_request_to">給 %1$s 的請求</string>
+    <string name="inbox_payment_to">給 %1$s 的付款請求</string>
+    <string name="consent_family_to">給 %1$s 的家庭事務</string>
+    <string name="consent_admit_to">給 %1$s 的裝置加入提議</string>
+    <string name="consent_revoke_to">給 %1$s 的裝置撤銷提議</string>
     <string name="book_rotation_pending">金鑰變更尚未完成。請在「聯絡人」中開啟「管理裝置和復原」→「變更接收金鑰」。</string>
     <string name="book_not_sendable">此訊息已過期或已變更。再次傳送前請檢查聯絡人。</string>
     <string name="prompt_device_proof">證明你掌控核准金鑰</string>
@@ -271,7 +278,6 @@
     <string name="remote_status">遠端 · 僅限聯絡人查核 · %1$s</string>
     <string name="remote_contact_check">遠端 · 僅限聯絡人查核</string>
     <string name="prompt_policy">簽署裝置權限變更</string>
-    <string name="contact_person">已當面驗證</string>
     <string name="contact_new">新聯絡人</string>
     <string name="contact_introduced">由已連結的手機引介</string>
     <string name="contact_paused">請求已暫停。請在「聯絡人」中開啟「管理裝置和復原」→「信任紀錄和權限」。</string>
@@ -291,7 +297,6 @@
     <string name="revoked_body">Pact 已取消與它的未結束請求。其他手機沒有收到此變更。儲存了此裝置的其他人必須自行檢查代碼。也請在您的其他手機上檢查。</string>
     <string name="book_lock">鎖定聯絡人</string>
     <string name="book_lock_title">要鎖定聯絡人和請求嗎？</string>
-    <string name="book_choose">選取裝置</string>
     <string name="book_count">請求紀錄（%1$s）</string>
     <string name="payment_hint_amount">例如 1200.50。千位不要加分隔符號。</string>
     <string name="payment_hint_account">最多 34 個拉丁字母和數字。可以包含空格。</string>

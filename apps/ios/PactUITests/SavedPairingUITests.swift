@@ -113,7 +113,30 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
             checkInClearView(app, ["Open a .pact file", "Receive via Bluetooth"])
         }
         try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        app.navigationBars.buttons.firstMatch.tap()
+        try checkTheContactScreen(app, configuration)
         app.terminate()
+    }
+
+    /// The screen of the contact in the Requests tab. Its back button returns to the list.
+    @MainActor
+    private func checkTheContactScreen(
+        _ app: XCUIApplication,
+        _ configuration: FlowConfiguration
+    ) throws {
+        scrollTo(element(app, "directory.openContact"), in: app)
+        tap(app, "directory.openContact")
+        let back = app.buttons["inbox.back"]
+        XCTAssertTrue(back.waitForExistence(timeout: Self.pairingTimeout))
+        capture(app, name: "contact-actions-\(configuration.name)")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        scrollTo(element(app, "inbox.paste"), in: app)
+        app.swipeUp()
+        capture(app, name: "contact-actions-end-\(configuration.name)")
+        try auditInPlace(app, for: [.contrast, .hitRegion, .sufficientElementDescription])
+        back.tap()
+        XCTAssertTrue(back.waitForNonExistence(timeout: Self.pairingTimeout))
+        XCTAssertTrue(app.buttons["directory.lock"].waitForExistence(timeout: Self.timeout))
     }
 
     @MainActor

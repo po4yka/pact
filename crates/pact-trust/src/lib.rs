@@ -6,10 +6,20 @@
 
 mod bundle;
 mod domain;
+mod event;
+mod identity;
+mod self_revocation;
+mod signed;
 mod state;
 
 pub use bundle::{DeviceKeyBundle, SigningKeys};
 pub use domain::Domain;
+pub use event::{Envelope, EventKind, TrustEvent};
+pub use identity::{Identity, Outcome, Proposal};
+pub use self_revocation::{
+    SelfRevocation, WaitingRevocations, revocation_hash, self_revocation_input,
+};
+pub use signed::{Signed, endorsement_input};
 pub use state::{ApprovalPermission, DeviceEntry, IdentityPolicy, RelationshipPolicy, TrustState};
 
 use pact_codec::{Reader, Writer};

@@ -54,7 +54,7 @@
     <string name="failure_expired">A határidő a válasz elkészülte előtt lejárt. Szóljon a kérelmezőnek, hogy küldjön újat.</string>
     <string name="failure_unknown_title">Az eredmény ismeretlen</string>
     <string name="failure_unknown_session">A Pact nem tudja megerősíteni, hogy a válasz mentésre került-e. Ne döntsön újra.</string>
-    <string name="failure_unknown">A Pact nem tudja megerősíteni, hogy a válasz mentésre került-e. Ne döntsön újra. Ellenőrizze a kérések előzményeit a Kérések lapon. Ha a Pact kéri, oldja fel a zárolást.</string>
+    <string name="failure_unknown">A Pact nem tudja megerősíteni, hogy a válasz mentésre került-e. Ne döntsön újra. Ellenőrizze a kérések előzményeit a Névjegyek lapon. Ha a Pact kéri, oldja fel a zárolást.</string>
     <string name="failure_internal_title">A Pact nem tudta aláírni a választ</string>
     <string name="failure_internal">A Pactban belső hiba történt. Próbálja újra. Ha ismétlődik, indítsa újra a Pactot.</string>
     <string name="failure_no_answer">A Pact nem küldött választ.</string>
@@ -105,12 +105,17 @@
     <string name="deferred_limit">A kérés 5 perc helyett legfeljebb 24 órán át nyitva marad. Újraindítás után az idő ellenőrzése az eszköz órájától függ.</string>
     <string name="inbox_action_request">Névjegy-ellenőrzés küldése</string>
     <string name="inbox_action_paste">Beillesztés üzenetből</string>
+    <string name="inbox_other">Egyéb kérések</string>
+    <string name="inbox_receive">Kérés vagy válasz fogadása</string>
     <string name="inbox_incoming">Névjegy-ellenőrzés, feladó: %1$s</string>
     <string name="inbox_outgoing">Névjegy-ellenőrzés, címzett: %1$s</string>
     <string name="inbox_outgoing_waiting">Még nincs válasz. Ha megkapja, illessze be, vagy nyissa meg a fájlját a Kérések lapon.</string>
     <string name="inbox_answer">Az Ön válasza, címzett: %1$s</string>
     <string name="inbox_resend_request">Kérés elküldése</string>
     <string name="inbox_resend_answer">Válasz elküldése</string>
+    <string name="inbox_waiting_for_you">Az Ön válaszára vár</string>
+    <string name="inbox_waiting_for_them">Várakozás válaszra</string>
+    <string name="inbox_ready">Küldésre kész</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Kérés áttekintése</string>
     <string name="inbox_end_session">Munkamenet befejezése</string>
     <string name="inbox_end_session_title">Befejezi a munkamenetet?</string>
@@ -159,7 +164,6 @@
     <string name="payment_check">Adatok áttekintése</string>
     <string name="payment_edit">Adatok szerkesztése</string>
     <string name="book_title">Névjegyek</string>
-    <string name="book_devices">Párosított eszközök</string>
     <string name="book_continue">Kiválasztott eszköz · %1$s</string>
     <string name="book_locked">A névjegyek és a kérések zárolva vannak</string>
     <string name="book_locked_body">Oldja fel őket az első névjegy párosításához vagy a mentettek megnyitásához.</string>
@@ -172,7 +176,6 @@
     <string name="book_abandon_body">Bezárja ezt az áttekintést ezen a telefonon? Később nem tud válaszolni. A másik személy nem kap döntést.</string>
     <string name="book_cancel">Kérés megszakítása csak ezen az eszközön</string>
     <string name="book_cancel_body">Ez az eszköz el fogja utasítani a választ. A másik eszköz továbbra is látja a kérést.</string>
-    <string name="book_selected">Kiválasztva</string>
     <string name="book_revoke">Eszköz letiltása</string>
     <string name="book_revoke_body">Letiltja ezen a telefonon a következő eszközt és a függőben lévő kéréseit: %1$s (%2$s)? Az eszköz újbóli használatához el kell távolítania a Letiltott eszközök közül. Ezt a telefont is le kell tiltania a másik eszközön, és ott el kell távolítania a Letiltott eszközök közül. Ezután párosítson újra. Ha a másik eszköz nem tudja eltávolítani ezt a telefont, nem párosíthat újra. Más telefonok nem kapják meg ezt a módosítást. Nem távolíthat el olyan eszközt, amely két telefon összekapcsolásának része.</string>
     <string name="book_history">Kérések előzményei</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Nincs ellenőrzött döntés</string>
     <string name="inbox_payment_from">Fizetési kérés, feladó: %1$s</string>
     <string name="inbox_request_to">Kérés, címzett: %1$s</string>
+    <string name="inbox_payment_to">Fizetési kérés, címzett: %1$s</string>
+    <string name="consent_family_to">Családi teendő, címzett: %1$s</string>
+    <string name="consent_admit_to">Eszközbeléptetési javaslat, címzett: %1$s</string>
+    <string name="consent_revoke_to">Eszköz-visszavonási javaslat, címzett: %1$s</string>
     <string name="book_rotation_pending">A kulcscsere nincs befejezve. A Névjegyek lapon nyissa meg: Eszközök és helyreállítás kezelése → Fogadókulcs cseréje.</string>
     <string name="book_not_sendable">Ez az üzenet lejárt vagy megváltozott. Az újbóli küldés előtt ellenőrizze a névjegyet.</string>
     <string name="prompt_device_proof">Igazolja a jóváhagyási kulcsok birtoklását</string>
@@ -272,7 +279,6 @@
     <string name="remote_status">Távoli · Csak névjegy-ellenőrzés · %1$s</string>
     <string name="remote_contact_check">Távoli · Csak névjegy-ellenőrzés</string>
     <string name="prompt_policy">Eszközjogosultság módosításának aláírása</string>
-    <string name="contact_person">Személyesen ellenőrizve</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Új névjegy</string>
     <string name="contact_introduced">Összekapcsolt telefon mutatta be</string>
     <string name="contact_paused">A kérések szünetelnek. A Névjegyek lapon nyissa meg: Eszközök és helyreállítás kezelése → Bizalmi előzmények és jogosultságok.</string>
@@ -292,7 +298,6 @@
     <string name="revoked_body">A Pact megszakította a vele nyitott kéréseket. Más telefonok nem kapták meg ezt a módosítást. Másoknak, akik mentették ezt az eszközt, maguknak kell ellenőrizniük a kódot. Ellenőrizze a többi telefonján is.</string>
     <string name="book_lock">Névjegyek zárolása</string>
     <string name="book_lock_title">Zárolja a névjegyeket és a kéréseket?</string>
-    <string name="book_choose">Eszköz kiválasztása</string>
     <string name="book_count">Kérések előzményei (%1$s)</string>
     <string name="payment_hint_amount">Például 1200.50. Ne tagolja az ezreseket.</string>
     <string name="payment_hint_account">Legfeljebb 34 latin betű és számjegy. Szóközök is lehetnek benne.</string>

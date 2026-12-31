@@ -6,7 +6,8 @@ import SwiftUI
 
 /// The inbox of the requests area: the open request of the contact, the
 /// request of this device that waits, and the answer to send. With one
-/// operation at a time, each kind has one row at most.
+/// operation at a time, each kind has one row at most. A saved contact is
+/// above them, and the actions that start or receive a request are below.
 ///
 /// The navigation bar does not collapse, and the tab bar stays visible.
 struct InboxScreen: View {
@@ -42,19 +43,14 @@ struct InboxScreen: View {
             selection
             messageSection
             if model.hasContact {
-                if showsRows {
-                    InboxCards(model: model, directory: directory, contact: label, now: now) {
-                        cancelling = true
-                    }
+                InboxCards(model: model, directory: directory, contact: label, now: now) {
+                    cancelling = true
                 }
                 #if DEBUG
                     if paused {
                         PausedNote()
                     } else {
                         actions
-                        if let directory, directory.pending == nil {
-                            FileActions(directory: directory, inbox: model)
-                        }
                     }
                 #else
                     actions
@@ -82,9 +78,15 @@ struct InboxScreen: View {
             }
         }
         .toolbar {
-            if let directory { LockJournal(model: directory) }
+            if let directory {
+                ToolbarItem(placement: .topBarLeading) { backButton(directory) }
+                LockJournal(model: directory)
+            }
         }
         .disabled(directory?.busy == true)
+        .accessibilityAction(.escape) {
+            if let directory, !directory.busy { showList(directory) }
+        }
         .task(id: model.route == .inbox ? model.incoming?.expiresAt : nil) {
             guard model.route == .inbox, let deadline = model.incoming?.expiresAt else { return }
             if let now {
@@ -190,24 +192,33 @@ struct InboxScreen: View {
     }
 
     @ViewBuilder private var selection: some View {
-        if let directory {
-            Section {
-                Button(requestsText("All contacts and history")) {
-                    Task {
-                        guard directory.inbox === model else { return }
-                        await directory.update(.list)
-                    }
-                }
-                .tint(Color(uiColor: .label))
-                if let selected = model.selectedContact {
-                    Text(verbatim: selected.name).font(.headline)
-                    RemoteVerificationLabel(method: selected.remote)
-                    #if DEBUG
-                        ContactTrustLabel(contact: selected, trust: directory.trust)
-                    #endif
-                    FingerprintBlock(fingerprint: selected.fingerprint, copyOwner: selected.name)
-                }
+        if let directory, let selected = model.selectedContact {
+            Section { ContactCard(contact: selected) }
+            ContactStatusSection(contact: selected, model: directory)
+        }
+    }
+
+    /// The inbox is the root of its stack, so the system gives no back button.
+    private func backButton(_ directory: SavedInbox) -> some View {
+        Button {
+            showList(directory)
+        } label: {
+            Label {
+                Text(requestsText("All contacts and history"))
+            } icon: {
+                Image(systemName: "chevron.backward")
             }
+        }
+        .accessibilityInputLabels([
+            Text(requestsText("Back")), Text(requestsText("All contacts and history")),
+        ])
+        .accessibilityIdentifier("inbox.back")
+    }
+
+    private func showList(_ directory: SavedInbox) {
+        Task {
+            guard directory.inbox === model else { return }
+            await directory.update(.list)
         }
     }
 }
@@ -229,7 +240,6 @@ extension InboxScreen {
         .listRowSeparator(.hidden)
         .accessibilityIdentifier("inbox.sendContactCheck")
     }
-
 }
 
 extension InboxScreen {
@@ -245,16 +255,6 @@ extension InboxScreen {
             .foregroundStyle(Color(uiColor: .label))
             .accessibilityIdentifier("inbox.noContact")
         }
-    }
-
-    /// "No requests." is wrong while a received message waits above.
-    private var showsRows: Bool {
-        #if DEBUG
-            if directory?.pending != nil {
-                return model.incoming != nil || model.outgoing || model.answer
-            }
-        #endif
-        return true
     }
 
     #if DEBUG
@@ -274,49 +274,89 @@ extension InboxScreen {
     }
 
     @ViewBuilder private var actions: some View {
+        let idle = !model.outgoing && model.incoming == nil
+        if model.preparing || idle {
+            Section {
+                if model.preparing { PreparingRequest() }
+                if idle {
+                    immediateCheck
+                    ContactCheckNote()
+                }
+            }
+        }
+        if idle, hasOtherRequests {
+            Section {
+                otherRequests
+            } header: {
+                CardsTitle(title: requestsText("Other requests"))
+            }
+        }
         Section {
-            if model.preparing { PreparingRequest() }
-            if !model.outgoing, model.incoming == nil {
-                immediateCheck
-                ContactCheckNote()
-                #if DEBUG
-                    if directory != nil, model.selectedContact != nil {
-                        Button(requestsText("Send a 24-hour contact check")) {
-                            confirmingDeferred = true
-                        }
-                        .tint(Color(uiColor: .label))
-                        .accessibilityIdentifier("inbox.deferred")
-                    }
-                #endif
-                if model.payments != nil, permitsProposals {
-                    Button(requestsText("Payment request")) { payment = PaymentEditor() }
-                        .tint(Color(uiColor: .label))
-                        .accessibilityIdentifier("inbox.payment")
+            receiveRows
+        } header: {
+            CardsTitle(title: requestsText("Receive a request or an answer"))
+        }
+    }
+
+    private var hasOtherRequests: Bool {
+        #if DEBUG
+            if directory != nil { return true }
+        #endif
+        return model.payments != nil && permitsProposals
+    }
+
+    @ViewBuilder private var otherRequests: some View {
+        #if DEBUG
+            if directory != nil {
+                requestRow(requestsText("Send a 24-hour contact check"), symbol: "clock") {
+                    confirmingDeferred = true
                 }
-                #if DEBUG
-                    if directory != nil, permitsProposals {
-                        Button(requestsText("Ask for approval")) { proposal = ActionEditor() }
-                            .tint(Color(uiColor: .label))
-                            .accessibilityIdentifier("inbox.action")
-                    }
-                #endif
+                .accessibilityIdentifier("inbox.deferred")
             }
-            PasteButton(payloadType: String.self) { strings in
-                Task { @MainActor [text = strings.first] in
-                    #if DEBUG
-                        if let directory { return await directory.paste(text, in: model) }
-                    #endif
-                    await model.paste(text)
+        #endif
+        if model.payments != nil, permitsProposals {
+            requestRow(requestsText("Payment request"), symbol: "banknote") {
+                payment = PaymentEditor()
+            }
+            .accessibilityIdentifier("inbox.payment")
+        }
+        #if DEBUG
+            if directory != nil, permitsProposals {
+                requestRow(requestsText("Ask for approval"), symbol: "checklist") {
+                    proposal = ActionEditor()
                 }
+                .accessibilityIdentifier("inbox.action")
             }
-            .frame(maxWidth: .infinity)
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
-            .accessibilityIdentifier("inbox.paste")
-        } footer: {
-            Text(requestsText("Paste from a message"))
-                .foregroundStyle(Color(uiColor: .label))
-                .accessibilityIdentifier("inbox.pasteNote")
+        #endif
+    }
+
+    @ViewBuilder private var receiveRows: some View {
+        pasteRow
+        #if DEBUG
+            if let directory, directory.pending == nil {
+                FileActions(directory: directory, inbox: model)
+                    .tint(Color(uiColor: .label))
+            }
+        #endif
+    }
+
+    private func requestRow(
+        _ title: LocalizedStringResource,
+        symbol: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            SymbolRow(symbol: symbol) { Text(title) }
+        }
+        .tint(Color(uiColor: .label))
+    }
+
+    private var pasteRow: some View {
+        PasteRow(title: requestsText("Paste from a message"), identifier: "inbox.paste") { text in
+            #if DEBUG
+                if let directory { return await directory.paste(text, in: model) }
+            #endif
+            await model.paste(text)
         }
     }
 }

@@ -50,6 +50,7 @@ fun RequestsHost(
     directory: Boolean = false,
     transfers: TransferSlots? = null,
     openRequests: (() -> Unit)? = null,
+    openContacts: (() -> Unit)? = null,
 ) {
     val route by model.route.collectAsState()
     val list = rememberLazyListState()
@@ -81,6 +82,7 @@ fun RequestsHost(
                 directory,
                 transfers,
                 openRequests,
+                openContacts,
                 list,
             )
         is RequestRoute.Proposal ->
@@ -189,6 +191,7 @@ private fun InboxRoute(
     directory: Boolean = false,
     tools: TransferSlots? = null,
     openRequests: (() -> Unit)? = null,
+    openContacts: (() -> Unit)? = null,
     list: LazyListState = rememberLazyListState(),
 ) {
     val state by model.state.collectAsState()
@@ -210,26 +213,25 @@ private fun InboxRoute(
     }
     NewContactArrival(book, list)
     val kept = if (book == null) null else retainRetainedValuesStoreRegistry()
+    val actions = SavedActions(canPair, tools, kept, openRequests)
     InboxScreen(
         state,
         book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
-        model.inboxActions(book, canPair, onEndSession),
+        model.inboxActions(book, canPair, onEndSession).copy(contacts = openContacts),
         modifier,
         directory,
         model.hasDirectory,
         hasDevices = book?.devices?.isNotEmpty() == true,
         list = list,
-    ) {
-        book?.let {
-            savedActions(
-                model,
-                it,
-                state,
-                SavedActions(canPair, directory, tools, kept, openRequests),
-                filter,
-            )
-        }
-    }
+        cancel = { headline -> book?.let { CancelRequest(model, it, state, headline) } },
+        sections = book?.let { requestSections(model, it, state, actions) } ?: InboxSections(),
+        saved = {
+            book?.let {
+                if (directory) directoryItems(model, it, actions, filter)
+                else requestNotifications(it, actions)
+            }
+        },
+    )
 }
 
 /** A callback can outlive the row that displayed its contact. */

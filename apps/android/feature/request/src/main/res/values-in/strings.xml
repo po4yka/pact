@@ -53,7 +53,7 @@
     <string name="failure_expired">Tenggat lewat sebelum jawaban siap. Minta permintaan baru kepada peminta.</string>
     <string name="failure_unknown_title">Hasil tidak diketahui</string>
     <string name="failure_unknown_session">Pact tidak dapat mengonfirmasi apakah jawaban tersimpan. Jangan memutuskan lagi.</string>
-    <string name="failure_unknown">Pact tidak dapat mengonfirmasi apakah jawaban tersimpan. Jangan memutuskan lagi. Periksa riwayat permintaan di Permintaan. Buka kuncinya jika diminta.</string>
+    <string name="failure_unknown">Pact tidak dapat mengonfirmasi apakah jawaban tersimpan. Jangan memutuskan lagi. Periksa riwayat permintaan di Kontak. Buka kuncinya jika diminta.</string>
     <string name="failure_internal_title">Pact tidak dapat menandatangani jawaban</string>
     <string name="failure_internal">Terjadi kesalahan internal pada Pact. Coba lagi. Jika berulang, mulai ulang Pact.</string>
     <string name="failure_no_answer">Pact tidak mengirim jawaban.</string>
@@ -104,12 +104,17 @@
     <string name="deferred_limit">Permintaan tetap terbuka hingga 24 jam, bukan 5 menit. Setelah mulai ulang, pemeriksaan waktu bergantung pada jam perangkat.</string>
     <string name="inbox_action_request">Kirim pemeriksaan kontak</string>
     <string name="inbox_action_paste">Tempel dari pesan</string>
+    <string name="inbox_other">Permintaan lain</string>
+    <string name="inbox_receive">Terima permintaan atau jawaban</string>
     <string name="inbox_incoming">Pemeriksaan kontak dari %1$s</string>
     <string name="inbox_outgoing">Pemeriksaan kontak untuk %1$s</string>
     <string name="inbox_outgoing_waiting">Belum ada jawaban. Saat Anda menerimanya, tempel jawaban itu atau buka filenya di Permintaan.</string>
     <string name="inbox_answer">Jawaban Anda untuk %1$s</string>
     <string name="inbox_resend_request">Kirim permintaan ini</string>
     <string name="inbox_resend_answer">Kirim jawaban ini</string>
+    <string name="inbox_waiting_for_you">Menunggu jawaban Anda</string>
+    <string name="inbox_waiting_for_them">Menunggu jawaban</string>
+    <string name="inbox_ready">Siap dikirim</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Tinjau permintaan</string>
     <string name="inbox_end_session">Akhiri sesi</string>
     <string name="inbox_end_session_title">Akhiri sesi?</string>
@@ -158,7 +163,6 @@
     <string name="payment_check">Tinjau detail</string>
     <string name="payment_edit">Ubah detail</string>
     <string name="book_title">Kontak</string>
-    <string name="book_devices" tools:ignore="DuplicateStrings">Perangkat yang dipasangkan</string>
     <string name="book_continue">Perangkat yang dipilih · %1$s</string>
     <string name="book_locked">Kontak dan permintaan terkunci</string>
     <string name="book_locked_body">Buka kuncinya untuk melakukan pemasangan dengan kontak pertama Anda atau membuka kontak tersimpan.</string>
@@ -171,7 +175,6 @@
     <string name="book_abandon_body">Tutup tinjauan ini di ponsel ini? Anda tidak dapat membalas nanti. Pihak yang meminta tidak akan menerima keputusan.</string>
     <string name="book_cancel">Batalkan permintaan secara lokal</string>
     <string name="book_cancel_body">Perangkat ini akan menolak jawaban. Perangkat lain tetap dapat melihat permintaan.</string>
-    <string name="book_selected">Dipilih</string>
     <string name="book_revoke">Blokir perangkat ini</string>
     <string name="book_revoke_body">Blokir %1$s (%2$s) beserta permintaan tertundanya di ponsel ini? Untuk memakai perangkat itu lagi, Anda harus menghapusnya dari Perangkat yang diblokir. Anda juga harus memblokir ponsel ini di perangkat lain tersebut dan menghapusnya dari Perangkat yang diblokir di sana. Lalu pasangkan lagi. Jika perangkat lain itu tidak dapat menghapus ponsel ini, Anda tidak dapat memasangkannya lagi. Ponsel lain tidak akan menerima perubahan ini. Anda tidak dapat menghapus perangkat yang menjadi bagian dari tautan antara dua ponsel.</string>
     <string name="book_history">Riwayat permintaan</string>
@@ -223,6 +226,10 @@
     <string name="history_invalid">Tidak ada keputusan terverifikasi</string>
     <string name="inbox_payment_from">Permintaan pembayaran dari %1$s</string>
     <string name="inbox_request_to">Permintaan untuk %1$s</string>
+    <string name="inbox_payment_to">Permintaan pembayaran untuk %1$s</string>
+    <string name="consent_family_to">Tindakan keluarga untuk %1$s</string>
+    <string name="consent_admit_to">Usulan penerimaan perangkat untuk %1$s</string>
+    <string name="consent_revoke_to">Usulan pencabutan perangkat untuk %1$s</string>
     <string name="book_rotation_pending">Perubahan kunci belum selesai. Di Kontak, buka Kelola perangkat dan pemulihan → Ganti kunci penerima.</string>
     <string name="book_not_sendable">Pesan ini kedaluwarsa atau berubah. Periksa kontak sebelum Anda mengirim lagi.</string>
     <string name="prompt_device_proof">Buktikan penguasaan kunci persetujuan</string>
@@ -271,7 +278,6 @@
     <string name="remote_status">Jarak jauh · Hanya pemeriksaan kontak · %1$s</string>
     <string name="remote_contact_check">Jarak jauh · Hanya pemeriksaan kontak</string>
     <string name="prompt_policy">Tandatangani perubahan izin perangkat</string>
-    <string name="contact_person">Diverifikasi tatap muka</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Kontak baru</string>
     <string name="contact_introduced">Diperkenalkan oleh ponsel tertaut</string>
     <string name="contact_paused">Permintaan dijeda. Di Kontak, buka Kelola perangkat dan pemulihan → Riwayat kepercayaan dan izin.</string>
@@ -291,7 +297,6 @@
     <string name="revoked_body">Pact membatalkan permintaan terbuka dengannya. Ponsel lain tidak menerima perubahan ini. Orang lain yang menyimpan perangkat ini harus memeriksa kode sendiri. Periksa juga di ponsel Anda yang lain.</string>
     <string name="book_lock">Kunci kontak</string>
     <string name="book_lock_title">Kunci kontak dan permintaan?</string>
-    <string name="book_choose">Pilih perangkat</string>
     <string name="book_count">Riwayat permintaan (%1$s)</string>
     <string name="payment_hint_amount">Misalnya, 1200.50. Jangan kelompokkan ribuan.</string>
     <string name="payment_hint_account">Hingga 34 huruf Latin dan angka. Anda boleh menyertakan spasi.</string>

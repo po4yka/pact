@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResponseResult
@@ -39,7 +40,12 @@ internal class InboxContents(
     val canSend: Boolean
         get() = mutableState.value.run { hasContact && !outgoing && incoming == null }
 
-    fun request(session: RequestSession, capsule: ByteArray, deadline: SentDeadline) {
+    fun request(
+        session: RequestSession,
+        capsule: ByteArray,
+        kind: RequestKind,
+        deadline: SentDeadline,
+    ) {
         if (session is PersistentRequests) {
             answerCapsule?.fill(0)
             answerCapsule = null
@@ -50,6 +56,7 @@ internal class InboxContents(
             it.copy(
                 hasContact = true,
                 outgoing = true,
+                outgoingKind = kind,
                 outgoingDeadline = deadline,
                 answer = answerCapsule != null,
                 message = null,
@@ -89,8 +96,11 @@ internal class InboxContents(
     }
 
     /** The journal keeps the terms of the waiting request, also after a restart. */
-    suspend fun waitingRequest(engine: PersistentRequests?): RequestRecord? {
-        val device = mutableBook.value?.selected?.deviceId ?: return null
+    suspend fun waitingRequest(
+        engine: PersistentRequests?,
+        contact: SavedContact?,
+    ): RequestRecord? {
+        val device = contact?.deviceId ?: return null
         return engine?.history()?.firstOrNull {
             !it.incoming && it.status == RecordStatus.Pending && it.deviceId == device
         }
@@ -184,6 +194,7 @@ internal class InboxContents(
             it.deviceId == (requested?.deviceId ?: current) && it.access != ContactAccess.Paused
         }
         val active = selected?.let { engine.select(it) }
+        val sent = active?.takeIf { it.pending }?.let { waitingRequest(engine, it.contact) }
         clear(mutableState.value.historyCount)
         mutableBook.value =
             ContactBook(
@@ -194,12 +205,12 @@ internal class InboxContents(
                 NewContact.of(devices, added) ?: kept?.takeIf { it.isIn(devices) },
                 engine.savedDevices(),
             )
-        if (active != null) resume(active)
+        if (active != null) resume(active, sent?.kind)
         else if (selected != null)
             mutableState.update { it.copy(message = InboxMessage.RotationPending) }
     }
 
-    private fun resume(active: ResumedContact) {
+    private fun resume(active: ResumedContact, sent: RequestKind?) {
         outgoingCapsule = active.outgoing
         answerCapsule = active.reply
         incomingOpen = active.review != null
@@ -208,6 +219,7 @@ internal class InboxContents(
                 hasContact = true,
                 incoming = active.review,
                 outgoing = active.pending,
+                outgoingKind = sent,
                 outgoingDeadline = deadlines[active.contact.deviceId]?.takeIf { active.pending },
                 receiveOnly = active.pending && active.outgoing == null,
                 answer = active.reply != null,

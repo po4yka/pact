@@ -111,6 +111,10 @@ def record(mode: str, plan: str) -> None:
     targets = {entry["target"]["name"] for entry in spec["testTargets"]}
     if mode == "variants":
         targets = set(ui_test_variants())
+    part = os.environ.get("PACT_IOS_TEST_PART", "") if plan == "Pact" else ""
+    if part == "2":
+        targets -= {"PactTests"}
+    suffix = f"-{part}" if part else ""
     retried: list[str] = []
     nodes = xcresult(bundle, "tests")["testNodes"]
     tests = inventory(nodes, targets, retried)
@@ -119,9 +123,9 @@ def record(mode: str, plan: str) -> None:
     if sum(map(len, tests.values())) != summary["totalTestCount"]:
         raise ValueError(f"Incomplete inventory for {plan} {mode}")
     INVENTORY.mkdir(parents=True, exist_ok=True)
-    output = INVENTORY / f"{mode}-{plan}.json"
+    output = INVENTORY / f"{mode}-{plan}{suffix}.json"
     output.write_text(json.dumps(tests, sort_keys=True) + "\n", encoding="utf-8")
-    (INVENTORY / f"retried-{mode}-{plan}.json").write_text(json.dumps(sorted(retried)) + "\n", encoding="utf-8")
+    (INVENTORY / f"retried-{mode}-{plan}{suffix}.json").write_text(json.dumps(sorted(retried)) + "\n", encoding="utf-8")
     report(f"- {plan} ({MODES[mode]}): the tests took {test_seconds(nodes):.0f} s. "
            f"{summary['passedTests']} passed, {summary['skippedTests']} skipped.")
     if retried:
@@ -165,12 +169,26 @@ def warm_up(mode: str, seconds: int, code: int) -> None:
         nodes = None
     report(warm_up_line(mode, seconds, code, nodes))
 
+def load(directory: Path, mode: str, plan: str) -> dict[str, list[list[str]]]:
+    """Read the inventory of a mode: one file, or both files of an application plan that ran in two parts."""
+    whole = directory / f"{mode}-{plan}.json"
+    if whole.exists() or plan != "Pact":
+        return json.loads(whole.read_text(encoding="utf-8"))
+    merged: dict[str, list[list[str]]] = {}
+    for part in ("1", "2"):
+        half = json.loads((directory / f"{mode}-{plan}-{part}.json").read_text(encoding="utf-8"))
+        for bundle, cases in half.items():
+            merged.setdefault(bundle, []).extend(cases)
+    for bundle, cases in merged.items():
+        if len({identifier for identifier, _ in cases}) != len(cases):
+            raise ValueError(f"Both parts of {plan} {mode} ran the same test of {bundle}")
+        cases.sort()
+    return merged
+
+
 def compare(directory: Path) -> None:
     for plan in PLANS:
-        inventories = {
-            mode: json.loads((directory / f"{mode}-{plan}.json").read_text(encoding="utf-8"))
-            for mode in CONFIGURATIONS
-        }
+        inventories = {mode: load(directory, mode, plan) for mode in CONFIGURATIONS}
         reference = inventories["default"]
         for mode in ("address", "thread"):
             other = inventories[mode]
@@ -179,7 +197,7 @@ def compare(directory: Path) -> None:
                 raise ValueError(f"Test inventory differs for {plan} {mode} in {different}")
         line = f"- {plan} ran the same {sum(map(len, reference.values()))} tests in all three configurations."
         if plan == "Pact":
-            extra = json.loads((directory / f"variants-{plan}.json").read_text(encoding="utf-8"))
+            extra = load(directory, "variants", plan)
             line += f" The variants mode ran {compare_variants(reference, extra)} more in the Default configuration."
         report(line)
 

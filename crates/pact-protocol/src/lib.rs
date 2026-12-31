@@ -14,13 +14,15 @@
 //! `docs/DESIGN.md` §6.1, and payment details), the candidate request payload
 //! [`ApprovalRequest`], and its signed object [`SignedRequest`]. The module
 //! [`pairing`] has the candidate messages of a pairing in person and their
-//! checks. The capsule, the contact store, and the operation states are not
+//! checks, and [`admission`] has those of the admission of a second device.
+//! The capsule, the contact store, and the operation states are not
 //! implemented. The protocol is not frozen (`docs/ARCHITECTURE.md` §18.1).
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
 mod action;
+pub mod admission;
 pub mod confirmation;
 pub mod decision;
 mod details;

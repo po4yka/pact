@@ -2,24 +2,17 @@
 
 package dev.po4yka.pact.feature.request
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.ffi.ContactAccess
 
 /**
@@ -37,27 +30,11 @@ private fun KeptTools(
 }
 
 @Composable
-private fun Tools(actions: SavedActions, book: ContactBook, place: TransferPlace) {
+internal fun Tools(actions: SavedActions, book: ContactBook, place: TransferPlace) {
     KeptTools(actions, place.name) { it.tools(book, place) }
 }
 
-internal fun LazyListScope.savedActions(
-    model: InboxModel,
-    book: ContactBook,
-    state: InboxState,
-    actions: SavedActions,
-    filter: DirectoryFilter,
-) {
-    if (actions.directory) directoryItems(model, book, actions, filter)
-    else {
-        contactItems(model, book, state, actions)
-        item {
-            Column(Modifier.padding(horizontal = 16.dp)) { JournalActions(model, book) }
-        }
-    }
-}
-
-private fun LazyListScope.directoryItems(
+internal fun LazyListScope.directoryItems(
     model: InboxModel,
     book: ContactBook,
     actions: SavedActions,
@@ -78,7 +55,7 @@ private fun LazyListScope.directoryItems(
             BlockedDevicesRow(model, book)
             Tools(actions, book, TransferPlace.Management)
             PhoneLossRow()
-            JournalActions(model, book, rows = true)
+            JournalActions(model, book)
         }
     }
 }
@@ -105,75 +82,28 @@ private fun LazyListScope.pairingTools(
 }
 
 @Composable
-private fun ToolCard(content: @Composable ColumnScope.() -> Unit) {
+internal fun ToolCard(content: @Composable ColumnScope.() -> Unit) {
     OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp), content = content)
 }
 
-private fun LazyListScope.contactItems(
+/** Removes the open request from this device. The card of the request shows it. */
+@Composable
+internal fun CancelRequest(
     model: InboxModel,
     book: ContactBook,
     state: InboxState,
-    actions: SavedActions,
+    headline: String,
 ) {
-    if (actions.tools != null) item { Tools(actions, book, TransferPlace.Requests) }
-    if (state.hasContact) {
-        item { key(book) { SelectedContactActions(model, book, state) } }
-        if (actions.canPair) pairItem(model)
-    }
-    savedDevices(model, book)
-    item { HistoryAction(model, state.historyCount) }
-}
-
-private fun LazyListScope.pairItem(model: InboxModel) {
-    item {
-        OutlinedButton(
-            model::startPairing,
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+    key(book) {
+        ConfirmAction(
+            if (state.outgoing) R.string.book_cancel else R.string.book_abandon,
+            stringResource(
+                if (state.outgoing) R.string.book_cancel_body else R.string.book_abandon_body,
+            ),
+            target = headline,
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(stringResource(R.string.pairing_start_title))
-        }
-    }
-}
-
-@Composable
-private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: InboxState) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        if (state.outgoing)
-            ConfirmAction(
-                R.string.book_cancel,
-                stringResource(R.string.book_cancel_body),
-            ) {
-                model.withSelection(book, action = model::cancel)
-            }
-        else if (state.incoming != null)
-            ConfirmAction(
-                R.string.book_abandon,
-                stringResource(R.string.book_abandon_body),
-            ) {
-                model.withSelection(book, action = model::cancel)
-            }
-        else if (book.selected?.remote == null && book.selected?.access == ContactAccess.Ordinary) {
-            book.selected.let { contact ->
-                ConfirmAction(
-                    R.string.deferred_check,
-                    contact.label + "\n\n" + stringResource(R.string.deferred_limit),
-                    target = contact.label,
-                ) {
-                    model.drafts.sendDeferredCheck(book)
-                }
-            }
-            OutlinedButton(
-                { model.withSelection(book, action = model.drafts::payment) },
-                Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.payment_title))
-            }
-            OutlinedButton(
-                { model.withSelection(book, action = model.drafts::propose) },
-                Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.consent_title))
-            }
+            model.withSelection(book, action = model::cancel)
         }
     }
 }
@@ -214,49 +144,24 @@ private fun LazyListScope.directoryContacts(
     }
 }
 
-private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
-    if (book.devices.isEmpty()) return
-    item { SectionTitle(stringResource(R.string.book_devices)) }
-    items(book.devices.size) { index ->
-        val device = book.devices[index]
-        key(book, device) {
-            OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                ContactChoice(device, book.selected?.deviceId == device.deviceId) {
-                    model.withSelection(book) { model.select(device) }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun HistoryAction(model: InboxModel, count: Int?) {
-    TextButton({ model.journal() }, Modifier.padding(horizontal = 16.dp)) {
-        Text(historyTitle(count))
-    }
-}
-
 @Composable
 @ReadOnlyComposable
 internal fun historyTitle(count: Int?): String =
     if (count == null) stringResource(R.string.book_history)
     else stringResource(R.string.book_count, count)
 
-/**
- * The two uses of a revocation code. A code can also name a device that is blocked already. Only
- * the rows of Contacts open the check, because its screen closes in Requests.
- */
+/** The two uses of a revocation code. A code can also name a device that is blocked already. */
 @Composable
-private fun JournalActions(model: InboxModel, book: ContactBook, rows: Boolean = false) {
+private fun JournalActions(model: InboxModel, book: ContactBook) {
     if (book.hasIdentity) {
         ConfirmAction(
             R.string.book_export,
             stringResource(R.string.book_export_body),
-            icon = R.drawable.request_prepare.takeIf { rows },
+            icon = R.drawable.request_prepare,
             action = model::exportRevocation,
         )
     }
-    if (rows && book.saved.isNotEmpty()) {
+    if (book.saved.isNotEmpty()) {
         DirectoryRow(R.string.book_import, R.drawable.request_check) {
             model.withSelection(book) { model.directory.openCheck() }
         }

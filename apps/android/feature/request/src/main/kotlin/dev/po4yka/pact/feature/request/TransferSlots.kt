@@ -11,11 +11,15 @@ import dev.po4yka.pact.core.ffi.SavedContact
 class IncomingTransfer(val uri: Uri?, val text: String?, val invitation: Boolean = false)
 
 /**
- * Where the transfer tools show. The directory puts them in three places of its list. A received
- * invitation continues at [Arrival], and the row at [Remote] is absent until then.
+ * Where the transfer tools show. The requests of a contact have a received item at [Input] above
+ * the contact, the ways to receive one at [Receive] and the notifications at [Notifications]. The
+ * directory puts its tools in three places of its list. A received invitation continues at
+ * [Arrival], and the row at [Remote] is absent until then.
  */
 internal enum class TransferPlace {
-    Requests,
+    Input,
+    Receive,
+    Notifications,
     Arrival,
     Remote,
     Management,

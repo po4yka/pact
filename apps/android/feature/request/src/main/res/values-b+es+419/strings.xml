@@ -55,7 +55,7 @@
     <string name="failure_expired">La fecha límite pasó antes de que la respuesta estuviera lista. Pide a quien hizo la solicitud una nueva.</string>
     <string name="failure_unknown_title">Resultado desconocido</string>
     <string name="failure_unknown_session">Pact no puede confirmar si la respuesta se guardó. No decidas de nuevo.</string>
-    <string name="failure_unknown">Pact no puede confirmar si la respuesta se guardó. No decidas de nuevo. Revisa el historial de solicitudes en Solicitudes. Desbloquéalo si se te pide.</string>
+    <string name="failure_unknown">Pact no puede confirmar si la respuesta se guardó. No decidas de nuevo. Revisa el historial de solicitudes en Contactos. Desbloquéalo si se te pide.</string>
     <string name="failure_internal_title">Pact no pudo firmar la respuesta</string>
     <string name="failure_internal">Pact tuvo un error interno. Intenta de nuevo. Si se repite, reinicia Pact.</string>
     <string name="failure_no_answer">Pact no envió ninguna respuesta.</string>
@@ -106,6 +106,8 @@
     <string name="deferred_limit">La solicitud queda abierta hasta 24 horas en lugar de 5 minutos. Después de un reinicio, la comprobación de la hora depende del reloj del dispositivo.</string>
     <string name="inbox_action_request">Enviar una comprobación de contacto</string>
     <string name="inbox_action_paste">Pegar de un mensaje</string>
+    <string name="inbox_other">Otras solicitudes</string>
+    <string name="inbox_receive">Recibir una solicitud o una respuesta</string>
     <string name="inbox_incoming">Comprobación de contacto de %1$s</string>
     <string name="inbox_outgoing">Comprobación de contacto para %1$s</string>
     <string name="inbox_outgoing_waiting">Aún no hay respuesta. Cuando la recibas, pégala o abre su archivo en “Solicitudes”.</string>
@@ -113,6 +115,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Revisar la solicitud</string>
     <string name="inbox_resend_request">Enviar esta solicitud</string>
     <string name="inbox_resend_answer">Enviar esta respuesta</string>
+    <string name="inbox_waiting_for_you">Esperando tu respuesta</string>
+    <string name="inbox_waiting_for_them">Esperando una respuesta</string>
+    <string name="inbox_ready">Listo para enviar</string>
     <string name="inbox_end_session">Terminar la sesión</string>
     <string name="inbox_end_session_title">¿Terminar la sesión?</string>
     <string name="inbox_end_session_text">Pact olvida el dispositivo emparejado y las solicitudes abiertas. Para continuar, vuelve a emparejar.</string>
@@ -160,7 +165,6 @@
     <string name="payment_check">Revisar los datos</string>
     <string name="payment_edit">Editar los datos</string>
     <string name="book_title">Contactos</string>
-    <string name="book_devices">Dispositivos emparejados</string>
     <string name="book_continue">Dispositivo seleccionado · %1$s</string>
     <string name="book_locked">El acceso a los contactos y las solicitudes está bloqueado</string>
     <string name="book_locked_body">Desbloquéalo para emparejarte con tu primer contacto o abrir los guardados.</string>
@@ -173,7 +177,6 @@
     <string name="book_abandon_body">¿Cerrar esta revisión en este teléfono? No podrás responder después. La otra persona no recibirá ninguna decisión.</string>
     <string name="book_cancel">Cancelar la solicitud de forma local</string>
     <string name="book_cancel_body">Este dispositivo no aceptará la respuesta. El otro dispositivo todavía puede ver la solicitud.</string>
-    <string name="book_selected">Seleccionado</string>
     <string name="book_revoke">Bloquear este dispositivo</string>
     <string name="book_revoke_body">¿Bloquear %1$s (%2$s) y sus solicitudes pendientes en este teléfono? Para volver a usar el dispositivo, debes quitarlo de “Dispositivos bloqueados”. También debes bloquear este teléfono en el otro dispositivo y quitarlo allí de “Dispositivos bloqueados”. Después vuelvan a emparejar. Si el otro dispositivo no puede quitar este teléfono, no podrás volver a emparejar. Otros teléfonos no recibirán este cambio. No puedes quitar un dispositivo que forma parte de un vínculo entre dos teléfonos.</string>
     <string name="book_history">Historial de solicitudes</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">Sin decisión verificada</string>
     <string name="inbox_payment_from">Solicitud de pago de %1$s</string>
     <string name="inbox_request_to">Solicitud para %1$s</string>
+    <string name="inbox_payment_to">Solicitud de pago para %1$s</string>
+    <string name="consent_family_to">Acción familiar para %1$s</string>
+    <string name="consent_admit_to">Propuesta de admisión de dispositivo para %1$s</string>
+    <string name="consent_revoke_to">Propuesta de revocación de dispositivo para %1$s</string>
     <string name="book_rotation_pending">Cambio de clave sin terminar. En Contactos, abre Administrar dispositivos y recuperación → Cambiar la clave de recepción.</string>
     <string name="book_not_sendable">Este mensaje venció o cambió. Comprueba el contacto antes de enviar de nuevo.</string>
     <string name="prompt_device_proof">Demuestra el control de las claves de aprobación</string>
@@ -273,7 +280,6 @@
     <string name="remote_status">A distancia · Solo comprobaciones de contacto · %1$s</string>
     <string name="remote_contact_check">A distancia · Solo comprobaciones de contacto</string>
     <string name="prompt_policy">Firma un cambio de permisos del dispositivo</string>
-    <string name="contact_person">Verificado en persona</string>
     <string name="contact_new">Contacto nuevo</string>
     <string name="contact_introduced">Presentado por un teléfono vinculado</string>
     <string name="contact_paused">Las solicitudes están en pausa. En Contactos, abre Administrar dispositivos y recuperación → Historial de confianza y permisos.</string>
@@ -293,7 +299,6 @@
     <string name="revoked_body">Pact canceló las solicitudes abiertas con él. Los demás teléfonos no recibieron este cambio. Las demás personas que guardaron este dispositivo deben comprobar el código por su cuenta. Compruébalo también en tus otros teléfonos.</string>
     <string name="book_lock">Bloquear el acceso a los contactos</string>
     <string name="book_lock_title">¿Bloquear el acceso a los contactos y las solicitudes?</string>
-    <string name="book_choose">Seleccionar dispositivo</string>
     <string name="book_count">Historial de solicitudes (%1$s)</string>
     <string name="payment_hint_amount">Por ejemplo, 1200.50. No separes los miles.</string>
     <string name="payment_hint_account">Hasta 34 letras latinas y dígitos. Puedes incluir espacios.</string>

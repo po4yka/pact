@@ -4,13 +4,14 @@ import PactCoreFFI
 import PactDesign
 import SwiftUI
 
-/// The identity of a contact in the list: the names, the fingerprint and an open request. The trust
-/// status is not here, because it is a container of its own below the card.
+/// The identity of a contact: the names, the fingerprint and an open request. The trust status is
+/// not here, because it is a container of its own below the card.
 struct ContactCard: View {
     let contact: SavedContact
     var isNew = false
     var open: JournalRecord?
-    let enlarge: () -> Void
+    /// Opens the sheet with large rows. Without it the card shows the large fingerprint.
+    var enlarge: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -29,7 +30,7 @@ struct ContactCard: View {
             }
             FingerprintBlock(
                 fingerprint: contact.fingerprint,
-                large: false,
+                large: enlarge == nil,
                 copyOwner: contact.name,
                 enlarge: enlarge
             )
@@ -116,6 +117,32 @@ struct DirectoryRow: View {
                     .accessibilityHidden(true)
             }
         }
+    }
+}
+
+/// The section with the status of a contact below the section of its card.
+struct ContactStatusSection: View {
+    let contact: SavedContact
+    let model: SavedInbox
+
+    var body: some View {
+        #if DEBUG
+            Section {
+                ContactStatus(contact: contact) {
+                    ContactTrustLabel(
+                        contact: contact,
+                        trust: model.trust,
+                        rotating: model.snapshot?.rotating(contact) == true,
+                        textInset: 12
+                    )
+                }
+            }
+            .listSectionSpacing(0)
+        #else
+            if contact.remote != nil {
+                Section { ContactStatus(contact: contact) {} }.listSectionSpacing(0)
+            }
+        #endif
     }
 }
 

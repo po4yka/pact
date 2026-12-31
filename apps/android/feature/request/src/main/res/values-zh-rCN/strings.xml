@@ -50,7 +50,7 @@
     <string name="failure_expired">答复准备好之前已超过截止时间。请向请求方索取新请求。</string>
     <string name="failure_unknown_title">结果未知</string>
     <string name="failure_unknown_session">Pact 无法确认答复是否已保存。不要再次做出决定。</string>
-    <string name="failure_unknown">Pact 无法确认答复是否已保存。不要再次做出决定。在“请求”中检查请求历史记录。如果提示，请解锁。</string>
+    <string name="failure_unknown">Pact 无法确认答复是否已保存。不要再次做出决定。在“联系人”中检查请求历史记录。如果提示，请解锁。</string>
     <string name="failure_internal_title">Pact 无法对答复签名</string>
     <string name="failure_internal">Pact 发生内部错误。请重试。如果问题反复出现，请重新启动 Pact。</string>
     <string name="failure_no_answer">Pact 未发送答复。</string>
@@ -98,6 +98,8 @@
     <string name="deferred_limit">请求最长开放 24 小时，而不是 5 分钟。重启后，时间检查取决于设备时钟。</string>
     <string name="inbox_action_request">发送联系人核查</string>
     <string name="inbox_action_paste">从消息中粘贴</string>
+    <string name="inbox_other">其他请求</string>
+    <string name="inbox_receive">接收请求或答复</string>
     <string name="inbox_incoming">来自%1$s的联系人核查</string>
     <string name="inbox_outgoing">发给%1$s的联系人核查</string>
     <string name="inbox_outgoing_waiting">尚无答复。收到后，请在“请求”中粘贴它或打开它的文件。</string>
@@ -105,6 +107,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">审核请求</string>
     <string name="inbox_resend_request">发送此请求</string>
     <string name="inbox_resend_answer">发送此答复</string>
+    <string name="inbox_waiting_for_you">正在等待你的答复</string>
+    <string name="inbox_waiting_for_them">正在等待答复</string>
+    <string name="inbox_ready">可以发送</string>
     <string name="inbox_end_session">结束会话</string>
     <string name="inbox_end_session_title">要结束会话吗？</string>
     <string name="inbox_end_session_text">Pact 会忘记已配对设备和进行中的请求。要继续，请重新配对。</string>
@@ -151,7 +156,6 @@
     <string name="payment_check">审核详情</string>
     <string name="payment_edit">编辑详情</string>
     <string name="book_title">联系人</string>
-    <string name="book_devices" tools:ignore="DuplicateStrings">已配对设备</string>
     <string name="book_continue">所选设备 · %1$s</string>
     <string name="book_locked">联系人和请求已锁定</string>
     <string name="book_locked_body">解锁后可与第一位联系人配对，或打开已保存的联系人和请求。</string>
@@ -164,7 +168,6 @@
     <string name="book_abandon_body">要在这部手机上关闭此审核吗？之后无法回复。对方不会收到任何决定。</string>
     <string name="book_cancel">在本地取消请求</string>
     <string name="book_cancel_body">这台设备将不接受该答复。另一台设备仍能看到请求。</string>
-    <string name="book_selected">已选择</string>
     <string name="book_revoke">屏蔽这台设备</string>
     <string name="book_revoke_body">要在这部手机上屏蔽%1$s（%2$s）及其待处理请求吗？如需再次使用该设备，你必须将其从“已屏蔽的设备”中移除。你还必须在对方设备上屏蔽此手机，并在那里从“已屏蔽的设备”中移除。然后重新配对。如果对方设备无法移除此手机，则无法重新配对。其他手机不会收到此更改。如果设备属于两部手机之间的关联，则无法移除。</string>
     <string name="book_history">请求历史记录</string>
@@ -216,6 +219,10 @@
     <string name="history_invalid">没有经过验证的决定</string>
     <string name="inbox_payment_from">来自%1$s的付款请求</string>
     <string name="inbox_request_to">发给%1$s的请求</string>
+    <string name="inbox_payment_to">发给%1$s的付款请求</string>
+    <string name="consent_family_to">发给%1$s的家庭事务</string>
+    <string name="consent_admit_to">发给%1$s的设备准入提议</string>
+    <string name="consent_revoke_to">发给%1$s的设备撤销提议</string>
     <string name="book_rotation_pending">密钥更改尚未完成。在“联系人”中打开“管理设备和恢复 → 更换接收密钥”。</string>
     <string name="book_not_sendable">此消息已过期或已更改。再次发送前先检查联系人。</string>
     <string name="prompt_device_proof">证明你控制批准密钥</string>
@@ -264,7 +271,6 @@
     <string name="remote_status">远程 · 仅联系人核查 · %1$s</string>
     <string name="remote_contact_check">远程 · 仅联系人核查</string>
     <string name="prompt_policy">签署设备权限更改</string>
-    <string name="contact_person">已当面验证</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">新联系人</string>
     <string name="contact_introduced">由已关联手机引荐</string>
     <string name="contact_paused">请求已暂停。在“联系人”中打开“管理设备和恢复 → 信任历史记录和权限”。</string>
@@ -284,7 +290,6 @@
     <string name="revoked_body">Pact 已取消与它的进行中请求。其他手机没有收到此更改。保存了此设备的其他人必须自行检查代码。也请在您的其他手机上检查。</string>
     <string name="book_lock">锁定联系人</string>
     <string name="book_lock_title">要锁定联系人和请求吗？</string>
-    <string name="book_choose">选择设备</string>
     <string name="book_count">请求历史记录（%1$s）</string>
     <string name="payment_hint_amount">例如 1200.50。不要使用千位分隔符。</string>
     <string name="payment_hint_account">最多 34 个拉丁字母和数字。可以包含空格。</string>

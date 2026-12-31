@@ -50,7 +50,7 @@
     <string name="failure_expired">Đã quá thời hạn trước khi câu trả lời sẵn sàng. Đề nghị bên yêu cầu gửi yêu cầu mới.</string>
     <string name="failure_unknown_title">Không rõ kết quả</string>
     <string name="failure_unknown_session">Pact không xác nhận được câu trả lời đã được lưu hay chưa. Đừng quyết định lại.</string>
-    <string name="failure_unknown">Pact không xác nhận được câu trả lời đã được lưu hay chưa. Đừng quyết định lại. Kiểm tra lịch sử yêu cầu trong Yêu cầu. Mở khóa nếu được hỏi.</string>
+    <string name="failure_unknown">Pact không xác nhận được câu trả lời đã được lưu hay chưa. Đừng quyết định lại. Kiểm tra lịch sử yêu cầu trong Liên hệ. Mở khóa nếu được hỏi.</string>
     <string name="failure_internal_title">Pact không ký được câu trả lời</string>
     <string name="failure_internal">Pact gặp lỗi nội bộ. Hãy thử lại. Nếu lỗi lặp lại, khởi động lại Pact.</string>
     <string name="failure_no_answer">Pact không gửi câu trả lời nào.</string>
@@ -98,12 +98,17 @@
     <string name="deferred_limit">Yêu cầu mở tối đa 24 giờ thay vì 5 phút. Sau khi khởi động lại, việc kiểm tra thời gian phụ thuộc vào đồng hồ thiết bị.</string>
     <string name="inbox_action_request">Gửi kiểm tra liên hệ</string>
     <string name="inbox_action_paste">Dán từ tin nhắn</string>
+    <string name="inbox_other">Yêu cầu khác</string>
+    <string name="inbox_receive">Nhận yêu cầu hoặc câu trả lời</string>
     <string name="inbox_incoming">Kiểm tra liên hệ từ %1$s</string>
     <string name="inbox_outgoing">Kiểm tra liên hệ gửi đến %1$s</string>
     <string name="inbox_outgoing_waiting">Chưa có câu trả lời. Khi nhận được, hãy dán câu trả lời hoặc mở tệp của nó trong Yêu cầu.</string>
     <string name="inbox_answer">Câu trả lời của bạn gửi %1$s</string>
     <string name="inbox_resend_request">Gửi yêu cầu này</string>
     <string name="inbox_resend_answer">Gửi câu trả lời này</string>
+    <string name="inbox_waiting_for_you">Đang chờ câu trả lời của bạn</string>
+    <string name="inbox_waiting_for_them">Đang chờ câu trả lời</string>
+    <string name="inbox_ready">Sẵn sàng gửi</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Xem lại yêu cầu</string>
     <string name="inbox_end_session">Kết thúc phiên</string>
     <string name="inbox_end_session_title">Kết thúc phiên?</string>
@@ -151,7 +156,6 @@
     <string name="payment_check">Xem lại chi tiết</string>
     <string name="payment_edit">Sửa chi tiết</string>
     <string name="book_title">Liên hệ</string>
-    <string name="book_devices" tools:ignore="DuplicateStrings">Thiết bị đã ghép đôi</string>
     <string name="book_continue">Thiết bị đã chọn · %1$s</string>
     <string name="book_locked">Liên hệ và yêu cầu đang khóa</string>
     <string name="book_locked_body">Mở khóa để ghép đôi với liên hệ đầu tiên hoặc mở các liên hệ đã lưu.</string>
@@ -164,7 +168,6 @@
     <string name="book_abandon_body">Đóng phần xem xét này trên điện thoại này? Sau đó bạn không thể phản hồi. Người kia sẽ không nhận được quyết định nào.</string>
     <string name="book_cancel">Hủy yêu cầu trên thiết bị</string>
     <string name="book_cancel_body">Thiết bị này sẽ từ chối câu trả lời. Thiết bị kia vẫn thấy yêu cầu.</string>
-    <string name="book_selected">Đã chọn</string>
     <string name="book_revoke">Chặn thiết bị này</string>
     <string name="book_revoke_body">Chặn %1$s (%2$s) và các yêu cầu đang chờ của thiết bị này trên điện thoại này? Để dùng lại thiết bị, bạn phải xóa nó khỏi Thiết bị đã chặn. Bạn cũng phải chặn điện thoại này trên thiết bị kia và xóa nó khỏi Thiết bị đã chặn ở đó. Sau đó ghép đôi lại. Nếu thiết bị kia không thể xóa điện thoại này, bạn không thể ghép đôi lại. Điện thoại khác sẽ không nhận thay đổi này. Bạn không thể xóa một thiết bị thuộc liên kết giữa hai điện thoại.</string>
     <string name="book_history">Lịch sử yêu cầu</string>
@@ -218,6 +221,10 @@
     <string name="history_invalid">Không có quyết định đã xác minh</string>
     <string name="inbox_payment_from">Yêu cầu thanh toán từ %1$s</string>
     <string name="inbox_request_to">Yêu cầu gửi %1$s</string>
+    <string name="inbox_payment_to">Yêu cầu thanh toán gửi đến %1$s</string>
+    <string name="consent_family_to">Hành động gia đình gửi đến %1$s</string>
+    <string name="consent_admit_to">Đề xuất kết nạp thiết bị gửi đến %1$s</string>
+    <string name="consent_revoke_to">Đề xuất thu hồi thiết bị gửi đến %1$s</string>
     <string name="book_rotation_pending">Chưa đổi khóa xong. Trong Liên hệ, mở Quản lý thiết bị và khôi phục → Đổi khóa nhận.</string>
     <string name="book_not_sendable">Tin nhắn này đã hết hạn hoặc đã thay đổi. Kiểm tra liên hệ trước khi gửi lại.</string>
     <string name="prompt_device_proof">Chứng minh quyền kiểm soát các khóa chấp thuận</string>
@@ -266,7 +273,6 @@
     <string name="remote_status">Từ xa · Chỉ kiểm tra liên hệ · %1$s</string>
     <string name="remote_contact_check">Từ xa · Chỉ kiểm tra liên hệ</string>
     <string name="prompt_policy">Ký thay đổi quyền của thiết bị</string>
-    <string name="contact_person">Đã xác minh trực tiếp</string>
     <string name="contact_new">Liên hệ mới</string>
     <string name="contact_introduced">Được điện thoại đã liên kết giới thiệu</string>
     <string name="contact_paused">Yêu cầu đang tạm dừng. Trong Liên hệ, mở Quản lý thiết bị và khôi phục → Lịch sử tin cậy và quyền.</string>
@@ -286,7 +292,6 @@
     <string name="revoked_body">Pact đã hủy các yêu cầu đang mở với nó. Các điện thoại khác không nhận được thay đổi này. Những người khác đã lưu thiết bị này phải tự kiểm tra mã. Hãy kiểm tra cả trên các điện thoại khác của bạn.</string>
     <string name="book_lock">Khóa liên hệ</string>
     <string name="book_lock_title">Khóa liên hệ và yêu cầu?</string>
-    <string name="book_choose">Chọn thiết bị</string>
     <string name="book_count">Lịch sử yêu cầu (%1$s)</string>
     <string name="payment_hint_amount">Ví dụ: 1200.50. Không phân tách hàng nghìn.</string>
     <string name="payment_hint_account">Tối đa 34 chữ cái Latinh và chữ số. Bạn có thể chèn dấu cách.</string>

@@ -143,6 +143,7 @@ fun PactNavDisplay(
     awaitVaultEntry: Boolean = false,
     vaultRequests: Int = 0,
     transferRequests: Int = 0,
+    contactRequests: Int = 0,
     adaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
     contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
@@ -164,6 +165,7 @@ fun PactNavDisplay(
         )
     VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
     VaultRequestEffect(transferRequests) { openDestination(backStack, RequestsKey, onLeaveVault) }
+    VaultRequestEffect(contactRequests) { openDestination(backStack, ContactsKey, onLeaveVault) }
     val current = if (SettingsKey in backStack) SettingsKey else backStack.last().destination
     PactDestinations(
         current,

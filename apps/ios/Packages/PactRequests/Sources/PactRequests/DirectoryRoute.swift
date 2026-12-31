@@ -76,7 +76,7 @@
             case .receive:
                 List {
                     if let failure = model.failure { DirectoryFailure(text: failure) }
-                    FileActions(directory: model)
+                    Section { FileActions(directory: model) }
                 }
                 .tint(Color(uiColor: .label))
                 .modifier(

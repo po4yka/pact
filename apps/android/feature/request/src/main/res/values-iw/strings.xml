@@ -55,7 +55,7 @@
     <string name="failure_expired">המועד האחרון עבר לפני שהתשובה הייתה מוכנה. יש לבקש מהצד המבקש בקשה חדשה.</string>
     <string name="failure_unknown_title">התוצאה לא ידועה</string>
     <string name="failure_unknown_session">\u200FPact לא יכול לאשר אם התשובה נשמרה. אין להחליט שוב.</string>
-    <string name="failure_unknown">\u200FPact לא יכול לאשר אם התשובה נשמרה. אין להחליט שוב. יש לבדוק את היסטוריית הבקשות במסך ״בקשות״. אם תופיע בקשה לבטל את הנעילה, יש לבטל אותה.</string>
+    <string name="failure_unknown">\u200FPact לא יכול לאשר אם התשובה נשמרה. אין להחליט שוב. יש לבדוק את היסטוריית הבקשות במסך ״אנשי הקשר״. אם תופיע בקשה לבטל את הנעילה, יש לבטל אותה.</string>
     <string name="failure_internal_title">\u200FPact לא הצליח לחתום על התשובה</string>
     <string name="failure_internal">אירעה ב-Pact שגיאה פנימית. יש לנסות שוב. אם השגיאה חוזרת, יש להפעיל את Pact מחדש.</string>
     <string name="failure_no_answer">\u200FPact לא שלח תשובה.</string>
@@ -106,12 +106,17 @@
     <string name="deferred_limit">הבקשה נשארת פתוחה עד 24 שעות במקום 5 דקות. אחרי הפעלה מחדש, בדיקת הזמן תלויה בשעון המכשיר.</string>
     <string name="inbox_action_request">שליחת בדיקת איש קשר</string>
     <string name="inbox_action_paste">הדבקה מתוך הודעה</string>
+    <string name="inbox_other">בקשות אחרות</string>
+    <string name="inbox_receive">קבלת בקשה או תשובה</string>
     <string name="inbox_incoming">בדיקת איש קשר מאת \u2068%1$s\u2069</string>
     <string name="inbox_outgoing">בדיקת איש קשר עבור \u2068%1$s\u2069</string>
     <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">עדיין אין תשובה. כשהיא מגיעה, יש להדביק אותה או לפתוח את הקובץ שלה ב״בקשות״.</string>
     <string name="inbox_answer">התשובה שלך למכשיר \u2068%1$s\u2069</string>
     <string name="inbox_resend_request">שליחת הבקשה הזו</string>
     <string name="inbox_resend_answer">שליחת התשובה הזו</string>
+    <string name="inbox_waiting_for_you">בהמתנה לתשובה שלך</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">בהמתנה לתשובה</string>
+    <string name="inbox_ready">מוכן לשליחה</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">עיון בבקשה</string>
     <string name="inbox_end_session">סיום ההפעלה</string>
     <string name="inbox_end_session_title">לסיים את ההפעלה?</string>
@@ -160,7 +165,6 @@
     <string name="payment_check">עיון בפרטים</string>
     <string name="payment_edit">עריכת הפרטים</string>
     <string name="book_title">אנשי קשר</string>
-    <string name="book_devices">מכשירים מצומדים</string>
     <string name="book_continue">המכשיר שנבחר · \u2068%1$s\u2069</string>
     <string name="book_locked">אנשי הקשר והבקשות נעולים</string>
     <string name="book_locked_body">יש לבטל את הנעילה כדי לבצע צימוד עם איש הקשר הראשון או לפתוח אנשי קשר שמורים.</string>
@@ -173,7 +177,6 @@
     <string name="book_abandon_body">לסגור את העיון הזה בטלפון הזה? לא יהיה אפשר להשיב מאוחר יותר. הצד השני לא יקבל החלטה.</string>
     <string name="book_cancel">ביטול הבקשה במכשיר הזה בלבד</string>
     <string name="book_cancel_body">המכשיר הזה ידחה את התשובה. המכשיר השני עדיין יכול לראות את הבקשה.</string>
-    <string name="book_selected">נבחר</string>
     <string name="book_revoke">חסימת המכשיר הזה</string>
     <string name="book_revoke_body">לחסום בטלפון הזה את המכשיר \u2068%1$s\u2069 (\u2068%2$s\u2069) ואת הבקשות הממתינות שלו? כדי להשתמש במכשיר שוב, יש להסיר אותו מהרשימה ״מכשירים חסומים״. יש גם לחסום במכשיר השני את הטלפון הזה ולהסיר אותו שם מהרשימה ״מכשירים חסומים״. לאחר מכן יש לבצע צימוד מחדש. אם המכשיר השני לא יכול להסיר את הטלפון הזה, לא יהיה אפשר לבצע צימוד מחדש. טלפונים אחרים לא יקבלו את השינוי הזה. אי אפשר להסיר מכשיר שהוא חלק מקישור בין שני טלפונים.</string>
     <string name="book_history">היסטוריית בקשות</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">אין החלטה מאומתת</string>
     <string name="inbox_payment_from">בקשת תשלום מאת \u2068%1$s\u2069</string>
     <string name="inbox_request_to">בקשה עבור \u2068%1$s\u2069</string>
+    <string name="inbox_payment_to">בקשת תשלום, מופנית אל \u2068%1$s\u2069</string>
+    <string name="consent_family_to">פעולה משפחתית, מופנית אל \u2068%1$s\u2069</string>
+    <string name="consent_admit_to">הצעה לצירוף מכשיר, מופנית אל \u2068%1$s\u2069</string>
+    <string name="consent_revoke_to">הצעה לביטול אמון במכשיר, מופנית אל \u2068%1$s\u2069</string>
     <string name="book_rotation_pending">החלפת המפתח לא הושלמה. באנשי הקשר יש לפתוח ״ניהול מכשירים ושחזור״ ← ״החלפת מפתח הקבלה״.</string>
     <string name="book_not_sendable">תוקף ההודעה הזו פג או שהיא השתנתה. יש לבדוק את איש הקשר לפני שליחה חוזרת.</string>
     <string name="prompt_device_proof">הוכחת שליטה במפתחות האישור</string>
@@ -273,7 +280,6 @@
     <string name="remote_status">מרוחק · בדיקות איש קשר בלבד · \u2068%1$s\u2069</string>
     <string name="remote_contact_check">מרוחק · בדיקות איש קשר בלבד</string>
     <string name="prompt_policy">חתימה על שינוי בהרשאות מכשיר</string>
-    <string name="contact_person">אומת פנים אל פנים</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">איש קשר חדש</string>
     <string name="contact_introduced">היכרות דרך טלפון מקושר</string>
     <string name="contact_paused">הבקשות מושהות. באנשי הקשר יש לפתוח ״ניהול מכשירים ושחזור״ ← ״היסטוריית האמון וההרשאות״.</string>
@@ -293,7 +299,6 @@
     <string name="revoked_body">‏Pact ביטל בקשות פתוחות איתו. טלפונים אחרים לא קיבלו את השינוי הזה. אנשים אחרים ששמרו את המכשיר הזה צריכים לבדוק את הקוד בעצמם. צריך לבדוק אותו גם בטלפונים האחרים שלך.</string>
     <string name="book_lock">נעילת אנשי הקשר</string>
     <string name="book_lock_title">לנעול את אנשי הקשר והבקשות?</string>
-    <string name="book_choose">בחירת מכשיר</string>
     <string name="book_count">היסטוריית בקשות (\u2068%1$s\u2069)</string>
     <string name="payment_hint_amount">לדוגמה, 1200.50. ללא מפריד אלפים.</string>
     <string name="payment_hint_account">עד 34 אותיות לטיניות וספרות. אפשר לכלול רווחים.</string>

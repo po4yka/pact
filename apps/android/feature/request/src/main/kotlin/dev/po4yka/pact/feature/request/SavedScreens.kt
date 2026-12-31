@@ -28,6 +28,7 @@ import kotlinx.collections.immutable.ImmutableList
 internal fun ConfirmAction(
     label: Int,
     body: String,
+    modifier: Modifier = Modifier,
     target: String? = null,
     icon: Int? = null,
     action: () -> Unit,
@@ -35,8 +36,8 @@ internal fun ConfirmAction(
     var showing by remember(body) { mutableStateOf(false) }
     val title = stringResource(label)
     val button =
-        if (target == null) Modifier
-        else Modifier.sensitiveData().semantics { contentDescription = "$title · $target" }
+        if (target == null) modifier
+        else modifier.sensitiveData().semantics { contentDescription = "$title · $target" }
     if (icon == null) TextButton({ showing = true }, button) { Text(title) }
     else DirectoryRow(label, icon, target) { showing = true }
     if (showing)

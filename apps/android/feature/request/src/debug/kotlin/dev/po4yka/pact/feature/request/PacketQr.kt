@@ -55,12 +55,17 @@ internal val InboxState.receiveKind: QrKind?
         }
 
 @Composable
-internal fun ReceiveQr(model: InboxModel, radio: RadioUi, complete: (ByteArray) -> Unit) {
+internal fun ReceiveQr(
+    model: InboxModel,
+    radio: RadioUi,
+    row: @Composable (Int, () -> Unit) -> Unit,
+    complete: (ByteArray) -> Unit,
+) {
     val state by model.state.collectAsState()
     val kind = state.receiveKind ?: return
     val session = model.persistent ?: return
     val action = if (kind == QrKind.Reply) R.string.qr_scan_reply else R.string.qr_scan_request
-    ScanPacket(session, radio, kind, action, complete = complete)
+    ScanPacket(session, radio, kind, action, row = row, complete = complete)
 }
 
 @Composable

@@ -54,7 +54,7 @@
     <string name="failure_expired">Määräaika umpeutui ennen kuin vastaus oli valmis. Pyydä pyytäjää lähettämään uusi pyyntö.</string>
     <string name="failure_unknown_title">Tulos tuntematon</string>
     <string name="failure_unknown_session">Pact ei voi vahvistaa, tallentuiko vastaus. Älä päätä uudelleen.</string>
-    <string name="failure_unknown">Pact ei voi vahvistaa, tallentuiko vastaus. Älä päätä uudelleen. Tarkista pyyntöhistoria kohdasta Pyynnöt. Avaa lukitus, jos sitä pyydetään.</string>
+    <string name="failure_unknown">Pact ei voi vahvistaa, tallentuiko vastaus. Älä päätä uudelleen. Tarkista pyyntöhistoria kohdasta Yhteystiedot. Avaa lukitus, jos sitä pyydetään.</string>
     <string name="failure_internal_title">Pact ei voinut allekirjoittaa vastausta</string>
     <string name="failure_internal">Pactissa tapahtui sisäinen virhe. Yritä uudelleen. Jos virhe toistuu, käynnistä Pact uudelleen.</string>
     <string name="failure_no_answer">Pact ei lähettänyt vastausta.</string>
@@ -105,12 +105,17 @@
     <string name="deferred_limit">Pyyntö pysyy avoinna enintään 24 tuntia eikä 5 minuuttia. Uudelleenkäynnistyksen jälkeen ajan tarkistus perustuu laitteen kelloon.</string>
     <string name="inbox_action_request">Lähetä tarkistuspyyntö</string>
     <string name="inbox_action_paste">Liitä viestistä</string>
+    <string name="inbox_other">Muut pyynnöt</string>
+    <string name="inbox_receive">Vastaanota pyyntö tai vastaus</string>
     <string name="inbox_incoming">Tarkistuspyyntö laitteelta %1$s</string>
     <string name="inbox_outgoing">Tarkistuspyyntö laitteelle %1$s</string>
     <string name="inbox_outgoing_waiting">Ei vielä vastausta. Kun saat sen, liitä se tai avaa sen tiedosto kohdassa Pyynnöt.</string>
     <string name="inbox_answer">Vastauksesi laitteelle %1$s</string>
     <string name="inbox_resend_request">Lähetä tämä pyyntö</string>
     <string name="inbox_resend_answer">Lähetä tämä vastaus</string>
+    <string name="inbox_waiting_for_you">Odottaa vastaustasi</string>
+    <string name="inbox_waiting_for_them">Odotetaan vastausta</string>
+    <string name="inbox_ready">Valmis lähetettäväksi</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Tarkastele pyyntöä</string>
     <string name="inbox_end_session">Lopeta istunto</string>
     <string name="inbox_end_session_title">Lopetetaanko istunto?</string>
@@ -159,7 +164,6 @@
     <string name="payment_check">Tarkista tiedot</string>
     <string name="payment_edit">Muokkaa tietoja</string>
     <string name="book_title">Yhteystiedot</string>
-    <string name="book_devices">Pariliitetyt laitteet</string>
     <string name="book_continue">Valittu laite · %1$s</string>
     <string name="book_locked">Yhteyshenkilöt ja pyynnöt on lukittu</string>
     <string name="book_locked_body">Avaa lukitus, niin voit muodostaa parin ensimmäisen yhteyshenkilösi kanssa tai avata tallennetut.</string>
@@ -172,7 +176,6 @@
     <string name="book_abandon_body">Suljetaanko tämä tarkastelu tässä puhelimessa? Et voi vastata myöhemmin. Toinen osapuoli ei saa päätöstä.</string>
     <string name="book_cancel">Peruuta pyyntö paikallisesti</string>
     <string name="book_cancel_body">Tämä laite torjuu vastauksen. Toinen laite näkee pyynnön edelleen.</string>
-    <string name="book_selected">Valittu</string>
     <string name="book_revoke">Estä tämä laite</string>
     <string name="book_revoke_body">Estetäänkö laite %1$s (%2$s) ja sen odottavat pyynnöt tässä puhelimessa? Jos haluat käyttää laitetta uudelleen, sinun on poistettava se kohdasta Estetyt laitteet. Sinun on myös estettävä tämä puhelin toisella laitteella ja poistettava se siellä kohdasta Estetyt laitteet. Muodosta sitten pari uudelleen. Jos toinen laite ei voi poistaa tätä puhelinta, et voi muodostaa paria uudelleen. Muut puhelimet eivät saa tätä muutosta. Et voi poistaa laitetta, joka kuuluu kahden puhelimen väliseen linkitykseen.</string>
     <string name="book_history">Pyyntöhistoria</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">Ei varmennettua päätöstä</string>
     <string name="inbox_payment_from">Maksupyyntö laitteelta %1$s</string>
     <string name="inbox_request_to">Pyyntö laitteelle %1$s</string>
+    <string name="inbox_payment_to">Maksupyyntö laitteelle %1$s</string>
+    <string name="consent_family_to">Perheasia laitteelle %1$s</string>
+    <string name="consent_admit_to">Laitteen lisäysehdotus laitteelle %1$s</string>
+    <string name="consent_revoke_to">Laitteen mitätöintiehdotus laitteelle %1$s</string>
     <string name="book_rotation_pending">Avaimen vaihto on kesken. Avaa Yhteystiedoissa Hallitse laitteita ja palautusta → Vaihda vastaanottoavain.</string>
     <string name="book_not_sendable">Tämä viesti vanhentui tai muuttui. Tarkista yhteyshenkilö ennen kuin lähetät uudelleen.</string>
     <string name="prompt_device_proof">Todista hyväksymisavainten hallinta</string>
@@ -272,7 +279,6 @@
     <string name="remote_status">Etä · Vain tarkistukset · %1$s</string>
     <string name="remote_contact_check">Etä · Vain tarkistukset</string>
     <string name="prompt_policy">Allekirjoita laiteoikeuksien muutos</string>
-    <string name="contact_person">Varmennettu kasvotusten</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">Uusi yhteyshenkilö</string>
     <string name="contact_introduced">Linkitetyn puhelimen esittelemä</string>
     <string name="contact_paused">Pyynnöt on keskeytetty. Avaa Yhteystiedoissa Hallitse laitteita ja palautusta → Luottamushistoria ja oikeudet.</string>
@@ -292,7 +298,6 @@
     <string name="revoked_body">Pact peruutti sen avoimet pyynnöt. Muut puhelimet eivät saaneet tätä muutosta. Muiden, jotka ovat tallentaneet tämän laitteen, on tarkistettava koodi itse. Tarkista se myös muissa puhelimissasi.</string>
     <string name="book_lock">Lukitse yhteyshenkilöt</string>
     <string name="book_lock_title">Lukitaanko yhteyshenkilöt ja pyynnöt?</string>
-    <string name="book_choose">Valitse laite</string>
     <string name="book_count">Pyyntöhistoria (%1$s)</string>
     <string name="payment_hint_amount">Esimerkiksi 1200.50. Älä ryhmittele tuhansia.</string>
     <string name="payment_hint_account">Enintään 34 latinalaista kirjainta ja numeroa. Voit käyttää välilyöntejä.</string>

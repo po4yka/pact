@@ -55,7 +55,7 @@
     <string name="failure_expired">انقضى الموعد النهائي قبل أن يصبح الرد جاهزًا. يجب مطالبة صاحب الطلب بإرسال طلب جديد.</string>
     <string name="failure_unknown_title">النتيجة غير معروفة</string>
     <string name="failure_unknown_session">لا يمكن لـ Pact تأكيد ما إذا كان الرد قد حُفظ. لا يجوز اتخاذ القرار مرة أخرى.</string>
-    <string name="failure_unknown">لا يمكن لـ Pact تأكيد ما إذا كان الرد قد حُفظ. لا يجوز اتخاذ القرار مرة أخرى. يجب فحص سجل الطلبات في الطلبات، وفتح قفله إذا طُلب ذلك.</string>
+    <string name="failure_unknown">لا يمكن لـ Pact تأكيد ما إذا كان الرد قد حُفظ. لا يجوز اتخاذ القرار مرة أخرى. يجب فحص سجل الطلبات في جهات الاتصال، وفتح قفله إذا طُلب ذلك.</string>
     <string name="failure_internal_title">تعذر على Pact توقيع الرد</string>
     <string name="failure_internal">حدث خطأ داخلي في Pact. يجب المحاولة مرة أخرى. وإذا تكرر، فيجب إعادة تشغيل Pact.</string>
     <string name="failure_no_answer">لم يرسل Pact أي رد.</string>
@@ -103,12 +103,17 @@
     <string name="deferred_limit">يبقى الطلب مفتوحًا لمدة تصل إلى 24 ساعة بدلًا من 5 دقائق. بعد إعادة التشغيل، يعتمد التحقق من الوقت على ساعة الجهاز.</string>
     <string name="inbox_action_request">إرسال فحص جهة الاتصال</string>
     <string name="inbox_action_paste">اللصق من رسالة</string>
+    <string name="inbox_other">طلبات أخرى</string>
+    <string name="inbox_receive">استلام طلب أو رد</string>
     <string name="inbox_incoming">فحص جهة اتصال من \u2068%1$s\u2069</string>
     <string name="inbox_outgoing">فحص جهة اتصال لـ \u2068%1$s\u2069</string>
     <string name="inbox_outgoing_waiting">لا يوجد رد بعد. عند استلامه، يجب لصقه أو فتح ملفه في «الطلبات».</string>
     <string name="inbox_answer">ردك على \u2068%1$s\u2069</string>
     <string name="inbox_resend_request">إرسال هذا الطلب</string>
     <string name="inbox_resend_answer">إرسال هذا الرد</string>
+    <string name="inbox_waiting_for_you">في انتظار ردك</string>
+    <string name="inbox_waiting_for_them">في انتظار الرد</string>
+    <string name="inbox_ready">جاهز للإرسال</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">مراجعة الطلب</string>
     <string name="inbox_end_session">إنهاء الجلسة</string>
     <string name="inbox_end_session_title">هل يتم إنهاء الجلسة؟</string>
@@ -156,7 +161,6 @@
     <string name="payment_check">مراجعة التفاصيل</string>
     <string name="payment_edit">تعديل التفاصيل</string>
     <string name="book_title">جهات الاتصال</string>
-    <string name="book_devices">الأجهزة المقترنة</string>
     <string name="book_continue">الجهاز المحدد · \u2068%1$s\u2069</string>
     <string name="book_locked">جهات الاتصال والطلبات مقفلة</string>
     <string name="book_locked_body">يجب فتح قفلها للإقران بأول جهة اتصال أو لفتح المحفوظة منها.</string>
@@ -169,7 +173,6 @@
     <string name="book_abandon_body">هل يتم إغلاق هذه المراجعة على هذا الهاتف؟ لا يمكنك الرد لاحقًا. لن يتلقى الشخص الآخر أي قرار.</string>
     <string name="book_cancel">إلغاء الطلب محليًا</string>
     <string name="book_cancel_body">سيرفض هذا الجهاز الرد. لا يزال بإمكان الجهاز الآخر رؤية الطلب.</string>
-    <string name="book_selected">محدد</string>
     <string name="book_revoke">حظر هذا الجهاز</string>
     <string name="book_revoke_body">هل يتم حظر الجهاز \u2068%1$s\u2069 (\u2068%2$s\u2069) وطلباته المعلّقة على هذا الهاتف؟ لاستخدام الجهاز مرة أخرى، يجب إزالته من «الأجهزة المحظورة». ويجب أيضًا حظر هذا الهاتف على الجهاز الآخر وإزالته من «الأجهزة المحظورة» هناك. ثم يتم الإقران مرة أخرى. إذا تعذّر على الجهاز الآخر إزالة هذا الهاتف، فلن يمكن الإقران مرة أخرى. لن تتلقى الهواتف الأخرى هذا التغيير. لا يمكن إزالة جهاز يشكّل جزءًا من ارتباط بين هاتفين.</string>
     <string name="book_history">سجل الطلبات</string>
@@ -221,6 +224,10 @@
     <string name="history_invalid">لا يوجد قرار تم التحقق منه</string>
     <string name="inbox_payment_from">طلب دفع من \u2068%1$s\u2069</string>
     <string name="inbox_request_to">طلب موجه إلى \u2068%1$s\u2069</string>
+    <string name="inbox_payment_to">طلب دفع لـ \u2068%1$s\u2069</string>
+    <string name="consent_family_to">إجراء عائلي لـ \u2068%1$s\u2069</string>
+    <string name="consent_admit_to">مقترح قبول جهاز لـ \u2068%1$s\u2069</string>
+    <string name="consent_revoke_to">مقترح إلغاء الثقة بجهاز لـ \u2068%1$s\u2069</string>
     <string name="book_rotation_pending">تغيير المفتاح غير مكتمل. في جهات الاتصال، يجب فتح إدارة الأجهزة والاستعادة ← تغيير مفتاح الاستلام.</string>
     <string name="book_not_sendable">انتهت صلاحية هذه الرسالة أو تغيرت. يجب فحص جهة الاتصال قبل الإرسال مرة أخرى.</string>
     <string name="prompt_device_proof">إثبات التحكم في مفاتيح الموافقة</string>
@@ -269,7 +276,6 @@
     <string name="remote_status">عن بُعد · فحوص جهة الاتصال فقط · \u2068%1$s\u2069</string>
     <string name="remote_contact_check">عن بُعد · فحوص جهة الاتصال فقط</string>
     <string name="prompt_policy">توقيع تغيير على أذونات الجهاز</string>
-    <string name="contact_person">تم التحقق حضوريًا</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">جهة اتصال جديدة</string>
     <string name="contact_introduced">عرّف بها هاتف مرتبط</string>
     <string name="contact_paused">الطلبات موقوفة مؤقتًا. في جهات الاتصال، يجب فتح إدارة الأجهزة والاستعادة ← سجل الثقة والأذونات.</string>
@@ -289,7 +295,6 @@
     <string name="revoked_body">ألغى Pact الطلبات المفتوحة معه. لم تتلقَّ الهواتف الأخرى هذا التغيير. يجب على الأشخاص الآخرين الذين حفظوا هذا الجهاز التحقق من الرمز بأنفسهم، ويجب التحقق منه أيضًا على هواتفك الأخرى.</string>
     <string name="book_lock">قفل جهات الاتصال</string>
     <string name="book_lock_title">هل يتم قفل جهات الاتصال والطلبات؟</string>
-    <string name="book_choose">اختيار جهاز</string>
     <string name="book_count">سجل الطلبات (\u2068%1$s\u2069)</string>
     <string name="payment_hint_amount">على سبيل المثال، 1200.50. لا يجوز استخدام فاصل الآلاف.</string>
     <string name="payment_hint_account">حتى 34 من الأحرف اللاتينية والأرقام. يمكن تضمين المسافات.</string>

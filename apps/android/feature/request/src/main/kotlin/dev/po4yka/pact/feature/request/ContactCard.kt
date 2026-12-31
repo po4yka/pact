@@ -60,11 +60,7 @@ internal fun ContactCard(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        OutlinedCard(Modifier.fillMaxWidth(), colors = newContactCardColors(added)) {
-            if (added != null) NewContactLabel(added)
-            ContactIdentity(device)
-        }
-        contactStatus(device).forEach { StatusView(it, Modifier.fillMaxWidth()) }
+        ContactSummary(device, added)
         OutlinedCard(Modifier.fillMaxWidth()) {
             if (openRequests != null) {
                 DirectoryRow(
@@ -84,12 +80,33 @@ internal fun ContactCard(
     }
 }
 
+/** The contact at the top of its requests. Its fingerprint is large, thus it has no larger view. */
 @Composable
-private fun ContactIdentity(device: SavedContact) {
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        DeviceName(device.name, device.localAlias)
-        DeviceFingerprint(device)
+internal fun ContactHeader(device: SavedContact) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        ContactSummary(device, added = null, large = true)
     }
+}
+
+@Composable
+private fun ContactSummary(device: SavedContact, added: NewContact?, large: Boolean = false) {
+    OutlinedCard(Modifier.fillMaxWidth(), colors = newContactCardColors(added)) {
+        if (added != null) NewContactLabel(added)
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            DeviceName(device.name, device.localAlias)
+            if (large) {
+                FingerprintBlock(
+                    stringResource(R.string.device_fingerprint),
+                    device.deviceId,
+                    copyOwner = device.label,
+                )
+            } else DeviceFingerprint(device)
+        }
+    }
+    contactStatus(device).forEach { StatusView(it, Modifier.fillMaxWidth()) }
 }
 
 @Composable
@@ -220,7 +237,7 @@ private fun DisclosureIcon(expanded: Boolean?) {
 }
 
 @Composable
-internal fun DeviceFingerprint(device: SavedContact) {
+private fun DeviceFingerprint(device: SavedContact) {
     FingerprintBlock(
         stringResource(R.string.device_fingerprint),
         device.deviceId,

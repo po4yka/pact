@@ -113,12 +113,13 @@
 
         var body: some View {
             if let directory, directory.pending != nil {
-                FileActions(directory: directory, inbox: inbox)
+                Section { FileActions(directory: directory, inbox: inbox) }
             }
         }
     }
 
-    /// Each sheet belongs to one row. A sheet on the section opens once for each row, then closes.
+    /// The rows that receive a file or a message, or the rows of the one that waits. Each sheet
+    /// belongs to one row. A sheet on the section opens once for each row, then closes.
     struct FileActions: View {
         static let revocation = "revocation.check"
         let directory: SavedInbox
@@ -131,7 +132,7 @@
         @State private var preview: RevocationPreview?
 
         var body: some View {
-            Section {
+            Group {
                 if directory.invalidFile {
                     Text(requestsText("Could not open the Pact file."))
                 }
@@ -149,7 +150,7 @@
                     }
                 } else {
                     if inbox == nil { pasteRows }
-                    Button(requestsText("Open a .pact file")) { importing = true }
+                    openButton
                     if let scanner {
                         if let inbox, inbox.selectedContact != nil, inbox.incoming == nil {
                             scanButton(inbox, with: scanner)
@@ -158,27 +159,30 @@
                     }
                 }
             }
+        }
+
+        private var openButton: some View {
+            Button {
+                importing = true
+            } label: {
+                SymbolRow(symbol: "doc") { Text(requestsText("Open a .pact file")) }
+            }
             .fileImporter(
                 isPresented: $importing,
                 allowedContentTypes: [TransferType.capsule.content]
-            ) {
-                result in
+            ) { result in
                 switch result {
-                case .success(let url):
-                    directory.receive(url)
+                case .success(let url): directory.receive(url)
                 case .failure: directory.invalidFile = true
                 }
             }
         }
 
         @ViewBuilder private var pasteRows: some View {
-            PasteButton(payloadType: String.self) { strings in
-                let text = strings.first
-                Task { @MainActor in nothingPasted = !directory.receive(text: text) }
-            }
-            .systemAccent()
-            .accessibilityIdentifier("directory.paste")
-            Text(requestsText("Paste from a message"))
+            PasteRow(
+                title: requestsText("Paste from a message"),
+                identifier: "directory.paste"
+            ) { nothingPasted = !directory.receive(text: $0) }
             if nothingPasted {
                 Text(
                     requestsText(
@@ -207,37 +211,47 @@
         }
 
         private func scanButton(_ inbox: InboxModel, with scanner: PairingScanner) -> some View {
-            Button(inbox.scanInstruction) { scan = true }
-                .sheet(isPresented: $scan) {
-                    QrScan(
-                        scanner: scanner,
-                        kind: inbox.scanKind,
-                        instruction: inbox.scanInstruction
-                    ) { packet in
-                        guard directory.inbox === inbox, directory.canSwitch,
-                            inbox.route == .inbox
-                        else { return false }
-                        Task { await directory.open(packet, in: inbox) }
-                        return true
-                    }
-                    .systemAccent()
+            Button {
+                scan = true
+            } label: {
+                SymbolRow(symbol: "qrcode.viewfinder") { Text(inbox.scanInstruction) }
+            }
+            .sheet(isPresented: $scan) {
+                QrScan(
+                    scanner: scanner,
+                    kind: inbox.scanKind,
+                    instruction: inbox.scanInstruction
+                ) { packet in
+                    guard directory.inbox === inbox, directory.canSwitch,
+                        inbox.route == .inbox
+                    else { return false }
+                    Task { await directory.open(packet, in: inbox) }
+                    return true
                 }
+                .systemAccent()
+            }
         }
 
         private func nearbyButton(_ scanner: PairingScanner) -> some View {
-            Button(requestsText("Receive via Bluetooth")) { nearby = true }
-                .sheet(isPresented: $nearby) {
-                    NearbyTransfer(
-                        scanner: scanner,
-                        receive: { data in
-                            guard directory.snapshot != nil,
-                                inbox == nil || inbox === directory.inbox
-                            else { return }
-                            directory.receive(bytes: data)
-                        }
-                    )
-                    .systemAccent()
+            Button {
+                nearby = true
+            } label: {
+                SymbolRow(symbol: "dot.radiowaves.left.and.right") {
+                    Text(requestsText("Receive via Bluetooth"))
                 }
+            }
+            .sheet(isPresented: $nearby) {
+                NearbyTransfer(
+                    scanner: scanner,
+                    receive: { data in
+                        guard directory.snapshot != nil,
+                            inbox == nil || inbox === directory.inbox
+                        else { return }
+                        directory.receive(bytes: data)
+                    }
+                )
+                .systemAccent()
+            }
         }
     }
 #endif

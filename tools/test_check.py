@@ -241,6 +241,51 @@ class SelectionTest(unittest.TestCase):
         for path in ("apps/ios/test.sh", ".github/workflows/ios.yml", "tools/ios_results.py"):
             self.assertEqual(check.areas_for([path]), ["ios", "repo"])
 
+    def test_each_ios_input_runs_the_ios_jobs(self) -> None:
+        for path in (
+            "apps/ios/test.sh",
+            "crates/pact-core/src/lib.rs",
+            "crates/pact-test-vectors/vectors/lifecycle.txt",
+            "Cargo.lock",
+            "rust-toolchain.toml",
+            "protocol/vectors/items.txt",
+            "tools/packaging/build-xcframework.sh",
+            "tools/compatibility/approval-exchange/Cargo.lock",
+            "tools/check_enhanced_security.py",
+            "tools/ios_results.py",
+            "tools/check.py",
+            ".github/workflows/ios.yml",
+            ".github/actions/setup/action.yml",
+            "apps/android/core/ffi/bindings/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/pact_ffi.kt",
+            "apps/android/core/ffi/bindings/src/debug/kotlin/dev/po4yka/pact/core/ffi/generated/trial/pact_trial.kt",
+            "a-new-folder/x.swift",
+        ):
+            self.assertTrue(check.needs_ios(["docs/DESIGN.md", path]), path)
+
+    def test_a_change_without_an_ios_input_skips_the_ios_jobs(self) -> None:
+        self.assertFalse(check.needs_ios([
+            "apps/android/app/build.gradle.kts",
+            "docs/adr/0001.md",
+            "fuzz/Cargo.toml",
+            ".github/workflows/rust.yml",
+            "README.md",
+        ]))
+
+    def test_only_a_pull_request_can_skip_the_ios_jobs(self) -> None:
+        for event, answer in (("push", "ios=true"), ("pull_request", "ios=false")):
+            with mock.patch.dict(os.environ, {"GITHUB_EVENT_NAME": event}), mock.patch.object(
+                check, "changed_paths", return_value=["docs/DESIGN.md"]
+            ), mock.patch("builtins.print") as printed:
+                self.assertEqual(check.main(["--ios-scope"]), 0)
+            printed.assert_called_once_with(answer)
+
+    def test_an_empty_change_runs_the_ios_jobs(self) -> None:
+        self.assertTrue(check.needs_ios([]))
+
+    def test_the_ios_workflow_calls_no_local_action_or_workflow(self) -> None:
+        text = (check.ROOT / ".github" / "workflows" / "ios.yml").read_text(encoding="utf-8")
+        self.assertNotIn("uses: ./", text)
+
     def test_missing_tool_is_named(self) -> None:
         absent = check.Check("repo", "x", "pact-no-such-tool --flag")
         self.assertEqual(check.missing_tool(absent), "pact-no-such-tool")

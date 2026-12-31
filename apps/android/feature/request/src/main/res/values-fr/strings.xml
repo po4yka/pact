@@ -55,7 +55,7 @@
     <string name="failure_expired">L’échéance est passée avant que la réponse soit prête. Demandez à l’autre personne d’envoyer une nouvelle demande.</string>
     <string name="failure_unknown_title">Résultat inconnu</string>
     <string name="failure_unknown_session">Pact ne peut pas confirmer que la réponse a été enregistrée. Ne décidez pas de nouveau.</string>
-    <string name="failure_unknown">Pact ne peut pas confirmer que la réponse a été enregistrée. Ne décidez pas de nouveau. Vérifiez l’historique des demandes dans Demandes. Déverrouillez-le si l’application le demande.</string>
+    <string name="failure_unknown">Pact ne peut pas confirmer que la réponse a été enregistrée. Ne décidez pas de nouveau. Vérifiez l’historique des demandes dans Contacts. Déverrouillez-le si l’application le demande.</string>
     <string name="failure_internal_title">Pact n’a pas pu signer la réponse</string>
     <string name="failure_internal">Pact a rencontré une erreur interne. Réessayez. Si elle se répète, redémarrez Pact.</string>
     <string name="failure_no_answer">Pact n’a envoyé aucune réponse.</string>
@@ -106,6 +106,8 @@
     <string name="deferred_limit">La demande reste ouverte jusqu’à 24 heures au lieu de 5 minutes. Après un redémarrage, le contrôle de l’heure dépend de l’horloge de l’appareil.</string>
     <string name="inbox_action_request">Envoyer une vérification de contact</string>
     <string name="inbox_action_paste">Coller depuis un message</string>
+    <string name="inbox_other">Autres demandes</string>
+    <string name="inbox_receive">Recevoir une demande ou une réponse</string>
     <string name="inbox_incoming">Vérification de contact reçue — expéditeur : %1$s</string>
     <string name="inbox_outgoing">Vérification de contact pour %1$s</string>
     <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">Pas encore de réponse. Quand vous la recevez, collez-la ou ouvrez son fichier dans Demandes.</string>
@@ -113,6 +115,9 @@
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">Examiner la demande</string>
     <string name="inbox_resend_request">Envoyer cette demande</string>
     <string name="inbox_resend_answer">Envoyer cette réponse</string>
+    <string name="inbox_waiting_for_you">En attente de votre réponse</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">En attente d’une réponse</string>
+    <string name="inbox_ready">Prêt à envoyer</string>
     <string name="inbox_end_session">Terminer la session</string>
     <string name="inbox_end_session_title">Terminer la session ?</string>
     <string name="inbox_end_session_text">Pact oublie l’appareil appairé et les demandes ouvertes. Pour continuer, refaites l’appairage.</string>
@@ -160,7 +165,6 @@
     <string name="payment_check">Vérifier les détails</string>
     <string name="payment_edit">Modifier les détails</string>
     <string name="book_title">Contacts</string>
-    <string name="book_devices">Appareils appairés</string>
     <string name="book_continue">Appareil sélectionné · %1$s</string>
     <string name="book_locked">Les contacts et les demandes sont verrouillés</string>
     <string name="book_locked_body">Déverrouillez-les pour appairer votre premier contact ou pour ouvrir les contacts enregistrés.</string>
@@ -173,7 +177,6 @@
     <string name="book_abandon_body">Fermer cet examen sur ce téléphone ? Vous ne pourrez plus répondre. L’autre personne ne recevra aucune décision.</string>
     <string name="book_cancel">Annuler la demande localement</string>
     <string name="book_cancel_body">Cet appareil rejettera la réponse. L’autre appareil peut toujours voir la demande.</string>
-    <string name="book_selected">Sélectionné</string>
     <string name="book_revoke">Bloquer cet appareil</string>
     <string name="book_revoke_body">Bloquer %1$s (%2$s) et ses demandes en attente sur ce téléphone ? Pour réutiliser l’appareil, vous devez le supprimer des Appareils bloqués. Vous devez aussi bloquer ce téléphone sur l’autre appareil et le supprimer des Appareils bloqués sur cet autre appareil. Refaites ensuite l’appairage. Si l’autre appareil ne peut pas supprimer ce téléphone, vous ne pourrez pas refaire l’appairage. Les autres téléphones ne recevront pas cette modification. Vous ne pouvez pas supprimer un appareil qui fait partie d’un lien entre deux téléphones.</string>
     <string name="book_history">Historique des demandes</string>
@@ -225,6 +228,10 @@
     <string name="history_invalid">Aucune décision vérifiée</string>
     <string name="inbox_payment_from">Demande de paiement — expéditeur : %1$s</string>
     <string name="inbox_request_to">Demande pour %1$s</string>
+    <string name="inbox_payment_to">Demande de paiement pour %1$s</string>
+    <string name="consent_family_to">Action familiale pour %1$s</string>
+    <string name="consent_admit_to">Proposition d’admission d’un appareil pour %1$s</string>
+    <string name="consent_revoke_to">Proposition de révocation d’un appareil pour %1$s</string>
     <string name="book_rotation_pending">Changement de clé inachevé. Dans Contacts, ouvrez Gérer les appareils et la récupération → Changer la clé de réception.</string>
     <string name="book_not_sendable">Ce message a expiré ou a changé. Vérifiez le contact avant de renvoyer.</string>
     <string name="prompt_device_proof">Prouver le contrôle des clés d’approbation</string>
@@ -273,7 +280,6 @@
     <string name="remote_status">À distance · Vérifications de contact uniquement · %1$s</string>
     <string name="remote_contact_check">À distance · Vérifications de contact uniquement</string>
     <string name="prompt_policy">Signer une modification des autorisations de l’appareil</string>
-    <string name="contact_person">Vérifié en personne</string>
     <string name="contact_new">Nouveau contact</string>
     <string name="contact_introduced">Mise en relation par un téléphone lié</string>
     <string name="contact_paused">Les demandes sont suspendues. Dans Contacts, ouvrez Gérer les appareils et la récupération → Historique de confiance et autorisations.</string>
@@ -293,7 +299,6 @@
     <string name="revoked_body">Pact a annulé les demandes ouvertes avec lui. Les autres téléphones n’ont pas reçu cette modification. Les autres personnes qui ont enregistré cet appareil doivent vérifier le code elles-mêmes. Vérifiez-le aussi sur vos autres téléphones.</string>
     <string name="book_lock">Verrouiller les contacts</string>
     <string name="book_lock_title">Verrouiller les contacts et les demandes ?</string>
-    <string name="book_choose">Sélectionner un appareil</string>
     <string name="book_count">Historique des demandes (%1$s)</string>
     <string name="payment_hint_amount">Par exemple, 1200,50. Sans séparateur de milliers.</string>
     <string name="payment_hint_account">Jusqu’à 34 lettres latines et chiffres. Les espaces sont autorisés.</string>

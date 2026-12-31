@@ -54,7 +54,7 @@
     <string name="failure_expired">პასუხის მომზადებამდე ვადა გავიდა. სთხოვეთ მომთხოვნს ახალი მოთხოვნა.</string>
     <string name="failure_unknown_title">შედეგი უცნობია</string>
     <string name="failure_unknown_session">Pact ვერ ადასტურებს, შეინახა თუ არა პასუხი. ხელახლა გადაწყვეტილებას ნუ მიიღებთ.</string>
-    <string name="failure_unknown">Pact ვერ ადასტურებს, შეინახა თუ არა პასუხი. ხელახლა გადაწყვეტილებას ნუ მიიღებთ. შეამოწმეთ მოთხოვნების ისტორია „მოთხოვნებში“. საჭიროების შემთხვევაში გახსენით.</string>
+    <string name="failure_unknown">Pact ვერ ადასტურებს, შეინახა თუ არა პასუხი. ხელახლა გადაწყვეტილებას ნუ მიიღებთ. შეამოწმეთ მოთხოვნების ისტორია „კონტაქტებში“. საჭიროების შემთხვევაში გახსენით.</string>
     <string name="failure_internal_title">Pact-მა პასუხს ხელი ვერ მოაწერა</string>
     <string name="failure_internal">Pact-ში შიდა შეცდომა მოხდა. სცადეთ ხელახლა. თუ განმეორდა, გადატვირთეთ Pact.</string>
     <string name="failure_no_answer">Pact-მა პასუხი არ გაგზავნა.</string>
@@ -105,12 +105,17 @@
     <string name="deferred_limit">მოთხოვნა 5 წუთის ნაცვლად მაქსიმუმ 24 საათი რჩება ღია. გადატვირთვის შემდეგ დროის შემოწმება მოწყობილობის საათზეა დამოკიდებული.</string>
     <string name="inbox_action_request">კონტაქტის შემოწმების გაგზავნა</string>
     <string name="inbox_action_paste">ჩასმა შეტყობინებიდან</string>
+    <string name="inbox_other">სხვა მოთხოვნები</string>
+    <string name="inbox_receive">მოთხოვნის ან პასუხის მიღება</string>
     <string name="inbox_incoming">კონტაქტის შემოწმება, გამგზავნი: %1$s</string>
     <string name="inbox_outgoing">კონტაქტის შემოწმება, მიმღები: %1$s</string>
     <string name="inbox_outgoing_waiting" tools:ignore="DuplicateStrings">პასუხი ჯერ არ არის. როცა მიიღებთ, ჩასვით ის ან გახსენით მისი ფაილი განყოფილებაში „მოთხოვნები“.</string>
     <string name="inbox_answer">თქვენი პასუხი, მიმღები: %1$s</string>
     <string name="inbox_resend_request">ამ მოთხოვნის გაგზავნა</string>
     <string name="inbox_resend_answer">ამ პასუხის გაგზავნა</string>
+    <string name="inbox_waiting_for_you">თქვენს პასუხს ველოდებით</string>
+    <string name="inbox_waiting_for_them" tools:ignore="DuplicateStrings">პასუხს ველოდებით</string>
+    <string name="inbox_ready">მზადაა გასაგზავნად</string>
     <string name="inbox_review_request" tools:ignore="DuplicateStrings">მოთხოვნის განხილვა</string>
     <string name="inbox_end_session">სესიის დასრულება</string>
     <string name="inbox_end_session_title">დავასრულო სესია?</string>
@@ -159,7 +164,6 @@
     <string name="payment_check">დეტალების განხილვა</string>
     <string name="payment_edit">დეტალების რედაქტირება</string>
     <string name="book_title">კონტაქტები</string>
-    <string name="book_devices">დაწყვილებული მოწყობილობები</string>
     <string name="book_continue">არჩეული მოწყობილობა · %1$s</string>
     <string name="book_locked">კონტაქტები და მოთხოვნები ჩაკეტილია</string>
     <string name="book_locked_body">პირველ კონტაქტთან დასაწყვილებლად ან შენახული კონტაქტების გასახსნელად ჯერ ისინი გახსენით.</string>
@@ -172,7 +176,6 @@
     <string name="book_abandon_body">დავხურო ეს განხილვა ამ ტელეფონზე? მოგვიანებით ვეღარ უპასუხებთ. მეორე ადამიანს გადაწყვეტილება არ მიუვა.</string>
     <string name="book_cancel">მოთხოვნის ლოკალურად გაუქმება</string>
     <string name="book_cancel_body">ეს მოწყობილობა პასუხს უარყოფს. მეორე მოწყობილობა მოთხოვნას კვლავ ხედავს.</string>
-    <string name="book_selected">არჩეული</string>
     <string name="book_revoke">ამ მოწყობილობის დაბლოკვა</string>
     <string name="book_revoke_body">დავბლოკო მოწყობილობა „%1$s“ (%2$s) და მისი მომლოდინე მოთხოვნები ამ ტელეფონზე? მოწყობილობის ხელახლა გამოსაყენებლად ის „დაბლოკილი მოწყობილობებიდან“ უნდა ამოიღოთ. ასევე მეორე მოწყობილობაზე უნდა დაბლოკოთ ეს ტელეფონი და იქ „დაბლოკილი მოწყობილობებიდან“ ამოიღოთ. შემდეგ ხელახლა დაწყვილდით. თუ მეორე მოწყობილობა ამ ტელეფონს ვერ ამოიღებს, ხელახლა დაწყვილებას ვერ შეძლებთ. სხვა ტელეფონებს ეს ცვლილება არ გადაეცემა. მოწყობილობას, რომელიც ორი ტელეფონის მიბმის ნაწილია, ვერ ამოიღებთ.</string>
     <string name="book_history">მოთხოვნების ისტორია</string>
@@ -224,6 +227,10 @@
     <string name="history_invalid">შემოწმებული გადაწყვეტილება არ არის</string>
     <string name="inbox_payment_from">გადახდის მოთხოვნა, გამგზავნი: %1$s</string>
     <string name="inbox_request_to">მოთხოვნა, მიმღები: %1$s</string>
+    <string name="inbox_payment_to">გადახდის მოთხოვნა, ადრესატი: %1$s</string>
+    <string name="consent_family_to">საოჯახო მოქმედება, მიმღები: %1$s</string>
+    <string name="consent_admit_to">მოწყობილობის დაშვების შეთავაზება, მიმღები: %1$s</string>
+    <string name="consent_revoke_to">მოწყობილობის ნდობის გაუქმების შეთავაზება, მიმღები: %1$s</string>
     <string name="book_rotation_pending">გასაღების შეცვლა დაუსრულებელია. „კონტაქტებში“ გახსენით „მოწყობილობების მართვა და აღდგენა“ → „მიმღები გასაღების შეცვლა“.</string>
     <string name="book_not_sendable">ამ შეტყობინებას ვადა გაუვიდა ან ის შეიცვალა. ხელახლა გაგზავნამდე შეამოწმეთ კონტაქტი.</string>
     <string name="prompt_device_proof">დამტკიცების გასაღებების ფლობის დადასტურება</string>
@@ -272,7 +279,6 @@
     <string name="remote_status">დისტანციური · მხოლოდ კონტაქტის შემოწმებები · %1$s</string>
     <string name="remote_contact_check">დისტანციური · მხოლოდ კონტაქტის შემოწმებები</string>
     <string name="prompt_policy">მოწყობილობის ნებართვების ცვლილების ხელმოწერა</string>
-    <string name="contact_person">პირისპირ შემოწმებული</string>
     <string name="contact_new" tools:ignore="DuplicateStrings">ახალი კონტაქტი</string>
     <string name="contact_introduced">გაცნობილია მიბმული ტელეფონის მიერ</string>
     <string name="contact_paused">მოთხოვნები შეჩერებულია. „კონტაქტებში“ გახსენით „მოწყობილობების მართვა და აღდგენა“ → „ნდობის ისტორია და ნებართვები“.</string>
@@ -292,7 +298,6 @@
     <string name="revoked_body">Pact-მა მასთან ღია მოთხოვნები გააუქმა. სხვა ტელეფონებმა ეს ცვლილება არ მიიღეს. სხვა ადამიანებმა, რომლებმაც ეს მოწყობილობა შეინახეს, კოდი თავად უნდა შეამოწმონ. შეამოწმეთ ის თქვენს სხვა ტელეფონებზეც.</string>
     <string name="book_lock">კონტაქტების ჩაკეტვა</string>
     <string name="book_lock_title">ჩავკეტო კონტაქტები და მოთხოვნები?</string>
-    <string name="book_choose">მოწყობილობის არჩევა</string>
     <string name="book_count">მოთხოვნების ისტორია (%1$s)</string>
     <string name="payment_hint_amount">მაგალითად, 1200.50. ათასეულები არ დააჯგუფოთ.</string>
     <string name="payment_hint_account">მაქსიმუმ 34 ლათინური ასო და ციფრი. შეგიძლიათ ჰარები ჩართოთ.</string>

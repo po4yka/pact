@@ -149,13 +149,13 @@
             }
             let waiting = try rows()
             let check = try #require(waiting.firstIndex(of: "Check message"), "\(waiting)")
-            let contacts = try #require(waiting.firstIndex(of: "All contacts and history"))
-            #expect(check < contacts, "\(waiting)")
-            #expect(!waiting.contains("No requests."), "\(waiting)")
+            let action = try #require(waiting.firstIndex(of: "Send a contact check"))
+            #expect(check < action, "\(waiting)")
+            #expect(!waiting.contains("Open a .pact file"), "\(waiting)")
             model.pending = nil
             let discarded = try rows()
             #expect(!discarded.contains("Check message"), "\(discarded)")
-            #expect(discarded.contains("No requests."), "\(discarded)")
+            #expect(discarded.contains("Open a .pact file"), "\(discarded)")
         }
 
         @Test func theListScrollsToTheWaitingMessageAndToASecondOne() async {

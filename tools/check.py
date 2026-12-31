@@ -44,7 +44,10 @@ EXCHANGE_GRADLE: tuple[str, ...] = (
 MIRI_PACKAGES = "-p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy"
 MIRI_MODULES = ("signed::", "pairing::")
 MIRI_FILTERS = (*MIRI_MODULES, " ".join(f"--skip {module}" for module in MIRI_MODULES))
+NOT_IOS_INPUTS: tuple[str, ...] = ("apps/android/", "docs/", "fuzz/", ".claude/", ".codex/", ".github/workflows/")
+IOS_INPUTS_THERE: tuple[str, ...] = (".github/workflows/ios.yml", "apps/android/core/ffi/bindings/")
 CI_ONLY: dict[str, str] = {
+    'python3 tools/check.py --ios-scope >> "$GITHUB_OUTPUT"': "it selects the iOS jobs from the merge commit of CI",
     "nm -D --defined-only --format=just-symbols target/debug/libpact_ffi.so"
     " | grep -E '^uniffi_pact_ffi_fn_.*_(securestorageprovider|vaultfilesprovider)(_|$)'"
     " | LC_ALL=C sort"
@@ -247,7 +250,16 @@ def changed_paths(base: str) -> list[str]:
         ).stdout.splitlines()
 
     merge_base = git("merge-base", base, "HEAD")[0]
-    return git("diff", "--name-only", merge_base) + git("ls-files", "--others", "--exclude-standard")
+    return git("diff", "--name-only", "--no-renames", merge_base) + git("ls-files", "--others", "--exclude-standard")
+
+
+def needs_ios(paths: Sequence[str]) -> bool:
+    """True when a change can alter a result of the iOS jobs. A path that no rule names runs them."""
+    return not paths or any(
+        path.startswith(IOS_INPUTS_THERE)
+        or not (path.startswith(NOT_IOS_INPUTS) or ("/" not in path and path.endswith(".md")))
+        for path in paths
+    )
 
 
 OPERATORS = frozenset("();|&")
@@ -388,7 +400,12 @@ def main(argv: Sequence[str]) -> int:
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--slow", action="store_true")
     parser.add_argument("--list", action="store_true")
+    parser.add_argument("--ios-scope", action="store_true", help="CI: print ios=true when HEAD needs the iOS jobs")
     options = parser.parse_args(argv)
+    if options.ios_scope:
+        pull_request = os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+        print(f"ios={str(not pull_request or needs_ios(changed_paths('HEAD^1'))).lower()}")
+        return 0
     try:
         if options.all:
             areas = list(AREAS)

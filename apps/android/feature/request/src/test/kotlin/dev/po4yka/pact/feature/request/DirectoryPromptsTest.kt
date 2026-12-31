@@ -82,15 +82,10 @@ class DirectoryPromptsTest {
                         model.inboxActions(book, true, null),
                         directory = true,
                         durable = true,
-                    ) {
-                        savedActions(
-                            model,
-                            book,
-                            InboxState(),
-                            SavedActions(true, true, null),
-                            DirectoryFilter(),
-                        )
-                    }
+                        saved = {
+                            directoryItems(model, book, SavedActions(true, null), DirectoryFilter())
+                        },
+                    )
                 }
             }
         }
