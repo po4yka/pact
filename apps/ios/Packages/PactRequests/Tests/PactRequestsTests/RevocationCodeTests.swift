@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #if DEBUG
-    import CryptoKit
     import Foundation
     import SwiftUI
     import Synchronization
@@ -21,12 +20,10 @@
             func bytes(_ value: UInt8, _ count: Int) -> [UInt8] {
                 [0x58, UInt8(count)] + [UInt8](repeating: value, count: count)
             }
-            let bundle: [UInt8] = [0x82, 1] + bytes(3, 64)
-            let event = [0x82, 0x77] + Array("Pact/Trial/TrustEvent/1".utf8) + bundle
             var message = [0x8B, 0x78, 25] + Array("Pact/Trial/SignedObject/1".utf8)
             message += [1, 1, 4, 1] + bytes(1, 64) + bytes(2, 32) + bytes(0, 32) + bytes(0, 32)
-            message += bundle + [0x82, 1, 0x58, 64] + Array(SHA512.hash(data: Data(event)))
-            var file: [UInt8] = [0x82, 0, 0xA3, 0, 0x59]
+            message += [0x82, 1] + bytes(3, 64) + [0x82, 1] + bytes(6, 64)
+            var file: [UInt8] = [0xA3, 0, 0x59]
             file += [UInt8(message.count >> 8), UInt8(message.count & 0xFF)] + message
             file += [1] + bytes(4, 64) + [2, 0x59, 0x12, 0x13]
             return Data(file + [UInt8](repeating: 5, count: 4627))

@@ -46,3 +46,29 @@ fn another_phone_can_recover_only_the_signed_event_from_paper() {
     assert!(trial_read_emergency([bytes, vec![0]].concat()).is_err());
     assert!(trial_read_emergency(vec![0; 16385]).is_err());
 }
+
+/// The older form had the frame of a capsule: an array of the tag 0 and the signed map. That frame is refused. A contact that such an event blocked keeps the block, and takes a new event in its place.
+#[test]
+fn the_older_form_is_refused_and_a_new_event_replaces_its_block() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let event = a.open().self_revocation(a.native()).unwrap();
+    let older = [vec![0x82, 0], event.clone()].concat();
+    assert!(a.open().emergency_copy(older.clone()).is_err());
+    assert!(b.apply_revocation(older.clone()).is_err());
+    b.open().revoke(id).unwrap();
+    b.open()
+        .run(move |s| {
+            s.journal.pins[0].evidence = older;
+            Ok(())
+        })
+        .unwrap();
+    b.apply_revocation(event.clone()).unwrap();
+    assert_eq!(b.open().contacts().unwrap().len(), 0);
+    b.open()
+        .run(move |s| {
+            assert_eq!(s.journal.pins[0].evidence, event);
+            Ok(())
+        })
+        .unwrap();
+}

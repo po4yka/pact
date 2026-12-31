@@ -2,7 +2,7 @@
 
 # Trust state, events and policies: candidate registry
 
-This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives one encoding to the governing events of [ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events). `crates/pact-trust` has the codecs and the checks of the state, the event, the self-revocation and the two policies. No release code computes the [responder set](#responder-set) hash, and no release application uses the events. The crate also keeps the older form of the self-revocation, which the trial uses.
+This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives one encoding to the governing events of [ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events). `crates/pact-trust` has the codecs and the checks of the state, the event, the self-revocation and the two policies. No release code computes the [responder set](#responder-set) hash, and no release application uses the events. The trial uses the format of the self-revocation of this registry with its trial labels. It has no waiting list and no identity policy for that event.
 
 Use the [encoding rules of the signed object](signed-object.md#encoding-rules).
 
@@ -44,6 +44,10 @@ This is the two-element form of [CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md
 | `evidence_binding` | Null, or the SHA-512 hash of the evidence bytes. Type 2 requires evidence, and types 1 and 3 refuse it |
 
 An endorsement is a signed object of type 4 with key usage 1 and the payload `[1, event_hash]`. Its trust head is the preceding state, and the recipient and the relationship are 32 zero bytes.
+
+A verifier answers that it **cannot verify** an event if an endorsement has all these properties: it names a signing bundle that the verifier does not know, its sender has management permission in the preceding state, the verifier does not have the bundle of that sender, and its trust head and payload agree with the event. The answer is not a refusal and changes nothing. A verifier can use the same event again after it gets the bundle. It gives this answer only if it would accept the event with that endorsement valid: it refuses an event that fails another check, and this answer records no conflict. The answer proves nothing, because the verifier checks no signature of that endorsement: a party with no key can cause it. An application MUST NOT treat the event as valid after this answer.
+
+A **conflict** is a second valid event for one preceding state. No event of version 1 ends a conflict. This is a known limit: a revoked device keeps its keys. If it had management permission in an earlier state, it can sign a second event for that state, and a contact then has a permanent conflict. The owner accepted this limit. The endorsement of a device with a self-revocation mark does not count, so such a device cannot cause a conflict alone.
 
 The [admission registry](admission.md#evidence) defines the evidence of an admission and the checks of the contact.
 
@@ -107,7 +111,6 @@ The code of the trial and Stage B uses the labels `Pact/Trial/TrustEvent/1` and 
 | This registry | `[core of 8, evidence]` | `[version, policy_hash, relationship, devices]`, four values for each device, in order of the device ID |
 | [Stage B quorum](../../tools/compatibility/approval-exchange/QUORUM.md) and the [trial device link](../../crates/pact-trial/src/devices/event.rs) | The same form | The same form, but the devices are in role order |
 | [Trial device changes](../../crates/pact-trial/src/trust/event.rs) | One array of 9 elements | The third element is the event ID, and each device has three values |
-| [Older self-revocation](../../crates/pact-trust/src/lib.rs) | `[1, bundle_hash]`, not the separate label | Not used. The head has version 1 and the bundle hash as its state hash |
 
 The meaning also differs: in Stage B, the approval value 1 permits only test contact checks. Here it permits all intent types.
 

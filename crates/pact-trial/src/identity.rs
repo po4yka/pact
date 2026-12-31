@@ -150,8 +150,6 @@ impl Card {
     pub(crate) fn authority(&self) -> Result<pact_trust::DeviceAuthority> {
         let bundle = self.bundle()?;
         Ok(pact_trust::DeviceAuthority {
-            device: self.device,
-            bundle,
             signing: signing_hash(&self.management, bundle, 1)?,
             keys: CompositeVerifyingKey::new(
                 P256PublicKey::from_bytes(&self.management.classic)?,

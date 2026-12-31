@@ -10,12 +10,14 @@ use crate::{
     error::Result,
     identity::Card,
     journal::{Id, Journal, Pin, reading},
+    meeting::{self, DOMAIN},
     pairing::{Pairing, fingerprint},
+    revocation::{portable_event, verify_file},
     signer::local_time,
 };
 use pact_codec::{Reader, Writer};
-use pact_crypto::vault::digest;
 use pact_protocol::binding::Direction;
+use pact_trust::revocation_hash;
 use zeroize::Zeroize;
 
 /// A local block has no portable authority.
@@ -67,7 +69,7 @@ impl Journal {
             member: self.circle.contains(&pin.id),
             status: if !pin.revoked {
                 TrialCircleStatus::Paired
-            } else if pin.evidence.is_empty() {
+            } else if portable_event(pin)?.is_empty() {
                 TrialCircleStatus::LocalBlock
             } else {
                 TrialCircleStatus::Revoked
@@ -100,18 +102,6 @@ impl Journal {
     }
 }
 
-fn verify_event(card: &Card, event: &[u8]) -> Result<()> {
-    if !event.is_empty() {
-        let proof = capsule::parse(event)?;
-        if proof.evidence.is_some() || event.len() > 8192 {
-            return Err(Rejected);
-        }
-        card.authority()?
-            .check_revocation(proof.message, proof.classic, proof.quantum)?;
-    }
-    Ok(())
-}
-
 fn statement(
     pair: &Pairing,
     outgoing: bool,
@@ -119,7 +109,9 @@ fn statement(
     issued: u64,
     event: &[u8],
 ) -> Result<Vec<u8>> {
-    verify_event(card, event)?;
+    if !event.is_empty() {
+        verify_file(card, event)?;
+    }
     let (a, b) = pair.cards()?;
     let (sender, recipient) = if outgoing { (a, b) } else { (b, a) };
     let mut w = Writer::with_cleanup(Zeroize::zeroize);
@@ -135,7 +127,7 @@ fn statement(
         if event.is_empty() {
             *card.bundle()?.as_bytes()
         } else {
-            digest(&card.authority()?.revocation_input()?)
+            revocation_hash(DOMAIN, meeting::core(card)?.hash(DOMAIN)?)?
         }
         .as_slice(),
     )?;
@@ -256,7 +248,7 @@ impl TrialExchange {
                 true,
                 &Card::read(&pin.peer)?,
                 reading(local_time(self)?)?.utc,
-                &pin.evidence,
+                portable_event(pin)?,
             )?;
             let envelope =
                 Authorization::new(self, signer.as_ref(), &j.original)?.sign(&text, true)?;
@@ -303,7 +295,7 @@ impl TrialExchange {
                     .iter_mut()
                     .find(|p| subject == p.id)
                     .ok_or(Stale)?;
-                if pin.evidence.is_empty() {
+                if portable_event(pin)?.is_empty() {
                     pin.evidence = event;
                 }
             }

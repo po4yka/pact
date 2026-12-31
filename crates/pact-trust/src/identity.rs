@@ -19,9 +19,11 @@ pub enum Outcome {
     Duplicate,
     /// A different event has the same preceding state. Sensitive actions are suspended. After the first conflict, each well-formed envelope gives this result without a check.
     Conflict,
+    /// The event passes each check that this record can do, but an endorsement is from a device with management permission whose core this record does not have, with a key that the record does not know. Nothing changes.
+    Unverifiable,
 }
 
-/// An admission whose endorsements are valid, for the check of its evidence.
+/// An admission for the check of its evidence. Its endorsements are valid, except one for which the record has no core.
 #[derive(Clone, Copy, Debug)]
 pub struct Proposal<'a> {
     /// The state that the event names.
@@ -183,7 +185,7 @@ impl Identity {
         if successor == Some(hash) {
             return Ok(Outcome::Duplicate);
         }
-        let endorsers = self.endorsers(preceding, &envelope.endorsements, &hash)?;
+        let (endorsers, verified) = self.endorsers(preceding, &envelope.endorsements, &hash)?;
         let proposal = Proposal {
             preceding,
             event: &envelope.event,
@@ -191,6 +193,9 @@ impl Identity {
             evidence: envelope.evidence.as_deref().unwrap_or_default(),
         };
         let (next, core) = self.transition(&proposal, admit)?;
+        if !verified {
+            return Ok(Outcome::Unverifiable);
+        }
         if successor.is_some() {
             self.conflict = true;
             return Ok(Outcome::Conflict);
@@ -254,51 +259,66 @@ impl Identity {
             .ok_or(ErrorCategory::StaleState)
     }
 
-    /// Verifies each endorsement against the permissions before the event, and returns the bundle hashes of the devices that count. A marked device does not count.
+    /// Verifies each endorsement against the permissions before the event, and returns the bundle hashes of the devices that count. A marked device does not count. The flag is false if the record has no core to verify one of the endorsements. Such a device also counts, so that the other checks of the event run as for a valid one.
     fn endorsers(
         &self,
         preceding: &TrustState,
         endorsements: &[Signed],
         hash: &[u8; 64],
-    ) -> Result<Vec<KeyBundleHash>, ErrorCategory> {
+    ) -> Result<(Vec<KeyBundleHash>, bool), ErrorCategory> {
         let managers = preceding.devices.iter().filter(|entry| entry.management);
         if endorsements.len() > managers.count() {
             return Err(ErrorCategory::InvalidEvidence);
         }
         let head = (preceding.version, preceding.hash(self.domain)?);
         let mut seen = Vec::new();
+        let mut verified = true;
         for signed in endorsements {
-            let (bundle, core) = self.manager(preceding, &signed.message)?;
-            if seen.contains(&bundle)
-                || signed.message != endorsement_input(self.domain, core, head, hash)?
-            {
+            let fields = Endorsement::parse(self.domain, &signed.message)?;
+            let (bundle, core) = self.manager(preceding, &fields)?;
+            if seen.contains(&bundle) || (fields.version, fields.state) != head {
                 return Err(ErrorCategory::InvalidEvidence);
             }
-            signed.verify(&core.management)?;
+            match core {
+                Some(core) => {
+                    if signed.message != endorsement_input(self.domain, core, head, hash)? {
+                        return Err(ErrorCategory::InvalidEvidence);
+                    }
+                    signed.verify(&core.management)?;
+                }
+                None if fields.hash == *hash => verified = false,
+                None => return Err(ErrorCategory::InvalidEvidence),
+            }
             seen.push(bundle);
         }
         seen.retain(|bundle| !self.marks.contains(bundle));
         if seen.is_empty() {
             return Err(ErrorCategory::InvalidEvidence);
         }
-        Ok(seen)
+        Ok((seen, verified))
     }
 
-    /// The device of the preceding state whose stored management keys the message names.
+    /// The managing device of the preceding state that signed. The core is `None` if the record does not have it and does not know the signing key.
     fn manager(
         &self,
         preceding: &TrustState,
-        message: &[u8],
-    ) -> Result<(KeyBundleHash, &DeviceKeyBundle), ErrorCategory> {
-        let signing = Endorsement::parse(self.domain, message)?.signing;
-        preceding
-            .devices
-            .iter()
-            .filter(|entry| entry.management)
-            .filter_map(|entry| Some((entry.bundle, self.core(entry)?)))
-            .find(|(_, core)| {
-                core.signing_hash(self.domain, KeyPurpose::DeviceManagementSigning) == Ok(signing)
-            })
+        fields: &Endorsement,
+    ) -> Result<(KeyBundleHash, Option<&DeviceKeyBundle>), ErrorCategory> {
+        let signs = |core: &DeviceKeyBundle| {
+            core.signing_hash(self.domain, KeyPurpose::DeviceManagementSigning)
+                == Ok(fields.signing)
+        };
+        let mut managers = preceding.devices.iter().filter(|entry| entry.management);
+        if self.cores.iter().any(&signs) {
+            return managers
+                .filter_map(|entry| Some((entry.bundle, self.core(entry)?)))
+                .find(|(_, core)| signs(core))
+                .map(|(bundle, core)| (bundle, Some(core)))
+                .ok_or(ErrorCategory::InvalidEvidence);
+        }
+        managers
+            .find(|entry| entry.device == fields.sender && self.core(entry).is_none())
+            .map(|entry| (entry.bundle, None))
             .ok_or(ErrorCategory::InvalidEvidence)
     }
 

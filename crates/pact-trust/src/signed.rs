@@ -4,7 +4,9 @@
 
 use pact_codec::{Reader, Writer};
 use pact_crypto::signature::{MLDSA87_SIGNATURE_LEN, P256_SIGNATURE_LEN};
-use pact_types::{ErrorCategory, KeyBundleHash, KeyPurpose, TrustStateHash, TrustStateVersion};
+use pact_types::{
+    DeviceId, ErrorCategory, KeyBundleHash, KeyPurpose, TrustStateHash, TrustStateVersion,
+};
 
 use crate::{DeviceKeyBundle, Domain, SigningKeys};
 
@@ -107,8 +109,10 @@ impl Signed {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Endorsement {
     pub(crate) signing: KeyBundleHash,
+    pub(crate) sender: DeviceId,
     pub(crate) version: TrustStateVersion,
     pub(crate) state: TrustStateHash,
+    pub(crate) hash: [u8; 64],
 }
 
 impl Endorsement {
@@ -129,7 +133,7 @@ impl Endorsement {
             r.require(value)?;
         }
         let signing = KeyBundleHash::from_bytes(r.fixed()?);
-        r.fixed::<32>()?;
+        let sender = DeviceId::from_bytes(r.fixed()?);
         for _ in 0..2 {
             if r.fixed()? != IDENTITY_SCOPE {
                 return Err(ErrorCategory::MalformedInput);
@@ -140,12 +144,14 @@ impl Endorsement {
         let state = TrustStateHash::from_bytes(r.fixed()?);
         r.array(2)?;
         r.require(ENDORSEMENT)?;
-        r.fixed::<64>()?;
+        let hash = r.fixed()?;
         r.finish()?;
         Ok(Self {
             signing,
+            sender,
             version,
             state,
+            hash,
         })
     }
 }

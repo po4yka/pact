@@ -2,9 +2,10 @@
 
 //! File and radio adapters. Only the exchange can accept a packet or revoke a device.
 
-use crate::{TrialError::Rejected, capsule, error::Result, exchange::guard};
+use crate::{TrialError::Rejected, error::Result, exchange::guard, meeting::DOMAIN};
 use pact_crypto::portable;
 use pact_transport as channel;
+use pact_trust::SelfRevocation;
 
 /// A structurally valid but still untrusted file.
 #[derive(uniffi::Record)]
@@ -16,20 +17,11 @@ pub struct TrialFile {
 }
 
 fn classify(packet: &[u8]) -> Result<bool> {
-    if packet.first() == Some(&0x82) {
-        if packet.len() > 8192 {
-            return Err(Rejected);
-        }
-        let event = capsule::parse(packet)?;
-        if event.evidence.is_some() || event.classic.len() != 64 || event.quantum.len() != 4627 {
-            return Err(Rejected);
-        }
-        pact_trust::check_revocation_input(event.message)?;
-        Ok(true)
-    } else {
-        channel::capsule(packet)?;
-        Ok(false)
+    if SelfRevocation::decode(DOMAIN, packet).is_ok() {
+        return Ok(true);
     }
+    channel::capsule(packet)?;
+    Ok(false)
 }
 
 /// Preserves the complete bytes of a capsule or a signed revocation.

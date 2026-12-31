@@ -12,7 +12,9 @@ The application and the candidate exchange use `pact-trust`. After a restart, an
 
 ## Self-revocation
 
-The first offer fixes one local device card. The card remains available for self-revocation after the last contact is revoked. A device can issue a self-revocation for that card. The candidate event hash is the SHA-512 digest of the deterministic CBOR array `["Pact/Trial/TrustEvent/1", [1, device_bundle_hash]]`. The type 4 signed object uses management keys, the initial head `[1, device_bundle_hash]`, two zero references for identity scope, and payload `[1, event_hash]`. The card determines the complete object. A receiver rebuilds it from a local pin and verifies both signatures. No field from an event can select a new key. The user keeps a copy outside the device. An offline peer must receive the event before it can act on it.
+The first offer fixes one local device card. The card remains available for self-revocation after the last contact is revoked. A device can issue a self-revocation for that card. Since 31 December 2026 the event is the [self-revocation of the trust registry](../../protocol/schemas/trust.md#self-revocation) with the trial labels. The card gives its device bundle, and its trust head is the first identity state of that bundle. A receiver computes the bundle from the card of a local pin and verifies both signatures. No field from an event can select a new key. The user keeps a copy outside the device. An offline peer must receive the event before it can act on it.
+
+The application refuses the form that it made before 31 December 2026. This applies to a saved file, a text code, a QR code and a printed emergency copy. A user who has the phone makes a new one. For a lost phone, the old copy has no effect, and each contact blocks the device by hand.
 
 ## Release boundary
 
