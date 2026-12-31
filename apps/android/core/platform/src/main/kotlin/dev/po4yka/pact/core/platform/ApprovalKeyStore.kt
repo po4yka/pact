@@ -53,8 +53,20 @@ internal fun rawApprovalPublicKey(quantum: Boolean, encoded: ByteArray): ByteArr
  *
  * A Keystore failure becomes a [DecisionException] with [DecisionFailure.Unavailable].
  */
-public class ApprovalKeyStore {
-    private val store: KeyStore by lazy { KeyStore.getInstance(KEYSTORE).apply { load(null) } }
+public class ApprovalKeyStore
+internal constructor(
+    openStore: () -> KeyStore,
+    private val generate: (alias: String, quantum: Boolean) -> Unit,
+) {
+    public constructor() :
+        this(
+            { KeyStore.getInstance(KEYSTORE).apply { load(null) } },
+            { alias, quantum ->
+                generateSigningKey(alias, quantum, AUTHENTICATORS, invalidatedByEnrollment = false)
+            },
+        )
+
+    private val store: KeyStore by lazy(openStore)
 
     /** The public approval keys. */
     public fun approvalKeys(): ApprovalPublicKeys =
@@ -105,10 +117,11 @@ public class ApprovalKeyStore {
         return key
     }
 
+    /** Not `containsAlias`: it answers false on a Keystore error, and `getKey` throws on one. */
     @Synchronized
     private fun ensure(alias: String, quantum: Boolean) {
-        if (store.containsAlias(alias)) return
-        generateSigningKey(alias, quantum, AUTHENTICATORS, invalidatedByEnrollment = false)
+        if (store.getKey(alias, null) != null) return
+        generate(alias, quantum)
     }
 
     private companion object {
