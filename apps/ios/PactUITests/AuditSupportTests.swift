@@ -111,6 +111,21 @@ nonisolated final class AuditSupportTests: XCTestCase {
         XCTAssertTrue(failures.contains { $0.contains("Probe") }, "\(failures)")
     }
 
+    /// The first frame is the "Recipient" label of the Russian review screen on an iPhone Pro
+    /// Max, after the scroll to the approve button. The contrast check did not return from it.
+    func testAFrameJustOutsideTheScreenLeavesASliver() {
+        let screen = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let sliver = { (y: CGFloat) in
+            Self.leavesSliver(CGRect(x: 40, y: y, width: 93, height: 20.333), on: screen)
+        }
+        XCTAssertTrue(sliver(-22.667))
+        XCTAssertTrue(sliver(957.5))
+        XCTAssertFalse(sliver(-30))
+        XCTAssertFalse(sliver(-10))
+        XCTAssertFalse(sliver(400))
+        XCTAssertFalse(sliver(960))
+    }
+
     /// A button below the navigation bar has the label of a bar button and a
     /// fixed font size. The bar-button exclusion does not hide its Dynamic
     /// Type issue. The report is not `partialDynamicType`, so the measured
