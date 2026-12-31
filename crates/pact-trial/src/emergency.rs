@@ -3,8 +3,8 @@
 //! A paper copy is public evidence. It has no archive key or private material.
 
 use crate::{
-    TrialError::Rejected, TrialExchange, capsule, error::Result, exchange::guard, identity::Card,
-    pairing::fingerprint,
+    TrialError::Rejected, TrialExchange, error::Result, exchange::guard, identity::Card,
+    pairing::fingerprint, revocation::verify_file,
 };
 use pact_codec::{Reader, Writer};
 
@@ -21,19 +21,6 @@ pub struct TrialEmergency {
     pub event: Vec<u8>,
 }
 
-fn verify(card: &Card, event: &[u8]) -> Result<()> {
-    if event.len() > 8192 {
-        return Err(Rejected);
-    }
-    let signed = capsule::parse(event)?;
-    if signed.evidence.is_some() {
-        return Err(Rejected);
-    }
-    card.authority()?
-        .check_revocation(signed.message, signed.classic, signed.quantum)?;
-    Ok(())
-}
-
 #[uniffi::export]
 impl TrialExchange {
     /// Package an existing self-revocation of this phone. Print the first
@@ -44,7 +31,7 @@ impl TrialExchange {
     pub fn emergency_copy(&self, event: Vec<u8>) -> Result<Vec<u8>> {
         self.run(move |s| {
             let card = s.journal.local_card()?;
-            verify(&card, &event)?;
+            verify_file(&card, &event)?;
             let mut w = Writer::default();
             w.array(3)?;
             w.text(DOMAIN)?;
@@ -77,7 +64,7 @@ pub fn trial_read_emergency(bytes: Vec<u8>) -> Result<TrialEmergency> {
         let card = Card::read(r.bytes(8192)?)?;
         let event = r.bytes(8192)?;
         r.finish()?;
-        verify(&card, event)?;
+        verify_file(&card, event)?;
         Ok(TrialEmergency {
             device_id: fingerprint(card.device.as_bytes()),
             event: event.to_vec(),

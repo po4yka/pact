@@ -105,3 +105,27 @@ fn check_request(a: &Phone, b: &Phone, ab: &[u8], ac: &[u8], bc: &[u8]) -> Vec<u
     );
     ask
 }
+
+#[test]
+fn a_block_with_an_event_of_the_older_form_asks_instead_of_forwarding() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    c.open().create_identity(super::name("Carol"));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    for id in [&ab, &ac] {
+        a.open().set_circle_member(id.clone(), true).unwrap();
+    }
+    a.open().revoke(ac.clone()).unwrap();
+    let blocked = ac.clone();
+    a.open()
+        .run(move |s| {
+            let pin = s.journal.pins.iter_mut().find(|p| blocked == p.id);
+            pin.unwrap().evidence = vec![0x82, 0];
+            Ok(())
+        })
+        .unwrap();
+    let members = a.open().circle_members().unwrap();
+    let member = members.iter().find(|m| m.id == ac).unwrap();
+    assert_eq!(member.status, crate::TrialCircleStatus::LocalBlock);
+    assert!(a.open().trust_update(ab, ac, a.native()).is_ok());
+}

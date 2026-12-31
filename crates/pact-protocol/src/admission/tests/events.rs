@@ -250,3 +250,102 @@ fn a_self_revocation_waits_for_the_core_of_its_device() {
         Err(ErrorCategory::InvalidEvidence)
     );
 }
+
+/// A contact that paired with device A and has the core of device C, but not the core of device B.
+fn contact_without_b() -> Identity {
+    identity_with("state", "policy", &["core A", "core C"])
+}
+
+const BY_A_AND_B: &str = "revocation endorsed by A and B, for a contact without core B";
+
+/// Without the core of device B a contact can neither accept nor refuse what B signed (`trust.md`, "Event"). An event that A alone signed still applies.
+#[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
+fn a_signer_without_a_stored_core_cannot_be_verified() {
+    let unverifiable = Ok(Outcome::Unverifiable);
+    assert_eq!(
+        apply(&mut identity(), &item(BY_A_AND_B)),
+        Ok(Outcome::Applied)
+    );
+    let mut contact = contact_without_b();
+    assert_eq!(apply(&mut contact, &item(BY_A_AND_B)), unverifiable);
+    assert_eq!(
+        apply(&mut contact, &item("revocation endorsed by B")),
+        unverifiable
+    );
+    assert_eq!(contact.state(), &state("state"));
+    assert!(!contact.is_conflicted());
+    assert_eq!(
+        apply(&mut contact, &item("revocation")),
+        Ok(Outcome::Applied)
+    );
+}
+
+/// What a contact can check without the core of device B is still a refusal: the other endorsement, the payload, the trust head and the sender.
+#[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
+fn a_missing_core_does_not_hide_a_wrong_endorsement() {
+    let invalid = Err(ErrorCategory::InvalidEvidence);
+    let refuse = |envelope: &Envelope, mut contact: Identity| {
+        assert_eq!(apply(&mut contact, &envelope.encode().unwrap()), invalid);
+    };
+
+    let mut envelope = Envelope::decode(&item(BY_A_AND_B)).unwrap();
+    envelope.endorsements[0].classic[0] ^= 1;
+    refuse(&envelope, contact_without_b());
+
+    let by_b = Envelope::decode(&item("revocation endorsed by B")).unwrap();
+    let head = state("state").hash(DOMAIN).unwrap();
+    let sender = *core("core B").device.as_bytes();
+    let message = &by_b.endorsements[0].message;
+    let at = |part: &[u8]| message.windows(part.len()).position(|w| w == part).unwrap();
+    for position in [
+        message.len().saturating_sub(1),
+        at(head.as_bytes()),
+        at(&sender),
+    ] {
+        let mut envelope = by_b.clone();
+        envelope.endorsements[0].message[position] ^= 1;
+        refuse(&envelope, contact_without_b());
+    }
+
+    let by_c = Envelope::decode(&item("endorsement without management permission")).unwrap();
+    refuse(
+        &by_c,
+        identity_with("state", "policy", &["core A", "core B"]),
+    );
+}
+
+/// The envelope of B with a changed event, which its endorsement names. The signatures then do not agree, and a contact without the core of B cannot see that.
+fn by_b_with(change: impl FnOnce(&mut TrustEvent)) -> Envelope {
+    let mut envelope = Envelope::decode(&item("revocation endorsed by B")).unwrap();
+    change(&mut envelope.event);
+    let hash = envelope.event.hash(DOMAIN).unwrap();
+    let message = &mut envelope.endorsements[0].message;
+    message.truncate(message.len().saturating_sub(hash.len()));
+    message.extend_from_slice(&hash);
+    envelope
+}
+
+/// A missing core does not hide a change that the trust state itself refuses, and an event that cannot be verified sets no conflict.
+#[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
+fn only_the_signature_can_be_left_unverified() {
+    let mut contact = contact_without_b();
+    let unlisted = by_b_with(|event| event.affected = KeyBundleHash::from_bytes([9; 64]));
+    assert_eq!(
+        apply(&mut contact, &unlisted.encode().unwrap()),
+        Err(ErrorCategory::InvalidEvidence)
+    );
+
+    assert_eq!(
+        apply(&mut contact, &item("revocation")),
+        Ok(Outcome::Applied)
+    );
+    let second = by_b_with(|event| event.id = [7; 32]);
+    assert_eq!(
+        apply(&mut contact, &second.encode().unwrap()),
+        Ok(Outcome::Unverifiable)
+    );
+    assert!(!contact.is_conflicted());
+}

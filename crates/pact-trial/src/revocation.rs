@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! Local distrust and the portable identity-scope self-revocation of ADR-039.
+//! Local distrust, and the portable self-revocation of the trust registry (`protocol/schemas/trust.md`, ADR-039).
 
 use crate::{
     TrialError::{Rejected, Stale},
     TrialExchange, TrialStep, capsule,
     error::Result,
     identity::Card,
-    journal::{Journal, reading},
+    journal::{Journal, Pin, reading},
+    meeting::{self, DOMAIN},
     pairing::fingerprint,
     signer::local_time,
 };
+use pact_trust::{SelfRevocation, Signed, self_revocation_input};
 
 /// Per-use authorization with the management key pair, separate from approval keys.
 #[uniffi::export(callback_interface)]
@@ -46,20 +48,30 @@ impl std::fmt::Debug for TrialRevocationTarget {
     }
 }
 
+/// Checks a self-revocation file against the keys of one card. No field of the file selects a key.
+pub(crate) fn verify_file(card: &Card, file: &[u8]) -> Result<()> {
+    SelfRevocation::decode(DOMAIN, file)?.verify(DOMAIN, &meeting::core(card)?)?;
+    Ok(())
+}
+
+/// The stored event of a block, if this phone can forward it. A block that holds an event of the older form stays as a block of this phone only.
+pub(crate) fn portable_event(pin: &Pin) -> Result<&[u8]> {
+    let card = Card::read(&pin.peer)?;
+    Ok(if verify_file(&card, &pin.evidence).is_ok() {
+        &pin.evidence
+    } else {
+        &[]
+    })
+}
+
 impl Journal {
     fn revocation_target(&self, event: &[u8]) -> Result<TrialRevocationTarget> {
-        if event.len() > 8192 {
-            return Err(Rejected);
-        }
-        let payload = capsule::parse(event)?;
-        if payload.evidence.is_some() {
-            return Err(Rejected);
-        }
+        let revocation = SelfRevocation::decode(DOMAIN, event)?;
         for pin in &self.pins {
             let peer = Card::read(&pin.peer)?;
-            let authority = peer.authority()?;
-            if authority.revocation_input()? == payload.message {
-                authority.check_revocation(payload.message, payload.classic, payload.quantum)?;
+            let core = meeting::core(&peer)?;
+            if revocation.names(DOMAIN, &core) {
+                revocation.verify(DOMAIN, &core)?;
                 return Ok(TrialRevocationTarget {
                     relationship_id: pin.id.to_vec(),
                     device_name: peer.name.as_str().to_owned(),
@@ -96,8 +108,10 @@ impl TrialExchange {
     pub fn self_revocation(&self, signer: Box<dyn TrialManagement>) -> Result<Vec<u8>> {
         self.run(move |s| {
             let card = Card::read(&s.journal.profile.as_ref().ok_or(Stale)?.card)?;
-            let authority = card.authority()?;
-            let input = authority.revocation_input()?;
+            let core = meeting::core(&card)?;
+            let state = meeting::identity_state(&core)?;
+            let head = (state.version, state.hash(DOMAIN)?);
+            let input = self_revocation_input(DOMAIN, &core, head)?;
             let total = self.prompts.get();
             self.check()?;
             let der =
@@ -112,8 +126,14 @@ impl TrialExchange {
                 },
             )?;
             self.check()?;
-            authority.check_revocation(&input, &classic, &quantum)?;
-            capsule::signed(&input, &classic, &quantum, None)
+            let payload = Signed {
+                message: input,
+                classic: classic.to_vec(),
+                quantum,
+            };
+            let revocation = SelfRevocation::new(DOMAIN, payload)?;
+            revocation.verify(DOMAIN, &core)?;
+            Ok(revocation.encode()?)
         })
     }
 
@@ -143,7 +163,7 @@ impl TrialExchange {
                 .iter_mut()
                 .find(|p| p.id == id.as_slice())
                 .ok_or(Stale)?;
-            if !pin.evidence.is_empty() {
+            if !portable_event(pin)?.is_empty() {
                 return Ok(());
             }
             if pin.revoked {

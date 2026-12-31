@@ -154,6 +154,8 @@ func trustEventVectors(t *testing.T) []vector {
 		{"permission change", "ok", eventEnvelope(change.body(), nil, endorsement(t, a, head, change.body()))},
 		{"revocation of B", "ok", eventEnvelope(ofB.body(), nil, endorsement(t, a, head, ofB.body()))},
 		{"revocation endorsed by B", "ok", eventEnvelope(revocation.body(), nil, endorsement(t, b, head, revocation.body()))},
+		{"revocation endorsed by A and B, for a contact without core B", "unverifiable",
+			eventEnvelope(revocation.body(), nil, ofRevocation, endorsement(t, b, head, revocation.body()))},
 		{"admission", "ok", eventEnvelope(admission.body(), evidence, endorsement(t, a, head, admission.body()))},
 
 		{"endorsement without management permission", "invalid",

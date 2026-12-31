@@ -5,11 +5,12 @@
 use super::restored;
 use crate::{
     TrialError::{Rejected, Stale},
-    TrialExchange, capsule,
+    TrialExchange,
     error::Result,
     identity::Card,
     journal::Journal,
     pairing::fingerprint,
+    revocation::verify_file,
 };
 
 /// Recovery progress for an imported archive. Never a source of signing authority.
@@ -83,17 +84,7 @@ impl TrialExchange {
     pub fn check_lost_device(&self, event: Vec<u8>) -> Result<bool> {
         self.run(move |s| {
             let (source, _) = cards(&s.journal)?.ok_or(Stale)?;
-            if event.len() > 8192 {
-                return Ok(false);
-            }
-            let Ok(sig) = capsule::parse(&event) else {
-                return Ok(false);
-            };
-            Ok(sig.evidence.is_none()
-                && source
-                    .authority()?
-                    .check_revocation(sig.message, sig.classic, sig.quantum)
-                    .is_ok())
+            Ok(verify_file(&source, &event).is_ok())
         })
     }
 }

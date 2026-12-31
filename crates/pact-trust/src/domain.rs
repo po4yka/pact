@@ -42,7 +42,7 @@ impl Domain {
 
     /// The labels of the trial. The bundle, the state and the event have
     /// version 2, because version 1 has the content of the trial card, of the
-    /// trial device link and of the trial self-revocation. The device ID of a
+    /// trial device link and of the trial trust history. The device ID of a
     /// trial card comes from the CSPRNG.
     #[cfg(feature = "trial")]
     pub const TRIAL: Self = Self {

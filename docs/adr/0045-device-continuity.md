@@ -28,7 +28,7 @@ If the last file is lost, send it again within the same window. If the exchange 
 
 Each installation has one optional local circle. Include only contacts who know each other. A report identifies a third phone to another member. Both sides check the local membership of the peer and the subject. Removing a member cannot recall a file.
 
-The signed, encrypted report binds the relationship, participants, subject and sender's time. State 1 names the original bundle and asks for a missing event. State 2 carries the exact signed self-revocation and the digest of its signed input. The recipient checks the forwarder's signature and the subject's original signatures against the saved card. Require a separate decision to apply the event. A local block has no portable authority.
+The signed, encrypted report binds the relationship, participants, subject and sender's time. State 1 names the original bundle and asks for a missing event. State 2 carries the exact signed self-revocation and its revocation hash. The recipient checks the forwarder's signature and the subject's original signatures against the saved card. Require a separate decision to apply the event. A local block has no portable authority.
 
 Exchange files manually. A report without an event cannot clear a block, prove freshness or establish that every member received an event. This trial supports the original pin and its terminal self-revocation. The circle has no general event log or background synchronization. [Linked device updates](0052-trust-and-offline-recovery.md) have their own history.
 

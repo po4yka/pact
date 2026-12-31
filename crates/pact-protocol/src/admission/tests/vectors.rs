@@ -22,7 +22,7 @@ fn the_codecs_reproduce_or_refuse_each_row() {
                     "{name}"
                 );
             }
-            "ok" | "value" | "invalid" | "stale" => {}
+            "ok" | "value" | "invalid" | "stale" | "unverifiable" => {}
             other => panic!("unknown outcome {other} of {name}"),
         }
     }
