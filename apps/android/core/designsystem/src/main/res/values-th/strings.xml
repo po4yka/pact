@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">คัดลอกทั้ง 64 อักขระ</string>
     <string name="fingerprint_rows_note">แตะหมายเลขแถวเพื่อจำตำแหน่ง เครื่องหมายไม่ได้เป็นการตรวจสอบแถวนั้น แตะรหัสค้างไว้เพื่อเลือกบางส่วน</string>
     <string name="fingerprint_copied">คัดลอกแล้ว</string>
+    <string name="fingerprint_compare">เปรียบเทียบรหัสที่คัดลอก</string>
+    <string name="fingerprint_compare_again">เปรียบเทียบรหัสอื่น</string>
+    <string name="fingerprint_compare_title">เปรียบเทียบรหัส</string>
+    <string name="fingerprint_codes_match">รหัสตรงกัน</string>
+    <string name="fingerprint_codes_match_detail">ผลลัพธ์นี้ไม่เปลี่ยนสถานะของผู้ติดต่อนี้ บุคคลอื่นอาจเปลี่ยนรหัสในข้อความได้</string>
+    <string name="fingerprint_codes_different">รหัสต่างกัน</string>
+    <string name="fingerprint_codes_different_detail">มีแถวที่แตกต่าง (%1$s) รหัสที่วางไม่ใช่รหัสที่ Pact บันทึกไว้สำหรับผู้ติดต่อนี้ อย่าใช้รหัสที่วาง พบผู้ติดต่อของคุณและเปรียบเทียบรหัสบนโทรศัพท์ทั้งสองเครื่อง</string>
+    <string name="fingerprint_row_equal">แถวที่ %1$s ตรงกัน</string>
+    <string name="fingerprint_row_different">แถวที่ %1$s แตกต่างกัน</string>
+    <string name="fingerprint_saved_version">บันทึกไว้สำหรับผู้ติดต่อนี้</string>
+    <string name="fingerprint_pasted_version">ในรหัสที่วาง</string>
+    <string name="fingerprint_not_full">นี่ไม่ใช่รหัสเต็ม คัดลอกอักขระทั้ง 64 ตัวของรหัสที่ผู้ติดต่อส่งให้คุณ</string>
+    <string name="fingerprint_own_copy">Pact คัดลอกรหัสนี้บนโทรศัพท์เครื่องนี้ คัดลอกรหัสที่ผู้ติดต่อส่งให้คุณ</string>
 </resources>

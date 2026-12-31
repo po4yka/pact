@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Kopioi kaikki 64 merkkiä</string>
     <string name="fingerprint_rows_note">Merkitse kohtasi napauttamalla rivin numeroa. Merkintä ei varmenna riviä. Valitse osa koodista koskettamalla sitä pitkään.</string>
     <string name="fingerprint_copied">Kopioitu</string>
+    <string name="fingerprint_compare">Vertaa kopioitua koodia</string>
+    <string name="fingerprint_compare_again">Vertaa toista koodia</string>
+    <string name="fingerprint_compare_title">Vertaa koodeja</string>
+    <string name="fingerprint_codes_match">Koodit täsmäävät</string>
+    <string name="fingerprint_codes_match_detail">Tämä tulos ei muuta tämän yhteyshenkilön tilaa. Toinen henkilö voi muuttaa viestissä olevaa koodia.</string>
+    <string name="fingerprint_codes_different">Koodit ovat erilaiset</string>
+    <string name="fingerprint_codes_different_detail">Eroavat rivit: %1$s. Liitetty koodi ei ole koodi, jonka Pact on tallentanut tälle yhteyshenkilölle. Älä käytä liitettyä koodia. Tapaa yhteyshenkilösi ja vertaa koodeja molemmissa puhelimissa.</string>
+    <string name="fingerprint_row_equal">Rivi %1$s täsmää.</string>
+    <string name="fingerprint_row_different">Rivi %1$s on erilainen.</string>
+    <string name="fingerprint_saved_version">Tallennettu tälle yhteyshenkilölle</string>
+    <string name="fingerprint_pasted_version">Liitetyssä koodissa</string>
+    <string name="fingerprint_not_full">Tämä ei ole koko koodi. Kopioi kaikki 64 merkkiä koodista, jonka yhteyshenkilösi lähetti sinulle.</string>
+    <string name="fingerprint_own_copy">Pact kopioi tämän koodin tässä puhelimessa. Kopioi koodi, jonka yhteyshenkilösi lähetti sinulle.</string>
 </resources>

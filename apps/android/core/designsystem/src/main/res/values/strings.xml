@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Copy all 64 characters</string>
     <string name="fingerprint_rows_note">Tap a row number to mark your place. A mark does not verify the row. Touch and hold the code to select a part.</string>
     <string name="fingerprint_copied">Copied</string>
+    <string name="fingerprint_compare">Compare a copied code</string>
+    <string name="fingerprint_compare_again">Compare a different code</string>
+    <string name="fingerprint_compare_title">Compare codes</string>
+    <string name="fingerprint_codes_match">The codes match</string>
+    <string name="fingerprint_codes_match_detail">This result does not change the status of this contact. Another person can change a code in a message.</string>
+    <string name="fingerprint_codes_different">The codes are different</string>
+    <string name="fingerprint_codes_different_detail">Different rows: %1$s. The pasted code is not the code that Pact saved for this contact. Do not use the pasted code. Meet your contact and compare the codes on both phones.</string>
+    <string name="fingerprint_row_equal">Row %1$s matches.</string>
+    <string name="fingerprint_row_different">Row %1$s is different.</string>
+    <string name="fingerprint_saved_version">Saved for this contact</string>
+    <string name="fingerprint_pasted_version">In the pasted code</string>
+    <string name="fingerprint_not_full">This is not a full code. Copy all 64 characters of the code that your contact sent you.</string>
+    <string name="fingerprint_own_copy">Pact copied this code on this phone. Copy the code that your contact sent you.</string>
 </resources>

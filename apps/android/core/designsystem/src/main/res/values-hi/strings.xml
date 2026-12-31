@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">सभी 64 कैरेक्टर कॉपी करें</string>
     <string name="fingerprint_rows_note">अपनी जगह याद रखने के लिए पंक्ति के नंबर पर टैप करें। निशान से पंक्ति सत्यापित नहीं होती। कोड का कोई हिस्सा चुनने के लिए उसे दबाकर रखें।</string>
     <string name="fingerprint_copied">कॉपी किया गया</string>
+    <string name="fingerprint_compare">कॉपी किए गए कोड का मिलान करें</string>
+    <string name="fingerprint_compare_again">किसी दूसरे कोड का मिलान करें</string>
+    <string name="fingerprint_compare_title">कोड का मिलान करें</string>
+    <string name="fingerprint_codes_match">कोड मेल खाते हैं</string>
+    <string name="fingerprint_codes_match_detail">इस परिणाम से इस संपर्क की स्थिति नहीं बदलती। कोई दूसरा व्यक्ति संदेश में कोड बदल सकता है।</string>
+    <string name="fingerprint_codes_different">कोड अलग हैं</string>
+    <string name="fingerprint_codes_different_detail">अलग पंक्तियाँ: %1$s। पेस्ट किया गया कोड वह कोड नहीं है जो Pact ने इस संपर्क के लिए सहेजा है। पेस्ट किए गए कोड का उपयोग न करें। अपने संपर्क से मिलें और दोनों फ़ोन पर कोड का मिलान करें।</string>
+    <string name="fingerprint_row_equal">पंक्ति %1$s मेल खाती है।</string>
+    <string name="fingerprint_row_different">पंक्ति %1$s अलग है।</string>
+    <string name="fingerprint_saved_version">इस संपर्क के लिए सहेजा गया</string>
+    <string name="fingerprint_pasted_version">पेस्ट किए गए कोड में</string>
+    <string name="fingerprint_not_full">यह पूरा कोड नहीं है। आपके संपर्क ने जो कोड भेजा है, उसके सभी 64 कैरेक्टर कॉपी करें।</string>
+    <string name="fingerprint_own_copy">Pact ने यह कोड इसी फ़ोन पर कॉपी किया है। वह कोड कॉपी करें जो आपके संपर्क ने भेजा है।</string>
 </resources>

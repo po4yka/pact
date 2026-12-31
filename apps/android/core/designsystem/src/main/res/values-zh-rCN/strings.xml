@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">复制全部 64 个字符</string>
     <string name="fingerprint_rows_note">点按行号以标记你的位置。标记并不会验证该行。按住代码可选择其中一部分。</string>
     <string name="fingerprint_copied">已复制</string>
+    <string name="fingerprint_compare">比对已复制的代码</string>
+    <string name="fingerprint_compare_again">比对其他代码</string>
+    <string name="fingerprint_compare_title">比对代码</string>
+    <string name="fingerprint_codes_match">代码一致</string>
+    <string name="fingerprint_codes_match_detail">此结果不会更改此联系人的状态。其他人可以更改消息中的代码。</string>
+    <string name="fingerprint_codes_different">代码不同</string>
+    <string name="fingerprint_codes_different_detail">不同的行：%1$s。粘贴的代码不是 Pact 为此联系人保存的代码。请勿使用粘贴的代码。请与联系人见面，并在两部手机上比对代码。</string>
+    <string name="fingerprint_row_equal">第 %1$s 行一致。</string>
+    <string name="fingerprint_row_different">第 %1$s 行不同。</string>
+    <string name="fingerprint_saved_version">为此联系人保存的代码</string>
+    <string name="fingerprint_pasted_version">粘贴的代码</string>
+    <string name="fingerprint_not_full">这不是完整的代码。请复制联系人发给你的代码的全部 64 个字符。</string>
+    <string name="fingerprint_own_copy">这个代码是 Pact 在这部手机上复制的。请复制联系人发给你的代码。</string>
 </resources>

@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Sao chép tất cả 64 ký tự</string>
     <string name="fingerprint_rows_note">Chạm vào số hàng để đánh dấu vị trí. Đánh dấu không có nghĩa là hàng đã được xác minh. Chạm và giữ mã để chọn một phần.</string>
     <string name="fingerprint_copied">Đã sao chép</string>
+    <string name="fingerprint_compare">So sánh mã đã sao chép</string>
+    <string name="fingerprint_compare_again">So sánh mã khác</string>
+    <string name="fingerprint_compare_title">So sánh mã</string>
+    <string name="fingerprint_codes_match">Các mã khớp nhau</string>
+    <string name="fingerprint_codes_match_detail">Kết quả này không thay đổi trạng thái của liên hệ này. Người khác có thể thay đổi mã trong tin nhắn.</string>
+    <string name="fingerprint_codes_different">Hai mã khác nhau</string>
+    <string name="fingerprint_codes_different_detail">Các hàng khác nhau: %1$s. Mã đã dán không phải là mã mà Pact đã lưu cho liên hệ này. Không dùng mã đã dán. Hãy gặp liên hệ và so sánh mã trên cả hai điện thoại.</string>
+    <string name="fingerprint_row_equal">Hàng %1$s khớp.</string>
+    <string name="fingerprint_row_different">Hàng %1$s khác nhau.</string>
+    <string name="fingerprint_saved_version">Đã lưu cho liên hệ này</string>
+    <string name="fingerprint_pasted_version">Trong mã đã dán</string>
+    <string name="fingerprint_not_full">Đây không phải là mã đầy đủ. Hãy sao chép tất cả 64 ký tự của mã mà liên hệ đã gửi cho bạn.</string>
+    <string name="fingerprint_own_copy">Pact đã sao chép mã này trên điện thoại này. Hãy sao chép mã mà liên hệ đã gửi cho bạn.</string>
 </resources>

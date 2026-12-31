@@ -35,8 +35,9 @@ public fun StatusColors.colorOf(role: StatusRole): StatusColor =
 /**
  * The Material Symbols that a status view can show (docs/DESIGN.md §2.3).
  *
- * Each symbol is a vector drawable of Material Symbols Outlined. The names are the names of
- * Material Symbols. A symbol is never the only signal: a status view also shows its label.
+ * Each symbol is a vector drawable of Material Symbols Outlined, but [Equal] is a drawing of Pact.
+ * The names are the names of Material Symbols. A symbol is never the only signal: a status view
+ * also shows its label.
  */
 public enum class StatusSymbol(@param:DrawableRes internal val drawable: Int) {
     Verified(R.drawable.symbol_verified),
@@ -50,6 +51,7 @@ public enum class StatusSymbol(@param:DrawableRes internal val drawable: Int) {
     Description(R.drawable.symbol_description),
     Schedule(R.drawable.symbol_schedule),
     Warning(R.drawable.symbol_warning),
+    Equal(R.drawable.pact_equal),
 }
 
 /**

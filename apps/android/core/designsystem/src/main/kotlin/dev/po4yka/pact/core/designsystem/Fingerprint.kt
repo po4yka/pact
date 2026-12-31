@@ -65,13 +65,23 @@ internal fun fingerprintLines(fingerprint: String, groups: Int): String =
         it.joinToString(" ")
     }
 
+/** Marks a clip that Pact made. It stays with the clip after a restart of Pact. */
+private const val FINGERPRINT_CLIP = "dev.po4yka.pact.fingerprint"
+
+/** This does not read the text of the clip, so the system shows no message. */
+internal fun ClipDescription?.isFingerprintClip(): Boolean =
+    this?.extras?.getBoolean(FINGERPRINT_CLIP) == true
+
 /**
  * The clip of a fingerprint. The system hides its content in the preview (ARCHITECTURE.md §16.3).
  */
 internal fun fingerprintClip(label: String, fingerprint: String): ClipData =
     ClipData.newPlainText(label, fingerprintCode(fingerprint)).apply {
         description.extras =
-            PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
+            PersistableBundle().apply {
+                putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+                putBoolean(FINGERPRINT_CLIP, true)
+            }
     }
 
 @Composable
@@ -132,7 +142,7 @@ public fun FingerprintText(
  * A fingerprint below its [title]. The block has the copy action only with [copyOwner], the text
  * that identifies the device for TalkBack: two devices can have the same name. The system shows the
  * confirmation of a copy. With [content], which identifies the device, a second action opens the
- * fingerprint in large rows.
+ * fingerprint in large rows. With [canCompare], the user can compare it there with a pasted code.
  */
 @Composable
 public fun FingerprintBlock(
@@ -141,6 +151,7 @@ public fun FingerprintBlock(
     modifier: Modifier = Modifier,
     large: Boolean = true,
     copyOwner: String? = null,
+    canCompare: Boolean = false,
     content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     if (copyOwner == null) {
@@ -158,7 +169,9 @@ public fun FingerprintBlock(
         ) {
             Text(title, style = MaterialTheme.typography.labelLarge)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (content != null) ShowLargeFingerprint(title, fingerprint, copyOwner, content)
+                if (content != null) {
+                    ShowLargeFingerprint(title, fingerprint, copyOwner, canCompare, content)
+                }
                 CopyFingerprint(title, fingerprint, copyOwner)
             }
         }
@@ -171,6 +184,7 @@ private fun ShowLargeFingerprint(
     title: String,
     fingerprint: String,
     owner: String,
+    canCompare: Boolean,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
@@ -188,7 +202,7 @@ private fun ShowLargeFingerprint(
             Modifier.size(20.dp),
         )
     }
-    if (open) FingerprintSheet(title, fingerprint, { open = false }, content)
+    if (open) FingerprintSheet(title, fingerprint, canCompare, { open = false }, content)
 }
 
 @Composable

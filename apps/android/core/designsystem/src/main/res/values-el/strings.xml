@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Αντιγραφή και των 64 χαρακτήρων</string>
     <string name="fingerprint_rows_note">Πατήστε τον αριθμό μιας σειράς για να σημειώσετε τη θέση σας. Το σημάδι δεν επαληθεύει τη σειρά. Πατήστε παρατεταμένα τον κωδικό για να επιλέξετε ένα τμήμα του.</string>
     <string name="fingerprint_copied">Αντιγράφηκε</string>
+    <string name="fingerprint_compare">Σύγκριση αντιγραμμένου κωδικού</string>
+    <string name="fingerprint_compare_again">Σύγκριση άλλου κωδικού</string>
+    <string name="fingerprint_compare_title">Σύγκριση κωδικών</string>
+    <string name="fingerprint_codes_match">Οι κωδικοί ταιριάζουν</string>
+    <string name="fingerprint_codes_match_detail">Αυτό το αποτέλεσμα δεν αλλάζει την κατάσταση αυτής της επαφής. Κάποιος άλλος μπορεί να αλλάξει έναν κωδικό σε ένα μήνυμα.</string>
+    <string name="fingerprint_codes_different">Οι κωδικοί διαφέρουν</string>
+    <string name="fingerprint_codes_different_detail">Διαφορετικές σειρές: %1$s. Ο επικολλημένος κωδικός δεν είναι ο κωδικός που αποθήκευσε το Pact για αυτή την επαφή. Μη χρησιμοποιήσετε τον επικολλημένο κωδικό. Συναντήστε την επαφή σας και συγκρίνετε τους κωδικούς στα δύο τηλέφωνα.</string>
+    <string name="fingerprint_row_equal">Η σειρά %1$s ταιριάζει.</string>
+    <string name="fingerprint_row_different">Η σειρά %1$s διαφέρει.</string>
+    <string name="fingerprint_saved_version">Αποθηκευμένος για αυτή την επαφή</string>
+    <string name="fingerprint_pasted_version">Στον επικολλημένο κωδικό</string>
+    <string name="fingerprint_not_full">Αυτός δεν είναι πλήρης κωδικός. Αντιγράψτε και τους 64 χαρακτήρες του κωδικού που σας έστειλε η επαφή σας.</string>
+    <string name="fingerprint_own_copy">Το Pact αντέγραψε αυτόν τον κωδικό σε αυτό το τηλέφωνο. Αντιγράψτε τον κωδικό που σας έστειλε η επαφή σας.</string>
 </resources>

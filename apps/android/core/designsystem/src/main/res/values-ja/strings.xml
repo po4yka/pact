@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">64文字すべてをコピー</string>
     <string name="fingerprint_rows_note">行番号をタップすると、読んでいる位置に印が付きます。印は行の検証ではありません。コードの一部を選択するには、コードを長押ししてください。</string>
     <string name="fingerprint_copied">コピーしました</string>
+    <string name="fingerprint_compare">コピーしたコードを照合</string>
+    <string name="fingerprint_compare_again">別のコードを照合</string>
+    <string name="fingerprint_compare_title">コードを照合</string>
+    <string name="fingerprint_codes_match">コードは一致しています</string>
+    <string name="fingerprint_codes_match_detail">この結果によって、この連絡先の状態は変わりません。メッセージ内のコードは、ほかの人が変更できます。</string>
+    <string name="fingerprint_codes_different">コードが異なります</string>
+    <string name="fingerprint_codes_different_detail">異なる行：%1$s。貼り付けたコードは、Pactがこの連絡先に保存したコードではありません。貼り付けたコードを使用しないでください。連絡先の人と会い、両方のスマートフォンでコードを照合してください。</string>
+    <string name="fingerprint_row_equal">%1$s行目は一致しています。</string>
+    <string name="fingerprint_row_different">%1$s行目が異なります。</string>
+    <string name="fingerprint_saved_version">この連絡先に保存済み</string>
+    <string name="fingerprint_pasted_version">貼り付けたコード</string>
+    <string name="fingerprint_not_full">これは完全なコードではありません。連絡先から送られたコードの64文字すべてをコピーしてください。</string>
+    <string name="fingerprint_own_copy">このコードは、このスマートフォンのPactがコピーしたものです。連絡先から送られたコードをコピーしてください。</string>
 </resources>

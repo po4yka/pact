@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Скопировать все 64 знака</string>
     <string name="fingerprint_rows_note">Коснитесь номера строки, чтобы не потерять место. Отметка не подтверждает совпадение. Чтобы выделить часть кода, коснитесь его и удерживайте.</string>
     <string name="fingerprint_copied">Скопировано</string>
+    <string name="fingerprint_compare">Сверить скопированный код</string>
+    <string name="fingerprint_compare_again">Сверить другой код</string>
+    <string name="fingerprint_compare_title">Сверка кодов</string>
+    <string name="fingerprint_codes_match">Коды совпадают</string>
+    <string name="fingerprint_codes_match_detail">Этот результат не меняет статус контакта. Код в сообщении может изменить другой человек.</string>
+    <string name="fingerprint_codes_different">Коды различаются</string>
+    <string name="fingerprint_codes_different_detail">Отличаются строки: %1$s. Вставленный код — не тот, который Pact сохранил для этого контакта. Не используйте вставленный код. Встретьтесь с контактом и сверьте коды на обоих телефонах.</string>
+    <string name="fingerprint_row_equal">Строка %1$s совпадает.</string>
+    <string name="fingerprint_row_different">Строка %1$s отличается.</string>
+    <string name="fingerprint_saved_version">Сохранён для этого контакта</string>
+    <string name="fingerprint_pasted_version">Во вставленном коде</string>
+    <string name="fingerprint_not_full">Это не полный код. Скопируйте все 64 знака кода, который прислал ваш контакт.</string>
+    <string name="fingerprint_own_copy">Этот код скопировал Pact на этом телефоне. Скопируйте код, который прислал ваш контакт.</string>
 </resources>

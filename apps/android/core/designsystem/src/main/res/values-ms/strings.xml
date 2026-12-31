@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Salin semua 64 aksara</string>
     <string name="fingerprint_rows_note">Ketik nombor baris untuk menandakan tempat anda. Tanda tidak menentusahkan baris itu. Sentuh dan tahan kod untuk memilih sebahagian.</string>
     <string name="fingerprint_copied">Disalin</string>
+    <string name="fingerprint_compare">Bandingkan kod yang disalin</string>
+    <string name="fingerprint_compare_again">Bandingkan kod lain</string>
+    <string name="fingerprint_compare_title">Bandingkan kod</string>
+    <string name="fingerprint_codes_match">Kod sepadan</string>
+    <string name="fingerprint_codes_match_detail">Hasil ini tidak mengubah status kenalan ini. Orang lain boleh mengubah kod dalam mesej.</string>
+    <string name="fingerprint_codes_different">Kod berbeza</string>
+    <string name="fingerprint_codes_different_detail">Baris yang berbeza: %1$s. Kod yang ditampal bukan kod yang disimpan oleh Pact untuk kenalan ini. Jangan gunakan kod yang ditampal. Temui kenalan anda dan bandingkan kod pada kedua-dua telefon.</string>
+    <string name="fingerprint_row_equal">Baris %1$s sepadan.</string>
+    <string name="fingerprint_row_different">Baris %1$s berbeza.</string>
+    <string name="fingerprint_saved_version">Disimpan untuk kenalan ini</string>
+    <string name="fingerprint_pasted_version">Dalam kod yang ditampal</string>
+    <string name="fingerprint_not_full">Ini bukan kod penuh. Salin semua 64 aksara kod yang dihantar oleh kenalan anda.</string>
+    <string name="fingerprint_own_copy">Pact menyalin kod ini pada telefon ini. Salin kod yang dihantar oleh kenalan anda.</string>
 </resources>

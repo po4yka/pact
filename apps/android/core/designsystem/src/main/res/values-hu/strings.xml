@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Mind a 64 karakter másolása</string>
     <string name="fingerprint_rows_note">Koppintson egy sor számára a helye megjelöléséhez. A jelölés nem jelenti azt, hogy a sor ellenőrzött. Egy rész kijelöléséhez tartsa lenyomva a kódot.</string>
     <string name="fingerprint_copied">Másolva</string>
+    <string name="fingerprint_compare">Másolt kód összehasonlítása</string>
+    <string name="fingerprint_compare_again">Másik kód összehasonlítása</string>
+    <string name="fingerprint_compare_title">Kódok összehasonlítása</string>
+    <string name="fingerprint_codes_match">A kódok megegyeznek</string>
+    <string name="fingerprint_codes_match_detail">Ez az eredmény nem módosítja ennek a kapcsolatnak az állapotát. Egy üzenetben lévő kódot más személy is megváltoztathat.</string>
+    <string name="fingerprint_codes_different">A kódok különböznek</string>
+    <string name="fingerprint_codes_different_detail">Eltérő sorok: %1$s. A beillesztett kód nem az a kód, amelyet a Pact ehhez a kapcsolathoz mentett. Ne használja a beillesztett kódot. Találkozzon a kapcsolatával, és hasonlítsák össze a kódokat a két telefonon.</string>
+    <string name="fingerprint_row_equal">A(z) %1$s. sor megegyezik.</string>
+    <string name="fingerprint_row_different">A(z) %1$s. sor eltér.</string>
+    <string name="fingerprint_saved_version">Ehhez a kapcsolathoz mentve</string>
+    <string name="fingerprint_pasted_version">A beillesztett kódban</string>
+    <string name="fingerprint_not_full">Ez nem teljes kód. Másolja ki a kapcsolata által küldött kód mind a 64 karakterét.</string>
+    <string name="fingerprint_own_copy">Ezt a kódot a Pact másolta ezen a telefonon. Másolja ki a kapcsolata által küldött kódot.</string>
 </resources>

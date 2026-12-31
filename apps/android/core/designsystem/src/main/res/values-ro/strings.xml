@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">Copiază toate cele 64 de caractere</string>
     <string name="fingerprint_rows_note">Atinge numărul unui rând pentru a-ți marca locul. Un marcaj nu verifică rândul. Ține apăsat pe cod pentru a selecta o parte.</string>
     <string name="fingerprint_copied">Copiat</string>
+    <string name="fingerprint_compare">Compară un cod copiat</string>
+    <string name="fingerprint_compare_again">Compară alt cod</string>
+    <string name="fingerprint_compare_title">Compară codurile</string>
+    <string name="fingerprint_codes_match">Codurile coincid</string>
+    <string name="fingerprint_codes_match_detail">Acest rezultat nu schimbă starea acestui contact. Altă persoană poate modifica un cod dintr-un mesaj.</string>
+    <string name="fingerprint_codes_different">Codurile sunt diferite</string>
+    <string name="fingerprint_codes_different_detail">Rânduri diferite: %1$s. Codul lipit nu este codul pe care Pact l-a salvat pentru acest contact. Nu folosi codul lipit. Întâlnește-te cu contactul tău și comparați codurile pe ambele telefoane.</string>
+    <string name="fingerprint_row_equal">Rândul %1$s coincide.</string>
+    <string name="fingerprint_row_different">Rândul %1$s este diferit.</string>
+    <string name="fingerprint_saved_version">Salvat pentru acest contact</string>
+    <string name="fingerprint_pasted_version">În codul lipit</string>
+    <string name="fingerprint_not_full">Acesta nu este un cod complet. Copiază toate cele 64 de caractere ale codului trimis de contactul tău.</string>
+    <string name="fingerprint_own_copy">Pact a copiat acest cod pe acest telefon. Copiază codul trimis de contactul tău.</string>
 </resources>
