@@ -306,7 +306,9 @@ extension SavedPairingUITests {
         _ app: XCUIApplication,
         _ configuration: FlowConfiguration
     ) throws {
-        scrollTo(element(app, "directory.openContact"), in: app)
+        let entry = element(app, "directory.openContact")
+        scrollTo(entry, in: app)
+        dragOutOfTheBars(entry, in: app)
         tap(app, "directory.openContact")
         let back = app.buttons["inbox.back"]
         XCTAssertTrue(back.waitForExistence(timeout: Self.pairingTimeout))
@@ -319,6 +321,18 @@ extension SavedPairingUITests {
         back.tap()
         XCTAssertTrue(back.waitForNonExistence(timeout: Self.pairingTimeout))
         XCTAssertTrue(app.buttons["directory.lock"].waitForExistence(timeout: Self.timeout))
+    }
+
+    /// XCTest reports a row below a translucent bar as hittable, but the bar receives the tap. At
+    /// large text a swipe can stop with the full row there.
+    @MainActor
+    private func dragOutOfTheBars(_ row: XCUIElement, in app: XCUIApplication) {
+        let top = Self.fadedArea(of: app.navigationBars.firstMatch).maxY
+        let bottom = Self.fadedArea(of: app.tabBars.firstMatch).minY
+        for _ in 0..<3 where !(top...bottom).contains(row.frame.midY) {
+            Self.dragPage(app, up: row.frame.midY > bottom)
+        }
+        XCTAssertTrue((top...bottom).contains(row.frame.midY), "The row is between the bars")
     }
 
     /// The clip has a part of the fingerprint that Pact copied.
