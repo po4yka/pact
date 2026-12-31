@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">نسخ كل الأحرف الـ 64</string>
     <string name="fingerprint_rows_note">يمكن الضغط على رقم الصف لوضع علامة على الموضع. لا تؤدي العلامة إلى التحقق من الصف. لاختيار جزء من الرمز، يمكن الضغط عليه مطولًا.</string>
     <string name="fingerprint_copied">تم النسخ</string>
+    <string name="fingerprint_compare">مقارنة رمز منسوخ</string>
+    <string name="fingerprint_compare_again">مقارنة رمز آخر</string>
+    <string name="fingerprint_compare_title">مقارنة الرموز</string>
+    <string name="fingerprint_codes_match">الرمزان متطابقان</string>
+    <string name="fingerprint_codes_match_detail">لا تغيّر هذه النتيجة حالة جهة الاتصال هذه. يمكن لشخص آخر تغيير رمز في رسالة.</string>
+    <string name="fingerprint_codes_different">الرمزان مختلفان</string>
+    <string name="fingerprint_codes_different_detail">الصفوف المختلفة: \u2068%1$s\u2069. الرمز الملصق ليس الرمز الذي حفظه Pact لجهة الاتصال هذه. لا تستخدم الرمز الملصق. قابل جهة الاتصال وقارنا الرمزين على الهاتفين.</string>
+    <string name="fingerprint_row_equal">الصف \u2068%1$s\u2069 متطابق.</string>
+    <string name="fingerprint_row_different">الصف \u2068%1$s\u2069 مختلف.</string>
+    <string name="fingerprint_saved_version">المحفوظ لجهة الاتصال هذه</string>
+    <string name="fingerprint_pasted_version">في الرمز الملصق</string>
+    <string name="fingerprint_not_full">هذا ليس رمزًا كاملاً. انسخ جميع أحرف الرمز الـ 64 الذي أرسلته إليك جهة الاتصال.</string>
+    <string name="fingerprint_own_copy">نسخ Pact هذا الرمز على هذا الهاتف. انسخ الرمز الذي أرسلته إليك جهة الاتصال.</string>
 </resources>

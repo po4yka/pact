@@ -140,7 +140,7 @@ internal fun LazyListScope.receiveItems(
             OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 DirectoryRow(
                     R.string.inbox_action_paste,
-                    R.drawable.symbol_content_paste,
+                    DesignR.drawable.symbol_content_paste,
                     disclosure = false,
                 ) {
                     paste(readClipboardText(context))

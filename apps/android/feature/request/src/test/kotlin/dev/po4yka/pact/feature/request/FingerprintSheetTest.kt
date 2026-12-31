@@ -48,7 +48,6 @@ import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.awaitCancellation
@@ -240,7 +239,7 @@ class FingerprintSheetTest {
             .performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         compose.onNode(isDialog()).assertAccessible()
-        compose.onNode(isDialog()).captureRoboImage("src/test/screenshots/$name.png")
+        captureDialog("src/test/screenshots/$name.png")
     }
 
     /** An image test opens the sheet without a touch, because a ripple changes the image. */

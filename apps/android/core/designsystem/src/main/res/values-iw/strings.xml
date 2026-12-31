@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">העתקת כל 64 התווים</string>
     <string name="fingerprint_rows_note">אפשר להקיש על מספר של שורה כדי לסמן את המקום. הסימון אינו מאמת את השורה. לחיצה ארוכה על הקוד מאפשרת לבחור חלק ממנו.</string>
     <string name="fingerprint_copied">הועתק</string>
+    <string name="fingerprint_compare">השוואת קוד שהועתק</string>
+    <string name="fingerprint_compare_again">השוואת קוד אחר</string>
+    <string name="fingerprint_compare_title">השוואת קודים</string>
+    <string name="fingerprint_codes_match">הקודים תואמים</string>
+    <string name="fingerprint_codes_match_detail">התוצאה הזאת לא משנה את הסטטוס של איש הקשר הזה. אדם אחר יכול לשנות קוד בהודעה.</string>
+    <string name="fingerprint_codes_different">הקודים שונים</string>
+    <string name="fingerprint_codes_different_detail">שורות שונות: \u2068%1$s\u2069. הקוד שהודבק אינו הקוד ש-Pact שמר עבור איש הקשר הזה. אין להשתמש בקוד שהודבק. יש להיפגש עם איש הקשר ולהשוות את הקודים בשני הטלפונים.</string>
+    <string name="fingerprint_row_equal">שורה \u2068%1$s\u2069 תואמת.</string>
+    <string name="fingerprint_row_different">שורה \u2068%1$s\u2069 שונה.</string>
+    <string name="fingerprint_saved_version">שמור עבור איש הקשר הזה</string>
+    <string name="fingerprint_pasted_version">בקוד שהודבק</string>
+    <string name="fingerprint_not_full">זה לא קוד מלא. יש להעתיק את כל 64 התווים של הקוד שאיש הקשר שלח לך.</string>
+    <string name="fingerprint_own_copy">‏Pact העתיק את הקוד הזה בטלפון הזה. יש להעתיק את הקוד שאיש הקשר שלח לך.</string>
 </resources>

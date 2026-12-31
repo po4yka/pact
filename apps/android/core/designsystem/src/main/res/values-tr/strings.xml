@@ -21,4 +21,17 @@
     <string name="fingerprint_copy_all">64 karakterin tümünü kopyala</string>
     <string name="fingerprint_rows_note">Kaldığınız yeri işaretlemek için bir satır numarasına dokunun. İşaret, satırı doğrulamaz. Kodun bir bölümünü seçmek için koda basılı tutun.</string>
     <string name="fingerprint_copied">Kopyalandı</string>
+    <string name="fingerprint_compare">Kopyalanan kodu karşılaştır</string>
+    <string name="fingerprint_compare_again">Başka bir kodu karşılaştır</string>
+    <string name="fingerprint_compare_title">Kodları karşılaştır</string>
+    <string name="fingerprint_codes_match">Kodlar eşleşiyor</string>
+    <string name="fingerprint_codes_match_detail">Bu sonuç bu kişinin durumunu değiştirmez. Başka biri bir mesajdaki kodu değiştirebilir.</string>
+    <string name="fingerprint_codes_different">Kodlar farklı</string>
+    <string name="fingerprint_codes_different_detail">Farklı satırlar: %1$s. Yapıştırılan kod, Pact’in bu kişi için kaydettiği kod değil. Yapıştırılan kodu kullanmayın. Kişinizle buluşun ve iki telefondaki kodları karşılaştırın.</string>
+    <string name="fingerprint_row_equal">%1$s. satır eşleşiyor.</string>
+    <string name="fingerprint_row_different">%1$s. satır farklı.</string>
+    <string name="fingerprint_saved_version">Bu kişi için kayıtlı</string>
+    <string name="fingerprint_pasted_version">Yapıştırılan kodda</string>
+    <string name="fingerprint_not_full">Bu tam bir kod değil. Kişinizin size gönderdiği kodun 64 karakterinin tümünü kopyalayın.</string>
+    <string name="fingerprint_own_copy">Bu kodu bu telefonda Pact kopyaladı. Kişinizin size gönderdiği kodu kopyalayın.</string>
 </resources>

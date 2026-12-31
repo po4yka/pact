@@ -243,6 +243,7 @@ private fun DeviceFingerprint(device: SavedContact) {
         device.deviceId,
         large = false,
         copyOwner = device.label,
+        canCompare = true,
     ) {
         device.localAlias?.let {
             Text(
