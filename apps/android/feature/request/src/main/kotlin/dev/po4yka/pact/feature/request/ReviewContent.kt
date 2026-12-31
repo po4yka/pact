@@ -81,12 +81,7 @@ internal fun ReviewContent(
             }
         }
         terms(request.terms)
-        item { SectionTitle(stringResource(R.string.review_facts_title)) }
-        item { ListItem(modifier = Modifier.sensitiveData()) { Text(deadline, style = tabular()) } }
-        item { ListItem { Text(freshnessText(request.freshness)) } }
-        if (request.keyData == KeyData.NotCurrent) {
-            item { FactListItem(keyDataWarning()) }
-        }
+        reviewFacts(request, deadline)
         if (Decision.Approve in request.permittedDecisions) {
             item {
                 Transferability(
@@ -100,6 +95,16 @@ internal fun ReviewContent(
             item { Paragraph(stringResource(R.string.prompts_two)) }
         }
         item { DecisionBar(request, select, Modifier.padding(16.dp)) }
+    }
+}
+
+/** The facts that the user reads before the decision. */
+private fun LazyListScope.reviewFacts(request: PreparedRequest, deadline: String) {
+    item { SectionTitle(stringResource(R.string.review_facts_title)) }
+    item { ListItem(modifier = Modifier.sensitiveData()) { Text(deadline, style = tabular()) } }
+    item { ListItem { Text(freshnessText(request.freshness)) } }
+    if (request.keyData == KeyData.NotCurrent) {
+        item { FactListItem(keyDataWarning()) }
     }
 }
 

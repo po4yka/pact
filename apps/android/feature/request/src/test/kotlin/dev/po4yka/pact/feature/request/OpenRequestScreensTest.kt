@@ -51,7 +51,7 @@ class OpenRequestScreensTest {
         val editor = DetailsEditor().apply { edit("+995 555 000 111") }
         runBlocking { editor.check { NUMBER } }
         compose.setContent {
-            Themed { DetailsScreen(editor, "Boris", false, { NUMBER }, { _, _ -> }, {}) }
+            Themed { DetailsScreen(editor, "Boris", { NUMBER }, { _, _ -> }, {}) }
         }
         capture("details_checked")
     }

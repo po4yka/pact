@@ -150,8 +150,17 @@ public interface SavedDevices {
     public suspend fun applyRevocation(preview: RevocationPreview)
 }
 
+/** The requests of the types that have their own draft (ADR-053). */
+public interface DraftRequests {
+    /** Checks a draft of a new request type and returns the terms that the screen shows. */
+    public suspend fun preview(draft: RequestDraft): RequestTerms
+
+    /** Signs a request of a type with its own draft. */
+    public suspend fun requestTerms(draft: RequestDraft, deferred: Boolean): ByteArray
+}
+
 /** Capability of a request engine with durable storage. The UI cannot change trust itself. */
-public interface PersistentRequests : RequestSession, SavedDevices {
+public interface PersistentRequests : RequestSession, SavedDevices, DraftRequests {
     public suspend fun remoteStage(): String = ""
 
     public suspend fun cancelPending()
@@ -166,12 +175,6 @@ public interface PersistentRequests : RequestSession, SavedDevices {
     public suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation
 
     public suspend fun preview(action: Consent.Family): Consent.Family
-
-    /** Checks a draft of a new request type and returns the terms that the screen shows. */
-    public suspend fun preview(draft: RequestDraft): RequestTerms
-
-    /** Signs a request of a type with its own draft. */
-    public suspend fun requestTerms(draft: RequestDraft, deferred: Boolean): ByteArray
 
     public suspend fun target(contact: SavedContact, change: DeviceChange): Consent.Device
 
