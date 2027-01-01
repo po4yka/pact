@@ -76,7 +76,7 @@ This answer is more useful than a shared family password. It contains individual
 | Local storage | SQLite with XChaCha20-Poly1305 records and an authenticated manifest; a separate random key that opens only with user presence; explicit session lock |
 | Infrastructure | No backend of its own, in this version and in later versions; capsules go through channels that Pact does not operate; only optional free services of the Apple and Google platforms |
 | Offline operation | Verification and transfer of capsules between devices that were paired earlier |
-| Recovery | A new identity, a restore of the data archive, and a new pairing in person; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) |
+| Recovery | A new identity, a restore of the data archive, and a new pairing with each contact, in person or remote; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) |
 | First version | Small requests and responses; no built-in messenger and no custom ratchet |
 | Absolute guarantees | Not claimed; the information-theoretic mode is a separate research topic |
 
@@ -1052,7 +1052,7 @@ A carrier can hide a revocation. Several independent carriers and trust heads th
 
 A decrypted archive alone does not give the right to issue approvals from the earlier device.
 
-**Recovery in the first version.** The user creates a new identity, restores the archive ([§11.6](#116-data-archive)), and pairs again with each contact in person. Pact claims no continuity of trust. Thus the first version has no process that keeps the link to the earlier person. Guardian recovery ([§11.7](#117-guardian-recovery)) is not part of the first version and gets its own specification later ([§2.2](#22-functions-that-need-a-separate-specification)).
+**Recovery in the first version.** The user creates a new identity, restores the archive ([§11.6](#116-data-archive)), and pairs again with each contact, in person or with the [remote pairing](../protocol/schemas/remote-pairing.md#existing-contacts). With the remote pairing, the user becomes a new [remote contact](adr/0053-new-request-types.md#remote-contacts) with a new wait. It does not change a contact from a pairing in person, and only a meeting gives that kind of relationship again. Pact claims no continuity of trust. Thus the first version has no process that keeps the link to the earlier person. Guardian recovery ([§11.7](#117-guardian-recovery)) is not part of the first version and gets its own specification later ([§2.2](#22-functions-that-need-a-separate-specification)).
 
 ### 11.6. Data archive
 
