@@ -2,7 +2,7 @@
 
 # Device admission: candidate registry
 
-This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It defines how a person adds a second device in version 1, and the evidence that a contact checks. The steps are those of [ARCHITECTURE.md §11.1](../../docs/ARCHITECTURE.md#111-adding-a-second-device). No application implements it. The [Tamarin model](../models/README.md) verifies its agreement and the possession of the signing keys, and has no result for the encryption key and the challenge. [Stage B](../../tools/compatibility/approval-exchange/ADMISSION-EVENT.md) and the [trial device link](../../docs/adr/0041-verified-device-links.md) use other bodies.
+This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It defines how a person adds a second device in version 1, and the evidence that a contact checks. The steps are those of [ARCHITECTURE.md §11.1](../../docs/ARCHITECTURE.md#111-adding-a-second-device). No application implements it. The [Tamarin model](../models/README.md) verifies its agreement, the possession of each key and the secrecy of the challenge. [Stage B](../../tools/compatibility/approval-exchange/ADMISSION-EVENT.md) and the [trial device link](../../docs/adr/0041-verified-device-links.md) use other bodies.
 
 Use the [encoding rules of the signed object](signed-object.md#encoding-rules). The **admitting device** has management permission in the current [identity state](trust.md#canonical-trust-state). The **new device** has its own keys. It MUST refuse an admission if it has a contact or belongs to an identity with another device.
 

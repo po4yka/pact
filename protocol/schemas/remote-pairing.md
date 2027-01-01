@@ -2,7 +2,7 @@
 
 # Remote pairing: draft registry
 
-This is a draft for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It defines how two people who cannot meet pair their devices in version 1. On 26 December 2026 the owner included this path in version 1 and selected the full commitment in a verified chat ([ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). The crate `pact-protocol` implements its formats and the checks of their bytes, and the [vectors](../vectors/remote-pairing.txt) fix these bytes. No code keeps the state of an exchange or applies the wait of 24 hours, and no release build has a screen for this path. The [Tamarin model](../models/README.md) verifies a part of its properties. The [trial procedure](../../docs/adr/0046-remote-contacts.md) uses other files, codes and signatures.
+This is a draft for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It defines how two people who cannot meet pair their devices in version 1. On 26 December 2026 the owner included this path in version 1 and selected the full commitment in a verified chat ([ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). The crate `pact-protocol` implements its formats and the checks of their bytes, and the [vectors](../vectors/remote-pairing.txt) fix these bytes. No code keeps the state of an exchange or applies the wait of 24 hours, and no release build has a screen for this path. Each lemma of the [Tamarin model](../models/README.md) has a result. The [trial procedure](../../docs/adr/0046-remote-contacts.md) uses other files, codes and signatures.
 
 This page contains only the differences from the [pairing registry](pairing.md). All rules of that registry apply, except where this page replaces them. Use the [encoding rules of the signed object](signed-object.md#encoding-rules). Role 1 is the initiator and role 2 is the responder.
 
@@ -32,7 +32,7 @@ The files can go through any carrier. The carrier SHOULD be end-to-end encrypted
 
 Steps 1 and 2 can arrive in any order, and also steps 3 and 4. A device signs nothing before it has the text and the file of the peer and they agree.
 
-One text in each direction is sufficient in this draft. The trial compares a second pair of codes, because its first pair does not cover the encrypted introductions. Here the commitment covers the bundle hash and thus each key, and steps 5 to 7 prove the possession of these keys. The [model](../models/README.md#steps-5-to-7-and-the-second-check-of-the-trial) confirms this for the bundle, the management key and the approval key. It has no result for the encryption key.
+One text in each direction is sufficient in this draft. The trial compares a second pair of codes, because its first pair does not cover the encrypted introductions. Here the commitment covers the bundle hash and thus each key, and steps 5 to 7 prove the possession of these keys. The [model](../models/README.md#steps-5-to-7-and-the-second-check-of-the-trial) confirms this for the bundle, the management key, the approval key and the encryption key.
 
 The initiator stores the contact in the transaction that saves file 5, after it verified the three messages of the responder. The responder stores the contact after it verified file 5. A saved contact on one phone does not show that the other phone has it.
 
@@ -142,7 +142,6 @@ The [trust registry](trust.md#self-revocation) can tell a contact to select "Rep
 
 ## Open
 
-- The [results that the model does not have](../models/README.md#what-the-results-show).
 - An independent review of this page. No person or tool other than the author has reviewed it.
 - A test that each supported messenger keeps the text. Some messengers use `_` for formatting. A changed text gives a rejection and not a false match, but the user cannot continue. If a messenger changes the text, use base32: 165 characters without `_` and `-`.
 - The file extension and the MIME type. The trial uses `.pactinvite` for its own format. They do not change frozen bytes.

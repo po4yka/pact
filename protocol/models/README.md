@@ -8,123 +8,112 @@ The model is a candidate, like the registries. A change of a registry needs a ch
 
 ## Results
 
-The table has one result of the prover for each lemma of each run, 72 results in total: 61 verified, 7 falsified, and 4 with no result in the limits (30 minutes and 4 GB of memory for each lemma). Two verified results needed more than 4 GB and come from runs with `-M8G`: `adm_possession_encryption` (5.3 GB) and `challenge_flow_responder` (7.0 GB). For a lemma that states that a trace exists, "verified" means that the prover found the trace, and "falsified" means that no trace exists. The 7 falsified results are `peer_view_agreement` in two runs, which is an attack, the three lemmas that look for the relay of `relationship_id` and find no trace with the rule, and `device_id_copy` in two runs, which finds no copy of a device ID with the rule of the key bundle. "No result" is not a proof and not an attack. The computer had a high load from other programs, so the times are not benchmark values. Section [Run](#run) gives the command. The approvals have [their own table](#the-two-approval-keys). These 72 results are without the check of the name. [Another table](#with-the-check-of-the-name) has the results with it.
+The table has one result of the prover for each lemma of each run, 78 results in total: 71 verified and 7 falsified. The limits are 30 minutes and 4 GB of memory for each lemma. The column "Memory" gives the memory that the run used, and another limit if the run needed one. For a lemma that states that a trace exists, "verified" means that the prover found the trace, and "falsified" means that no trace exists. The 7 falsified results are `peer_view_agreement` in two runs, which is an attack, the three lemmas that look for the relay of `relationship_id` and find no trace with the rule, and `device_id_copy` in two runs, which finds no copy of a device ID with the rule of the key bundle. The computer had a high load from other programs, so the times are not benchmark values. Section [Run](#run) gives the command. The approvals have [their own table](#the-two-approval-keys). These 78 results are without the check of the name. [Another table](#with-the-check-of-the-name) has the results with it.
 
-The model has the rule for `relationship_id` (restriction `Unique_relationship_id`) and the rule for the device ID (restriction `Device_id`). The prover ran each lemma of each run again with both rules, so each result in the two tables comes from this model. Each verdict is the same as before the rule for the device ID, except `device_id_copy`. The steps of `no_reflection` changed, and `challenge_secrecy` of the remote run now stops at the memory limit and not at the time limit.
+The model has the rule for `relationship_id` (restriction `Unique_relationship_id`) and the rule for the device ID (restriction `Device_id`). Each result in the three tables comes from one version of the theory, of 1 January 2027. In this version, each verdict is the same as before for the lemmas that had a result.
 
-| Lemma | Run | Result | Steps | Time |
-| --- | --- | --- | --- | --- |
-| `challenge_sources` | in person | verified | 26 | 31 s |
-| `management_key_secrecy` | in person | verified | 19 | 19 s |
-| `approval_key_secrecy` | in person | verified | 19 | 19 s |
-| `encryption_key_secrecy` | in person | verified | 19 | 18 s |
-| `management_key_not_challenge` | in person | verified | 11 | 15 s |
-| `approval_key_not_challenge` | in person | verified | 11 | 14 s |
-| `encryption_key_not_challenge` | in person | verified | 11 | 14 s |
-| `executable_in_person` | in person | verified | 30 | 187 s |
-| `channel_binding_initiator` | in person | verified | 10 | 14 s |
-| `channel_binding_responder` | in person | verified | 4 | 13 s |
-| `agreement_initiator` | in person | verified | 40 | 29 s |
-| `agreement_responder` | in person | verified | 30 | 26 s |
-| `unique_commit_initiator` | in person | verified | 64 | 47 s |
-| `unique_commit_responder` | in person | verified | 24 | 14 s |
-| `possession_management` | in person | verified | 140 | 70 s |
-| `possession_approval` | in person | verified | 150 | 87 s |
-| `possession_encryption` | in person | no result: 4 GB memory limit |  | 584 s |
-| `challenge_secrecy` | in person | no result: 4 GB memory limit |  | 879 s |
-| `challenge_flow_initiator` | in person | verified | 68 | 30 s |
-| `challenge_flow_responder` | in person | verified (8 GB) | 459 | 585 s |
-| `no_reflection` | in person | verified | 46 | 16 s |
-| `device_id_copy` | in person | falsified (no trace) | 9 | 15 s |
-| `peer_view_agreement` | in person | falsified (trace found) | 32 | 244 s |
-| `relationship_id_of_responder` | in person | verified | 41 | 52 s |
-| `relationship_id_of_initiator` | in person | verified | 31 | 31 s |
-| `no_unknown_key_share` | in person | verified | 283 | 84 s |
-| `relationship_id_relay` | in person | falsified (no trace) | 84 | 18 s |
-| `challenge_sources` | remote | verified | 44 | 38 s |
-| `management_key_secrecy` | remote | verified | 34 | 71 s |
-| `approval_key_secrecy` | remote | verified | 34 | 75 s |
-| `encryption_key_secrecy` | remote | verified | 34 | 38 s |
-| `management_key_not_challenge` | remote | verified | 16 | 33 s |
-| `approval_key_not_challenge` | remote | verified | 16 | 36 s |
-| `encryption_key_not_challenge` | remote | verified | 16 | 36 s |
-| `executable_in_person` | remote | verified | 30 | 415 s |
-| `executable_remote` | remote | verified | 30 | 441 s |
-| `channel_binding_initiator` | remote | verified | 16 | 22 s |
-| `channel_binding_responder` | remote | verified | 6 | 21 s |
-| `agreement_initiator` | remote | verified | 108 | 100 s |
-| `agreement_responder` | remote | verified | 78 | 72 s |
-| `unique_commit_initiator` | remote | verified | 112 | 37 s |
-| `unique_commit_responder` | remote | verified | 44 | 26 s |
-| `possession_management` | remote | verified | 372 | 522 s |
-| `possession_approval` | remote | verified | 396 | 677 s |
-| `possession_encryption` | remote | no result: 4 GB memory limit |  | 867 s |
-| `challenge_secrecy` | remote | no result: 4 GB memory limit |  | 773 s |
-| `no_reflection` | remote | verified | 80 | 30 s |
-| `device_id_copy` | remote | falsified (no trace) | 14 | 34 s |
-| `peer_view_agreement` | remote | falsified (trace found) | 32 | 544 s |
-| `path_agreement` | remote | verified | 186 | 233 s |
-| `relationship_id_of_responder` | remote | verified | 109 | 108 s |
-| `relationship_id_of_initiator` | remote | verified | 79 | 109 s |
-| `no_unknown_key_share` | remote | verified | 435 | 184 s |
-| `relationship_id_relay` | remote | falsified (no trace) | 84 | 27 s |
-| `relationship_id_relay_remote` | remote | falsified (no trace) | 45 | 24 s |
-| `challenge_sources` | admission | verified | 10 | 21 s |
-| `management_key_secrecy` | admission | verified | 10 | 25 s |
-| `approval_key_secrecy` | admission | verified | 10 | 25 s |
-| `encryption_key_secrecy` | admission | verified | 10 | 24 s |
-| `management_key_not_challenge` | admission | verified | 3 | 21 s |
-| `approval_key_not_challenge` | admission | verified | 3 | 21 s |
-| `encryption_key_not_challenge` | admission | verified | 3 | 22 s |
-| `executable_admission` | admission | verified | 34 | 227 s |
-| `adm_scan_binding` | admission | verified | 4 | 23 s |
-| `adm_agreement_admitting` | admission | verified | 52 | 49 s |
-| `adm_agreement_new` | admission | verified | 20 | 34 s |
-| `adm_possession_management` | admission | verified | 52 | 47 s |
-| `adm_possession_approval` | admission | verified | 28 | 34 s |
-| `adm_possession_encryption` | admission | verified (8 GB) | 310 | 297 s |
-| `adm_challenge_secrecy` | admission | verified | 41 | 45 s |
-| `adm_contact_endorser` | admission | verified | 241 | 433 s |
-| `adm_contact_new_keys` | admission | verified | 164 | 276 s |
+| Lemma | Run | Result | Steps | Time | Memory |
+| --- | --- | --- | --- | --- | --- |
+| `challenge_sources` | in person | verified | 26 | 16 s | 1.5 GB |
+| `management_key_secrecy` | in person | verified | 19 | 18 s | 1.9 GB |
+| `approval_key_secrecy` | in person | verified | 19 | 15 s | 1.9 GB |
+| `encryption_key_secrecy` | in person | verified | 19 | 16 s | 1.8 GB |
+| `management_key_not_challenge` | in person | verified | 11 | 12 s | 1.5 GB |
+| `approval_key_not_challenge` | in person | verified | 11 | 12 s | 1.5 GB |
+| `encryption_key_not_challenge` | in person | verified | 11 | 11 s | 1.5 GB |
+| `executable_in_person` | in person | verified | 30 | 161 s | 3.9 GB |
+| `channel_binding_initiator` | in person | verified | 10 | 12 s | 1.5 GB |
+| `channel_binding_responder` | in person | verified | 4 | 15 s | 1.5 GB |
+| `agreement_initiator` | in person | verified | 40 | 27 s | 2.3 GB |
+| `agreement_responder` | in person | verified | 30 | 22 s | 2.2 GB |
+| `unique_commit_initiator` | in person | verified | 64 | 19 s | 2.0 GB |
+| `unique_commit_responder` | in person | verified | 24 | 15 s | 1.5 GB |
+| `possession_management` | in person | verified | 140 | 64 s | 3.5 GB |
+| `possession_approval` | in person | verified | 150 | 84 s | 3.5 GB |
+| `echo_origin` | in person | verified | 44 | 18 s | 1.9 GB |
+| `challenge_needs_echo` | in person | verified | 71 | 30 s | 2.3 GB |
+| `challenge_needs_key` | in person | verified | 224 | 74 s | 3.1 GB |
+| `encryption_key_known` | in person | verified | 9 | 17 s | 1.8 GB |
+| `possession_encryption` | in person | verified | 87 | 22 s | 2.3 GB |
+| `challenge_secrecy` | in person | verified | 38 | 13 s | 1.5 GB |
+| `no_reflection` | in person | verified | 46 | 16 s | 1.8 GB |
+| `device_id_copy` | in person | falsified (no trace) | 9 | 12 s | 1.3 GB |
+| `peer_view_agreement` | in person | falsified (trace found) | 32 | 182 s | 4.1 GB |
+| `relationship_id_of_responder` | in person | verified | 41 | 27 s | 2.3 GB |
+| `relationship_id_of_initiator` | in person | verified | 31 | 24 s | 2.2 GB |
+| `no_unknown_key_share` | in person | verified | 283 | 60 s | 2.8 GB |
+| `relationship_id_relay` | in person | falsified (no trace) | 84 | 17 s | 2.2 GB |
+| `challenge_sources` | remote | verified | 44 | 28 s | 2.8 GB |
+| `management_key_secrecy` | remote | verified | 34 | 30 s | 3.4 GB |
+| `approval_key_secrecy` | remote | verified | 34 | 30 s | 3.4 GB |
+| `encryption_key_secrecy` | remote | verified | 34 | 29 s | 3.4 GB |
+| `management_key_not_challenge` | remote | verified | 16 | 22 s | 2.6 GB |
+| `approval_key_not_challenge` | remote | verified | 16 | 23 s | 2.8 GB |
+| `encryption_key_not_challenge` | remote | verified | 16 | 22 s | 2.6 GB |
+| `executable_in_person` | remote | verified | 30 | 321 s | 7.9 GB (limit 10 GB) |
+| `executable_remote` | remote | verified | 30 | 327 s | 7.5 GB (limit 10 GB) |
+| `channel_binding_initiator` | remote | verified | 16 | 20 s | 2.6 GB |
+| `channel_binding_responder` | remote | verified | 6 | 22 s | 2.6 GB |
+| `agreement_initiator` | remote | verified | 108 | 108 s | 3.6 GB |
+| `agreement_responder` | remote | verified | 78 | 78 s | 3.5 GB |
+| `unique_commit_initiator` | remote | verified | 112 | 37 s | 3.5 GB |
+| `unique_commit_responder` | remote | verified | 44 | 24 s | 3.4 GB |
+| `possession_management` | remote | verified | 372 | 410 s | 4.6 GB |
+| `possession_approval` | remote | verified | 396 | 517 s | 4.9 GB |
+| `echo_origin` | remote | verified | 80 | 34 s | 3.5 GB |
+| `challenge_needs_echo` | remote | verified | 131 | 72 s | 3.6 GB |
+| `challenge_needs_key` | remote | verified | 414 | 162 s | 4.0 GB |
+| `encryption_key_known` | remote | verified | 14 | 28 s | 3.4 GB |
+| `possession_encryption` | remote | verified | 220 | 60 s | 3.5 GB |
+| `challenge_secrecy` | remote | verified | 64 | 24 s | 2.8 GB |
+| `no_reflection` | remote | verified | 80 | 29 s | 3.3 GB |
+| `device_id_copy` | remote | falsified (no trace) | 14 | 22 s | 2.4 GB |
+| `peer_view_agreement` | remote | falsified (trace found) | 32 | 419 s | 8.6 GB (limit 10 GB) |
+| `path_agreement` | remote | verified | 186 | 167 s | 4.4 GB |
+| `relationship_id_of_responder` | remote | verified | 109 | 101 s | 3.5 GB |
+| `relationship_id_of_initiator` | remote | verified | 79 | 71 s | 3.5 GB |
+| `no_unknown_key_share` | remote | verified | 435 | 167 s | 3.6 GB |
+| `relationship_id_relay` | remote | falsified (no trace) | 84 | 28 s | 3.3 GB |
+| `relationship_id_relay_remote` | remote | falsified (no trace) | 45 | 26 s | 2.7 GB |
+| `challenge_sources` | admission | verified | 10 | 17 s | 1.7 GB |
+| `management_key_secrecy` | admission | verified | 10 | 20 s | 2.0 GB |
+| `approval_key_secrecy` | admission | verified | 10 | 21 s | 2.0 GB |
+| `encryption_key_secrecy` | admission | verified | 10 | 21 s | 2.1 GB |
+| `management_key_not_challenge` | admission | verified | 3 | 18 s | 1.7 GB |
+| `approval_key_not_challenge` | admission | verified | 3 | 18 s | 1.7 GB |
+| `encryption_key_not_challenge` | admission | verified | 3 | 17 s | 1.7 GB |
+| `executable_admission` | admission | verified | 34 | 183 s | 3.5 GB |
+| `adm_scan_binding` | admission | verified | 4 | 17 s | 1.7 GB |
+| `adm_agreement_admitting` | admission | verified | 52 | 40 s | 2.5 GB |
+| `adm_agreement_new` | admission | verified | 20 | 31 s | 2.2 GB |
+| `adm_possession_management` | admission | verified | 52 | 58 s | 2.5 GB |
+| `adm_possession_approval` | admission | verified | 28 | 30 s | 2.3 GB |
+| `adm_possession_encryption` | admission | verified | 310 | 225 s | 6.8 GB (limit 8 GB) |
+| `adm_challenge_secrecy` | admission | verified | 41 | 34 s | 2.2 GB |
+| `adm_contact_endorser` | admission | verified | 241 | 310 s | 4.7 GB |
+| `adm_contact_new_keys` | admission | verified | 164 | 178 s | 4.5 GB |
 
 ### What the results show
 
 - **The model runs.** The three executability lemmas are verified: without a compromise, the honest devices complete the pairing in person, the remote pairing and the admission, and a contact accepts the admission. Thus the verified lemmas are not true only because a rule cannot run. `executable_admission` permits one run of each step of the admission. This is a stronger claim, and it stops the search from adding new runs.
-- **Pairing in person.** The scan binds the stored bundle to the person that the user selected, if that person is honest (`channel_binding_*`). Each side agrees on the transcript with the honest device of the stored bundle, and the agreement is injective (`agreement_*`, `unique_commit_*`). Steps 5 to 7 prove the possession of the management key and of the approval key (`possession_management`, `possession_approval`). A device never accepts a message that it signed itself (`no_reflection`).
+- **Pairing in person.** The scan binds the stored bundle to the person that the user selected, if that person is honest (`channel_binding_*`). Each side agrees on the transcript with the honest device of the stored bundle, and the agreement is injective (`agreement_*`, `unique_commit_*`). Steps 5 to 7 prove the possession of the management key, the approval key and the encryption key (`possession_*`). A device never accepts a message that it signed itself (`no_reflection`).
 - **Remote pairing.** The attacker controls the file chat, and reads the verified chat but cannot change it. The same lemmas are verified as in person. `path_agreement` is verified: the honest peer signed type 13 over the same transcript, and the first element of the transcript is the label of the path. Thus a remote pairing cannot pass as a pairing in person, and a pairing in person cannot pass as a remote pairing (row 9 of ADR-053).
 - **Admission.** The scan binds the new bundle to the person of the admitting device (`adm_scan_binding`). The two devices agree on the admission hash and the permissions (`adm_agreement_*`). The new device proves the possession of its management key, approval key and encryption key (`adm_possession_*`), and the challenge stays secret until the admitting device publishes the evidence (`adm_challenge_secrecy`). A contact that accepts the evidence knows that the honest admitting device endorsed this admission and that the new device signed types 14 and 12 (`adm_contact_endorser`, `adm_contact_new_keys`).
 - **Unknown key share.** Before the rule for `relationship_id`, `relationship_id_relay` found a trace in which an honest device stores a dishonest device with the `relationship_id` of another pairing. With the rule, this trace does not exist, and `no_unknown_key_share` is verified in both pairing runs: if an honest device stores the bundle of an honest device, that device stores the first device for the same `relationship_id`. Section [Trace against `no_unknown_key_share`](#trace-against-no_unknown_key_share) gives the trace and the rule.
 - **Copy of a device ID.** Before the rule for the device ID, `device_id_copy` found a trace in which a dishonest person puts the device ID of another device in its own bundle, and thus blocks a later pairing with the real device. The [key bundle registry](../schemas/key-bundle.md#device-id) now makes the device ID a hash of the public keys. With this rule, no trace exists in each pairing run, and a device ID identifies one set of keys. Section [Copy of a device ID](#copy-of-a-device-id) gives the trace and the rule.
-- **No result.** The prover found no result for the possession of the encryption key and the secrecy of the challenge in the two pairing runs (`possession_encryption` and `challenge_secrecy`, in person and remote). In the admission run, both lemmas are now verified. The two lemmas `challenge_flow_initiator` and `challenge_flow_responder` prove a part of the secrecy in person: the attacker knows a challenge only after the honest peer device decrypted it, or with the encryption key of a device. What is missing is the step after that. The peer device sends the challenge back in message 12, encrypted for the device that made it. No lemma is false: the prover found no trace. Section [No result: what was tried](#no-result-what-was-tried) gives the reason for the search and each attempt. These four properties are not proved.
+- **Encryption key and challenge.** `possession_encryption` and `challenge_secrecy` are verified in both pairing runs. If a device accepts the proof of an honest peer, the peer device decrypted the challenge before, also when the attacker has the management key of the peer. The attacker never learns a challenge between two honest devices with secret encryption keys. Section [Proof of the encryption key and the challenge](#proof-of-the-encryption-key-and-the-challenge) gives the structure of the proof.
 
-### No result: what was tried
+### Proof of the encryption key and the challenge
 
-Four lemmas have no result: `possession_encryption` and `challenge_secrecy`, in person and remote. The rows of the table above are the first runs with 4 GB. This section gives the reason for the large search and each later attempt. The attempts used 8 GB, 15 to 30 minutes, and one prover at a time. No attempt weakened a lemma. A helper lemma is a new lemma, and the statement of each lemma in the table is the same as before.
+`possession_encryption` and `challenge_secrecy` had no result in the two pairing runs before this structure, also with 8 GB and other goal orders. Their statements did not change. Three causes made the search grow, and each one has an answer in the last part of the theory.
 
-**Why the search grows.**
+1. **The echo.** A device sends a received challenge back in message 12, encrypted for the key that it stored for the peer. The old proofs did not connect this key to the device that made the challenge, so the prover added one more session for each echo. The labels `Made` and `Echo` name the two encryption keys of a session. `echo_origin` states that an echo of a challenge goes to the key of the device that made it, or that the attacker knew the challenge before. The signed message 13 contains the bundle hash, which fixes the key.
+2. **`K` and `KU`.** A lemma `[reuse]` with `K(x)` in the premise does not apply to an open goal `!KU(x)` of the prover. The earlier helper lemmas had this form, and also `encryption_key_secrecy`. The helper lemmas of this part use `KU`. `encryption_key_known` is `encryption_key_secrecy` with `KU`.
+3. **Assumptions in the helper lemma.** The earlier helper lemmas named an honest peer and one role. The two invariants name only keys: the attacker knows a challenge only if it has the key of the peer, or if the peer sent the challenge back (`challenge_needs_echo`) and the attacker has the key of the device that made it (`challenge_needs_key`). They are true for both roles, for dishonest persons and for revealed keys. The prover proves them with induction.
 
-1. The tactic `pact` solved each goal `!KU(~ch...)` (the attacker knows the challenge) last, like the other fresh values, and solved the goals `!KU(pk(...))` and `!KU(h(...))` at the normal rank. The attacker can always compute these values, so they never give a contradiction. Each one added a new device with new keys: 191 of 195 steps in one log solved such a goal. The search did not end. The tactics `secret` and `possess` solve the knowledge of the challenge first and the knowledge of public keys and hashes last. With them, both admission lemmas are verified: `adm_challenge_secrecy` in 41 steps (no result in 30 minutes with `pact` and `use_induction`), and `adm_possession_encryption` in 310 steps (no result in 20 minutes with `secret`).
-2. In the pairing, this change is not enough. A device that receives a challenge copies it into its next message, and the helper lemma `challenge_sources` says that the attacker knew the challenge or that a session made it. A responder also makes a challenge, so the session that made the challenge can be a responder that received its own challenge from yet another session. The prover adds a chain of sessions. The lemmas `possession_*` hide `challenge_sources` for this reason. `challenge_flow_responder` needs the same: with `hide_lemma=challenge_sources` it is verified in 459 steps, and without it the prover found no result in 15 minutes.
-3. A lemma for both roles doubles the search. `challenge_flow_initiator` and `challenge_flow_responder` each state the secrecy for one role. The action `Sent(d, tr, '13', '1')` or `Sent(d, tr, '13', '2')` selects the role, and the tactic `secret2` solves it first, because the action `Challenge` has two rules.
-4. Each proof of the knowledge of a challenge repeats in each branch of `possession_encryption` and `challenge_secrecy`. The attacker can get a challenge from the capsules of `I2_confirm`, `R2` and `I3` (six cases), and each case needs the goals for the keys of other devices. A step takes 5 to 7 seconds with 50 to 70 open goals. The prover ended `possession_encryption` with an exhausted heap (8 GB) after 18 minutes and 208 steps.
+`challenge_secrecy` follows from `challenge_needs_key`, because both keys are secret. `possession_encryption` follows from `challenge_needs_echo`: the peer key is secret, so the peer device opened the capsule before the echo. `challenge_needs_echo` also replaces the earlier lemmas `challenge_flow_initiator` and `challenge_flow_responder`, which stated this for an honest peer in the pairing in person. The theory does not have them any more.
 
-**A helper lemma with `K` in the premise does not apply.** A lemma `[reuse]` of the form `Challenge(...) & K(ch) ==> ...` never applies to an open goal of the knowledge. A copy with the conclusion `F` did not change the proof tree. With `K` in the conclusion, `==> ... | (All #k. K(ch) @ #k ==> ...)`, the lemma applies: for `possession_encryption`, the open cases at depth 7 went from 140 to 30. At depth 9 there were 273 open cases, so the tree does not close. The two `challenge_flow_*` lemmas have no `[reuse]` in the theory, because they gave no result for the open lemmas and the attribute would change the proofs of the later lemmas.
-
-| Lemma | Run | Attempt | Result |
-| --- | --- | --- | --- |
-| `possession_encryption`, `challenge_secrecy` | in person | the default order, two variants of `pact` | no result in 7 to 10 minutes (first runs) |
-| `possession_encryption`, `challenge_secrecy` | in person | two orders that solve the knowledge of the challenge first | 6 GB used after 33 minutes (first runs) |
-| one lemma for the two roles | in person | strong form, `use_induction`, `secret` and `secret2`, with and without `challenge_sources` | no result in 15 to 20 minutes, 4.7 to 8.7 GB |
-| one lemma for the two roles | in person | weak form (the form of the `challenge_flow_*` lemmas) | no result in 15 minutes, 8.7 GB |
-| `challenge_flow_initiator` | in person | one lemma for the initiator, `secret2` | verified, 68 steps, 30 s |
-| `challenge_flow_responder` | in person | `secret2` or `secretR`, with or without `use_induction` | no result in 15 minutes, 6.4 to 7.8 GB |
-| `challenge_flow_responder` | in person | `secretR` and `hide_lemma=challenge_sources` | verified, 459 steps, 585 s, 7.0 GB |
-| `possession_encryption` | in person | `possess`, the two flow lemmas as `[reuse]` with `K` in the premise | no result in 20 minutes, 8.7 GB |
-| `possession_encryption` | in person | `possess`, the two flow lemmas as `[reuse]` with `K` in the conclusion | exhausted heap (8 GB) after 18 minutes |
-| `challenge_secrecy` | in person | `secret`, the two flow lemmas as `[reuse]`, with `K` in the premise or in the conclusion | no result in 17 to 20 minutes, 8.1 to 8.9 GB |
-| `possession_encryption` | remote | `possess`, without helper lemmas | no result in 20 minutes, 8.7 GB |
-| `challenge_secrecy` | remote | `secret`, without helper lemmas | no result in 20 minutes, 7.9 GB |
-The flow lemmas show that the attacker needs the encryption key of a device or a decryption by the peer device to know a challenge. What is not proved is the last step: after the peer device decrypted the challenge, the attacker cannot get it from the echo in message 12 or 13, which is encrypted for the device that made it. The prover found no trace for this step, so no registry change follows from these results. A result needs one of these: more memory and time, a proof in the interactive mode that solves the goals by hand, or a model in which the capsule rules are smaller (for example, one rule for each message in place of one rule that receives three capsules).
+The labels do not change the protocol. No premise, conclusion or restriction uses them, so the rules permit the same runs as before.
 
 ### Falsified: `peer_view_agreement`
 
@@ -141,15 +130,15 @@ B and A1 get no key and no message. The concerned rule is steps 1 and 3 of the [
 
 The flag `NAMES` adds the rule of the registry: the user confirms that the name in the offer of the peer is the name of the selected person. The model assumes that the device of an honest person has a name that identifies this person. The attacker can put any name in its own offers.
 
-| Lemma | Run | Result | Steps | Time |
-| --- | --- | --- | --- | --- |
-| `peer_view_agreement` | in person | verified | 68 | 33 s |
-| `executable_in_person` | in person | verified | 30 | 170 s |
-| `peer_view_agreement` | remote | verified | 150 | 124 s |
-| `executable_in_person` | remote | verified | 30 | 419 s |
-| `executable_remote` | remote | verified | 30 | 403 s |
+| Lemma | Run | Result | Steps | Time | Memory |
+| --- | --- | --- | --- | --- | --- |
+| `peer_view_agreement` | in person | verified | 68 | 34 s | 2.6 GB |
+| `executable_in_person` | in person | verified | 30 | 165 s | 4.0 GB |
+| `peer_view_agreement` | remote | verified | 150 | 152 s | 3.8 GB |
+| `executable_in_person` | remote | verified | 30 | 334 s | 8.7 GB (limit 10 GB) |
+| `executable_remote` | remote | verified | 30 | 341 s | 8.7 GB (limit 10 GB) |
 
-These five results come from the model with the rules for `relationship_id` and for the device ID. `peer_view_agreement` shows that the check stops the relay. `executable_in_person` and `executable_remote` show that honest devices can still complete both pairings. The flag only removes traces, so each verified lemma of the first table that is about all traces stays verified. The properties with no result stay without a result.
+These five results come from the model with the rules for `relationship_id` and for the device ID. `peer_view_agreement` shows that the check stops the relay. `executable_in_person` and `executable_remote` show that honest devices can still complete both pairings. The flag only removes traces, so each verified lemma of the first table that is about all traces stays verified.
 
 The result depends on the assumption about the names. If the honest device has a generic name, or if two persons have the same name, the relay stays possible.
 
@@ -157,15 +146,15 @@ The result depends on the assumption about the names. If the honest device has a
 
 The flag `APPROVAL` adds the approvals after a pairing in person. A device signs with its ordinary approval key or with the biometric key of [ADR-054](../../docs/adr/0054-biometric-approval-key.md), and the contact takes the expected bundle from its own transcript.
 
-| Lemma | Result | Steps | Time |
-| --- | --- | --- | --- |
-| `biometric_key_not_challenge` | verified | 79 | 41 s |
-| `biometric_key_secrecy` | verified | 26 | 30 s |
-| `executable_biometric` | verified | 34 | 315 s |
-| `stored_biometric` | verified | 27 | 28 s |
-| `executable_ordinary` | verified | 35 | 357 s |
-| `approval_biometric` | verified | 50 | 32 s |
-| `approval_ordinary` | verified | 22 | 25 s |
+| Lemma | Result | Steps | Time | Memory |
+| --- | --- | --- | --- | --- |
+| `biometric_key_not_challenge` | verified | 79 | 21 s | 2.0 GB |
+| `biometric_key_secrecy` | verified | 26 | 22 s | 2.1 GB |
+| `executable_biometric` | verified | 34 | 220 s | 4.3 GB |
+| `stored_biometric` | verified | 27 | 15 s | 1.5 GB |
+| `executable_ordinary` | verified | 35 | 254 s | 4.4 GB |
+| `approval_biometric` | verified | 50 | 36 s | 2.2 GB |
+| `approval_ordinary` | verified | 22 | 19 s | 2.0 GB |
 
 - **Biometric key.** If a contact accepts an approval with key usage 4 from an honest device, that device signed this request for this relationship with its biometric key. This also holds when the attacker has the ordinary approval key. It needs a secret management key: with that key, the attacker can pair in the name of the device and put its own biometric bundle in the offer.
 - **Ordinary key.** The same statement holds for key usage 2, also when the attacker has the biometric key.
@@ -209,7 +198,7 @@ The lemma now states the copy directly: a device stores the device ID of a regis
 
 ### Steps 5 to 7 and the second check of the trial
 
-The remote registry states that steps 5 to 7 replace the second pair of codes of the trial: the commitment covers the bundle hash and thus each key, and steps 5 to 7 prove the possession of these keys. In the remote run, the agreement lemmas show that the two devices agree on the transcript, which contains the two bundle hashes. `channel_binding_*` shows that the stored bundle belongs to the person of the verified chat, if that person is honest. Possession of the management key and of the approval key is verified. Possession of the encryption key has no result. Thus the model confirms the conclusion for the bundle and for the management and approval keys, but not for the encryption key. Each of these results needs the assumption on the verified chat in section [Attacker](#attacker).
+The remote registry states that steps 5 to 7 replace the second pair of codes of the trial: the commitment covers the bundle hash and thus each key, and steps 5 to 7 prove the possession of the management key, the approval key and the encryption key. No step proves the possession of a biometric key. In the remote run, the agreement lemmas show that the two devices agree on the transcript, which contains the two bundle hashes. `channel_binding_*` shows that the stored bundle belongs to the person of the verified chat, if that person is honest. Possession of the management key, of the approval key and of the encryption key is verified. Thus the model confirms the conclusion for the bundle and for the three keys. Each of these results needs the assumption on the verified chat in section [Attacker](#attacker).
 
 ## Files
 
@@ -232,7 +221,7 @@ For the remote run, add `-D=REMOTE`. For the admission run, add `-D=ADMISSION`. 
 - `-c=20` lets the precomputation follow 20 open chains in place of 10. With 10, it stops early and keeps more cases.
 - `--stop-on-trace=SEQDFS` makes the search for a trace sequential. With the default parallel search, `executable_in_person` used all of its memory; with the sequential search, the prover finds the trace in 30 steps.
 - `-d=1` limits the derivation check of the wellformedness checks to 1 second. This check does not end in 60 seconds either, and the prover gives the warning "Derivation checks timed out" for each run. The derivation check is a wellformedness check of the rules, not a part of a proof. Thus the derivation check of these rules has no result.
-- The `+RTS` options limit the prover to 2 threads and 4 GB of memory. `adm_possession_encryption` and `challenge_flow_responder` need more than 4 GB, thus their results come from runs with `-M8G`, like the attempts in the section [No result: what was tried](#no-result-what-was-tried). In the remote runs, `executable_in_person`, `executable_remote`, and `peer_view_agreement` without `NAMES` need more than 4 GB, thus their results come from runs with `-M10G`.
+- The `+RTS` options limit the prover to 2 threads and 4 GB of memory. The column "Memory" of the tables gives the largest memory of the run. A row with another limit in this column comes from a run with `-M8G` or `-M10G` in place of `-M4G`.
 
 ## What the model contains
 
@@ -242,8 +231,8 @@ For the remote run, add `-D=REMOTE`. For the admission run, add `-D=ADMISSION`. 
 - **Device admission.** Steps 1 to 7 of the admission registry, the evidence and the six checks of a contact.
 - **Approvals.** With `APPROVAL`, a device signs approvals with the ordinary key (key usage 2) or with a biometric key (key usage 4). The contact takes the bundle from its own transcript. The attacker selects each request and each relationship.
 - **Injective agreement in two parts.** `agreement_initiator` and `agreement_responder` give the agreement on the transcript. `unique_commit_initiator` and `unique_commit_responder` give that one transcript has at most one commit on each side. Together they give injective agreement. Two smaller proofs are faster than one.
-- **Helper lemmas.** `challenge_sources` states that a device receives a challenge only from the attacker or from the device that made it. Three lemmas (`*_key_secrecy`) state that a private key of a device stays secret until a reveal of that key or a corruption of the person. Three lemmas (`*_key_not_challenge`) state that a device that receives a private key as a challenge got it from the attacker, who knew the key before. Each run proves these seven lemmas, and the prover reuses them in the other proofs (`[reuse]`). Two lemmas (`challenge_flow_initiator`, `challenge_flow_responder`) state that the attacker knows a challenge of the pairing in person only after the peer device decrypted it, or with the encryption key of a device. The prover does not reuse them. Two more lemmas (`relationship_id_of_*`) state that the honest peer of a stored bundle ran its part of the same transcript and used the `relationship_id` there. The prover reuses them and `no_unknown_key_share` only in the last part of the theory. The main lemmas, except the two secrecy lemmas of the challenge, hide `challenge_sources` (`hide_lemma`): its disjunction doubles the search for each received challenge, and the three `*_key_not_challenge` lemmas give the only conclusion that these proofs need.
-- **Proof order.** The tactic `pact` in the theory sets the order in which the prover solves goals. It solves disjunctions, registrations, the origin of a challenge and the knowledge of a private key first, and the knowledge of other fresh values last. The tactics `secret` and `possess` of the two admission lemmas about the challenge solve the knowledge of the challenge first and the knowledge of public keys and hashes last (see [No result: what was tried](#no-result-what-was-tried)). The tactics `secret2` and `secretR` of the two `challenge_flow_*` lemmas do the same for the initiator and for the responder. The tactic `relationship` of `no_unknown_key_share` first solves the stored contacts and the uses of the `relationship_id`, and then uses the order of `pact`. The tactic `approval` of `approval_biometric` first solves the origin of the stored key. The attribute `heuristic` of a lemma shows which tactic the lemma uses; the lemmas without it use the default order. A tactic changes only the search, not the result. With the default order, the search for the agreement lemmas did not end.
+- **Helper lemmas.** `challenge_sources` states that a device receives a challenge only from the attacker or from the device that made it. Three lemmas (`*_key_secrecy`) state that a private key of a device stays secret until a reveal of that key or a corruption of the person. Three lemmas (`*_key_not_challenge`) state that a device that receives a private key as a challenge got it from the attacker, who knew the key before. Each run proves these seven lemmas, and the prover reuses them in the other proofs (`[reuse]`). Two more lemmas (`relationship_id_of_*`) state that the honest peer of a stored bundle ran its part of the same transcript and used the `relationship_id` there. The prover reuses them and `no_unknown_key_share` only in the lemmas about the `relationship_id` and the approvals. Four lemmas (`echo_origin`, `challenge_needs_echo`, `challenge_needs_key`, `encryption_key_known`) are for the [proof of the encryption key and the challenge](#proof-of-the-encryption-key-and-the-challenge). They are in the last part of the theory, so they do not change another proof. The main lemmas, except `adm_challenge_secrecy`, hide `challenge_sources` (`hide_lemma`): its disjunction doubles the search for each received challenge, and the three `*_key_not_challenge` lemmas give the only conclusion that these proofs need.
+- **Proof order.** The tactic `pact` in the theory sets the order in which the prover solves goals. It solves disjunctions, registrations, the origin of a challenge and the knowledge of a private key first, and the knowledge of other fresh values last. The tactics `secret` and `possess` of the two admission lemmas about the challenge solve the knowledge of the challenge first and the knowledge of public keys and hashes last. The attacker can always compute a public key or a hash, so this knowledge never gives a contradiction, and each such goal adds a new device. The tactic `invariant` first solves the session that made a challenge or sent it back. The tactic `echo` solves the state of the device and then the capsule of type 12. The tactic `relationship` of `no_unknown_key_share` first solves the stored contacts and the uses of the `relationship_id`, and then uses the order of `pact`. The tactic `approval` of `approval_biometric` first solves the origin of the stored key. The attribute `heuristic` of a lemma shows which tactic the lemma uses; the lemmas without it use the default order. A tactic changes only the search, not the result. With the default order, the search for the agreement lemmas did not end.
 - **One device ID for each set of keys.** The restriction `Device_id` is the rule of the [key bundle](../schemas/key-bundle.md#device-id): each rule that receives a core has the action `IdCheck`, and a core with the device ID of a registered device must have the keys of that device.
 - **One use of each `relationship_id`.** The restriction `Unique_relationship_id` is the rule of the [pairing transcript](../schemas/pairing.md#transcript): a device makes a `relationship_id` as initiator, or accepts it as responder, at most once, also after a pairing failed or ended. The rule `R2` also rejects the value of 32 zero bytes.
 - **Signed objects.** Each message is a `ToBeSigned` with the label, the message type, the key usage, the signing bundle hash, the sender, the recipient, the relationship and the body, as [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object) gives it. Type 14 uses the approval key with key usage 3.
@@ -278,7 +267,7 @@ A lemma that names a device or a person as honest excludes a compromise of it at
 - **The contact of an admission** knows the admitting device and its management key from an earlier pairing. The rule `Contact_knows` gives this knowledge directly.
 - **State rules.** The model does not have the resend of stored bytes, the end after 24 hours, the rejection of a device ID or route that a device already stores, the actions for existing contacts ("Add a device", "Replace the contact", "Change the relationship"), the wait of 24 hours, rules 6 and 7 of the commitment text, the constant-time comparison and the deletion of the pending challenge. A session uses its challenge once, because its state fact is linear.
 - **Order.** In person, the initiator sends 13 and 14 together, as in file 3 of the remote path. The registry permits this order.
-- **Files and texts.** The file `kind`, the file wrapper and the base64url text are not in the model. They prove nothing.
+- **Files and texts.** The file `kind`, the file wrapper and the encoding of the commitment as text are not in the model. They prove nothing.
 - **The user.** The user reviews the policy, the names and the permissions. The model has no check by the user, except the scan, the source of the text and, with the flag `NAMES`, the name of the peer.
 - **Separate runs for pairing and admission.** No run has the rules of both, so the prover does not look for a confusion between a pairing message and an admission message. The two bodies of type 13 and type 12 have a different structure, and a typed value cannot take the place of a tuple, so a term of one protocol does not match a pattern of the other.
 - **The variant with four prompts** of [decision 5](../../docs/adr/0049-protocol-freeze.md#decisions) is not in the model.
