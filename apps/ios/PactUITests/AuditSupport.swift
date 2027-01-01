@@ -38,59 +38,107 @@ extension XCTestCase {
     /// near a bar thus depends on the scroll position of the page. The check ignores a contrast
     /// issue only for an element whose frame intersects a bar, with the margin. Then the test
     /// scrolls the page, waits until the page is still, and audits it again, so that each such
-    /// element gets an audit in clear view. The page moves once for the elements near the tab
-    /// bar and once for the elements near a navigation bar. After each move, an element of that
-    /// move fails if it is still near a bar. The check ignores a contrast issue near a bar only
-    /// for an element of the other move, which gets its own audit, or for an element that was in
-    /// clear view in the first audit. The first audit measured that element, and the move then put
-    /// it below a bar. Two elements with the same label thus fail in the safe direction. Each
-    /// failure is attached with `describe`.
+    /// element gets an audit in clear view. The page moves up for the elements near a bar at the
+    /// bottom, and down for the elements near a navigation bar. A tall element can still be near
+    /// the bar after a move, and a move can bring an element from outside the screen below the
+    /// bar. Then the page moves again. An element without an audit in clear view after
+    /// `maximumMoves` fails. During a move, the check ignores a contrast issue near a bar only for
+    /// an element of the other direction, which gets its own audit, or for an element that was in
+    /// clear view in an earlier audit. That audit measured the element, and the move then put it
+    /// below a bar. Two elements with the same label thus fail in the safe direction. Each issue
+    /// is attached with `describe`. See `textsBelowTheBottomBars` for an issue without an element.
     @MainActor
     func auditFailures(
         _ app: XCUIApplication,
         for types: XCUIAccessibilityAuditType = .all,
         ignoring ignored: @escaping (XCUIAccessibilityAuditIssue) -> Bool = { _ in false }
     ) throws -> [String] {
-        var failures: [String] = []
-        /// The labels below the tab bar (true: the page moves up) and below a navigation bar
-        /// (false: the page moves down).
-        var covered: [Bool: [String]] = [:]
-        let restart = {
-            failures = []
-            covered = [:]
-        }
-        try Self.audit(app, for: types, reset: restart) { issue in
-            if ignored(issue) || Self.isBarItemIssue(app, issue) { return true }
-            guard let bar = Self.coveringBar(app, issue), let element = issue.element else {
-                failures.append(self.describe(issue))
-                return true
-            }
-            covered[bar.elementType == .tabBar, default: []].append(element.label)
-            return true
-        }
-        let clear = covered.isEmpty ? [] : try Self.labelsInClearView(app)
-        for up in covered.keys.sorted(by: { !$0 && $1 }) {
-            let mine = covered[up] ?? []
-            let others = covered[!up] ?? []
-            Self.dragPage(app, up: up)
-            Self.waitUntilStill(app, mine)
-            failures += Self.labelsNotInClearView(app, mine)
-            let count = failures.count
-            try Self.audit(app, for: types, reset: { failures.removeSubrange(count...) }) { issue in
-                if ignored(issue) || Self.isBarItemIssue(app, issue) { return true }
-                guard Self.coveringBar(app, issue) != nil, let element = issue.element,
-                    !mine.contains(element.label),
-                    others.contains(element.label) || clear.contains(element.label)
-                else {
-                    failures.append(self.describe(issue))
-                    return true
-                }
-                return true
-            }
-            Self.dragPage(app, up: !up)
+        let first = try auditOnce(app, for: types, ignoring: ignored)
+        let clear = first.covered.isEmpty ? [] : try Self.labelsInClearView(app)
+        var failures = first.failures
+        for (up, labels) in first.covered.sorted(by: { !$0.key && $1.key }) {
+            failures += try auditAfterMoves(
+                app,
+                for: types,
+                up: up,
+                labels: (labels, clear.union(first.covered[!up] ?? [])),
+                ignoring: ignored
+            )
         }
         return failures
     }
+
+    /// Runs the audit at this scroll position. Gives the issues that fail it, and the labels with a
+    /// contrast issue below a bar at the bottom (true: the page must move up) and below a
+    /// navigation bar (false: the page must move down).
+    @MainActor
+    private func auditOnce(
+        _ app: XCUIApplication,
+        for types: XCUIAccessibilityAuditType,
+        ignoring ignored: @escaping (XCUIAccessibilityAuditIssue) -> Bool
+    ) throws -> (failures: [String], covered: [Bool: Set<String>]) {
+        var failures: [String] = []
+        var covered: [Bool: Set<String>] = [:]
+        var unnamed: [String] = []
+        let restart = {
+            failures = []
+            covered = [:]
+            unnamed = []
+        }
+        try Self.audit(app, for: types, reset: restart) { issue in
+            if ignored(issue) || Self.isBarItemIssue(app, issue) { return true }
+            if issue.auditType == .contrast, issue.element == nil {
+                unnamed.append(self.describe(issue))
+            } else if let bar = Self.coveringBar(app, issue), let element = issue.element {
+                covered[bar.elementType != .navigationBar, default: []].insert(element.label)
+            } else {
+                failures.append(self.describe(issue))
+            }
+            return true
+        }
+        guard !unnamed.isEmpty else { return (failures, covered) }
+        let texts = try Self.textsBelowTheBottomBars(app).subtracting(covered[true] ?? [])
+        guard unnamed.count <= texts.count else { return (failures + unnamed, covered) }
+        covered[true, default: []].formUnion(texts)
+        return (failures, covered)
+    }
+
+    /// Moves the page until each label in `labels.covered` had an audit in clear view, and moves it
+    /// back. Another audit measures the labels in `labels.measured`.
+    @MainActor
+    private func auditAfterMoves(
+        _ app: XCUIApplication,
+        for types: XCUIAccessibilityAuditType,
+        up: Bool,
+        labels: (covered: Set<String>, measured: Set<String>),
+        ignoring ignored: @escaping (XCUIAccessibilityAuditIssue) -> Bool
+    ) throws -> [String] {
+        var failures: [String] = []
+        var (covered, measured) = labels
+        var moves = 0
+        while !covered.isEmpty, moves < Self.maximumMoves {
+            let before = Self.waitUntilStill(app, covered.sorted())
+            Self.dragPage(app, up: up)
+            if Self.waitUntilStill(app, covered.sorted()) == before { break }
+            moves += 1
+            if types.contains(.contrast) { try Self.scrollPastSlivers(app) }
+            let hidden = Self.labelsNotInClearView(app, covered.sorted())
+            let clear = try Self.labelsInClearView(app)
+            let result = try auditOnce(app, for: types, ignoring: ignored)
+            failures += result.failures
+            failures += (result.covered[!up] ?? []).subtracting(measured).sorted()
+                .map { "Contrast failed below the other bar (\($0))" }
+            covered = (result.covered[up] ?? []).subtracting(measured).union(hidden)
+            measured.formUnion(clear)
+        }
+        for _ in 0..<moves { Self.dragPage(app, up: !up) }
+        return failures
+            + covered.sorted()
+            .map { "Contrast failed below a bar, and no audit in clear view (\($0))" }
+    }
+
+    /// The moves of the page in one direction. A page that needs more fails its audit.
+    static let maximumMoves = 6
 
     /// Runs the audit, and runs it again, at most two more times, when it does not complete in
     /// time. A slow run, as under a sanitizer, can go past the time limit of the audit. Before
@@ -177,18 +225,20 @@ extension XCTestCase {
 
     /// Waits until no element with a label in `labels` moves, for at most 6 s. After a drag, the
     /// page can still move: it bounces back at the end of a short page. An audit of a moving page
-    /// measures blurred text.
+    /// measures blurred text. Returns the last frames.
     @MainActor
-    static func waitUntilStill(_ app: XCUIApplication, _ labels: [String]) {
+    @discardableResult
+    static func waitUntilStill(_ app: XCUIApplication, _ labels: [String]) -> [CGRect] {
         let elements = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label IN %@", labels))
         var previous = elements.allElementsBoundByIndex.map(\.frame)
         for _ in 0..<20 {
             _ = XCTWaiter.wait(for: [XCTestExpectation(description: "still")], timeout: 0.3)
             let frames = elements.allElementsBoundByIndex.map(\.frame)
-            if frames == previous { return }
+            if frames == previous { break }
             previous = frames
         }
+        return previous
     }
 
     /// Waits until two screenshots of `element`, 0.3 s apart, are equal, for at most 6 s. An
@@ -206,22 +256,22 @@ extension XCTestCase {
         }
     }
 
-    /// A failure for each label in `labels` of which an element is outside the window or near a
-    /// bar. Each element with the label counts, so a twin in clear view cannot clear a covered one.
+    /// The labels in `labels` of which an element is outside the window or near a bar, or which have
+    /// no element, because a list removes the rows outside the screen. Each element with the label
+    /// counts, so a twin in clear view cannot clear a covered one.
     @MainActor
     static func labelsNotInClearView(_ app: XCUIApplication, _ labels: [String]) -> [String] {
         let window = app.windows.firstMatch.frame
-        let bars =
-            (app.tabBars.allElementsBoundByIndex + app.navigationBars.allElementsBoundByIndex)
-            .filter(\.exists)
+        let bars = bars(of: app)
         return Set(labels).sorted().filter { label in
-            app.descendants(matching: .any)
+            let elements = app.descendants(matching: .any)
                 .matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex
-                .contains { element in
+            return elements.isEmpty
+                || elements.contains { element in
                     !window.contains(element.frame)
                         || bars.contains { fadedArea(of: $0).intersects(element.frame) }
                 }
-        }.map { "\($0) is not in clear view after the scroll" }
+        }
     }
 
     /// The labels of the elements that are fully inside the window and not near a bar. If one
@@ -229,9 +279,7 @@ extension XCTestCase {
     @MainActor
     static func labelsInClearView(_ app: XCUIApplication) throws -> Set<String> {
         let window = app.windows.firstMatch.frame
-        let areas =
-            (app.tabBars.allElementsBoundByIndex + app.navigationBars.allElementsBoundByIndex)
-            .filter(\.exists).map(fadedArea)
+        let areas = bars(of: app).map(fadedArea)
         var clear: Set<String> = []
         var other: Set<String> = [""]
         var pending: [any XCUIElementSnapshot] = [try app.snapshot()]
@@ -245,6 +293,31 @@ extension XCTestCase {
             }
         }
         return clear.subtracting(other)
+    }
+
+    /// The texts of the page near a bar at the bottom. For a text below these bars, the audit
+    /// sometimes gives a contrast issue without the element. Thus the helper audits each of these
+    /// texts in clear view. With more such issues than texts, one is for another text, and they
+    /// all fail. An equal number does not prove this: the helper relies on the audit to give the
+    /// element of a text in clear view, as it does for each pale text in `AuditSupportTests`.
+    @MainActor
+    static func textsBelowTheBottomBars(_ app: XCUIApplication) throws -> Set<String> {
+        let areas = bars(of: app).filter { $0.elementType != .navigationBar }.map(fadedArea)
+        var texts: Set<String> = []
+        var pending: [any XCUIElementSnapshot] = [try app.snapshot()]
+        while let node = pending.popLast() {
+            let isBar =
+                [.tabBar, .navigationBar].contains(node.elementType)
+                || node.identifier == pinnedButton
+            if isBar { continue }
+            pending += node.children
+            if node.elementType == .staticText, !node.label.isEmpty,
+                areas.contains(where: { $0.intersects(node.frame) })
+            {
+                texts.insert(node.label)
+            }
+        }
+        return texts
     }
 
     /// The exclusions of the audit helper. Each one applies only to a contrast issue.
@@ -326,15 +399,25 @@ extension XCTestCase {
         }
     }
 
-    /// The tab bar or the navigation bar whose faded area (`fadedArea`) intersects the element of
-    /// a contrast issue.
+    /// The "End session" button, which the inbox pins above the tab bar.
+    static let pinnedButton = "inbox.endSession"
+
+    /// The elements that stay on the screen and cover the page: the tab bar, the navigation bar,
+    /// and the pinned button.
+    @MainActor
+    static func bars(of app: XCUIApplication) -> [XCUIElement] {
+        (app.tabBars.allElementsBoundByIndex + app.navigationBars.allElementsBoundByIndex
+            + app.buttons.matching(identifier: pinnedButton).allElementsBoundByIndex)
+            .filter(\.exists)
+    }
+
+    /// The bar whose faded area (`fadedArea`) intersects the element of a contrast issue.
     @MainActor
     static func coveringBar(_ app: XCUIApplication, _ issue: XCUIAccessibilityAuditIssue)
         -> XCUIElement?
     {
         guard issue.auditType == .contrast, let frame = issue.element?.frame else { return nil }
-        let bars = app.tabBars.allElementsBoundByIndex + app.navigationBars.allElementsBoundByIndex
-        return bars.first { bar in bar.exists && fadedArea(of: bar).intersects(frame) }
+        return bars(of: app).first { fadedArea(of: $0).intersects(frame) }
     }
 
     /// Attaches a screenshot of the app with the name `name`, kept after the run.

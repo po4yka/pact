@@ -71,6 +71,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
             try auditInClearView(app) { issue in
                 Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
                     || Self.isMeasuredDynamicTypeReport(issue)
+                    || Self.isPairingHintReport(issue, app, configuration)
             }
             app.terminate()
         }
@@ -164,7 +165,10 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(send.waitForExistence(timeout: Self.timeout), configuration.name)
         waitUntilStill(send)
         capture(app, name: "trial-signed-\(configuration.name)")
-        try auditInClearView(app) { Self.isMeasuredDynamicTypeReport($0) }
+        try auditInClearView(app) { issue in
+            Self.isMeasuredDynamicTypeReport(issue)
+                || Self.isFingerprintReport(issue, app, configuration)
+        }
         send.tap()
         let action = element(app, "send.action")
         XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
@@ -262,6 +266,26 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         )
     }
 
+    /// In Russian, the audit of the empty inbox reports "Text clipped" without an element. The
+    /// report is for the pairing hint: with a hint of one line and the same button, the audit has
+    /// no report. The check ignores it only if the frame of the hint holds the text in full.
+    @MainActor
+    static func isPairingHintReport(
+        _ issue: XCUIAccessibilityAuditIssue,
+        _ app: XCUIApplication,
+        _ configuration: FlowConfiguration
+    ) -> Bool {
+        let hint = app.descendants(matching: .any)["inbox.noContact"].firstMatch
+        return issue.element == nil && issue.auditType == .textClipped
+            && configuration.russian && !configuration.largeText && hint.exists
+            && holdsText(
+                hint.label,
+                in: hint.frame,
+                window: app.windows.firstMatch.frame,
+                largeText: false
+            )
+    }
+
     /// True when `frame`, less `padding` above and below, is in `window` and is at
     /// least as tall as `label` in the font of `style`, at the frame width less
     /// `inset` on each side. SwiftUI sets 3
@@ -276,14 +300,17 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         largeText: Bool,
         inset: CGFloat = footerInset,
         padding: CGFloat = 0,
-        style: UIFont.TextStyle = .body
+        style: UIFont.TextStyle = .body,
+        design: UIFontDescriptor.SystemDesign = .default
     ) -> Bool {
         guard !label.isEmpty, window.contains(frame) else { return false }
         let category: UIContentSizeCategory = largeText ? .accessibilityExtraExtraLarge : .large
-        let font: UIFont = .preferredFont(
+        let standard: UIFont = .preferredFont(
             forTextStyle: style,
             compatibleWith: UITraitCollection(preferredContentSizeCategory: category)
         )
+        guard let descriptor = standard.fontDescriptor.withDesign(design) else { return false }
+        let font = UIFont(descriptor: descriptor, size: 0)
         let width: CGFloat = frame.width - 2 * inset
         guard width > 0 else { return false }
         let needed: CGRect = (label as NSString).boundingRect(
@@ -327,6 +354,41 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
 }
 
 extension TrialInboxUITests {
+    /// At the large text size, the audit of a signed answer reports "Text clipped" without an
+    /// element. The report is for the fingerprint: without the fingerprint, or without its
+    /// `ViewThatFits`, the audit has no report. The check ignores it only if the frame of the
+    /// fingerprint holds all its lines.
+    @MainActor
+    static func isFingerprintReport(
+        _ issue: XCUIAccessibilityAuditIssue,
+        _ app: XCUIApplication,
+        _ configuration: FlowConfiguration
+    ) -> Bool {
+        let fingerprint = app.staticTexts["fingerprint.text"].firstMatch
+        return issue.element == nil && issue.auditType == .textClipped
+            && configuration.largeText && fingerprint.exists
+            && holdsFingerprint(
+                fingerprint.label,
+                in: fingerprint.frame,
+                window: app.windows.firstMatch.frame
+            )
+    }
+
+    nonisolated static func holdsFingerprint(
+        _ label: String,
+        in frame: CGRect,
+        window: CGRect
+    ) -> Bool {
+        holdsText(
+            label,
+            in: frame,
+            window: window,
+            largeText: true,
+            inset: -pixelTolerance,
+            design: .monospaced
+        )
+    }
+
     /// The measured exclusion accepts the reported Russian texts at their
     /// reported frames, and rejects a frame that is too short or outside the
     /// window, and a text that is too long for its frame.
@@ -384,6 +446,21 @@ extension TrialInboxUITests {
         short.size.height -= 18
         XCTAssertFalse(holds(short))
         XCTAssertFalse(holds(frame.offsetBy(dx: 0, dy: 600)))
+    }
+
+    /// The exclusion accepts the fingerprint at its reported frame, and rejects a frame that is
+    /// one line shorter or one character narrower.
+    func testTheFingerprintExclusionRejectsAClippedFingerprint() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let label = Array(repeating: "0421 8b6c", count: 8).joined(separator: "\n")
+        let frame = CGRect(x: 61.67, y: 361.33, width: 261.67, height: 448.33)
+        XCTAssertTrue(Self.holdsFingerprint(label, in: frame, window: window))
+        var short = frame
+        short.size.height -= 56
+        XCTAssertFalse(Self.holdsFingerprint(label, in: short, window: window))
+        var narrow = frame
+        narrow.size.width -= 29
+        XCTAssertFalse(Self.holdsFingerprint(label, in: narrow, window: window))
     }
 
     /// A fixed font, and a partial report on another text, stay failures.

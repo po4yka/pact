@@ -12,6 +12,9 @@ import SwiftUI
         /// Two texts below the navigation bar: one in the band of its scroll edge effect, and
         /// one just below the band.
         case band
+        /// Two texts on a page with a pinned button: one behind the button, and one that is
+        /// behind it only after the page moves.
+        case pinnedButton
 
         static let launchArgument = "-PactUITestAuditProbe"
 
@@ -103,6 +106,31 @@ import SwiftUI
                 }
                 .foregroundStyle(pale)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            case .pinnedButton:
+                pageWithPinnedButton
+            }
+        }
+
+        private var pageWithPinnedButton: some View {
+            GeometryReader { page in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 180) {
+                        Text(verbatim: "Pale text behind the button")
+                        Text(verbatim: "Pale text below the screen")
+                    }
+                    .foregroundStyle(pale)
+                    .padding(.top, page.size.height - 10)
+                    .padding(.bottom, 400)
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Button(action: {}) {
+                    Text(verbatim: "Probe")
+                        .frame(maxWidth: .infinity, minHeight: 120)
+                        .background(Color(uiColor: .systemBackground))
+                }
+                .accessibilityIdentifier("inbox.endSession")
             }
         }
     }
