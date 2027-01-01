@@ -23,6 +23,17 @@ pub enum Outcome {
     Unverifiable,
 }
 
+/// How far the record trusts one device, from full trust to none.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Standing {
+    /// The device has a permission. The caller checks the one that it needs.
+    Trusted,
+    /// The identity has a conflict.
+    Suspended,
+    /// The device has no permission or has a self-revocation mark. Nothing gives it trust again.
+    Revoked,
+}
+
 /// An admission for the check of its evidence. Its endorsements are valid, except one for which the record has no core.
 #[derive(Clone, Copy, Debug)]
 pub struct Proposal<'a> {
@@ -37,7 +48,7 @@ pub struct Proposal<'a> {
 }
 
 /// The trust in one identity: its accepted states, the cores of its devices and the local marks. It does no input or output.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Identity {
     domain: Domain,
     member: MemberReference,
@@ -141,15 +152,50 @@ impl Identity {
     /// Returns the entry and the core of a device only while this record trusts it: the device has a permission in the current state and no self-revocation mark, and the identity has no conflict. The entry has the permissions, and the caller MUST check the one that it needs. A revocation also ends the biometric key (ADR-054). That key is not in the core: the caller MUST use the biometric keys of a device only while this function returns the device.
     #[must_use]
     pub fn trusted(&self, bundle: KeyBundleHash) -> Option<(&DeviceEntry, &DeviceKeyBundle)> {
+        if self.standing(bundle) != Standing::Trusted {
+            return None;
+        }
         let entry = self
             .state
             .devices
             .iter()
-            .find(|entry| entry.bundle == bundle && entry.is_active())?;
-        if self.conflict || self.marks.contains(&bundle) {
-            return None;
-        }
+            .find(|entry| entry.bundle == bundle)?;
         Some((entry, self.core(entry)?))
+    }
+
+    /// How far this record trusts a device. A device that the state does not list has no trust.
+    #[must_use]
+    pub fn standing(&self, bundle: KeyBundleHash) -> Standing {
+        let active = self
+            .state
+            .devices
+            .iter()
+            .any(|entry| entry.bundle == bundle && entry.is_active());
+        if !active || self.marks.contains(&bundle) {
+            Standing::Revoked
+        } else if self.conflict {
+            Standing::Suspended
+        } else {
+            Standing::Trusted
+        }
+    }
+
+    /// The bundle hashes with an accepted self-revocation.
+    #[must_use]
+    pub fn marks(&self) -> &[KeyBundleHash] {
+        &self.marks
+    }
+
+    /// The stored cores, also of revoked devices.
+    #[must_use]
+    pub fn cores(&self) -> &[DeviceKeyBundle] {
+        &self.cores
+    }
+
+    /// Whether this record has the preceding state of an event.
+    #[must_use]
+    pub fn knows(&self, event: &TrustEvent) -> bool {
+        self.preceding(event).is_ok()
     }
 
     /// The devices that have a self-revocation mark and still have a permission in the state.
@@ -230,6 +276,17 @@ impl Identity {
             self.marks.push(bundle);
         }
         Ok(true)
+    }
+
+    /// Marks a stored core whose self-revocation another identity with the same device accepted.
+    pub(crate) fn mark(&mut self, bundle: KeyBundleHash) {
+        let stored = self
+            .cores
+            .iter()
+            .any(|core| core.hash(self.domain) == Ok(bundle));
+        if stored && !self.marks.contains(&bundle) {
+            self.marks.push(bundle);
+        }
     }
 
     /// The stored core of a listed device, whether or not the record trusts it.

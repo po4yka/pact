@@ -116,11 +116,11 @@ impl Pair {
         let bound = verified.bind(
             route.capsule,
             &route,
-            &Responder {
-                member: receiver.member,
-                endpoint: receiver.endpoint,
-                set: ResponderSetHash::from_bytes(*receiver.bundle.as_bytes()),
-            },
+            &Responder::with_set(
+                receiver.member,
+                receiver.endpoint,
+                ResponderSetHash::from_bytes(*receiver.bundle.as_bytes()),
+            ),
             ApprovalPolicy {
                 version: PolicyVersion::new(1),
                 hash: self.policy,

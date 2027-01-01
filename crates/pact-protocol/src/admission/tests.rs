@@ -23,8 +23,8 @@ const VECTORS: &str = include_str!("../../../../protocol/vectors/trust-events.tx
 const ITEMS: &str = include_str!("../../../../protocol/vectors/items.txt");
 const DOMAIN: Domain = Domain::PRODUCTION;
 /// The seeds of the management keys of the vector devices. The approval keys have the seed plus 2.
-const A: u8 = 11;
-const NEW: u8 = 41;
+pub(crate) const A: u8 = 11;
+pub(crate) const NEW: u8 = 41;
 
 fn rows() -> impl Iterator<Item = (&'static str, &'static str, Vec<u8>)> {
     VECTORS
@@ -46,27 +46,27 @@ fn row(file: &str, name: &str) -> Vec<u8> {
     hex(fields.split('|').nth(1).unwrap())
 }
 
-fn item(name: &str) -> Vec<u8> {
+pub(crate) fn item(name: &str) -> Vec<u8> {
     row(VECTORS, name)
 }
 
-fn core(name: &str) -> DeviceKeyBundle {
+pub(crate) fn core(name: &str) -> DeviceKeyBundle {
     DeviceKeyBundle::decode(&item(name)).unwrap()
 }
 
-fn hash_of(name: &str) -> KeyBundleHash {
+pub(crate) fn hash_of(name: &str) -> KeyBundleHash {
     core(name).hash(DOMAIN).unwrap()
 }
 
-fn policy() -> IdentityPolicy {
+pub(crate) fn policy() -> IdentityPolicy {
     IdentityPolicy::decode(DOMAIN, &item("policy")).unwrap()
 }
 
-fn member() -> MemberReference {
+pub(crate) fn member() -> MemberReference {
     MemberReference::from_bytes(item("member").try_into().unwrap())
 }
 
-fn state(name: &str) -> TrustState {
+pub(crate) fn state(name: &str) -> TrustState {
     TrustState::decode(DOMAIN, &item(name)).unwrap()
 }
 
@@ -103,7 +103,7 @@ fn payload(signed: &Signed) -> Payload<'_> {
     }
 }
 
-fn sign(seed: u8, message: &[u8]) -> Signed {
+pub(crate) fn sign(seed: u8, message: &[u8]) -> Signed {
     let classic = p256::ecdsa::SigningKey::from_slice(&[seed; 32]).unwrap();
     let classic: p256::ecdsa::Signature = classic.sign(message);
     let quantum = Box::new(SigningKey::<MlDsa87>::from_seed(

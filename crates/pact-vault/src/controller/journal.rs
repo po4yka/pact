@@ -7,16 +7,20 @@ use crate::journal::{Entry, Journal, Observation, Pending, Timing};
 use pact_types::RequestId;
 use zeroize::Zeroizing;
 
-enum Command {
+/// Changes the journal and returns whether it did.
+type Update<'a> = Box<dyn FnOnce(&mut Journal) -> bool + 'a>;
+
+enum Command<'a> {
     Output(RequestId),
     Unlock,
     Prepare,
     Recover,
     Clean,
     Append(Box<Entry>, Option<Timing>),
+    Trust(&'a [u8], Update<'a>),
 }
 
-impl Command {
+impl Command<'_> {
     fn requires_journal(&self) -> bool {
         matches!(self, Self::Recover | Self::Clean | Self::Output(_))
     }
@@ -28,6 +32,7 @@ impl Command {
                 (event, None) => journal.apply(event, time.now()),
                 _ => Err(ErrorCategory::InvalidEvidence),
             },
+            Command::Trust(_, update) => Ok(update(journal)),
             Command::Prepare => Ok(legacy),
             _ => Ok(false),
         }
@@ -58,6 +63,11 @@ impl Command {
                 }
                 event.check_size()?;
                 payload.bytes(&event.encoded()?)?;
+            }
+            Self::Trust(input, _) => {
+                payload.array(2)?;
+                payload.text("trust")?;
+                payload.bytes(input)?;
             }
         }
         Ok(PayloadHash::from_bytes(digest(&Zeroizing::new(
@@ -127,6 +137,43 @@ impl Vault {
             .map(|(_, journal)| journal)
     }
 
+    /// Lets the trust layer read the journal and commits its entries in the same transaction: all or none. `input` is what the caller received. A refusal adds no entry and keeps the vault open, because a remote party can cause it. `decide` runs at most once. It returns one or more updates in the order of preference, and the vault commits the first one for which the journal has space.
+    ///
+    /// # Errors
+    /// Returns the error of `decide`. Rejects entries that are not trust records, contacts or trust changes, a full journal or an unconfirmed transaction.
+    pub fn update_trust<T>(
+        &self,
+        input: &[u8],
+        now: u64,
+        decide: impl FnOnce(&Journal) -> Result<Vec<(Vec<Entry>, T)>>,
+    ) -> Result<T> {
+        let mut decision = Err(ErrorCategory::InternalFailure);
+        let update = |journal: &mut Journal| {
+            let updates = match decide(journal) {
+                Ok(updates) => updates,
+                Err(error) => {
+                    decision = Err(error);
+                    return false;
+                }
+            };
+            for (entries, value) in updates {
+                match journal.update(entries) {
+                    Ok(changed) => {
+                        decision = Ok(value);
+                        return changed;
+                    }
+                    Err(error) => decision = Err(error),
+                }
+                if !matches!(decision, Err(ErrorCategory::StorageFailure)) {
+                    break;
+                }
+            }
+            false
+        };
+        self.write_journal(Command::Trust(input, Box::new(update)), now)?;
+        decision
+    }
+
     /// Create a pre-checkpoint journal for migration and compatibility tests.
     #[cfg(test)]
     pub(super) fn legacy_begin(&self, entry: Entry, now: u64) -> Result<Journal> {
@@ -171,13 +218,13 @@ impl Vault {
         .map(|(_, bytes)| bytes)
     }
 
-    fn write_journal(&self, entry: Command, now: u64) -> Result<(VaultStatus, Journal)> {
+    fn write_journal(&self, entry: Command<'_>, now: u64) -> Result<(VaultStatus, Journal)> {
         self.with_journal(entry, now, |_, journal, _| Ok(journal))
     }
 
     fn with_journal<T>(
         &self,
-        entry: Command,
+        entry: Command<'_>,
         now: u64,
         finish: impl FnOnce(&Snapshot, Journal, u64) -> Result<T>,
     ) -> Result<(VaultStatus, T)> {

@@ -150,3 +150,95 @@ fn compacted_records_require_a_terminal_phase_and_no_partial_payload() -> Result
     assert!(Journal::decode(&journal.encode()?).is_err());
     Ok(())
 }
+
+fn trust(length: usize) -> Entry {
+    Entry::Trust(Zeroizing::new(vec![7; length]))
+}
+
+#[test]
+fn a_trust_update_is_complete_or_absent() -> Result<()> {
+    let mut journal = Journal::default();
+    assert!(journal.update(vec![trust(1), pair(), change(1, Access::Active)])?);
+    let encoded = journal.encode()?;
+    assert!(!journal.update(Vec::new())?);
+    for refused in [
+        vec![trust(1), change(3, Access::Active)],
+        vec![trust(1), trust(0)],
+        vec![trust(1), trust(MAX_TRUST + 1)],
+        vec![
+            trust(1),
+            Entry::Finish(RequestId::from_bytes([1; 32]), Outcome::Cancelled),
+        ],
+    ] {
+        assert!(journal.update(refused).is_err());
+        assert_eq!(journal.encode()?, encoded);
+    }
+    assert_eq!(journal.apply(trust(1), 1), Err(INVALID));
+
+    let saved = Journal::decode(&encoded)?;
+    assert_eq!(saved.encode()?, encoded);
+    assert_eq!(saved.trust_records().collect::<Vec<_>>(), [[7]]);
+    assert!(journal.update(vec![trust(1)])?);
+    assert_eq!(journal.trust_records().count(), 2);
+    Ok(())
+}
+
+#[test]
+fn the_same_head_permits_only_a_stricter_access() -> Result<()> {
+    let same = |access| {
+        Entry::Change(TrustChange {
+            relationship: peer(),
+            previous: head(0),
+            head: head(0),
+            access,
+        })
+    };
+    let mut journal = Journal::default();
+    journal.apply(pair(), 0)?;
+    assert_eq!(journal.update(vec![same(Access::Active)]), Err(STALE));
+    journal.update(vec![same(Access::Suspended)])?;
+    for access in [Access::Active, Access::Suspended] {
+        assert_eq!(journal.update(vec![same(access)]), Err(STALE));
+    }
+    journal.update(vec![same(Access::Revoked)])?;
+    assert_eq!(journal.contact(peer())?.access, Access::Revoked);
+    Ok(())
+}
+
+/// The journal is full by its bytes or by its number of events.
+#[test]
+fn a_full_journal_can_suspend_and_then_revoke_each_contact() -> Result<()> {
+    for filler in [20_000, 1] {
+        let mut journal = Journal::default();
+        for n in 1..=3 {
+            journal.apply(
+                Entry::Pair(Contact {
+                    relationship: RelationshipId::from_bytes([n; 32]),
+                    device: DeviceId::from_bytes([n; 32]),
+                    pin: KeyBundleHash::from_bytes([n; 64]),
+                    label: Zeroizing::new("a".to_owned()),
+                    head: head(0),
+                }),
+                0,
+            )?;
+        }
+        let full = Err(ErrorCategory::StorageFailure);
+        for length in [filler, 1_000, 1] {
+            while journal.update(vec![trust(length)]).is_ok() {}
+        }
+        assert_eq!(journal.update(vec![trust(1)]), full);
+        for access in [Access::Suspended, Access::Revoked] {
+            for n in 1..=3 {
+                journal.update(vec![Entry::Change(TrustChange {
+                    relationship: RelationshipId::from_bytes([n; 32]),
+                    previous: head(0),
+                    head: head(0),
+                    access,
+                })])?;
+            }
+        }
+        let encoded = journal.encode()?;
+        assert_eq!(Journal::decode(&encoded)?.encode()?, encoded);
+    }
+    Ok(())
+}

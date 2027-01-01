@@ -49,11 +49,11 @@ pub(super) fn routes() -> (Route, Responder, Route) {
         bundle: KeyBundleHash::from_bytes([9; 64]),
         generation: 1,
     };
-    let responder = Responder {
-        member: MemberReference::from_bytes([0x44; 32]),
-        endpoint: incoming.recipient,
-        set: ResponderSetHash::from_bytes([0x55; 64]),
-    };
+    let responder = Responder::with_set(
+        MemberReference::from_bytes([0x44; 32]),
+        incoming.recipient,
+        ResponderSetHash::from_bytes([0x55; 64]),
+    );
     let outgoing = Route {
         capsule: CapsuleBinding {
             reference: RoutingReference::from_bytes([2; 32]),
@@ -190,14 +190,16 @@ fn rejects_a_substituted_policy_or_responder_pin() {
         );
     }
     for changed in [
-        Responder {
-            member: MemberReference::from_bytes([0; 32]),
-            ..permitted
-        },
-        Responder {
-            set: ResponderSetHash::from_bytes([0; 64]),
-            ..permitted
-        },
+        Responder::with_set(
+            MemberReference::from_bytes([0; 32]),
+            permitted.endpoint,
+            ResponderSetHash::from_bytes([0x55; 64]),
+        ),
+        Responder::with_set(
+            permitted.member,
+            permitted.endpoint,
+            ResponderSetHash::from_bytes([0; 64]),
+        ),
     ] {
         assert!(
             signed

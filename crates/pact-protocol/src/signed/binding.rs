@@ -4,9 +4,10 @@
 //! Route and permission inputs come from local authenticated state.
 //! Capsule and response inputs must come from authenticated bytes.
 
+use pact_trust::{Domain, responder_set_hash};
 use pact_types::{
-    Challenge, ErrorCategory, MemberReference, PolicyHash, PolicyVersion, RelationshipId,
-    RequestHash, RequestId, ResponderSetHash,
+    Challenge, ErrorCategory, KeyBundleHash, MemberReference, PolicyHash, PolicyVersion,
+    RelationshipId, RequestHash, RequestId, ResponderSetHash,
 };
 
 pub use pact_types::{CapsuleBinding, Direction, Endpoint, Route};
@@ -19,15 +20,49 @@ use crate::Decision;
 /// Exact domain bytes of the Android Protected Confirmation v1 proof.
 pub const CONFIRMATION_DOMAIN: &[u8] = b"Pact/ProtectedConfirmation/1";
 
-/// One entry from the locally verified set of permitted responders.
+/// The device that gets the request, as its own store knows it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Responder {
     /// Member that owns the device.
     pub member: MemberReference,
     /// Permitted device and epoch.
     pub endpoint: Endpoint,
-    /// Hash of the set that contains this device.
-    pub set: ResponderSetHash,
+    /// Hash of the set that contains only this device.
+    set: ResponderSetHash,
+}
+
+impl Responder {
+    /// Computes the responder set hash from the own bundle of the device that gets the request.
+    ///
+    /// # Errors
+    ///
+    /// The errors of [`responder_set_hash`].
+    pub fn new(
+        member: MemberReference,
+        endpoint: Endpoint,
+        bundle: KeyBundleHash,
+    ) -> Result<Self, ErrorCategory> {
+        Ok(Self {
+            member,
+            endpoint,
+            set: responder_set_hash(Domain::PRODUCTION, bundle)?,
+        })
+    }
+
+    /// A responder with a given value, because the trial puts the bundle hash in the field.
+    #[cfg(any(test, feature = "trial"))]
+    #[must_use]
+    pub const fn with_set(
+        member: MemberReference,
+        endpoint: Endpoint,
+        set: ResponderSetHash,
+    ) -> Self {
+        Self {
+            member,
+            endpoint,
+            set,
+        }
+    }
 }
 
 /// Requirements resolved from the pinned policy and local restrictions.

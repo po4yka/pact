@@ -25,16 +25,23 @@ pub fn accept_event(
 ) -> Result<Outcome, ErrorCategory> {
     let (domain, member) = (identity.domain(), identity.member());
     identity.accept(envelope, waiting, |proposal| {
-        check(domain, member, proposal, known).map(|(_, core)| core)
+        let other_person = |core: &DeviceKeyBundle| {
+            known.iter().filter(|k| k.member != member).any(|k| {
+                k.device == core.device
+                    || k.bundle.shares_key(core)
+                    || k.biometric.as_ref().is_some_and(|keys| core.contains(keys))
+            })
+        };
+        check(domain, member, proposal, other_person).map(|(_, core)| core)
     })
 }
 
-/// Checks 1 to 6 of the evidence. The hash of the evidence and the endorsements are checked before. Returns the transcript bytes and the core of the new device.
-fn check<'a>(
+/// Checks 1 to 6 of the evidence. The hash of the evidence and the endorsements are checked before. `other_person` tells whether a paired device of another person has the identifier or a key of the core. Returns the transcript bytes and the core of the new device.
+pub(crate) fn check<'a>(
     domain: Domain,
     member: MemberReference,
     proposal: &Proposal<'a>,
-    known: &[KnownDevice],
+    other_person: impl FnOnce(&DeviceKeyBundle) -> bool,
 ) -> Result<(&'a [u8], DeviceKeyBundle), ErrorCategory> {
     let mut r = Reader::new(proposal.evidence);
     r.array(4)?;
@@ -46,17 +53,12 @@ fn check<'a>(
     r.finish()?;
 
     let event = proposal.event;
-    let other_person = known.iter().filter(|k| k.member != member).any(|k| {
-        k.device == core.device
-            || k.bundle.shares_key(&core)
-            || k.biometric.as_ref().is_some_and(|keys| core.contains(keys))
-    });
     if transcript.member != member
         || transcript.preceding != event.previous
         || (transcript.management, transcript.approval) != (event.management, event.approval)
         || core.hash(domain)? != transcript.new
         || transcript.new != event.affected
-        || other_person
+        || other_person(&core)
         || !proposal.endorsers.contains(&transcript.admitting)
     {
         return Err(ErrorCategory::InvalidEvidence);
@@ -224,7 +226,7 @@ impl Joining {
             &mut rest,
         )?;
         identity.accept(envelope, &mut rest, |proposal| {
-            let (bytes, core) = check(domain, member, proposal, &[])?;
+            let (bytes, core) = check(domain, member, proposal, |_| false)?;
             if bytes != self.admission.bytes() {
                 return Err(ErrorCategory::InvalidEvidence);
             }

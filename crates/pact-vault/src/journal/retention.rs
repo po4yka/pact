@@ -10,7 +10,7 @@ use zeroize::Zeroize;
 /// Local retention after the last possible delivery deadline.
 pub const RETENTION_DAYS: u32 = 90;
 
-/// The reserves protect an answer per open request and a revocation per active pin.
+/// The reserves protect an answer per open request, and a suspension and a revocation per pin that does not have them yet. Thus a full journal can still end or suspend each relationship.
 pub struct Capacity {
     pub events: u32,
     pub event_limit: u32,
@@ -47,17 +47,21 @@ fn count(n: usize) -> Result<u32> {
 impl Journal {
     pub(crate) fn capacity(&self) -> Result<Capacity> {
         let pending = self.operations().filter(OperationState::is_pending).count();
-        let revocable = self
+        let losses = self
             .contacts()
-            .filter(|c| c.access != Access::Revoked)
-            .count();
+            .map(|c| match c.access {
+                Access::Active => 2,
+                Access::Suspended => 1,
+                Access::Revoked => 0,
+            })
+            .fold(0usize, usize::saturating_add);
         let reserve = pending
             .saturating_mul(MAX_BODY + 64)
-            .saturating_add(revocable.saturating_mul(176))
+            .saturating_add(losses.saturating_mul(176))
             .saturating_add(if self.extended() { 0 } else { 9 });
         let bytes = self.encode()?.len();
         let events = self.events.len();
-        let reserved_events = pending.saturating_add(revocable);
+        let reserved_events = pending.saturating_add(losses);
         let total_bytes = bytes.saturating_add(reserve);
         let total_events =
             u64::try_from(events.saturating_add(reserved_events)).map_err(|_| INVALID)?;

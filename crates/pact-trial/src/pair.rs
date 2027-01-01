@@ -153,11 +153,11 @@ impl Pair {
             payload.quantum,
             &sender.signer,
         )?;
-        let responder = Responder {
-            member: receiver.member,
-            endpoint: receiver.endpoint,
-            set: ResponderSetHash::from_bytes(*receiver.bundle.as_bytes()),
-        };
+        let responder = Responder::with_set(
+            receiver.member,
+            receiver.endpoint,
+            ResponderSetHash::from_bytes(*receiver.bundle.as_bytes()),
+        );
         let policy = ApprovalPolicy {
             version: POLICY_VERSION,
             hash: self.policy,

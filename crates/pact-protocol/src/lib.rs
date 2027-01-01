@@ -15,8 +15,9 @@
 //! [`ApprovalRequest`], and its signed object [`SignedRequest`]. The module
 //! [`pairing`] has the candidate messages of a pairing in person and their
 //! checks, and [`admission`] has those of the admission of a second device.
-//! The capsule, the contact store, and the operation states are not
-//! implemented. The protocol is not frozen (`docs/ARCHITECTURE.md` §18.1).
+//! The module [`trust`] verifies trust events and self-revocations and
+//! commits them in the encrypted journal. The capsule and the operation
+//! states are not implemented. The protocol is not frozen (`docs/ARCHITECTURE.md` §18.1).
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
@@ -34,6 +35,7 @@ mod request;
 mod review;
 mod signed;
 mod text;
+pub mod trust;
 
 pub use action::{ActionKind, DeviceTarget, FamilyAction};
 pub use details::{ContactDetail, PhoneNumber};
