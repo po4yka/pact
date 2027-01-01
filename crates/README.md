@@ -13,8 +13,8 @@ The core implements the encrypted local vault and its [optional local journal](.
 | `pact-types` | The identifier types, the counters, `OperationToken`, the time types, the profile list, and the error categories |
 | `pact-crypto` | The native provider interfaces of `docs/ARCHITECTURE.md` §15.2, the fail-closed provider, the secret buffer type `SecretBytes`, the checked operations of the secure storage, and the verification of the two `Pact-Sign-1` signatures over exact bytes |
 | `pact-ffi` | Typed vault and journal operations, lifecycle guidance, the storage callback, the fixed-size C transfer, the panic boundary, review and result records, payment preview and the release policy |
-| `pact-protocol` | [Request and response formats](../protocol/schemas/README.md), verification of signed objects, route binding, review and result models, critical text, payment formatting, family actions and device proposals |
-| `pact-trust` | Interactive lifetime across restarts, history retention and verification of a device self-revocation |
+| `pact-protocol` | [Request and response formats](../protocol/schemas/README.md), verification of signed objects, route binding, review and result models, critical text, payment formatting, family actions, device proposals and the [trust store](../docs/adr/0048-release-journal.md#trust-records) |
+| `pact-trust` | Key bundles, trust states, trust events and self-revocations of the [trust registry](../protocol/schemas/trust.md), the record of all stored trust, and the interactive lifetime of a request across restarts |
 | `pact-trial` | Pairing, encrypted capsules, the persistent journal, history, revocation, device links, alert tags and encrypted recovery. [Device workflows](../docs/adr/0045-device-continuity.md) include deferred requests, introductions, circle reports, receive key changes and replacement |
 | `pact-codec`, `pact-policy`, `pact-vault` | Deterministic CBOR, recipient key access policy and the local encrypted vault |
 | `pact-transport` | Bounded capsule files and QR-bound Bluetooth LE framing for the trial exchange |
