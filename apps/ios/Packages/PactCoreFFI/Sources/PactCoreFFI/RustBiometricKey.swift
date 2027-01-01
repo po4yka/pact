@@ -1,16 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #if DEBUG && canImport(PactTrialRustFFI)
-    import Foundation
     internal import PactTrialBindings
-
-    extension RustTrialEngine {
-        func approveWithoutBiometricKey(_ operation: OperationID)
-            async throws(TrialFailure) -> Data
-        {
-            try await run { try $0.approveWithoutBiometricKey(operationId: operation.bytes) }
-        }
-    }
 
     extension ApprovalBiometricKey {
         /// The core knows that the device has no key that can sign, another key, or a key that it

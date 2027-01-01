@@ -24,6 +24,37 @@
             }
         }
 
+        func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms {
+            try await run { exchange in
+                switch draft {
+                case .family(let action):
+                    return .family(FamilyAction(try trialActionPreview(action: action.binding)))
+                case .device(let change, let id):
+                    let target = try exchange.deviceTarget(relationshipId: id)
+                    return .device(change, DeviceTarget(target))
+                case .details, .opinion:
+                    return ApprovalTerms(
+                        try trialTermsPreview(terms: TrialReviewTerms(open: draft))
+                    )
+                }
+            }
+        }
+
+        func requestTerms(_ draft: ActionDraft, deferred: Bool)
+            async throws(TrialFailure) -> Data
+        {
+            try await run { exchange in
+                try exchange.requestTerms(
+                    terms: TrialReviewTerms(open: draft),
+                    deferred: deferred
+                )
+            }
+        }
+
+        func remoteStage() async throws(TrialFailure) -> String {
+            try await run { try $0.remoteStage() }
+        }
+
         func requestAction(_ terms: ApprovalTerms) async throws(TrialFailure) -> Data {
             try await run { exchange in
                 let value: TrialReviewTerms
@@ -352,70 +383,6 @@
                 relationshipId: relationship,
                 deviceName: name,
                 deviceId: fingerprint
-            )
-        }
-    }
-
-    extension SavedDevice {
-        init(_ value: TrialSavedDevice) {
-            let removal: Removal =
-                switch value.removal {
-                case .allowed: .allowed
-                case .revoked: .revoked
-                case .linked: .linked
-                case .retired: .retired
-                }
-            self.init(
-                id: value.relationshipId,
-                name: value.deviceName,
-                fingerprint: value.deviceId,
-                blocked: value.blocked,
-                removal: removal
-            )
-        }
-    }
-
-    extension SavedContact {
-        init(_ value: TrialContact) {
-            self.init(
-                id: value.relationshipId,
-                name: value.deviceName,
-                fingerprint: value.deviceId,
-                remote: value.remote?.method,
-                verifiedAt: value.remote.map {
-                    Date(timeIntervalSince1970: Double($0.verifiedMillis) / 1000)
-                },
-                localAlias: value.localAlias
-            )
-            biometricKey = ContactBiometricKey(value.biometricKey)
-        }
-    }
-
-    extension JournalRecord {
-        init(_ value: TrialHistory) {
-            let state: Status =
-                switch value.status {
-                case .pending: .pending
-                case .reviewing: .reviewing
-                case .approved: .approved
-                case .declined: .declined
-                case .cancelled: .cancelled
-                case .expired: .expired
-                case .revoked: .revoked
-                case .invalid: .invalid
-                }
-            self.init(
-                historyRef: value.historyRef,
-                relationship: value.relationshipId,
-                device: value.deviceName,
-                fingerprint: value.deviceId,
-                incoming: value.incoming,
-                created: Date(timeIntervalSince1970: Double(value.createdMillis) / 1000),
-                status: state,
-                intent: ApprovalIntent(value.kind),
-                extra: value.extra.map(ApprovalTerms.init),
-                payment: value.payment.map(PaymentClaimText.init),
-                remote: value.remote?.method
             )
         }
     }
