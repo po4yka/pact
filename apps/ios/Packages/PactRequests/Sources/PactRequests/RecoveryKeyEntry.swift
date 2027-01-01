@@ -15,9 +15,33 @@
             case keyTooLong
         }
 
-        private(set) var rows = Array(repeating: "", count: 4)
+        /// The text of each field. The focus moves to the next row after a delay, so the field of
+        /// a full row can also have the characters that the user typed in the meantime.
+        private(set) var fields = Array(repeating: "", count: 4)
+        /// The full rows whose field also has the first characters of the next row. The text stays
+        /// in its field, because the system clears a hidden field that gets new characters.
+        private var continued: Set<Int> = []
+        /// SwiftUI sets the text of one edit twice. The second time must change nothing.
+        private var last: Entry?
 
-        var key: String { rows.joined() }
+        private struct Entry: Equatable {
+            let text: String
+            let row: Int
+        }
+
+        var rows: [String] {
+            var rest = ""
+            return fields.indices.map { row in
+                let text = rest + fields[row]
+                guard continued.contains(row) else {
+                    rest = ""
+                    return text
+                }
+                rest = String(text.dropFirst(Self.rowLength))
+                return String(text.prefix(Self.rowLength))
+            }
+        }
+        var key: String { fields.joined() }
         var canSubmit: Bool {
             rows.indices.allSatisfy { rows[$0].count == Self.rowLength && issue(in: $0) == nil }
         }
@@ -38,33 +62,64 @@
         /// A long part continues in the next rows only if they are empty and its first row is
         /// valid. Returns the row that the user enters next.
         mutating func enter(_ text: String, in row: Int) -> Int {
-            let length = rows.count * Self.rowLength
             var entry = text.filter { !$0.isWhitespace }
-            if entry.count == rows[row].count + length, entry.hasPrefix(rows[row]) {
-                entry.removeFirst(rows[row].count)
-            }
+            let old = fields[row]
+            let isRepeated = last == Entry(text: entry, row: row) || entry == old
+            last = Entry(text: entry, row: row)
+            guard !isRepeated else { return next(after: row) }
+            let extends = entry.hasPrefix(old)
+            let isLast = fields[(row + 1)...].allSatisfy(\.isEmpty)
+            let isOneStep = extends || entry == old.dropLast()
+            if !isLast || !isOneStep { separate() }
+            let length = fields.count * Self.rowLength
+            if extends, entry.count == old.count + length { entry.removeFirst(old.count) }
             let isWholeKey = entry.count >= length
+            let isTyped = entry.dropLast() == old && old.count >= Self.rowLength
+            if !isWholeKey, isTyped || !continued.isDisjoint(with: [row - 1, row]) {
+                fields[row] = entry
+                continueRows(from: row)
+                return next(after: row)
+            }
+            separate()
             let continues =
-                Self.invalid(entry.prefix(Self.rowLength)) == nil
-                && rows[(row + 1)...].allSatisfy(\.isEmpty)
-            guard entry.count > Self.rowLength, isWholeKey || continues else {
-                rows[row] = entry
+                isLast && entry.count > Self.rowLength
+                && Self.invalid(entry.prefix(Self.rowLength)) == nil
+            guard isWholeKey || continues else {
+                fields[row] = entry
                 return next(after: row)
             }
             var rest = entry[...]
-            for index in (isWholeKey ? 0 : row)..<rows.count {
-                let part = index == rows.count - 1 ? rest : rest.prefix(Self.rowLength)
-                rows[index] = String(part)
+            for index in (isWholeKey ? 0 : row)..<fields.count {
+                let part = index == fields.count - 1 ? rest : rest.prefix(Self.rowLength)
+                fields[index] = String(part)
                 rest = rest.dropFirst(part.count)
             }
             return next(after: row)
         }
 
-        /// Only an empty row, because the system clears a hidden field that gets new characters.
+        /// Gives each field the text of its row. A correction then changes only one row.
+        private mutating func separate() {
+            fields = rows
+            continued = []
+        }
+
+        /// An invalid character stays in its row, so that the error names the row of its field.
+        private mutating func continueRows(from row: Int) {
+            continued = continued.filter { $0 < row }
+            for index in row..<(fields.count - 1) {
+                let text = rows[index]
+                guard text.count > Self.rowLength, Self.invalid(text) == nil,
+                    fields[(index + 1)...].allSatisfy(\.isEmpty)
+                else { return }
+                continued.insert(index)
+            }
+        }
+
+        /// Only an empty field, because the system clears a hidden field that gets new characters.
         private func next(after row: Int) -> Int {
             guard rows[row].count == Self.rowLength, issue(in: row) == nil,
                 let next = rows[row...].firstIndex(where: { $0.count < Self.rowLength }),
-                rows[next].isEmpty
+                fields[next].isEmpty
             else { return row }
             return next
         }
@@ -141,13 +196,19 @@
             .accessibilityIdentifier("archive.key.entry.\(index + 1)")
         }
 
+        /// The focus moves after the current characters. During fast typing, the system can ignore a
+        /// move, and the full field keeps the focus.
         private func text(_ index: Int) -> Binding<String> {
             Binding {
-                draft.rows[index]
+                draft.fields[index]
             } set: { entry in
                 let old = draft.rows.indices.map { draft.issue(in: $0) }
                 let next = draft.enter(entry, in: index)
-                if focused == index, next != index { focused = next }
+                if next != index {
+                    Task { @MainActor in
+                        if focused == index { focused = next }
+                    }
+                }
                 for row in draft.rows.indices {
                     guard let issue = draft.issue(in: row), issue != old[row] else { continue }
                     AccessibilityNotification.Announcement(

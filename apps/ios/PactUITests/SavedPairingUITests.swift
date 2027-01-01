@@ -119,13 +119,13 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         app.terminate()
     }
 
-    /// Audits the page without a scroll. The page is longer than two screens, so a scroll of
-    /// `auditInClearView` puts other rows below the bars, and they fail there. This audit ignores
-    /// the contrast of an element that is not fully between the bars. `checkInClearView` checks that
-    /// each row of `upperRows` and `lowerRows` is there at its stop. The row "Contact details and
-    /// history" is near the tab bar after the pairing, thus it has a stop of its own. The scroll
-    /// to the new contact can move `upperRows` below the navigation bar, so the test first drags
-    /// the page to its start.
+    /// Audits the page without a scroll, except after a contrast issue without an element. The page
+    /// is longer than two screens, so a scroll of `auditInClearView` puts other rows below the
+    /// bars, and they fail there. This audit ignores the contrast of an element that is not fully
+    /// between the bars. `checkInClearView` checks that each row of `upperRows` and `lowerRows` is
+    /// there at its stop. The row "Contact details and history" is near the tab bar after the
+    /// pairing, thus it has a stop of its own. The scroll to the new contact can move `upperRows`
+    /// below the navigation bar, so the test first drags the page to its start.
     @MainActor
     func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws {
         Self.waitUntilDrawn(app.windows.firstMatch)

@@ -70,7 +70,8 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         capture(app, name: "pairing-\(step)-\(configuration.name)")
         try auditInClearView(app) { issue in
             if issue.element == nil {
-                return self.isPairingHintReport(issue, app, step, configuration)
+                return step == "inbox"
+                    && TrialInboxUITests.isPairingHintReport(issue, app, configuration)
             }
             return Self.isMeasuredClippedReport(
                 issue,
@@ -534,28 +535,5 @@ extension TrialPairingUITests {
         tap(app, "pairing.review.confirm")
         XCTAssertTrue(element(app, "pairing.show.done").waitForExistence(timeout: Self.timeout))
         app.terminate()
-    }
-}
-
-extension TrialPairingUITests {
-    /// In Russian, the audit of the empty inbox reports "Text clipped" without an element. The
-    /// report is for the pairing hint: with a hint of one line and the same button, the audit has
-    /// no report. The check ignores it only if the frame of the hint holds the text in full.
-    @MainActor
-    fileprivate func isPairingHintReport(
-        _ issue: XCUIAccessibilityAuditIssue,
-        _ app: XCUIApplication,
-        _ step: String,
-        _ configuration: FlowConfiguration
-    ) -> Bool {
-        let hint = element(app, "inbox.noContact")
-        return step == "inbox" && issue.auditType == .textClipped
-            && configuration.russian && !configuration.largeText && hint.exists
-            && TrialInboxUITests.holdsText(
-                hint.label,
-                in: hint.frame,
-                window: app.windows.firstMatch.frame,
-                largeText: false
-            )
     }
 }

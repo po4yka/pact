@@ -79,6 +79,27 @@ nonisolated final class AuditSupportTests: XCTestCase {
         )
     }
 
+    /// The pinned button covers a pale text, and the move for this text brings a second pale text
+    /// from below the screen behind the button. Each text fails the audit in clear view.
+    @MainActor
+    func testAPaleTextThatTheMoveBringsBehindAPinnedButtonFailsTheAudit() throws {
+        let app = launch("pinnedButton")
+        let button = app.buttons["inbox.endSession"]
+        XCTAssertTrue(button.waitForExistence(timeout: Self.timeout))
+        let first = app.staticTexts["Pale text behind the button"]
+        XCTAssertTrue(Self.fadedArea(of: button).intersects(first.frame))
+        let second = app.staticTexts["Pale text below the screen"]
+        XCTAssertGreaterThan(second.frame.minY, button.frame.maxY)
+        let failures = try auditFailures(app, for: .contrast)
+        for text in [first, second] {
+            XCTAssertTrue(
+                failures.contains { $0.hasPrefix("Contrast") && $0.hasSuffix("(\(text.label))") },
+                "The audit fails \(text.label): \(failures)"
+            )
+        }
+        XCTAssertFalse(failures.contains { $0.contains("no audit in clear view") }, "\(failures)")
+    }
+
     /// The band of the scroll edge effect below the navigation bar is 16 pt high. A pale text
     /// that starts 15 pt below the bar is in the band, and the exclusion applies. A pale text
     /// that starts 17 pt below the bar is not in the band, and it fails the audit.

@@ -120,6 +120,12 @@
             return try await run { try $0.decide(operationId: operation.bytes, decision: value) }
         }
 
+        func approveWithoutBiometricKey(_ operation: OperationID)
+            async throws(TrialFailure) -> Data
+        {
+            try await run { try $0.approveWithoutBiometricKey(operationId: operation.bytes) }
+        }
+
         func accept(reply: Data) async throws(TrialFailure) -> ApprovalOutcome {
             try await run { ApprovalOutcome(try $0.accept(reply: reply)) }
         }
@@ -371,20 +377,6 @@
             switch decision {
             case .approve: self = .approve
             case .decline: self = .decline
-            }
-        }
-    }
-
-    extension ApprovalIntent {
-        init(_ intent: TrialIntentKind) {
-            switch intent {
-            case .contactCheck: self = .contactCheck
-            case .claimConfirmation: self = .claimConfirmation
-            case .detailsConfirmation: self = .detailsConfirmation
-            case .paymentOpinion: self = .paymentOpinion
-            case .actionApproval: self = .actionApproval
-            case .deviceAdmission: self = .deviceAdmission
-            case .deviceRevocation: self = .deviceRevocation
             }
         }
     }
