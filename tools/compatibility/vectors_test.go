@@ -12,7 +12,7 @@ import (
 	"crypto/sha3"
 	"crypto/sha512"
 	"encoding/asn1"
-	"encoding/base64"
+	"encoding/base32"
 	"encoding/hex"
 	"flag"
 	"math/big"
@@ -506,7 +506,7 @@ func newRemoteOffer(t *testing.T, phone remotePhone, pairing, nonce, member, rou
 	for _, d := range listed {
 		entries = append(entries, array(d.device, d.bundleHash, cborUint(1), cborUint(1)))
 	}
-	state := array(tstr("Pact/TrustState/1"), array(cborUint(1), bstr(digest512(identity)), id(0), array(entries...)))
+	state := array(tstr("Pact/TrustState/1"), array(cborUint(uint64(len(listed))), bstr(digest512(identity)), id(0), array(entries...)))
 	offer := array(tstr("Pact/PairingOffer/1"), id(pairing), id(nonce), id(member), id(route), phone.bundleHash, tstr(name), biometricHash)
 	return remoteOffer{phone, pairing, nonce, member, route, name, biometric, state, identity, offer}
 }
@@ -531,7 +531,7 @@ func (o remoteOffer) commitment(code uint64) []byte {
 }
 
 func commitmentText(commitment []byte) string {
-	return "pactpair1:" + base64.RawURLEncoding.EncodeToString(commitment)
+	return "pactpair1:" + base32.StdEncoding.WithPadding(base32.NoPadding).EncodeToString(commitment)
 }
 
 func remoteFile(kind uint64, items ...[]byte) []byte {
@@ -585,10 +585,9 @@ func remoteVectors(t *testing.T) []vector {
 	toResponder, toInitiator := initiator.commitment(5), responder.commitment(6)
 	text := commitmentText(toResponder)
 	body := strings.TrimPrefix(text, "pactpair1:")
-	alphabet := "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+	alphabet := "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
 	last := strings.IndexByte(alphabet, text[len(text)-1])
 	changedAt := func(index int, symbol byte) string { return text[:index] + string(symbol) + text[index+1:] }
-	replaced := func(symbol, with byte) string { return changedAt(strings.IndexByte(text, symbol), with) }
 	other := byte('A')
 	if text[120] == other {
 		other = 'B'
@@ -608,9 +607,10 @@ func remoteVectors(t *testing.T) []vector {
 		message("to the responder: another prefix", "malformed", "pactpair2:"+body),
 		message("to the responder: message of 4 KiB", "ok", text+" "+strings.Repeat("a", 4095-len(text))),
 		message("to the responder: message above 4 KiB", "malformed", text+" "+strings.Repeat("a", 4096-len(text))),
-		message("to the responder: plus for minus", "malformed", replaced('-', '+')),
-		message("to the responder: slash for underscore", "malformed", replaced('_', '/')),
-		message("to the responder: padding", "malformed", text+"=="),
+		message("to the responder: message above 4 KiB in fewer characters", "malformed", text+" "+strings.Repeat("я", (4098-len(text))/2)),
+		message("to the responder: small letters", "malformed", "pactpair1:"+strings.ToLower(body)),
+		message("to the responder: character outside base32", "malformed", changedAt(120, '1')),
+		message("to the responder: padding", "malformed", text+"==="),
 		message("to the responder: unused bit", "malformed", changedAt(len(text)-1, alphabet[last+1])),
 		message("to the responder: code of the pairing in person", "malformed", commitmentText(initiator.commitment(1))),
 		message("to the responder: code of the device admission", "malformed", commitmentText(initiator.commitment(3))),
@@ -847,7 +847,7 @@ func TestProtocolVectors(t *testing.T) {
 		"# A text row is read with the offer file of its writer. The row \"file with short items\" has only the layout of a file.\n"+
 		"# The responder of the refused confirmations used a relationship_id of 32 bytes 0x67, and a contact of it has 32 bytes 0x68.\n"+
 		"# The stored contact of the contact rows has the values of the row \"file initiator offer\".\n"+
-		"# An end row has UTC, elapsed milliseconds and boot at the creation of the offer, the last stored UTC, then UTC, elapsed milliseconds and boot now.",
+		"# An end row has UTC, elapsed milliseconds and boot at the start of the exchange, the last stored UTC, then UTC, elapsed milliseconds and boot now.",
 		render(remote)+ends)
 	checkFile(t, "signatures.txt", "Named values, then cases: name, outcome and message, P-256 and ML-DSA-87 values.",
 		signatureVectors(t))
