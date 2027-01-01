@@ -288,15 +288,18 @@ func seq(from, to int) []int {
 	return out
 }
 
-func responseVectors() []vector {
+func response(decision, usage uint64, signer, device, trustHead []byte) []byte {
 	request := array(requestParts(numbered(requestFields(1, cborMap())))...)
+	body := numbered([][]byte{
+		cborUint(1), id(0x11), id(0x22), bstr(digest512(request)), id(0x33), cborUint(7),
+		device, cborUint(5), id(0x66), cborUint(decision), hash(0x77), cborUint(1), null,
+	})
+	return signedObject(2, usage, signer, device, id(0x03), id(0x66), trustHead, messagePayload(body))
+}
+
+func responseVectors() []vector {
 	reply := func(decision, usage uint64, signer byte) []byte {
-		body := numbered([][]byte{
-			cborUint(1), id(0x11), id(0x22), bstr(digest512(request)), id(0x33), cborUint(7),
-			id(0x08), cborUint(5), id(0x66), cborUint(decision), hash(0x77), cborUint(1), null,
-		})
-		return signedObject(2, usage, hash(signer), id(0x08), id(0x03), id(0x66),
-			array(cborUint(4), hash(0xaa)), messagePayload(body))
+		return response(decision, usage, hash(signer), id(0x08), array(cborUint(4), hash(0xaa)))
 	}
 	return []vector{
 		{"approve", "ok", reply(1, 2, 0x07)},

@@ -132,6 +132,10 @@ func trustEventVectors(t *testing.T) []vector {
 	zero := bstr(make([]byte, 32))
 	addressed := signedObject(4, 1, b.signingHash(1), b.id, member, zero, head.item(), array(cborUint(1), bstr(selfHash)))
 
+	finger := newDeviceSigner(t, 25, 26)
+	biometric := compositeBundle(t, finger, 4)
+	biometricHash := bstr(digest512(array(tstr("Pact/SigningBundle/1"), b.bundleHash, cborUint(4), biometric)))
+
 	reserved := func(change func(*trustEvent)) []byte {
 		e := revocation
 		change(&e)
@@ -191,6 +195,11 @@ func trustEventVectors(t *testing.T) []vector {
 			member, a.bundleHash, a.bundleHash, head.hash, array(cborUint(0), cborUint(1)), name)},
 		{"admission challenge", "value", challenge},
 		{"admission confirmation", "ok", confirmation},
+
+		{"biometric bundle of B", "value", biometric},
+		{"biometric bundle of B with its approval keys", "invalid", compositeBundle(t, b.approval, 4)},
+		{"approval with the biometric key of B", "ok",
+			signedPayload(t, finger, response(1, 4, biometricHash, b.id, head.item()))},
 	}
 }
 
@@ -201,6 +210,6 @@ func TestProtocolVectorsOfTrustEvents(t *testing.T) {
 			t.Fatalf("%s is not canonical", v.name)
 		}
 	}
-	checkFile(t, "trust-events.txt", "Name, outcome and item of the trust events, the self-revocation and the admission.",
+	checkFile(t, "trust-events.txt", "Name, outcome and item of the trust events, the self-revocation, the admission and the biometric key.",
 		render(values))
 }

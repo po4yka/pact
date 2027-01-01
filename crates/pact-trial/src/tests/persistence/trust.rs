@@ -3,17 +3,24 @@
 use super::{Ordering, Phone, TrialIntent, TrialStore, draft};
 use crate::{TrialIntentKind as Kind, TrialTrustHistory};
 
-struct Family {
-    primary: Phone,
-    secondary: Phone,
-    observer: Phone,
-    peer: Vec<u8>,
+pub(super) struct Family {
+    pub(super) primary: Phone,
+    pub(super) secondary: Phone,
+    pub(super) observer: Phone,
+    /// The relationship of the secondary device and the observer.
+    pub(super) peer: Vec<u8>,
 }
 
 impl Family {
     fn setup() -> Self {
+        Self::with_biometric_key(None)
+    }
+
+    /// A family whose secondary device has the biometric key of `seed` at its pairings.
+    pub(super) fn with_biometric_key(seed: Option<u8>) -> Self {
         let primary = Phone::new(1);
         let secondary = Phone::new(2);
+        *secondary.hooks.biometric.lock().unwrap() = seed;
         let observer = Phone::new(3);
         observer.open().create_identity(super::name("Carol"));
         let id = primary.link(&secondary).unwrap();
@@ -40,7 +47,7 @@ impl Family {
         }
     }
 
-    fn change(&self, permission: &str) -> Vec<u8> {
+    pub(super) fn change(&self, permission: &str) -> Vec<u8> {
         let h = history(&self.primary);
         self.primary
             .open()
