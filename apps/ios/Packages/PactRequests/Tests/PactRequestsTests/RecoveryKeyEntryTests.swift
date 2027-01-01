@@ -29,17 +29,22 @@
 
         @Test func aLongPartContinuesOnlyInEmptyRows() {
             var draft = RecoveryKeyDraft()
-            #expect(draft.enter(Self.rows[0] + "b1", in: 0) == 0)
-            #expect(draft.rows == [Self.rows[0], "b1", "", ""])
+            for _ in 0..<2 {
+                #expect(draft.enter(Self.rows[0] + "b1", in: 0) == 0, "SwiftUI sets it twice")
+                #expect(draft.rows == [Self.rows[0], "b1", "", ""])
+            }
             #expect(draft.enter(Self.rows[0] + "7", in: 0) == 0)
             #expect(draft.rows[1] == "b1", "The entered rows stay")
             #expect(draft.issue(in: 0) == .rowTooLong)
         }
 
         @Test func aPasteAfterTypedCharactersGivesOnlyTheKey() {
-            var draft = draft("9c41")
-            _ = draft.enter("9c41" + Self.key, in: 0)
-            #expect(draft.rows == Self.rows)
+            for row in 0..<4 {
+                var draft = RecoveryKeyDraft()
+                _ = draft.enter("9c41", in: row)
+                for _ in 0..<2 { _ = draft.enter("9c41" + Self.key, in: row) }
+                #expect(draft.rows == Self.rows, "SwiftUI sets the text twice")
+            }
         }
 
         @Test func anInvalidRowDoesNotContinueInTheNextRow() {
@@ -55,6 +60,81 @@
             #expect(draft.enter(Self.rows[1], in: 1) == 3)
             #expect(draft.enter(Self.rows[3], in: 3) == 3)
             #expect(draft.canSubmit)
+        }
+
+        /// Types `text` after the characters of the field of `row`. SwiftUI sets each text twice.
+        private func type(_ text: String, in row: Int, of draft: inout RecoveryKeyDraft) -> Int {
+            var next = row
+            for count in 1...text.count {
+                let entry = draft.fields[row] + text.dropFirst(count - 1).prefix(1)
+                for _ in 0..<2 { next = draft.enter(entry, in: row) }
+            }
+            return next
+        }
+
+        @Test(arguments: [0, 1, 4, 20])
+        func charactersTypedBeforeTheFocusMovesStay(late: Int) {
+            var draft = RecoveryKeyDraft()
+            var rest = Self.key[...]
+            var row = 0
+            while !rest.isEmpty {
+                let missing = RecoveryKeyDraft.rowLength - draft.rows[row].count
+                let part = rest.prefix(missing + (row < 3 ? late : 0))
+                rest = rest.dropFirst(part.count)
+                row = type(String(part), in: row, of: &draft)
+                #expect(draft.key == Self.key.prefix(Self.key.count - rest.count))
+                #expect(draft.rows.indices.allSatisfy { draft.issue(in: $0) == nil })
+            }
+            #expect(draft.rows == Self.rows && draft.canSubmit)
+        }
+
+        /// The first characters of row 2 are in the field of row 1, and the others in its own field.
+        private func draftWithLateCharacters(_ late: String, then own: String) -> RecoveryKeyDraft {
+            var draft = RecoveryKeyDraft()
+            _ = type(Self.rows[0] + late, in: 0, of: &draft)
+            if !own.isEmpty { _ = type(own, in: 1, of: &draft) }
+            #expect(draft.rows == [Self.rows[0], late + own, "", ""])
+            return draft
+        }
+
+        /// The system clears a field at the first edit after the user returns to it.
+        @Test func aCorrectionAfterFastTypingChangesOneRow() {
+            for (late, own) in [("b", "1704"), ("b170", "4"), ("b", "")] {
+                var draft = draftWithLateCharacters(late, then: own)
+                _ = draft.enter("", in: 0)
+                _ = type(Self.rows[0], in: 0, of: &draft)
+                #expect(draft.rows == [Self.rows[0], late + own, "", ""])
+            }
+            var draft = draftWithLateCharacters("b", then: "1704")
+            _ = draft.enter(Self.rows[0], in: 0)
+            #expect(draft.rows == [Self.rows[0], "b1704", "", ""], "A pasted row")
+            draft = draftWithLateCharacters(Self.rows[1], then: "")
+            _ = type("6e", in: 2, of: &draft)
+            _ = draft.enter("c", in: 1)
+            #expect(draft.rows == [Self.rows[0], "c", "6e", ""])
+        }
+
+        @Test func aCorrectionCanRepeatTheCharacterOfTheNextRow() {
+            var draft = draft(Self.rows[0], "b")
+            _ = draft.enter("", in: 0)
+            _ = type("9c41e07b", in: 0, of: &draft)
+            #expect(draft.rows == ["9c41e07b", "b", "", ""])
+        }
+
+        @Test func aDeletionRemovesOneCharacterAndAClearedFieldClearsItsRow() {
+            var draft = draftWithLateCharacters("b17", then: "0")
+            _ = draft.enter("", in: 1)
+            #expect(draft.rows[1] == "b17", "The user deleted one character")
+            draft = draftWithLateCharacters("b17", then: "04")
+            _ = draft.enter("", in: 1)
+            #expect(draft.rows[1].isEmpty, "The system cleared the field")
+        }
+
+        @Test func aLateInvalidCharacterStaysInItsRow() {
+            var draft = draft(Self.rows[0])
+            _ = type("bG", in: 0, of: &draft)
+            #expect(draft.issue(in: 0) == .character(18))
+            #expect(draft.rows[1].isEmpty)
         }
 
         @Test(arguments: ["G", "A", "а", "٣", "-", "e\u{301}"])
