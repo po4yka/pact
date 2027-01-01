@@ -2,7 +2,7 @@
 
 //! What a device stores about one identity, and the transitions of its trust state (`docs/ARCHITECTURE.md` §11.2 and §11.9).
 
-use pact_types::{ErrorCategory, KeyBundleHash, KeyPurpose, MemberReference};
+use pact_types::{DeviceId, ErrorCategory, KeyBundleHash, KeyPurpose, MemberReference};
 
 use crate::signed::Endorsement;
 use crate::{
@@ -198,20 +198,35 @@ impl Identity {
     }
 
     /// The total length of the envelopes that changed this record.
-    #[must_use]
-    pub const fn size(&self) -> usize {
+    pub(crate) const fn size(&self) -> usize {
         self.size
+    }
+
+    /// The number of the envelopes that changed this record.
+    pub(crate) fn events(&self) -> usize {
+        self.history
+            .len()
+            .saturating_add(usize::from(self.conflict))
     }
 
     /// Whether a later record of this identity takes trust away: a conflict, a mark, or a permission that a device does not have any more.
     pub(crate) fn loses(&self, later: &Self) -> bool {
         later.conflict != self.conflict
             || later.marks != self.marks
-            || self.state.devices.iter().any(|old| {
-                later.state.device(old.device).is_none_or(|new| {
-                    old.management > new.management || !new.approval.covers(old.approval)
-                })
+            || self
+                .state
+                .devices
+                .iter()
+                .any(|entry| self.reduces(entry.device, later))
+    }
+
+    /// Whether a device has a permission that it does not have in a later record of this identity.
+    pub(crate) fn reduces(&self, device: DeviceId, later: &Self) -> bool {
+        self.state.device(device).is_some_and(|old| {
+            later.state.device(device).is_none_or(|new| {
+                (old.management && !new.management) || !new.approval.covers(old.approval)
             })
+        })
     }
 
     /// The bundle hashes with an accepted self-revocation.

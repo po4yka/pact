@@ -58,9 +58,9 @@ pub struct Selection {
     pub approval: ApprovalPermission,
 }
 
-/// A mark or a conflict does not change the state hash, so each step of the admitting device checks them.
+/// A mark, a conflict or an event without space does not change the state hash, so each step of the admitting device checks them.
 fn usable(identity: &Identity) -> Result<(), ErrorCategory> {
-    if identity.is_conflicted() || identity.marked().next().is_some() {
+    if identity.is_conflicted() || identity.is_behind() || identity.marked().next().is_some() {
         return Err(ErrorCategory::StaleState);
     }
     Ok(())

@@ -198,36 +198,40 @@ fn an_anchor_is_stored_once_and_belongs_to_one_person() {
     store(&boris()).unwrap();
 }
 
-/// The mark is on the bundle. The new device of the vectors belongs to two persons here: one admitted it, and the other paired with it. The policy of one person is sufficient.
-#[test]
-#[cfg_attr(miri, ignore = "Miri cannot run SQLite")]
-fn a_self_revocation_has_an_effect_for_each_person_with_the_device() {
-    let device = core(NEW);
+/// A self-revocation of the new device of the vectors.
+pub(super) fn of_the_new_device() -> Vec<u8> {
     let head = (
         pact_types::TrustStateVersion::new(1).unwrap(),
         state("state").hash(DOMAIN).unwrap(),
     );
-    let message = self_revocation_input(DOMAIN, &device, head).unwrap();
+    let message = self_revocation_input(DOMAIN, &core(NEW), head).unwrap();
     let signed = vectors::sign(vectors::NEW, &message);
-    let event = SelfRevocation::new(DOMAIN, signed)
-        .unwrap()
-        .encode()
-        .unwrap();
-    let store = |phone: &Phone, self_revocation| {
-        let policy = IdentityPolicy { self_revocation };
-        let state = TrustState {
-            policy: policy.hash(DOMAIN).unwrap(),
-            ..first_state(vec![entry(&device)])
-        };
-        let member = MemberReference::from_bytes([0xee; 32]);
-        let stranger = party(member, device.clone(), state, policy);
-        store_contact(&phone.vault, &stranger, relationship("s"), "s", NOW)
-    };
+    let event = SelfRevocation::new(DOMAIN, signed).unwrap();
+    event.encode().unwrap()
+}
 
+/// Stores another person with the new device of the vectors.
+pub(super) fn pair_stranger(phone: &Phone, self_revocation: bool) -> Result<()> {
+    let device = core(NEW);
+    let policy = IdentityPolicy { self_revocation };
+    let state = TrustState {
+        policy: policy.hash(DOMAIN).unwrap(),
+        ..first_state(vec![entry(&device)])
+    };
+    let member = MemberReference::from_bytes([0xee; 32]);
+    let stranger = party(member, device, state, policy);
+    store_contact(&phone.vault, &stranger, relationship("s"), "s", NOW)
+}
+
+/// The mark is on the bundle. The new device of the vectors belongs to two persons here: one admitted it, and the other paired with it. The policy of one person is sufficient.
+#[test]
+#[cfg_attr(miri, ignore = "Miri cannot run SQLite")]
+fn a_self_revocation_has_an_effect_for_each_person_with_the_device() {
+    let event = of_the_new_device();
     for path in [true, false] {
         let mut phone = Phone::paired();
         phone.receive(&item("admission")).unwrap();
-        store(&phone, path).unwrap();
+        pair_stranger(&phone, path).unwrap();
         assert_eq!(phone.access("s"), Access::Active);
         assert_eq!(phone.receive(&event), Ok(Received::Applied));
         phone.restart();
@@ -243,10 +247,10 @@ fn a_self_revocation_has_an_effect_for_each_person_with_the_device() {
     let phone = Phone::paired();
     phone.receive(&item("admission")).unwrap();
     assert_eq!(phone.receive(&event), Ok(Received::Applied));
-    assert_eq!(store(&phone, true), Err(INVALID));
+    assert_eq!(pair_stranger(&phone, true), Err(INVALID));
 
     let phone = Phone::empty();
-    store(&phone, true).unwrap();
+    pair_stranger(&phone, true).unwrap();
     assert_eq!(phone.receive(&event), Ok(Received::Applied));
     phone.pair(A);
     assert_eq!(phone.receive(&item("admission")), Err(INVALID));

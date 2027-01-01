@@ -13,7 +13,7 @@ mod self_revocation;
 mod signed;
 mod state;
 
-pub use book::{Pin, Received, TrustBook};
+pub use book::{Pin, Received, Share, TrustBook};
 pub use bundle::{DeviceKeyBundle, SigningKeys};
 pub use domain::Domain;
 pub use event::{Envelope, EventKind, TrustEvent};

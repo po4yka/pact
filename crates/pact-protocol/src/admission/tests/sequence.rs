@@ -2,6 +2,8 @@
 
 //! The admission from the first code to the record of each device.
 
+use pact_trust::{Pin, TrustBook};
+
 use super::*;
 
 fn grant_of(admission: &Admission) -> Grant {
@@ -270,6 +272,34 @@ fn a_mark_after_the_start_stops_the_admission() {
     let stale = Some(ErrorCategory::StaleState);
     assert_eq!(admission.package(&own).err(), stale);
     assert_eq!(admission.event(&own, [0x75; 32], &evidence).err(), stale);
+}
+
+/// The store could not keep an event that takes trust away from this device. The state hash is the same.
+#[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
+fn an_event_without_space_stops_the_admission() {
+    let pin = Pin {
+        own: Some(core("core A").device),
+        member: member(),
+        policy: policy(),
+        state: state("state"),
+        cores: ["core A", "core B", "core C"].map(core).to_vec(),
+    };
+    let record = TrustBook::default().pin(pin).unwrap().unwrap();
+    let mut behind = Writer::default();
+    behind.array(2).unwrap();
+    behind.uint(5).unwrap();
+    behind.bytes(member().as_bytes()).unwrap();
+    let book = TrustBook::replay([record.as_slice(), &behind.finish()]).unwrap();
+    let (own, _) = book.own().unwrap();
+    assert!(own.is_behind());
+
+    let admission = start(&identity(), "core A").unwrap();
+    let evidence = verified(&admission);
+    let stale = Some(ErrorCategory::StaleState);
+    assert_eq!(start(own, "core A").err(), stale);
+    assert_eq!(admission.package(own).err(), stale);
+    assert_eq!(admission.event(own, [0x75; 32], &evidence).err(), stale);
 }
 
 #[test]

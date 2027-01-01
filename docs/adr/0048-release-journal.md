@@ -37,9 +37,10 @@ The [trust store](../../crates/pact-protocol/src/trust.rs) is the only code that
 - **Effect on contacts.** The same transaction writes a trust change for each contact whose trust head or access is different. A revoked device gets the access "revoked". A conflict gives the access "suspended" to each device of the person, and no event of version 1 ends it. The own identity has the same effect on all contacts: if another own device revokes this phone, each relationship ends. Thus the existing checks of the journal refuse a new request, an answer and a repeat delivery.
 - **No record.** A duplicate, an event that the device cannot verify, and each envelope after a conflict change nothing and use no space. The device does not verify an envelope after a conflict.
 - **Mark.** The mark of a self-revocation is on the bundle of the device. If the policy of one person with this device permits the event, the mark has an effect for each stored person with this device. The store then refuses a pairing or an admission of this device for another person.
-- **Full journal.** An event can be valid while its record has no space. The store then does not keep the event, and the result tells the user. If the event takes no trust away, for example an admission, nothing changes, as if the event did not arrive. The store accepts the same bytes again when the journal has space. If the event takes trust away, the same transaction suspends or ends each relationship that it concerns, and a short record marks the identity. An identity with this mark is suspended permanently, also for a device that pairs later. The journal has a reserve for these changes, so a full journal cannot stop a loss of trust. The only part without a reserve is the mark of a person who has no active relationship.
-- **Own identity.** An event of the own identity takes trust away if it revokes this phone or causes a conflict. Then the rule applies to all contacts.
-- **Share of a contact.** The envelopes of one contact use at most 300,000 bytes of the journal. After that, the rule for a full journal applies to this contact. Thus one contact with the management permission cannot use the space of the others.
+- **Full journal.** An event can be valid while its record has no space. The store then does not keep the event, and the result tells the user. If the event takes trust away, the same transaction suspends or ends each relationship that it concerns, and a short record marks the person. A person with this mark is suspended permanently, also for a device that pairs later. The journal has a reserve for these changes and for the mark. Only the mark of a person without an active relationship has no reserve.
+- **Event without a loss of trust.** If the journal is full and the event takes no trust away, for example an admission, nothing changes, as if the event did not arrive. Each later event of this person, also a revocation, is then stale until the store has the missing event. The user must make space and give the events again in their order. A cleanup makes space for bytes, but it does not decrease the number of entries.
+- **Own identity.** An event of the own identity takes trust away if it revokes this phone, takes a permission from it or causes a conflict. Then the rule applies to all contacts. An event about another own device is an event without a loss of trust.
+- **Share of a contact.** The events of one contact use at most 300,000 bytes and 128 entries of the journal. An event uses one entry, and one more for each paired device of the contact. An event above this share suspends the contact permanently, also if it takes no trust away. The store can never keep this event, so it could not accept a later revocation. A self-revocation has no share, because its number is limited by the number of devices.
 - **Waiting list.** A self-revocation of an unknown device waits, also after a restart, and applies in the transaction that stores the device. The list has at most 16 entries. `trust::delete_waiting` deletes the entry that the user selects. The deletion is a further record, so it frees a place in the list and no space in the journal.
 - **Responder set.** `trust::responder` computes the [responder set hash](../../protocol/schemas/trust.md#responder-set) from the own stored bundle. The request check compares it with the value in the request. `trust::responder` gives no value if the own identity does not trust this phone or does not permit the intent.
 
@@ -51,7 +52,7 @@ A trust record is one of these arrays in canonical CBOR. The journal limits it t
 | `[2, envelope, core]` | An accepted trust event, or the event that caused a conflict. `core` is the bundle core of an admitted device or null |
 | `[3, self-revocation]` | An accepted or waiting self-revocation |
 | `[4, self-revocation]` | The user deleted this waiting entry |
-| `[5, member]` | An event of this person took trust away, and its record had no space |
+| `[5, member]` | The store does not have an event of this person that took trust away or was above the share |
 
 These parts do not exist yet:
 
@@ -59,7 +60,7 @@ These parts do not exist yet:
 - The store has no "Replace the contact" and no change of the own identity to the identity of another device. Thus no function ends the conflict of a stored person.
 - No code applies the reactions of [ARCHITECTURE.md §11.4](../ARCHITECTURE.md#114-limit-of-offline-revocation) to the trust head of a message.
 - A contact device is active if it has one of the two permissions. The store does not check the approval permission of a contact device for the intent of an answer. The caller must do this.
-- Some contacts together can still fill the journal with valid events. The device then accepts no new contact and no new request. It continues to end trust.
+- Some contacts together can still fill the journal with valid events. The device then accepts no new contact and no new request. It continues to end trust as described in "Full journal".
 - The journal stores no biometric key. Thus the check of an admission cannot compare the new device with the biometric keys of other persons.
 
 ## Clock continuity

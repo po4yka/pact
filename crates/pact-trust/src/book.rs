@@ -38,6 +38,15 @@ pub struct Pin {
     pub cores: Vec<DeviceKeyBundle>,
 }
 
+/// The part of the store that the trust events of one contact can use.
+#[derive(Clone, Copy, Debug)]
+pub struct Share {
+    /// The total length of the envelopes.
+    pub bytes: usize,
+    /// The entries: one for each event, and one for its change of each paired device.
+    pub entries: usize,
+}
+
 /// What a trust event or a self-revocation did.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Received {
@@ -53,7 +62,7 @@ pub enum Received {
     Waiting,
     /// As [`Self::Waiting`], but the list is full. The book does not keep the self-revocation.
     WaitingListFull,
-    /// The input is valid, but its record has no space in the store. The store does not keep it. If it takes trust away, the store suspends or ends the relationships that it concerns.
+    /// The input is valid, but its record has no space in the store. The store does not keep it. If it takes trust away, or if the contact used its [`Share`], the store suspends or ends the relationships that it concerns.
     NoSpace,
 }
 
@@ -388,24 +397,42 @@ impl TrustBook {
         })
     }
 
-    /// The largest total length of the envelopes that the book keeps for one contact.
+    /// Whether an event that an earlier book does not have takes a contact above its share.
     #[must_use]
-    pub fn largest_contact(&self) -> usize {
-        self.identities
+    pub fn exceeds(&self, earlier: &Self, share: Share) -> bool {
+        earlier
+            .identities
             .iter()
-            .filter(|identity| !self.is_own(identity.member()))
-            .map(Identity::size)
-            .max()
-            .unwrap_or_default()
+            .zip(&self.identities)
+            .any(|(old, new)| self.above(old, new, share))
     }
 
-    /// Records that the store cannot keep the event that makes `next` from this book. The result is a record for each identity that is then [behind](Identity::is_behind): a contact if the event takes trust away, and the own identity if it takes trust away from this device. Each other event gives no record, because its absence is the same as a late delivery.
+    fn above(&self, old: &Identity, new: &Identity, share: Share) -> bool {
+        let member = new.member();
+        let devices = self.paired.iter().filter(|(paired, _)| *paired == member);
+        let entries = new
+            .events()
+            .saturating_mul(devices.count().saturating_add(1));
+        !self.is_own(member)
+            && new.events() > old.events()
+            && (new.size() > share.bytes || entries > share.entries)
+    }
+
+    /// Records that the store cannot keep the event that makes `next` from this book. The result has a record for each person who is then [behind](Identity::is_behind): a contact if the event takes trust away or is above the share, and the own identity if the event takes trust or a permission away from this device. Each other event gives no record, because its absence is the same as a late delivery.
     ///
     /// # Errors
     ///
     /// The errors of the encoding.
-    pub fn fall_behind(&mut self, next: &Self) -> Result<Vec<Vec<u8>>> {
-        let own = next.own_standing() > self.own_standing();
+    pub fn fall_behind(
+        &mut self,
+        next: &Self,
+        share: Share,
+    ) -> Result<Vec<(MemberReference, Vec<u8>)>> {
+        let own = next.own_standing() > self.own_standing()
+            || self
+                .own()
+                .zip(next.own())
+                .is_some_and(|((old, device), (new, _))| old.reduces(device, new));
         let members: Vec<_> = self
             .identities
             .iter()
@@ -414,15 +441,18 @@ impl TrustBook {
                 if self.is_own(old.member()) {
                     own
                 } else {
-                    old.loses(new)
+                    old.loses(new) || next.above(old, new, share)
                 }
             })
             .map(|(old, _)| old.member())
             .collect();
-        members
-            .into_iter()
-            .filter_map(|member| self.set_behind(member).transpose())
-            .collect()
+        let mut records = Vec::new();
+        for member in members {
+            if let Some(record) = self.set_behind(member)? {
+                records.push((member, record));
+            }
+        }
+        Ok(records)
     }
 
     fn set_behind(&mut self, member: MemberReference) -> Result<Option<Vec<u8>>> {
