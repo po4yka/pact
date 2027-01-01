@@ -76,7 +76,7 @@ This answer is more useful than a shared family password. It contains individual
 | Local storage | SQLite with XChaCha20-Poly1305 records and an authenticated manifest; a separate random key that opens only with user presence; explicit session lock |
 | Infrastructure | No backend of its own, in this version and in later versions; capsules go through channels that Pact does not operate; only optional free services of the Apple and Google platforms |
 | Offline operation | Verification and transfer of capsules between devices that were paired earlier |
-| Recovery | A new identity, a restore of the data archive, and a new pairing in person; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) |
+| Recovery | A new identity, a restore of the data archive, and a new pairing with each contact, in person or remote; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) |
 | First version | Small requests and responses; no built-in messenger and no custom ratchet |
 | Absolute guarantees | Not claimed; the information-theoretic mode is a separate research topic |
 
@@ -1052,7 +1052,7 @@ A carrier can hide a revocation. Several independent carriers and trust heads th
 
 A decrypted archive alone does not give the right to issue approvals from the earlier device.
 
-**Recovery in the first version.** The user creates a new identity, restores the archive ([§11.6](#116-data-archive)), and pairs again with each contact in person. Pact claims no continuity of trust. Thus the first version has no process that keeps the link to the earlier person. Guardian recovery ([§11.7](#117-guardian-recovery)) is not part of the first version and gets its own specification later ([§2.2](#22-functions-that-need-a-separate-specification)).
+**Recovery in the first version.** The user creates a new identity, restores the archive ([§11.6](#116-data-archive)), and pairs again with each contact, in person or with the [remote pairing](../protocol/schemas/remote-pairing.md#existing-contacts). With the remote pairing, the user becomes a new [remote contact](adr/0053-new-request-types.md#remote-contacts) with a new wait. It does not change a contact from a pairing in person, and only a meeting gives that kind of relationship again. Pact claims no continuity of trust. Thus the first version has no process that keeps the link to the earlier person. Guardian recovery ([§11.7](#117-guardian-recovery)) is not part of the first version and gets its own specification later ([§2.2](#22-functions-that-need-a-separate-specification)).
 
 ### 11.6. Data archive
 
@@ -2101,7 +2101,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-050](adr/0050-remove-saved-devices.md) | Remove a saved device | Accepted for the trial. The user can delete a contact or a local block. Only a new pairing adds the device again. |
 | [ADR-051](adr/0051-delivery-hints.md) | Contact lookup and message note | Candidate for the trial. The routing reference of a capsule suggests the saved contact, and a shared message starts with a note. The lookup proves nothing about the sender. |
 | [ADR-052](adr/0052-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
-| [ADR-053](adr/0053-new-request-types.md) | Request types for a call, new details and a second opinion | Candidate. The owner decided all eight questions: three new intent types and a remote pairing in the first version, with the full commitment in a verified chat, and more requests for remote contacts after 24 hours. The release crates have the codec and the vectors of the types. No screen offers them. |
+| [ADR-053](adr/0053-new-request-types.md) | Request types for a call, new details and a second opinion | Candidate. The owner decided all eight questions: three new intent types and a remote pairing in the first version, with the full commitment in a verified chat, and more requests for remote contacts after 24 hours. The release crates have the codec and the vectors of the types. The trial offers `details_confirmation` and `payment_opinion`. No screen offers `call_check`. |
 | [ADR-054](adr/0054-biometric-approval-key.md) | Optional biometric approval key | Draft. Version 1 gets a second approval key that works only with the current biometric set, set at a pairing. The result shows which key signed. The checks before acceptance are open, except [check 1](adr/0054-biometric-approval-key.md#results-of-check-1) on an iPhone with Face ID. |
 | [ADR-055](adr/0055-ios-boot-identifier.md) | Boot identifier on iOS in shared memory | Accepted. iOS refuses `kern.bootsessionuuid`, so the first reader after a restart puts a random number in shared memory of the App Group. No test on an iPhone covers a clock change or a restart. |
 | [ADR-056](adr/0056-ios-share-extension.md) | Share extension on iOS | Accepted for version 1, candidate for the trial. A separate process without keys gives one encrypted capsule to Pact through the App Group. The checks on an iPhone are open. |
