@@ -174,7 +174,7 @@ CHECKS: tuple[Check, ...] = (
           ci=_same("tools/packaging/build-xcframework.sh --trial")),
     Check("ios", "format", "apps/ios/format.sh --check", ci=_same("apps/ios/format.sh --check")),
     Check("ios", "SwiftLint", "apps/ios/lint.sh", ci=_same("apps/ios/lint.sh")),
-    Check("ios", "SwiftLint analyzer", "apps/ios/analyze.sh", slow=True, ci=_same("apps/ios/analyze.sh")),
+    Check("ios", "SwiftLint analyzer", "apps/ios/analyze.sh", ci=_same("apps/ios/analyze.sh")),
     Check("ios", "Enhanced Security", "apps/ios/check-enhanced-security.sh", slow=True,
           ci=_same("apps/ios/check-enhanced-security.sh")),
     Check("ios", "application and package tests", "apps/ios/test.sh", slow=True, ci=_same("apps/ios/test.sh")),
