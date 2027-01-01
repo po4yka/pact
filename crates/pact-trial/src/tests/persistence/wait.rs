@@ -152,9 +152,38 @@ fn each_phone_counts_from_its_own_acceptance() {
     assert!(receiver.select(id.clone()).unwrap().review.is_none());
     assert!(receiver.history().unwrap().is_empty());
 
+    at(&[&a, &b], DAY + HOUR - 1000);
+    refused(packet.clone());
+
     at(&[&a, &b], DAY + HOUR + 1000);
     open(&b, &id);
     b.selected(&id).review(packet).unwrap();
+}
+
+/// The clock does not go back here, so only the stored reading of the wait can
+/// close it. The delivery window alone refuses an earlier clock.
+#[test]
+fn the_answer_to_a_request_checks_the_wait_again() {
+    let (a, b) = pair();
+    let id = remote::contact(&a, &b);
+    at(&[&a, &b], DAY + 1000);
+    let packet = a
+        .selected(&id)
+        .request_terms(request_types::opinion(), true)
+        .unwrap();
+    let peer = b.selected(&id);
+    let review = peer.review(packet).unwrap();
+    peer.run(|s| {
+        s.journal.pins[0].wait.as_mut().unwrap().last = BASE + 2 * DAY;
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(
+        peer.decide(review.operation_id, TrialDecision::Approve),
+        Err(TrialError::NotOpen {
+            opens_millis: BASE + 2 * DAY
+        })
+    );
 }
 
 #[test]
@@ -270,6 +299,26 @@ fn a_second_phone_gets_no_remote_contact_from_the_first() {
     waiting(&a, &new, BASE + DAY + 1000 + DAY);
 }
 
+/// The trial does not group the phones of one person: each phone is a contact
+/// with its own wait.
+#[test]
+fn a_second_phone_paired_during_the_wait_counts_from_its_own_acceptance() {
+    let (a, b) = pair();
+    let other = Phone::new(3);
+    let first = remote::contact(&a, &b);
+    at(&[&a, &other], HOUR);
+    let second = remote::contact(&a, &other);
+    waiting(&a, &first, BASE + DAY);
+    waiting(&a, &second, BASE + HOUR + DAY);
+    at(&[&a], DAY);
+    open(&a, &first);
+    waiting(&a, &second, BASE + HOUR + DAY);
+    at(&[&a], DAY + HOUR);
+    open(&a, &second);
+}
+
+/// Without a meeting, such a contact gets more types only after its removal on
+/// both phones and a new remote pairing, which starts a full wait.
 #[test]
 fn a_contact_of_the_earlier_statement_keeps_contact_checks_only() {
     let (a, b) = pair();
@@ -294,4 +343,12 @@ fn a_contact_of_the_earlier_statement_keeps_contact_checks_only() {
         Err(TrialError::Rejected)
     );
     a.selected(&id).request(TrialIntent::ContactCheck).unwrap();
+
+    a.open().remove_device(id.clone()).unwrap();
+    b.open().remove_device(id).unwrap();
+    let again = remote::contact(&a, &b);
+    waiting(&a, &again, BASE + 2 * DAY + 1000);
+    waiting(&b, &again, BASE + 2 * DAY + 1000);
+    at(&[&a, &b], 2 * DAY + 1000);
+    open(&a, &again);
 }
