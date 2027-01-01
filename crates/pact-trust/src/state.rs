@@ -147,6 +147,14 @@ impl ApprovalPermission {
             Self::ContactCheck => intent == CONTACT_CHECK,
         }
     }
+
+    /// Whether this permission includes each intent type of another one.
+    pub(crate) const fn covers(self, other: Self) -> bool {
+        matches!(
+            (self, other),
+            (Self::All, _) | (_, Self::None) | (Self::ContactCheck, Self::ContactCheck)
+        )
+    }
 }
 
 /// One device of an identity state.

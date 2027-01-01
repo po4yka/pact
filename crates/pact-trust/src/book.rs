@@ -2,7 +2,7 @@
 
 //! All trust that a release device stores: its own identity, each contact and the waiting self-revocations (`protocol/schemas/trust.md`). It does no input or output. The caller stores the record of each change in order, and [`TrustBook::replay`] makes the same book from the records.
 
-use pact_codec::{Reader, Writer};
+use pact_codec::Reader;
 use pact_types::{DeviceId, ErrorCategory, KeyBundleHash, MemberReference, TrustStateHash};
 
 use crate::{
@@ -10,13 +10,16 @@ use crate::{
     Standing, TrustState, WaitingRevocations,
 };
 
+mod record;
+
+use record::{
+    BEHIND, DELETION, EVENT, PIN, REVOCATION, optional, read_pin, write_behind, write_event,
+    write_pin, write_revocation,
+};
+
 const DOMAIN: Domain = Domain::PRODUCTION;
 /// The head of the content `[1, trust-event-envelope]` of an opened capsule.
 const CAPSULE_EVENT: &[u8] = &[0x82, 1];
-const PIN: u64 = 1;
-const EVENT: u64 = 2;
-const REVOCATION: u64 = 3;
-const DELETION: u64 = 4;
 
 type Result<T> = core::result::Result<T, ErrorCategory>;
 
@@ -50,7 +53,7 @@ pub enum Received {
     Waiting,
     /// As [`Self::Waiting`], but the list is full. The book does not keep the self-revocation.
     WaitingListFull,
-    /// The input is valid, but the store has no space for its record. The store does not keep it, and it suspends or ends each relationship that the input concerns.
+    /// The input is valid, but its record has no space in the store. The store does not keep it. If it takes trust away, the store suspends or ends the relationships that it concerns.
     NoSpace,
 }
 
@@ -114,6 +117,11 @@ impl TrustBook {
                     return self.delete_waiting(&revocation);
                 }
                 self.revoke(revocation).map(|(_, record)| record)
+            }
+            (2, BEHIND) => {
+                let member = MemberReference::from_bytes(r.fixed()?);
+                r.finish()?;
+                self.set_behind(member)
             }
             _ => Err(ErrorCategory::MalformedInput),
         }
@@ -352,9 +360,9 @@ impl TrustBook {
             .paired
             .iter()
             .find(|(_, core)| core.hash(DOMAIN) == Ok(bundle))?;
-        self.identities.iter().find(|identity| {
-            identity.member() == *member && self.own.is_none_or(|(own, _)| own != *member)
-        })
+        self.identities
+            .iter()
+            .find(|identity| identity.member() == *member && !self.is_own(*member))
     }
 
     /// The trust head of the contact with a paired device, and how far the relationship with this device goes. It goes no further than the trust in the own device. Without such a contact there is no head, and only the trust in the own device counts.
@@ -363,90 +371,73 @@ impl TrustBook {
     ///
     /// The errors of [`TrustState::hash`].
     pub fn relationship(&self, peer: KeyBundleHash) -> Result<(Option<TrustStateHash>, Standing)> {
-        let own = self.own().map_or(Standing::Trusted, |(identity, device)| {
-            identity
-                .state()
-                .device(device)
-                .map_or(Standing::Revoked, |entry| identity.standing(entry.bundle))
-        });
+        let own = self.own_standing();
         self.contact(peer).map_or(Ok((None, own)), |contact| {
             let head = contact.state().hash(DOMAIN)?;
             Ok((Some(head), contact.standing(peer).max(own)))
         })
     }
 
-    /// Whether the contact with a paired device or the own identity is different from that of an earlier book.
+    /// How far the own identity trusts this device. Without an own identity, nothing limits a relationship.
+    fn own_standing(&self) -> Standing {
+        self.own().map_or(Standing::Trusted, |(identity, device)| {
+            identity
+                .state()
+                .device(device)
+                .map_or(Standing::Revoked, |entry| identity.standing(entry.bundle))
+        })
+    }
+
+    /// The largest total length of the envelopes that the book keeps for one contact.
     #[must_use]
-    pub fn differs(&self, earlier: &Self, peer: KeyBundleHash) -> bool {
-        self.contact(peer) != earlier.contact(peer) || self.own() != earlier.own()
+    pub fn largest_contact(&self) -> usize {
+        self.identities
+            .iter()
+            .filter(|identity| !self.is_own(identity.member()))
+            .map(Identity::size)
+            .max()
+            .unwrap_or_default()
     }
-}
 
-fn optional<'a, T>(
-    r: &mut Reader<'a>,
-    read: impl FnOnce(&mut Reader<'a>) -> Result<T>,
-) -> Result<Option<T>> {
-    let mut absent = r.clone();
-    if absent.null().is_ok() {
-        *r = absent;
-        return Ok(None);
+    /// Records that the store cannot keep the event that makes `next` from this book. The result is a record for each identity that is then [behind](Identity::is_behind): a contact if the event takes trust away, and the own identity if it takes trust away from this device. Each other event gives no record, because its absence is the same as a late delivery.
+    ///
+    /// # Errors
+    ///
+    /// The errors of the encoding.
+    pub fn fall_behind(&mut self, next: &Self) -> Result<Vec<Vec<u8>>> {
+        let own = next.own_standing() > self.own_standing();
+        let members: Vec<_> = self
+            .identities
+            .iter()
+            .zip(&next.identities)
+            .filter(|(old, new)| {
+                if self.is_own(old.member()) {
+                    own
+                } else {
+                    old.loses(new)
+                }
+            })
+            .map(|(old, _)| old.member())
+            .collect();
+        members
+            .into_iter()
+            .filter_map(|member| self.set_behind(member).transpose())
+            .collect()
     }
-    read(r).map(Some)
-}
 
-fn write_pin(pin: &Pin) -> Result<Vec<u8>> {
-    let mut w = Writer::default();
-    w.array(6)?;
-    w.uint(PIN)?;
-    match pin.own {
-        Some(device) => w.bytes(device.as_bytes())?,
-        None => w.null()?,
+    fn set_behind(&mut self, member: MemberReference) -> Result<Option<Vec<u8>>> {
+        let identity = self
+            .identities
+            .iter_mut()
+            .find(|identity| identity.member() == member)
+            .ok_or(ErrorCategory::InvalidEvidence)?;
+        identity
+            .fall_behind()
+            .then(|| write_behind(member))
+            .transpose()
     }
-    w.bytes(pin.member.as_bytes())?;
-    w.bytes(&pin.policy.encode(DOMAIN)?)?;
-    w.bytes(&pin.state.encode(DOMAIN)?)?;
-    w.array(u64::try_from(pin.cores.len()).map_err(|_| ErrorCategory::MalformedInput)?)?;
-    for core in &pin.cores {
-        w.bytes(&core.encode()?)?;
-    }
-    Ok(w.finish())
-}
 
-fn read_pin(mut r: Reader<'_>) -> Result<Pin> {
-    let own = optional(&mut r, Reader::fixed)?.map(DeviceId::from_bytes);
-    let member = MemberReference::from_bytes(r.fixed()?);
-    let policy = IdentityPolicy::decode(DOMAIN, r.bytes(IdentityPolicy::MAX_LEN)?)?;
-    let state = TrustState::decode(DOMAIN, r.bytes(TrustState::MAX_LEN)?)?;
-    let mut cores = Vec::new();
-    for _ in 0..r.array_in(0..=TrustState::MAX_DEVICES)? {
-        cores.push(DeviceKeyBundle::decode(r.bytes(DeviceKeyBundle::MAX_LEN)?)?);
+    fn is_own(&self, member: MemberReference) -> bool {
+        self.own.is_some_and(|(own, _)| own == member)
     }
-    r.finish()?;
-    Ok(Pin {
-        own,
-        member,
-        policy,
-        state,
-        cores,
-    })
-}
-
-fn write_event(envelope: &[u8], admitted: Option<&DeviceKeyBundle>) -> Result<Vec<u8>> {
-    let mut w = Writer::default();
-    w.array(3)?;
-    w.uint(EVENT)?;
-    w.bytes(envelope)?;
-    match admitted {
-        Some(core) => w.bytes(&core.encode()?)?,
-        None => w.null()?,
-    }
-    Ok(w.finish())
-}
-
-fn write_revocation(kind: u64, revocation: &SelfRevocation) -> Result<Vec<u8>> {
-    let mut w = Writer::default();
-    w.array(2)?;
-    w.uint(kind)?;
-    w.bytes(&revocation.encode()?)?;
-    Ok(w.finish())
 }

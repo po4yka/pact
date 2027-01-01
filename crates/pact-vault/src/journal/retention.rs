@@ -10,7 +10,7 @@ use zeroize::Zeroize;
 /// Local retention after the last possible delivery deadline.
 pub const RETENTION_DAYS: u32 = 90;
 
-/// The reserves protect an answer per open request, and a suspension and a revocation per pin that does not have them yet. Thus a full journal can still end or suspend each relationship.
+/// The reserves protect an answer per open request. They also protect a suspension, a short trust record about it and a revocation per active pin, and a revocation per suspended pin. Thus a full journal can still suspend or end each relationship.
 pub struct Capacity {
     pub events: u32,
     pub event_limit: u32,
@@ -50,7 +50,7 @@ impl Journal {
         let losses = self
             .contacts()
             .map(|c| match c.access {
-                Access::Active => 2,
+                Access::Active => 3,
                 Access::Suspended => 1,
                 Access::Revoked => 0,
             })

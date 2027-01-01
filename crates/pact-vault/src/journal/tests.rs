@@ -34,20 +34,21 @@ fn change(n: u64, access: Access) -> Entry {
 fn a_full_event_log_can_still_revoke_the_contact() -> Result<()> {
     let mut journal = Journal::default();
     journal.apply(pair(), 1)?;
-    for n in 1..=510 {
+    for n in 1..=508 {
         journal.apply(change(n, Access::Active), n)?;
     }
     assert!(journal.capacity()?.near_limit);
     let encoded = journal.encode()?;
     assert_eq!(
-        journal.apply(change(511, Access::Suspended), 511),
+        journal.apply(change(509, Access::Active), 509),
         Err(ErrorCategory::StorageFailure)
     );
     assert_eq!(journal.encode()?, encoded);
     let mut saved = Journal::decode(&encoded)?;
-    assert!(saved.apply(change(511, Access::Revoked), 511)?);
+    assert!(saved.update(vec![trust(40), change(509, Access::Suspended)])?);
+    assert!(saved.apply(change(510, Access::Revoked), 510)?);
     assert_eq!(saved.contact(peer())?.access, Access::Revoked);
-    assert!(!saved.apply(change(511, Access::Revoked), 511)?);
+    assert!(!saved.apply(change(510, Access::Revoked), 510)?);
     Ok(())
 }
 
@@ -207,7 +208,7 @@ fn the_same_head_permits_only_a_stricter_access() -> Result<()> {
 
 /// The journal is full by its bytes or by its number of events.
 #[test]
-fn a_full_journal_can_suspend_and_then_revoke_each_contact() -> Result<()> {
+fn a_full_journal_can_record_suspend_and_then_revoke_each_contact() -> Result<()> {
     for filler in [20_000, 1] {
         let mut journal = Journal::default();
         for n in 1..=3 {
@@ -229,12 +230,14 @@ fn a_full_journal_can_suspend_and_then_revoke_each_contact() -> Result<()> {
         assert_eq!(journal.update(vec![trust(1)]), full);
         for access in [Access::Suspended, Access::Revoked] {
             for n in 1..=3 {
-                journal.update(vec![Entry::Change(TrustChange {
+                let change = Entry::Change(TrustChange {
                     relationship: RelationshipId::from_bytes([n; 32]),
                     previous: head(0),
                     head: head(0),
                     access,
-                })])?;
+                });
+                let record = (access == Access::Suspended).then(|| trust(40));
+                journal.update(record.into_iter().chain([change]).collect())?;
             }
         }
         let encoded = journal.encode()?;

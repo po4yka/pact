@@ -14,7 +14,7 @@ fn manual_cleanup_shrinks_multiple_indexes_and_keeps_replay_protection() -> Test
     let before = core.unlock()?.journal_capacity.ok_or("no capacity")?;
     assert_eq!(before.events, 9);
     assert_eq!(before.removable_bytes, 131_072);
-    assert_eq!(before.reserved_events, 2);
+    assert_eq!(before.reserved_events, 3);
     assert!(!before.near_limit);
     let after = core
         .clean_journal()?
@@ -95,7 +95,7 @@ fn cleanup_cannot_close_a_live_request_or_prevent_a_reply() -> TestResult {
         .clean_journal()?
         .journal_capacity
         .ok_or("no capacity")?;
-    assert_eq!(open.reserved_events, 3);
+    assert_eq!(open.reserved_events, 4);
     assert_eq!(open.removable_bytes, 0);
     core.record(answer(true), 3)?;
     assert_eq!(

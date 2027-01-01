@@ -21,8 +21,12 @@ use crate::{Intent, admission, binding::Responder, pairing::Party};
 const DOMAIN: Domain = Domain::PRODUCTION;
 /// The head of an opened capsule adds two bytes to the envelope.
 const MAX_INPUT: usize = Envelope::MAX_LEN + 2;
+/// The envelopes of one contact use at most this part of the journal, so one contact cannot take the space of the others.
+const MAX_CONTACT: usize = 300_000;
 
 type Result<T> = core::result::Result<T, ErrorCategory>;
+/// A stricter access with the same trust head.
+type Restriction = (RelationshipId, TrustStateHash, Access);
 
 /// Makes the stored trust from the journal. It verifies each stored signature again.
 ///
@@ -96,12 +100,16 @@ pub fn store_contact(
 
 /// Takes the bytes of an open trust event or of an open self-revocation, or the clear content of a capsule with a trust event. It verifies them completely and commits the result for the contact or for the own identity. The user must see each result except [`Received::Applied`] and [`Received::Duplicate`] as a trust that is not complete.
 ///
-/// A full journal cannot stop a loss of trust: if it has no space for the record, this function suspends or ends each relationship that the input concerns, and returns [`Received::NoSpace`].
+/// The result is [`Received::NoSpace`] if the journal or the share of the contact has no space for the record. An input that takes trust away then still suspends or ends each relationship that it concerns. Another input changes nothing, and the same bytes are accepted when the journal has space.
 ///
 /// # Errors
 ///
 /// The errors of [`TrustBook::receive`], [`pact_trust::Identity::accept`] and [`Vault::update_trust`]. An error changes no trust.
 pub fn receive(vault: &Vault, input: &[u8], now: u64) -> Result<Received> {
+    receive_within(vault, input, now, MAX_CONTACT)
+}
+
+fn receive_within(vault: &Vault, input: &[u8], now: u64, share: usize) -> Result<Received> {
     if input.len() > MAX_INPUT {
         return Err(ErrorCategory::MalformedInput);
     }
@@ -116,10 +124,17 @@ pub fn receive(vault: &Vault, input: &[u8], now: u64) -> Result<Received> {
             };
             admission::check(DOMAIN, member, proposal, other_person).map(|(_, core)| core)
         })?;
-        Ok(vec![
-            (entries(journal, &book, record, None)?, received),
-            (restrictions(journal, &stored, &book)?, Received::NoSpace),
-        ])
+        let (marks, changes) = restrictions(journal, stored, &book)?;
+        let marked = marks
+            .into_iter()
+            .chain(changes.iter().map(change))
+            .collect();
+        let changed = changes.iter().map(change).collect();
+        let mut updates = vec![(marked, Received::NoSpace), (changed, Received::NoSpace)];
+        if book.largest_contact() <= share {
+            updates.insert(0, (entries(journal, &book, record, None)?, received));
+        }
+        Ok(updates)
     })
 }
 
@@ -192,22 +207,35 @@ fn entries(
     Ok(entries)
 }
 
-/// The changes for an event whose record has no space. The stored trust does not follow the event, so no relationship that it concerns stays active. The journal has a reserve for each of these changes.
-fn restrictions(journal: &Journal, stored: &TrustBook, book: &TrustBook) -> Result<Vec<Entry>> {
-    let mut entries = Vec::new();
+/// The short records and the changes for an event whose record has no space. If the event takes trust away, the stored trust does not follow it, so each relationship that it concerns is at most suspended. The journal has a reserve for the change of each relationship, and for the record if one of these relationships is active.
+fn restrictions(
+    journal: &Journal,
+    mut stored: TrustBook,
+    book: &TrustBook,
+) -> Result<(Vec<Entry>, Vec<Restriction>)> {
+    let marks = stored
+        .fall_behind(book)?
+        .into_iter()
+        .map(|record| Entry::Trust(Zeroizing::new(record)))
+        .collect();
+    let mut changes = Vec::new();
     for (relationship, pin, head, current) in relationships(journal) {
-        let (_, standing) = book.relationship(pin)?;
-        let access = access(standing).max(Access::Suspended);
-        if book.differs(stored, pin) && access > current {
-            entries.push(Entry::Change(TrustChange {
-                relationship,
-                previous: head,
-                head,
-                access,
-            }));
+        let standing = stored.relationship(pin)?.1.max(book.relationship(pin)?.1);
+        let access = access(standing);
+        if access > current {
+            changes.push((relationship, head, access));
         }
     }
-    Ok(entries)
+    Ok((marks, changes))
+}
+
+fn change(&(relationship, head, access): &Restriction) -> Entry {
+    Entry::Change(TrustChange {
+        relationship,
+        previous: head,
+        head,
+        access,
+    })
 }
 
 /// Each relationship that is not revoked, with the pin, the head and the access.
