@@ -70,7 +70,7 @@ sequenceDiagram
 | Local storage | A separate random key, AEAD records, system access protection, explicit session lock |
 | Offline operation | Verification and transfer of capsules between devices that were paired earlier |
 | Languages | The 31 languages of [languages.json](tools/languages.json) in both apps. English is the development language |
-| Recovery | Restore history under a new identity, check the separate self-revocation and pair again in person |
+| Recovery | Restore history under a new identity, check the separate self-revocation and pair again, in person or remotely |
 | First version | Small requests and responses; no built-in messenger and no custom ratchet |
 
 The first version does not include messaging with forward secrecy, group quorum and guardian recovery, an SDK for third-party applications, attachments, or automation of payments. The specification describes their direction only.

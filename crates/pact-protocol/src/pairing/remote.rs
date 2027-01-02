@@ -13,9 +13,12 @@ use super::{Commitment, Exchange, Package, Party, Path, Role, offer::optional};
 use crate::response::Payload;
 
 const PREFIX: &str = "pactpair1:";
-const WORD_LEN: usize = 148;
+const WORD_LEN: usize = 175;
 const MAX_MESSAGE_LEN: usize = 4096;
-const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+/// Base32 of RFC 4648. It has only letters and digits, because a messenger can
+/// remove other characters.
+const ALPHABET: &[u8; 32] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+const SYMBOL_BITS: usize = 5;
 const FORMAT_VERSION: u64 = 1;
 const EXCHANGE_MILLIS: u64 = 86_400_000;
 const REMOTE_TRANSCRIPT: &str = "Pact/RemotePairing/1";
@@ -83,7 +86,7 @@ impl Commitment {
     /// [`ErrorCategory::InternalFailure`] if the encoder fails.
     pub fn text(&self) -> Result<String, ErrorCategory> {
         let bytes = self.encode_on(Path::Remote)?;
-        Ok(format!("{PREFIX}{}", base64url(&bytes)))
+        Ok(format!("{PREFIX}{}", base32(&bytes)))
     }
 
     /// Reads the text of the peer from a complete message. `own` is the role of
@@ -96,7 +99,7 @@ impl Commitment {
     ///   not have exactly one word with the prefix, or the word violates the
     ///   registry.
     /// - [`ErrorCategory::InvalidEvidence`] for a text with the code of this
-    ///   device, which is a reflected text.
+    ///   device: the text is reflected, or both people started an exchange.
     pub fn from_text(own: Role, message: &str) -> Result<Self, ErrorCategory> {
         if message.len() > MAX_MESSAGE_LEN {
             return Err(ErrorCategory::MalformedInput);
@@ -110,7 +113,7 @@ impl Commitment {
         let bytes = word
             .strip_prefix(PREFIX)
             .filter(|_| word.len() == WORD_LEN)
-            .and_then(from_base64url)
+            .and_then(from_base32)
             .ok_or(ErrorCategory::MalformedInput)?;
         let commitment = Self::decode_on(Path::Remote, &bytes)?;
         if commitment.role != own.peer() {
@@ -138,22 +141,36 @@ impl Commitment {
         }
         Ok(())
     }
+
+    /// Refuses a commitment of a pairing that this device `used` before, also in
+    /// an exchange that ended. The caller does not check the accepted commitment
+    /// of an open exchange again.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::InvalidEvidence`] for such a commitment.
+    pub fn refuse_used(&self, used: &[PairingId]) -> Result<(), ErrorCategory> {
+        if used.contains(&self.pairing) {
+            return Err(ErrorCategory::InvalidEvidence);
+        }
+        Ok(())
+    }
 }
 
-/// Unpadded base64url.
-fn base64url(bytes: &[u8]) -> String {
+/// Unpadded base32.
+fn base32(bytes: &[u8]) -> String {
     let bits: Vec<bool> = bytes
         .iter()
         .flat_map(|byte| (0..8).rev().map(move |i| (byte >> i) & 1 == 1))
         .collect();
-    bits.chunks(6)
-        .map(|six| {
+    bits.chunks(SYMBOL_BITS)
+        .map(|symbol| {
             let zeros = core::iter::repeat(false);
-            let value = six
+            let value = symbol
                 .iter()
                 .copied()
                 .chain(zeros)
-                .take(6)
+                .take(SYMBOL_BITS)
                 .fold(0_u8, push_bit);
             char::from(
                 ALPHABET
@@ -165,12 +182,12 @@ fn base64url(bytes: &[u8]) -> String {
         .collect()
 }
 
-/// Reads unpadded base64url. An unused bit that is not zero is a rejection.
-fn from_base64url(text: &str) -> Option<Vec<u8>> {
+/// Reads unpadded base32. An unused bit that is not zero is a rejection.
+fn from_base32(text: &str) -> Option<Vec<u8>> {
     let mut bits = Vec::new();
     for symbol in text.bytes() {
         let value = ALPHABET.iter().position(|known| *known == symbol)?;
-        bits.extend((0..6).rev().map(|i| (value >> i) & 1 == 1));
+        bits.extend((0..SYMBOL_BITS).rev().map(|i| (value >> i) & 1 == 1));
     }
     let (bytes, unused) = bits.as_chunks::<8>();
     let exact = unused.iter().all(|bit| !bit);
@@ -247,8 +264,34 @@ impl File {
         Ok(file)
     }
 
-    /// Decodes a file. The items keep the limits of their own registries, and
-    /// their decoders check them.
+    /// The role of the device that sends a file of this kind.
+    #[must_use]
+    pub const fn sender(&self) -> Role {
+        match self {
+            Self::Offer(role, _) => *role,
+            Self::Confirmation(_) | Self::Acknowledgment(_) => Role::Initiator,
+            Self::Answer(_) => Role::Responder,
+        }
+    }
+
+    /// Reads a file of the peer. `own` is the role of this device. The kind
+    /// proves nothing, so this finds only a mistake, for example the own file
+    /// from the shared chat.
+    ///
+    /// # Errors
+    ///
+    /// The errors of [`Self::decode`], and [`ErrorCategory::InvalidEvidence`]
+    /// for a kind that this device sends.
+    pub fn from_peer(own: Role, bytes: &[u8]) -> Result<Self, ErrorCategory> {
+        let file = Self::decode(bytes)?;
+        if file.sender() != own.peer() {
+            return Err(ErrorCategory::InvalidEvidence);
+        }
+        Ok(file)
+    }
+
+    /// Decodes a file of any kind. The decoders of the items check the limits of
+    /// the items.
     ///
     /// # Errors
     ///
@@ -301,8 +344,10 @@ fn capsules<const N: usize>(r: &mut Reader<'_>) -> Result<[Vec<u8>; N], ErrorCat
 }
 
 /// Whether an exchange that is not complete has ended. `created` is the reading
-/// at the creation of the own offer, and `last_utc` the last stored UTC reading
-/// in milliseconds. The device checks this at each step.
+/// at the start: the creation of the offer for the initiator, and the acceptance
+/// of the text for the responder. A file that waits for its text uses the reading
+/// at its storage. `last_utc` is the last stored UTC reading in milliseconds. The
+/// device checks this at each step.
 #[must_use]
 pub fn exchange_ended(created: Reading, last_utc: u64, now: Reading) -> bool {
     let age = now.utc.saturating_sub(created.utc);

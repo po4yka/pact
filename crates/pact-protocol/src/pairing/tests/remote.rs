@@ -89,7 +89,7 @@ fn policy_of(intents: &[u64], deferred: &[u64]) -> RelationshipPolicy {
 /// initiator compares it with its own.
 #[test]
 fn each_text_has_its_outcome() {
-    for [name, outcome, data] in rows("text ", 25) {
+    for [name, outcome, data] in rows("text ", 26) {
         let (own, file) = match name.split_once(": ").unwrap().0 {
             "to the responder" => (Role::Responder, "file initiator offer"),
             "to the initiator" => (Role::Initiator, "file responder offer"),
@@ -130,6 +130,24 @@ fn the_texts_are_reproduced_and_a_second_one_is_refused() {
     assert_eq!(second.refuse_other(PAIRING, Some(&first)), Err(INVALID));
     let another = PairingId::from_bytes([0x22; 32]);
     assert_eq!(first.refuse_other(another, None), Err(INVALID));
+    assert_eq!(first.refuse_used(&[another]), Ok(()));
+    assert_eq!(first.refuse_used(&[another, PAIRING]), Err(INVALID));
+}
+
+#[test]
+fn a_device_refuses_a_file_of_its_own_role() {
+    for (name, sender) in [
+        ("file initiator offer", Role::Initiator),
+        ("file responder offer", Role::Responder),
+        ("file confirmation", Role::Initiator),
+        ("file answer", Role::Responder),
+        ("file acknowledgment", Role::Initiator),
+    ] {
+        let bytes = row(name);
+        let received = File::from_peer(sender.peer(), &bytes);
+        assert_eq!(received, File::decode(&bytes), "{name}");
+        assert_eq!(File::from_peer(sender, &bytes), Err(INVALID), "{name}");
+    }
 }
 
 #[test]
@@ -279,7 +297,14 @@ fn a_later_remote_pairing_keeps_to_the_stored_contact() {
             offer_hash: digest(&package.offer),
         };
         let peer = Party::receive(DOMAIN, &commitment, &package).unwrap();
-        let state = peer.state().clone();
+        let mut state = first.state().clone();
+        state.version = TrustStateVersion::new(2).unwrap();
+        state.devices.push(DeviceEntry {
+            device: peer.bundle().device,
+            bundle: peer.offer().bundle,
+            ..state.devices[0]
+        });
+        state.devices.sort_by_key(|entry| *entry.device.as_bytes());
         let action = if name.starts_with("change ") {
             Action::ChangeRelationship {
                 member,
@@ -306,6 +331,35 @@ fn a_later_remote_pairing_keeps_to_the_stored_contact() {
             let result = not_admitted.check_remote(&peer, &known, Path::Remote);
             assert_eq!(result, Err(INVALID), "{name}");
         }
+    }
+}
+
+/// The contact checks after a pairing that only one phone completed. The same
+/// phone comes back with the stored values as a change, and never as a new
+/// contact. After the user ended the trust, no action accepts it.
+#[test]
+fn a_lost_acknowledgment_has_a_way_back() {
+    let first = anna();
+    let mut known = [contact(&first)];
+    let change = Action::ChangeRelationship {
+        member: first.offer().member,
+        device: first.bundle().device,
+    };
+    let package = package("contact change with the stored values");
+    let commitment = Commitment {
+        role: Role::Initiator,
+        pairing: Offer::decode(DOMAIN, &package.offer).unwrap().pairing,
+        offer_hash: digest(&package.offer),
+    };
+    let again = Party::receive(DOMAIN, &commitment, &package).unwrap();
+    let new = Action::NewContact;
+    assert_eq!(change.check_remote(&again, &known, Path::Remote), Ok(()));
+    assert_eq!(new.check_remote(&again, &[], Path::Remote), Ok(()));
+    assert_eq!(new.check_remote(&again, &known, Path::Remote), Err(INVALID));
+    known[0].active = false;
+    for action in [new, change] {
+        let result = action.check_remote(&again, &known, Path::Remote);
+        assert_eq!(result, Err(INVALID), "{action:?}");
     }
 }
 
