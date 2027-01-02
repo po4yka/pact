@@ -5,8 +5,10 @@ package dev.po4yka.pact
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.test.core.app.ActivityScenario
@@ -22,6 +24,18 @@ import org.junit.runner.RunWith
 /** Pass -e fold vertical or -e fold horizontal to require a real fold in the test window. */
 @RunWith(AndroidJUnit4::class)
 class FoldWindowDeviceTest {
+    private fun WindowAdaptiveInfo.isClear(bounds: Rect): Boolean =
+        windowPosture.hingeList.all { hinge ->
+            val flat = hinge.isFlat && !hinge.isOccluding && !hinge.isSeparating
+            flat || bounds.isOutside(hinge.bounds)
+        }
+
+    private fun Rect.isOutside(edge: Rect): Boolean {
+        val beside = right <= edge.left || left >= edge.right
+        val aboveOrBelow = bottom <= edge.top || top >= edge.bottom
+        return beside || aboveOrBelow
+    }
+
     @Test
     fun aSinglePaneUsesContinuousWindowSpace() {
         val required = InstrumentationRegistry.getArguments().getString("fold")
@@ -45,22 +59,8 @@ class FoldWindowDeviceTest {
                                 last.set(
                                     "Expected $required, received $axis. $bounds, ${info.windowPosture.hingeList}",
                                 )
-                                val clear =
-                                    info.windowPosture.hingeList.all { hinge ->
-                                        val edge = hinge.bounds
-                                        (hinge.isFlat &&
-                                            !hinge.isOccluding &&
-                                            !hinge.isSeparating) ||
-                                            bounds.right <= edge.left ||
-                                            bounds.left >= edge.right ||
-                                            bounds.bottom <= edge.top ||
-                                            bounds.top >= edge.bottom
-                                    }
-                                if (
-                                    !bounds.isEmpty &&
-                                        clear &&
-                                        (required == null || required == axis)
-                                )
+                                val correctAxis = required == null || required == axis
+                                if (!bounds.isEmpty && correctAxis && info.isClear(bounds))
                                     matched.countDown()
                             },
                         )

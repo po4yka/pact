@@ -90,9 +90,7 @@ class JournalSettingsTest {
         compose.onNodeWithText("Prepare local journal").assertIsDisplayed()
     }
 
-    @Test
-    @Config(qualifiers = "w840dp-h900dp")
-    fun aLongJournalComposesOnlyTheVisibleRowsAndKeepsAnExpandedRow() {
+    private fun longJournal(): VaultStatus {
         val record =
             VaultRecord::class
                 .java
@@ -117,7 +115,6 @@ class JournalSettingsTest {
                     List(512) { record }.toImmutableList(),
                     persistentListOf(VaultContact.Access.Active),
                 ) as VaultContact
-        val width = mutableStateOf(390.dp)
         val constructor = VaultCapacity::class.java.declaredConstructors.single()
         val capacity =
             constructor.parameterTypes
@@ -126,15 +123,21 @@ class JournalSettingsTest {
                 .first { it.parameterCount == 9 }
                 .apply { isAccessible = true }
                 .newInstance(512, 1024, 0, 2048, 8192, 0, 0, 30, false)
-        val status =
-            VaultStatus(
-                1uL,
-                "Home",
-                1uL,
-                null,
-                persistentListOf(contact),
-                constructor.newInstance(capacity) as VaultCapacity,
-            )
+        return VaultStatus(
+            1uL,
+            "Home",
+            1uL,
+            null,
+            persistentListOf(contact),
+            constructor.newInstance(capacity) as VaultCapacity,
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "w840dp-h900dp")
+    fun aLongJournalComposesOnlyTheVisibleRowsAndKeepsAnExpandedRow() {
+        val width = mutableStateOf(390.dp)
+        val status = longJournal()
         compose.setContent {
             PactTheme(darkTheme = false) {
                 VaultSettings(

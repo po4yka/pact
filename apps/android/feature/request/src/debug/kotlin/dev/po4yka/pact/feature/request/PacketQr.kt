@@ -124,14 +124,18 @@ internal fun ScanPacket(
             )
         },
     ) {
-        val current = progress
-        if (current != null && current.total > 0)
-            Text(
-                stringResource(R.string.qr_progress, current.read, current.total),
-                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
-        Text(stringResource(if (rejected) R.string.qr_ignored else R.string.qr_keep))
+        PacketProgress(progress, rejected)
     }
+}
+
+@Composable
+private fun PacketProgress(current: QrProgress?, rejected: Boolean) {
+    if (current != null && current.total > 0)
+        Text(
+            stringResource(R.string.qr_progress, current.read, current.total),
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    Text(stringResource(if (rejected) R.string.qr_ignored else R.string.qr_keep))
 }
 
 @Composable

@@ -42,8 +42,8 @@ class InboxDisplayTest {
                     actions,
                     durable = true,
                     list = list,
-                    saved = {
-                        items(40) { Text("Row $it", Modifier.height(80.dp)) }
+                    saved = { _ ->
+                        items(40) { index -> Text("Row $index", Modifier.height(80.dp)) }
                     },
                 )
             }

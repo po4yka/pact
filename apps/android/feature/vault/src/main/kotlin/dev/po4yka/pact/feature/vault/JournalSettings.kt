@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -19,7 +18,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -42,19 +40,6 @@ import dev.po4yka.pact.core.ffi.VaultStatus
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-
-internal class JournalPosition {
-    var selected by mutableStateOf<VaultContact?>(null)
-    val contacts = LazyListState()
-    var records = LazyListState()
-    val expanded = mutableStateSetOf<Int>()
-
-    fun open(contact: VaultContact?) {
-        selected = contact
-        records = LazyListState()
-        expanded.clear()
-    }
-}
 
 @Composable
 internal fun JournalSettings(
@@ -94,25 +79,33 @@ internal fun JournalSettings(
                     item { Text(stringResource(R.string.journal_cleaned)) }
                 if (capacity.removableBytes > 0u)
                     item { ConfirmChange(status, operation, false, actions.clean) }
-                if (contacts.isEmpty()) item { Text(stringResource(R.string.journal_empty)) }
-                itemsIndexed(contacts) { index, item ->
-                    TextButton(
-                        onClick = { position.open(item) },
-                        enabled = operation == null,
-                        modifier = Modifier.sensitiveData(),
-                    ) {
-                        Text(
-                            stringResource(
-                                R.string.journal_contact,
-                                index + 1,
-                                isolated(item.label),
-                                stringResource(item.access.label()),
-                            ),
-                            Modifier.sensitiveData(),
-                        )
-                    }
-                }
+                journalContacts(contacts, operation == null, position::open)
             }
+        }
+    }
+}
+
+private fun LazyListScope.journalContacts(
+    contacts: List<VaultContact>,
+    enabled: Boolean,
+    open: (VaultContact) -> Unit,
+) {
+    if (contacts.isEmpty()) item { Text(stringResource(R.string.journal_empty)) }
+    itemsIndexed(contacts) { index, item ->
+        TextButton(
+            onClick = { open(item) },
+            enabled = enabled,
+            modifier = Modifier.sensitiveData(),
+        ) {
+            Text(
+                stringResource(
+                    R.string.journal_contact,
+                    index + 1,
+                    isolated(item.label),
+                    stringResource(item.access.label()),
+                ),
+                Modifier.sensitiveData(),
+            )
         }
     }
 }

@@ -34,14 +34,17 @@ public data class WindowFold(val vertical: Boolean, val before: Dp, val after: D
 
 @Immutable public data class PaneWidths(val list: Dp, val gap: Dp)
 
-public fun paneWidths(width: Dp, fold: WindowFold?): PaneWidths? {
-    if (fold == null) {
-        if (width < 720.dp) return null
-        return PaneWidths((width * 0.46f).coerceAtMost(440.dp), 1.dp)
+private const val LIST_WIDTH_FRACTION = 0.46f
+private val MinPaneWidth = 280.dp
+
+public fun paneWidths(width: Dp, fold: WindowFold?): PaneWidths? =
+    when {
+        fold == null ->
+            if (width < 720.dp) null
+            else PaneWidths((width * LIST_WIDTH_FRACTION).coerceAtMost(440.dp), 1.dp)
+        !fold.vertical || fold.before < MinPaneWidth || width - fold.after < MinPaneWidth -> null
+        else -> PaneWidths(fold.before, (fold.after - fold.before).coerceAtLeast(1.dp))
     }
-    if (!fold.vertical || fold.before < 280.dp || width - fold.after < 280.dp) return null
-    return PaneWidths(fold.before, (fold.after - fold.before).coerceAtLeast(1.dp))
-}
 
 /** Use one continuous region. A constrained child cannot draw on the other display. */
 public fun Modifier.foldPane(fold: WindowFold?, extent: Dp, first: Boolean): Modifier {

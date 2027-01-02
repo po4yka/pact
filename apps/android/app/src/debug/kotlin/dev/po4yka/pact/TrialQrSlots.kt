@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -119,35 +120,8 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
     var readable by remember { mutableStateOf(true) }
     var cameraError by remember { mutableStateOf(false) }
     val preview = remember { Preview.Builder().build() }
-    val analysis = remember {
-        ImageAnalysis.Builder()
-            .setOutputImageRotationEnabled(true)
-            .setResolutionSelector(ANALYSIS_RESOLUTION)
-            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-            .build()
-    }
-    val view = LocalView.current
-    var displayId by remember { mutableStateOf(view.display?.displayId) }
-    DisposableEffect(view, LocalConfiguration.current, preview, analysis) {
-        val displays = context.getSystemService(DisplayManager::class.java)
-        fun update() {
-            val display = view.display ?: return
-            displayId = display.displayId
-            preview.targetRotation = display.rotation
-            analysis.targetRotation = display.rotation
-        }
-        val listener =
-            object : DisplayManager.DisplayListener {
-                override fun onDisplayChanged(id: Int) = update()
-
-                override fun onDisplayAdded(id: Int) = update()
-
-                override fun onDisplayRemoved(id: Int) = update()
-            }
-        displays.registerDisplayListener(listener, Handler(Looper.getMainLooper()))
-        update()
-        onDispose { displays.unregisterDisplayListener(listener) }
-    }
+    val analysis = remember { qrImageAnalysis() }
+    val displayId = rememberCameraDisplayId(preview, analysis)
     LaunchedEffect(owner, displayId) {
         failed = false
         cameraError = false
@@ -171,25 +145,10 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
             }
         analysis.setAnalyzer(worker, analyzer)
         val states = Observer<CameraState> { cameraError = it.error != null }
-        var state: LiveData<CameraState>? = null
         try {
-            val camera = provider.bindToLifecycle(owner, provider.selector(), preview, analysis)
-            state = camera.cameraInfo.cameraState.also { it.observe(owner, states) }
-            awaitCancellation()
-        } catch (cancel: CancellationException) {
-            throw cancel
-        } catch (_: CameraInfoUnavailableException) {
-            request = null
-            failed = true
-        } catch (_: IllegalArgumentException) {
-            request = null
-            failed = true
-        } catch (_: IllegalStateException) {
-            request = null
-            failed = true
+            provider.observeCamera(owner, preview, analysis, states) { failed = true }
         } finally {
             active = false
-            state?.removeObserver(states)
             provider.unbind(preview, analysis)
             analysis.clearAnalyzer()
             worker.execute(analyzer::close)
@@ -198,6 +157,66 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
         }
     }
     CameraFrame(request, failed || cameraError || !readable, modifier)
+}
+
+private fun qrImageAnalysis(): ImageAnalysis =
+    ImageAnalysis.Builder()
+        .setOutputImageRotationEnabled(true)
+        .setResolutionSelector(ANALYSIS_RESOLUTION)
+        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+        .build()
+
+@Composable
+private fun rememberCameraDisplayId(preview: Preview, analysis: ImageAnalysis): Int? {
+    val context = LocalContext.current
+    val view = LocalView.current
+    var displayId by remember { mutableStateOf(view.display?.displayId) }
+    DisposableEffect(view, LocalConfiguration.current, preview, analysis) {
+        val displays = context.getSystemService(DisplayManager::class.java)
+        fun update() {
+            val display = view.display ?: return
+            displayId = display.displayId
+            preview.targetRotation = display.rotation
+            analysis.targetRotation = display.rotation
+        }
+        val listener =
+            object : DisplayManager.DisplayListener {
+                override fun onDisplayChanged(id: Int) = update()
+
+                override fun onDisplayAdded(id: Int) = update()
+
+                override fun onDisplayRemoved(id: Int) = update()
+            }
+        displays.registerDisplayListener(listener, Handler(Looper.getMainLooper()))
+        update()
+        onDispose { displays.unregisterDisplayListener(listener) }
+    }
+    return displayId
+}
+
+private suspend fun ProcessCameraProvider.observeCamera(
+    owner: LifecycleOwner,
+    preview: Preview,
+    analysis: ImageAnalysis,
+    states: Observer<CameraState>,
+    onFailure: () -> Unit,
+) {
+    var state: LiveData<CameraState>? = null
+    try {
+        val camera = bindToLifecycle(owner, selector(), preview, analysis)
+        state = camera.cameraInfo.cameraState.also { it.observe(owner, states) }
+        awaitCancellation()
+    } catch (cancel: CancellationException) {
+        throw cancel
+    } catch (_: CameraInfoUnavailableException) {
+        onFailure()
+    } catch (_: IllegalArgumentException) {
+        onFailure()
+    } catch (_: IllegalStateException) {
+        onFailure()
+    } finally {
+        state?.removeObserver(states)
+    }
 }
 
 /** The message covers the preview and does not remove it, so the camera can recover. */

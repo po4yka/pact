@@ -70,42 +70,73 @@ internal fun InboxScreen(
     cancel: @Composable (headline: String) -> Unit = {},
 ) {
     ShowMessage(state, list)
+    val receive: LazyListScope.() -> Unit = {
+        if (state.hasContact) sections.others(this)
+        receiveItems(state.canPaste(durable), actions.paste, sections.tools)
+    }
+    val cards: LazyListScope.() -> Unit = {
+        if (state.hasContact) contactItems(state, contactLabel, actions, durable, cancel)
+        else noContact(actions, hasDevices)
+    }
+    val tools: LazyListScope.() -> Unit = {
+        sections.header(this)
+        receive()
+        saved(true)
+    }
+    InboxPanes(
+        durable && hasDevices,
+        list,
+        modifier,
+        topBar = { InboxBar(state.historyCount, actions, directory, durable) },
+        primary = { split ->
+            state.message?.let {
+                item { MessageText(it, contactLabel, durable, state.opensAt) }
+            }
+            when {
+                directory -> directorySelection(state, contactLabel)
+                split -> cards()
+                else -> {
+                    sections.header(this)
+                    cards()
+                    receive()
+                }
+            }
+            if (directory || !split) saved(split)
+            if (!durable) endSessionAction(actions.endSession, state.holdsSession, false)
+        },
+        secondaryContent = if (directory) detail else tools,
+    )
+}
+
+@Composable
+private fun InboxPanes(
+    canSplit: Boolean,
+    list: LazyListState,
+    modifier: Modifier = Modifier,
+    topBar: @Composable () -> Unit,
+    primary: LazyListScope.(Boolean) -> Unit,
+    secondaryContent: (LazyListScope.() -> Unit)?,
+) {
     val secondary = rememberLazyListState()
     BoxWithConstraints(modifier.fillMaxSize()) {
         val fold = PactTheme.contentFold
-        val panes =
-            paneWidths(maxWidth, fold)?.takeIf {
-                durable && hasDevices && (!directory || detail != null)
-            }
+        val panes = if (canSplit && secondaryContent != null) paneWidths(maxWidth, fold) else null
+        val listModifier =
+            if (panes == null) Modifier.fillMaxSize()
+            else Modifier.width(panes.list).fillMaxHeight()
         SinglePane(fold = if (panes == null) fold else null) {
             Scaffold(
                 contentWindowInsets = WindowInsets.safeDrawing,
-                topBar = { InboxBar(state.historyCount, actions, directory, durable) },
+                topBar = topBar,
             ) { padding ->
                 Row(Modifier.fillMaxSize()) {
                     LazyColumn(
-                        if (panes == null) Modifier.fillMaxSize()
-                        else Modifier.width(panes.list).fillMaxHeight(),
+                        listModifier,
                         list,
                         contentPadding = padding,
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        state.message?.let {
-                            item { MessageText(it, contactLabel, durable, state.opensAt) }
-                        }
-                        if (directory) directorySelection(state, contactLabel)
-                        else {
-                            if (panes == null) sections.header(this)
-                            if (state.hasContact) {
-                                contactItems(state, contactLabel, actions, durable, cancel)
-                                if (panes == null) sections.others(this)
-                            } else noContact(actions, hasDevices)
-                            if (panes == null)
-                                receiveItems(state.canPaste(durable), actions.paste, sections.tools)
-                        }
-                        if (directory || panes == null) saved(panes != null)
-                        if (!durable)
-                            endSessionAction(actions.endSession, state.holdsSession, false)
+                        primary(panes != null)
                     }
                     if (panes != null) {
                         VerticalDivider(thickness = panes.gap)
@@ -115,13 +146,7 @@ internal fun InboxScreen(
                             contentPadding = padding,
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            if (directory) detail?.invoke(this)
-                            else {
-                                sections.header(this)
-                                if (state.hasContact) sections.others(this)
-                                receiveItems(state.canPaste(durable), actions.paste, sections.tools)
-                                saved(true)
-                            }
+                            secondaryContent?.invoke(this)
                         }
                     }
                 }

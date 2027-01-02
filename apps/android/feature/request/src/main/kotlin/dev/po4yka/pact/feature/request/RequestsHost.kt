@@ -2,8 +2,6 @@
 
 package dev.po4yka.pact.feature.request
 
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -17,7 +15,6 @@ import androidx.compose.runtime.retain.RetainedValuesStoreRegistry
 import androidx.compose.runtime.retain.retainRetainedValuesStoreRegistry
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.PaneBackHandler
 import dev.po4yka.pact.core.designsystem.SinglePane
@@ -58,26 +55,10 @@ fun RequestsHost(
 ) {
     val route by model.route.collectAsState()
     val list = rememberLazyListState()
-    val backProgress = rememberBackProgress()
-    val report by rememberUpdatedState(onTask)
-    val recoveryKey by model.recoveryKey.collectAsState()
-    val key = recoveryKey.takeIf { route == RequestRoute.Inbox || route == RequestRoute.Manage }
-    val task = route.isTask || key != null
     val pairing = if (qrMatrix != null && scanner != null) PairingSlots(qrMatrix, scanner) else null
-    RetainedEffect(model) {
-        model.refresh()
-        onRetire {}
-    }
-    LaunchedEffect(task) { report(task) }
-    DisposableEffect(Unit) { onDispose { report(false) } }
     val book by model.book.collectAsState()
     val managed = if (book == null) null else retainRetainedValuesStoreRegistry()
-    if (key != null) {
-        SinglePane { transfers?.recoveryKey?.invoke(key, modifier) }
-        return
-    }
-    val span = route == RequestRoute.Inbox || route is RequestRoute.Pairing
-    SinglePane(fold = if (span) null else PactTheme.contentFold) {
+    RequestPane(model, route, onTask, transfers, modifier) { preview ->
         when (val current = route) {
             RequestRoute.Inbox ->
                 InboxRoute(
@@ -91,66 +72,66 @@ fun RequestsHost(
                     openContacts,
                     list,
                 )
-            is RequestRoute.Proposal ->
-                ConsentScreen(current, model, modifier.backPreview(backProgress))
-            is RequestRoute.Payment ->
-                PaymentRoute(model, current, modifier.backPreview(backProgress))
-            is DetailsRoute ->
-                DetailsRouteScreen(model, current, modifier.backPreview(backProgress))
+            is RequestRoute.Proposal -> ConsentScreen(current, model, preview)
+            is RequestRoute.Payment -> PaymentRoute(model, current, preview)
+            is DetailsRoute -> DetailsRouteScreen(model, current, preview)
             is RequestRoute.History ->
-                HistoryScreen(
-                    current.records,
-                    model,
-                    modifier.backPreview(backProgress),
-                    current.contact,
-                    current.lookup,
-                )
-            is RequestRoute.Export ->
-                transfers?.revoke?.invoke(current.text, modifier.backPreview(backProgress))
-            RequestRoute.Blocked -> BlockedDevicesScreen(model, modifier.backPreview(backProgress))
-            RequestRoute.Manage ->
-                ManageRoute(
-                    model,
-                    directory,
-                    transfers,
-                    managed,
-                    modifier.backPreview(backProgress),
-                )
-            RequestRoute.Check ->
-                RevocationCheckScreen(
-                    model,
-                    directory,
-                    transfers,
-                    modifier.backPreview(backProgress),
-                )
+                HistoryScreen(current.records, model, preview, current.contact, current.lookup)
+            is RequestRoute.Export -> transfers?.revoke?.invoke(current.text, preview)
+            RequestRoute.Blocked -> BlockedDevicesScreen(model, preview)
+            RequestRoute.Manage -> ManageRoute(model, directory, transfers, managed, preview)
+            RequestRoute.Check -> RevocationCheckScreen(model, directory, transfers, preview)
             is RequestRoute.Revoked ->
-                RevocationResultScreen(
-                    current.device,
-                    directory,
-                    model::back,
-                    modifier.backPreview(backProgress),
-                )
-            is RequestRoute.Review ->
-                ReviewRoute(model, current, modifier.backPreview(backProgress))
-            is RequestRoute.Result ->
-                ResultRoute(model, current, haptics, modifier.backPreview(backProgress))
-            is RequestRoute.Send ->
-                SendRoute(model, current, transfers, modifier.backPreview(backProgress))
+                RevocationResultScreen(current.device, directory, model::back, preview)
+            is RequestRoute.Review -> ReviewRoute(model, current, preview)
+            is RequestRoute.Result -> ResultRoute(model, current, haptics, preview)
+            is RequestRoute.Send -> SendRoute(model, current, transfers, preview)
             is RequestRoute.Pairing ->
                 if (pairing != null) {
-                    PairingRoute(
-                        current.model,
-                        pairing,
-                        onOpenCameraSettings,
-                        modifier.backPreview(backProgress),
-                    )
+                    PairingRoute(current.model, pairing, onOpenCameraSettings, preview)
                 } else {
                     InboxRoute(model, onEndSession, false, modifier)
                 }
         }
     }
+}
+
+@Composable
+private fun RequestPane(
+    model: InboxModel,
+    route: RequestRoute,
+    onTask: (Boolean) -> Unit,
+    transfers: TransferSlots?,
+    modifier: Modifier = Modifier,
+    content: @Composable (Modifier) -> Unit,
+) {
+    val backProgress = rememberBackProgress()
+    val recoveryKey by model.recoveryKey.collectAsState()
+    val key = recoveryKey.takeIf { route.canShowRecoveryKey }
+    val task = route.isTask || key != null
+    val report by rememberUpdatedState(onTask)
+    RetainedEffect(model) {
+        model.refresh()
+        onRetire {}
+    }
+    LaunchedEffect(task) { report(task) }
+    DisposableEffect(Unit) { onDispose { report(false) } }
+    if (key != null) {
+        SinglePane { transfers?.recoveryKey?.invoke(key, modifier) }
+        return
+    }
+    val preview = modifier.backPreview(backProgress)
+    SinglePane(fold = if (route.spansPanes) null else PactTheme.contentFold) {
+        content(preview)
+    }
     PaneBackHandler(enabled = route != RequestRoute.Inbox, backProgress, model::back)
 }
+
+private val RequestRoute.canShowRecoveryKey: Boolean
+    get() = this == RequestRoute.Inbox || this == RequestRoute.Manage
+
+private val RequestRoute.spansPanes: Boolean
+    get() = this == RequestRoute.Inbox || this is RequestRoute.Pairing
 
 private val RequestRoute.isTask: Boolean
     get() =
@@ -192,94 +173,6 @@ private fun ManageRoute(
     managed?.LocalRetainedValuesStoreProvider(RequestRoute.Manage) {
         transfers?.manage?.invoke(book, modifier)
     }
-}
-
-@Composable
-private fun InboxRoute(
-    model: InboxModel,
-    onEndSession: (() -> Unit)?,
-    canPair: Boolean,
-    modifier: Modifier = Modifier,
-    directory: Boolean = false,
-    tools: TransferSlots? = null,
-    openRequests: (() -> Unit)? = null,
-    openContacts: (() -> Unit)? = null,
-    list: LazyListState = rememberLazyListState(),
-) {
-    val state by model.state.collectAsState()
-    val book by model.book.collectAsState()
-    state.incoming?.let { request ->
-        val now = rememberMinuteNow(request.expiresAt)
-        if (now >= request.expiresAt) {
-            LaunchedEffect(request) { model.expireIncoming(request, now) }
-        }
-    }
-    val filter = remember(book) { DirectoryFilter() }
-    val target by model.revocation.collectAsState()
-    target?.let { RevocationDialog(it, model) }
-    val arrival by model.arrival.collectAsState()
-    arrival?.let { ArrivalDialog(it, model) }
-    if (model.hasDirectory && book == null) {
-        LockedDirectory(state, model::unlock, directory, modifier)
-        return
-    }
-    NewContactArrival(book, list)
-    val kept = if (book == null) null else retainRetainedValuesStoreRegistry()
-    val actions = SavedActions(canPair, tools, kept, openRequests)
-    InboxScreen(
-        state,
-        book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
-        model.inboxActions(book, canPair, onEndSession).copy(contacts = openContacts),
-        modifier,
-        directory,
-        model.hasDirectory,
-        hasDevices = book?.devices?.isNotEmpty() == true,
-        list = list,
-        cancel = { headline -> book?.let { CancelRequest(model, it, state, headline) } },
-        sections = book?.let { requestSections(model, it, state, actions) } ?: InboxSections(),
-        detail =
-            if (directory)
-                book?.let { current ->
-                    val device = filter.detail(current)
-                    val content: LazyListScope.() -> Unit = {
-                        if (device != null) item { DirectoryCard(model, current, device, actions) }
-                        else item { InfoText(stringResource(R.string.directory_empty)) }
-                    }
-                    content
-                }
-            else null,
-        saved = { split ->
-            book?.let {
-                if (directory) directoryItems(model, it, actions, filter, split)
-                else requestNotifications(it, actions)
-            }
-        },
-    )
-}
-
-/** A callback can outlive the row that displayed its contact. */
-internal fun InboxModel.inboxActions(
-    displayed: ContactBook?,
-    canPair: Boolean,
-    onEndSession: (() -> Unit)?,
-): InboxActions =
-    InboxActions(
-        openIncoming = { withSelection(displayed) { openIncoming() } },
-        sendRequestAgain = { withSelection(displayed) { send(SendKind.Request) } },
-        sendAnswerAgain = { withSelection(displayed) { send(SendKind.Answer) } },
-        sendContactCheck = { withSelection(displayed) { sendContactCheck() } },
-        paste = { text -> withSelection(displayed) { paste(text) } },
-        endSession = onEndSession,
-        pair = if (canPair && (!hasDirectory || displayed != null)) ::startPairing else null,
-        history = if (displayed == null) null else ({ journal() }),
-    )
-
-internal fun InboxModel.withSelection(
-    displayed: ContactBook?,
-    screen: RequestRoute = RequestRoute.Inbox,
-    action: () -> Unit,
-) {
-    if (route.value == screen && book.value === displayed) action()
 }
 
 /** The two debug-only slots of the pairing flow. */

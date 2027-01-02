@@ -171,6 +171,11 @@ private fun RadioDialog(
         stopped(R.string.radio_timeout)
     }
     session.Exchange(key, ui.io, { transferring = true }, fail, complete)
+    fun acceptInvitation(text: String) {
+        if (key != null) return
+        val candidate = invitationKey(text, sending)
+        if (candidate == null) stopped(R.string.radio_mismatch) else key = candidate
+    }
     val shown = if (transferring) null else key
     val media: (@Composable (Modifier) -> Unit)? =
         when {
@@ -179,13 +184,7 @@ private fun RadioDialog(
             }
             session.central && !transferring && key == null -> { size ->
                 ui.scan(
-                    { text ->
-                        if (key == null) {
-                            val candidate = invitationKey(text, sending)
-                            if (candidate != null) key = candidate
-                            else stopped(R.string.radio_mismatch)
-                        }
-                    },
+                    ::acceptInvitation,
                     { stopped(R.string.pairing_camera_denied) },
                     size,
                 )

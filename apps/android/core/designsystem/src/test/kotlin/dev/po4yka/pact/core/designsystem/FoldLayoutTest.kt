@@ -19,10 +19,19 @@ class FoldLayoutTest {
     }
 
     @Test
+    fun bothPanesMustFitAtTheSplitThreshold() {
+        assertNull(paneWidths(719.dp, null))
+        assertEquals(PaneWidths(331.2.dp, 1.dp), paneWidths(720.dp, null))
+        val fold = WindowFold(true, 280.dp, 296.dp)
+        assertEquals(PaneWidths(280.dp, 16.dp), paneWidths(576.dp, fold))
+        assertNull(paneWidths(575.dp, fold))
+        assertNull(paneWidths(576.dp, fold.copy(before = 279.dp)))
+    }
+
+    @Test
     fun tabletopNeverGetsSideBySidePanesAndAZeroWidthCreaseStillSplits() {
         assertNull(paneWidths(900.dp, WindowFold(false, 360.dp, 360.dp)))
         assertEquals(PaneWidths(302.dp, 1.dp), paneWidths(634.dp, WindowFold(true, 302.dp, 302.dp)))
-        assertNull(paneWidths(719.dp, null))
         assertEquals(440.dp, paneWidths(1200.dp, null)?.list)
     }
 }
