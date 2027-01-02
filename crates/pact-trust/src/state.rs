@@ -5,8 +5,8 @@
 use pact_codec::{Reader, Writer};
 use pact_crypto::vault::digest;
 use pact_types::{
-    DeviceId, ErrorCategory, KeyBundleHash, PolicyHash, PolicyVersion, TrustStateHash,
-    TrustStateVersion,
+    DeviceId, ErrorCategory, KeyBundleHash, PolicyHash, PolicyVersion, ResponderSetHash,
+    TrustStateHash, TrustStateVersion,
 };
 
 use crate::Domain;
@@ -20,6 +20,7 @@ const INTENTS: [u64; 8] = [1, 2, 3, 4, 5, 7, 8, 9];
 /// The intent types that permit the deferred profile: `contact_check`,
 /// `claim_confirmation`, `details_confirmation` and `payment_opinion`.
 const DEFERRED_INTENTS: [u64; 4] = [1, 2, 8, 9];
+const CONTACT_CHECK: u64 = 1;
 
 fn labelled(label: &str, fields: u64) -> Result<Writer, ErrorCategory> {
     let mut w = Writer::default();
@@ -135,6 +136,24 @@ impl ApprovalPermission {
             2 => Ok(Self::ContactCheck),
             _ => Err(ErrorCategory::MalformedInput),
         }
+    }
+
+    /// Whether the device can approve a request of an intent type.
+    #[must_use]
+    pub const fn permits(self, intent: u64) -> bool {
+        match self {
+            Self::None => false,
+            Self::All => true,
+            Self::ContactCheck => intent == CONTACT_CHECK,
+        }
+    }
+
+    /// Whether this permission includes each intent type of another one.
+    pub(crate) const fn covers(self, other: Self) -> bool {
+        matches!(
+            (self, other),
+            (Self::All, _) | (_, Self::None) | (Self::ContactCheck, Self::ContactCheck)
+        )
     }
 }
 
@@ -255,6 +274,20 @@ impl TrustState {
     pub fn device(&self, id: DeviceId) -> Option<&DeviceEntry> {
         self.devices.iter().find(|entry| entry.device == id)
     }
+}
+
+/// Returns `permitted_responder_set_hash`. In version 1 the set is the one device that gets the capsule.
+///
+/// # Errors
+///
+/// [`ErrorCategory::InternalFailure`] if the encoder fails.
+pub fn responder_set_hash(
+    domain: Domain,
+    bundle: KeyBundleHash,
+) -> Result<ResponderSetHash, ErrorCategory> {
+    let mut w = labelled(domain.responder_set, 1)?;
+    w.bytes(bundle.as_bytes())?;
+    Ok(ResponderSetHash::from_bytes(digest(&w.finish())))
 }
 
 /// The relationship policy: the requests that two devices permit.

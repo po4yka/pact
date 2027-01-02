@@ -13,6 +13,7 @@ mod delivery;
 mod retention;
 pub use retention::{Capacity, RETENTION_DAYS};
 mod timing;
+mod trust;
 pub(crate) use timing::Observation;
 pub use timing::Timing;
 mod view;
@@ -23,6 +24,8 @@ const INVALID: ErrorCategory = ErrorCategory::InvalidEvidence;
 const STALE: ErrorCategory = ErrorCategory::StaleState;
 const MAX_EVENTS: u64 = 512;
 const MAX_BODY: usize = 16_384;
+/// The largest record is an identity with the cores of 16 devices.
+const MAX_TRUST: usize = 131_072;
 
 /// A verified pin and a local display label. The label never identifies a peer.
 #[derive(PartialEq, Eq)]
@@ -34,15 +37,15 @@ pub struct Contact {
     pub head: TrustStateHash,
 }
 
-/// A permanent revocation cannot be reversed by another event.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// A permanent revocation cannot be reversed by another event. A later value is stricter.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Access {
     Active,
     Suspended,
     Revoked,
 }
 
-/// A verified successor of a specific local trust head.
+/// A verified successor of a specific local trust head. The head can stay the same only if the access becomes stricter, for example after a self-revocation.
 #[derive(PartialEq, Eq)]
 pub struct TrustChange {
     pub relationship: RelationshipId,
@@ -80,6 +83,8 @@ pub enum Entry {
     Change(TrustChange),
     Begin(Pending),
     Finish(RequestId, Outcome),
+    /// A record of the trust layer, which verified it. The vault keeps its bytes and its order.
+    Trust(Zeroizing<Vec<u8>>),
 }
 
 /// Result of a durable operation, independent of transport.
@@ -224,7 +229,9 @@ impl Journal {
                 if current.access == Access::Revoked || current.head != change.previous {
                     return Err(STALE);
                 }
-                self.check_head(change.relationship, change.head)?;
+                if change.head != change.previous || change.access <= current.access {
+                    self.check_head(change.relationship, change.head)?;
+                }
             }
             Entry::Begin(p) => {
                 let c = self.contact(p.relationship)?;
@@ -256,6 +263,10 @@ impl Journal {
                     return Err(INVALID);
                 }
             }
+            Entry::Trust(record) if record.is_empty() || record.len() > MAX_TRUST => {
+                return Err(INVALID);
+            }
+            Entry::Trust(_) => {}
         }
         Ok(())
     }
@@ -296,7 +307,8 @@ impl Entry {
 
 impl Journal {
     pub(crate) fn apply(&mut self, entry: Entry, now: u64) -> Result<bool> {
-        if matches!(&entry, Entry::Begin(p) if p.request.is_empty())
+        if matches!(&entry, Entry::Trust(_))
+            || matches!(&entry, Entry::Begin(p) if p.request.is_empty())
             || matches!(&entry, Entry::Finish(_, Outcome::Answer {reply, ..}) if reply.is_empty())
         {
             return Err(INVALID);

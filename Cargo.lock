@@ -851,6 +851,7 @@ dependencies = [
  "pact-crypto",
  "pact-trust",
  "pact-types",
+ "pact-vault",
  "zeroize",
 ]
 

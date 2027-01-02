@@ -2,7 +2,7 @@
 
 # Trust state, events and policies: candidate registry
 
-This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives one encoding to the governing events of [ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events). `crates/pact-trust` has the codecs and the checks of the state, the event, the self-revocation and the two policies. No release code computes the [responder set](#responder-set) hash, and no release application uses the events. The trial uses the format of the self-revocation of this registry with its trial labels. It has no waiting list and no identity policy for that event.
+This is a candidate for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It gives one encoding to the governing events of [ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events). `crates/pact-trust` has the codecs and the checks of the state, the event, the self-revocation and the two policies. The [trust store](../../crates/pact-protocol/src/trust.rs) of the release verifies the events, keeps them in the [encrypted journal](../../docs/adr/0048-release-journal.md#trust-records) and computes the [responder set](#responder-set) hash. No release application uses the store. The trial uses the format of the self-revocation of this registry with its trial labels. It has no waiting list and no identity policy for that event.
 
 Use the [encoding rules of the signed object](signed-object.md#encoding-rules).
 

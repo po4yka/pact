@@ -76,7 +76,7 @@ struct Device {
     party: Party,
 }
 
-fn bundle(seed: u8) -> DeviceKeyBundle {
+pub(crate) fn bundle(seed: u8) -> DeviceKeyBundle {
     let mut bundle = DeviceKeyBundle {
         device: DeviceId::from_bytes([seed; 32]),
         epoch: DeviceEpoch::new(1),
@@ -103,11 +103,11 @@ fn offer(seed: u8, bundle: &DeviceKeyBundle) -> Offer {
     }
 }
 
-const POLICY: IdentityPolicy = IdentityPolicy {
+pub(crate) const POLICY: IdentityPolicy = IdentityPolicy {
     self_revocation: true,
 };
 
-fn entry(bundle: &DeviceKeyBundle) -> DeviceEntry {
+pub(crate) fn entry(bundle: &DeviceKeyBundle) -> DeviceEntry {
     DeviceEntry {
         device: bundle.device,
         bundle: bundle.hash(DOMAIN).unwrap(),
@@ -118,7 +118,7 @@ fn entry(bundle: &DeviceKeyBundle) -> DeviceEntry {
 
 /// A state with the devices in the order of their device IDs, which come from
 /// the keys.
-fn state(mut devices: Vec<DeviceEntry>) -> TrustState {
+pub(crate) fn state(mut devices: Vec<DeviceEntry>) -> TrustState {
     devices.sort_by_key(|entry| *entry.device.as_bytes());
     TrustState {
         version: TrustStateVersion::new(1).unwrap(),
@@ -155,8 +155,8 @@ fn with_biometric(party: &Party, seed: u8) -> Party {
     Party::new(DOMAIN, offer, bundle, Some(keys), state, POLICY).unwrap()
 }
 
-const ANNA: u8 = 0x10;
-const BORIS: u8 = 0x40;
+pub(crate) const ANNA: u8 = 0x10;
+pub(crate) const BORIS: u8 = 0x40;
 
 fn relationship() -> RelationshipId {
     RelationshipId::from_bytes([0x66; 32])

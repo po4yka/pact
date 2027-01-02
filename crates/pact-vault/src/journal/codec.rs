@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{
-    Access, Contact, Entry, INVALID, Journal, MAX_BODY, MAX_EVENTS, Outcome, Pending, Result,
-    TrustChange,
+    Access, Contact, Entry, INVALID, Journal, MAX_BODY, MAX_EVENTS, MAX_TRUST, Outcome, Pending,
+    Result, TrustChange,
 };
 use pact_codec::{Reader, Writer};
 use pact_types::{DeviceId, KeyBundleHash, RelationshipId, RequestId, TrustStateHash};
@@ -10,6 +10,26 @@ use zeroize::{Zeroize, Zeroizing};
 
 fn writer() -> Writer {
     Writer::with_cleanup(Zeroize::zeroize)
+}
+
+impl Outcome {
+    fn write(&self, id: RequestId, w: &mut Writer) -> Result<()> {
+        w.array(if matches!(self, Self::Answer { .. }) {
+            4
+        } else {
+            3
+        })?;
+        w.uint(4)?;
+        w.bytes(id.as_bytes())?;
+        match self {
+            Self::Cancelled => w.uint(1),
+            Self::Expired => w.uint(2),
+            Self::Answer { approved, reply } => {
+                w.uint(if *approved { 3 } else { 4 })?;
+                w.bytes(reply)
+            }
+        }
+    }
 }
 
 impl Entry {
@@ -46,22 +66,11 @@ impl Entry {
                 w.uint(p.deadline)?;
                 w.bytes(&p.request)
             }
-            Self::Finish(id, result) => {
-                w.array(if matches!(result, Outcome::Answer { .. }) {
-                    4
-                } else {
-                    3
-                })?;
-                w.uint(4)?;
-                w.bytes(id.as_bytes())?;
-                match result {
-                    Outcome::Cancelled => w.uint(1),
-                    Outcome::Expired => w.uint(2),
-                    Outcome::Answer { approved, reply } => {
-                        w.uint(if *approved { 3 } else { 4 })?;
-                        w.bytes(reply)
-                    }
-                }
+            Self::Finish(id, result) => result.write(*id, w),
+            Self::Trust(record) => {
+                w.array(2)?;
+                w.uint(5)?;
+                w.bytes(record)
             }
         }
     }
@@ -73,7 +82,7 @@ impl Entry {
     }
 
     fn read(r: &mut Reader<'_>) -> Result<Self> {
-        let count = r.array_in(3..=7)?;
+        let count = r.array_in(2..=7)?;
         match (r.uint()?, count) {
             (1, 6) => Ok(Self::Pair(Contact {
                 relationship: RelationshipId::from_bytes(r.fixed()?),
@@ -118,6 +127,7 @@ impl Entry {
                 };
                 Ok(Self::Finish(id, outcome))
             }
+            (5, 2) => Ok(Self::Trust(Zeroizing::new(r.bytes(MAX_TRUST)?.to_vec()))),
             _ => Err(INVALID),
         }
     }

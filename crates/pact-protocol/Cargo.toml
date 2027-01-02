@@ -18,6 +18,7 @@ pact-codec.workspace = true
 pact-crypto.workspace = true
 pact-trust.workspace = true
 pact-types.workspace = true
+pact-vault.workspace = true
 zeroize.workspace = true
 
 [dev-dependencies]

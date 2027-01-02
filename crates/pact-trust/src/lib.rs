@@ -4,6 +4,7 @@
 
 #![forbid(unsafe_code)]
 
+mod book;
 mod bundle;
 mod domain;
 mod event;
@@ -12,15 +13,19 @@ mod self_revocation;
 mod signed;
 mod state;
 
+pub use book::{Pin, Received, Share, TrustBook};
 pub use bundle::{DeviceKeyBundle, SigningKeys};
 pub use domain::Domain;
 pub use event::{Envelope, EventKind, TrustEvent};
-pub use identity::{Identity, Outcome, Proposal};
+pub use identity::{Identity, Outcome, Proposal, Standing};
 pub use self_revocation::{
     SelfRevocation, WaitingRevocations, revocation_hash, self_revocation_input,
 };
 pub use signed::{Signed, endorsement_input};
-pub use state::{ApprovalPermission, DeviceEntry, IdentityPolicy, RelationshipPolicy, TrustState};
+pub use state::{
+    ApprovalPermission, DeviceEntry, IdentityPolicy, RelationshipPolicy, TrustState,
+    responder_set_hash,
+};
 
 use pact_crypto::signature::CompositeVerifyingKey;
 use pact_types::KeyBundleHash;

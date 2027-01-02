@@ -8,7 +8,9 @@ mod exchange;
 mod join;
 mod registry;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
+
+pub(crate) use join::check;
 
 pub use exchange::{Admission, Evidence, Selection};
 pub use join::{Joining, Newcomer, accept_event};
