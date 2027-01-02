@@ -31,6 +31,8 @@ class ArrivalTest {
         object : PersistentRequests by directory {
             override suspend fun sender(capsule: ByteArray) = sender
 
+            override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
             override suspend fun select(contact: SavedContact): ResumedContact? =
                 if (paused) null else directory.select(contact)
 

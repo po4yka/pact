@@ -57,6 +57,8 @@ class DirectoryPauseTest {
             PersistentRequests by directory,
             DeviceEnrollment by unexpected<DeviceEnrollment>(),
             RecoveryJournal by unexpected<RecoveryJournal>() {
+            override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
             override suspend fun contacts() = saved
 
             override suspend fun trustHistory(): List<TrustHistory> = emptyList()

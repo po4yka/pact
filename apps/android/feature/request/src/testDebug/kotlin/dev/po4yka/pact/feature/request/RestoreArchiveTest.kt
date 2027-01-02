@@ -63,6 +63,8 @@ class RestoreArchiveTest {
             PersistentRequests by Directory(),
             DeviceEnrollment by unexpected<DeviceEnrollment>(),
             ArchiveOperations by unexpected<ArchiveOperations>() {
+            override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
             override suspend fun hasIdentity() = false
 
             override suspend fun contacts() = persistentListOf<SavedContact>()

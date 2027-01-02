@@ -125,6 +125,9 @@ fn direct_request(f: &Circle) {
         vec![id.clone()]
     );
     assert_ne!(id, f.original);
+    for saved in f.contact.open().snapshot(None).unwrap().contacts {
+        assert_eq!(saved.introduced, saved.contact.relationship_id == id);
+    }
     for (sender, responder) in [(&f.secondary, &f.contact), (&f.contact, &f.secondary)] {
         let packet = sender
             .selected(&id)

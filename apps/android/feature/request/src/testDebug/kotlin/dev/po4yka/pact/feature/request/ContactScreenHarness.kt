@@ -30,6 +30,8 @@ open class ContactScreenHarness {
     internal var opened = 0
     private val engine =
         object : PersistentRequests by directory {
+            override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
             override suspend fun contacts() = persistentListOf(contact)
 
             override suspend fun select(contact: SavedContact): ResumedContact {

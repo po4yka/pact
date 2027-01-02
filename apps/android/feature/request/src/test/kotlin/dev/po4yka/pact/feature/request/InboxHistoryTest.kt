@@ -5,6 +5,7 @@ package dev.po4yka.pact.feature.request
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -74,6 +75,8 @@ class InboxHistoryTest {
         var reads = 0
         val engine =
             object : PersistentRequests by directory {
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun history() = directory.history().also { reads++ }
             }
         val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })

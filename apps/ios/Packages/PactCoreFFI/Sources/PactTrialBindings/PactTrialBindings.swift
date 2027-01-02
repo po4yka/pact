@@ -6417,6 +6417,10 @@ public struct TrialSavedContact: Equatable, Hashable {
      * The open request types and the end of the wait.
      */
     public let access: TrialRequestAccess
+    /**
+     * An introduced route was not confirmed by an in-person pairing.
+     */
+    public let introduced: Bool
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -6426,9 +6430,13 @@ public struct TrialSavedContact: Equatable, Hashable {
          */contact: TrialContact,
         /**
          * The open request types and the end of the wait.
-         */access: TrialRequestAccess) {
+         */access: TrialRequestAccess,
+        /**
+         * An introduced route was not confirmed by an in-person pairing.
+         */introduced: Bool) {
         self.contact = contact
         self.access = access
+        self.introduced = introduced
     }
 
 
@@ -6448,13 +6456,15 @@ public struct FfiConverterTypeTrialSavedContact: FfiConverterRustBuffer {
         return
             try TrialSavedContact(
                 contact: FfiConverterTypeTrialContact.read(from: &buf),
-                access: FfiConverterTypeTrialRequestAccess.read(from: &buf)
+                access: FfiConverterTypeTrialRequestAccess.read(from: &buf),
+                introduced: FfiConverterBool.read(from: &buf)
         )
     }
 
     public static func write(_ value: TrialSavedContact, into buf: inout [UInt8]) {
         FfiConverterTypeTrialContact.write(value.contact, into: &buf)
         FfiConverterTypeTrialRequestAccess.write(value.access, into: &buf)
+        FfiConverterBool.write(value.introduced, into: &buf)
     }
 }
 
@@ -6602,6 +6612,14 @@ public struct TrialSnapshot: Equatable, Hashable {
      */
     public let devices: [TrialSavedDevice]
     /**
+     * The accepted permission links between devices.
+     */
+    public let trust: [TrialTrustHistory]
+    /**
+     * The relationship that is selected after this call.
+     */
+    public let current: Data?
+    /**
      * The restored state of the contact that this call selected.
      */
     public let selected: TrialResume?
@@ -6632,6 +6650,12 @@ public struct TrialSnapshot: Equatable, Hashable {
          * Every saved device, including blocked and revoked devices.
          */devices: [TrialSavedDevice],
         /**
+         * The accepted permission links between devices.
+         */trust: [TrialTrustHistory],
+        /**
+         * The relationship that is selected after this call.
+         */current: Data?,
+        /**
          * The restored state of the contact that this call selected.
          */selected: TrialResume?,
         /**
@@ -6643,6 +6667,8 @@ public struct TrialSnapshot: Equatable, Hashable {
         self.tasks = tasks
         self.remoteStage = remoteStage
         self.devices = devices
+        self.trust = trust
+        self.current = current
         self.selected = selected
         self.paused = paused
     }
@@ -6669,6 +6695,8 @@ public struct FfiConverterTypeTrialSnapshot: FfiConverterRustBuffer {
                 tasks: FfiConverterSequenceTypeTrialRecoveryTask.read(from: &buf),
                 remoteStage: FfiConverterString.read(from: &buf),
                 devices: FfiConverterSequenceTypeTrialSavedDevice.read(from: &buf),
+                trust: FfiConverterSequenceTypeTrialTrustHistory.read(from: &buf),
+                current: FfiConverterOptionData.read(from: &buf),
                 selected: FfiConverterOptionTypeTrialResume.read(from: &buf),
                 paused: FfiConverterBool.read(from: &buf)
         )
@@ -6681,6 +6709,8 @@ public struct FfiConverterTypeTrialSnapshot: FfiConverterRustBuffer {
         FfiConverterSequenceTypeTrialRecoveryTask.write(value.tasks, into: &buf)
         FfiConverterString.write(value.remoteStage, into: &buf)
         FfiConverterSequenceTypeTrialSavedDevice.write(value.devices, into: &buf)
+        FfiConverterSequenceTypeTrialTrustHistory.write(value.trust, into: &buf)
+        FfiConverterOptionData.write(value.current, into: &buf)
         FfiConverterOptionTypeTrialResume.write(value.selected, into: &buf)
         FfiConverterBool.write(value.paused, into: &buf)
     }

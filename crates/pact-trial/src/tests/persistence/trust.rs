@@ -62,7 +62,18 @@ impl Family {
 }
 
 fn history(phone: &Phone) -> TrialTrustHistory {
-    phone.open().trust_history().unwrap().pop().unwrap()
+    let e = phone.open();
+    let last = e.trust_history().unwrap().pop().unwrap();
+    let screen = e.snapshot(None).unwrap().trust.pop().unwrap();
+    assert_eq!(
+        (&last.primary_id, &last.secondary_id, &last.status),
+        (&screen.primary_id, &screen.secondary_id, &screen.status)
+    );
+    assert_eq!(
+        (last.version, last.local_secondary),
+        (screen.version, screen.local_secondary)
+    );
+    last
 }
 
 #[test]

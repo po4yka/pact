@@ -6,31 +6,60 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialDeviceLink
 import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRemoval
 import dev.po4yka.pact.core.ffi.generated.trial.TrialSavedDevice
+import dev.po4yka.pact.core.ffi.generated.trial.TrialSnapshot
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
-internal fun TrialExchange.savedContacts(): ImmutableList<SavedContact> {
-    val members = circleMembers()
-    val links = trustHistory().map { link -> link.display() }
-    val tasks = recoveryTasks()
-    return contacts()
-        .map { device ->
-            val origin = members.firstOrNull { member ->
-                member.id.contentEquals(device.relationshipId)
-            }
-            device.toModel(
-                origin?.introduced,
-                links.accessFor(device.deviceId),
+internal fun TrialSnapshot.savedContacts(): ImmutableList<SavedContact> {
+    val links = trust.map { link -> link.display() }
+    return contacts
+        .map { saved ->
+            saved.contact.toModel(
+                saved.introduced,
+                links.accessFor(saved.contact.deviceId),
                 tasks,
-                requestAccess(device.relationshipId),
+                saved.access,
             )
         }
         .toImmutableList()
 }
 
+/**
+ * Reads the inbox. The first transaction finds the contact and its access, because a paused contact
+ * must not be selected. Only a selection needs the second transaction.
+ */
+internal fun TrialExchange.inbox(
+    requested: SavedContact?,
+    keyEnded: () -> Boolean,
+): JournalSnapshot {
+    val first = snapshot(null)
+    val contacts = first.savedContacts()
+    val contact = contacts.singleOrNull {
+        (if (requested == null) it.id().contentEquals(first.current)
+        else it.deviceId == requested.deviceId) && it.access != ContactAccess.Paused
+    }
+    if (contact == null) return first.toModel(contacts, null)
+    val value = snapshot(contact.id())
+    return value.toModel(value.savedContacts(), value.resumed(contact, keyEnded))
+}
+
+private fun TrialSnapshot.toModel(
+    saved: ImmutableList<SavedContact>,
+    resumed: ResumedContact?,
+): JournalSnapshot =
+    JournalSnapshot(
+        contacts = saved,
+        hasIdentity = hasIdentity,
+        remoteStage = remoteStage,
+        devices = devices.map { it.toModel() }.toImmutableList(),
+        history = history.map { it.toModel() }.toImmutableList(),
+        selected = resumed,
+        paused = paused,
+    )
+
 internal fun TrialExchange.sender(capsule: ByteArray): SavedContact? =
     deliveryContact(capsule)?.let { id ->
-        savedContacts().singleOrNull { it.id().contentEquals(id) }
+        snapshot(null).savedContacts().singleOrNull { it.id().contentEquals(id) }
     }
 
 internal fun TrialSavedDevice.toModel(): SavedDevice =
@@ -51,22 +80,20 @@ internal fun TrialExchange.resumeContact(
     contact: SavedContact,
     keyEnded: () -> Boolean,
 ): ResumedContact? {
-    val id = contact.id()
-    if (
-        contact.access == ContactAccess.Paused ||
-            deviceRotation().pending.any { peer -> peer.contentEquals(id) } ||
-            currentRotation(id).display().pausesRequests
-    ) {
+    if (contact.access == ContactAccess.Paused) {
         beginPairing()
         return null
     }
-    val restored = select(id)
+    return snapshot(contact.id()).resumed(contact, keyEnded)
+}
+
+private fun TrialSnapshot.resumed(contact: SavedContact, keyEnded: () -> Boolean): ResumedContact? {
+    val restored = selected ?: return null
+    val requests = contacts.single {
+        it.contact.relationshipId.contentEquals(restored.contact.relationshipId)
+    }
     return ResumedContact(
-        restored.contact.toModel(
-            contact.introduced,
-            contact.access,
-            requests = requestAccess(restored.contact.relationshipId),
-        ),
+        restored.contact.toModel(contact.introduced, contact.access, requests = requests.access),
         restored.outgoing,
         restored.review?.toModel(keyEnded),
         restored.reply,

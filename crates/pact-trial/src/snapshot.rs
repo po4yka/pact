@@ -5,7 +5,7 @@
 
 use crate::{
     TrialContact, TrialExchange, TrialHistory, TrialRecoveryTask, TrialRequestAccess, TrialResume,
-    TrialSavedDevice, error::Result, journal::reading, signer::local_time,
+    TrialSavedDevice, TrialTrustHistory, error::Result, journal::reading, signer::local_time,
 };
 
 /// A saved contact with the request types that it can use now.
@@ -15,6 +15,8 @@ pub struct TrialSavedContact {
     pub contact: TrialContact,
     /// The open request types and the end of the wait.
     pub access: TrialRequestAccess,
+    /// An introduced route was not confirmed by an in-person pairing.
+    pub introduced: bool,
 }
 
 /// The committed journal as one screen shows it.
@@ -32,6 +34,10 @@ pub struct TrialSnapshot {
     pub remote_stage: String,
     /// Every saved device, including blocked and revoked devices.
     pub devices: Vec<TrialSavedDevice>,
+    /// The accepted permission links between devices.
+    pub trust: Vec<TrialTrustHistory>,
+    /// The relationship that is selected after this call.
+    pub current: Option<Vec<u8>>,
     /// The restored state of the contact that this call selected.
     pub selected: Option<TrialResume>,
     /// True if an unfinished key change stopped the selection.
@@ -74,6 +80,7 @@ impl TrialExchange {
                         Ok(TrialSavedContact {
                             contact: pin.contact(journal)?,
                             access: journal.access(pin, now)?,
+                            introduced: journal.introductions.was_introduced(&pin.id),
                         })
                     })
                     .collect::<Result<_>>()?,
@@ -82,6 +89,10 @@ impl TrialExchange {
                 tasks,
                 remote_stage: crate::remote::stage(self, journal)?,
                 devices: journal.devices()?,
+                trust: (0..journal.links.len())
+                    .map(|i| journal.display_trust(i))
+                    .collect::<Result<_>>()?,
+                current: s.contact().map(|c| c.relationship_id),
                 selected,
                 paused,
             })

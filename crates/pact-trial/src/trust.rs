@@ -148,7 +148,7 @@ impl Journal {
         Ok(())
     }
 
-    fn display_trust(&self, index: usize) -> Result<TrialTrustHistory> {
+    pub(crate) fn display_trust(&self, index: usize) -> Result<TrialTrustHistory> {
         let link = self.links.get(index).ok_or(Rejected)?;
         self.trust_view(link, &link.state(self)?)
     }

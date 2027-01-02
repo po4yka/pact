@@ -89,7 +89,13 @@ class TrialPairingDeviceTest {
     private suspend fun checkContact(from: TestPhone, to: TestPhone) {
         from.session.select(from.session.contacts().single())
         to.session.select(to.session.contacts().single())
-        val review = to.session.review(from.session.request())
+        val request = from.session.request()
+        val inbox = from.session.snapshot()
+        assertEquals(from.session.contacts().map { it.name }, inbox.contacts.map { it.name })
+        assertArrayEquals(request, inbox.selected?.outgoing)
+        assertArrayEquals(request, from.session.handoff())
+        assertEquals(1, inbox.history.size)
+        val review = to.session.review(request)
         val answer = to.session.decide(review.operationId, Decision.Approve) {}
         assertEquals(Decision.Approve, from.session.accept(answer.bytes).decision)
         val number = ContactDetail.PhoneNumber("+995555123456")

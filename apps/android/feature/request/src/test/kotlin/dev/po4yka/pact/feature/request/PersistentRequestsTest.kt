@@ -5,8 +5,10 @@ package dev.po4yka.pact.feature.request
 import dev.po4yka.pact.core.ffi.BiometricKeyProblem
 import dev.po4yka.pact.core.ffi.BiometricUse
 import dev.po4yka.pact.core.ffi.Consent
+import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.Freshness
+import dev.po4yka.pact.core.ffi.JournalSnapshot
 import dev.po4yka.pact.core.ffi.PaymentField
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
@@ -306,6 +308,8 @@ class PersistentRequestsTest {
                     throw RequestException(RequestFailure.OutcomeUnknown)
                 }
 
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun select(contact: SavedContact): ResumedContact =
                     if (saved) ResumedContact(contact, byteArrayOf(2), null, null)
                     else directory.select(contact)
@@ -456,6 +460,25 @@ class PersistentRequestsTest {
     }
 }
 
+/** Reads the getters of a fake, so that the override of one getter also changes its snapshot. */
+internal suspend fun PersistentRequests.composed(requested: SavedContact?): JournalSnapshot {
+    val devices = contacts()
+    val current = if (requested == null) contact() else requested.deviceId
+    val found = devices.singleOrNull {
+        it.deviceId == current && it.access != ContactAccess.Paused
+    }
+    val selected = found?.let { select(it) }
+    return JournalSnapshot(
+        contacts = devices,
+        hasIdentity = devices.isNotEmpty() || hasIdentity(),
+        remoteStage = "",
+        devices = persistentListOf(),
+        history = if (selected?.pending == true) history() else persistentListOf(),
+        selected = selected,
+        paused = requested != null && found != null && selected == null,
+    )
+}
+
 internal class Directory(private val session: RequestSession = FakeSession()) :
     PersistentRequests, RequestSession by session {
     val first = SavedContact(byteArrayOf(1), "Phone", "A")
@@ -517,7 +540,10 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
         active = null
     }
 
-    override suspend fun savedDevices() = saved
+    override suspend fun snapshot(requested: SavedContact?) =
+        composed(requested).copy(devices = saved)
+
+    override suspend fun handoff() = byteArrayOf(1).takeIf { active == first && pending }
 
     override suspend fun remove(device: SavedDevice) {
         saved = persistentListOf(*saved.filterNot { it === device }.toTypedArray())

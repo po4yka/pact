@@ -8066,6 +8066,11 @@ data class TrialSavedContact (
      * The open request types and the end of the wait.
      */
     val `access`: TrialRequestAccess
+    ,
+    /**
+     * An introduced route was not confirmed by an in-person pairing.
+     */
+    val `introduced`: kotlin.Boolean
 
 ){
 
@@ -8084,17 +8089,20 @@ public object FfiConverterTypeTrialSavedContact: FfiConverterRustBuffer<TrialSav
         return TrialSavedContact(
             FfiConverterTypeTrialContact.read(buf),
             FfiConverterTypeTrialRequestAccess.read(buf),
+            FfiConverterBoolean.read(buf),
         )
     }
 
     override fun allocationSize(value: TrialSavedContact) = (
             FfiConverterTypeTrialContact.allocationSize(value.`contact`) +
-            FfiConverterTypeTrialRequestAccess.allocationSize(value.`access`)
+            FfiConverterTypeTrialRequestAccess.allocationSize(value.`access`) +
+            FfiConverterBoolean.allocationSize(value.`introduced`)
     )
 
     override fun write(value: TrialSavedContact, buf: ByteBuffer) {
             FfiConverterTypeTrialContact.write(value.`contact`, buf)
             FfiConverterTypeTrialRequestAccess.write(value.`access`, buf)
+            FfiConverterBoolean.write(value.`introduced`, buf)
     }
 }
 
@@ -8206,6 +8214,16 @@ data class TrialSnapshot (
     val `devices`: List<TrialSavedDevice>
     ,
     /**
+     * The accepted permission links between devices.
+     */
+    val `trust`: List<TrialTrustHistory>
+    ,
+    /**
+     * The relationship that is selected after this call.
+     */
+    val `current`: kotlin.ByteArray?
+    ,
+    /**
      * The restored state of the contact that this call selected.
      */
     val `selected`: TrialResume?
@@ -8236,6 +8254,8 @@ public object FfiConverterTypeTrialSnapshot: FfiConverterRustBuffer<TrialSnapsho
             FfiConverterSequenceTypeTrialRecoveryTask.read(buf),
             FfiConverterString.read(buf),
             FfiConverterSequenceTypeTrialSavedDevice.read(buf),
+            FfiConverterSequenceTypeTrialTrustHistory.read(buf),
+            FfiConverterOptionalByteArray.read(buf),
             FfiConverterOptionalTypeTrialResume.read(buf),
             FfiConverterBoolean.read(buf),
         )
@@ -8248,6 +8268,8 @@ public object FfiConverterTypeTrialSnapshot: FfiConverterRustBuffer<TrialSnapsho
             FfiConverterSequenceTypeTrialRecoveryTask.allocationSize(value.`tasks`) +
             FfiConverterString.allocationSize(value.`remoteStage`) +
             FfiConverterSequenceTypeTrialSavedDevice.allocationSize(value.`devices`) +
+            FfiConverterSequenceTypeTrialTrustHistory.allocationSize(value.`trust`) +
+            FfiConverterOptionalByteArray.allocationSize(value.`current`) +
             FfiConverterOptionalTypeTrialResume.allocationSize(value.`selected`) +
             FfiConverterBoolean.allocationSize(value.`paused`)
     )
@@ -8259,6 +8281,8 @@ public object FfiConverterTypeTrialSnapshot: FfiConverterRustBuffer<TrialSnapsho
             FfiConverterSequenceTypeTrialRecoveryTask.write(value.`tasks`, buf)
             FfiConverterString.write(value.`remoteStage`, buf)
             FfiConverterSequenceTypeTrialSavedDevice.write(value.`devices`, buf)
+            FfiConverterSequenceTypeTrialTrustHistory.write(value.`trust`, buf)
+            FfiConverterOptionalByteArray.write(value.`current`, buf)
             FfiConverterOptionalTypeTrialResume.write(value.`selected`, buf)
             FfiConverterBoolean.write(value.`paused`, buf)
     }

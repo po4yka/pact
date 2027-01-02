@@ -25,6 +25,7 @@ import dev.po4yka.pact.core.ffi.CircleMember
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PortableArchive
+import dev.po4yka.pact.core.ffi.SavedContact
 import java.lang.reflect.Proxy
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
@@ -72,6 +73,8 @@ class DirectoryRecreationTest {
     private val model =
         InboxModel(
             object : PersistentRequests by directory {
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun contacts() = directory.contacts().also { reads++ }
             },
             scope,
