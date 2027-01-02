@@ -287,10 +287,6 @@
             }
         }
 
-        private static func contacts(of exchange: TrialExchange) throws -> [SavedContact] {
-            try exchange.contacts().map { try SavedContact($0, exchange: exchange) }
-        }
-
         /// The actions that change only what this device shows about a contact.
         private static func note(_ action: JournalAction, in exchange: TrialExchange) throws {
             switch action {
@@ -302,39 +298,18 @@
             }
         }
 
-        private static func select(_ id: Data, signer: any TrialSigner, exchange: TrialExchange)
-            throws -> (selected: ResumedContact?, pausedRelationship: Data?)
-        {
-            let rotation = try DeviceRotation(exchange.currentRotation(relationshipId: id))
-            let waiting = try exchange.deviceRotation().pending.contains(id)
-            if rotation.requestsPaused || waiting {
-                try exchange.beginPairing()
-                return (nil, id)
-            }
-            let resumed = try exchange.select(relationshipId: id)
-            let selected = ResumedContact(
-                contact: try SavedContact(resumed.contact, exchange: exchange),
-                pending: resumed.pending,
-                outgoing: resumed.outgoing,
-                review: resumed.review.map { ApprovalReview($0, signer: signer) },
-                reply: resumed.reply
-            )
-            return (selected, nil)
-        }
-
         func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot {
             let signer = management
             let approvals = self.signer
             return try await run { exchange in
-                var found: (selected: ResumedContact?, pausedRelationship: Data?) = (nil, nil)
+                var target: Data?
                 var event: Data?
                 var preview: RevocationPreview?
                 switch action {
                 case .list: break
                 case .setAlias, .stopExpectingBiometricKey: try Self.note(action, in: exchange)
                 case .pair: try exchange.beginPairing()
-                case .select(let id):
-                    found = try Self.select(id, signer: approvals, exchange: exchange)
+                case .select(let id): target = id
                 case .cancel: try exchange.cancelPending()
                 case .revoke(let id): try exchange.revoke(relationshipId: id)
                 case .remove(let id): try exchange.removeDevice(relationshipId: id)
@@ -348,23 +323,50 @@
                 case .applyRevocation(let reviewed):
                     try exchange.applyRevocation(event: reviewed.event, target: reviewed.target)
                 }
-                let contacts = try Self.contacts(of: exchange)
-                let hasIdentity = try exchange.hasIdentity()
-                let records = try exchange.history().map(JournalRecord.init)
-                let tasks = try exchange.recoveryTasks().map(RecoveryTask.init)
                 return JournalSnapshot(
-                    contacts: contacts,
-                    hasIdentity: hasIdentity,
-                    records: records,
-                    selected: found.selected?.checked(against: tasks),
-                    pausedRelationship: found.pausedRelationship,
-                    remoteStage: try exchange.remoteStage(),
-                    recoveryTasks: tasks,
-                    devices: try exchange.savedDevices().map(SavedDevice.init),
+                    try exchange.snapshot(relationshipId: target),
+                    target: target,
+                    signer: approvals,
                     revocation: event,
-                    revocationPreview: preview
+                    preview: preview
                 )
             }
+        }
+    }
+
+    private extension JournalSnapshot {
+        init(
+            _ value: TrialSnapshot,
+            target: Data?,
+            signer: any TrialSigner,
+            revocation: Data?,
+            preview: RevocationPreview?
+        ) {
+            let contacts = value.contacts.map { SavedContact($0) }
+            let tasks = value.tasks.map(RecoveryTask.init)
+            let selected = value.selected.flatMap { resumed in
+                contacts.first { $0.id == resumed.contact.relationshipId }.map {
+                    ResumedContact(
+                        contact: $0,
+                        pending: resumed.pending,
+                        outgoing: resumed.outgoing,
+                        review: resumed.review.map { ApprovalReview($0, signer: signer) },
+                        reply: resumed.reply
+                    )
+                }
+            }
+            self.init(
+                contacts: contacts,
+                hasIdentity: value.hasIdentity,
+                records: value.history.map(JournalRecord.init),
+                selected: selected?.checked(against: tasks),
+                pausedRelationship: value.paused ? target : nil,
+                remoteStage: value.remoteStage,
+                recoveryTasks: tasks,
+                devices: value.devices.map(SavedDevice.init),
+                revocation: revocation,
+                revocationPreview: preview
+            )
         }
     }
 

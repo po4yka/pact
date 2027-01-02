@@ -18,6 +18,7 @@ mod remote;
 mod removal;
 mod request_types;
 mod rotation;
+mod snapshot;
 mod tasks;
 mod transfer;
 mod trust;
@@ -44,12 +45,15 @@ pub(super) struct Store {
     bytes: Arc<Mutex<Vec<u8>>>,
     fail: Arc<AtomicBool>,
     boot: Clock,
+    loads: Clock,
+    commits: Clock,
     after_commit: Arc<Mutex<Option<AfterCommit>>>,
     on_readback: Arc<Mutex<Option<AfterCommit>>>,
 }
 
 impl TrialStore for Store {
     fn load(&self) -> Result<Vec<u8>> {
+        self.loads.fetch_add(1, Ordering::SeqCst);
         match self.on_readback.lock().unwrap().take() {
             Some(AfterCommit::ReadFailure) => return Err(TrialError::Unavailable),
             Some(AfterCommit::ClockFailure(hooks)) => {
@@ -70,6 +74,7 @@ impl TrialStore for Store {
             return Err(TrialError::Unavailable);
         }
         *state = next;
+        self.commits.fetch_add(1, Ordering::SeqCst);
         *self.on_readback.lock().unwrap() = self.after_commit.lock().unwrap().take();
         Ok(())
     }

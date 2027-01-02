@@ -86,7 +86,7 @@ impl Journal {
         }
     }
 
-    fn access(&self, pin: &Pin, now: Reading) -> Result<TrialRequestAccess> {
+    pub(crate) fn access(&self, pin: &Pin, now: Reading) -> Result<TrialRequestAccess> {
         let mut intents = Vec::new();
         let mut opens_millis = None;
         let local = self.local_card()?.device;

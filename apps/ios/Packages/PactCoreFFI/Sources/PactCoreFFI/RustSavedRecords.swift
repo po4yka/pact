@@ -69,11 +69,10 @@
     }
 
     extension SavedContact {
-        init(_ value: TrialContact, exchange: TrialExchange) throws {
-            self.init(value)
-            let access = try exchange.requestAccess(relationshipId: value.relationshipId)
-            requestKinds = Set(access.kinds.map(ApprovalIntent.init))
-            opensAt = access.opensMillis.map(Date.milliseconds)
+        init(_ value: TrialSavedContact) {
+            self.init(value.contact)
+            requestKinds = Set(value.access.kinds.map(ApprovalIntent.init))
+            opensAt = value.access.opensMillis.map(Date.milliseconds)
         }
     }
 #endif

@@ -338,18 +338,7 @@ impl TrialExchange {
     ///
     /// Fails on a lock or invalid state.
     pub fn history(&self) -> Result<Vec<TrialHistory>> {
-        self.run(|s| {
-            s.journal
-                .rows
-                .iter()
-                .rev()
-                .cloned()
-                .map(|mut row| {
-                    row.display_terms()?;
-                    Ok(row)
-                })
-                .collect()
-        })
+        self.run(|s| s.journal.history())
     }
 
     /// Deletes completed history. Keeps the replay index, open operations and revoked pins.
@@ -389,6 +378,20 @@ impl Session {
             self.operation = Operation::None;
         }
         Ok(())
+    }
+}
+
+impl Journal {
+    pub(crate) fn history(&self) -> Result<Vec<TrialHistory>> {
+        self.rows
+            .iter()
+            .rev()
+            .cloned()
+            .map(|mut row| {
+                row.display_terms()?;
+                Ok(row)
+            })
+            .collect()
     }
 }
 
