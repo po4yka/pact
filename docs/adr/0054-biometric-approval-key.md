@@ -79,7 +79,7 @@ Which action can set the stored value:
 
 The last two rows exist because the messenger that carries a remote pairing is usually on the same phone, behind the same passcode. For the same reason, a QR code that arrives as a forwarded image is a risk here too: Rust cannot see that it is not a meeting ([pairing sequence](../../protocol/schemas/pairing.md#sequence)). The screen that shows a changed key tells the contact to confirm only when the two phones are side by side.
 
-A person who turns the option on after a pairing meets each contact who is to see the key, and uses "Change the relationship". A remote contact who cannot meet gets the key only as a new contact.
+A person who turns the option on after a pairing meets each contact who is to see the key, and uses "Change the relationship". A remote contact who cannot meet gets the key only as a new contact, with a new identity.
 
 ### Answers
 
@@ -127,7 +127,7 @@ Recovery:
 3. The person meets each contact and uses "Change the relationship". This closes the open requests with that contact, as for each change of a relationship.
 4. Until then, an approval to that contact uses the ordinary key, and the contact sees the attention line.
 
-There is no remote replacement. The keys that could sign a replacement accept the passcode, and the person with the passcode is the adversary ([§11.8](../ARCHITECTURE.md#118-recovery-must-not-become-a-bypass)). A remote contact who cannot meet can stop the expectation, or remove the phone and pair again as a new contact with a new wait.
+There is no remote replacement. The keys that could sign a replacement accept the passcode, and the person with the passcode is the adversary ([§11.8](../ARCHITECTURE.md#118-recovery-must-not-become-a-bypass)). A remote contact who cannot meet can stop the expectation, or make a new identity and pair again as a new contact with a new wait. The [registry](../../protocol/schemas/remote-pairing.md#existing-contacts) rejects the same identity as a new contact, also after the trust in it ended.
 
 ### A person without biometrics
 

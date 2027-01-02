@@ -345,6 +345,42 @@ The limit of 300 s is the lifetime of an interactive request in Rust. The other 
 
 A pass is necessary and not sufficient. The two people practise, and the responder expects a check. This plan does not measure a video call, a remote contact, two phones of one platform or a first use. A pass is no evidence for these.
 
+## Commitment text in messengers
+
+The [remote pairing](../protocol/schemas/remote-pairing.md#the-text-in-messengers) sends a text of 175 characters through a chat. The source code of Signal and Telegram shows no rule that changes it, and iMessage has no public source. This test checks it in real chats. It needs two people with accounts and no Pact build. The texts are public test values, and they pair nothing.
+
+Use Signal and Telegram in both directions between an Android phone and an iPhone, and iMessage between two Apple devices. For Telegram, use a secret chat. Copy and paste each text. Do not type it.
+
+1. Send text A alone.
+2. Send text B in one message with a note: first `My code for Pact:`, then a new line, then the text, then a new line and a name.
+3. Send text C alone. It has the earlier form, and it shows that the test can find a change. Telegram for Android must remove four `_` from it.
+4. The other person copies each complete message with the copy action of the messenger, and brings it to a computer through a different carrier, for example the shared clipboard of Apple devices or a file.
+5. On the computer, compare the copied text. For text A, the command prints 1 for a pass and 0 for a change. Use the other text for B and C.
+
+```sh
+pbpaste | tr -s '[:space:]' '\n' | grep -cxF 'pactpair1:QQAQKWBAEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQVQQF6HM6VYXJDRWSFDXQPXX76LOW2K6NDUOZL5DH7BL5MCT62ORJZRKHZKYYQ2ARXTJ4FJDH3PT4WYU34ROENU4A4STFKXH7KVPSUATWBS'
+```
+
+Text A:
+
+```text
+pactpair1:QQAQKWBAEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQVQQF6HM6VYXJDRWSFDXQPXX76LOW2K6NDUOZL5DH7BL5MCT62ORJZRKHZKYYQ2ARXTJ4FJDH3PT4WYU34ROENU4A4STFKXH7KVPSUATWBS
+```
+
+Text B:
+
+```text
+pactpair1:QQAQMWBAEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQVQQGSMVGT5KAMT26VOGOQAS6KBEIP75BV7NLHXGNCXCB77YUVRL4FAW5KGKRMVYBUZLRXZU6UFZLFS53A3T6FDMZEXEK36AGGHAFVACHQS
+```
+
+Text C:
+
+```text
+pactpair1:hAEGWCBWx-rgkzp6Rx-oi0VWGbMtT0eZ38uJ71doQ6kwutm-_lhAt_3MK-dq__5fuT0zqqj_zss9Ydz9yEL58KpZz03IwcZsE5DDEbBpMLF2azfrVhbd__QRAevA8cKSfpds-nBo5w
+```
+
+The test passes if A and B do not change in each messenger and in each direction. If Telegram for Android does not change text C, the result is **Blocked**, because the test did not show that it can find a change. Record the messenger, its version and the system of the sender and of the receiver. If A or B changes, the format needs a new decision before the freeze.
+
 ## Evidence for each run
 
 Record one line per case, direction and variant. Use **Pass**, **Fail**, **Blocked** or **Not run**. For a failure, give the first unexpected step and a link to the issue. For a blocked case, give the missing prerequisite. Preserve the previous result when you retest.

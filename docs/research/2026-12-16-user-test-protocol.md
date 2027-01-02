@@ -3,7 +3,7 @@
 # Moderated usability test of Pact: protocol
 
 - **Date:** 16 December 2026
-- **Status:** draft, updated for the [main trial through P4](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The current trial rejects the unrelated T5 file before review. Check the T6 directory labels in each build. These checks affect P1 and P2 in [§8](#8-pass-and-fail-criteria). The scenarios M1 to M3 of [§6.9](#69-m1-to-m3-what-a-result-proves) use printed drafts of ADR-053 (candidate), and no build has these request types. Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
+- **Status:** draft, updated for the [main trial through P4](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The current trial rejects the unrelated T5 file before review. Check the T6 directory labels in each build. These checks affect P1 and P2 in [§8](#8-pass-and-fail-criteria). The scenarios M1 to M3 of [§6.9](#69-m1-to-m3-what-a-result-proves) use printed cards with the drafts of ADR-053 (candidate). No build has `call_check`. Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
 - **Moderator:** the project owner. Agents prepare the protocol. Agents do not run sessions with people.
 
 This protocol tells the moderator how to prepare, run, and analyze a moderated usability test of Pact with 5 to 8 participants. The test examines the flows of [DESIGN.md §5.1 to §5.4](../DESIGN.md#5-screen-patterns). It has a fixed pass criterion that the owner agreed before the test ([§8](#8-pass-and-fail-criteria)).
@@ -391,7 +391,7 @@ Observe the participant in **Contacts**. For variant B, only the phone paired wi
 
 ### 6.9. M1 to M3: what a result proves
 
-No build has the request types of ADR-053 (candidate), so these scenarios use printed cards. They examine what the words of a result tell a person. They are not a test of the applications. Do them after the SUS and before the debrief. Take the test phones off the table first.
+These scenarios use printed cards with the words of ADR-053 (candidate). The trial applications have `payment_opinion` and the wait of a remote contact, but not `call_check`. The scenarios examine what the words of a result tell a person. They are not a test of the applications. Do them after the SUS and before the debrief. Take the test phones off the table first.
 
 For each scenario, read the story aloud, give the screen card and ask the three questions in this order. Write each answer word for word. Do not explain, correct or confirm. Do not ask the SEQ.
 
