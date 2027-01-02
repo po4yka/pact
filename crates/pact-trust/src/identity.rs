@@ -209,10 +209,13 @@ impl Identity {
             .saturating_add(usize::from(self.conflict))
     }
 
-    /// Whether a later record of this identity takes trust away: a conflict, a mark, or a permission that a device does not have any more.
+    /// Whether a later record of this identity takes trust away: a conflict, a mark on a device that is not revoked, or a permission that a device does not have any more.
     pub(crate) fn loses(&self, later: &Self) -> bool {
         later.conflict != self.conflict
-            || later.marks != self.marks
+            || later
+                .marks
+                .iter()
+                .any(|mark| self.standing(*mark) != Standing::Revoked)
             || self
                 .state
                 .devices

@@ -22,7 +22,7 @@ use crate::{Intent, admission, binding::Responder, pairing::Party};
 const DOMAIN: Domain = Domain::PRODUCTION;
 /// The head of an opened capsule adds two bytes to the envelope.
 const MAX_INPUT: usize = Envelope::MAX_LEN + 2;
-/// A quarter of the journal, so one contact cannot take the space of the others.
+/// One contact cannot take the space of the others. The bytes do not include the cores of admitted devices and the trust changes.
 const MAX_CONTACT: Share = Share {
     bytes: 300_000,
     entries: 128,

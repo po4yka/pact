@@ -11,15 +11,15 @@ use super::{
 };
 use crate::admission::tests as vectors;
 
-/// A valid event of device A for device C over a state.
-fn signed(before: &TrustState, kind: EventKind, management: bool) -> Vec<u8> {
+/// A valid event of device A for another device over a state.
+fn signed(before: &TrustState, device: &str, kind: EventKind, management: bool) -> Vec<u8> {
     let previous = before.hash(DOMAIN).unwrap();
     let event = TrustEvent {
         kind,
         previous,
         version: TrustStateVersion::new(before.version.get().saturating_add(1)).unwrap(),
         id: [0x91; 32],
-        affected: hash_of(C),
+        affected: hash_of(device),
         management,
         approval: ApprovalPermission::None,
         policy: before.policy,
@@ -131,7 +131,7 @@ fn a_full_journal_refuses_an_event_without_an_effect() {
     let known = Phone::paired();
     known.receive(&event).unwrap();
     let after = known.book().contact(hash_of(A)).unwrap().state().clone();
-    let revocation = signed(&after, EventKind::Revocation, false);
+    let revocation = signed(&after, C, EventKind::Revocation, false);
 
     let mut phone = Phone::empty();
     store_own(&phone.vault, own(), NOW).unwrap();
@@ -212,6 +212,25 @@ fn a_full_journal_still_ends_the_trust_in_this_phone() {
     }
 }
 
+/// The new device is revoked already, so its self-revocation takes no trust away. It must not stop the other device of the contact.
+#[test]
+#[cfg_attr(miri, ignore = "Miri cannot run SQLite")]
+fn a_full_journal_ignores_the_mark_of_a_revoked_device() {
+    let mut phone = Phone::empty();
+    store_own(&phone.vault, own(), NOW).unwrap();
+    phone.pair(A);
+    phone.receive(&item("admission")).unwrap();
+    let admitted = phone.book().contact(hash_of(A)).unwrap().state().clone();
+    let revocation = signed(&admitted, NEW, EventKind::Revocation, false);
+    assert_eq!(phone.receive(&revocation), Ok(Received::Applied));
+    phone.fill_events();
+    let records = phone.records();
+    assert_eq!(phone.receive(&of_the_new_device()), Ok(Received::NoSpace));
+    phone.restart();
+    assert_eq!(phone.records(), records);
+    assert_eq!(phone.access(A), Access::Active);
+}
+
 /// This phone keeps a permission, so its standing is the same. The phone must not continue with the permission that it lost.
 #[test]
 #[cfg_attr(miri, ignore = "Miri cannot run SQLite")]
@@ -220,7 +239,7 @@ fn a_full_journal_still_ends_a_permission_of_this_phone() {
     store_own(&phone.vault, own_device_c(), NOW).unwrap();
     store_contact(&phone.vault, &boris(), relationship("b"), "b", NOW).unwrap();
     phone.fill_events();
-    let event = signed(&state("state"), EventKind::PermissionChange, true);
+    let event = signed(&state("state"), C, EventKind::PermissionChange, true);
     assert_eq!(phone.receive(&event), Ok(Received::NoSpace));
     phone.restart();
     assert_eq!(phone.access("b"), Access::Suspended);
