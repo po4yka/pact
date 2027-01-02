@@ -2,7 +2,7 @@
 
 # Remote pairing: draft registry
 
-This is a draft for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It defines how two people who cannot meet pair their devices in version 1. On 26 December 2026 the owner included this path in version 1 and selected the full commitment in a verified chat ([ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). The crate `pact-protocol` implements its formats and the checks of their bytes, and the [vectors](../vectors/remote-pairing.txt) fix these bytes. No code keeps the state of an exchange or applies the wait of 24 hours, and no release build has a screen for this path. The [Tamarin model](../models/README.md) verifies a part of its properties. The [trial procedure](../../docs/adr/0046-remote-contacts.md) uses other files, codes and signatures.
+This is a draft for [Stage A](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol). It defines how two people who cannot meet pair their devices in version 1. On 26 December 2026 the owner included this path in version 1 and selected the full commitment in a verified chat ([ADR-053](../../docs/adr/0053-new-request-types.md#remote-pairing-in-version-1)). The crate `pact-protocol` implements its formats and the checks of their bytes, and the [vectors](../vectors/remote-pairing.txt) fix these bytes. No code keeps the state of an exchange or applies the wait of 24 hours, and no release build has a screen for this path. Each lemma of the [Tamarin model](../models/README.md) has a result. The agreement on the persons needs the [check of the name](pairing.md#check-of-the-name). The [trial procedure](../../docs/adr/0046-remote-contacts.md) uses other files, codes and signatures.
 
 This page contains only the differences from the [pairing registry](pairing.md). All rules of that registry apply, except where this page replaces them. Use the [encoding rules of the signed object](signed-object.md#encoding-rules). Role 1 is the initiator and role 2 is the responder.
 
@@ -34,7 +34,7 @@ Steps 1 and 2 can arrive in any order, and also steps 3 and 4. A device signs no
 
 A device has at most one open exchange with each person. If both people started one, each device rejects the text of the other device (rule 3 below). The person who sent the later text then ends the own exchange and continues as the responder.
 
-One text in each direction is sufficient in this draft. The trial compares a second pair of codes, because its first pair does not cover the encrypted introductions. Here the commitment covers the bundle hash and thus each key, and steps 5 to 7 prove the possession of the management key, the approval key and the encryption key. The [model](../models/README.md#steps-5-to-7-and-the-second-check-of-the-trial) confirms this for the bundle, the management key and the approval key. It has no result for the encryption key. No step proves the possession of a [biometric key](pairing.md#messages) or of a key for the trusted confirmation. The first answer with such a key is the proof.
+One text in each direction is sufficient in this draft. The trial compares a second pair of codes, because its first pair does not cover the encrypted introductions. Here the commitment covers the bundle hash and thus each key, and steps 5 to 7 prove the possession of the management key, the approval key and the encryption key. The [model](../models/README.md#steps-5-to-7-and-the-second-check-of-the-trial) confirms this for the bundle, the management key, the approval key and the encryption key. No step proves the possession of a [biometric key](pairing.md#messages) or of a key for the trusted confirmation. The first answer with such a key is the proof.
 
 The initiator stores the contact in the transaction that saves file 5, after it verified the three messages of the responder. The responder stores the contact after it verified file 5. A saved contact on one phone does not show that the other phone has it.
 
@@ -189,7 +189,6 @@ The initiator stores the contact before the responder has file 5. If this file i
 
 ## Open
 
-- The [results that the model does not have](../models/README.md#what-the-results-show).
 - The [test of the text in real chats](../../docs/DEVICE-TEST-PLAN.md#commitment-text-in-messengers), with Signal, Telegram and iMessage. The owner does it, because it needs accounts and two people.
 - The names of the file type. The proposal is the extension `.pactpair`, the MIME type `application/vnd.pact.pair` and the iOS type `dev.po4yka.pact.pair`. It has the pattern of `.pactdevice` ([ADR-042](../../docs/adr/0042-offline-carriers.md#files)) and `.pactinvite` ([ADR-046](../../docs/adr/0046-remote-contacts.md#boundaries-and-format)), and the word of the prefix `pactpair1:`. The trial keeps `.pactinvite` for its own format. A carrier can change a name or a type, so the device selects the format only from the content. The names do not change frozen bytes. The owner confirms them before the first build that registers them.
 
