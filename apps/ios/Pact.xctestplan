@@ -42,6 +42,7 @@
         "AboutFlowUITests\/testVoiceOverReadsTheVersionAndEachProfileRow()",
         "RequestFlowUITests\/testVoiceOverReadsTheSectionHeadersAsHeadings()",
         "TrialInboxUITests\/testVoiceOverReadsTheIncomingCardWithoutItsDirection()",
+        "DuoUITests",
         "MotionPerformanceUITests"
       ],
       "target" : {

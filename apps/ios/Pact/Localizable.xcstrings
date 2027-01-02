@@ -622,7 +622,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vertaa kutakin paria. Laitteiden välille ei muodosteta yhteyttä."
+            "value" : "Vertaa pareja. Laitteita ei yhdistetä."
           }
         },
         "fr" : {
@@ -646,19 +646,19 @@
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hasonlítsa össze a párokat. Nincsenek összekapcsolt eszközök."
+            "value" : "Vesse össze a párokat. Nincs párosítás."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bandingkan tiap pasang. Tidak ada perangkat yang dipasangkan."
+            "value" : "Bandingkan tiap pasang. Tanpa penyandingan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Confronta ogni coppia. Nessun dispositivo viene collegato."
+            "value" : "Confronta le coppie. Nessun abbinamento."
           }
         },
         "ja" : {
@@ -670,7 +670,7 @@
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "შეადარეთ თითოეული წყვილი. მოწყობილობები არ არის დაკავშირებული."
+            "value" : "შეადარეთ წყვილები. დაწყვილება არ ხდება."
           }
         },
         "ko" : {
@@ -712,7 +712,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compară fiecare pereche. Niciun dispozitiv nu este asociat."
+            "value" : "Compară perechile. Fără asociere."
           }
         },
         "ru" : {

@@ -35,7 +35,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
     /// the drag velocity.
     @MainActor
     func testAboutDiscDragAndRelease() {
-        let app = launchToTab("About")
+        let app = launchToTab(.settings)
         let disc = app.buttons["Split Pact seal"]
         XCTAssertTrue(disc.waitForExistence(timeout: Self.timeout))
         measure(metrics: [XCTHitchMetric(application: app)], options: Self.options()) {
@@ -87,7 +87,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
     /// and the edge swipe closes it with the interactive zoom transition.
     @MainActor
     func testProfileZoomAndBackSwipe() {
-        let app = launchToTab("About")
+        let app = launchToTab(.settings)
         let row = app.buttons.matching(
             NSPredicate(format: "label CONTAINS %@", "Digital signatures")
         ).firstMatch
@@ -111,8 +111,8 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
     /// F12: each tab of the tab bar.
     @MainActor
     func testTabSwitches() {
-        let app = launchToTab("Vault")
-        let tabs = ["Examples", "Codes", "Settings", "Vault"].map { app.tabBars.buttons[$0] }
+        let app = launchToTab(.vault)
+        let tabs = [AppTab.requests, .contacts, .settings, .vault].map { app.tab($0) }
         measure(metrics: [XCTHitchMetric(application: app)], options: Self.options()) {
             for tab in tabs {
                 tab.tap()
@@ -123,7 +123,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
 
     @MainActor
     func testCodeComparison() {
-        let app = launchToTab("Codes")
+        let app = launchToTab(.contacts)
         let options = Self.options()
         options.iterationCount = 10
         let compare = app.buttons["All rows match"]
@@ -139,7 +139,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
 
     @MainActor
     func testReplyPractice() {
-        let app = launchToTab("Examples")
+        let app = launchToTab(.requests)
         let options = Self.options()
         options.iterationCount = 10
         let answer = app.buttons["Request declined"]
@@ -156,16 +156,16 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
     }
 
     /// Launches the application, closes the Welcome lesson if it shows, and
-    /// selects the tab with the title `title`.
+    /// selects the destination.
     @MainActor
-    private func launchToTab(_ title: String) -> XCUIApplication {
+    private func launchToTab(_ destination: AppTab) -> XCUIApplication {
         let app = XCUIApplication()
         app.launch()
         openVaultIfNeeded(app)
-        let tab = app.tabBars.buttons[title == "About" ? "Settings" : title]
+        let tab = app.tab(destination)
         XCTAssertTrue(tab.waitForExistence(timeout: Self.timeout))
         tab.tap()
-        if title == "About" { app.buttons["About Pact"].tap() }
+        if destination == .settings { app.buttons["About Pact"].tap() }
         Self.waitForRest()
         return app
     }

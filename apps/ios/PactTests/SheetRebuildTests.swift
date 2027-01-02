@@ -9,9 +9,8 @@ import UIKit
 @testable import PactRequests
 
 /// When the user opens an iPhone Duo, the system drops the content of a sheet and builds it again,
-/// while the presenting view stays. Each rebuild test builds the content two times for one
-/// presentation, because the simulator of CI cannot change the display. The tests run inside the
-/// application, because a window needs a window scene.
+/// while the presenting view stays. These tests also exercise that change on a regular iPhone.
+/// The tests run inside the application, because a window needs a window scene.
 @MainActor
 @Suite(.serialized) struct SheetRebuildTests {
     /// The amount has a line break, as pasted text can have.
@@ -44,6 +43,33 @@ import UIKit
     }
 
     #if DEBUG
+        @Test func aRebuiltScannerKeepsThePartsAndDeliversOnce() throws {
+            let bytes = Data((0..<1100).map { UInt8(truncatingIfNeeded: $0 * 7) })
+            let parts = try TrialQr.parts(.capsule, bytes: bytes)
+            let session = ScanSession(.capsule)
+            var messages: [Data] = []
+            let scan = QrScan(
+                scanner: PairingScanner { _ in Color.clear },
+                session: session,
+                instruction: requestsText("Scan QR codes")
+            ) { data in
+                messages.append(data)
+                return true
+            }
+            let first = try SheetHost(scan)
+            let start = try parts.next()
+            #expect(!session.read(start, receive: scan.receive))
+            #expect(session.progress?.read == 1)
+            first.close()
+            let rebuilt = try SheetHost(scan)
+            defer { rebuilt.close() }
+            for _ in 1..<parts.total { _ = session.read(try parts.next(), receive: scan.receive) }
+            session.reset()
+            #expect(!session.read(start, receive: scan.receive))
+            #expect(session.progress == nil)
+            #expect(messages == [bytes])
+        }
+
         @Test func theBackgroundClearsTheProposal() async throws {
             let editor = ActionEditor()
             editor.action.place = "School"

@@ -35,17 +35,23 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
 
     @MainActor
     func testApprovingAClaimNeedsTheSheetAndAWait() throws {
-        let app = launch(review: "claim", extra: ["-PactUITestInputProtection", "3"])
+        let protection = XCUIDevice.shared.hinge == nil ? 3 : 8
+        let app = launch(
+            review: "claim",
+            extra: ["-PactUITestInputProtection", String(protection)]
+        )
         XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
         capture(app, name: "review-claim")
         let approve = app.buttons["review.decision.approve"]
         scrollTo(approve, in: app)
         approve.tap()
         let confirm = app.buttons["confirm.approve"]
+        XCTAssertTrue(app.buttons["confirm.cancel"].waitForExistence(timeout: Self.timeout))
+        scrollTo(confirm, in: app)
         XCTAssertTrue(confirm.waitForExistence(timeout: Self.timeout))
         XCTAssertFalse(confirm.isEnabled)
         capture(app, name: "sheet-protected")
-        waitUntilEnabled(confirm, timeout: 6)
+        waitUntilEnabled(confirm, timeout: TimeInterval(protection + 3))
         capture(app, name: "sheet-enabled")
         confirm.tap()
         XCTAssertTrue(element(app, "flow.committed").waitForExistence(timeout: Self.timeout))

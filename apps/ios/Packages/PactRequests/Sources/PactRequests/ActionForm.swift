@@ -70,6 +70,7 @@
                     guard !Task.isCancelled, phase == .active else { return }
                     focus = field
                 }
+                .readingPane()
                 .navigationTitle(Text(requestsText("Ask for approval")))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

@@ -67,7 +67,7 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     @MainActor
     private func checkTheNewContact(_ configuration: FlowConfiguration) throws {
         let app = openDirectory(configuration)
-        if configuration.russian { app.tabBars.buttons.element(boundBy: 2).tap() }
+        if configuration.russian { app.tab(.contacts).tap() }
         pair(app, configuration)
         let entry = element(app, "directory.openContact")
         let mark = configuration.russian ? "Новый контакт" : "New contact"
@@ -93,8 +93,8 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
             checkInClearView(app, ["Open requests", "Contact details and history"])
         }
 
-        app.tabBars.buttons.element(boundBy: 0).tap()
-        app.tabBars.buttons.element(boundBy: 1).tap()
+        app.tab(.vault).tap()
+        app.tab(.requests).tap()
         XCTAssertTrue(marked.waitForExistence(timeout: Self.timeout))
         scrollTo(entry, in: app)
         XCTAssertEqual(entry.value as? String, "Test iPhone")
@@ -130,7 +130,8 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
     func auditInPlace(_ app: XCUIApplication, for types: XCUIAccessibilityAuditType) throws {
         Self.waitUntilDrawn(app.windows.firstMatch)
         let top = Self.fadedArea(of: app.navigationBars.firstMatch).maxY
-        let bottom = Self.fadedArea(of: app.tabBars.firstMatch).minY
+        let bar = app.tabBars.firstMatch
+        let bottom = bar.exists ? Self.fadedArea(of: bar).minY : app.windows.firstMatch.frame.maxY
         try auditInClearView(app, for: types) { issue in
             guard issue.auditType == .contrast, let frame = issue.element?.frame else {
                 return false
@@ -270,8 +271,8 @@ nonisolated final class SavedPairingUITests: XCTestCase, RequestFlowTesting {
         name: String,
         audit types: XCUIAccessibilityAuditType
     ) throws {
-        for tab in [2, 1] {
-            app.tabBars.buttons.element(boundBy: tab).tap()
+        for tab in [AppTab.contacts, .requests] {
+            app.tab(tab).tap()
             let action = app.buttons[button].firstMatch
             XCTAssertTrue(action.waitForExistence(timeout: Self.timeout), button)
             XCTAssertEqual(app.buttons.matching(identifier: button).count, 1, "One main button")
@@ -328,7 +329,8 @@ extension SavedPairingUITests {
     @MainActor
     private func dragOutOfTheBars(_ row: XCUIElement, in app: XCUIApplication) {
         let top = Self.fadedArea(of: app.navigationBars.firstMatch).maxY
-        let bottom = Self.fadedArea(of: app.tabBars.firstMatch).minY
+        let bar = app.tabBars.firstMatch
+        let bottom = bar.exists ? Self.fadedArea(of: bar).minY : app.windows.firstMatch.frame.maxY
         for _ in 0..<3 where !(top...bottom).contains(row.frame.midY) {
             Self.dragPage(app, up: row.frame.midY > bottom)
         }

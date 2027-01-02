@@ -19,6 +19,8 @@ import SwiftUI
 /// The advice after a caller sign. It is a warning only: no state of this view
 /// says that an action is safe.
 struct CallerAdviceSection: View {
+    var place: ReadingPlace?
+
     private static var label: LocalizedStringResource {
         requestsText("Is someone telling you what to do?")
     }
@@ -44,6 +46,7 @@ struct CallerAdviceSection: View {
                     detail: Self.detail
                 )
             )
+            .readingRow(.caller, in: place)
             .statusRow()
             .accessibilityIdentifier("review.callerAdvice")
         }

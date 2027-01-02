@@ -2,6 +2,7 @@
 
 #if DEBUG
     import Foundation
+    import Observation
     import PactCoreFFI
     import PactDesign
     import SwiftUI
@@ -59,6 +60,7 @@
                         }
                     }.padding()
                 }
+                .readingPane()
                 .navigationTitle(
                     Text(kind == .request ? requestsText("Request QR") : requestsText("Reply QR"))
                 )
@@ -99,42 +101,80 @@
         }
     }
 
+    /// Retain partial QR data only for this presentation. A display change
+    /// can rebuild the scanner without starting a new transfer.
+    @Observable
+    final class ScanSession: Identifiable {
+        let kind: TrialQrKind
+        private var reader: (any TrialQrReader)?
+        private(set) var progress: TrialQrProgress?
+        private(set) var failed = false
+        private var retired = false
+
+        init(_ kind: TrialQrKind) {
+            self.kind = kind
+            reset()
+        }
+
+        func stop() {
+            retired = true
+            reader = nil
+            progress = nil
+        }
+
+        func reset() {
+            guard !retired else { return }
+            reader = try? TrialQr.reader(kind)
+            progress = nil
+            failed = reader == nil
+        }
+
+        func read(_ text: String, receive: (Data) -> Bool) -> Bool {
+            guard let reader, !retired else { return false }
+            do {
+                guard let state = try reader.receive(text) else {
+                    progress = try reader.progress()
+                    failed = true
+                    return false
+                }
+                progress = state
+                failed = false
+                if state.complete, let message = try reader.message() {
+                    if receive(message) {
+                        stop()
+                        return true
+                    }
+                    reset()
+                    failed = true
+                }
+            } catch {
+                reset()
+                failed = true
+            }
+            return false
+        }
+    }
+
     struct QrScan: View {
         let scanner: PairingScanner
-        let kind: TrialQrKind
+        let session: ScanSession
         let instruction: LocalizedStringResource
         let receive: (Data) -> Bool
         @Environment(\.dismiss) private var dismiss
         @Environment(\.scenePhase) private var phase
         @State private var denied = false
-        @State private var reader: (any TrialQrReader)?
-        @State private var progress: TrialQrProgress?
-        @State private var failed = false
-        @State private var complete = false
 
         var body: some View {
             NavigationStack {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Text(instruction)
-                        scanner.make(
-                            PairingScanRequest(
-                                message: .offer,
-                                onText: read,
-                                onCameraDenied: { denied = $0 }
-                            )
-                        )
-                        .scannerHeight()
-                        .frame(height: denied ? 0 : nil)
-                        .clipped()
-                        if denied {
-                            CameraSettings()
-                        }
+                        camera
                         ScanProgress(
-                            accepted: Set(0..<(progress?.read ?? 0)),
-                            total: progress?.total
+                            accepted: Set(0..<(session.progress?.read ?? 0)),
+                            total: session.progress?.total
                         )
-                        if failed {
+                        if session.failed {
                             Text(
                                 requestsText(
                                     "Check the code type. Use all parts from the same set."
@@ -142,10 +182,13 @@
                             )
                         }
                         if !denied {
-                            Button(requestsText("Restart scan")) { reset() }.buttonStyle(.bordered)
+                            Button(requestsText("Restart scan")) { session.reset() }.buttonStyle(
+                                .bordered
+                            )
                         }
                     }.padding()
                 }
+                .readingPane()
                 .navigationTitle(Text(requestsText("Scan QR codes")))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -155,45 +198,33 @@
                 }
             }
             .privacyCover()
-            .onAppear { reset() }
-            .onDisappear { reader = nil }
             .onChange(of: phase) { _, value in if value == .background { stop() } }
         }
 
+        @ViewBuilder private var camera: some View {
+            scanner.make(
+                PairingScanRequest(
+                    message: .offer,
+                    onText: read,
+                    onCameraDenied: { denied = $0 }
+                )
+            )
+            .scannerHeight()
+            .frame(height: denied ? 0 : nil)
+            .clipped()
+            if denied {
+                CameraSettings()
+            }
+        }
+
         private func stop() {
-            reader = nil
+            session.stop()
             dismiss()
         }
 
-        private func reset() {
-            reader = try? TrialQr.reader(kind)
-            progress = nil
-            failed = reader == nil
-        }
-
         private func read(_ text: String) {
-            guard let reader, !complete, phase == .active else { return }
-            do {
-                guard let state = try reader.receive(text) else {
-                    progress = try reader.progress()
-                    failed = true
-                    return
-                }
-                progress = state
-                failed = false
-                if state.complete, let message = try reader.message() {
-                    if receive(message) {
-                        complete = true
-                        stop()
-                    } else {
-                        reset()
-                        failed = true
-                    }
-                }
-            } catch {
-                reset()
-                failed = true
-            }
+            guard phase == .active else { return }
+            if session.read(text, receive: receive) { dismiss() }
         }
     }
 #endif

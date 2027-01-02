@@ -15,6 +15,23 @@ import ios_results as results
 
 
 class PlanTest(unittest.TestCase):
+    def test_duo_plan_runs_the_hinge_tests_and_the_outer_display_regressions(self) -> None:
+        with TemporaryDirectory() as out:
+            subprocess.run(
+                [sys.executable, results.IOS / "test-workspace.py", "Pact", "Default", out, "duo"], check=True
+            )
+            plan = json.loads((Path(out) / "Pact.xctestplan").read_text(encoding="utf-8"))
+        self.assertEqual([item["name"] for item in plan["configurations"]], ["Default"])
+        ui, = plan["testTargets"]
+        self.assertEqual(ui["target"]["name"], "PactUITests")
+        self.assertNotIn("skippedTests", ui)
+        self.assertIn("DuoUITests", ui["selectedTests"])
+        self.assertEqual(len(set(ui["selectedTests"])), 7)
+        for test in ui["selectedTests"]:
+            name, _, method = test.partition("/")
+            source = (results.IOS / "PactUITests" / f"{name}.swift").read_text(encoding="utf-8")
+            self.assertIn(f"func {method}" if method else f"class {name}:", source)
+
     def test_workspace_includes_each_local_test_target(self) -> None:
         workspace = results.IOS / "PactPackages.xcworkspace"
         targets = [(p.parent.parent.name, p.name) for p in (results.IOS / "Packages").glob("*/Tests/*Tests")]

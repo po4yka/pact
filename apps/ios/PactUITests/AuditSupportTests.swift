@@ -19,7 +19,7 @@ nonisolated final class AuditSupportTests: XCTestCase {
         app.launchArguments = ["-PactUITestFakeCore", "-PactUITestAuditProbe", layout]
         app.launch()
         openVaultIfNeeded(app)
-        let requests = app.tabBars.buttons.element(boundBy: 1)
+        let requests = app.tab(.requests)
         XCTAssertTrue(requests.waitForExistence(timeout: Self.timeout))
         requests.tap()
         return app

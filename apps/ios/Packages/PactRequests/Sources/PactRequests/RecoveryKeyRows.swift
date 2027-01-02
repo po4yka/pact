@@ -28,7 +28,7 @@
         let key: String
         let stored: () -> Void
         /// The number of the row where the user writes. It is only a memory aid.
-        @State var marked: Int?
+        @Binding var marked: Int?
 
         var body: some View {
             Section {

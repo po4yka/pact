@@ -127,7 +127,7 @@
         @Environment(\.nearbyScanner) private var scanner
         @State private var nothingPasted = false
         @State private var nearby = false
-        @State private var scan = false
+        @State private var scan: ScanSession?
         @State private var importing = false
         @State private var preview: RevocationPreview?
 
@@ -212,14 +212,14 @@
 
         private func scanButton(_ inbox: InboxModel, with scanner: PairingScanner) -> some View {
             Button {
-                scan = true
+                scan = ScanSession(inbox.scanKind)
             } label: {
                 SymbolRow(symbol: "qrcode.viewfinder") { Text(inbox.scanInstruction) }
             }
-            .sheet(isPresented: $scan) {
+            .sheet(item: $scan) { session in
                 QrScan(
                     scanner: scanner,
-                    kind: inbox.scanKind,
+                    session: session,
                     instruction: inbox.scanInstruction
                 ) { packet in
                     guard directory.inbox === inbox, directory.canSwitch,

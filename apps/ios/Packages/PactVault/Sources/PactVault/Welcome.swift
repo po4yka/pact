@@ -84,6 +84,7 @@ struct Welcome: View {
             .scrollPosition($scroll)
             .onChange(of: page) { scroll.scrollTo(edge: .top) }
         }
+        .readingPane()
         .toolbar(.hidden, for: .tabBar)
         .background(Color(uiColor: .systemBackground))
         .task(id: active && !manual ? step : nil) {

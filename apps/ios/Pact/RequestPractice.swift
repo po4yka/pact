@@ -8,6 +8,9 @@ enum PracticeAnchor { case start, feedback }
 
 struct PracticePage<Content: View>: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @State private var visibleRows: [Int] = []
+    @State private var readingRow: Int?
+    @State private var viewport = CGSize.zero
     let answered: Bool
     @ViewBuilder let content: () -> Content
 
@@ -20,7 +23,31 @@ struct PracticePage<Content: View>: View {
                     .frame(maxWidth: .infinity)
                     .id(PracticeAnchor.start)
             }
+            .onScrollTargetVisibilityChange(idType: Int.self, threshold: 0.75) { rows in
+                visibleRows = rows
+            }
+            .onScrollPhaseChange { _, phase, context in
+                if phase == .idle {
+                    let scrolled = context.geometry.visibleRect.minY > 0
+                    Task {
+                        await Task.yield()
+                        readingRow = scrolled ? visibleRows.min() : nil
+                    }
+                }
+            }
+            .onGeometryChange(for: CGSize.self) {
+                $0.size
+            } action: { size in
+                viewport = size
+            }
+            .task(id: viewport) {
+                guard !voiceOver, let readingRow else { return }
+                try? await Task.sleep(for: .milliseconds(300))
+                guard !Task.isCancelled, self.readingRow == readingRow else { return }
+                reader.scrollTo(readingRow, anchor: .top)
+            }
             .onChange(of: answered) {
+                readingRow = nil
                 guard !voiceOver else { return }
                 if answered {
                     reader.scrollTo(PracticeAnchor.feedback)
@@ -29,6 +56,8 @@ struct PracticePage<Content: View>: View {
                 }
             }
         }
+        .readingPane()
+        .keepsNavigationActionsVisible()
         .background(Color(uiColor: .systemGroupedBackground))
         .buttonStyle(.plain)
     }

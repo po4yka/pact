@@ -56,6 +56,7 @@ final class OpenFingerprint: Identifiable {
 /// a row, all characters, or a selected part.
 struct FingerprintSheet: View {
     @Bindable var open: OpenFingerprint
+    @State private var place = ReadingPlace()
     let close: () -> Void
     /// The last copy: a row number, or 0 for all characters.
     @State private var copied: Int?
@@ -69,11 +70,12 @@ struct FingerprintSheet: View {
     var content: some View {
         List {
             Section {
-                FingerprintOwner(contact: open.contact)
+                FingerprintOwner(contact: open.contact).readingRow(.start, in: place)
             }
             Section {
                 ForEach(Array(rows.enumerated()), id: \.offset) { index, code in
                     row(index + 1, code: code)
+                        .readingRow(.code(index), in: place)
                 }
             } footer: {
                 Text(
@@ -102,6 +104,8 @@ struct FingerprintSheet: View {
                 FingerprintPasteSection(open: open, title: requestsText("Compare a copied code"))
             }
         }
+        .modifier(place)
+        .readingPane()
         .tint(Color(uiColor: .label))
         .navigationTitle(Text(requestsText("Device fingerprint")))
         .navigationBarTitleDisplayMode(.inline)

@@ -55,6 +55,7 @@
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding()
                 }
+                .readingPane()
                 .navigationTitle(Text(requestsText("Nearby transfer")))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -69,6 +70,7 @@
             }
             .onDisappear {
                 retired = true
+                failed = true
                 radio.stop()
             }
         }
@@ -145,6 +147,8 @@
 
         /// A stopped connection keeps nothing, so a new attempt needs a new one.
         private func restart() {
+            guard !busy, phase == .active else { return }
+            retired = false
             radio.stop()
             radio = NearbyConnection()
             failed = false

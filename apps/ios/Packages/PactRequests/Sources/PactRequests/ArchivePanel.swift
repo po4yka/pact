@@ -2,6 +2,7 @@
 
 #if DEBUG
     import Foundation
+    import Observation
     import PactCoreFFI
     import PactDesign
     public import SwiftUI
@@ -11,34 +12,50 @@
         @Entry public var archiveHaptics: Binding<Bool>?
     }
 
+    /// The presenting directory owns this state for one open sheet. Never persist a key.
+    @Observable
+    final class ArchiveSession: Identifiable {
+        var importing = false
+        var exportConsent = false
+        var document: TransferFile?
+        var created = NewArchiveKey()
+        var file: Data?
+        var key = RecoveryKeyDraft()
+        /// Fixed while the panel is open, because a restore creates the identity.
+        let restores: Bool
+        var restored = false
+        var reading = false
+        var failed = false
+        var retired = false
+        var storedConsent = false
+        var marked: Int?
+
+        init(restores: Bool) { self.restores = restores }
+
+        func clear() {
+            key = RecoveryKeyDraft()
+            document = nil
+            created = NewArchiveKey()
+            file = nil
+            marked = nil
+        }
+
+        func retire() {
+            retired = true
+            clear()
+        }
+    }
+
     struct ArchivePanel: View {
         let model: SavedInbox
         let showRequests: (() -> Void)?
         @Environment(\.hapticFeedbackEnabled) private var haptics
         @Environment(\.dismiss) private var dismiss
         @Environment(\.scenePhase) private var phase
-        @State private var importing = false
-        @State private var exportConsent = false
-        @State private var document: TransferFile?
-        @State private var created = NewArchiveKey()
-        @State private var file: Data?
-        @State private var key = RecoveryKeyDraft()
-        /// Fixed while the panel is open, because a restore creates the identity.
-        @State private var restores: Bool
-        @State private var restored = false
-        @State private var reading = false
-        @State private var failed = false
-        @State private var retired = false
-        @State private var storedConsent = false
-
-        init(model: SavedInbox, showRequests: (() -> Void)?) {
-            self.model = model
-            self.showRequests = showRequests
-            _restores = State(initialValue: model.snapshot?.hasIdentity == false)
-        }
+        @Bindable var session: ArchiveSession
 
         /// Nobody can open the archive without this key, and Pact cannot show it again.
-        private var keyOnScreen: Bool { created.visible != nil }
+        private var keyOnScreen: Bool { session.created.visible != nil }
 
         var body: some View {
             NavigationStack {
@@ -47,22 +64,22 @@
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button(requestsText("Close")) {
-                                if keyOnScreen { storedConsent = true } else { close() }
+                                if keyOnScreen { session.storedConsent = true } else { close() }
                             }
                             .disabled(model.busy)
                         }
                     }
             }
             .privacyCover()
-            .interactiveDismissDisabled(model.busy || created.exists)
+            .interactiveDismissDisabled(model.busy || session.created.exists)
             .keepsScreenOn(keyOnScreen)
-            .modifier(TransferExport(document: $document, finished: finishSave))
+            .modifier(TransferExport(document: $session.document, finished: finishSave))
             .onChange(of: phase) { _, next in
-                if next == .background, !created.exists, file == nil { close() }
+                if next == .background, !session.created.exists, session.file == nil { close() }
             }
             .confirmationDialog(
                 Text(requestsText("Did you store the recovery key?")),
-                isPresented: $storedConsent
+                isPresented: $session.storedConsent
             ) {
                 Button(requestsText("I stored the key")) { close() }
             } message: {
@@ -74,29 +91,30 @@
             }
             .alert(
                 Text(requestsText("Could not open or save the archive. Check the file and key.")),
-                isPresented: $failed
+                isPresented: $session.failed
             ) {}
         }
 
         @ViewBuilder private var screen: some View {
-            if restored {
+            if session.restored {
                 RecoveredData(model: model, showRequests: showRequests, close: close)
             } else {
                 List {
                     if model.snapshot != nil {
-                        if reading || model.busy {
+                        if session.reading || model.busy {
                             ProgressView()
-                        } else if restores {
+                        } else if session.restores {
                             restore
                         } else {
                             export
                         }
                     }
                 }
+                .readingPane()
                 .scrollsToRefusedDeviceName(model.deviceName)
                 .navigationTitle(
                     Text(
-                        restores
+                        session.restores
                             ? requestsText("Restore archive")
                             : keyOnScreen
                                 ? requestsText("Recovery key")
@@ -104,7 +122,7 @@
                     )
                 )
                 .fileImporter(
-                    isPresented: $importing,
+                    isPresented: $session.importing,
                     allowedContentTypes: [TransferType.archive.content]
                 ) { result in
                     guard let url = try? result.get() else { return }
@@ -114,26 +132,32 @@
         }
 
         @ViewBuilder private var export: some View {
-            if let key = created.visible {
-                RecoveryKeyRows(key: key) { storedConsent = true }
+            if let key = session.created.visible {
+                RecoveryKeyRows(
+                    key: key,
+                    stored: { session.storedConsent = true },
+                    marked: $session.marked
+                )
             }
             Section {
                 if !keyOnScreen {
-                    Button(requestsText("Create encrypted archive")) { exportConsent = true }
-                        .confirmationDialog(
-                            Text(requestsText("Export contacts, history and settings?")),
-                            isPresented: $exportConsent
-                        ) {
-                            Button(requestsText("Create encrypted archive")) {
-                                Task { await perform(.export(haptics: haptics)) }
-                            }
-                        } message: {
-                            Text(
-                                requestsText(
-                                    "Anyone with the file and key can read this history, even after you delete it here."
-                                )
-                            )
+                    Button(requestsText("Create encrypted archive")) {
+                        session.exportConsent = true
+                    }
+                    .confirmationDialog(
+                        Text(requestsText("Export contacts, history and settings?")),
+                        isPresented: $session.exportConsent
+                    ) {
+                        Button(requestsText("Create encrypted archive")) {
+                            Task { await perform(.export(haptics: haptics)) }
                         }
+                    } message: {
+                        Text(
+                            requestsText(
+                                "Anyone with the file and key can read this history, even after you delete it here."
+                            )
+                        )
+                    }
                 }
             } footer: {
                 Text(
@@ -153,79 +177,76 @@
                         "Restore creates a new identity. Pair again with every contact before you exchange requests."
                     )
                 )
-                Button(requestsText("Open encrypted archive")) { importing = true }
-                if file != nil {
+                Button(requestsText("Open encrypted archive")) { session.importing = true }
+                if session.file != nil {
                     DeviceNameField(draft: model.deviceName)
                 }
             }
-            if let file {
-                RecoveryKeyEntry(draft: $key)
+            if let file = session.file {
+                RecoveryKeyEntry(draft: $session.key)
                 Section {
                     Button(requestsText("Restore data and create new identity")) {
-                        guard key.canSubmit, model.acceptsDeviceName() else { return }
-                        let submitted = key.key
+                        guard session.key.canSubmit, model.acceptsDeviceName() else { return }
+                        let submitted = session.key.key
                         Task { await perform(.restore(file: file, key: submitted)) }
                     }
-                    .disabled(!key.canSubmit)
+                    .disabled(!session.key.canSubmit)
                 }
             }
         }
 
         private func read(_ url: URL) {
             forget()
-            reading = true
+            session.reading = true
             let generation = model.transferGeneration
             Task {
-                defer { reading = false }
+                defer { session.reading = false }
                 do {
                     let data = try await Task.detached {
                         let bytes = try TransferType.archive.read(url)
                         try TrialTransfer.checkArchive(bytes)
                         return bytes
                     }.value
-                    guard !retired, generation == model.transferGeneration else { return }
-                    file = data
+                    guard !session.retired, generation == model.transferGeneration else { return }
+                    session.file = data
                 } catch {
-                    failed = true
+                    session.failed = true
                 }
             }
         }
 
         private func perform(_ action: PortableAction) async {
-            guard !retired, !Task.isCancelled else { return }
+            guard !session.retired, !Task.isCancelled else { return }
             let result = await model.portable(action)
-            guard !retired, let snapshot = model.snapshot else { return }
-            if restores, snapshot.hasIdentity {
+            guard !session.retired, let snapshot = model.snapshot else { return }
+            if session.restores, snapshot.hasIdentity {
                 forget()
-                restored = true
-                failed = result == nil
+                session.restored = true
+                session.failed = result == nil
             } else if case .archive(let bytes, let recoveryKey) = result {
-                created.create(recoveryKey)
-                document = TransferFile(bytes, type: .archive)
+                session.created.create(recoveryKey)
+                session.document = TransferFile(bytes, type: .archive)
                 model.archiveKeyPending = true
             } else {
-                failed = true
+                session.failed = true
             }
         }
 
         /// Without a saved file the key is useless. The next attempt makes a new archive.
         private func finishSave(_ success: Bool) {
-            guard !retired else { return }
-            created.finishSave(success)
-            if !created.exists { forget() }
+            guard !session.retired else { return }
+            session.created.finishSave(success)
+            if !session.created.exists { forget() }
         }
 
         private func forget() {
             model.archiveKeyPending = false
-            key = RecoveryKeyDraft()
-            document = nil
-            created = NewArchiveKey()
-            file = nil
+            session.clear()
         }
 
         private func close() {
-            retired = true
-            forget()
+            session.retire()
+            model.archiveKeyPending = false
             dismiss()
         }
     }

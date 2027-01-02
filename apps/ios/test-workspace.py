@@ -28,6 +28,20 @@ def select(plan: dict, mode: str) -> None:
     entries = {entry["target"]["name"]: entry for entry in plan["testTargets"]}
     if not variants.keys() <= entries.keys():
         raise ValueError(f"The plan has no targets {sorted(variants.keys() - entries.keys())}")
+    if mode == "duo":
+        ui = entries["PactUITests"]
+        plan["testTargets"] = [ui]
+        ui.pop("skippedTests")
+        ui["selectedTests"] = [
+            "DuoUITests",
+            "AboutFlowUITests/testTheVaultIsReachableFromANormalLaunch()",
+            "PracticeUITests/testFirstPairIsVisibleAtMaximumTextSize()",
+            "PracticeUITests/testPaymentPreviewCannotSend()",
+            "RequestFlowUITests/testApprovingAClaimNeedsTheSheetAndAWait()",
+            "TrialPairingUITests/testAddContactAtMaximumTextSize()",
+            "TrialPairingUITests/testShowMyCodeLeavesTheScan()",
+        ]
+        return
     if mode == "variants":
         plan["testTargets"] = [entries[name] for name in sorted(variants)]
         for name, tests in variants.items():

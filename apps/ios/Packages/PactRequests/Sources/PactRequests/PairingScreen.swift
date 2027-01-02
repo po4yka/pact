@@ -179,14 +179,11 @@ struct PairingFlowView: View {
 
     private func showStep(_ progress: PairingProgress) -> some View {
         GeometryReader { proxy in
-            if #available(iOS 27.1, *),
-                let fold = proxy.reservedRegions(kind: .division).first?.frame,
-                fold.height > fold.width, fold.minX >= 320, proxy.size.width - fold.maxX >= 280
-            {
-                HStack(spacing: fold.width) {
+            if let panels = PairingPanels(proxy) {
+                panels.layout {
                     PairingLiveCode(model: model)
-                        .padding(.horizontal, 16)
-                        .frame(width: fold.minX)
+                        .padding(16)
+                        .frame(width: panels.firstWidth, height: panels.firstHeight)
                     ScrollView {
                         VStack(spacing: 20) {
                             showHeading(progress)
@@ -194,7 +191,7 @@ struct PairingFlowView: View {
                         }
                         .padding(20)
                     }
-                    .frame(width: proxy.size.width - fold.maxX)
+                    .frame(width: panels.secondWidth, height: panels.secondHeight)
                 }
                 .frame(maxHeight: .infinity)
             } else {
@@ -206,6 +203,7 @@ struct PairingFlowView: View {
                     }
                     .padding(16)
                 }
+                .readingPane()
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
@@ -349,6 +347,7 @@ struct PairingPage<Content: View>: View {
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .readingPane()
         .background(Color(uiColor: .systemGroupedBackground))
     }
 }

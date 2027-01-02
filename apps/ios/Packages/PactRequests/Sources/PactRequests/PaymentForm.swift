@@ -153,6 +153,8 @@ struct PaymentForm: View {
                         errorFocused = field
                     }
             }
+            .readingPane()
+            .keepsNavigationActionsVisible()
             .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

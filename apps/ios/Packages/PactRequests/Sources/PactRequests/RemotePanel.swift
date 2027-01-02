@@ -73,6 +73,7 @@
                 }
                 .id(step)
                 .scrollsToRefusedDeviceName(model.deviceName)
+                .readingPane()
                 .navigationTitle(Text(step.title))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

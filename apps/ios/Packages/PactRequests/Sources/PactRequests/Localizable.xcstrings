@@ -121509,6 +121509,197 @@
         }
       }
     },
+    "Confirmation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التأكيد"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potvrzení"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekræftelse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestätigung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιβεβαίωση"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmation"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmación"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vahvistus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmation"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אישור"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पुष्टि"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Megerősítés"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfirmasi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferma"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "დადასტურება"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengesahan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekreftelse"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevestiging"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potwierdzenie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmação"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmare"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтверждение"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekräftelse"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การยืนยัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teyit"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підтвердження"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xác nhận"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "确认"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認"
+          }
+        }
+      }
+    },
     "Confirm request" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -128767,193 +128958,193 @@
         }
       }
     },
-    "This device cannot confirm your identity now. Check the passcode and Face ID in Settings, then try again." : {
+    "This device cannot confirm your identity now. Check the passcode and Face ID or Touch ID in Settings, then try again." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يمكن لهذا الجهاز تأكيد هويتك الآن. يجب فحص رمز الدخول وFace ID في الإعدادات، ثم المحاولة مرة أخرى."
+            "value" : "لا يمكن لهذا الجهاز تأكيد هويتك الآن. يجب فحص رمز الدخول وFace ID أو Touch ID في الإعدادات، ثم المحاولة مرة أخرى."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toto zařízení teď nemůže potvrdit vaši totožnost. V Nastavení zkontrolujte kód a Face ID a zkuste to znovu."
+            "value" : "Toto zařízení teď nemůže potvrdit vaši totožnost. V Nastavení zkontrolujte kód a Face ID nebo Touch ID a zkuste to znovu."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Denne enhed kan ikke bekræfte din identitet nu. Tjek adgangskoden og Face ID i Indstillinger, og prøv igen."
+            "value" : "Denne enhed kan ikke bekræfte din identitet nu. Tjek adgangskoden og Face ID eller Touch ID i Indstillinger, og prøv igen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses Gerät kann Ihre Identität derzeit nicht bestätigen. Prüfen Sie den Code und Face ID in den Einstellungen und versuchen Sie es erneut."
+            "value" : "Dieses Gerät kann Ihre Identität derzeit nicht bestätigen. Prüfen Sie den Code und Face ID oder Touch ID in den Einstellungen und versuchen Sie es erneut."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αυτή η συσκευή δεν μπορεί τώρα να επιβεβαιώσει την ταυτότητά σας. Ελέγξτε τον κωδικό πρόσβασης και το Face ID στις Ρυθμίσεις και μετά δοκιμάστε ξανά."
+            "value" : "Αυτή η συσκευή δεν μπορεί τώρα να επιβεβαιώσει την ταυτότητά σας. Ελέγξτε τον κωδικό πρόσβασης και το Face ID ή Touch ID στις Ρυθμίσεις και μετά δοκιμάστε ξανά."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This device cannot confirm your identity now. Check the passcode and Face ID in Settings, then try again."
+            "value" : "This device cannot confirm your identity now. Check the passcode and Face ID or Touch ID in Settings, then try again."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este dispositivo no puede confirmar tu identidad ahora. Revisa el código y Face ID en Configuración e intenta de nuevo."
+            "value" : "Este dispositivo no puede confirmar tu identidad ahora. Revisa el código y Face ID o Touch ID en Configuración e intenta de nuevo."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tämä laite ei voi nyt vahvistaa henkilöllisyyttäsi. Tarkista pääsykoodi ja Face ID Asetuksissa ja yritä uudelleen."
+            "value" : "Tämä laite ei voi nyt vahvistaa henkilöllisyyttäsi. Tarkista pääsykoodi ja Face ID tai Touch ID Asetuksissa ja yritä uudelleen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cet appareil ne peut pas confirmer votre identité pour le moment. Vérifiez le code et Face ID dans Réglages, puis réessayez."
+            "value" : "Cet appareil ne peut pas confirmer votre identité pour le moment. Vérifiez le code et Face ID ou Touch ID dans Réglages, puis réessayez."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המכשיר הזה לא יכול לאמת כעת את זהותך. יש לבדוק את קוד הגישה ואת Face ID בהגדרות ואז לנסות שוב."
+            "value" : "המכשיר הזה לא יכול לאמת כעת את זהותך. יש לבדוק את קוד הגישה ואת Face ID או את Touch ID בהגדרות ואז לנסות שוב."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "यह डिवाइस अभी आपकी पहचान की पुष्टि नहीं कर सकता। सेटिंग में पासकोड और Face ID जाँचें, फिर कोशिश करें।"
+            "value" : "यह डिवाइस अभी आपकी पहचान की पुष्टि नहीं कर सकता। सेटिंग में पासकोड और Face ID या Touch ID जाँचें, फिर कोशिश करें।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ez az eszköz most nem tudja megerősíteni a személyazonosságát. Ellenőrizze a jelkódot és a Face ID-t a Beállításokban, majd próbálja újra."
+            "value" : "Ez az eszköz most nem tudja megerősíteni a személyazonosságát. Ellenőrizze a jelkódot és a Face ID-t vagy a Touch ID-t a Beállításokban, majd próbálja újra."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perangkat ini tidak dapat mengonfirmasi identitas Anda sekarang. Periksa kode sandi dan Face ID di Pengaturan, lalu coba lagi."
+            "value" : "Perangkat ini tidak dapat mengonfirmasi identitas Anda sekarang. Periksa kode sandi dan Face ID atau Touch ID di Pengaturan, lalu coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo dispositivo ora non può confermare la tua identità. Controlla il codice e Face ID in Impostazioni, poi riprova."
+            "value" : "Questo dispositivo ora non può confermare la tua identità. Controlla il codice e Face ID o Touch ID in Impostazioni, poi riprova."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在、この端末では本人確認ができません。設定でパスコードとFace IDを確認してから、もう一度お試しください。"
+            "value" : "現在、この端末では本人確認ができません。設定でパスコードとFace ID または Touch IDを確認してから、もう一度お試しください。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ეს მოწყობილობა ახლა თქვენს იდენტობას ვერ ადასტურებს. შეამოწმეთ კოდი და Face ID „პარამეტრებში“, შემდეგ სცადეთ ხელახლა."
+            "value" : "ეს მოწყობილობა ახლა თქვენს იდენტობას ვერ ადასტურებს. შეამოწმეთ კოდი და Face ID ან Touch ID „პარამეტრებში“, შემდეგ სცადეთ ხელახლა."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지금은 이 기기에서 본인 인증을 할 수 없어요. 설정에서 암호와 Face ID를 확인한 뒤 다시 시도하세요."
+            "value" : "지금은 이 기기에서 본인 인증을 할 수 없어요. 설정에서 암호와 Face ID 또는 Touch ID를 확인한 뒤 다시 시도하세요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peranti ini tidak dapat mengesahkan identiti anda sekarang. Periksa kod laluan dan Face ID dalam Tetapan, kemudian cuba lagi."
+            "value" : "Peranti ini tidak dapat mengesahkan identiti anda sekarang. Periksa kod laluan dan Face ID atau Touch ID dalam Tetapan, kemudian cuba lagi."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Denne enheten kan ikke bekrefte identiteten din nå. Kontroller koden og Face ID i Innstillinger, og prøv igjen."
+            "value" : "Denne enheten kan ikke bekrefte identiteten din nå. Kontroller koden og Face ID eller Touch ID i Innstillinger, og prøv igjen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dit apparaat kan je identiteit nu niet bevestigen. Controleer de toegangscode en Face ID in Instellingen en probeer het opnieuw."
+            "value" : "Dit apparaat kan je identiteit nu niet bevestigen. Controleer de toegangscode en Face ID of Touch ID in Instellingen en probeer het opnieuw."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To urządzenie nie może teraz potwierdzić Twojej tożsamości. Sprawdź kod i Face ID w Ustawieniach, a potem spróbuj ponownie."
+            "value" : "To urządzenie nie może teraz potwierdzić Twojej tożsamości. Sprawdź kod i Face ID lub Touch ID w Ustawieniach, a potem spróbuj ponownie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este dispositivo não pode confirmar sua identidade agora. Confira o código e o Face ID nos Ajustes e tente de novo."
+            "value" : "Este dispositivo não pode confirmar sua identidade agora. Confira o código e o Face ID ou o Touch ID nos Ajustes e tente de novo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acest dispozitiv nu îți poate confirma identitatea acum. Verifică codul de acces și Face ID în Setări, apoi încearcă din nou."
+            "value" : "Acest dispozitiv nu îți poate confirma identitatea acum. Verifică codul de acces și Face ID sau Touch ID în Setări, apoi încearcă din nou."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Это устройство сейчас не может подтвердить вашу личность. Проверьте код-пароль и Face ID в Настройках и повторите попытку."
+            "value" : "Это устройство сейчас не может подтвердить вашу личность. Проверьте код-пароль и Face ID или Touch ID в Настройках и повторите попытку."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enheten kan inte bekräfta din identitet just nu. Kontrollera lösenkoden och Face ID i Inställningar och försök igen."
+            "value" : "Enheten kan inte bekräfta din identitet just nu. Kontrollera lösenkoden och Face ID eller Touch ID i Inställningar och försök igen."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อุปกรณ์นี้ยืนยันตัวตนของคุณไม่ได้ในขณะนี้ ตรวจสอบรหัสและ Face ID ในการตั้งค่า แล้วลองอีกครั้ง"
+            "value" : "อุปกรณ์นี้ยืนยันตัวตนของคุณไม่ได้ในขณะนี้ ตรวจสอบรหัสและ Face ID หรือ Touch ID ในการตั้งค่า แล้วลองอีกครั้ง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu cihaz şu anda kimliğinizi doğrulayamıyor. Ayarlar’da parolayı ve Face ID’yi kontrol edip yeniden deneyin."
+            "value" : "Bu cihaz şu anda kimliğinizi doğrulayamıyor. Ayarlar’da parolayı ve Face ID’yi veya Touch ID’yi kontrol edip yeniden deneyin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Цей пристрій зараз не може підтвердити вашу особу. Перевірте код допуску і Face ID у Параметрах, а потім спробуйте ще раз."
+            "value" : "Цей пристрій зараз не може підтвердити вашу особу. Перевірте код допуску і Face ID або Touch ID у Параметрах, а потім спробуйте ще раз."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hiện thiết bị này không xác nhận được danh tính của bạn. Kiểm tra mật mã và Face ID trong Cài đặt, rồi thử lại."
+            "value" : "Hiện thiết bị này không xác nhận được danh tính của bạn. Kiểm tra mật mã và Face ID hoặc Touch ID trong Cài đặt, rồi thử lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这台设备目前无法确认你的身份。请在“设置”中检查密码和面容 ID，然后重试。"
+            "value" : "这台设备目前无法确认你的身份。请在“设置”中检查密码和面容 ID 或触控 ID，然后重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此裝置目前無法確認你的身分。請在「設定」中檢查密碼和 Face ID，然後再試一次。"
+            "value" : "此裝置目前無法確認你的身分。請在「設定」中檢查密碼和 Face ID 或 Touch ID，然後再試一次。"
           }
         }
       }

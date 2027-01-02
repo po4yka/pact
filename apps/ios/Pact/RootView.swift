@@ -66,15 +66,22 @@ struct RootView: View {
             codeExercise = exercise == .codes
             selection.wrappedValue = exercise == .codes ? .contacts : .requests
         }
+        let codes = ContactPractice(
+            finish: finishPractice,
+            openContacts: contactsAction,
+            next: { practice(.replies) }
+        )
         TabView(selection: selection) {
             Tab("Vault", systemImage: "lock", value: RootTab.vault) {
                 VaultScreen(model: vault, mode: mode, practice: practice)
             }
+            .accessibilityIdentifier("tab.vault")
             Tab(
                 trialEnabled ? "Requests" : "Examples",
                 systemImage: trialEnabled ? "tray" : "text.bubble",
                 value: RootTab.requests
             ) { requestsRoot }
+            .accessibilityIdentifier("tab.requests")
             Tab(
                 trialEnabled ? "Contacts" : "Codes",
                 systemImage: trialEnabled ? "person.2" : "number",
@@ -87,23 +94,17 @@ struct RootView: View {
                             showRequests: { selection.wrappedValue = .requests }
                         )
                     } else {
-                        ContactPractice(
-                            finish: finishPractice,
-                            openContacts: contactsAction,
-                            next: { practice(.replies) }
-                        )
+                        codes
                     }
                 #else
-                    ContactPractice(
-                        finish: finishPractice,
-                        openContacts: contactsAction,
-                        next: { practice(.replies) }
-                    )
+                    codes
                 #endif
             }
+            .accessibilityIdentifier("tab.contacts")
             Tab("Settings", systemImage: "gearshape", value: RootTab.about) {
                 settings(practice: practice)
             }
+            .accessibilityIdentifier("tab.settings")
         }
         .environment(\.hapticFeedbackEnabled, vault.hapticsEnabled)
         .environment(\.pairingAvailable, trialEnabled)

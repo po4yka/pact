@@ -163,10 +163,16 @@ struct ContactPractice: View {
 
     @ViewBuilder private var codeRows: some View {
         PracticeGroup(spacing: 4) {
-            ForEach(Array(exercise.rows.enumerated()), id: \.offset) { index, row in
-                if index > 0 { Divider() }
-                comparison(index + 1, row: row)
+            VStack(spacing: 4) {
+                ForEach(1...exercise.rows.count, id: \.self) { number in
+                    VStack(spacing: 4) {
+                        comparison(number, row: exercise.rows[number - 1])
+                        if number < exercise.rows.count { Divider() }
+                    }
+                    .id(number)
+                }
             }
+            .scrollTargetLayout()
         }
         if answer == .pending {
             if size.isAccessibilitySize {
@@ -230,6 +236,7 @@ struct ContactPractice: View {
                 }
                 .foregroundStyle(.primary)
                 .accessibilityAddTraits(marks.contains(number) ? .isSelected : [])
+                .accessibilityIdentifier("practice.row.\(number)")
                 .accessibilityLabel(Text("Row \(number)"))
                 .accessibilityValue(Text(verbatim: row.reading))
                 .accessibilityFocused($focusedRow, equals: number)
@@ -271,14 +278,25 @@ struct ContactPractice: View {
             .font(.body)
             .frame(maxWidth: .infinity, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
-            Text(verbatim: row.first).monospaced()
-            Text(verbatim: row.second).monospaced()
+            if vertical {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 16) { codes(row) }.fixedSize()
+                    VStack(alignment: .leading, spacing: 8) { codes(row) }
+                }
+            } else {
+                codes(row)
+            }
             if !vertical { mark(number) }
         }
         .font(.body)
         .padding(.vertical, 4)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())
+    }
+
+    @ViewBuilder private func codes(_ row: CodeExercise.Row) -> some View {
+        Text(verbatim: row.first).monospaced()
+        Text(verbatim: row.second).monospaced()
     }
 
     private func mark(_ number: Int) -> some View {

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #if DEBUG
+    import Foundation
     import SwiftUI
     import Testing
 
@@ -13,11 +14,29 @@
 
         private func screen(marked: Int? = nil) -> some View {
             NavigationStack {
-                List { RecoveryKeyRows(key: Self.key, stored: {}, marked: marked) }
+                List { RecoveryKeyRows(key: Self.key, stored: {}, marked: .constant(marked)) }
                     .navigationTitle(Text(requestsText("Recovery key")))
                     .navigationBarTitleDisplayMode(.inline)
             }
             .environment(\.scenePhase, .active)
+        }
+
+        @Test func aRebuiltPanelSharesOnlyItsOwnSessionUntilLockOrClose() {
+            let session = ArchiveSession(restores: false)
+            session.created.create(Self.key)
+            session.created.finishSave(true)
+            session.marked = 3
+            let rebuilt = session
+            #expect(rebuilt.created.visible == Self.key && rebuilt.marked == 3)
+            #expect(!ArchiveSession(restores: false).created.exists)
+            session.retire()
+            #expect(!rebuilt.created.exists && rebuilt.marked == nil)
+            let restore = ArchiveSession(restores: true)
+            restore.file = Data([1])
+            _ = restore.key.enter(Self.key, in: 0)
+            #expect(restore.key.canSubmit)
+            restore.retire()
+            #expect(restore.file == nil && restore.key == RecoveryKeyDraft())
         }
 
         @Test func theKeyIsHiddenUntilTheFileIsSaved() {

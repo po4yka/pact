@@ -72,6 +72,7 @@
                     }
                     if reading || model.busy { ProgressView() }
                 }
+                .readingPane()
                 .navigationTitle(Text(requestsText("Link my devices")))
                 .navigationBarTitleDisplayMode(.inline)
                 .disabled(model.busy || reading)
