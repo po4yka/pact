@@ -189,6 +189,9 @@ class RequestCardsTest {
         show(SENT.copy(incoming = request(), answer = true), LayoutDirection.Rtl)
         compose.onNodeWithText(YOURS).assertIsDisplayed()
         compose.onNodeWithText(THEIRS).assertIsDisplayed()
+        compose.mainClock.advanceTimeByFrame()
+        compose.waitForIdle()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/request_cards_rtl.png")
     }
 
