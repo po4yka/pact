@@ -6,7 +6,7 @@ set -euo pipefail
 if [[ "${3:-}" == --create ]]; then
     runtime="com.apple.CoreSimulator.SimRuntime.iOS-${2//./-}"
     if ! xcrun simctl list runtimes available | grep -Fq -- " - $runtime"; then
-        xcodebuild -downloadPlatform iOS -buildVersion "$2" -architectureVariant arm64
+        xcodebuild -downloadPlatform iOS -buildVersion "$2" -architectureVariant universal
     fi
     device_id="$(xcrun simctl create "Pact $2" "com.apple.CoreSimulator.SimDeviceType.${1// /-}" "$runtime")"
 else
