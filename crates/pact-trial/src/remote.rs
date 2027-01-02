@@ -12,6 +12,7 @@ pub(crate) use wait::Wait;
 use crate::{
     TrialError::{Rejected, Stale},
     TrialExchange, TrialManagement,
+    deferred::clock_moved,
     devices::proof::Authorization,
     error::Result,
     identity::{Card, read_side, side},
@@ -202,17 +203,7 @@ impl TrialExchange {
     /// # Errors
     /// A locked or unreadable journal cannot supply progress.
     pub fn remote_stage(&self) -> Result<String> {
-        self.run(|s| {
-            if s.journal.remote.is_empty() {
-                return Ok(String::new());
-            }
-            let p = Pending::load(&s.journal.remote)?;
-            let time = now(self)?;
-            if time < p.last || read(&p.offer, time).is_err() {
-                return Ok("expired".into());
-            }
-            Ok(p.screen().into())
-        })
+        self.run(|s| stage(self, &s.journal))
     }
 
     /// Applies one user action to the encrypted journal. The witness id is local.
@@ -338,6 +329,18 @@ impl TrialRemoteView {
     }
 }
 
+pub(crate) fn stage(exchange: &TrialExchange, journal: &Journal) -> Result<String> {
+    if journal.remote.is_empty() {
+        return Ok(String::new());
+    }
+    let pending = Pending::load(&journal.remote)?;
+    let time = now(exchange)?;
+    if time < pending.last || read(&pending.offer, time).is_err() {
+        return Ok("expired".into());
+    }
+    Ok(pending.screen().into())
+}
+
 pub(crate) fn resumable(exchange: &TrialExchange, journal: &mut Journal) -> Result<bool> {
     if journal.remote.is_empty() {
         return Ok(false);
@@ -351,7 +354,7 @@ pub(crate) fn resumable(exchange: &TrialExchange, journal: &mut Journal) -> Resu
         journal.remote = Secret::default();
         return Ok(false);
     }
-    if time != pending.last {
+    if clock_moved(pending.last, time) {
         pending.last = time;
         journal.remote = pending.store()?;
     }

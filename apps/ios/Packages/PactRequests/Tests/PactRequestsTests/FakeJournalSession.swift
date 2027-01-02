@@ -51,6 +51,8 @@
             var failsRevocation = false
             /// The next portable calls fail.
             var fails = false
+            /// The number of packet checks between two code parts.
+            var handoffs = 0
             var unlockFailure: ApprovalError?
         }
 
@@ -100,6 +102,13 @@
                     revocation: signed,
                     revocationPreview: $0.preview
                 )
+            }
+        }
+
+        func handoff() async throws -> Data? {
+            state.withLock {
+                $0.handoffs += 1
+                return $0.selected?.outgoing ?? $0.selected?.reply
             }
         }
 

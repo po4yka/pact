@@ -64,6 +64,18 @@
             return try await signRevocation(saved, reason: reason)
         }
 
+        func handoff() async throws -> Data? {
+            guard let saved = engine.withLock({ $0 as? any SavedTrialEngine }) else {
+                throw ApprovalError.cancelled
+            }
+            do throws(TrialFailure) {
+                return try await saved.handoff()
+            } catch {
+                await replace(saved, after: error)
+                throw ApprovalError(error)
+            }
+        }
+
         func previewAction(_ draft: ActionDraft) async throws(RequestFailure) -> ApprovalTerms {
             guard let engine = engine.withLock({ $0 as? any SavedTrialEngine }) else {
                 throw RequestFailure(.unavailable)

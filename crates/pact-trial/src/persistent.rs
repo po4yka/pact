@@ -53,7 +53,8 @@ impl TrialExchange {
     }
 
     /// Update the clocks before the operation. A successful clock update alone
-    /// does not mean the user action reached the store.
+    /// does not mean the user action reached the store. Without a change, the
+    /// first check already read the same bytes, so there is no second read.
     pub(crate) fn transact<T>(
         &self,
         s: &mut Session,
@@ -64,7 +65,9 @@ impl TrialExchange {
             self.check_snapshot(&s.journal.original)?;
             let now = reading(local_time(self)?)?;
             s.refresh(now)?;
-            self.flush(&mut s.journal, committed)?;
+            if s.journal.encode()? != s.journal.original {
+                self.flush(&mut s.journal, committed)?;
+            }
             *committed = false;
         }
         s.pairing.used_previous = false;
@@ -306,6 +309,31 @@ impl TrialExchange {
         self.run(move |s| s.restore(self, &relationship_id))
     }
 
+    /// Returns the exact bytes that the selected contact can still receive: the
+    /// pending request or the committed reply. Returns nothing after the
+    /// deadline, a cancellation or a key change. A transfer in parts uses this
+    /// between the parts.
+    ///
+    /// # Errors
+    ///
+    /// Fails on a lock or stale storage.
+    pub fn handoff(&self) -> Result<Option<Vec<u8>>> {
+        self.run(|s| {
+            let Ok(pair) = s.pairing.ready() else {
+                return Ok(None);
+            };
+            let pin = s.journal.active(pair.relationship.as_bytes())?;
+            Ok(pin.live.as_ref().and_then(|live| {
+                let current = match live.status {
+                    TrialStatus::Pending => !pin.rotation.retired_operation(&live.content),
+                    TrialStatus::Approved | TrialStatus::Declined => true,
+                    _ => false,
+                };
+                current.then(|| live.packet.clone())
+            }))
+        })
+    }
+
     /// Leaves the selected contact. Its pending operation stays in the journal.
     ///
     /// # Errors
@@ -338,18 +366,7 @@ impl TrialExchange {
     ///
     /// Fails on a lock or invalid state.
     pub fn history(&self) -> Result<Vec<TrialHistory>> {
-        self.run(|s| {
-            s.journal
-                .rows
-                .iter()
-                .rev()
-                .cloned()
-                .map(|mut row| {
-                    row.display_terms()?;
-                    Ok(row)
-                })
-                .collect()
-        })
+        self.run(|s| s.journal.history())
     }
 
     /// Deletes completed history. Keeps the replay index, open operations and revoked pins.
@@ -389,6 +406,20 @@ impl Session {
             self.operation = Operation::None;
         }
         Ok(())
+    }
+}
+
+impl Journal {
+    pub(crate) fn history(&self) -> Result<Vec<TrialHistory>> {
+        self.rows
+            .iter()
+            .rev()
+            .cloned()
+            .map(|mut row| {
+                row.display_terms()?;
+                Ok(row)
+            })
+            .collect()
     }
 }
 

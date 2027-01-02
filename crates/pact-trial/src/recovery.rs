@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-use crate::{TrialError::Rejected, TrialExchange, TrialStatus, error::Result};
+use crate::{TrialError::Rejected, TrialExchange, TrialStatus, error::Result, journal::Journal};
 
 /// A destination in the unlocked trial. It does not authorize an operation.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, uniffi::Enum)]
@@ -38,40 +38,43 @@ impl TrialExchange {
     /// # Errors
     /// Fails on a lock, a stale journal or an invalid operation.
     pub fn recovery_tasks(&self) -> Result<Vec<TrialRecoveryTask>> {
+        self.run(|s| s.journal.tasks(self))
+    }
+}
+
+impl Journal {
+    pub(crate) fn tasks(&mut self, exchange: &TrialExchange) -> Result<Vec<TrialRecoveryTask>> {
         use TrialRecoveryKind as Kind;
-        self.run(|s| {
-            let journal = &mut s.journal;
-            let mut tasks = Vec::new();
-            let mut add = |kind, id: &[u8]| {
-                tasks.push(TrialRecoveryTask {
-                    relationship_id: id.to_vec(),
-                    kind,
-                });
-            };
-            if crate::remote::resumable(self, journal)? {
-                add(Kind::RemotePairing, &[]);
+        let mut tasks = Vec::new();
+        let mut add = |kind, id: &[u8]| {
+            tasks.push(TrialRecoveryTask {
+                relationship_id: id.to_vec(),
+                kind,
+            });
+        };
+        if crate::remote::resumable(exchange, self)? {
+            add(Kind::RemotePairing, &[]);
+        }
+        if self.introductions.pending_clock().is_some() {
+            add(Kind::Introduction, &[]);
+        }
+        for pin in self.pins.iter().filter(|p| !p.revoked) {
+            if pin.rotation.blocked() {
+                add(Kind::Rotation, &pin.id);
+                continue;
             }
-            if journal.introductions.pending_clock().is_some() {
-                add(Kind::Introduction, &[]);
-            }
-            for pin in journal.pins.iter().filter(|p| !p.revoked) {
-                if pin.rotation.blocked() {
-                    add(Kind::Rotation, &pin.id);
-                    continue;
+            let Some(live) = &pin.live else { continue };
+            let kind = match live.status {
+                TrialStatus::Pending if pin.rotation.retired_operation(&live.content) => {
+                    Kind::AwaitReply
                 }
-                let Some(live) = &pin.live else { continue };
-                let kind = match live.status {
-                    TrialStatus::Pending if pin.rotation.retired_operation(&live.content) => {
-                        Kind::AwaitReply
-                    }
-                    TrialStatus::Pending => Kind::ResendRequest,
-                    TrialStatus::Reviewing => Kind::Review,
-                    TrialStatus::Approved | TrialStatus::Declined => Kind::ResendReply,
-                    _ => return Err(Rejected),
-                };
-                add(kind, &pin.id);
-            }
-            Ok(tasks)
-        })
+                TrialStatus::Pending => Kind::ResendRequest,
+                TrialStatus::Reviewing => Kind::Review,
+                TrialStatus::Approved | TrialStatus::Declined => Kind::ResendReply,
+                _ => return Err(Rejected),
+            };
+            add(kind, &pin.id);
+        }
+        Ok(tasks)
     }
 }

@@ -6,7 +6,7 @@ use super::{
     Card, Id, Journal, MAX_PACKET, MAX_STATE, Rejected, Result, Secret, Stale, TrialIntroduction,
     wire::{Context, Hash},
 };
-use crate::pairing::fingerprint;
+use crate::{deferred::reading_moved, pairing::fingerprint};
 use pact_codec::{Reader, Writer};
 use pact_trust::Reading;
 use std::collections::{BTreeMap, BTreeSet};
@@ -177,7 +177,7 @@ impl Introductions {
         if let Some(p) = &mut self.pending {
             if p.check(now).is_err() {
                 self.pending = None;
-            } else {
+            } else if reading_moved(p.last, now) {
                 p.last = now;
             }
         }

@@ -140,7 +140,7 @@ impl Pairing {
 
 impl Journal {
     /// Allows route confirmation under a checks-only policy. A gap or revocation blocks it.
-    fn confirmable(&self, id: &[u8]) -> Result<&Pin> {
+    pub(crate) fn confirmable(&self, id: &[u8]) -> Result<&Pin> {
         let pin = self.active(id)?;
         self.check_operation(self.local_card()?.device, pin.device, true)?;
         Ok(pin)

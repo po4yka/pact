@@ -9,7 +9,7 @@
     }
   ],
   "defaultOptions" : {
-
+    "preferredScreenCaptureFormat" : "screenshots"
   },
   "testTargets" : [
     {

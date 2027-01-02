@@ -991,6 +991,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_contacts(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_handoff(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_has_identity(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_history(
@@ -1030,6 +1032,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_device_rotation(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_snapshot(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_apply_trust(
     ): Int
@@ -1223,6 +1227,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_contacts(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_handoff(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_has_identity(`ptr`: Long,uniffi_out_err: Pointer,
     ): Byte
     external fun uniffi_pact_trial_fn_method_trialexchange_history(`ptr`: Long,uniffi_out_err: Pointer,
@@ -1262,6 +1268,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_device_rotation(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_start_device_rotation(`ptr`: Long,`emergency`: Byte,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_snapshot(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_apply_trust(`ptr`: Long,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1643,6 +1651,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_contacts() and 0xFFFF) != 14710) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_handoff() and 0xFFFF) != 8473) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_has_identity() and 0xFFFF) != 32097) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1701,6 +1712,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() and 0xFFFF) != 22368) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_snapshot() and 0xFFFF) != 41292) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_trust() and 0xFFFF) != 48757) {
@@ -3076,6 +3090,18 @@ public interface TrialExchangeInterface {
     fun `contacts`(): List<TrialContact>
 
     /**
+     * Returns the exact bytes that the selected contact can still receive: the
+     * pending request or the committed reply. Returns nothing after the
+     * deadline, a cancellation or a key change. A transfer in parts uses this
+     * between the parts.
+     *
+     * # Errors
+     *
+     * Fails on a lock or stale storage.
+     */
+    fun `handoff`(): kotlin.ByteArray?
+
+    /**
      * Whether this device has an identity for a portable self-revocation.
      * Local distrust of the last contact does not retire the local identity.
      *
@@ -3259,6 +3285,20 @@ public interface TrialExchangeInterface {
      * space in each contact's route history.
      */
     fun `startDeviceRotation`(`emergency`: kotlin.Boolean): TrialDeviceRotation
+
+    /**
+     * Reads the state of one screen in one transaction. With a relationship,
+     * it first selects that contact and restores the committed request or
+     * reply. An unfinished key change pauses the contact and selects nothing.
+     * The read of the tasks drops an expired invitation, so the stage is then
+     * empty.
+     *
+     * # Errors
+     *
+     * Fails on a lock, stale storage or an invalid record. Rejects an unknown
+     * or revoked contact.
+     */
+    fun `snapshot`(`relationshipId`: kotlin.ByteArray?): TrialSnapshot
 
     /**
      * After confirmation, verify again and commit before reporting success.
@@ -4540,6 +4580,30 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
+     * Returns the exact bytes that the selected contact can still receive: the
+     * pending request or the committed reply. Returns nothing after the
+     * deadline, a cancellation or a key change. A transfer in parts uses this
+     * between the parts.
+     *
+     * # Errors
+     *
+     * Fails on a lock or stale storage.
+     */
+    @Throws(TrialException::class)override fun `handoff`(): kotlin.ByteArray? {
+            return FfiConverterOptionalByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_handoff(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
      * Whether this device has an identity for a portable self-revocation.
      * Local distrust of the last contact does not retire the local identity.
      *
@@ -4975,6 +5039,33 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
         it,
 
         FfiConverterBoolean.lower(`emergency`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Reads the state of one screen in one transaction. With a relationship,
+     * it first selects that contact and restores the committed request or
+     * reply. An unfinished key change pauses the contact and selects nothing.
+     * The read of the tasks drops an expired invitation, so the stage is then
+     * empty.
+     *
+     * # Errors
+     *
+     * Fails on a lock, stale storage or an invalid record. Rejects an unknown
+     * or revoked contact.
+     */
+    @Throws(TrialException::class)override fun `snapshot`(`relationshipId`: kotlin.ByteArray?): TrialSnapshot {
+            return FfiConverterTypeTrialSnapshot.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_snapshot(
+        it,
+
+        FfiConverterOptionalByteArray.lower(`relationshipId`),_status)
 }
     }
     )
@@ -7963,6 +8054,53 @@ public object FfiConverterTypeTrialRotation: FfiConverterRustBuffer<TrialRotatio
 
 
 /**
+ * A saved contact with the request types that it can use now.
+ */
+data class TrialSavedContact (
+    /**
+     * The verified active device.
+     */
+    val `contact`: TrialContact
+    ,
+    /**
+     * The open request types and the end of the wait.
+     */
+    val `access`: TrialRequestAccess
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialSavedContact: FfiConverterRustBuffer<TrialSavedContact> {
+    override fun read(buf: ByteBuffer): TrialSavedContact {
+        return TrialSavedContact(
+            FfiConverterTypeTrialContact.read(buf),
+            FfiConverterTypeTrialRequestAccess.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialSavedContact) = (
+            FfiConverterTypeTrialContact.allocationSize(value.`contact`) +
+            FfiConverterTypeTrialRequestAccess.allocationSize(value.`access`)
+    )
+
+    override fun write(value: TrialSavedContact, buf: ByteBuffer) {
+            FfiConverterTypeTrialContact.write(value.`contact`, buf)
+            FfiConverterTypeTrialRequestAccess.write(value.`access`, buf)
+    }
+}
+
+
+
+/**
  * A saved device, including a device that this phone blocked.
  */
 data class TrialSavedDevice (
@@ -8028,6 +8166,101 @@ public object FfiConverterTypeTrialSavedDevice: FfiConverterRustBuffer<TrialSave
             FfiConverterString.write(value.`deviceId`, buf)
             FfiConverterBoolean.write(value.`blocked`, buf)
             FfiConverterTypeTrialRemoval.write(value.`removal`, buf)
+    }
+}
+
+
+
+/**
+ * The committed journal as one screen shows it.
+ */
+data class TrialSnapshot (
+    /**
+     * The verified active devices.
+     */
+    val `contacts`: List<TrialSavedContact>
+    ,
+    /**
+     * Whether this device has an identity.
+     */
+    val `hasIdentity`: kotlin.Boolean
+    ,
+    /**
+     * The history, newest first.
+     */
+    val `history`: List<TrialHistory>
+    ,
+    /**
+     * The live work that the user can continue.
+     */
+    val `tasks`: List<TrialRecoveryTask>
+    ,
+    /**
+     * The stage of a remote pairing. Empty without one.
+     */
+    val `remoteStage`: kotlin.String
+    ,
+    /**
+     * Every saved device, including blocked and revoked devices.
+     */
+    val `devices`: List<TrialSavedDevice>
+    ,
+    /**
+     * The restored state of the contact that this call selected.
+     */
+    val `selected`: TrialResume?
+    ,
+    /**
+     * True if an unfinished key change stopped the selection.
+     */
+    val `paused`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialSnapshot: FfiConverterRustBuffer<TrialSnapshot> {
+    override fun read(buf: ByteBuffer): TrialSnapshot {
+        return TrialSnapshot(
+            FfiConverterSequenceTypeTrialSavedContact.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterSequenceTypeTrialHistory.read(buf),
+            FfiConverterSequenceTypeTrialRecoveryTask.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterSequenceTypeTrialSavedDevice.read(buf),
+            FfiConverterOptionalTypeTrialResume.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialSnapshot) = (
+            FfiConverterSequenceTypeTrialSavedContact.allocationSize(value.`contacts`) +
+            FfiConverterBoolean.allocationSize(value.`hasIdentity`) +
+            FfiConverterSequenceTypeTrialHistory.allocationSize(value.`history`) +
+            FfiConverterSequenceTypeTrialRecoveryTask.allocationSize(value.`tasks`) +
+            FfiConverterString.allocationSize(value.`remoteStage`) +
+            FfiConverterSequenceTypeTrialSavedDevice.allocationSize(value.`devices`) +
+            FfiConverterOptionalTypeTrialResume.allocationSize(value.`selected`) +
+            FfiConverterBoolean.allocationSize(value.`paused`)
+    )
+
+    override fun write(value: TrialSnapshot, buf: ByteBuffer) {
+            FfiConverterSequenceTypeTrialSavedContact.write(value.`contacts`, buf)
+            FfiConverterBoolean.write(value.`hasIdentity`, buf)
+            FfiConverterSequenceTypeTrialHistory.write(value.`history`, buf)
+            FfiConverterSequenceTypeTrialRecoveryTask.write(value.`tasks`, buf)
+            FfiConverterString.write(value.`remoteStage`, buf)
+            FfiConverterSequenceTypeTrialSavedDevice.write(value.`devices`, buf)
+            FfiConverterOptionalTypeTrialResume.write(value.`selected`, buf)
+            FfiConverterBoolean.write(value.`paused`, buf)
     }
 }
 
@@ -11159,6 +11392,38 @@ public object FfiConverterOptionalTypeTrialReplacement: FfiConverterRustBuffer<T
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeTrialResume: FfiConverterRustBuffer<TrialResume?> {
+    override fun read(buf: ByteBuffer): TrialResume? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTrialResume.read(buf)
+    }
+
+    override fun allocationSize(value: TrialResume?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTrialResume.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TrialResume?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTrialResume.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeTrialReview: FfiConverterRustBuffer<TrialReview?> {
     override fun read(buf: ByteBuffer): TrialReview? {
         if (buf.get().toInt() == 0) {
@@ -11557,6 +11822,34 @@ public object FfiConverterSequenceTypeTrialResultFact: FfiConverterRustBuffer<Li
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeTrialResultFact.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTrialSavedContact: FfiConverterRustBuffer<List<TrialSavedContact>> {
+    override fun read(buf: ByteBuffer): List<TrialSavedContact> {
+        val len = buf.getInt()
+        return List<TrialSavedContact>(len) {
+            FfiConverterTypeTrialSavedContact.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialSavedContact>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialSavedContact.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialSavedContact>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialSavedContact.write(it, buf)
         }
     }
 }

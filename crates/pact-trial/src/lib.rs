@@ -64,6 +64,8 @@ mod payment;
 mod qr;
 mod session;
 mod signer;
+mod snapshot;
+pub use snapshot::{TrialSavedContact, TrialSnapshot};
 mod transfer;
 mod trust;
 pub use transfer::{

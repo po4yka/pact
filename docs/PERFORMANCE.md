@@ -118,6 +118,8 @@ From the repository root, with the UDID of the device (`xcrun xctrace list devic
 PACT_IOS_DESTINATION="platform=iOS,id=<UDID>" apps/ios/performance.sh
 ```
 
+The test plan saves screenshots and not a screen recording. During a recording, Pact shows its privacy cover on a physical device, and the tests then find no controls.
+
 The script uses the Release configuration. It builds only the architecture of the destination, because the XCFramework of the Rust core has no x86_64 simulator slice. Use `PACT_IOS_CONFIGURATION=Debug` to investigate a problem. The diagnostic target applies to Release. You can also select the test plan `PactPerformance` in the scheme `Pact` in Xcode and run the tests there.
 
 The script gives its arguments to `xcodebuild`. To run one test, add its name:

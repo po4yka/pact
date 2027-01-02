@@ -1317,6 +1317,18 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func contacts() throws  -> [TrialContact]
 
     /**
+     * Returns the exact bytes that the selected contact can still receive: the
+     * pending request or the committed reply. Returns nothing after the
+     * deadline, a cancellation or a key change. A transfer in parts uses this
+     * between the parts.
+     *
+     * # Errors
+     *
+     * Fails on a lock or stale storage.
+     */
+    func handoff() throws  -> Data?
+
+    /**
      * Whether this device has an identity for a portable self-revocation.
      * Local distrust of the last contact does not retire the local identity.
      *
@@ -1500,6 +1512,20 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      * space in each contact's route history.
      */
     func startDeviceRotation(emergency: Bool) throws  -> TrialDeviceRotation
+
+    /**
+     * Reads the state of one screen in one transaction. With a relationship,
+     * it first selects that contact and restores the committed request or
+     * reply. An unfinished key change pauses the contact and selects nothing.
+     * The read of the tasks drops an expired invitation, so the stage is then
+     * empty.
+     *
+     * # Errors
+     *
+     * Fails on a lock, stale storage or an invalid record. Rejects an unknown
+     * or revoked contact.
+     */
+    func snapshot(relationshipId: Data?) throws  -> TrialSnapshot
 
     /**
      * After confirmation, verify again and commit before reporting success.
@@ -2499,6 +2525,25 @@ open func contacts()throws  -> [TrialContact]  {
 }
 
     /**
+     * Returns the exact bytes that the selected contact can still receive: the
+     * pending request or the committed reply. Returns nothing after the
+     * deadline, a cancellation or a key change. A transfer in parts uses this
+     * between the parts.
+     *
+     * # Errors
+     *
+     * Fails on a lock or stale storage.
+     */
+open func handoff()throws  -> Data?  {
+    return try  FfiConverterOptionData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_handoff(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
      * Whether this device has an identity for a portable self-revocation.
      * Local distrust of the last contact does not retire the local identity.
      *
@@ -2837,6 +2882,28 @@ open func startDeviceRotation(emergency: Bool)throws  -> TrialDeviceRotation  {
     uniffi_pact_trial_fn_method_trialexchange_start_device_rotation(
             self.uniffiCloneHandle(),
         FfiConverterBool.lower(emergency),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Reads the state of one screen in one transaction. With a relationship,
+     * it first selects that contact and restores the committed request or
+     * reply. An unfinished key change pauses the contact and selects nothing.
+     * The read of the tasks drops an expired invitation, so the stage is then
+     * empty.
+     *
+     * # Errors
+     *
+     * Fails on a lock, stale storage or an invalid record. Rejects an unknown
+     * or revoked contact.
+     */
+open func snapshot(relationshipId: Data?)throws  -> TrialSnapshot  {
+    return try  FfiConverterTypeTrialSnapshot_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_snapshot(
+            self.uniffiCloneHandle(),
+        FfiConverterOptionData.lower(relationshipId),uniffiCallStatus
     )
 })
 }
@@ -6339,6 +6406,75 @@ public func FfiConverterTypeTrialRotation_lift(_ buf: RustBuffer) throws -> Tria
 
 
 /**
+ * A saved contact with the request types that it can use now.
+ */
+public struct TrialSavedContact: Equatable, Hashable {
+    /**
+     * The verified active device.
+     */
+    public let contact: TrialContact
+    /**
+     * The open request types and the end of the wait.
+     */
+    public let access: TrialRequestAccess
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The verified active device.
+         */contact: TrialContact,
+        /**
+         * The open request types and the end of the wait.
+         */access: TrialRequestAccess) {
+        self.contact = contact
+        self.access = access
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialSavedContact: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialSavedContact: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialSavedContact {
+        return
+            try TrialSavedContact(
+                contact: FfiConverterTypeTrialContact.read(from: &buf),
+                access: FfiConverterTypeTrialRequestAccess.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialSavedContact, into buf: inout [UInt8]) {
+        FfiConverterTypeTrialContact.write(value.contact, into: &buf)
+        FfiConverterTypeTrialRequestAccess.write(value.access, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialSavedContact_lift(_ buf: RustBuffer) throws -> TrialSavedContact {
+    return try FfiConverterTypeTrialSavedContact.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialSavedContact_lower(_ value: TrialSavedContact) -> RustBuffer {
+    return FfiConverterTypeTrialSavedContact.lower(value)
+}
+
+
+/**
  * A saved device, including a device that this phone blocked.
  */
 public struct TrialSavedDevice: Equatable, Hashable {
@@ -6434,6 +6570,135 @@ public func FfiConverterTypeTrialSavedDevice_lift(_ buf: RustBuffer) throws -> T
 #endif
 @Sendable public func FfiConverterTypeTrialSavedDevice_lower(_ value: TrialSavedDevice) -> RustBuffer {
     return FfiConverterTypeTrialSavedDevice.lower(value)
+}
+
+
+/**
+ * The committed journal as one screen shows it.
+ */
+public struct TrialSnapshot: Equatable, Hashable {
+    /**
+     * The verified active devices.
+     */
+    public let contacts: [TrialSavedContact]
+    /**
+     * Whether this device has an identity.
+     */
+    public let hasIdentity: Bool
+    /**
+     * The history, newest first.
+     */
+    public let history: [TrialHistory]
+    /**
+     * The live work that the user can continue.
+     */
+    public let tasks: [TrialRecoveryTask]
+    /**
+     * The stage of a remote pairing. Empty without one.
+     */
+    public let remoteStage: String
+    /**
+     * Every saved device, including blocked and revoked devices.
+     */
+    public let devices: [TrialSavedDevice]
+    /**
+     * The restored state of the contact that this call selected.
+     */
+    public let selected: TrialResume?
+    /**
+     * True if an unfinished key change stopped the selection.
+     */
+    public let paused: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The verified active devices.
+         */contacts: [TrialSavedContact],
+        /**
+         * Whether this device has an identity.
+         */hasIdentity: Bool,
+        /**
+         * The history, newest first.
+         */history: [TrialHistory],
+        /**
+         * The live work that the user can continue.
+         */tasks: [TrialRecoveryTask],
+        /**
+         * The stage of a remote pairing. Empty without one.
+         */remoteStage: String,
+        /**
+         * Every saved device, including blocked and revoked devices.
+         */devices: [TrialSavedDevice],
+        /**
+         * The restored state of the contact that this call selected.
+         */selected: TrialResume?,
+        /**
+         * True if an unfinished key change stopped the selection.
+         */paused: Bool) {
+        self.contacts = contacts
+        self.hasIdentity = hasIdentity
+        self.history = history
+        self.tasks = tasks
+        self.remoteStage = remoteStage
+        self.devices = devices
+        self.selected = selected
+        self.paused = paused
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialSnapshot: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialSnapshot: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialSnapshot {
+        return
+            try TrialSnapshot(
+                contacts: FfiConverterSequenceTypeTrialSavedContact.read(from: &buf),
+                hasIdentity: FfiConverterBool.read(from: &buf),
+                history: FfiConverterSequenceTypeTrialHistory.read(from: &buf),
+                tasks: FfiConverterSequenceTypeTrialRecoveryTask.read(from: &buf),
+                remoteStage: FfiConverterString.read(from: &buf),
+                devices: FfiConverterSequenceTypeTrialSavedDevice.read(from: &buf),
+                selected: FfiConverterOptionTypeTrialResume.read(from: &buf),
+                paused: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialSnapshot, into buf: inout [UInt8]) {
+        FfiConverterSequenceTypeTrialSavedContact.write(value.contacts, into: &buf)
+        FfiConverterBool.write(value.hasIdentity, into: &buf)
+        FfiConverterSequenceTypeTrialHistory.write(value.history, into: &buf)
+        FfiConverterSequenceTypeTrialRecoveryTask.write(value.tasks, into: &buf)
+        FfiConverterString.write(value.remoteStage, into: &buf)
+        FfiConverterSequenceTypeTrialSavedDevice.write(value.devices, into: &buf)
+        FfiConverterOptionTypeTrialResume.write(value.selected, into: &buf)
+        FfiConverterBool.write(value.paused, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialSnapshot_lift(_ buf: RustBuffer) throws -> TrialSnapshot {
+    return try FfiConverterTypeTrialSnapshot.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialSnapshot_lower(_ value: TrialSnapshot) -> RustBuffer {
+    return FfiConverterTypeTrialSnapshot.lower(value)
 }
 
 
@@ -10625,6 +10890,30 @@ fileprivate struct FfiConverterOptionTypeTrialReplacement: FfiConverterRustBuffe
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeTrialResume: FfiConverterRustBuffer {
+    typealias SwiftType = TrialResume?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeTrialResume.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeTrialResume.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeTrialReview: FfiConverterRustBuffer {
     typealias SwiftType = TrialReview?
 
@@ -10963,6 +11252,31 @@ fileprivate struct FfiConverterSequenceTypeTrialResultFact: FfiConverterRustBuff
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeTrialResultFact.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeTrialSavedContact: FfiConverterRustBuffer {
+    typealias SwiftType = [TrialSavedContact]
+
+    public static func write(_ value: [TrialSavedContact], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrialSavedContact.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrialSavedContact] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrialSavedContact]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrialSavedContact.read(from: &buf))
         }
         return seq
     }
@@ -11509,6 +11823,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_contacts() != 14710) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_method_trialexchange_handoff() != 8473) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_method_trialexchange_has_identity() != 32097) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -11567,6 +11884,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() != 22368) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_snapshot() != 41292) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_apply_trust() != 48757) {

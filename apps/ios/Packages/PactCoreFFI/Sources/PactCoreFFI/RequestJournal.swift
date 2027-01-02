@@ -217,6 +217,9 @@ public struct JournalSnapshot: Sendable {
         /// The stage of a remote pairing. The read changes nothing, so that an expired invitation
         /// keeps its own message.
         func remoteStage() async throws(TrialFailure) -> String
+        /// The exact bytes that the selected contact can still receive, or nothing after the
+        /// deadline, a cancellation or a key change.
+        func handoff() async throws(TrialFailure) -> Data?
         /// Executes the command on the engine queue.
         func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot
         /// Serializes enrollment and archive operations with journal mutations.

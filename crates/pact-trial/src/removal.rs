@@ -94,6 +94,23 @@ impl Journal {
     }
 }
 
+impl Journal {
+    pub(crate) fn devices(&self) -> Result<Vec<TrialSavedDevice>> {
+        self.pins
+            .iter()
+            .map(|pin| {
+                Ok(TrialSavedDevice {
+                    relationship_id: pin.id.to_vec(),
+                    device_name: Card::read(&pin.peer)?.name.as_str().to_owned(),
+                    device_id: fingerprint(pin.device.as_bytes()),
+                    blocked: pin.revoked,
+                    removal: self.removal(pin),
+                })
+            })
+            .collect()
+    }
+}
+
 #[uniffi::export]
 impl TrialExchange {
     /// Lists every saved device, including blocked and revoked devices.
@@ -102,21 +119,7 @@ impl TrialExchange {
     ///
     /// Fails on lock, stale storage or invalid records.
     pub fn saved_devices(&self) -> Result<Vec<TrialSavedDevice>> {
-        self.run(|s| {
-            s.journal
-                .pins
-                .iter()
-                .map(|pin| {
-                    Ok(TrialSavedDevice {
-                        relationship_id: pin.id.to_vec(),
-                        device_name: Card::read(&pin.peer)?.name.as_str().to_owned(),
-                        device_id: fingerprint(pin.device.as_bytes()),
-                        blocked: pin.revoked,
-                        removal: s.journal.removal(pin),
-                    })
-                })
-                .collect()
-        })
+        self.run(|s| s.journal.devices())
     }
 
     /// Removes the device with its routes, requests, history and private label.

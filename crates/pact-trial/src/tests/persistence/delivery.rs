@@ -97,3 +97,44 @@ fn the_previous_route_names_the_contact_only_while_it_can_receive() {
     assert_eq!(sender(&a, &reply), None);
     assert_eq!(sender(&a, &request), Some(id));
 }
+
+#[test]
+fn a_handoff_gives_only_the_live_packet_of_the_selected_contact() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let (e, peer) = (a.selected(&id), b.selected(&id));
+    assert_eq!(e.handoff().unwrap(), None);
+    let request = e.request(TrialIntent::ContactCheck).unwrap();
+    assert_eq!(e.handoff().unwrap(), Some(request.clone()));
+    assert_eq!(a.open().handoff().unwrap(), None, "no contact is selected");
+
+    let review = peer.review(request).unwrap();
+    assert_eq!(peer.handoff().unwrap(), None, "a review has no packet");
+    let reply = peer
+        .decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    assert_eq!(peer.handoff().unwrap(), Some(reply));
+
+    let e = a.selected(&id);
+    a.clock.store(299_999, Ordering::SeqCst);
+    assert!(e.handoff().unwrap().is_some());
+    a.clock.store(300_000, Ordering::SeqCst);
+    assert_eq!(e.handoff().unwrap(), None);
+
+    let request = e.request(TrialIntent::ContactCheck).unwrap();
+    assert_eq!(e.handoff().unwrap(), Some(request));
+    e.cancel_pending().unwrap();
+    assert_eq!(e.handoff().unwrap(), None);
+}
+
+#[test]
+fn a_request_on_a_retired_route_has_no_handoff() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    a.selected(&id).request_deferred().unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &id);
+    let e = a.open();
+    assert!(e.select(id).unwrap().pending);
+    assert_eq!(e.handoff().unwrap(), None);
+}
