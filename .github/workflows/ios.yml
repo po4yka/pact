@@ -128,7 +128,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"check":"default","part":"1"},{"check":"default","part":"2"},{"check":"tsan","part":"1"},{"check":"tsan","part":"2"},{"check":"asan","part":"1"},{"check":"asan","part":"2"},{"check":"variants","part":"1"},{"check":"variants","part":"2"},{"check":"stage"},{"check":"lint"}]' || '[{"check":"default","part":"1"},{"check":"default","part":"2"},{"check":"stage"},{"check":"lint"}]') }}
+        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"check":"default","part":"1"},{"check":"default","part":"2"},{"check":"tsan","part":"1"},{"check":"tsan","part":"2"},{"check":"asan","part":"1"},{"check":"asan","part":"2"},{"check":"variants","part":"1"},{"check":"variants","part":"2"},{"check":"compatibility"},{"check":"stage"},{"check":"lint"}]' || '[{"check":"default","part":"1"},{"check":"default","part":"2"},{"check":"compatibility"},{"check":"stage"},{"check":"lint"}]') }}
     env:
       PACT_IOS_DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2
       PACT_IOS_TEST_PART: ${{ matrix.part }}
@@ -201,8 +201,16 @@ jobs:
           apps/ios/check-enhanced-security.sh
 
       - name: Select the test device without starting it
-        if: matrix.check != 'lint'
+        if: matrix.check != 'lint' && matrix.check != 'compatibility'
         run: apps/ios/select-simulator.sh "iPhone 18 Pro Max" 27.2
+
+      - name: Prepare the minimum iOS runtime and its test device
+        if: matrix.check == 'compatibility'
+        run: apps/ios/select-simulator.sh "iPhone 17 Pro" 26.0 --create
+
+      - name: Test the app and packages on iOS 26.0
+        if: matrix.check == 'compatibility'
+        run: apps/ios/test.sh compatibility
 
       - name: Build and test the application and packages
         if: matrix.check == 'default'

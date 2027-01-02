@@ -7,9 +7,11 @@ Use this plan to collect evidence for [release readiness](RELEASE-READINESS.md).
 ## Prepare the run
 
 1. Use dedicated test phones, test accounts and invented data. Use the same source revision on all phones. Keep a screen lock on each phone. Use a separate test installation for a restore, a credential removal or a storage fault. Do not downgrade an installation with trial data.
-2. Record the build and roles before each run. Use an iPhone with iOS 27 or later and a phone with Android 17 (API 37) or later. For a two-party trial, send from iOS to Android, then from Android to iOS. Return the reply in each run. Repeat the carrier tests with two iPhones and with two Android phones. Record each direction separately.
+2. Record the build and roles before each run. Run the iPhone cases on both iOS 26 and iOS 27. Use an iPhone with iOS 26.0 or later and a phone with Android 17 (API 37) or later. For a two-party trial, send from iOS to Android, then from Android to iOS. Return the reply in each run. Repeat the carrier tests with two iPhones and with two Android phones. Record each direction separately.
 3. For three-phone tests, use a primary phone (D1), a second phone (D2) and a contact (C). Repeat with the platforms of D2 and C reversed. For a replacement, use a fresh installation. Do not reuse a pairing from another test application.
 4. Start with the normal build settings. Follow the [iOS](../apps/ios/README.md) and [Android](../apps/android/README.md) instructions. For Release, install signed test copies. Use the normal iOS framework. The default Android Release APK is unsigned. Test offline first. Use a network only for a case that needs one. Record unavailable capabilities separately.
+
+Repeat the signing and biometric checks on Face ID and Touch ID hardware. Record the token error and the key state after a change of enrollment. Also update a test phone from iOS 26 to 27 with an existing vault and pairing. Check access, reauthorization, signature verification and recovery. A change of the state hash alone must not retire the key.
 
 | Installation | What to test | Limit |
 | --- | --- | --- |

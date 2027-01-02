@@ -96,7 +96,10 @@ import Testing
 
     /// The light navigation bar uses different glyphs on the iOS 27.0 simulator.
     private func confirmationName(_ name: String, _ variant: SnapshotVariant) -> String {
-        if #unavailable(iOS 27.1), !variant.dark { return "\(name)-ios27_0" }
+        guard #available(iOS 27.0, *), !variant.dark else { return name }
+        if #unavailable(iOS 27.1) {
+            return "\(name)-ios27_0"
+        }
         return name
     }
 

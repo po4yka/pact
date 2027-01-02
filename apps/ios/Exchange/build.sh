@@ -6,7 +6,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/../../.." && pwd)"
 target="$repo/target"
-export IPHONEOS_DEPLOYMENT_TARGET=27.0
+export IPHONEOS_DEPLOYMENT_TARGET=26.0
 cd "$repo"
 if [[ "${PACT_CI_BINDGEN:-}" == 1 ]]; then
     bindgen="$target/ci/uniffi-bindgen"

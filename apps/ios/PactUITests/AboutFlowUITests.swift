@@ -166,6 +166,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         try Self.audit(app, for: .all) { _ in false }
     }
 
+    @available(iOS 27.0, *)
     @MainActor
     func testVoiceOverReadsTheVersionAndEachProfileRow() throws {
         _ = launchWithFakeCore()
@@ -223,6 +224,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     /// Turns off VoiceOver if it is on.
     @MainActor
     private static func turnOffVoiceOver() {
+        guard #available(iOS 27.0, *) else { return }
         let voiceOver = XCUIDevice.shared.voiceOverService
         if voiceOver.isEnabled {
             _ = try? voiceOver.disable()

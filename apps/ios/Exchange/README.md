@@ -8,7 +8,7 @@ For the main app, use the [framework selection](../README.md#select-a-build) and
 
 ## Build
 
-Use the pinned Rust toolchain, both ARM64 iOS targets and Xcode 27.2. Run these commands from the repository root. Set `SIM` to the identifier of an existing iOS 27 simulator.
+Use the pinned Rust toolchain, both ARM64 iOS targets and Xcode 27.2. Run these commands from the repository root. Set `SIM` to the identifier of an existing iOS 26.0 or later simulator.
 
 ```bash
 build-gate -- apps/ios/Exchange/build.sh

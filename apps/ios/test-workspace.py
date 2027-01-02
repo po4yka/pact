@@ -51,7 +51,24 @@ def prepare(name: str, configuration: str, directory: Path, mode: str = "default
         raise ValueError(f"Expected one configuration named {configuration}")
     if mode == "variants" and (name != "Pact" or configuration != "Default"):
         raise ValueError("Only the Pact plan in the Default configuration has the variants mode")
-    if name == "Pact":
+    if mode == "compatibility":
+        directory.mkdir(parents=True, exist_ok=True)
+        if configuration != "Default":
+            raise ValueError("The compatibility tests use the Default configuration")
+        selection = json.loads((IOS / "compatibility-tests.json").read_text(encoding="utf-8"))[name]
+        entries = {entry["target"]["name"]: entry for entry in plan["testTargets"]}
+        plan["testTargets"] = [entries[target] for target in selection]
+        if name == "Pact":
+            ui = entries[WARM_UP_TARGET]
+            ui.pop("skippedTests", None)
+            ui["selectedTests"] = selection[WARM_UP_TARGET] + [WARM_UP]
+        else:
+            filters = [
+                f"-only-testing:{bundle}/{suite}" if suite else f"-only-testing:{bundle}"
+                for bundle, suites in selection.items() for suite in (suites or [""])
+            ]
+            (directory / "package-tests.txt").write_text("\n".join(filters) + "\n", encoding="utf-8")
+    elif name == "Pact":
         select(plan, mode)
 
     workspace = directory / f"{name}CI.xcworkspace"

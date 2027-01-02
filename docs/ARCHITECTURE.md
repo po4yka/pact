@@ -5,7 +5,7 @@
 - **Document version:** 0.4
 - **Date:** 1 December 2026 for the check of the external sources. Later decisions have their own dates.
 - **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
-- **Platforms:** iOS 27+ and Android 17 / API 37+
+- **Platforms:** iOS 26.0+ and Android 17 / API 37+
 - **Shared core:** Rust
 - **User interface:** SwiftUI on iOS; Kotlin and Jetpack Compose on Android
 
@@ -42,7 +42,7 @@ The pseudocode, profile names, and data structures explain the design. They are 
 10. [Local storage](#10-local-storage)
 11. [Devices, revocation, and recovery](#11-devices-revocation-and-recovery)
 12. [Family circles and joint approval](#12-family-circles-and-joint-approval)
-13. [iOS 27: native implementation](#13-ios-27-native-implementation)
+13. [iOS: native implementation](#13-ios-native-implementation)
 14. [Android 17: native implementation](#14-android-17-native-implementation)
 15. [The Rust, Swift, and Kotlin boundary](#15-the-rust-swift-and-kotlin-boundary)
 16. [Carriers, privacy, and user interface](#16-carriers-privacy-and-user-interface)
@@ -1180,11 +1180,11 @@ The inner identity of the action stays common, and the outer recipient-specific 
 
 Large groups need a separate analysis of scaling, membership management, and group keys. Such a system is not part of the first version.
 
-## 13. iOS 27: native implementation
+## 13. iOS: native implementation
 
 ### 13.1. Available PQ APIs
 
-The current CryptoKit documentation contains `SecureEnclave.MLKEM768`, `MLKEM1024`, `MLDSA65`, and `MLDSA87`. The availability of these types starts with iOS 26. Thus, for iOS 27, the architecture can use hardware PQ operations through public APIs. [ML-KEM-768][s-apple-mlkem], [ML-DSA-87][s-apple-mldsa], [Quantum workflows][s-apple-quantum].
+The current CryptoKit documentation contains `SecureEnclave.MLKEM768`, `MLKEM1024`, `MLDSA65`, and `MLDSA87`. These types are available from iOS 26.0. Both iOS 26 and iOS 27 use the same Secure Enclave signing keys and access rules. If the device cannot create or use a required key, the operation fails. Pact does not switch to a software signing key. [ML-KEM-768][s-apple-mlkem], [ML-DSA-87][s-apple-mldsa], [Quantum workflows][s-apple-quantum].
 
 For the selected configuration, these checks are mandatory: availability, Secure Enclave availability, the real creation of a key with an ACL, and a successful operation. The OS number does not replace the runtime check. This document does not set an unconfirmed minimum SoC for PQC.
 

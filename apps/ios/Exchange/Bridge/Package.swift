@@ -5,7 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "ExchangeBindings",
-    platforms: [.iOS("27.0")],
+    platforms: [.iOS("26.0")],
     products: [.library(name: "ExchangeBindings", targets: ["ExchangeBindings", "PactPlatform"])],
     targets: [
         .binaryTarget(name: "ExchangeRust", path: "build/ExchangeRust.xcframework"),

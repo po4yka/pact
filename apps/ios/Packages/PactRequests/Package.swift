@@ -17,7 +17,7 @@ let settings: [SwiftSetting] = [
 let package = Package(
     name: "PactRequests",
     defaultLocalization: "en",
-    platforms: [.iOS("27.0")],
+    platforms: [.iOS("26.0")],
     products: [
         .library(name: "PactRequests", targets: ["PactRequests"]),
         .library(name: "PactHandover", targets: ["PactHandover"]),

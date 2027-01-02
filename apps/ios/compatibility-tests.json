@@ -1,0 +1,21 @@
+{
+  "Pact": {
+    "PactTests": [],
+    "PactUITests": [
+      "AboutFlowUITests/testTheVaultIsReachableFromANormalLaunch()",
+      "RequestFlowUITests/testASpoofedRequestShowsNotVerifiedAndTheUserDeclinesIt()",
+      "RequestFlowUITests/testApprovingAClaimNeedsTheSheetAndAWait()",
+      "RequestFlowUITests/testCancellingStepTwoSentNoAnswerAndReviewAgainGoesBack()",
+      "TrialPairingUITests/testThePhoneThatScansFirstAddsTheContactWithTheLastCode()"
+    ]
+  },
+  "PactPackages": {
+    "PactCoreFFITests": [],
+    "PactPlatformTests": [],
+    "PactHandoverTests": [],
+    "PactRequestsTests": [
+      "DecisionFlowModelTests",
+      "RestoredReviewTests"
+    ]
+  }
+}

@@ -7,15 +7,19 @@ ios="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 destination="${PACT_IOS_DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max}"
 case "${1:-all}" in
     all|app|packages) mode=default; configuration=Default ;;
-    variants) mode=variants; configuration=Default ;;
+    variants|compatibility) mode="$1"; configuration=Default ;;
     address) mode=address; configuration="Address Sanitizer" ;;
     thread) mode=thread; configuration="Thread Sanitizer" ;;
-    *) echo "usage: test.sh [app|packages|variants|address|thread]" >&2; exit 2 ;;
+    *) echo "usage: test.sh [app|packages|variants|compatibility|address|thread]" >&2; exit 2 ;;
 esac
 if (( $# > 1 )); then exit 2; fi
 first_part=(AboutFlowUITests SavedPairingUITests TrialInboxUITests)
 part="${PACT_IOS_TEST_PART:-}"
 ui_part=()
+if [[ "$mode" == compatibility ]]; then
+    destination="${PACT_IOS_DESTINATION:-platform=iOS Simulator,name=iPhone 17 Pro,OS=26.0}"
+    if [[ -n "$part" ]]; then echo "The compatibility run has one part" >&2; exit 2; fi
+fi
 case "$part" in
     "") ;;
     1) for class in $(sed -nE 's/^.*class ([A-Za-z0-9_]+): XCTestCase.*/\1/p' "$ios"/PactUITests/*.swift); do
@@ -111,9 +115,15 @@ run_tests() {
     fi
     rm -rf "$bundle" || return 1
     if [[ "$scheme" != Pact ]]; then
+        local package_tests=()
+        if [[ "$mode" == compatibility ]]; then
+            while IFS= read -r filter; do package_tests+=("$filter"); done < "$derived_data/Plans/package-tests.txt"
+            (( ${#package_tests[@]} > 0 )) || return 1
+        fi
         rm -rf "$results/Snapshots" || return 1
         TEST_RUNNER_SNAPSHOT_ARTIFACTS="$results/Snapshots" \
-            test_part "$scheme test-without-building" "${runs[0]}" "$bundle" || rc=1
+            test_part "$scheme test-without-building" "${runs[0]}" "$bundle" \
+                ${package_tests[@]+"${package_tests[@]}"} || rc=1
     else
         if [[ -n "${GITHUB_ACTIONS:-}" ]]; then
             warm_up "${runs[0]}"

@@ -510,6 +510,7 @@ extension TrialInboxUITests {
     /// direction. CI does not run this test: on the GitHub runner, VoiceOver refuses each
     /// navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with
     /// `PactVoiceOver.xctestplan`.
+    @available(iOS 27.0, *)
     @MainActor
     func testVoiceOverReadsTheIncomingCardWithoutItsDirection() throws {
         let app = launch("incoming")

@@ -5,7 +5,7 @@
 - **Document version:** 0.1
 - **Date:** 30 November 2026
 - **Status:** selected stack of the native applications. See [implementation status](IMPLEMENTATION-STATUS.md) for the build that uses each feature.
-- **Platforms:** iOS 27+ and Android 17 / API 37+
+- **Platforms:** iOS 26.0+ and Android 17 / API 37+
 
 This document selects the frameworks, libraries, tools, and versions of the iOS and Android applications. [ARCHITECTURE.md](ARCHITECTURE.md) describes what the applications do. [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) selects the cryptographic libraries ([CRYPTOGRAPHY.md §14](CRYPTOGRAPHY.md#14-cryptographic-libraries-and-trusted-code-base)). This document does not select a cryptographic library.
 
@@ -25,13 +25,13 @@ The versions were checked against primary sources on the date of this document. 
 
 1. **Stable releases only.** A release build MUST NOT use an alpha, beta, release-candidate, or snapshot version. An API that its library marks experimental MUST NOT be used in release code. One exception has the approval of the owner (24 December 2026): the user interface code of the Android application can use experimental APIs, for example `ExperimentalMaterial3Api`. The library itself is a stable release with an exact pin. The rule also applies to each tool that builds or checks the release artifact. Two pre-release tools never build a release artifact: the advisory detekt job, with the approval of the user, and the pinned Rust nightly toolchain for Miri and fuzzing ([STATIC-ANALYSIS.md §1](STATIC-ANALYSIS.md#1-rules-for-checks), rule 6).
 2. **Exact pins.** Each dependency has an exact version. Gradle uses a version catalog and dependency verification. Swift Package Manager uses `exact:` requirements and a committed `Package.resolved`. Cargo uses a committed `Cargo.lock`.
-3. **Platform API first.** When the minimum OS level gives a platform API, Pact uses it and adds no compatibility library. The minimum levels are iOS 27 and API 37, so most compatibility layers are not necessary.
+3. **Platform API first.** When the minimum OS level gives a platform API, Pact uses it and adds no compatibility library. The minimum levels are iOS 26.0 and API 37, so most compatibility layers are not necessary.
 4. **No backend and no data collection.** A dependency MUST NOT add a server that Pact operates, an account, a paid service, analytics, or crash reporting. A free service of the Apple or Google platform is permitted only under the conditions of [ARCHITECTURE.md §1.4](ARCHITECTURE.md#14-autonomy-no-backend-of-its-own) and [§16.1](ARCHITECTURE.md#161-no-backend-of-its-own). One exception has the approval of the user: the ML Kit barcode scanner on Android, which by default sends diagnostics and usage data to Google ([§3.9](#39-camera-and-qr-decoding)). Google's data disclosure does not list the decoded content. The debug build blocks this connection ([ADR-047](adr/0047-android-qr-decoders.md)). Scanning without the connection is verified on the emulator, but not on a physical device ([§6](#6-open-items)).
 5. **Rust decides.** No application library takes a protocol or a trust decision. The Rust core owns the state, so the applications have no database library ([ARCHITECTURE.md §4.2](ARCHITECTURE.md#42-what-rust-owns), [§10](ARCHITECTURE.md#10-local-storage)).
 
 ## 2. Shared toolchain and the FFI boundary
 
-The Rust version is in `rust-toolchain.toml`. The UniFFI version is in `Cargo.toml`. UniFFI generates the Swift and Kotlin bindings ([ARCHITECTURE.md §15.3](ARCHITECTURE.md#153-uniffi)). The cargo-ndk version is in `apps/android/gradle/libs.versions.toml`. cargo-ndk builds the Android `.so` files for each ABI. `xcodebuild -create-xcframework` (Xcode 27.2) builds the iOS XCFramework from the device and simulator slices.
+The Rust version is in `rust-toolchain.toml`. The UniFFI version is in `Cargo.toml`. UniFFI generates the Swift and Kotlin bindings ([ARCHITECTURE.md §15.3](ARCHITECTURE.md#153-uniffi)). The cargo-ndk version is in `apps/android/gradle/libs.versions.toml`. cargo-ndk builds the Android `.so` files for each ABI. `xcodebuild -create-xcframework` (Xcode 27.2) builds the iOS XCFramework from the device and simulator slices. Both Rust build scripts set `IPHONEOS_DEPLOYMENT_TARGET=26.0` for both slices.
 
 The [Stage B applications](../tools/compatibility/approval-exchange/README.md) build a separate Rust library and generate their own bindings. Both generated interfaces and the one-use slot ABI MUST link to the same Rust image. The build reuses the platform storage sources. Each app has its own sandbox and vault. The Android module is opt-in and debug-only. The iOS development project is separate. Only test targets can use software signing keys. The release applications MUST NOT link this library.
 
@@ -216,7 +216,7 @@ The versions of JUnit 4, AndroidX Test, Robolectric, Roborazzi, the coroutines t
 
 | Setting | Value | Reason |
 | --- | --- | --- |
-| Deployment target | Set in `apps/ios/Pact.xcodeproj/project.pbxproj` and in each `Package.swift` | The specification targets iOS 27 ([ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-27-native-implementation)). The one-time KEM key types start with iOS 27 ([CRYPTOGRAPHY.md §11.5](CRYPTOGRAPHY.md#115-one-time-native-keys)) |
+| Deployment target | iOS 26.0 for Pact, the share extension, Stage B and all local iOS packages | Secure Enclave supports the required signing API from iOS 26 ([ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-native-implementation)). The optional one-time KEM key types start with iOS 27 ([CRYPTOGRAPHY.md §11.5](CRYPTOGRAPHY.md#115-one-time-native-keys)) |
 | Xcode | 27.2 (27B52) | Runs only on Apple silicon with macOS Tahoe 26.6 or later |
 | Swift | 6.4.2, the version in Xcode 27.2 (27B52) | Swift 6 language mode |
 
@@ -319,7 +319,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 - CI runs the audit, but not the VoiceOver tests. On the GitHub runner image `xcode-27`, VoiceOver starts in the simulator, but it refuses each navigation command (observed on 1 December 2026). The test plan `Pact.xctestplan` skips the three VoiceOver tests, and `apps/ios/voiceover.sh` runs them on a Mac with the test plan `PactVoiceOver.xctestplan`.
 - A UI test launches the application with a fake of the Rust API. The launch argument `-PactUITestFakeCore` selects it in the composition root. Only a debug build compiles the fake, so a release build ignores the argument ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 10).
 - Snapshot tests use swift-snapshot-testing in the test targets only, with an `exact:` version. SwiftPM also resolves swift-custom-dump, swift-issue-reporting (a dependency of swift-custom-dump), and swift-syntax, and the `Package.resolved` file of each of these four packages pins them. The product `SnapshotTesting` has no dependency, so the build does not compile these packages. The snapshots cover the light and dark appearances, the default text size and the accessibility text size AX2, English and Russian, and the iPhone layout. The change that adds iPad support also adds the iPad snapshots ([§4.5](#45-navigation)).
-- The [CI destination](../.github/workflows/ios.yml) is iPhone 18 Pro Max with iOS 27.2. Four light confirmation references use a separate `ios27_0` name on iOS 27.0. See the [snapshot instructions](../apps/ios/README.md#tests) before recording an image.
+- The [CI workflow](../.github/workflows/ios.yml) uses iPhone 17 Pro with iOS 26.0 for compatibility and iPhone 18 Pro Max with iOS 27.2 for the full suite. Four light confirmation references use a separate `ios27_0` name on iOS 27.0. See the [snapshot instructions](../apps/ios/README.md#tests) before recording an image.
 - Previews use `#Preview`, with `#Preview(arguments:)` for variants.
 - Secure Enclave, Face ID, Data Protection, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)).
 - The Keychain tests run in `PactTests`, inside the application: a test bundle without a host application gets `errSecMissingEntitlement`. The tests that open an item with `userPresence` run only with `PACT_KEYCHAIN_PROMPT_TESTS=1`. The simulator returns the data without a prompt, so only a device proves the prompt.

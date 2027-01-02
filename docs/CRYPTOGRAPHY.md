@@ -5,7 +5,7 @@
 - **Document version:** 0.4
 - **Date:** 1 December 2026 for the check of the external sources. Later decisions have their own dates.
 - **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
-- **Platforms:** iOS 27+ and Android 17 / API 37+
+- **Platforms:** iOS 26.0+ and Android 17 / API 37+
 
 > The cryptographic primitives follow published standards. The Pact composition in this document is an application protocol design. Tests cover individual implementations. Formal analysis, external review and acceptance of the complete profile remain open. The document explicitly marks the decisions that must be final before the release of a compatible wire format.
 
@@ -241,7 +241,7 @@ X-Wing in the current draft defines its own key generation and its own format of
 
 The properties of each operation are recorded separately: `software`, `TEE`, `StrongBox`, `SecureEnclave`, the authorization restrictions, and the source of verification. Data that a remote application claims is not equivalent to verified hardware attestation.
 
-The platform-specific behavior is in [ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-27-native-implementation) and [§14](ARCHITECTURE.md#14-android-17-native-implementation).
+The platform-specific behavior is in [ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-native-implementation) and [§14](ARCHITECTURE.md#14-android-17-native-implementation).
 
 ### 4.4. Rotation and deletion
 
@@ -645,7 +645,7 @@ The operation `new_key = Hash(old_key)` does not give PCS against an adversary t
 
 ### 11.5. One-time native keys
 
-CryptoKit has a software `MLKEM768.OneTimePrivateKey` with consuming semantics: the object is not intended for storage or for a second decapsulation. This type starts with iOS 27. iOS 27 also adds `XWingMLKEM768X25519.OneTimePrivateKey`. The Secure Enclave does not support these one-time types. [MLKEM768.OneTimePrivateKey][s-apple-onetime], [X-Wing one-time key][s-apple-xwing-onetime]. This is a useful local restriction, not ready proof of FS for the full protocol. [Quantum workflows][s-apple-quantum].
+CryptoKit has a software `MLKEM768.OneTimePrivateKey` with consuming semantics: the object is not intended for storage or for a second decapsulation. This type starts with iOS 27. The current iOS 26.0 deployment target does not depend on this type. iOS 27 also adds `XWingMLKEM768X25519.OneTimePrivateKey`. The Secure Enclave does not support these one-time types. [MLKEM768.OneTimePrivateKey][s-apple-onetime], [X-Wing one-time key][s-apple-xwing-onetime]. This is a useful local restriction, not ready proof of FS for the full protocol. [Quantum workflows][s-apple-quantum].
 
 In the future, these rules are equally important: issue of a prekey, its consumption, crash recovery, and the prohibition to restore used material from a backup.
 

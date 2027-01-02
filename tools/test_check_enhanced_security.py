@@ -25,6 +25,7 @@ def good_entitlements() -> dict[str, object]:
 def good_settings() -> dict[str, str]:
     return {
         "ENABLE_ENHANCED_SECURITY": "YES",
+        "IPHONEOS_DEPLOYMENT_TARGET": "26.0",
         "CODE_SIGN_ENTITLEMENTS": "Pact/Pact.entitlements",
         "CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION": "NO",
     }
@@ -84,6 +85,17 @@ class EntitlementDefectsTest(unittest.TestCase):
 class SettingDefectsTest(unittest.TestCase):
     def test_the_required_settings_have_no_defect(self) -> None:
         self.assertEqual(ces.setting_defects("Release", good_settings(), "Pact"), [])
+
+    def test_each_target_requires_the_same_minimum_system(self) -> None:
+        for target in ces.TARGETS:
+            settings = good_settings()
+            settings["CODE_SIGN_ENTITLEMENTS"] = ces.entitlements_setting(target)
+            for version in ("18.0", "27.0"):
+                with self.subTest(target=target, version=version):
+                    settings["IPHONEOS_DEPLOYMENT_TARGET"] = version
+                    defects = ces.setting_defects("Release", settings, target)
+                    self.assertEqual(len(defects), 1)
+                    self.assertIn("IPHONEOS_DEPLOYMENT_TARGET", defects[0])
 
     def test_enhanced_security_off_is_a_defect(self) -> None:
         settings = good_settings()

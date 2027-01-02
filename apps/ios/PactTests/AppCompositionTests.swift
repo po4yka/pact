@@ -51,6 +51,19 @@ import Testing
     }
 
     #if DEBUG
+        @MainActor
+        @Test func callerAdviceNeedsBothTheSystemAndTheTrialEntitlement() {
+            #expect(TrialCallerAdvice.check(for: nil) == nil)
+            #expect(TrialCallerAdvice.check(for: "Pact/Pact.entitlements") == nil)
+            #expect(TrialCallerAdvice.check(for: "Other-Trial-Insights.entitlements") == nil)
+            let check = TrialCallerAdvice.check(for: "Trial-Insights.entitlements")
+            if #available(iOS 27.0, *) {
+                #expect(check != nil)
+            } else {
+                #expect(check == nil)
+            }
+        }
+
         @Test func theTestArgumentSelectsTheFakeCoreOfTheUITests() async throws {
             let composition = AppComposition.forLaunch(
                 arguments: ["Pact", UITestFakeCore.launchArgument]
