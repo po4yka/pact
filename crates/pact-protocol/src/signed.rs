@@ -11,13 +11,13 @@
 
 use pact_codec::{Reader, Writer};
 use pact_crypto::signature::{CompositeVerifyingKey, MLDSA87_SIGNATURE_LEN, P256_SIGNATURE_LEN};
-use pact_trust::Domain;
+use pact_trust::{ApprovalPermission, Domain, Identity, SigningKeys};
 use pact_types::{
     DeviceId, ErrorCategory, KeyBundleHash, KeyPurpose, MemberReference, RelationshipId,
     TrustStateHash, TrustStateVersion,
 };
 
-use crate::request::{ApprovalRequest, SIGNATURE_PROFILE};
+use crate::request::{ApprovalRequest, Intent, SIGNATURE_PROFILE};
 
 pub mod binding;
 mod freshness;
@@ -85,6 +85,43 @@ impl PinnedSigningBundle {
             key,
             label: LABEL,
         }
+    }
+
+    /// Returns the pins that check the answers of one device to `request`, from the record of its person: its approval bundle, and the biometric bundle that the relationship stores. `bundle` is its `device_bundle_hash`.
+    ///
+    /// A revocation or a self-revocation of the device also ends the biometric key (ADR-054). That key is not in the core, so take both pins from the record, and take them again for each check: earlier pins do not see a later revocation. `biometric` MUST hold the keys that the relationship stored for this device: the record does not hold them, so it cannot refuse the keys of another device.
+    ///
+    /// # Errors
+    ///
+    /// [`ErrorCategory::InvalidEvidence`] if the record does not trust the device ([`Identity::trusted`]), or if the device has no permission to approve the intent of `request`. The errors of [`pact_trust::DeviceKeyBundle::biometric_hash`] for the biometric keys.
+    pub fn responder(
+        identity: &Identity,
+        bundle: KeyBundleHash,
+        biometric: Option<&SigningKeys>,
+        request: &ApprovalRequest,
+    ) -> Result<(Self, Option<Self>), ErrorCategory> {
+        let (_, core) = identity
+            .trusted(bundle)
+            .filter(|(entry, _)| match entry.approval {
+                ApprovalPermission::All => true,
+                ApprovalPermission::ContactCheck => request.intent == Intent::ContactCheck,
+                ApprovalPermission::None => false,
+            })
+            .ok_or(ErrorCategory::InvalidEvidence)?;
+        let domain = identity.domain();
+        let pin = |hash, purpose, keys: &SigningKeys| {
+            keys.verifying_key().map(|key| Self {
+                label: domain.signed_object(),
+                ..Self::new(core.device, hash, purpose, key)
+            })
+        };
+        let purpose = KeyPurpose::ApprovalSigning;
+        let approval = pin(core.signing_hash(domain, purpose)?, purpose, &core.approval)?;
+        let biometric = biometric.map(|keys| {
+            let purpose = KeyPurpose::BiometricApprovalSigning;
+            pin(core.biometric_hash(domain, keys)?, purpose, keys)
+        });
+        Ok((approval, biometric.transpose()?))
     }
 
     /// Pins a bundle that signs only trial objects. Release objects never verify with it.

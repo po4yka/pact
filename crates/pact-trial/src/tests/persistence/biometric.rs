@@ -3,13 +3,14 @@
 //! The optional biometric approval key of ADR-054 in the trial.
 
 use super::Ordering;
+use super::trust::Family;
 use super::{
     Phone, TrialDecision, TrialError, TrialExchange, TrialIntent, TrialPairingChoice as Choice,
     draft, name, remote,
 };
 use crate::{
     TrialBiometricKey, TrialFactStatus, TrialFactSubject, TrialKeyNote, TrialPeerKey,
-    TrialRemoteAction as Act, TrialResult, TrialReview, error::Result,
+    TrialRemoteAction as Act, TrialResult, TrialReview, TrialStatus, error::Result,
 };
 
 /// Turns the biometric key of a phone on, replaces it or turns it off.
@@ -286,4 +287,99 @@ fn a_meeting_that_completes_a_remote_contact_tells_that_its_key_goes() {
         .unwrap();
     let shown = a.open().receive_pairing(second.packet).unwrap();
     assert_eq!(shown.biometric_note, Some(TrialKeyNote::Removed));
+}
+
+/// The answer of `b` that signed with its biometric key and did not arrive yet. `a` still takes it.
+fn late_approval(a: &Phone, b: &Phone, id: &[u8]) -> Vec<u8> {
+    let (peer, review) = ask(a, b, id);
+    assert_eq!(review.biometric_key, TrialBiometricKey::Ready);
+    let reply = approve(&peer, review).unwrap();
+    let contact = a.open().delivery_contact(reply.clone()).unwrap();
+    assert_eq!(contact.as_deref(), Some(id));
+    reply
+}
+
+const STATED: Option<(bool, TrialFactStatus)> = Some((true, TrialFactStatus::Stated));
+
+/// After a restart `a` routes the late answer of a revoked device to no contact and cannot select that contact again. Each call has its own exchange, because an error closes it.
+fn assert_refused(a: &Phone, id: &[u8], reply: Vec<u8>) {
+    assert_eq!(a.open().delivery_contact(reply).unwrap(), None);
+    let selected = a.open().select(id.to_vec()).map(|_| ());
+    assert_eq!(selected.unwrap_err(), TrialError::Stale);
+    let history = a.open().history().unwrap();
+    assert!(
+        history
+            .iter()
+            .all(|row| row.relationship_id != id || row.status != TrialStatus::Approved)
+    );
+}
+
+#[test]
+fn a_revocation_ends_the_biometric_key_also_for_an_answer_that_arrives_later() {
+    for self_revoked in [false, true] {
+        let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+        key(&b, Some(40));
+        key(&c, Some(41));
+        let ab = a.link(&b).unwrap();
+        let ac = a.link(&c).unwrap();
+        let of_b = late_approval(&a, &b, &ab);
+        let of_c = late_approval(&a, &c, &ac);
+
+        if self_revoked {
+            let event = b.open().self_revocation(b.native()).unwrap();
+            a.apply_revocation(event).unwrap();
+        } else {
+            a.open().revoke(ab.clone()).unwrap();
+        }
+
+        assert_refused(&a, &ab, of_b);
+        assert_eq!(line(&result(&a, &ac, of_c)), STATED);
+    }
+}
+
+#[test]
+fn a_revocation_by_the_primary_device_ends_the_biometric_key() {
+    let f = Family::with_biometric_key(Some(40));
+    let reply = late_approval(&f.observer, &f.secondary, &f.peer);
+    let event = f.change("revoked");
+    f.observer.open().apply_trust(event).unwrap();
+    assert_refused(&f.observer, &f.peer, reply);
+}
+
+#[test]
+fn a_forwarded_revocation_ends_the_biometric_key() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    key(&c, Some(40));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    let bc = b.link(&c).unwrap();
+    for (phone, id) in [(&a, &ab), (&a, &ac), (&b, &ab), (&b, &bc)] {
+        phone.open().set_circle_member(id.clone(), true).unwrap();
+    }
+    let reply = late_approval(&a, &c, &ac);
+
+    let event = c.open().self_revocation(c.native()).unwrap();
+    b.apply_revocation(event).unwrap();
+    let packet = b.open().trust_update(ab.clone(), bc, b.native()).unwrap();
+    a.open().apply_trust_update(ab, ac.clone(), packet).unwrap();
+    assert_refused(&a, &ac, reply);
+}
+
+#[test]
+fn a_new_pairing_after_a_revocation_stores_the_new_biometric_key() {
+    let (a, b, next) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    key(&b, Some(40));
+    let id = a.link(&b).unwrap();
+    let event = b.open().self_revocation(b.native()).unwrap();
+    a.apply_revocation(event).unwrap();
+
+    key(&next, Some(42));
+    let again = a.link(&next).unwrap();
+    assert_eq!(stored(&a, &again), TrialPeerKey::Reported);
+    let reply = late_approval(&a, &next, &again);
+    assert_eq!(line(&result(&a, &again, reply)), STATED);
+    assert!(
+        a.open().select(id).is_err(),
+        "the old contact stays blocked"
+    );
 }

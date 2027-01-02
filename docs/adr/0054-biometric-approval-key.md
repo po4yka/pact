@@ -2,7 +2,7 @@
 
 # ADR-054: Optional biometric approval key
 
-- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Tests of the Rust code cover the rejections of [check 2](#checks-before-acceptance), but not the revocation, because no release code applies a revocation yet. Since 30 December 2026 both applications have [platform layers](#platform-layers) with code for the key, and since 31 December 2026 their [trial builds](#the-trial-build) offer it. A release build has no pairing, so it offers no key. [Check 1](#results-of-check-1) passed on an iPhone with Face ID on 29 December 2026. Its repetition after a system update and its Android part are open.
+- Status: Draft. On 26 December 2026 the project owner answered the five [questions](#questions-for-the-owner) and accepted each recommended answer. The record stays a draft until the [checks before acceptance](#checks-before-acceptance) are done. The codec, the checks of the contact, the result fact, the model and the vectors of the valid messages exist since 28 December 2026. Each case of [check 2](#checks-before-acceptance) has a vector and a test since 1 January 2027, also the [end of the key at a revocation](#end-of-the-key-at-a-revocation). Since 30 December 2026 both applications have [platform layers](#platform-layers) with code for the key, and since 31 December 2026 their [trial builds](#the-trial-build) offer it. A release build has no pairing, so it offers no key. [Check 1](#results-of-check-1) passed on an iPhone with Face ID on 29 December 2026. Its repetition after a system update and its Android part are open.
 - Date: 2026-12-26
 - Register: no row yet. [Text for other documents](#text-for-other-documents) has the row for ARCHITECTURE.md §20.
 
@@ -88,7 +88,7 @@ A person who turns the option on after a pairing meets each contact who is to se
 - When the biometric key cannot sign, Pact sends nothing. The application offers a separate action that approves with the ordinary key, and says first that the contact will see that the biometric key was not used. The application does not change the key by itself (invariant 3 of [INVARIANTS.md](../INVARIANTS.md#invariants)).
 - The contact accepts key usage 2 and 4 from a phone with a stored biometric key. It rejects key usage 4 from a relationship without one.
 - A request still uses the ordinary approval key.
-- A revocation or a self-revocation of the device also ends the biometric key. The specification has to say this, because the key is not in the device bundle.
+- A revocation or a self-revocation of the device also ends the biometric key. The key is not in the device bundle, so the [trust registry](../../protocol/schemas/trust.md#self-revocation) and the [key bundle registry](../../protocol/schemas/key-bundle.md#biometric-bundle) say this.
 
 ### What the contact sees
 
@@ -204,9 +204,28 @@ The owner answered each question on 26 December 2026.
 ## Checks before acceptance
 
 1. On an iPhone and an Android phone, make the key and then add a biometric, remove it, remove all and enroll again. On iOS, also enroll Face ID again and add an alternate appearance. Record when the key still signs. If it signs after an alternate appearance, record if the [state hash](https://developer.apple.com/documentation/localauthentication/ladomainstatebiometry/statehash) of the biometrics (`domainState.biometry.stateHash` of `LAContext`) changed, so that the application can stop the use of the key itself. If neither changes, do not offer the option on an iPhone with Face ID. The SDK header `LADomainState.h` warns that this hash can, exceptionally, change between major versions of the system when the biometrics did not change. An application that stops the key for this reason can thus stop a good key after an update, and then the person must meet each contact again. Repeat the check after a system update. Confirm that both platforms give the ML-DSA-87 key this access rule.
-2. Add vectors: an approval with key usage 4, a rejection of key usage 4 without a stored key, a repeated key, a remote pairing that changes the stored value, and a revocation that ends the biometric key.
+2. Add vectors: an approval with key usage 4, a rejection of key usage 4 without a stored key, a repeated key, a remote pairing that changes the stored value, and a revocation that ends the biometric key. The [vectors of check 2](#vectors-of-check-2) exist.
 3. Extend the Tamarin model as [What must be decided before the freeze](#what-must-be-decided-before-the-freeze) says.
 4. In a user test, ask what the participants think that each of the two result lines proves.
+
+## Vectors of check 2
+
+A, B and C are the devices of [trust-events.txt](../../protocol/vectors/trust-events.txt). The [tests of the release check](../../crates/pact-protocol/src/signed/tests/bindings/revocation.rs) read the rows of that file that this table names.
+
+| Case | Vector | Result |
+| --- | --- | --- |
+| Approval with key usage 4 | `approval with the biometric key of B` in `trust-events.txt`, with both signatures. [signed-response.txt](../../protocol/vectors/signed-response.txt) also has the bytes without signatures, as `approve with the biometric key` | Accepted with the stored bundle |
+| Key usage 4 without a stored key | `approval with the biometric key of B`, for a contact that stored no bundle of B | Rejected |
+| Repeated key | `biometric bundle of B with its approval keys` in `trust-events.txt` | Rejected next to the core of B |
+| Remote pairing that changes the stored value | `contact change with another biometric key`, `contact change without the biometric key` and `contact added phone with a biometric key` in [remote-pairing.txt](../../protocol/vectors/remote-pairing.txt) | Rejected |
+| Revocation that ends the key | `approval with the biometric key of B` after `self-revocation`, or after `revocation of B` | Rejected. `revocation`, which revokes C, keeps both pins of B |
+
+## End of the key at a revocation
+
+The biometric key is not in the device bundle, so nothing in the key itself shows that its device ended. The contact must take the key only for a device that it still trusts.
+
+- **Release check.** [`PinnedSigningBundle::responder`](../../crates/pact-protocol/src/signed.rs) gives the pins of an answer, the ordinary and the biometric one together, only while the [trust record](../../crates/pact-trust/src/identity.rs) trusts the device and permits it to approve the request. After a revocation, a self-revocation or a conflict it gives none. Thus the contact also rejects an answer that was signed before and arrives later. No release code calls it yet, and no release code stores the record.
+- **Trial build.** A local block, a self-revocation, a revocation by the primary device and a forwarded event each block the stored contact. A blocked contact gets no request and no result, also for an answer that was signed before the block, and also after a restart. A new pairing is a new relationship, so an answer from before the block cannot pass in it, and it stores the key that the device offers then. No code changed for this; [tests](../../crates/pact-trial/src/tests/persistence/biometric.rs) now show it.
 
 ## Results of check 1
 
@@ -260,7 +279,7 @@ The debug and trial builds of both applications have these parts. The checks of 
 | Contact | The result has the lines of [What the contact sees](#what-the-contact-sees). The contact details say that the phone reports a key and have the action that stops the expectation. A new meeting sets the expectation again |
 | Texts | All [languages](../../tools/languages.json) |
 
-Pact compares the key of the phone with the key that the contact stored before it signs. A key that the phone replaced signs nothing. A blocked contact gets no request and no result, so its stored key is not used again.
+Pact compares the key of the phone with the key that the contact stored before it signs. A key that the phone replaced signs nothing. A blocked contact gets no request and no result, so its stored key is not used again ([end of the key at a revocation](#end-of-the-key-at-a-revocation)).
 
 ## Text for other documents
 
