@@ -121,7 +121,7 @@ The [roadmap](docs/ROADMAP.md) covers the trial exchange, the local journal, rec
 | Architecture stage | Current position |
 | --- | --- |
 | B. Device experiment | Run the [separate test apps](tools/compatibility/approval-exchange/README.md) on real phones before the freeze. Check the main trial separately. |
-| A. Protocol freeze | The owner accepted the [freeze decisions](docs/adr/0049-protocol-freeze.md). The schemas, profiles, vectors and threat analysis exist as candidates. The device spike, some results of the [formal model](protocol/models/README.md) and the implementation in the release crates remain open. The [analysis of the frozen profile](docs/ARCHITECTURE.md#177-external-review) follows the freeze. |
+| A. Protocol freeze | The owner accepted the [freeze decisions](docs/adr/0049-protocol-freeze.md). The schemas, profiles, vectors and threat analysis exist as candidates. Each lemma of the [formal model](protocol/models/README.md) has a result. The device spike and the implementation in the release crates remain open. The [analysis of the frozen profile](docs/ARCHITECTURE.md#177-external-review) follows the freeze. |
 | C. Limited first version | Trial features cover part of this scope. Production storage and exchange still need approval and integration. |
 | D. Public release | Independent implementation audit, platform checks, fault injection, supply chain and update review remain open. |
 

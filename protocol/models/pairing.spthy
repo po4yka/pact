@@ -194,21 +194,16 @@ prio:
 deprio:
   regex "!KU\( pk\(" | regex "!KU\( h\(" | regex "!KU\( ~(did|rt|m|aid|eid|pid|n[IR]|rel|skB)"
 
-// The order for the weak secrecy of the challenge of the initiator: the
-// message that the device sends first (it shows that the challenge is from
-// the initiator), then the goals with a challenge.
-tactic: secret2
+// The order for the two invariants of a challenge: first the session that
+// made the challenge or sent it back, then the knowledge of the challenge.
+tactic: invariant
 presort: s
 prio:
-  regex "∥" | regex "Sent\( "
+  regex "∥"
+prio:
+  regex "(Made|Echo)\( "
 prio:
   regex "!KU\( ~ch"
-prio:
-  regex "Challenge\( " | regex "SentChal\( " | regex "Register\( "
-prio:
-  regex "!KU\( (aenc|sign)\([\s\S]*~ch"
-prio:
-  regex "!KU\( ~sk"
 prio:
   regex "\b(I1|I1b|I2|R1|R2)\( "
 prio:
@@ -216,27 +211,24 @@ prio:
 deprio:
   regex "!KU\( pk\(" | regex "!KU\( h\(" | regex "!KU\( ~(did|rt|m|aid|eid|pid|n[IR]|rel|skB)"
 
-// The same for the challenge of the responder: the message 13 of the
-// responder first. The messages of the initiator are last: they do not carry
-// this challenge.
-tactic: secretR
+// The order for the possession of the encryption key in a pairing: the device
+// that sent the challenge back, the knowledge of a private key, the state of a
+// device, then the capsule of type 12 that brings the challenge back. The lemma
+// challenge_needs_echo makes the search for the challenge itself unnecessary.
+tactic: echo
 presort: s
 prio:
   regex "∥"
 prio:
-  regex "!KU\( ~chR"
-prio:
-  regex "Challenge\( " | regex "SentChal\( " | regex "Register\( "
-prio:
-  regex "!KU\( (aenc|sign)\([\s\S]*'2', ~chR"
+  regex "Echo\( "
 prio:
   regex "!KU\( ~sk"
 prio:
   regex "\b(I1|I1b|I2|R1|R2)\( "
 prio:
-  regex "!KU\( sign\(" | regex "!KU\( aenc\("
+  regex "!KU\( aenc\([\s\S]*'12'"
 deprio:
-  regex "!KU\( (aenc|sign)\([\s\S]*('14'|'1', ~ch)" | regex "!KU\( pk\(" | regex "!KU\( h\(" | regex "!KU\( ~(did|rt|m|aid|eid|pid|n[IR]|rel|skB)"
+  regex "!KU\( "
 
 tactic: relationship
 presort: s
@@ -679,7 +671,8 @@ rule I2_confirm:
   , In(<mR, rtR, pol>) ]
 --[ PolicyCheck(L, pol), SentChal(~chI), RelUse(dI, ~rel)
   , RunningI(dI, PA, L, PB, tr), Sent(dI, tr, '13', '1')
-  , SignedM(dI, '13', tr), SignedA(dI, tr), Challenge(dI, PA, bhR, ~chI) ]->
+  , SignedM(dI, '13', tr), SignedA(dI, tr), Challenge(dI, PA, bhR, ~chI)
+  , Made(dI, skEI, kER, ~chI) ]->
   [ I2(dI, PA, L, PB, tr, pid, th, mI, mR, bhI, bhR, dR, kMR, kAR, kER, rtI, rtR,
        ~rel, ~chI, pol, skMI, skEI)
   , Out(aenc(<'Capsule', rtR, info, <i13, sign(i13, skMI)>>, pk(kER)))
@@ -718,7 +711,8 @@ rule R2:
   , Accepted(dR, tr, '13', '1'), Decrypted(dR, ~chI)
   , RunningR(dR, PB, L, PA, tr), Sent(dR, tr, '13', '2'), Sent(dR, tr, '12', '2')
   , SignedM(dR, '13', tr), SignedM(dR, '12', tr), SignedA(dR, tr)
-  , Challenge(dR, PB, bhI, ~chR) ]->
+  , Challenge(dR, PB, bhI, ~chR)
+  , Made(dR, skER, kEI, ~chR), Echo(dR, skER, kEI, ~chI) ]->
   [ R2(dR, PB, L, PA, tr, pid, th, mI, mR, bhI, bhR, dI, kMI, rtR, ~rel, ~chR, skER)
   , Out(aenc(<'Capsule', rtI, infoI, <r13, sign(r13, skMR)>>, pk(kEI)))
   , Out(aenc(<'Capsule', rtI, infoI, <r14, sign(r14, skAR)>>, pk(kEI)))
@@ -747,7 +741,8 @@ rule I3:
 --[ RecvChal(~chR), Accepted(dI, tr, '13', '2'), Accepted(dI, tr, '12', '2'), Decrypted(dI, ~chR)
   , CommitI(dI, PA, L, PB, bhR, tr), Proven(dI, bhR, tr, chI)
   , Paired(dI, PA, mI, '1', L, PB, dR, mR, bhR, rel, tr)
-  , Sent(dI, tr, '12', '1'), SignedM(dI, '12', tr) ]->
+  , Sent(dI, tr, '12', '1'), SignedM(dI, '12', tr)
+  , Echo(dI, skEI, kER, ~chR) ]->
   [ !Contact(dI, '1', dR, tr)
   , Out(aenc(<'Capsule', rtR, h(<'HPKE', bhR>), <i12, sign(i12, skMI)>>, pk(kER))) ]
 
@@ -844,7 +839,8 @@ lemma unique_commit_responder:
    ==> #i = #j"
 
 // Possession of each key of the peer (CRYPTOGRAPHY.md 4.5). Each lemma
-// assumes only the secrecy of the key that it is about.
+// assumes only the secrecy of the key that it is about. The lemma
+// possession_encryption is in the last part, after its helper lemmas.
 lemma possession_management [heuristic={pact}, hide_lemma=challenge_sources]:
   "All d bh tr ch Q dP #i #g.
      Proven(d, bh, tr, ch) @ #i
@@ -861,46 +857,6 @@ lemma possession_approval [heuristic={pact}, hide_lemma=challenge_sources]:
    & not(Ex #c. Corrupt(Q) @ #c)
    & not(Ex #r. RevealA(dP) @ #r)
    ==> Ex #s. SignedA(dP, tr) @ #s & #s < #i"
-
-lemma possession_encryption [heuristic={pact}, hide_lemma=challenge_sources]:
-  "All d bh tr ch Q dP #i #g.
-     Proven(d, bh, tr, ch) @ #i
-   & Register(Q, dP, bh) @ #g
-   & not(Ex #c. Corrupt(Q) @ #c)
-   & not(Ex #r. RevealE(dP) @ #r)
-   ==> Ex #s. Decrypted(dP, ch) @ #s & #s < #i"
-
-// The challenge stays secret between the two honest devices.
-lemma challenge_secrecy [heuristic={pact}]:
-  "All d P bh ch Q dP #i #g.
-     Challenge(d, P, bh, ch) @ #i
-   & Register(Q, dP, bh) @ #g
-   & not(Ex #c. Corrupt(P) @ #c)
-   & not(Ex #c. Corrupt(Q) @ #c)
-   & not(Ex #r. RevealE(d) @ #r)
-   & not(Ex #r. RevealE(dP) @ #r)
-   ==> not(Ex #k. K(ch) @ #k)"
-
-// The part of the secrecy of the challenge that the prover proves: the
-// attacker knows a challenge only after the honest peer device decrypted it,
-// or with the encryption key of a device. The lemmas split by the role of the
-// device that made the challenge (the fourth part of the message that it
-// sends, 1 for the initiator and 2 for the responder). They are not used
-// by other lemmas. What is missing for challenge_secrecy is the echo: the
-// peer device sends the challenge back, encrypted for the device that made it.
-lemma challenge_flow_initiator [heuristic={secret2}, use_induction]:
-  "All d P bh ch tr Q dP #i #g #k.
-     Challenge(d, P, bh, ch) @ #i & Sent(d, tr, '13', '1') @ #i
-   & Register(Q, dP, bh) @ #g & K(ch) @ #k
-   ==> (Ex #c. Corrupt(Q) @ #c) | (Ex #r. RevealE(dP) @ #r)
-     | (Ex #s. Decrypted(dP, ch) @ #s & #s < #k)"
-
-lemma challenge_flow_responder [heuristic={secretR}, hide_lemma=challenge_sources]:
-  "All d P bh ch tr Q dP #i #g #k.
-     Challenge(d, P, bh, ch) @ #i & Sent(d, tr, '13', '2') @ #i
-   & Register(Q, dP, bh) @ #g & K(ch) @ #k
-   ==> (Ex #c. Corrupt(Q) @ #c) | (Ex #r. RevealE(dP) @ #r)
-     | (Ex #s. Decrypted(dP, ch) @ #s & #s < #k)"
 
 // A device never accepts a message that it signed itself.
 lemma no_reflection:
@@ -955,8 +911,8 @@ lemma path_agreement [heuristic={pact}, hide_lemma=challenge_sources]:
 
 // Helper lemmas: the honest peer of a stored bundle ran its part of the
 // same transcript and used the relationship_id there. They and
-// no_unknown_key_share come after the other lemmas, so the prover reuses
-// them only in the lemmas of this part.
+// no_unknown_key_share come after the lemmas above, so the prover does not
+// reuse them there. The lemmas about the challenge in the last part hide them.
 lemma relationship_id_of_responder [reuse, heuristic={pact}, hide_lemma=challenge_sources]:
   "All a Pa ma La Ya b mb bhb rel tra Pb #i #g.
      Paired(a, Pa, ma, '1', La, Ya, b, mb, bhb, rel, tra) @ #i
@@ -1162,6 +1118,66 @@ lemma approval_ordinary [heuristic={pact}, hide_lemma=challenge_sources]:
    & not(Ex #c. Corrupt(Q) @ #c)
    & not(Ex #r. RevealA(dP) @ #r)
    ==> Ex #j. Approves(dP, '2', rel, request) @ #j & #j < #i"
+
+#endif
+
+#ifdef not ADMISSION
+
+/* ---------------------------------------------------------------- */
+/* Possession of the encryption key and secrecy of the challenge     */
+/* ---------------------------------------------------------------- */
+
+// The labels Made(d, own, peer, x) and Echo(e, own, peer, x) name the two
+// encryption keys of a session: device d made the challenge x, or device e
+// received x and sends it back. The capsule with x is for the key peer. They
+// are only labels: no premise, conclusion or restriction uses them.
+
+// If a device sends a challenge back that the attacker knows, then the
+// attacker knew it before, or the session that made it has the same two keys
+// with the roles exchanged.
+lemma echo_origin [reuse, heuristic={pact}, hide_lemma=challenge_sources, hide_lemma=relationship_id_of_responder, hide_lemma=relationship_id_of_initiator, hide_lemma=no_unknown_key_share]:
+  "All e own peer x #i #k. Echo(e, own, peer, x) @ #i & KU(x) @ #k
+     ==> (Ex #j. KU(x) @ #j & #j < #i)
+       | (Ex d #s. Made(d, peer, own, x) @ #s & #s < #i)"
+
+// Two invariants of a challenge x. The attacker knows x only if it has the key
+// of the peer, or if the peer sent x back and the attacker has the key of the
+// device that made x. They assume no honest person and no secret key. KU is the
+// knowledge in the search of the prover, and each K needs a KU before it.
+lemma challenge_needs_echo [reuse, use_induction, heuristic={invariant}, hide_lemma=challenge_sources, hide_lemma=relationship_id_of_responder, hide_lemma=relationship_id_of_initiator, hide_lemma=no_unknown_key_share]:
+  "All d own peer x #i #j. Made(d, own, peer, x) @ #i & KU(x) @ #j
+     ==> (Ex #r. KU(peer) @ #r & #r < #j)
+       | (Ex e #s. Echo(e, peer, own, x) @ #s & #s < #j)"
+
+lemma challenge_needs_key [reuse, use_induction, heuristic={invariant}, hide_lemma=challenge_sources, hide_lemma=relationship_id_of_responder, hide_lemma=relationship_id_of_initiator, hide_lemma=no_unknown_key_share]:
+  "All d own peer x #i #j. Made(d, own, peer, x) @ #i & KU(x) @ #j
+     ==> (Ex #r. KU(peer) @ #r & #r < #j)
+       | (Ex #r. KU(own) @ #r & #r < #j)"
+
+// The lemma encryption_key_secrecy with KU in place of K. A lemma with K in the
+// premise does not apply to an open goal !KU of the prover.
+lemma encryption_key_known [reuse]:
+  "All P d kM kA kE #i #k. DevKeys(P, d, kM, kA, kE) @ #i & KU(kE) @ #k
+   ==> (Ex #r. RevealE(d) @ #r) | (Ex #c. Corrupt(P) @ #c)"
+
+lemma possession_encryption [heuristic={echo}, hide_lemma=challenge_needs_key, hide_lemma=challenge_sources, hide_lemma=relationship_id_of_responder, hide_lemma=relationship_id_of_initiator, hide_lemma=no_unknown_key_share]:
+  "All d bh tr ch Q dP #i #g.
+     Proven(d, bh, tr, ch) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealE(dP) @ #r)
+   ==> Ex #s. Decrypted(dP, ch) @ #s & #s < #i"
+
+// The challenge stays secret between the two honest devices.
+lemma challenge_secrecy [heuristic={pact}, hide_lemma=challenge_needs_echo, hide_lemma=challenge_sources, hide_lemma=relationship_id_of_responder, hide_lemma=relationship_id_of_initiator, hide_lemma=no_unknown_key_share]:
+  "All d P bh ch Q dP #i #g.
+     Challenge(d, P, bh, ch) @ #i
+   & Register(Q, dP, bh) @ #g
+   & not(Ex #c. Corrupt(P) @ #c)
+   & not(Ex #c. Corrupt(Q) @ #c)
+   & not(Ex #r. RevealE(d) @ #r)
+   & not(Ex #r. RevealE(dP) @ #r)
+   ==> not(Ex #k. K(ch) @ #k)"
 
 #endif
 
