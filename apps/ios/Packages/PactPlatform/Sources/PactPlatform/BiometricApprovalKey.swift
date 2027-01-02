@@ -185,10 +185,12 @@ public struct BiometricApprovalKey: Sendable {
     static func failure(of error: any Error, setChanged: Bool) -> BiometricKeyError {
         if let error = error as? LAError { return Self.error(of: error.code) }
         let details = error as NSError
-        let codes: [TKError.Code] = [.corruptedData, .invalidatedDeviceKey]
-        let ended =
-            details.domain == TKErrorDomain && codes.map(\.rawValue).contains(details.code)
-        return ended && setChanged ? .ended : .unavailable
+        guard setChanged, details.domain == TKErrorDomain else { return .unavailable }
+        if details.code == TKError.Code.corruptedData.rawValue { return .ended }
+        if #available(iOS 27.0, *), details.code == TKError.Code.invalidatedDeviceKey.rawValue {
+            return .ended
+        }
+        return .unavailable
     }
 
     static func error(of code: LAError.Code) -> BiometricKeyError {

@@ -11,7 +11,8 @@ import sys
 IOS = Path(__file__).resolve().parents[1] / "apps" / "ios"
 RESULTS = IOS / "build" / "TestResults"
 INVENTORY = RESULTS / "inventory"
-MODES = {"default": "Default", "variants": "Default", "address": "Address Sanitizer", "thread": "Thread Sanitizer"}
+MODES = {"default": "Default", "variants": "Default", "compatibility": "Default",
+         "address": "Address Sanitizer", "thread": "Thread Sanitizer"}
 CONFIGURATIONS = ("default", "address", "thread")
 PLANS = ("Pact", "PactPackages")
 
@@ -103,6 +104,15 @@ def ui_launch_times(bundle: Path, tests: list[list[str]]) -> list[float]:
     return times
 
 
+def require_selection(selection: dict[str, list[str]], tests: dict[str, list[list[str]]]) -> None:
+    """Each selected test or suite must give a passing result. Empty lists select whole bundles."""
+    for bundle, selected in selection.items():
+        passed = {name for name, status in tests[bundle] if status == "Passed"}
+        missing = set(selected) - passed - {name.split("/", 1)[0] for name in passed}
+        if missing:
+            raise ValueError(f"Missing passing compatibility tests in {bundle}: {sorted(missing)}")
+
+
 def record(mode: str, plan: str) -> None:
     bundle = RESULTS / mode / f"{plan}.xcresult"
     summary = xcresult(bundle, "summary")
@@ -111,6 +121,9 @@ def record(mode: str, plan: str) -> None:
     targets = {entry["target"]["name"] for entry in spec["testTargets"]}
     if mode == "variants":
         targets = set(ui_test_variants())
+    if mode == "compatibility":
+        selection = json.loads((IOS / "compatibility-tests.json").read_text(encoding="utf-8"))[plan]
+        targets = set(selection)
     part = os.environ.get("PACT_IOS_TEST_PART", "") if plan == "Pact" else ""
     if part == "2":
         targets -= {"PactTests"}
@@ -118,6 +131,8 @@ def record(mode: str, plan: str) -> None:
     retried: list[str] = []
     nodes = xcresult(bundle, "tests")["testNodes"]
     tests = inventory(nodes, targets, retried)
+    if mode == "compatibility":
+        require_selection(selection, tests)
     if summary["result"] not in ({"Passed", "Failed"} if retried else {"Passed"}) or configs != {MODES[mode]}:
         raise ValueError(f"Invalid result or configuration for {plan} {mode}")
     if sum(map(len, tests.values())) != summary["totalTestCount"]:
@@ -229,4 +244,4 @@ if __name__ == "__main__":
     elif len(sys.argv) == 3 and sys.argv[1] in MODES and sys.argv[2] in PLANS:
         record(sys.argv[1], sys.argv[2])
     else:
-        sys.exit("usage: ios_results.py compare | warm-up MODE SECONDS CODE | MODE Pact|PactPackages (MODE: default|variants|address|thread)")
+        sys.exit("usage: ios_results.py compare | warm-up MODE SECONDS CODE | MODE Pact|PactPackages (MODE: default|variants|compatibility|address|thread)")

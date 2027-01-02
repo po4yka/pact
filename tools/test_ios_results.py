@@ -60,7 +60,29 @@ class PlanTest(unittest.TestCase):
                             (root / path).resolve().relative_to(results.IOS.resolve())
                         )
                     targets = json.loads(json.dumps(original["testTargets"]))
-                    if plan == "Pact":
+                    if mode == "compatibility":
+                        selection = json.loads((results.IOS / "compatibility-tests.json").read_text())[plan]
+                        expected_bundles = (
+                            {"PactTests", "PactUITests"} if plan == "Pact" else
+                            {"PactPlatformTests", "PactCoreFFITests", "PactHandoverTests", "PactRequestsTests"}
+                        )
+                        self.assertEqual(set(selection), expected_bundles)
+                        targets = [item for item in targets if item["target"]["name"] in selection]
+                        for item in targets:
+                            bundle = item["target"]["name"]
+                            if bundle == "PactUITests":
+                                self.assertTrue(selection[bundle])
+                                item.pop("skippedTests", None)
+                                item["selectedTests"] = selection[bundle] + ["WarmUpUITests"]
+                            elif bundle == "PactRequestsTests":
+                                self.assertCountEqual((root / "package-tests.txt").read_text().splitlines(), [
+                                    "-only-testing:PactCoreFFITests", "-only-testing:PactPlatformTests",
+                                    "-only-testing:PactHandoverTests", "-only-testing:PactRequestsTests/DecisionFlowModelTests",
+                                    "-only-testing:PactRequestsTests/RestoredReviewTests",
+                                ])
+                            else:
+                                self.assertEqual(selection[bundle], [])
+                    elif plan == "Pact":
                         entries = {entry["target"]["name"]: entry for entry in targets}
                         self.assertTrue(variants.keys() <= entries.keys())
                         for name, tests in variants.items():
@@ -104,6 +126,19 @@ class PlanTest(unittest.TestCase):
 
 
 class ResultsTest(unittest.TestCase):
+    def test_compatibility_requires_each_selected_suite_and_case_to_pass(self) -> None:
+        selection = {"Requests": ["Review", "Decision"], "UI": ["Vault/open()"]}
+        tests = {"Requests": [["Review/refuse()", "Passed"], ["Decision/cancel()", "Passed"]],
+                 "UI": [["Vault/open()", "Passed"]]}
+        results.require_selection(selection, tests)
+        tests["Requests"].pop()
+        with self.assertRaisesRegex(ValueError, "Decision"):
+            results.require_selection(selection, tests)
+        tests["Requests"].append(["Decision/cancel()", "Passed"])
+        tests["UI"] = [["Vault/open()", "Skipped"], ["Vault/close()", "Passed"]]
+        with self.assertRaisesRegex(ValueError, "Vault/open"):
+            results.require_selection(selection, tests)
+
     def test_missing_bundle_and_empty_bundle_fail(self) -> None:
         for nodes in ([], [{"nodeType": "Unit test bundle", "name": "Tests", "children": []}]):
             with self.assertRaises(ValueError):
@@ -251,7 +286,7 @@ class ResultsTest(unittest.TestCase):
         """A pull request does not join the parts, so a part that the matrix does not list is not noticed there."""
         def legs(*split: str) -> list[dict]:
             parts = [{"check": check, "part": part} for check in split for part in ("1", "2")]
-            return [*parts, {"check": "stage"}, {"check": "lint"}]
+            return [*parts, {"check": "compatibility"}, {"check": "stage"}, {"check": "lint"}]
         text = (results.IOS.parents[1] / ".github/workflows/ios.yml").read_text(encoding="utf-8")
         matrices = [json.loads(found) for found in re.findall(r"'(\[\{[^']*\}\])'", text)]
         self.assertEqual(matrices, [legs("default", "tsan", "asan", "variants"), legs("default")])

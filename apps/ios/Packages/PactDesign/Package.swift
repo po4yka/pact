@@ -17,7 +17,7 @@ let settings: [SwiftSetting] = [
 let package = Package(
     name: "PactDesign",
     defaultLocalization: "en",
-    platforms: [.iOS("27.0")],
+    platforms: [.iOS("26.0")],
     products: [
         .library(name: "PactDesign", targets: ["PactDesign"])
     ],

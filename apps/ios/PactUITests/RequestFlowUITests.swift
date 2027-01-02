@@ -127,6 +127,7 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
     /// section header of a `List` gets the header trait from the system, so the views add no
     /// trait. The test keeps this behavior. It runs in the plan `PactVoiceOver`
     /// (`voiceover.sh`), not in the default plan.
+    @available(iOS 27.0, *)
     @MainActor
     func testVoiceOverReadsTheSectionHeadersAsHeadings() throws {
         addTeardownBlock { @MainActor in
@@ -146,6 +147,7 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
 
     /// Turns on VoiceOver and moves forward from the first element until VoiceOver read each
     /// of `titles`. Each title must be read as a heading.
+    @available(iOS 27.0, *)
     @MainActor
     private func assertVoiceOverReadsHeadings(
         _ titles: [String],

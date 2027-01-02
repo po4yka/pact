@@ -66,6 +66,7 @@ FORBIDDEN_REASONS: Mapping[str, str] = {
 
 REQUIRED_SETTINGS: Mapping[str, str] = {
     "ENABLE_ENHANCED_SECURITY": "YES",
+    "IPHONEOS_DEPLOYMENT_TARGET": "26.0",
 }
 
 FORBIDDEN_SETTINGS: Mapping[str, str] = {

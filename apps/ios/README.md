@@ -4,7 +4,9 @@
 
 For a first exchange, see the [user guide](../../docs/USER-GUIDE.md). Check the [build comparison](../../docs/IMPLEMENTATION-STATUS.md) before you use the [device test plan](../../docs/DEVICE-TEST-PLAN.md). The [Stage B contact check](Exchange/README.md) uses a separate development project.
 
-The native iOS app uses SwiftUI and calls the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §4 selects each framework, tool, and version. The build needs Xcode 27.2 and an installed iOS 27 simulator. `python3 tools/check.py --area ios --slow --list` prints the commands to build, test, and format.
+The native iOS app uses SwiftUI and calls the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §4 selects each framework, tool, and version. The minimum system is iOS 26.0. CI uses Xcode 27.2 with the iOS 27 SDK. `python3 tools/check.py --area ios --slow --list` prints the commands to build, test, and format.
+
+The app, share extension, Swift packages and both Rust slices use the same minimum version. Keep the Secure Enclave, Keychain and Enhanced Security settings on both systems. A device that cannot use the required keys cannot sign. The [device test plan](../../docs/DEVICE-TEST-PLAN.md) covers hardware and system updates.
 
 ## Select a build
 
@@ -80,6 +82,14 @@ apps/ios/sanitize.sh address
 apps/ios/sanitize.sh thread
 python3 tools/ios_results.py compare
 ```
+
+For the minimum system, use the same trial framework and an iPhone 17 Pro simulator. Run the following command with an installed iOS 26.0 runtime and device.
+
+```bash
+PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 17 Pro,OS=26.0' apps/ios/test.sh compatibility
+```
+
+The [compatibility plan](compatibility-tests.json) runs the application tests, the core, platform and handover bundles, the decision and restored review suites, and UI tests for launch, pairing, refusal, the confirmation delay and cancellation. An empty list selects the entire bundle. The UI tests check the running app on iOS 26. The full snapshot suite uses the iOS 27 reference device. The separate VoiceOver plan requires iOS 27 or later.
 
 Each configuration has a separate build directory. `test-workspace.py` copies the shared scheme and the selected configuration of the plan into that directory. It keeps the original test targets, options, and package versions. This prevents Xcode from compiling other sanitizer variants in the same job.
 
@@ -228,6 +238,6 @@ From `apps/ios`, build the app for a provisioned device with `xcodebuild -projec
 
 ### Optional caller advice trial
 
-The [Trust Insights research note](../../docs/research/2026-12-26-trust-insights.md) gives the limits of this trial. It needs the trial XCFramework, a provisioned iPhone and a team in the Apple Developer Program. From `apps/ios`, run `xcodebuild -project Pact.xcodeproj -scheme Pact -configuration Debug -destination 'generic/platform=iOS' CODE_SIGN_ENTITLEMENTS='$(ENTITLEMENTS_$(TARGET_NAME))' ENTITLEMENTS_PactShare=PactShare/PactShare.entitlements ENTITLEMENTS_Pact=Trial-Insights.entitlements build`. On the iPhone, open **Settings** → **Privacy & Security** → **Impersonation Risk Detection** and turn on **Share with App Developers**. Then open the requests of Pact and answer the system question.
+The [Trust Insights research note](../../docs/research/2026-12-26-trust-insights.md) gives the limits of this trial. On iOS 26 Pact does not request permission or an evaluation. All approval checks still apply. The trial needs the trial XCFramework, a provisioned iPhone with iOS 27 or later and a team in the Apple Developer Program. From `apps/ios`, run `xcodebuild -project Pact.xcodeproj -scheme Pact -configuration Debug -destination 'generic/platform=iOS' CODE_SIGN_ENTITLEMENTS='$(ENTITLEMENTS_$(TARGET_NAME))' ENTITLEMENTS_PactShare=PactShare/PactShare.entitlements ENTITLEMENTS_Pact=Trial-Insights.entitlements build`. On the iPhone, open **Settings** → **Privacy & Security** → **Impersonation Risk Detection** and turn on **Share with App Developers**. Then open the requests of Pact and answer the system question.
 
 Pact asks for a level only when you review a payment claim that you can approve. For `medium` or `high`, the review and the confirmation show advice. Approval and decline work as before. A development build gets sandbox answers. The simulator gets no answer. This build has no iCloud alerts, because the two trials use different entitlement files.

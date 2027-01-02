@@ -62,7 +62,7 @@ sequenceDiagram
 
 | Area | Decision |
 | --- | --- |
-| Platforms | iOS 27+ and Android 17 / API 37+ |
+| Platforms | iOS 26.0+ and Android 17 / API 37+ |
 | Infrastructure | No relay, account service, or push service of its own; only optional free services of the Apple and Google platforms |
 | Shared core | Rust: protocol state, verification, policies, serialization, cryptographic providers |
 | iOS client | Native SwiftUI, CryptoKit, Secure Enclave, Keychain, LocalAuthentication |

@@ -10,8 +10,24 @@
     /// the entitlement. Pact keeps no level, identifier or signed data of an evaluation, writes
     /// none to a log and sets no request identifier.
     enum TrialCallerAdvice {
+        static func install() {
+            let entitlements =
+                Bundle.main.object(forInfoDictionaryKey: "PactTrialEntitlements") as? String
+            CallerAdvice.check = check(for: entitlements)
+        }
+
+        static func check(for entitlements: String?) -> (() async -> Bool)? {
+            guard #available(iOS 27.0, *),
+                let entitlements,
+                URL(filePath: entitlements).lastPathComponent == "Trial-Insights.entitlements"
+            else { return nil }
+            return { await evaluate() }
+        }
+
+        @available(iOS 27.0, *)
         private typealias Request = InsightEvaluator.InsightRequest<IsLikelyBeingCoachedInsight>
 
+        @available(iOS 27.0, *)
         private static var context: InsightEvaluator.InsightContext<Request> {
             InsightEvaluator.InsightContext(
                 operationCategory: .payment,
@@ -19,16 +35,9 @@
             )
         }
 
-        static func install() {
-            let entitlements =
-                Bundle.main.object(forInfoDictionaryKey: "PactTrialEntitlements") as? String
-            guard entitlements?.hasSuffix("Trial-Insights.entitlements") == true else { return }
-            CallerAdvice.check = { await evaluate() }
-        }
-
         /// Shows the system question one time, away from a review.
         static func requestPermission() async {
-            guard CallerAdvice.check != nil else { return }
+            guard #available(iOS 27.0, *), CallerAdvice.check != nil else { return }
             let evaluator = InsightEvaluator()
             guard (try? await evaluator.authorizationStatus(for: context)) == .notDetermined,
                 CallerAdvice.openReviews == 0
@@ -38,6 +47,7 @@
 
         /// Returns `true` for `medium` and `high`. Apple requires a usage report for each
         /// evaluation.
+        @available(iOS 27.0, *)
         private static func evaluate() async -> Bool {
             let evaluator = InsightEvaluator()
             do {
@@ -54,6 +64,7 @@
             }
         }
 
+        @available(iOS 27.0, *)
         private static func consumption(
             of level: IsLikelyBeingCoachedInsight.Value?,
             advised: Bool

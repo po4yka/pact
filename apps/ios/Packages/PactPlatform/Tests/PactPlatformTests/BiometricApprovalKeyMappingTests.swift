@@ -56,13 +56,26 @@ struct BiometricApprovalKeyMappingTests {
         }
     }
 
-    @Test(arguments: [TKError.Code.corruptedData, .invalidatedDeviceKey])
-    func onlyAnEndedKeyErrorWithAChangedSetEndsTheKey(code: TKError.Code) {
-        let general = NSError(domain: TKErrorDomain, code: code.rawValue)
+    @Test func onlyAnEndedKeyErrorWithAChangedSetEndsTheKey() {
+        checkKeyError(.corruptedData)
+        if #available(iOS 27.0, *) {
+            checkKeyError(.invalidatedDeviceKey)
+        } else {
+            let unknownOnIOS26 = NSError(domain: TKErrorDomain, code: -10)
+            #expect(
+                BiometricApprovalKey.failure(of: unknownOnIOS26, setChanged: true) == .unavailable
+            )
+        }
         let another = NSError(domain: TKErrorDomain, code: TKError.Code.communicationError.rawValue)
+        #expect(BiometricApprovalKey.failure(of: another, setChanged: true) == .unavailable)
+    }
+
+    private func checkKeyError(_ code: TKError.Code) {
+        let general = NSError(domain: TKErrorDomain, code: code.rawValue)
+        let otherDomain = NSError(domain: NSCocoaErrorDomain, code: code.rawValue)
         #expect(BiometricApprovalKey.failure(of: general, setChanged: true) == .ended)
         #expect(BiometricApprovalKey.failure(of: general, setChanged: false) == .unavailable)
-        #expect(BiometricApprovalKey.failure(of: another, setChanged: true) == .unavailable)
+        #expect(BiometricApprovalKey.failure(of: otherDomain, setChanged: true) == .unavailable)
     }
 
     @Test(arguments: [

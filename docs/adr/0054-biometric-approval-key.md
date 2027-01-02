@@ -252,9 +252,11 @@ The [biometric key check](../DEVICE-TEST-PLAN.md#biometric-key-check-adr-054-che
 | --- | --- | --- |
 | Prompt | The layer shows one prompt for each signature, with no passcode button. The caller gives a new `LAContext` and can invalidate it | The caller shows one prompt for each signature and allows only a strong biometric |
 | State without a prompt | Absent, ready, unconfirmed or ended | Absent, ready or ended |
-| A key that ended | A signature that fails after a passed biometric check with `CryptoTokenKit` -3, or with its error for an invalidated device key, while the state hash differs from the hash at the creation. The layer keeps this result. A phone with no enrolled biometric also has an ended key | `KeyPermanentlyInvalidatedException` becomes `BiometricKeyEndedException` |
+| A key that ended | A signature that fails after a passed biometric check with `CryptoTokenKit` -3, or on iOS 27 and later with its error for an invalidated device key, while the state hash differs from the hash at the creation. The layer keeps this result. A phone with no enrolled biometric also has an ended key | `KeyPermanentlyInvalidatedException` becomes `BiometricKeyEndedException` |
 | Cancel and lockout | Their own errors | Results of the prompt, not of the key store |
 | A new key | Replaces an absent or ended key only, so that no call breaks a key that contacts hold | The same |
+
+An unknown token error stops the signature and gives **unavailable**. On iOS 26 this includes the numeric value of the iOS 27 error `invalidatedDeviceKey`. The app keeps the key.
 
 An iPhone has no tested way to tell without a prompt that a key ended. A changed state hash alone gives **unconfirmed**, because a system update can change the value ([check 1](#results-of-check-1)). The next signature tells: a good key signs and the layer stores the new hash, and an ended key fails. A caller offers a key in a pairing only when the state is **ready**. Before a pairing, the iOS application asks for one Face ID or Touch ID check of an **unconfirmed** key, which settles it (owner, 31 December 2026). A key that ended stops the pairing on both systems with its reason, so that the person makes a new key or turns the option off. A pairing without a word would remove the key that the contact stored.
 

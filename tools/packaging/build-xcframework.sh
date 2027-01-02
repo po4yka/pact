@@ -31,7 +31,7 @@ profile="ios-release"
 device_target="aarch64-apple-ios"
 simulator_target="aarch64-apple-ios-sim"
 
-export IPHONEOS_DEPLOYMENT_TARGET="27.0"
+export IPHONEOS_DEPLOYMENT_TARGET="26.0"
 
 cd "$repo"
 

@@ -15,7 +15,7 @@ let strictSettings: [SwiftSetting] = [
 
 let package = Package(
     name: "PactPlatform",
-    platforms: [.iOS("27.0")],
+    platforms: [.iOS("26.0")],
     products: [
         .library(name: "PactPlatform", targets: ["PactPlatform"])
     ],

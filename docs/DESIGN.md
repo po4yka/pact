@@ -5,7 +5,7 @@
 - **Document version:** 0.6
 - **Date:** 5 December 2026 for this version. Later decisions have their own dates in [§10.3](#103-decisions-of-the-owner).
 - **Status:** draft. The rules of this document are the decisions in [§10.3](#103-decisions-of-the-owner): the decisions of the owner and the decisions that were made on the delegation of the owner, from research. The status color values of [§2.1](#21-color), the Android haptic mapping of [§2.5](#25-motion-and-haptics), the formatting rules of [§6.1](#61-languages-and-formats), and the items of [§10.1](#101-open-items) stay candidates. At this time the two applications use the status colors, and the iOS application uses the privacy cover. The Android theme uses the fixed neutral scheme of [§9.3](#93-android-and-material-3).
-- **Platforms:** iOS 27+ and Android 17 / API 37+
+- **Platforms:** iOS 26.0+ and Android 17 / API 37+
 
 This document defines how the Pact applications look, behave, and speak to the user. [ARCHITECTURE.md](ARCHITECTURE.md) defines what the interface shows ([§15.5](ARCHITECTURE.md#155-ui-model), [§16.5](ARCHITECTURE.md#165-clear-results), [§16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the design systems ([§3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). When this document and those two documents disagree, those documents lead, and this document gets a correction.
 
@@ -42,7 +42,7 @@ The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the appl
 | Use | iOS | Android |
 | --- | --- | --- |
 | Background, surfaces, text | Semantic system colors | A fixed neutral color scheme of `MaterialTheme`, without dynamic color ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)) |
-| Interactive controls | The system accent color on a filled primary action, the label color on a text button in a list ([§9.2](#92-ios-27-and-liquid-glass)) | The neutral primary color role of the scheme |
+| Interactive controls | The system accent color on a filled primary action, the label color on a text button in a list ([§9.2](#92-ios-and-liquid-glass)) | The neutral primary color role of the scheme |
 | Trust status | Fixed status colors in `PactDesign` | Fixed status colors in `:core:designsystem` |
 
 - Status colors MUST appear only in a status view ([§3](#3-status-presentation)). A button, an illustration, or a heading MUST NOT use a status color.
@@ -186,7 +186,7 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 | Contact header | The private alias of the contact if there is one, the reported device name, and the trust state | The user gives the alias on this device. The device reports its own name during pairing. A name inside a request does not replace them |
 | Decision bar | One button for each permitted decision | [§5.2](#52-review) |
 | Privacy cover (iOS) | An opaque view above the content | [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background). Android has no cover: `FLAG_SECURE` on the window protects the screen ([§14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
-| Empty or locked state | A title, one sentence, at most one primary action, and an optional symbol or illustration | The primary action is a filled button. Other actions can stay in the rows below it. An illustration is calm and uses no status color ([§2.1](#21-color)). A failure of an unlock or the reason of a lock replaces the sentence and keeps the title. At an accessibility text size, the button is above the sentence and there is no illustration. For the views on iOS, see [§9.2](#92-ios-27-and-liquid-glass) |
+| Empty or locked state | A title, one sentence, at most one primary action, and an optional symbol or illustration | The primary action is a filled button. Other actions can stay in the rows below it. An illustration is calm and uses no status color ([§2.1](#21-color)). A failure of an unlock or the reason of a lock replaces the sentence and keeps the title. At an accessibility text size, the button is above the sentence and there is no illustration. For the views on iOS, see [§9.2](#92-ios-and-liquid-glass) |
 
 ## 5. Screen patterns
 
@@ -252,7 +252,7 @@ In the inbox, use **Send this request** for an outgoing request and **Send this 
 
 Keep all digits and the currency inside the button background at each text size. On iOS, use a separate line for the amount. In the Android transfer dialog, show the payee first and indicate the scroll position when the terms do not fit.
 
-The confirmation step is a sheet on iOS and an `AlertDialog` on Android ([§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3)). It shows the terms, so it MUST have the same screen protection as the review screen.
+The confirmation step is a sheet on iOS and an `AlertDialog` on Android ([§9.2](#92-ios-and-liquid-glass), [§9.3](#93-android-and-material-3)). It shows the terms, so it MUST have the same screen protection as the review screen.
 
 #### 5.2.1. Transferability explanation
 
@@ -436,7 +436,7 @@ Dates and times:
 
 ## 9. Platforms
 
-This section maps the design to iOS 27 with Liquid Glass and to Android with Material 3. The frameworks and versions are in [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design).
+This section maps the design to iOS 26 and later with Liquid Glass and to Android with Material 3. The frameworks and versions are in [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design).
 
 ### 9.1. Rules for both platforms
 
@@ -448,7 +448,7 @@ This section maps the design to iOS 27 with Liquid Glass and to Android with Mat
 - The text of an alert, a confirmation dialog, or a menu on iOS shows no terms, names, or payment details, because the privacy cover does not hide these views ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
 - A back gesture on the review screen ends the review without a decision. The request stays in the inbox, and the user can review it again while the deadline is valid ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)).
 
-### 9.2. iOS 27 and Liquid Glass
+### 9.2. iOS and Liquid Glass
 
 Platform facts:
 
@@ -505,7 +505,7 @@ Pact rules:
 
 The mapping names the standard component that each shared component uses.
 
-| Component ([§4](#4-components)) | SwiftUI, iOS 27 | Compose, Material 3 |
+| Component ([§4](#4-components)) | SwiftUI, iOS 26 and later | Compose, Material 3 |
 | --- | --- | --- |
 | Status view | `Label` in the content color, on a rounded rectangle in the container color | `Surface` with a `Row` of an `Icon` and a `Text` |
 | Fact list | A `Section` of a `List` | `ListItem` rows in a `LazyColumn` |
@@ -552,8 +552,8 @@ The named sections state the rules.
 | Question | Decision | Basis | Sections |
 | --- | --- | --- | --- |
 | Confirmation of a review decision | An approval has one confirmation step that repeats the terms, then the system authorization prompt. Decline and the other decisions have only the system authorization prompt | Owner | [§5.2](#52-review); [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention); [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design) |
-| Presentation of the confirmation step on iOS | A sheet with the privacy cover on its root, not a system dialog | Owner | [§9.2](#92-ios-27-and-liquid-glass); [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items) |
-| Decision buttons | The approve button has the prominent style; the other decisions have the standard style | Owner | [§5.2](#52-review), [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
+| Presentation of the confirmation step on iOS | A sheet with the privacy cover on its root, not a system dialog | Owner | [§9.2](#92-ios-and-liquid-glass); [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items) |
+| Decision buttons | The approve button has the prominent style; the other decisions have the standard style | Owner | [§5.2](#52-review), [§9.2](#92-ios-and-liquid-glass), [§9.3](#93-android-and-material-3) |
 | Color scheme and accent | A fixed neutral scheme on Android, without dynamic color; the system accent on iOS; no accent color of Pact | Owner | [§2.1](#21-color), [§9.3](#93-android-and-material-3); [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) |
 | Neutral scheme values | The gray values of `PactColorScheme.kt`; the error roles are the Material 3 baseline red of the Compose library | Owner | [§9.3](#93-android-and-material-3) |
 | Carrier warning | The full explanation before the first use of the share sheet to send a capsule, then one short line on the send screen; no list of the selected applications | Owner | [§5.5](#55-sending-a-capsule) |
@@ -566,11 +566,11 @@ The named sections state the rules.
 | Candidate rules approved without a change | No feed, no score, and no reminder; at most one primary action on each screen; status colors only in a status view; no animation that suggests success; no words of urgency; groups of four for an account number or an IBAN; the ISO 4217 currency code; the local name of a contact; one action on the lock screen; the same screens and text on the two platforms; a back gesture ends the review; no sensitive data in an iOS alert, dialog, popover, or menu; decision buttons in the content with the same width; review bars that do not minimize or collapse; `ContentUnavailableView` and monochrome toolbar symbols; no FAB on a review or a result screen; the Android type roles; the component mapping | Owner | [§1](#1-principles), [§2](#2-visual-language), [§4](#4-components), [§5.1](#51-lock-and-start), [§6](#6-writing), [§9](#9-platforms) |
 | Haptics | System notification feedback patterns by status role: `success` only for a `Completed` result, `warning` for a decline (24 December 2026), `Uncertain`, `Expired`, and `Cancelled`, `error` for a rejection and an error; no custom pattern | Owner | [§2.5](#25-motion-and-haptics) |
 | Focus on the review screen | No decision button has the initial focus; the initial accessibility focus is on the contact header; the Return key selects no decision; decline is always enabled | Owner | [§5.2](#52-review) |
-| Badges | A badge with the count of pending requests on the application icon only when the user turns it on; off by default. No badge on a tab or a destination. No limit on the number of root tabs | Owner | [§5.1](#51-lock-and-start), [§8](#8-excluded-patterns), [§9.2](#92-ios-27-and-liquid-glass) |
+| Badges | A badge with the count of pending requests on the application icon only when the user turns it on; off by default. No badge on a tab or a destination. No limit on the number of root tabs | Owner | [§5.1](#51-lock-and-start), [§8](#8-excluded-patterns), [§9.2](#92-ios-and-liquid-glass) |
 | Status in a bar | The terms and the facts stay in the content layer; a compact status view of the contact can show in the navigation bar or the top app bar | Owner | [§9.1](#91-rules-for-both-platforms) |
 | Names on a root screen | Contact names and device names can show on the root screen of a tab after unlock, if the screen has the privacy cover or `FLAG_SECURE` | Owner, 21 December 2026 | [§9.1](#91-rules-for-both-platforms) |
-| Text buttons in a list on iOS | A text button in a row of a `List` uses the label color as its tint; a filled control in the list, and a screen that a row opens, keep the system accent | Owner, 22 December 2026 | [§2.1](#21-color), [§9.2](#92-ios-27-and-liquid-glass) |
-| Status color on glass | A status color can tint glass only on an element that also shows the text label of the status | Owner | [§9.2](#92-ios-27-and-liquid-glass) |
+| Text buttons in a list on iOS | A text button in a row of a `List` uses the label color as its tint; a filled control in the list, and a screen that a row opens, keep the system accent | Owner, 22 December 2026 | [§2.1](#21-color), [§9.2](#92-ios-and-liquid-glass) |
+| Status color on glass | A status color can tint glass only on an element that also shows the text label of the status | Owner | [§9.2](#92-ios-and-liquid-glass) |
 | Empty state | A calm illustration without status colors is permitted | Owner | [§4](#4-components), [§9.4](#94-component-mapping) |
 | Flexible app bars | Permitted on each Android screen except the review screen | Owner | [§9.3](#93-android-and-material-3) |
 | Application icon | A split agreement with a blue seal. Use Mist K on iOS and Denim B on Android. | Owner, 20 December 2026 | [§2.6](#26-application-icon) |

@@ -12,7 +12,7 @@
 
 ## Decision
 
-- The Rust objects and the application use the same minimum iOS version, 27.0 ([PLATFORM-STACK.md §4.1](../PLATFORM-STACK.md)). The script exports it as `IPHONEOS_DEPLOYMENT_TARGET`.
+- The Rust objects and the application use the same minimum iOS version, 26.0 ([PLATFORM-STACK.md §4.1](../PLATFORM-STACK.md)). The script exports it as `IPHONEOS_DEPLOYMENT_TARGET`.
 - No other module map of the iOS application declares the module of the Rust core. Build outputs are not searched, because they are copies of the committed files.
 - No Swift module of the iOS application has the name of the Rust module: not a package, not a package target, and not a target of the Xcode project.
 - Each slice of the XCFramework gets the same header and module map, in a directory with the name of the module. A module map at the root of the headers directory collides with the module map of a second XCFramework.

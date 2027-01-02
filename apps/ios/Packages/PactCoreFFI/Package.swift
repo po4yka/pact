@@ -21,7 +21,7 @@ let generatedSettings: [SwiftSetting] =
 
 let package = Package(
     name: "PactCoreFFI",
-    platforms: [.iOS("27.0")],
+    platforms: [.iOS("26.0")],
     products: [
         .library(name: "PactCoreFFI", targets: ["PactCoreFFI"])
     ],
