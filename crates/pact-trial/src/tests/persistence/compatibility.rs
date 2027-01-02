@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
+mod upgrade;
+
 use super::{
     Ordering, Phone, TrialDecision, TrialError, TrialExchange, TrialIntent, TrialStatus,
     TrialStore, draft, name,
@@ -16,19 +18,23 @@ use zeroize::{Zeroize, Zeroizing};
 
 const NOW: u64 = 1_800_000_000_000;
 
-/// The four formats of a journal. Each one adds eight to the layout number.
+/// The five formats of a journal. Each one adds eight to the layout number.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Format {
     ProductionLabels,
     TrialLabels,
     InPerson,
     BiometricBundle,
+    DeviceId,
 }
 
 impl Format {
     /// Whether the journal has the unfinished pairing and the pairing values.
     fn in_person(self) -> bool {
-        matches!(self, Self::InPerson | Self::BiometricBundle)
+        matches!(
+            self,
+            Self::InPerson | Self::BiometricBundle | Self::DeviceId
+        )
     }
 }
 
@@ -69,6 +75,7 @@ fn historical(
         Format::TrialLabels => (8, 0),
         Format::InPerson => (16, 1),
         Format::BiometricBundle => (24, 1),
+        Format::DeviceId => (32, 1),
     };
     w.array(fields.checked_add(more).unwrap())?;
     w.uint(version.checked_add(offset).unwrap())?;
@@ -157,7 +164,7 @@ fn reject_without_repair(phone: &Phone, bytes: &[u8]) {
 fn check_layout(phone: &Phone, version: u64) {
     let original = Zeroizing::new(phone.store.load().unwrap());
     let journal = Journal::read(original.clone()).unwrap();
-    let bytes = historical(&journal, version, Format::BiometricBundle, write_check).unwrap();
+    let bytes = historical(&journal, version, Format::DeviceId, write_check).unwrap();
     assert!(
         original == bytes,
         "layout {version}, expected {} bytes, found {}, first difference {:?}",
@@ -186,6 +193,7 @@ fn check_upgrade(phone: &Phone) {
         Format::ProductionLabels,
         Format::TrialLabels,
         Format::InPerson,
+        Format::BiometricBundle,
     ] {
         age_to(phone, format);
         let opened = phone.open();
@@ -210,7 +218,7 @@ fn historical_journal_layouts_keep_history_and_replay_state_across_extensions() 
     b.selected(&id).cancel_pending().unwrap();
     let current = Journal::read(Zeroizing::new(a.store.load().unwrap())).unwrap();
     assert!(current.rows[0].history_ref.is_some());
-    *a.store.bytes.lock().unwrap() = historical(&current, 1, Format::BiometricBundle, write_check)
+    *a.store.bytes.lock().unwrap() = historical(&current, 1, Format::DeviceId, write_check)
         .unwrap()
         .to_vec();
     assert!(a.open().history().unwrap()[0].history_ref.is_none());
@@ -233,7 +241,7 @@ fn historical_journal_layouts_keep_history_and_replay_state_across_extensions() 
     check_layout(&a, 4);
     assert_eq!(remote(TrialRemoteAction::Resume).packet, invite.packet);
     remote(TrialRemoteAction::Close);
-    assert!(a.store.load().unwrap().starts_with(&[0x8c, 0x18, 27]));
+    assert!(a.store.load().unwrap().starts_with(&[0x8c, 0x18, 35]));
     a.open().start_device_rotation(false).unwrap();
     check_layout(&a, 5);
 
@@ -251,7 +259,7 @@ fn age_to(phone: &Phone, format: Format) -> Vec<u8> {
     let mut journal = Journal::read(Zeroizing::new(current)).unwrap();
     journal.used.clear();
     let version = u64::from(journal.encode().unwrap()[2])
-        .checked_sub(24)
+        .checked_sub(32)
         .unwrap();
     let bytes = historical(&journal, version, format, write_rows)
         .unwrap()
@@ -265,7 +273,7 @@ fn a_pairing_in_person_keeps_its_relationship_in_layout_8() {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let id: [u8; 32] = a.link(&b).unwrap().try_into().unwrap();
     let current = a.store.load().unwrap();
-    assert!(current.starts_with(&[0x91, 0x18, 32]));
+    assert!(current.starts_with(&[0x91, 0x18, 40]));
     let journal = Journal::read(Zeroizing::new(current.clone())).unwrap();
     assert!(journal.used.contains(&id));
     check_upgrade(&a);
@@ -302,7 +310,7 @@ fn journal_of_an_earlier_pairing_keeps_history_but_no_active_contact() {
     assert_eq!(recovered.history.len(), before);
     assert!(recovered.history.iter().all(|row| !row.status.open()));
     let saved = a.store.load().unwrap();
-    assert!(saved.starts_with(&[0x8a, 0x18, 26]));
+    assert!(saved.starts_with(&[0x8a, 0x18, 34]));
     let journal = Journal::read(Zeroizing::new(saved.clone())).unwrap();
     assert!(journal.profile.as_ref().unwrap().card != old_card);
     assert!(a.open().select(id.clone()).is_err());
@@ -403,7 +411,7 @@ fn extend_to_trust_history(a: &Phone) {
     assert_eq!(a.open().trust_history().unwrap()[0].version, 2);
     change().unwrap();
     let current = a.store.load().unwrap();
-    assert!(current.starts_with(&[0x8f, 0x18, 30]));
+    assert!(current.starts_with(&[0x8f, 0x18, 38]));
     check_upgrade(a);
     let id = a.open().contacts().unwrap()[0].relationship_id.clone();
     let alias = |text: Option<&str>| {
@@ -412,7 +420,7 @@ fn extend_to_trust_history(a: &Phone) {
             .unwrap();
     };
     alias(Some("Private"));
-    assert!(a.store.load().unwrap().starts_with(&[0x90, 0x18, 31]));
+    assert!(a.store.load().unwrap().starts_with(&[0x90, 0x18, 39]));
     check_upgrade(a);
     alias(None);
     assert_eq!(a.open().trust_history().unwrap()[0].version, 3);

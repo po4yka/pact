@@ -193,7 +193,6 @@ pub(crate) fn card(peer: &Party) -> Result<Card> {
     };
     let core = peer.bundle();
     let card = Card::read(&Card::encode(
-        core.device.as_bytes(),
         peer.offer().member.as_bytes(),
         &keys(&core.approval),
         &keys(&core.management),

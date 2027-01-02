@@ -103,6 +103,8 @@ fn write_row(w: &mut Writer, device: &Id, record: &TrialHistory) -> Result<()> {
 }
 
 impl Records {
+    /// Reads the records. An earlier build archived a card with a random device
+    /// ID. Its records stay, without the guide for a lost phone.
     pub(super) fn read(bytes: &[u8]) -> Result<Self> {
         let mut out = Self::default();
         let mut r = Reader::new(bytes);
@@ -142,11 +144,11 @@ impl Records {
                     out.rows.push((id, device, history));
                 }
                 5 if out.source.is_none() => {
-                    let card = Card::read(r.bytes(8192)?)?;
-                    if card.device.as_bytes() != &id {
-                        return Err(Rejected);
+                    let bytes = r.bytes(8192)?;
+                    let card = Card::upgrade(bytes)?;
+                    if card.bytes == bytes && card.device.as_bytes() == &id {
+                        out.source = Some(card);
                     }
-                    out.source = Some(card);
                 }
                 _ => return Err(Rejected),
             }

@@ -350,7 +350,6 @@ fn rename(phone: &Phone, contact: &[u8]) {
         let profile = s.journal.profile.as_mut().unwrap();
         let card = Card::read(&profile.card)?;
         profile.card = Card::encode(
-            card.device.as_bytes(),
             card.member().as_bytes(),
             card.approval_keys(),
             &card.management,
@@ -390,6 +389,41 @@ fn forge(phone: &Phone, relationship: [u8; 32], route: Option<RoutingReference>)
     };
     phone.open().run(change).unwrap();
     phone.saved()
+}
+
+/// The fingerprint of a device is its ID, so a copied ID would show the
+/// fingerprint of another person.
+#[test]
+fn a_copied_device_id_with_other_keys_is_refused() {
+    let (a, b, victim) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let card = |phone: &Phone| {
+        let read =
+            |s: &mut crate::session::Session| Card::read(&s.journal.profile.as_ref().unwrap().card);
+        phone.open().run(read).unwrap()
+    };
+    victim.open().create_identity(name("Victim"));
+    let copied = card(&victim).device;
+    a.start(Choice::NewContact).unwrap();
+    let own = card(&a);
+    let send = |device| {
+        let mut forged = Card::read(&own.bytes).unwrap();
+        forged.device = device;
+        let change = move |s: &mut crate::session::Session| {
+            let meeting = s.journal.meeting.as_mut().unwrap();
+            meeting.forge(&forged, RelationshipId::from_bytes([7; 32]), None)
+        };
+        a.open().run(change).unwrap();
+        b.join(Choice::NewContact, &a.saved())
+    };
+    assert!(send(copied).is_err());
+    assert!(b.open().current_pairing().unwrap().is_none());
+    send(own.device).unwrap();
+
+    let mut bytes = own.bytes.clone();
+    bytes[3..35].copy_from_slice(copied.as_bytes());
+    assert!(Card::read(&bytes).is_err());
+    let next = own.successor(&card(&victim).encryption).unwrap();
+    assert!(next.device == own.device && next.hash != own.hash);
 }
 
 #[test]

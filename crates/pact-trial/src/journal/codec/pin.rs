@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{
-    Card, Layout, Live, Pin, Reader, Rejected, Result, Window, Writer, Zeroizing, clock, flag,
-    status, tag,
+    Layout, Live, Pin, Reader, Rejected, Result, Window, Writer, Zeroizing, clock, flag, status,
+    tag,
 };
 
 use crate::{
@@ -73,8 +73,7 @@ impl Pin {
         let fields = r.array_in(8..=10)?;
         let head = r.fixed()?;
         let id = r.fixed()?;
-        let peer = r.bytes(8192)?.to_vec();
-        let device = Card::read(&peer)?.device;
+        let peer = layout.card(r.bytes(8192)?)?;
         let sent = Zeroizing::new(r.bytes(256)?.to_vec());
         let received = Zeroizing::new(r.bytes(256)?.to_vec());
         let revoked = flag(r)?;
@@ -95,9 +94,9 @@ impl Pin {
             wait,
             previous,
             met,
-            device,
+            device: peer.device,
             id,
-            peer,
+            peer: peer.bytes,
             head,
             sent,
             received,

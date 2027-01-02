@@ -124,6 +124,14 @@ impl Journal {
         Ok(())
     }
 
+    /// Skips the events of an outdated journal: they bind an earlier link.
+    pub(crate) fn skip_events(r: &mut Reader<'_>) -> Result<()> {
+        for _ in 0..r.array_in(0..=32 * event::MAX_VERSION)? {
+            r.bytes(event::MAX_PACKET)?;
+        }
+        Ok(())
+    }
+
     pub(crate) fn read_events(&mut self, r: &mut Reader<'_>, version: u64) -> Result<()> {
         let minimum = u64::from(version == 6);
         for _ in 0..r.array_in(minimum..=32 * event::MAX_VERSION)? {
