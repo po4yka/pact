@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -19,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.SavedContact
@@ -41,7 +41,7 @@ internal fun ConfirmAction(
     if (icon == null) TextButton({ showing = true }, button) { Text(title) }
     else DirectoryRow(label, icon, target) { showing = true }
     if (showing)
-        AlertDialog(
+        PaneAlertDialog(
             onDismissRequest = { showing = false },
             title = { Text(title) },
             text = { Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData()) },

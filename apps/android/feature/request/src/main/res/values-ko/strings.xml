@@ -138,6 +138,7 @@
     <string name="requests_set_lock_title">화면 잠금 설정하기</string>
     <string name="requests_set_lock">Android 설정에서 PIN, 패턴 또는 비밀번호를 설정하세요. 돌아오면 Pact가 다시 확인해요.</string>
     <string name="pairing_close">페어링 닫기</string>
+    <string name="qr_enlarge">QR 코드 전체를 보려면 창을 키우세요.</string>
     <string name="pairing_start_title">연락처와 페어링</string>
     <string name="pairing_start_text">직접 만나세요. 두 휴대전화가 QR 코드 5개를 번갈아 표시해요. 한 사람이 첫 번째 코드를 보여 주고 다른 사람이 스캔해요. 화면 잠금을 삭제하면 잠깐이라도 저장한 연락처와 키가 사라지며 복구할 수 없어요.</string>
     <string name="pairing_show_title">이 코드 표시</string>

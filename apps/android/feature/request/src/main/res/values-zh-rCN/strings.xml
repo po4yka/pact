@@ -131,6 +131,7 @@
     <string name="requests_set_lock_title">设置屏幕锁定</string>
     <string name="requests_set_lock">在 Android 设置中设置 PIN 码、图案或密码。你返回时 Pact 会再次检查。</string>
     <string name="pairing_close">关闭配对</string>
+    <string name="qr_enlarge">请放大窗口以显示完整的二维码。</string>
     <string name="pairing_start_title">与联系人配对</string>
     <string name="pairing_start_text">当面会面。两部手机会依次显示五个二维码。一人显示第一个代码，另一人扫描它。如果你移除屏幕锁定，即使只是很短时间，已保存的联系人和密钥也会丢失且无法恢复。</string>
     <string name="pairing_show_title">出示此代码</string>

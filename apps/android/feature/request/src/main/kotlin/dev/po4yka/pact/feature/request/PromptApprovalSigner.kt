@@ -46,10 +46,11 @@ internal fun interface PromptAuthorizer {
  */
 internal class BlockingAuthorizer(
     private val isRetired: () -> Boolean,
+    host: PromptHost? = null,
     private val prompt:
         suspend (Activity, Signature, SigningAction, AuthorizationStep, Boolean) -> Unit =
         { activity, signature, action, step, biometricOnly ->
-            AuthorizationPrompt(activity).authorize(signature, action, step, biometricOnly)
+            AuthorizationPrompt(activity, host).authorize(signature, action, step, biometricOnly)
         },
 ) : PromptAuthorizer {
     private val active = AtomicReference<Job?>(null)
@@ -110,7 +111,7 @@ internal constructor(
         keyStore: ApprovalKeyStore,
         host: PromptHost,
         retired: AtomicBoolean,
-    ) : this(keyStore, host, BlockingAuthorizer(retired::get), retired, BiometricKeyStore())
+    ) : this(keyStore, host, BlockingAuthorizer(retired::get, host), retired, BiometricKeyStore())
 
     internal constructor(
         keyStore: ApprovalKeyStore,

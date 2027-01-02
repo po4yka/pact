@@ -16,9 +16,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -30,6 +30,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModelProvider
 import dagger.hilt.android.AndroidEntryPoint
 import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.PactWindow
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.VaultFileAccess
 import dev.po4yka.pact.core.ffi.rustVaultSession
@@ -92,29 +94,32 @@ class MainActivity : ComponentActivity() {
         addOnConfigurationChangedListener { enableEdgeToEdge() }
         super.onCreate(savedInstanceState)
         window.applyScreenProtection()
-        pactApplication.attach(this)
         refreshRequests()
         setContent {
             PactTheme {
-                importNotice?.let { message ->
-                    AlertDialog(
-                        onDismissRequest = { importNotice = null },
-                        title = { Text(stringResource(R.string.import_retry)) },
-                        text = {
-                            Text(
-                                stringResource(message),
-                                Modifier.verticalScroll(rememberScrollState()),
-                            )
-                        },
-                        confirmButton = {
-                            TextButton(onClick = { importNotice = null }) {
-                                Text(stringResource(R.string.import_close))
-                            }
-                        },
-                    )
+                val info = currentWindowAdaptiveInfoV2()
+                PactWindow(info.windowFold()) {
+                    importNotice?.let { message ->
+                        PaneAlertDialog(
+                            onDismissRequest = { importNotice = null },
+                            title = { Text(stringResource(R.string.import_retry)) },
+                            text = {
+                                Text(
+                                    stringResource(message),
+                                    Modifier.verticalScroll(rememberScrollState()),
+                                )
+                            },
+                            confirmButton = {
+                                TextButton(onClick = { importNotice = null }) {
+                                    Text(stringResource(R.string.import_close))
+                                }
+                            },
+                        )
+                    }
                 }
                 val feedback by vault.hapticsEnabled.collectAsState()
                 PactNavDisplay(
+                    adaptiveInfo = info,
                     awaitVaultEntry = true,
                     haptics = feedback,
                     setHaptics = vault::setHapticsEnabled,
@@ -246,6 +251,7 @@ class MainActivity : ComponentActivity() {
             return
         }
         foreground = true
+        pactApplication.attach(this)
         vault.enterForeground {
             val context = applicationContext
             val files = VaultDirectory(context)
@@ -268,6 +274,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() {
         foreground = false
+        pactApplication.detach(this)
         super.onPause()
     }
 

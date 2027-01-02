@@ -40,8 +40,11 @@ class PactApplication : Application() {
     @Inject @FfiDispatcher lateinit var dispatcher: CoroutineDispatcher
     private val host = AtomicReference<WeakReference<MainActivity>?>(null)
 
-    /** The prompt host of the process: the resumed activity, or null. */
-    private val promptHost = PromptHost { host.get()?.get()?.promptHost?.foregroundActivity() }
+    private val resumed = mutableSetOf<MainActivity>()
+    private var lastOwner: WeakReference<MainActivity>? = null
+
+    /** The trial session can show a prompt only if exactly one activity is resumed. */
+    internal val promptHost = PromptHost { host.get()?.get()?.promptHost?.foregroundActivity() }
 
     /** The trial session of the process. A test can replace it before it makes an activity. */
     internal var trial: TrialSessionHolder =
@@ -76,12 +79,19 @@ class PactApplication : Application() {
     }
 
     internal fun attach(activity: MainActivity) {
-        host.set(WeakReference(activity))
+        resumed.add(activity)
+        val owner = resumed.singleOrNull()
+        host.set(owner?.let { WeakReference(it) })
+        if (lastOwner != null && lastOwner?.get() !== owner) trial.cancelPrompt()
+        lastOwner = owner?.let { WeakReference(it) }
     }
 
     internal fun detach(activity: MainActivity) {
-        val current = host.get()
-        if (current?.get() === activity) host.compareAndSet(current, null)
+        if (resumed.remove(activity)) {
+            val owner = resumed.singleOrNull()
+            host.set(owner?.let { WeakReference(it) })
+            if (owner != null) lastOwner = WeakReference(owner)
+        }
     }
 
     private fun openTrialSession(): TrialSession? {

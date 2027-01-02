@@ -9,12 +9,11 @@
     <issue id="NewerVersionAvailable" severity="ignore" />
     <issue id="AndroidGradlePluginVersion" severity="ignore" />
     <!--
-        LocalStatusColors carries the fixed status colors of PactTheme, in the same way as
-        MaterialTheme carries its color scheme (docs/PLATFORM-STACK.md §3.4). It is the only
-        CompositionLocal that the project permits.
+        LocalPactTheme carries the status colors and window geometry of PactTheme
+        (docs/PLATFORM-STACK.md §3.4). It is the only CompositionLocal that the project permits.
     -->
     <issue id="ComposeCompositionLocalUsage">
-        <option name="allowed-composition-locals" value="LocalStatusColors" />
+        <option name="allowed-composition-locals" value="LocalPactTheme" />
     </issue>
     <!--
         JNA refers to java.awt for the desktop. Android never loads these classes, and the

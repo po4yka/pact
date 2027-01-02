@@ -8,7 +8,6 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -58,13 +57,17 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.PactWindow
 import dev.po4yka.pact.core.designsystem.R as DesignR
+import dev.po4yka.pact.core.designsystem.SinglePane
+import dev.po4yka.pact.core.designsystem.inside
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultStatus
@@ -169,28 +172,39 @@ internal fun VaultContent(
 ) {
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
         val status = state.status
-        Scaffold(
-            modifier = modifier,
-            topBar = {
-                VaultTopBar(
-                    showLock = status != null || state.busy,
-                    onLock = onLock,
-                    onHelp = onHelp?.takeIf { state.offersHelp },
-                )
-            },
-            contentWindowInsets = WindowInsets.safeDrawing,
-        ) { insets ->
-            Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
-                if (status == null) {
-                    VaultAccess(
-                        VaultAccessState(state, support),
-                        onAccess,
-                        entrance,
-                        compression,
-                        mode,
+        val fold = PactTheme.contentFold
+        SinglePane(fold = fold?.takeUnless { status != null && it.vertical }) {
+            Scaffold(
+                modifier = modifier,
+                topBar = {
+                    VaultTopBar(
+                        showLock = status != null || state.busy,
+                        onLock = onLock,
+                        onHelp = onHelp?.takeIf { state.offersHelp },
                     )
-                } else {
-                    OverviewEntrance { settings(status) }
+                },
+                contentWindowInsets = WindowInsets.safeDrawing,
+            ) { insets ->
+                BoxWithConstraints(
+                    Modifier.fillMaxSize().padding(insets),
+                    contentAlignment = Alignment.TopCenter,
+                ) {
+                    if (status == null) {
+                        VaultAccess(
+                            VaultAccessState(state, support),
+                            onAccess,
+                            entrance,
+                            compression,
+                            mode,
+                        )
+                    } else {
+                        val local =
+                            if (fold?.vertical == true) fold.inside(insets, maxWidth, maxHeight)
+                            else fold
+                        PactWindow(contentFold = local) {
+                            OverviewEntrance { settings(status) }
+                        }
+                    }
                 }
             }
         }
@@ -205,7 +219,12 @@ internal fun VaultContent(
 @Composable
 private fun OverviewEntrance(content: @Composable () -> Unit) {
     val body: @Composable () -> Unit = {
-        Column(Modifier.widthIn(max = 1100.dp).fillMaxWidth()) { content() }
+        Column(
+            Modifier.widthIn(max = if (PactTheme.contentFold == null) 1100.dp else Dp.Infinity)
+                .fillMaxWidth(),
+        ) {
+            content()
+        }
     }
     if (PactTheme.motionEnabled) {
         val visible = remember { MutableTransitionState(false).apply { targetState = true } }

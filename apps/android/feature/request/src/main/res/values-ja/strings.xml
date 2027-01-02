@@ -138,6 +138,7 @@
     <string name="requests_set_lock_title">画面ロックを設定</string>
     <string name="requests_set_lock">Androidの設定でPIN、パターン、またはパスワードを設定してください。戻ると、Pactがもう一度確認します。</string>
     <string name="pairing_close">ペアリングを閉じる</string>
+    <string name="qr_enlarge">QR コード全体を表示するには、ウィンドウを大きくしてください。</string>
     <string name="pairing_start_title">連絡先とペアリング</string>
     <string name="pairing_start_text">対面で会ってください。2台の端末が5つのQRコードを順番に表示します。一方が最初のコードを表示し、もう一方がスキャンします。画面ロックを削除すると、短時間であっても、保存した連絡先と鍵は失われ、復元できません。</string>
     <string name="pairing_show_title">このコードを表示</string>

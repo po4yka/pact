@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,6 +26,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.FingerprintBlock
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.StatusView
 import dev.po4yka.pact.core.designsystem.TrustStatePresentation
 import dev.po4yka.pact.core.designsystem.content
@@ -38,7 +38,7 @@ import dev.po4yka.pact.core.ffi.RevocationPreview
 @Composable
 internal fun RevocationDialog(target: RevocationPreview, model: InboxModel) {
     val dismiss = { model.dismissRevocation(target) }
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = dismiss,
         title = { Text(stringResource(R.string.revoke_title)) },
         text = {

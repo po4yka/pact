@@ -131,6 +131,7 @@
     <string name="requests_set_lock_title">Đặt khóa màn hình</string>
     <string name="requests_set_lock">Đặt mã PIN, hình mở khóa hoặc mật khẩu trong phần cài đặt Android. Pact kiểm tra lại khi bạn quay lại.</string>
     <string name="pairing_close">Đóng ghép đôi</string>
+    <string name="qr_enlarge">Phóng to cửa sổ để xem toàn bộ mã QR.</string>
     <string name="pairing_start_title">Ghép đôi với liên hệ</string>
     <string name="pairing_start_text">Gặp trực tiếp. Hai điện thoại lần lượt hiện năm mã QR. Một người hiện mã đầu tiên và người kia quét mã đó. Nếu bạn gỡ khóa màn hình, dù chỉ trong thời gian ngắn, các liên hệ và khóa đã lưu sẽ bị mất và không thể khôi phục.</string>
     <string name="pairing_show_title">Đưa mã này ra</string>

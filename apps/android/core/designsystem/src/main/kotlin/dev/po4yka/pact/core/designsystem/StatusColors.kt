@@ -3,7 +3,6 @@
 package dev.po4yka.pact.core.designsystem
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /** The container color and the content color of one status role. */
@@ -52,5 +51,3 @@ public val DarkStatusColors: StatusColors =
         attention = StatusColor(container = Color(0xFF4A3200), content = Color(0xFFFFDE9C)),
         rejected = StatusColor(container = Color(0xFF5F1410), content = Color(0xFFFFB4AB)),
     )
-
-internal val LocalStatusColors = staticCompositionLocalOf { LightStatusColors }

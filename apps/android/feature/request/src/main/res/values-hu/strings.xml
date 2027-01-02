@@ -139,6 +139,7 @@
     <string name="requests_set_lock_title">Képernyőzár beállítása</string>
     <string name="requests_set_lock">Állítson be PIN-kódot, mintát vagy jelszót az Android beállításaiban. A Pact a visszatéréskor újra ellenőrzi.</string>
     <string name="pairing_close">Párosítás bezárása</string>
+    <string name="qr_enlarge">A teljes QR-kód megtekintéséhez növeld az ablak méretét.</string>
     <string name="pairing_start_title">Párosítás névjeggyel</string>
     <string name="pairing_start_text">Találkozzanak személyesen. A telefonok felváltva öt QR-kódot jelenítenek meg. Egyikük megmutatja az első kódot, a másik beolvassa. Ha eltávolítja a képernyőzárat, akár csak rövid időre is, a mentett névjegyei és kulcsai elvesznek, és nem állíthatók helyre.</string>
     <string name="pairing_show_title">Mutassa meg ezt a kódot</string>

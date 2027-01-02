@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -28,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
@@ -156,7 +156,7 @@ internal fun TransferButton(label: Int, click: () -> Unit) {
 @Composable
 internal fun TransferNotice(message: Int?, dismiss: () -> Unit) {
     if (message != null)
-        AlertDialog(
+        PaneAlertDialog(
             onDismissRequest = dismiss,
             text = {
                 Text(stringResource(message), Modifier.verticalScroll(rememberScrollState()))
@@ -170,7 +170,7 @@ internal fun TransferNotice(message: Int?, dismiss: () -> Unit) {
 
 @Composable
 internal fun TransferConfirm(action: Int, body: String, accept: () -> Unit, cancel: () -> Unit) {
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = cancel,
         title = { Text(stringResource(action)) },
         text = {

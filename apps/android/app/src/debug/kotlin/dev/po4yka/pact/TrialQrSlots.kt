@@ -5,6 +5,9 @@ package dev.po4yka.pact
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.hardware.display.DisplayManager
+import android.os.Handler
+import android.os.Looper
 import android.util.Size
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -26,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -115,10 +119,39 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
     var readable by remember { mutableStateOf(true) }
     var cameraError by remember { mutableStateOf(false) }
     val preview = remember { Preview.Builder().build() }
-    LocalConfiguration.current
-    val rotation = LocalView.current.display?.rotation
-    LaunchedEffect(rotation) { if (rotation != null) preview.targetRotation = rotation }
-    LaunchedEffect(owner) {
+    val analysis = remember {
+        ImageAnalysis.Builder()
+            .setOutputImageRotationEnabled(true)
+            .setResolutionSelector(ANALYSIS_RESOLUTION)
+            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+            .build()
+    }
+    val view = LocalView.current
+    var displayId by remember { mutableStateOf(view.display?.displayId) }
+    DisposableEffect(view, LocalConfiguration.current, preview, analysis) {
+        val displays = context.getSystemService(DisplayManager::class.java)
+        fun update() {
+            val display = view.display ?: return
+            displayId = display.displayId
+            preview.targetRotation = display.rotation
+            analysis.targetRotation = display.rotation
+        }
+        val listener =
+            object : DisplayManager.DisplayListener {
+                override fun onDisplayChanged(id: Int) = update()
+
+                override fun onDisplayAdded(id: Int) = update()
+
+                override fun onDisplayRemoved(id: Int) = update()
+            }
+        displays.registerDisplayListener(listener, Handler(Looper.getMainLooper()))
+        update()
+        onDispose { displays.unregisterDisplayListener(listener) }
+    }
+    LaunchedEffect(owner, displayId) {
+        failed = false
+        cameraError = false
+        readable = true
         val provider =
             try {
                 ProcessCameraProvider.awaitInstance(context)
@@ -127,17 +160,14 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
                 return@LaunchedEffect
             }
         preview.setSurfaceProvider { request = it }
-        val analysis =
-            ImageAnalysis.Builder()
-                .setResolutionSelector(ANALYSIS_RESOLUTION)
-                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                .build()
         val worker = Executors.newSingleThreadExecutor()
         val main = context.mainExecutor
         val app = context.applicationContext
+        var active = true
         val analyzer =
-            QrAnalyzer(app::openQrDecoder, { main.execute { readable = it } }) { found ->
-                main.execute { text(found) }
+            QrAnalyzer(app::openQrDecoder, { main.execute { if (active) readable = it } }) { found
+                ->
+                main.execute { if (active) text(found) }
             }
         analysis.setAnalyzer(worker, analyzer)
         val states = Observer<CameraState> { cameraError = it.error != null }
@@ -158,6 +188,7 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
             request = null
             failed = true
         } finally {
+            active = false
             state?.removeObserver(states)
             provider.unbind(preview, analysis)
             analysis.clearAnalyzer()

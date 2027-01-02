@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,6 +43,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.rememberEmphasis
 import kotlin.random.Random
 import kotlinx.serialization.Serializable
@@ -311,7 +311,7 @@ private fun CodeDecisions(count: Int, choose: (Int) -> Unit) {
         ChoiceRow(onClick = { picking = true }) { Text(stringResource(R.string.contact_different)) }
     }
     if (picking) {
-        AlertDialog(
+        PaneAlertDialog(
             onDismissRequest = { picking = false },
             title = { Text(stringResource(R.string.contact_which)) },
             text = {

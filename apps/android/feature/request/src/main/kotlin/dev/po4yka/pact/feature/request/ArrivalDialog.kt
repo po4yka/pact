@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -14,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.FingerprintBlock
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.sensitiveData
 
 /** Finds the contact of a capsule. Returns false when the model did not take the capsule. */
@@ -29,7 +29,7 @@ internal fun InboxModel.openArrival(capsule: ByteArray, taken: () -> Unit = {}):
 internal fun ArrivalDialog(arrival: Arrival, model: InboxModel) {
     val dismiss = { model.closeArrival(arrival, check = false) }
     val contact = arrival.contact
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = dismiss,
         title = {
             Text(

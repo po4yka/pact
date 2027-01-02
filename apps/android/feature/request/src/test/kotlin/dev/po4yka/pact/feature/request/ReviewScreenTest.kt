@@ -29,10 +29,13 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import dev.po4yka.pact.core.designsystem.PactWindow
+import dev.po4yka.pact.core.designsystem.WindowFold
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.Freshness
@@ -380,6 +383,25 @@ class ConfirmationDialogTest {
         shadowOf(Looper.getMainLooper()).idle()
         compose.runOnUiThread { Snapshot.sendApplyNotifications() }
         compose.mainClock.advanceTimeBy(FRAMES)
+    }
+
+    @Test
+    @Config(qualifiers = "w840dp-h720dp-mdpi")
+    fun foldedConfirmationKeepsTheDecisionAndTermsOnTheSameSide() {
+        compose.setContent {
+            PactWindow(WindowFold(true, 360.dp, 400.dp)) {
+                Themed { ConfirmationDialog(model(request(terms = CLAIM, prompts = 2)), {}, {}) }
+            }
+        }
+        val title = compose.onNodeWithText("Did you request this transfer?")
+        title.assertIsDisplayed()
+        assertTrue(title.fetchSemanticsNode().boundsInWindow.left >= 400)
+        val approve = compose.onNodeWithText(CONFIRM_CLAIM)
+        approve.performScrollTo().assertIsDisplayed()
+        assertTrue(approve.fetchSemanticsNode().boundsInWindow.left >= 400)
+        val window = checkNotNull(ShadowDialog.getLatestDialog().window)
+        assertTrue(window.decorView.filterTouchesWhenObscured)
+        assertTrue(window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
     }
 
     @Test

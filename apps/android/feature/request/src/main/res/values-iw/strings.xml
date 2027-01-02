@@ -140,6 +140,7 @@
     <string name="requests_set_lock_title">הגדרת נעילת מסך</string>
     <string name="requests_set_lock">יש להגדיר קוד PIN, קו ביטול נעילה או סיסמה בהגדרות Android. Pact יבדוק שוב אחרי החזרה.</string>
     <string name="pairing_close">סגירת הצימוד</string>
+    <string name="qr_enlarge">יש להגדיל את החלון כדי לראות את קוד ה-QR במלואו.</string>
     <string name="pairing_start_title">צימוד עם איש קשר</string>
     <string name="pairing_start_text">יש להיפגש פנים אל פנים. הטלפונים מציגים בתורם חמישה קודי QR. אחד מכם מציג את הקוד הראשון, והשני סורק אותו. אם תסיר את נעילת המסך, אפילו לזמן קצר, אנשי הקשר והמפתחות השמורים שלך יאבדו ולא יהיה אפשר לשחזר אותם.</string>
     <string name="pairing_show_title">הצגת הקוד הזה</string>

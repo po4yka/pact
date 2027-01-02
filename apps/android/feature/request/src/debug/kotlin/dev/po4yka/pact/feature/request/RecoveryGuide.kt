@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ArchiveOperations
 import dev.po4yka.pact.core.ffi.RecoveredData
@@ -108,7 +108,7 @@ internal fun replacementPicker(
         }
     }
     checked?.let { bytes ->
-        AlertDialog(
+        PaneAlertDialog(
             onDismissRequest = { checked = null },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {

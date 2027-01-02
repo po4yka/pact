@@ -139,6 +139,7 @@
     <string name="requests_set_lock_title">Displaysperre einrichten</string>
     <string name="requests_set_lock">Richten Sie in den Android-Einstellungen PIN, Muster oder Passwort ein. Pact prüft erneut, wenn Sie zurückkehren.</string>
     <string name="pairing_close">Kopplung schließen</string>
+    <string name="qr_enlarge">Vergrößere das Fenster, um den ganzen QR-Code zu sehen.</string>
     <string name="pairing_start_title">Mit Kontakt koppeln</string>
     <string name="pairing_start_text">Treffen Sie sich persönlich. Die Telefone zeigen abwechselnd fünf QR-Codes. Eine Person zeigt den ersten Code, die andere scannt ihn. Wenn Sie die Displaysperre entfernen, auch nur kurz, sind Ihre gespeicherten Kontakte und Schlüssel verloren und können nicht wiederhergestellt werden.</string>
     <string name="pairing_show_title">Diesen Code zeigen</string>

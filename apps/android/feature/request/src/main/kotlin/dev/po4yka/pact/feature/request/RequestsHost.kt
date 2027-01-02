@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -17,7 +18,9 @@ import androidx.compose.runtime.retain.retainRetainedValuesStoreRegistry
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.PaneBackHandler
+import dev.po4yka.pact.core.designsystem.SinglePane
 import dev.po4yka.pact.core.designsystem.backPreview
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.core.ffi.RequestDraft
@@ -70,75 +73,81 @@ fun RequestsHost(
     val book by model.book.collectAsState()
     val managed = if (book == null) null else retainRetainedValuesStoreRegistry()
     if (key != null) {
-        transfers?.recoveryKey?.invoke(key, modifier)
+        SinglePane { transfers?.recoveryKey?.invoke(key, modifier) }
         return
     }
-    when (val current = route) {
-        RequestRoute.Inbox ->
-            InboxRoute(
-                model,
-                onEndSession,
-                pairing != null,
-                modifier,
-                directory,
-                transfers,
-                openRequests,
-                openContacts,
-                list,
-            )
-        is RequestRoute.Proposal ->
-            ConsentScreen(current, model, modifier.backPreview(backProgress))
-        is RequestRoute.Payment -> PaymentRoute(model, current, modifier.backPreview(backProgress))
-        is DetailsRoute -> DetailsRouteScreen(model, current, modifier.backPreview(backProgress))
-        is RequestRoute.History ->
-            HistoryScreen(
-                current.records,
-                model,
-                modifier.backPreview(backProgress),
-                current.contact,
-                current.lookup,
-            )
-        is RequestRoute.Export ->
-            transfers?.revoke?.invoke(current.text, modifier.backPreview(backProgress))
-        RequestRoute.Blocked -> BlockedDevicesScreen(model, modifier.backPreview(backProgress))
-        RequestRoute.Manage ->
-            ManageRoute(
-                model,
-                directory,
-                transfers,
-                managed,
-                modifier.backPreview(backProgress),
-            )
-        RequestRoute.Check ->
-            RevocationCheckScreen(
-                model,
-                directory,
-                transfers,
-                modifier.backPreview(backProgress),
-            )
-        is RequestRoute.Revoked ->
-            RevocationResultScreen(
-                current.device,
-                directory,
-                model::back,
-                modifier.backPreview(backProgress),
-            )
-        is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
-        is RequestRoute.Result ->
-            ResultRoute(model, current, haptics, modifier.backPreview(backProgress))
-        is RequestRoute.Send ->
-            SendRoute(model, current, transfers, modifier.backPreview(backProgress))
-        is RequestRoute.Pairing ->
-            if (pairing != null) {
-                PairingRoute(
-                    current.model,
-                    pairing,
-                    onOpenCameraSettings,
+    val span = route == RequestRoute.Inbox || route is RequestRoute.Pairing
+    SinglePane(fold = if (span) null else PactTheme.contentFold) {
+        when (val current = route) {
+            RequestRoute.Inbox ->
+                InboxRoute(
+                    model,
+                    onEndSession,
+                    pairing != null,
+                    modifier,
+                    directory,
+                    transfers,
+                    openRequests,
+                    openContacts,
+                    list,
+                )
+            is RequestRoute.Proposal ->
+                ConsentScreen(current, model, modifier.backPreview(backProgress))
+            is RequestRoute.Payment ->
+                PaymentRoute(model, current, modifier.backPreview(backProgress))
+            is DetailsRoute ->
+                DetailsRouteScreen(model, current, modifier.backPreview(backProgress))
+            is RequestRoute.History ->
+                HistoryScreen(
+                    current.records,
+                    model,
+                    modifier.backPreview(backProgress),
+                    current.contact,
+                    current.lookup,
+                )
+            is RequestRoute.Export ->
+                transfers?.revoke?.invoke(current.text, modifier.backPreview(backProgress))
+            RequestRoute.Blocked -> BlockedDevicesScreen(model, modifier.backPreview(backProgress))
+            RequestRoute.Manage ->
+                ManageRoute(
+                    model,
+                    directory,
+                    transfers,
+                    managed,
                     modifier.backPreview(backProgress),
                 )
-            } else {
-                InboxRoute(model, onEndSession, false, modifier)
-            }
+            RequestRoute.Check ->
+                RevocationCheckScreen(
+                    model,
+                    directory,
+                    transfers,
+                    modifier.backPreview(backProgress),
+                )
+            is RequestRoute.Revoked ->
+                RevocationResultScreen(
+                    current.device,
+                    directory,
+                    model::back,
+                    modifier.backPreview(backProgress),
+                )
+            is RequestRoute.Review ->
+                ReviewRoute(model, current, modifier.backPreview(backProgress))
+            is RequestRoute.Result ->
+                ResultRoute(model, current, haptics, modifier.backPreview(backProgress))
+            is RequestRoute.Send ->
+                SendRoute(model, current, transfers, modifier.backPreview(backProgress))
+            is RequestRoute.Pairing ->
+                if (pairing != null) {
+                    PairingRoute(
+                        current.model,
+                        pairing,
+                        onOpenCameraSettings,
+                        modifier.backPreview(backProgress),
+                    )
+                } else {
+                    InboxRoute(model, onEndSession, false, modifier)
+                }
+        }
     }
     PaneBackHandler(enabled = route != RequestRoute.Inbox, backProgress, model::back)
 }
@@ -228,9 +237,20 @@ private fun InboxRoute(
         list = list,
         cancel = { headline -> book?.let { CancelRequest(model, it, state, headline) } },
         sections = book?.let { requestSections(model, it, state, actions) } ?: InboxSections(),
-        saved = {
+        detail =
+            if (directory)
+                book?.let { current ->
+                    val device = filter.detail(current)
+                    val content: LazyListScope.() -> Unit = {
+                        if (device != null) item { DirectoryCard(model, current, device, actions) }
+                        else item { InfoText(stringResource(R.string.directory_empty)) }
+                    }
+                    content
+                }
+            else null,
+        saved = { split ->
             book?.let {
-                if (directory) directoryItems(model, it, actions, filter)
+                if (directory) directoryItems(model, it, actions, filter, split)
                 else requestNotifications(it, actions)
             }
         },

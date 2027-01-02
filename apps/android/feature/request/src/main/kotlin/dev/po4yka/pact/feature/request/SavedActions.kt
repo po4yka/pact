@@ -6,14 +6,21 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
+import dev.po4yka.pact.core.ffi.SavedContact
 
 /**
  * A rotation can put this row off the screen while a system picker is open. The tools keep their
@@ -39,6 +46,7 @@ internal fun LazyListScope.directoryItems(
     book: ContactBook,
     actions: SavedActions,
     filter: DirectoryFilter,
+    split: Boolean = false,
 ) {
     val empty = book.devices.isEmpty()
     if (empty) item { EmptyDirectory(if (actions.canPair) model::startPairing else null) }
@@ -48,7 +56,7 @@ internal fun LazyListScope.directoryItems(
             if (!empty) KeptTools(actions, "resume") { it.resume(book, actions.openRequests) }
         }
     }
-    directoryContacts(model, book, actions, filter)
+    directoryContacts(model, book, actions, filter, split)
     pairingTools(model, book, actions, pair = actions.canPair && !empty)
     item(TransferPlace.Management.name) {
         ToolCard {
@@ -113,33 +121,62 @@ private fun LazyListScope.directoryContacts(
     book: ContactBook,
     actions: SavedActions,
     filter: DirectoryFilter,
+    split: Boolean = false,
 ) {
     if (book.devices.isEmpty()) return
     val visible = filter.matching(book.devices)
-    item { SearchDevices(filter, visible.isEmpty()) }
+    val focus = if (split) filter.detail(book) else null
+    item { SearchDevices(filter, !split && visible.isEmpty()) }
     items(
         visible.size,
         key = { if (book.added?.marks(visible[it]) == true) NewContact.KEY else it },
     ) { index ->
         val device = visible[index]
-        val paused = device.effectiveAccess == ContactAccess.Paused
-        val trust: @Composable () -> Unit = {
-            KeptTools(actions, "trust ${device.deviceId}") { it.trust(book, device) }
-        }
-        key(book, device) {
-            ContactCard(
-                device,
-                added = book.added?.takeIf { it.marks(device) },
-                openRequests =
-                    if (paused) null
-                    else
-                        ({
-                            model.withSelection(book) { model.select(device, actions.openRequests) }
-                        }),
-                trust = if (paused && actions.tools != null) trust else null,
+        if (split) {
+            val active = device == focus
+            OutlinedCard(
+                onClick = { filter.focused = device },
+                modifier =
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp).sensitiveData().semantics {
+                        selected = active
+                    },
+                colors =
+                    CardDefaults.outlinedCardColors(
+                        containerColor =
+                            if (active) MaterialTheme.colorScheme.secondaryContainer
+                            else MaterialTheme.colorScheme.surface,
+                    ),
             ) {
-                ContactDetails(model, book, device)
+                Text(device.label, Modifier.padding(16.dp))
             }
+        } else DirectoryCard(model, book, device, actions)
+    }
+}
+
+@Composable
+internal fun DirectoryCard(
+    model: InboxModel,
+    book: ContactBook,
+    device: SavedContact,
+    actions: SavedActions,
+) {
+    val paused = device.effectiveAccess == ContactAccess.Paused
+    val trust: @Composable () -> Unit = {
+        KeptTools(actions, "trust ${device.deviceId}") { it.trust(book, device) }
+    }
+    key(book, device) {
+        ContactCard(
+            device,
+            added = book.added?.takeIf { it.marks(device) },
+            openRequests =
+                if (paused) null
+                else
+                    ({
+                        model.withSelection(book) { model.select(device, actions.openRequests) }
+                    }),
+            trust = if (paused && actions.tools != null) trust else null,
+        ) {
+            ContactDetails(model, book, device)
         }
     }
 }

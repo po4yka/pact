@@ -89,9 +89,25 @@ class TrialActivityTest {
         first.pause().stop()
         assertEquals(0, fixture.pendingTimers)
         assertEquals(0, fixture.retires)
-        second.resume().pause().stop()
-        assertEquals(1, fixture.pendingTimers)
+        second.resume()
         assertEquals(1, fixture.retires)
+        assertEquals(0, fixture.pendingTimers)
+        second.pause().stop()
+        assertEquals(1, fixture.pendingTimers)
+        assertEquals(2, fixture.retires)
+    }
+
+    @Test
+    fun twoResumedWindowsCannotAuthorizeTheSharedSession() {
+        val first = resumed()
+        assertSame(first.get(), application.promptHost.foregroundActivity())
+        val second = resumed()
+        assertNull(application.promptHost.foregroundActivity())
+        assertEquals(1, fixture.retires)
+        second.pause().stop().destroy()
+        assertSame(first.get(), application.promptHost.foregroundActivity())
+        first.pause().stop().destroy()
+        assertNull(application.promptHost.foregroundActivity())
     }
 
     @Test

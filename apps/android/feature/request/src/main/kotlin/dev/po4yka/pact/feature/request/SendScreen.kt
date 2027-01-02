@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -33,6 +32,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.FingerprintBlock
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.ffi.SavedContact
 
 /** Shares the capsule [text] after a short note that tells the reader how to open it. */
@@ -142,7 +142,7 @@ private fun SendTopBar(kind: SendKind, close: () -> Unit) {
 
 @Composable
 internal fun CarrierExplanation(onContinue: () -> Unit, onCancel: () -> Unit) {
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.send_explain_title)) },
         text = {

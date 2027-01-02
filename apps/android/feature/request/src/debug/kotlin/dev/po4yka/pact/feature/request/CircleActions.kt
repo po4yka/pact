@@ -5,7 +5,6 @@ package dev.po4yka.pact.feature.request
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.CircleMember
@@ -80,7 +80,7 @@ private fun CircleDialog(
     accept: () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(R.string.circle_title)) },
         text = { Column(Modifier.verticalScroll(rememberScrollState())) { content() } },

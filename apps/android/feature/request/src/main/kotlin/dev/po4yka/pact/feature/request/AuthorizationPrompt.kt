@@ -10,6 +10,7 @@ import dev.po4yka.pact.core.ffi.AuthorizationStep
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.SigningAction
+import dev.po4yka.pact.core.platform.PromptHost
 import java.security.Signature
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -26,7 +27,7 @@ import kotlinx.coroutines.withContext
  * authorizes exactly one signature operation (docs/ARCHITECTURE.md §13.3). The prompt of the
  * biometric key (ADR-054) permits only a strong biometric, without a passcode.
  */
-class AuthorizationPrompt(private val activity: Activity) {
+class AuthorizationPrompt(private val activity: Activity, private val host: PromptHost? = null) {
     /**
      * Shows the prompt for [signature] and returns when the user authorized it.
      *
@@ -39,6 +40,9 @@ class AuthorizationPrompt(private val activity: Activity) {
         biometricOnly: Boolean = false,
     ) {
         withContext(Dispatchers.Main) {
+            if (host != null && host.foregroundActivity() !== activity) {
+                throw DecisionException(DecisionFailure.Cancelled)
+            }
             suspendCancellableCoroutine { continuation ->
                 val cancel = CancellationSignal()
                 continuation.invokeOnCancellation { cancel.cancel() }
@@ -58,7 +62,11 @@ class AuthorizationPrompt(private val activity: Activity) {
                             override fun onAuthenticationSucceeded(
                                 result: BiometricPrompt.AuthenticationResult,
                             ) {
-                                if (result.cryptoObject?.signature === signature) {
+                                if (host != null && host.foregroundActivity() !== activity) {
+                                    continuation.resumeWithException(
+                                        DecisionException(DecisionFailure.Cancelled),
+                                    )
+                                } else if (result.cryptoObject?.signature === signature) {
                                     continuation.resume(Unit)
                                 } else {
                                     continuation.resumeWithException(

@@ -139,6 +139,7 @@
     <string name="requests_set_lock_title">Ορίστε κλείδωμα οθόνης</string>
     <string name="requests_set_lock">Ορίστε PIN, μοτίβο ή κωδικό πρόσβασης στις ρυθμίσεις του Android. Το Pact ελέγχει ξανά όταν επιστρέψετε.</string>
     <string name="pairing_close">Κλείσιμο σύζευξης</string>
+    <string name="qr_enlarge">Μεγάλωσε το παράθυρο για να δεις ολόκληρο τον κωδικό QR.</string>
     <string name="pairing_start_title">Σύζευξη με επαφή</string>
     <string name="pairing_start_text">Συναντηθείτε διά ζώσης. Τα τηλέφωνα εμφανίζουν εναλλάξ πέντε κωδικούς QR. Ο ένας από εσάς εμφανίζει τον πρώτο κωδικό και ο άλλος τον σαρώνει. Αν καταργήσετε το κλείδωμα οθόνης, ακόμη και για λίγο, οι αποθηκευμένες επαφές και τα κλειδιά σας χάνονται και δεν μπορούν να ανακτηθούν.</string>
     <string name="pairing_show_title">Δείξτε αυτόν τον κωδικό</string>

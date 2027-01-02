@@ -132,6 +132,7 @@
     <string name="requests_set_lock_title">स्क्रीन लॉक सेट करें</string>
     <string name="requests_set_lock">Android की सेटिंग में PIN, पैटर्न या पासवर्ड सेट करें। वापस आने पर Pact फिर जाँचता है।</string>
     <string name="pairing_close">पेयरिंग बंद करें</string>
+    <string name="qr_enlarge">पूरा क्यूआर कोड देखने के लिए विंडो बड़ी करें।</string>
     <string name="pairing_start_title">संपर्क के साथ पेयर करें</string>
     <string name="pairing_start_text">आमने-सामने मिलें। दोनों फ़ोन बारी-बारी से पाँच QR कोड दिखाते हैं। आप में से एक पहला कोड दिखाता है और दूसरा उसे स्कैन करता है। अगर आप स्क्रीन लॉक हटाते हैं, थोड़े समय के लिए भी, तो आपके सेव किए गए संपर्क और कुंजियाँ खो जाती हैं और वापस नहीं मिल सकतीं।</string>
     <string name="pairing_show_title">यह कोड दिखाएँ</string>

@@ -138,6 +138,7 @@
     <string name="requests_set_lock_title">ตั้งค่าการล็อกหน้าจอ</string>
     <string name="requests_set_lock">ตั้งค่า PIN รูปแบบ หรือรหัสผ่านในการตั้งค่าของ Android Pact จะตรวจสอบอีกครั้งเมื่อคุณกลับมา</string>
     <string name="pairing_close">ปิดการจับคู่</string>
+    <string name="qr_enlarge">ขยายหน้าต่างเพื่อดูคิวอาร์โค้ดทั้งหมด</string>
     <string name="pairing_start_title">จับคู่กับผู้ติดต่อ</string>
     <string name="pairing_start_text">พบกันต่อหน้า โทรศัพท์ทั้งสองเครื่องจะผลัดกันแสดงคิวอาร์โค้ดห้าชุด คนหนึ่งแสดงรหัสแรก และอีกคนหนึ่งสแกน หากคุณนำการล็อกหน้าจอออก แม้เพียงชั่วครู่ ผู้ติดต่อและคีย์ที่บันทึกไว้จะสูญหายและกู้คืนไม่ได้</string>
     <string name="pairing_show_title">แสดงรหัสนี้</string>

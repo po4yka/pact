@@ -139,6 +139,7 @@
     <string name="requests_set_lock_title">Ställ in ett skärmlås</string>
     <string name="requests_set_lock">Ställ in PIN-kod, mönster eller lösenord i Androids inställningar. Pact kontrollerar igen när du kommer tillbaka.</string>
     <string name="pairing_close">Stäng parkopplingen</string>
+    <string name="qr_enlarge">Förstora fönstret för att se hela QR-koden.</string>
     <string name="pairing_start_title">Parkoppla med en kontakt</string>
     <string name="pairing_start_text">Träffas personligen. Telefonerna visar fem QR-koder i tur och ordning. En av er visar den första koden och den andra skannar den. Om du tar bort skärmlåset, även för en kort stund, går dina sparade kontakter och nycklar förlorade och kan inte återställas.</string>
     <string name="pairing_show_title">Visa den här koden</string>

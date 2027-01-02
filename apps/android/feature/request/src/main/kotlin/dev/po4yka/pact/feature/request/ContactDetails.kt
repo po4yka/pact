@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -18,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.FingerprintBlock
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ContactAccess
@@ -39,6 +39,16 @@ internal val SavedContact.effectiveAccess: ContactAccess
         }
 
 internal class DirectoryFilter {
+    var focused by mutableStateOf<SavedContact?>(null)
+
+    fun detail(book: ContactBook): SavedContact? {
+        val visible = matching(book.devices)
+        return focused?.takeIf { it in visible }
+            ?: visible.firstOrNull { book.added?.marks(it) == true }
+            ?: book.selected?.takeIf { it in visible }
+            ?: visible.firstOrNull()
+    }
+
     var query by mutableStateOf("")
     var access by mutableStateOf<ContactAccess?>(null)
 
@@ -82,7 +92,7 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
     fun close() {
         if (!editor.saving) showing = false
     }
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = ::close,
         title = { Text(title) },
         text = {

@@ -11,9 +11,7 @@ import android.content.Context
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -23,10 +21,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -175,22 +171,38 @@ private fun RadioDialog(
         stopped(R.string.radio_timeout)
     }
     session.Exchange(key, ui.io, { transferring = true }, fail, complete)
-    AlertDialog(
-        onDismissRequest = close,
-        title = { Text(stringResource(R.string.radio_title)) },
-        text = {
-            RadioContent(ui, session, if (transferring) null else key, stopped) { text ->
-                if (key == null) {
-                    val candidate = invitationKey(text, sending)
-                    if (candidate != null) key = candidate else stopped(R.string.radio_mismatch)
-                }
+    val shown = if (transferring) null else key
+    val media: (@Composable (Modifier) -> Unit)? =
+        when {
+            !session.central && shown != null -> { size ->
+                QrImage(rememberQrMatrix(invitation(sending, shown), ui.matrix, ui.qr), size)
             }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TransferButton(R.string.confirm_cancel, close)
-        },
-    )
+            session.central && !transferring && key == null -> { size ->
+                ui.scan(
+                    { text ->
+                        if (key == null) {
+                            val candidate = invitationKey(text, sending)
+                            if (candidate != null) key = candidate
+                            else stopped(R.string.radio_mismatch)
+                        }
+                    },
+                    { stopped(R.string.pairing_camera_denied) },
+                    size,
+                )
+            }
+            else -> null
+        }
+    PacketDialog(R.string.radio_title, close, media, R.string.confirm_cancel) {
+        Text(
+            stringResource(
+                when {
+                    media == null -> R.string.radio_wait
+                    session.central -> R.string.radio_scan
+                    else -> R.string.radio_display
+                },
+            ),
+        )
+    }
 }
 
 @Composable
@@ -231,29 +243,6 @@ private fun StopOnPause(session: RadioSession, stopped: (Int) -> Unit) {
         onDispose {
             session.stop()
             lifecycle.removeObserver(observer)
-        }
-    }
-}
-
-@Composable
-private fun RadioContent(
-    ui: RadioUi,
-    session: RadioSession,
-    key: String?,
-    stopped: (Int) -> Unit,
-    scanned: (String) -> Unit,
-) {
-    Column(Modifier.keepScreenOn()) {
-        when {
-            !session.central && key != null -> {
-                Text(stringResource(R.string.radio_display))
-                QrImage(rememberQrMatrix(invitation(session.source != null, key), ui.matrix, ui.qr))
-            }
-            session.central && key == null -> {
-                Text(stringResource(R.string.radio_scan))
-                ui.scan(scanned, { stopped(R.string.pairing_camera_denied) }, Modifier.size(240.dp))
-            }
-            else -> Text(stringResource(R.string.radio_wait))
         }
     }
 }

@@ -8,18 +8,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
@@ -32,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
@@ -44,22 +43,33 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
+internal class JournalPosition {
+    var selected by mutableStateOf<VaultContact?>(null)
+    val contacts = LazyListState()
+    var records = LazyListState()
+    val expanded = mutableStateSetOf<Int>()
+
+    fun open(contact: VaultContact?) {
+        selected = contact
+        records = LazyListState()
+        expanded.clear()
+    }
+}
+
 @Composable
 internal fun JournalSettings(
     status: VaultStatus,
     operation: VaultOperation?,
     completed: VaultOperation?,
     actions: VaultActions,
+    position: JournalPosition = remember(status) { JournalPosition() },
 ) {
     val contacts = status.journal
     val capacity = status.journalCapacity
-    var selected by remember(status) { mutableStateOf<VaultContact?>(null) }
-    val contact = selected
-    val contactList = rememberLazyListState()
-    val expanded = remember(contact) { mutableStateSetOf<Int>() }
+    val contact = position.selected
     LazyColumn(
         Modifier.sensitiveData(),
-        state = if (contact == null) contactList else key(contact) { rememberLazyListState() },
+        state = if (contact == null) position.contacts else position.records,
         contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -72,11 +82,11 @@ internal fun JournalSettings(
             capacity == null -> item { Text(stringResource(R.string.journal_unavailable)) }
             contact != null -> {
                 item {
-                    TextButton(onClick = { selected = null }) {
+                    TextButton(onClick = { position.open(null) }) {
                         Text(stringResource(R.string.journal_all))
                     }
                 }
-                contactDetail(contact, expanded)
+                contactDetail(contact, position.expanded)
             }
             else -> {
                 item { Capacity(capacity) }
@@ -87,7 +97,7 @@ internal fun JournalSettings(
                 if (contacts.isEmpty()) item { Text(stringResource(R.string.journal_empty)) }
                 itemsIndexed(contacts) { index, item ->
                     TextButton(
-                        onClick = { selected = item },
+                        onClick = { position.open(item) },
                         enabled = operation == null,
                         modifier = Modifier.sensitiveData(),
                     ) {
@@ -164,7 +174,7 @@ private fun ConfirmChange(
     }
     if (!confirming) return
     val label = if (prepare) R.string.journal_upgrade else R.string.journal_remove
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = { confirming = false },
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         title = { Text(stringResource(label)) },

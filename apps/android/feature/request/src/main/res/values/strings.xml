@@ -139,6 +139,7 @@
     <string name="requests_set_lock_title">Set a screen lock</string>
     <string name="requests_set_lock">Set a PIN, pattern or password in Android settings. Pact checks again when you return.</string>
     <string name="pairing_close">Close pairing</string>
+    <string name="qr_enlarge">Enlarge the window to see the full QR code.</string>
     <string name="pairing_start_title">Pair with a contact</string>
     <string name="pairing_start_text">Meet in person. Your phones show five QR codes in turn. One of you shows the first code, and the other one scans it. If you remove the screen lock, even for a short time, your saved contacts and keys are lost and cannot be recovered.</string>
     <string name="pairing_show_title">Show this code</string>

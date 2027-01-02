@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -20,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 
 internal fun LazyListScope.endSessionAction(
     endSession: (() -> Unit)?,
@@ -58,7 +58,7 @@ internal fun EndSessionAction(endSession: () -> Unit, durable: Boolean) {
 /** The confirmation of the "End session" action: [confirm] ends the session, [cancel] keeps it. */
 @Composable
 internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit, durable: Boolean = false) {
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = cancel,
         title = {
             Text(

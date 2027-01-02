@@ -6,6 +6,7 @@ import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
@@ -18,6 +19,24 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DirectoryFilterTest {
+    @Test
+    fun filteringNeverShowsAHiddenContactOrChangesTheRequestRecipient() {
+        val first = SavedContact(byteArrayOf(1), "One", "ABCD")
+        val second = SavedContact(byteArrayOf(2), "Two", "EF01")
+        val book = ContactBook(persistentListOf(first, second), first, true)
+        val filter = DirectoryFilter()
+        assertEquals(first, filter.detail(book))
+        filter.focused = second
+        assertEquals(second, filter.detail(book))
+        filter.query = "One"
+        assertEquals(first, filter.detail(book))
+        filter.query = "No match"
+        assertEquals(null, filter.detail(book))
+        filter.reset()
+        assertEquals(second, filter.detail(book))
+        assertEquals(first, book.selected)
+    }
+
     @Test
     fun aliasUsesUtf8BytesAndCanBeClearedAfterARejection() {
         val editor = AliasEditor("Дача")

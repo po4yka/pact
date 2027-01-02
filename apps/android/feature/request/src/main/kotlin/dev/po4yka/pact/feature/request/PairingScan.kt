@@ -6,10 +6,14 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -45,7 +49,7 @@ private val DISC_SIDE = 48.dp
 /** The width of the quiet zone around a QR code, in modules. */
 private const val QUIET_ZONE_MODULES = 4
 
-/** The side of the QR image. The size is fixed, so a phone screen shows the same image. */
+/** The maximum side of the pairing code. */
 internal val QR_SIDE = 304.dp
 
 /**
@@ -96,19 +100,36 @@ internal fun rememberQrMatrix(
  */
 @Composable
 internal fun QrImage(matrix: QrMatrix?, modifier: Modifier = Modifier) {
-    Canvas(modifier.size(QR_SIDE).clearAndSetSemantics {}) {
-        drawRect(Color.White)
-        if (matrix == null) return@Canvas
-        val modules = matrix.size + 2 * QUIET_ZONE_MODULES
-        val cell = floor(size.minDimension / modules).coerceAtLeast(1f)
-        val origin = (size.minDimension - cell * modules) / 2f + cell * QUIET_ZONE_MODULES
-        for (y in 0 until matrix.size) {
-            drawQrRow(matrix, y, origin, cell)
+    BoxWithConstraints(modifier.size(QR_SIDE), contentAlignment = Alignment.Center) {
+        if (
+            matrix != null &&
+                minOf(constraints.maxWidth, constraints.maxHeight) <
+                    matrix.size + 2 * QUIET_ZONE_MODULES
+        ) {
+            Text(
+                stringResource(R.string.qr_enlarge),
+                Modifier.verticalScroll(rememberScrollState()),
+            )
+            return@BoxWithConstraints
+        }
+        Canvas(Modifier.fillMaxSize().clearAndSetSemantics {}) {
+            drawRect(Color.White)
+            if (matrix == null) return@Canvas
+            val modules = matrix.size + 2 * QUIET_ZONE_MODULES
+            val cell = floor(size.minDimension / modules)
+            val origin =
+                Offset(
+                    floor((size.width - cell * modules) / 2f) + cell * QUIET_ZONE_MODULES,
+                    floor((size.height - cell * modules) / 2f) + cell * QUIET_ZONE_MODULES,
+                )
+            for (y in 0 until matrix.size) {
+                drawQrRow(matrix, y, origin, cell)
+            }
         }
     }
 }
 
-private fun DrawScope.drawQrRow(matrix: QrMatrix, y: Int, origin: Float, cell: Float) {
+private fun DrawScope.drawQrRow(matrix: QrMatrix, y: Int, origin: Offset, cell: Float) {
     var x = 0
     while (x < matrix.size) {
         if (!matrix[x, y]) {
@@ -119,7 +140,7 @@ private fun DrawScope.drawQrRow(matrix: QrMatrix, y: Int, origin: Float, cell: F
         while (x < matrix.size && matrix[x, y]) x++
         drawRect(
             Color.Black,
-            Offset(origin + start * cell, origin + y * cell),
+            Offset(origin.x + start * cell, origin.y + y * cell),
             Size((x - start) * cell, cell),
         )
     }
@@ -129,21 +150,15 @@ private fun DrawScope.drawQrRow(matrix: QrMatrix, y: Int, origin: Float, cell: F
 internal fun ColumnScope.ShowStep(
     progress: PairingProgress,
     state: PairingState,
-    qrMatrix: (String) -> QrMatrix,
-    qrContext: CoroutineContext,
     actions: PairingActions,
+    content: @Composable () -> Unit,
 ) {
     StepTitle(stringResource(R.string.pairing_show_title))
     PairingNoticeText(state.notice)
     StepText(stringResource(R.string.pairing_show_text))
     val last = progress.stage == PairingStage.Complete
     if (last) StepText(stringResource(R.string.pairing_last_text))
-    state.part?.let {
-        QrImage(
-            rememberQrMatrix(it, qrMatrix, qrContext),
-            Modifier.align(Alignment.CenterHorizontally),
-        )
-    }
+    content()
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -172,8 +187,8 @@ internal fun ColumnScope.ShowStep(
 @Composable
 internal fun ColumnScope.ScanStep(
     state: PairingState,
-    scanner: PairingScanner,
     actions: PairingActions,
+    content: @Composable () -> Unit,
 ) {
     StepTitle(stringResource(R.string.pairing_scan_title))
     StepText(stringResource(R.string.pairing_scan_text))
@@ -188,11 +203,7 @@ internal fun ColumnScope.ScanStep(
         ShowCodeButton(actions.showCode)
         return
     }
-    scanner(
-        actions.scanned,
-        actions.cameraDenied,
-        Modifier.size(QR_SIDE).align(Alignment.CenterHorizontally),
-    )
+    content()
     StepText(stringResource(R.string.pairing_scan_keep))
     val progress = state.progress
     ScanProgress(

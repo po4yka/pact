@@ -139,6 +139,7 @@
     <string name="requests_set_lock_title">Ekran kilidi ayarlayın</string>
     <string name="requests_set_lock">Android ayarlarında bir PIN, desen veya parola belirleyin. Döndüğünüzde Pact yeniden kontrol eder.</string>
     <string name="pairing_close">Eşleştirmeyi kapat</string>
+    <string name="qr_enlarge">QR kodunun tamamını görmek için pencereyi büyütün.</string>
     <string name="pairing_start_title">Bir kişiyle eşleşin</string>
     <string name="pairing_start_text">Yüz yüze buluşun. Telefonlar sırayla beş QR kodu gösterir. Biriniz ilk kodu gösterir, diğeriniz tarar. Ekran kilidini kısa bir süreliğine bile kaldırırsanız kayıtlı kişileriniz ve anahtarlarınız kaybolur ve kurtarılamaz.</string>
     <string name="pairing_show_title">Bu kodu gösterin</string>
