@@ -225,11 +225,9 @@ internal suspend fun InboxModel.stillDelivers(
     val engine = persistent
     if (engine != null) {
         var saved: ByteArray? = null
-        if (screen !== route.value || !launchExclusive { saved = engine.handoff() }) {
-            return false
-        }
-        task?.join()
-        if (packet.contentEquals(saved)) return screen === route.value
+        val started = screen === route.value && launchExclusive { saved = engine.handoff() }
+        if (started) task?.join()
+        if (!started || packet.contentEquals(saved)) return started && screen === route.value
     }
     return packet.contentEquals(awaitPacket(screen))
 }

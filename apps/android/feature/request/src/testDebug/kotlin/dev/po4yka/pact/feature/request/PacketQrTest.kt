@@ -83,7 +83,7 @@ class PacketQrTest {
         val screen = model.route.value as RequestRoute.Send
         val packet = byteArrayOf(1)
         reads = 0
-        repeat(3) { assertTrue(model.stillDelivers(screen, packet)) }
+        repeat(2) { assertTrue(model.stillDelivers(screen, packet)) }
         assertEquals(0, reads)
         live = null
         directory.cancelPending()

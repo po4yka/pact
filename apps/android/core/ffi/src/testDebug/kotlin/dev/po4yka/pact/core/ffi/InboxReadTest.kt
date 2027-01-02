@@ -81,7 +81,18 @@ class InboxReadTest {
             val selected = id?.takeUnless { changing }
             if (id != null) current = selected
             val link =
-                TrialTrustHistory("P", "P", "B", "B", false, false, false, "missing", 1uL, listOf())
+                TrialTrustHistory(
+                    "P",
+                    "P",
+                    "B",
+                    "B",
+                    false,
+                    false,
+                    false,
+                    "missing",
+                    1uL,
+                    emptyList(),
+                )
             return TrialSnapshot(
                 contacts = listOf(saved(1, "A"), saved(2, "B")),
                 hasIdentity = true,
@@ -100,7 +111,7 @@ class InboxReadTest {
         }
 
         private fun saved(id: Int, device: String) =
-            TrialSavedContact(contact(id, device), TrialRequestAccess(listOf(), null), id == 1)
+            TrialSavedContact(contact(id, device), TrialRequestAccess(emptyList(), null), id == 1)
 
         private fun contact(id: Int, device: String) =
             TrialContact(
