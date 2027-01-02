@@ -141,6 +141,7 @@
     <string name="pairing_close">Close pairing</string>
     <string name="pairing_start_title">Pair with a contact</string>
     <string name="pairing_start_text">Meet in person. Your phones show five QR codes in turn. One of you shows the first code, and the other one scans it. If you remove the screen lock, even for a short time, your saved contacts and keys are lost and cannot be recovered.</string>
+    <string name="pairing_start_video">Do not pair over a video call. Pact cannot tell if the code is on a phone near you or in a video call.</string>
     <string name="pairing_show_title">Show this code</string>
     <string name="pairing_show_text">Let the other phone scan this code from your screen. Do not send a photo of it.</string>
     <string name="pairing_show_scan">Scan the other code</string>

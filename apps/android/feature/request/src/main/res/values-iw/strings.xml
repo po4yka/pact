@@ -142,6 +142,7 @@
     <string name="pairing_close">סגירת הצימוד</string>
     <string name="pairing_start_title">צימוד עם איש קשר</string>
     <string name="pairing_start_text">יש להיפגש פנים אל פנים. הטלפונים מציגים בתורם חמישה קודי QR. אחד מכם מציג את הקוד הראשון, והשני סורק אותו. אם תסיר את נעילת המסך, אפילו לזמן קצר, אנשי הקשר והמפתחות השמורים שלך יאבדו ולא יהיה אפשר לשחזר אותם.</string>
+    <string name="pairing_start_video">אין לבצע צימוד בשיחת וידאו. ⁨Pact⁩ לא יכולה להבחין אם הקוד מוצג בטלפון שלידך או בשיחת וידאו.</string>
     <string name="pairing_show_title">הצגת הקוד הזה</string>
     <string name="pairing_show_text">יש לאפשר לטלפון השני לסרוק את הקוד מהמסך שלך. אין לשלוח תמונה שלו.</string>
     <string name="pairing_show_scan">סריקת הקוד השני</string>

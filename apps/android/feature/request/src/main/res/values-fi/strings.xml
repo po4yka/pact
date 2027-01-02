@@ -141,6 +141,7 @@
     <string name="pairing_close">Sulje parin muodostaminen</string>
     <string name="pairing_start_title">Muodosta pari</string>
     <string name="pairing_start_text">Tavatkaa kasvotusten. Puhelimet näyttävät vuorotellen viisi QR-koodia. Toinen teistä näyttää ensimmäisen koodin, ja toinen skannaa sen. Jos poistat näytön lukituksen, vaikka vain hetkeksi, tallennetut yhteyshenkilösi ja avaimesi menetetään, eikä niitä voi palauttaa.</string>
+    <string name="pairing_start_video">Älkää muodostako paria videopuhelussa. Pact ei erota, onko koodi lähellä olevassa puhelimessa vai videopuhelussa.</string>
     <string name="pairing_show_title">Näytä tämä koodi</string>
     <string name="pairing_show_text">Anna toisen puhelimen skannata tämä koodi näytöltäsi. Älä lähetä siitä kuvaa.</string>
     <string name="pairing_show_scan" tools:ignore="DuplicateStrings">Skannaa toisen puhelimen koodi</string>

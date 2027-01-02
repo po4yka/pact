@@ -142,6 +142,7 @@
     <string name="pairing_close">Chiudi abbinamento</string>
     <string name="pairing_start_title">Abbina un contatto</string>
     <string name="pairing_start_text">Incontratevi di persona. I telefoni mostrano a turno cinque codici QR. Uno di voi mostra il primo codice e l’altro lo scansiona. Se rimuovi il blocco schermo, anche per poco tempo, i contatti salvati e le chiavi vengono persi e non si possono recuperare.</string>
+    <string name="pairing_start_video">Non eseguite l’abbinamento in videochiamata. Pact non può distinguere se il codice è su un telefono vicino o in una videochiamata.</string>
     <string name="pairing_show_title">Mostra questo codice</string>
     <string name="pairing_show_text">Lascia che l’altro telefono scansioni questo codice dal tuo schermo. Non inviarne una foto.</string>
     <string name="pairing_show_scan">Scansiona l’altro codice</string>

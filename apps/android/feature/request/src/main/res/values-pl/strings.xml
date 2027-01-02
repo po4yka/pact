@@ -143,6 +143,7 @@
     <string name="pairing_close">Zamknij parowanie</string>
     <string name="pairing_start_title">Sparuj się z kontaktem</string>
     <string name="pairing_start_text">Spotkajcie się osobiście. Telefony pokazują po kolei pięć kodów QR. Jedna osoba pokazuje pierwszy kod, a druga go skanuje. Jeśli usuniesz blokadę ekranu, nawet na krótko, zapisane kontakty i klucze zostaną utracone i nie będzie można ich odzyskać.</string>
+    <string name="pairing_start_video">Nie parujcie telefonów przez rozmowę wideo. Pact nie rozpozna, czy kod jest na telefonie obok, czy w rozmowie wideo.</string>
     <string name="pairing_show_title">Pokaż ten kod</string>
     <string name="pairing_show_text">Pozwól zeskanować ten kod drugim telefonem z Twojego ekranu. Nie wysyłaj jego zdjęcia.</string>
     <string name="pairing_show_scan">Zeskanuj kod z drugiego telefonu</string>

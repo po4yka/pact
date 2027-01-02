@@ -142,6 +142,7 @@
     <string name="pairing_close">Fechar emparelhamento</string>
     <string name="pairing_start_title">Emparelhar com um contato</string>
     <string name="pairing_start_text">Encontrem-se presencialmente. Os celulares mostram cinco QR Codes, um de cada vez. Um de vocês mostra o primeiro código e o outro o escaneia. Se você remover o bloqueio de tela, mesmo por pouco tempo, os contatos salvos e as chaves serão perdidos e não poderão ser recuperados.</string>
+    <string name="pairing_start_video">Não façam o emparelhamento por chamada de vídeo. O Pact não consegue distinguir se o código está em um celular próximo ou em uma chamada de vídeo.</string>
     <string name="pairing_show_title">Mostre este código</string>
     <string name="pairing_show_text">Deixe o outro celular escanear este código na sua tela. Não envie uma foto dele.</string>
     <string name="pairing_show_scan">Escanear o outro código</string>

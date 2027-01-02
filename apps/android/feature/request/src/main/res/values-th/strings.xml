@@ -140,6 +140,7 @@
     <string name="pairing_close">ปิดการจับคู่</string>
     <string name="pairing_start_title">จับคู่กับผู้ติดต่อ</string>
     <string name="pairing_start_text">พบกันต่อหน้า โทรศัพท์ทั้งสองเครื่องจะผลัดกันแสดงคิวอาร์โค้ดห้าชุด คนหนึ่งแสดงรหัสแรก และอีกคนหนึ่งสแกน หากคุณนำการล็อกหน้าจอออก แม้เพียงชั่วครู่ ผู้ติดต่อและคีย์ที่บันทึกไว้จะสูญหายและกู้คืนไม่ได้</string>
+    <string name="pairing_start_video">อย่าจับคู่ผ่านวิดีโอคอล Pact ไม่สามารถแยกได้ว่ารหัสอยู่บนโทรศัพท์ใกล้คุณหรืออยู่ในวิดีโอคอล</string>
     <string name="pairing_show_title">แสดงรหัสนี้</string>
     <string name="pairing_show_text">ให้โทรศัพท์อีกเครื่องสแกนรหัสนี้จากหน้าจอของคุณ อย่าส่งภาพถ่ายของรหัส</string>
     <string name="pairing_show_scan">สแกนรหัสของอีกเครื่อง</string>

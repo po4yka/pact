@@ -122,6 +122,7 @@ private fun ColumnScope.StartStep(
     val ready = person.choice != null
     StepTitle(stringResource(R.string.pairing_start_title))
     StepText(stringResource(R.string.pairing_start_text))
+    StepText(stringResource(R.string.pairing_start_video))
     PairingNoticeText(notice)
     if (person.contacts.isNotEmpty()) PairingPersonField(person)
     deviceName?.let { DeviceNameField(it) }

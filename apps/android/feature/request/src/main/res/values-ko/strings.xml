@@ -140,6 +140,7 @@
     <string name="pairing_close">페어링 닫기</string>
     <string name="pairing_start_title">연락처와 페어링</string>
     <string name="pairing_start_text">직접 만나세요. 두 휴대전화가 QR 코드 5개를 번갈아 표시해요. 한 사람이 첫 번째 코드를 보여 주고 다른 사람이 스캔해요. 화면 잠금을 삭제하면 잠깐이라도 저장한 연락처와 키가 사라지며 복구할 수 없어요.</string>
+    <string name="pairing_start_video">영상 통화로 페어링하지 마세요. Pact는 코드가 가까이 있는 휴대전화에 있는지 영상 통화 화면에 있는지 구분할 수 없어요.</string>
     <string name="pairing_show_title">이 코드 표시</string>
     <string name="pairing_show_text">다른 휴대전화가 내 화면의 이 코드를 스캔하게 하세요. 코드 사진을 보내지 마세요.</string>
     <string name="pairing_show_scan">다른 코드 스캔</string>

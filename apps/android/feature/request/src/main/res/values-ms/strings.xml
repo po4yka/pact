@@ -140,6 +140,7 @@
     <string name="pairing_close">Tutup gandingan</string>
     <string name="pairing_start_title">Bergandingan dengan kenalan</string>
     <string name="pairing_start_text">Bertemu secara bersemuka. Kedua-dua telefon menunjukkan lima kod QR secara bergilir-gilir. Seorang daripada anda menunjukkan kod pertama dan seorang lagi mengimbasnya. Jika anda membuang kunci skrin, walaupun untuk seketika, kenalan dan kunci yang disimpan akan hilang dan tidak dapat dipulihkan.</string>
+    <string name="pairing_start_video">Jangan buat gandingan melalui panggilan video. Pact tidak dapat membezakan sama ada kod berada pada telefon berdekatan atau dalam panggilan video.</string>
     <string name="pairing_show_title">Tunjukkan kod ini</string>
     <string name="pairing_show_text">Biarkan telefon yang satu lagi mengimbas kod ini daripada skrin anda. Jangan hantar gambarnya.</string>
     <string name="pairing_show_scan">Imbas kod yang satu lagi</string>

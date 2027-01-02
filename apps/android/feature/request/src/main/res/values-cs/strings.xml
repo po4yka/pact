@@ -143,6 +143,7 @@
     <string name="pairing_close">Zavřít párování</string>
     <string name="pairing_start_title">Spárovat se s kontaktem</string>
     <string name="pairing_start_text">Sejděte se osobně. Telefony postupně ukážou pět QR kódů. Jeden z vás ukáže první kód a druhý ho naskenuje. Pokud odstraníte zámek obrazovky, i jen na krátkou dobu, uložené kontakty a klíče budou ztraceny a nelze je obnovit.</string>
+    <string name="pairing_start_video">Nepárujte přes videohovor. Pact nerozezná, zda je kód na telefonu vedle vás, nebo ve videohovoru.</string>
     <string name="pairing_show_title">Ukažte tento kód</string>
     <string name="pairing_show_text">Nechte druhý telefon naskenovat tento kód z vaší obrazovky. Neposílejte jeho fotku.</string>
     <string name="pairing_show_scan">Naskenovat druhý kód</string>

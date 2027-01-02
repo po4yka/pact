@@ -131,7 +131,7 @@ The decisions that must be final before production are in [ARCHITECTURE.md §19]
 
 The cryptographic primitives follow published standards. The composition is an application protocol design that is not yet analyzed or audited. Until Stage A is complete, experimental implementations must not exchange production approvals or promise long-term compatibility.
 
-A private channel for vulnerability reports is not defined yet.
+Report a vulnerability in private. [SECURITY.md](SECURITY.md) gives the channel.
 
 ## License
 

@@ -140,6 +140,7 @@
     <string name="pairing_close">關閉配對</string>
     <string name="pairing_start_title">與聯絡人配對</string>
     <string name="pairing_start_text">請當面進行。兩支手機會依序顯示五個 QR 碼。一人顯示第一個代碼，另一人掃描它。如果你移除螢幕鎖定，即使只是很短的時間，已儲存的聯絡人和金鑰也會遺失且無法復原。</string>
+    <string name="pairing_start_video">請勿透過視訊通話配對。Pact 無法分辨代碼是在你身邊的手機上，還是在視訊通話中。</string>
     <string name="pairing_show_title">顯示此代碼</string>
     <string name="pairing_show_text">讓另一支手機直接從你的螢幕掃描此代碼。不要傳送它的照片。</string>
     <string name="pairing_show_scan">掃描另一組代碼</string>
