@@ -15,7 +15,7 @@ use super::{
 };
 use super::{TrialIntentKind, TrialReviewTerms, Window};
 use crate::meeting::Pending;
-use layout::{BIOMETRIC_BUNDLE, Layout, fields, read_layout};
+use layout::{DEVICE_ID, Layout, fields, read_layout};
 
 const STATES: [TrialStatus; 8] = [
     TrialStatus::Pending,
@@ -62,10 +62,9 @@ impl Journal {
         let mut r = Reader::new(&original);
         let layout = read_layout(&mut r)?;
         let profile = Profile {
-            card: r.bytes(8192)?.to_vec(),
+            card: layout.card(r.bytes(8192)?)?.bytes,
             seed: Zeroizing::new(r.fixed()?),
         };
-        Card::read(&profile.card)?;
         let mut journal = Self {
             profile: Some(profile),
             approved: flag(&mut r)?,
@@ -110,6 +109,27 @@ impl Journal {
         }
         if layout.version >= 2 {
             self.read_old_extension(r)?;
+        }
+        if layout.version >= 8 {
+            Self::skip_to_used(r)?;
+            self.read_used(r)?;
+        }
+        Ok(())
+    }
+
+    /// Skips the fields of layouts 3 to 7, which do not stay after the upgrade.
+    fn skip_to_used(r: &mut Reader<'_>) -> Result<()> {
+        r.bytes(crate::introduction::MAX_STATE)?;
+        for _ in 0..r.array_in(0..=MAX_PINS)? {
+            r.fixed::<32>()?;
+        }
+        r.bytes(65_536)?;
+        r.bytes(256)?;
+        Self::skip_events(r)?;
+        for _ in 0..r.array_in(0..=MAX_PINS)? {
+            r.array(2)?;
+            r.fixed::<32>()?;
+            r.text(crate::name::MAX_DEVICE_NAME)?;
         }
         Ok(())
     }
@@ -232,7 +252,7 @@ impl Journal {
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
         let version = self.layout();
         w.array(fields(version)?.saturating_add(1))?;
-        w.uint(version.saturating_add(BIOMETRIC_BUNDLE))?;
+        w.uint(version.saturating_add(DEVICE_ID))?;
         w.bytes(&profile.card)?;
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;

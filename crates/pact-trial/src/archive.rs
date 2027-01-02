@@ -146,7 +146,11 @@ pub(crate) fn retire(
     for pin in &mut pins {
         pin.evidence.clear();
     }
-    let reserved = pins.len().saturating_add(1).saturating_mul(20_000);
+    let reserved = pins
+        .len()
+        .saturating_add(1)
+        .saturating_mul(24_000)
+        .saturating_add(old.used.len().saturating_mul(34));
     let seed = capsule::generate()?;
     let (_, public) = capsule::derive(&seed);
     Ok(Journal {

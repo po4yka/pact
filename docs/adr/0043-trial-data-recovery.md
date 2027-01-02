@@ -39,9 +39,9 @@ Transfer an archive in both directions across platforms. Compare names, fingerpr
 
 ## Upgrade from production labels
 
-Before 23 December 2026, the trial signed under production labels ([decision 1](0049-protocol-freeze.md#decisions)). A journal from such a build has a layout version from 1 through 7. The current versions are the same layouts plus 16.
+Before 23 December 2026, the trial signed under production labels ([decision 1](0049-protocol-freeze.md#decisions)). A journal from such a build has a layout version from 1 through 7. The current versions are the same layouts plus 32.
 
-When the application opens an old journal, it makes a new local card with the same device name, the same platform keys and a new device ID. The old contacts and decisions become restored data, and a pending request becomes cancelled. A blocked device stays blocked: its card stays in the journal, so its keys cannot pair again. The first transaction commits the result over the old bytes with the usual compare-and-swap. If that write fails, the old journal stays and the next start tries again. If the records do not fit the limits, the upgrade drops the oldest decisions.
+When the application opens an old journal, it makes a new local card with the same device name, the same platform keys and a device ID from those keys. The old contacts and decisions become restored data, and a pending request becomes cancelled. A blocked device stays blocked: its card stays in the journal, so its keys cannot pair again. The first transaction commits the result over the old bytes with the usual compare-and-swap. If that write fails, the old journal stays and the next start tries again. If the records do not fit the limits, the upgrade drops the oldest decisions.
 
 The upgrade does not keep active contacts, the signed evidence of a block, the guide for a lost phone, device links, permissions, routes, the replay index, the trust circle or local contact names. Pair again in person with each contact that you did not block. An old paper or file copy of a self-revocation does not verify any more: make a new copy. A copy from a lost phone cannot be made again. Thus the check of an old revocation file also fails for an archive from an earlier build. Ask each contact to block the lost phone.
 
@@ -54,5 +54,12 @@ Until 24 December 2026, two people compared two codes. A contact from such a bui
 | 1 through 7 | Production | Two compared codes |
 | 9 through 15 | Trial | Two compared codes |
 | 17 through 24 | Trial | The [sequence of the pairing registry](0038-candidate-decisions-and-trial-path.md#pairing-sequence) |
+| 25 through 32 | Trial | The same sequence, with the biometric bundles of [ADR-054](0054-biometric-approval-key.md) in the transcript |
 
-Each version is the layout number from 1 through 7, plus 0, 8 or 16. Layout 8 occurs only plus 16, as version 24.
+Each version is the layout number from 1 through 7, plus 0, 8, 16 or 24. Layout 8 occurs only plus 16 or 24, as versions 24 and 32. The upgrade from these two versions also keeps the used `relationship_id` values, because a device must [refuse them for ever](../../protocol/schemas/pairing.md#transcript).
+
+### Upgrade from a random device ID
+
+Until 2 January 2027, the trial took the device ID from the CSPRNG. The application shows this ID as the fingerprint of the device, so a person could put the ID of another device on a card with other keys, and the two fingerprints were equal. Now the ID comes from the [signing keys of the card](../../protocol/schemas/key-bundle.md#difference-from-the-trial), and a card with a different ID is rejected. A journal with version 32 or lower has the upgrade of this section: each phone gets a new fingerprint, and people pair again. A blocked device stays blocked and gets the ID of its keys.
+
+A build before this change and a build after it cannot pair. An archive from an earlier build keeps its contacts and decisions with the old fingerprints, but gives no guide for a lost phone. Thus one device can occur two times in the restored data, with its old and its new fingerprint. Nobody checked an old fingerprint against the keys. An emergency copy from an earlier build is rejected: make a new one.

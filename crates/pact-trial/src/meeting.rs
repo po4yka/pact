@@ -11,6 +11,8 @@ mod items;
 mod state;
 mod wire;
 
+#[cfg(test)]
+pub(crate) use items::Former;
 pub(crate) use items::{
     DOMAIN, Met, core, read_biometric, signing_keys, state as identity_state, write_biometric,
 };

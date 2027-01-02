@@ -27,6 +27,20 @@ use zeroize::Zeroizing;
 
 const MAX_CARD: usize = 8192;
 
+/// The device ID that the signing keys give. The receive key is not in the hash,
+/// because a key change keeps the device (`Card::successor`).
+fn device_id(approval: &TrialPublicKeys, management: &TrialPublicKeys) -> Result<DeviceId> {
+    let mut w = Writer::default();
+    w.array(5)?;
+    w.text("Pact/Trial/DeviceId/1")?;
+    w.bytes(&management.classic)?;
+    w.bytes(&management.quantum)?;
+    w.bytes(&approval.classic)?;
+    w.bytes(&approval.quantum)?;
+    let hash = digest(&w.finish());
+    Ok(DeviceId::from_bytes(*hash.first_chunk().ok_or(Rejected)?))
+}
+
 /// The card of a device: its keys, its receive key, and its device name. The
 /// first offer carries it. The card hash covers the name, so both comparison
 /// codes and the key of the introduction depend on it.
@@ -51,7 +65,6 @@ impl Card {
     ) -> Result<Vec<u8>> {
         Self::encode(
             &SystemEntropy::public_bytes::<32>()?,
-            &SystemEntropy::public_bytes::<32>()?,
             keys,
             management,
             encryption,
@@ -64,7 +77,6 @@ impl Card {
             return Err(Rejected);
         }
         Self::read(&Self::encode(
-            self.device.as_bytes(),
             &self.nonce,
             &self.keys,
             &self.management,
@@ -74,7 +86,6 @@ impl Card {
     }
 
     pub(crate) fn encode(
-        device: &[u8; 32],
         nonce: &[u8; 32],
         keys: &TrialPublicKeys,
         management: &TrialPublicKeys,
@@ -83,7 +94,7 @@ impl Card {
     ) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.array(8)?;
-        w.bytes(device)?;
+        w.bytes(device_id(keys, management)?.as_bytes())?;
         w.bytes(nonce)?;
         w.bytes(&keys.classic)?;
         w.bytes(&keys.quantum)?;
@@ -102,7 +113,30 @@ impl Card {
         })
     }
 
+    /// Reads a card. The device ID must be the one that the signing keys give,
+    /// so a card with other keys cannot show the fingerprint of this device.
     pub(crate) fn read(input: &[u8]) -> Result<Self> {
+        let card = Self::parse(input)?;
+        if card.device != device_id(&card.keys, &card.management)? {
+            return Err(Rejected);
+        }
+        Ok(card)
+    }
+
+    /// Reads a stored card of an earlier build, which has a random device ID,
+    /// and gives it the ID of its keys. Do not use it for a card from a peer.
+    pub(crate) fn upgrade(input: &[u8]) -> Result<Self> {
+        let old = Self::parse(input)?;
+        Self::read(&Self::encode(
+            &old.nonce,
+            &old.keys,
+            &old.management,
+            &old.encryption,
+            &old.name,
+        )?)
+    }
+
+    fn parse(input: &[u8]) -> Result<Self> {
         if input.len() > MAX_CARD {
             return Err(Rejected);
         }

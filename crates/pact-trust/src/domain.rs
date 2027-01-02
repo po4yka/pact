@@ -44,8 +44,8 @@ impl Domain {
 
     /// The labels of the trial. The bundle, the state and the event have
     /// version 2, because version 1 has the content of the trial card, of the
-    /// trial device link and of the trial trust history. The device ID of a
-    /// trial card comes from the CSPRNG.
+    /// trial device link and of the trial trust history. The trial card
+    /// has its own rule for the device ID (`key-bundle.md`).
     #[cfg(feature = "trial")]
     pub const TRIAL: Self = Self {
         device_id: None,
