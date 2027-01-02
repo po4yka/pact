@@ -15,6 +15,22 @@ use std::time::Duration;
 
 pub(crate) const MAX_DELAY: Duration = Duration::from_hours(24);
 
+/// A stored clock reading moves only in steps of this size, so that a read of
+/// the journal does not write it. A clock that goes back by less than one step
+/// is not seen (ADR-045).
+pub(crate) const CLOCK_STEP: u64 = 60_000;
+
+/// Whether the stored reading must move to the new one.
+pub(crate) const fn clock_moved(last: u64, now: u64) -> bool {
+    now.saturating_sub(last) >= CLOCK_STEP
+}
+
+pub(crate) fn reading_moved(last: Reading, now: Reading) -> bool {
+    last.boot != now.boot
+        || clock_moved(last.utc, now.utc)
+        || clock_moved(last.elapsed, now.elapsed)
+}
+
 #[uniffi::export]
 impl TrialExchange {
     /// Asks a saved contact for a check with a signed deadline of 24 hours.
@@ -84,7 +100,17 @@ impl Window {
         )
     }
 
-    pub(crate) fn advance(mut self, now: Reading) -> Option<Self> {
+    /// Checks the deadline. Keeps the new reading only after a clock step.
+    pub(crate) fn advance(self, now: Reading) -> Option<Self> {
+        let next = self.at(now)?;
+        Some(if reading_moved(self.last, now) {
+            next
+        } else {
+            self
+        })
+    }
+
+    fn at(mut self, now: Reading) -> Option<Self> {
         if let Some(remaining) = self.remaining {
             if now.utc < self.last.utc {
                 return None;
@@ -130,7 +156,7 @@ impl Window {
             expires,
             remaining: deferred.then_some(budget),
         };
-        let mut window = initial.advance(last).ok_or(Rejected)?;
+        let mut window = initial.at(last).ok_or(Rejected)?;
         if let Some(limit) = window.remaining {
             let remaining = r.uint()?;
             if remaining == 0 || remaining > limit {

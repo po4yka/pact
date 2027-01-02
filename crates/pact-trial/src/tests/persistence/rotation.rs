@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{Ordering, Phone, TrialDecision, TrialIntent};
-use crate::TrialRotationPhase;
+use crate::{TrialRotationPhase, deferred::CLOCK_STEP};
 
 fn advance(phone: &Phone, id: &[u8], packet: Vec<u8>) -> crate::TrialRotation {
     phone
@@ -533,10 +533,8 @@ fn managed_change_allows_only_the_delayed_reply_for_an_old_pending_request() {
         .unwrap();
     a.open().start_device_rotation(false).unwrap();
     rotate(&a, &b, &ab);
-    let e = a.open();
-    let waiting = e.select(ab.clone()).unwrap();
+    let waiting = a.open().select(ab.clone()).unwrap();
     assert!(waiting.pending && waiting.outgoing.is_none());
-    assert_eq!(e.handoff().unwrap(), None);
     let tasks = a.open().recovery_tasks().unwrap();
     assert_eq!(tasks.len(), 1);
     assert_eq!(tasks[0].kind, crate::TrialRecoveryKind::AwaitReply);
@@ -575,11 +573,11 @@ fn clock_rollback_closes_offline_predecessors_before_the_next_offer() {
     rotate(&a, &b, &ab);
     let old = b.selected(&ab).request_deferred().unwrap();
     a.open().start_device_rotation(false).unwrap();
-    a.clock.store(200, Ordering::SeqCst);
+    a.clock.store(CLOCK_STEP, Ordering::SeqCst);
     assert!(a.open().device_rotation().unwrap().overlap);
-    a.clock.store(100, Ordering::SeqCst);
+    a.clock.store(CLOCK_STEP - 1, Ordering::SeqCst);
     assert!(!a.open().device_rotation().unwrap().overlap);
-    a.clock.store(201, Ordering::SeqCst);
+    b.clock.store(CLOCK_STEP - 1, Ordering::SeqCst);
     rotate(&a, &b, &ab);
     assert!(a.selected(&ab).review(old).is_err());
     check(&a, &b, &ab);
@@ -616,14 +614,15 @@ fn a_later_old_route_check_moves_the_clock_for_every_contact() {
     let exchange = a.selected(&ab);
     exchange
         .run(|session| {
-            a.clock.store(100, Ordering::SeqCst);
+            a.clock.store(CLOCK_STEP, Ordering::SeqCst);
             session.check_previous(crate::journal::reading(crate::signer::local_time(
                 &exchange,
             )?)?)
         })
         .unwrap();
-    a.clock.store(90, Ordering::SeqCst);
+    a.clock.store(CLOCK_STEP - 1, Ordering::SeqCst);
     assert!(!a.open().device_rotation().unwrap().overlap);
     assert!(a.selected(&ac).review(late).is_err());
+    c.clock.store(CLOCK_STEP - 1, Ordering::SeqCst);
     check(&a, &c, &ac);
 }

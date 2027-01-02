@@ -126,3 +126,15 @@ fn a_handoff_gives_only_the_live_packet_of_the_selected_contact() {
     e.cancel_pending().unwrap();
     assert_eq!(e.handoff().unwrap(), None);
 }
+
+#[test]
+fn a_request_on_a_retired_route_has_no_handoff() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    a.selected(&id).request_deferred().unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &b, &id);
+    let e = a.open();
+    assert!(e.select(id).unwrap().pending);
+    assert_eq!(e.handoff().unwrap(), None);
+}

@@ -8,6 +8,7 @@ use super::{
     Journal, Phase, Pin, Reader, Rejected, Result, Secret, Stale, TrialExchange, TrialStatus,
     Writer, Zeroizing, capsule, clear_outbox, digest, local_time, pin_mut, reading,
 };
+use crate::deferred::clock_moved;
 use pact_trust::Reading;
 
 /// Device-wide receive key progress. Each relationship has its own
@@ -192,7 +193,9 @@ impl Journal {
                 .checked_sub(cut.start)
                 .is_some_and(|age| age < 86_400_000)
         {
-            cut.last = now.elapsed;
+            if clock_moved(cut.last, now.elapsed) {
+                cut.last = now.elapsed;
+            }
             return Ok(());
         }
         self.device_keys.overlap = None;

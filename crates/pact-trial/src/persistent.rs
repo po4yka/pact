@@ -53,7 +53,8 @@ impl TrialExchange {
     }
 
     /// Update the clocks before the operation. A successful clock update alone
-    /// does not mean the user action reached the store.
+    /// does not mean the user action reached the store. Without a change, the
+    /// first check already read the same bytes, so there is no second read.
     pub(crate) fn transact<T>(
         &self,
         s: &mut Session,
@@ -64,7 +65,9 @@ impl TrialExchange {
             self.check_snapshot(&s.journal.original)?;
             let now = reading(local_time(self)?)?;
             s.refresh(now)?;
-            self.flush(&mut s.journal, committed)?;
+            if s.journal.encode()? != s.journal.original {
+                self.flush(&mut s.journal, committed)?;
+            }
             *committed = false;
         }
         s.pairing.used_previous = false;

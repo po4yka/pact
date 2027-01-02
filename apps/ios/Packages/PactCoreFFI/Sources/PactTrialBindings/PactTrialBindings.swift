@@ -1517,6 +1517,8 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      * Reads the state of one screen in one transaction. With a relationship,
      * it first selects that contact and restores the committed request or
      * reply. An unfinished key change pauses the contact and selects nothing.
+     * The read of the tasks drops an expired invitation, so the stage is then
+     * empty.
      *
      * # Errors
      *
@@ -2888,6 +2890,8 @@ open func startDeviceRotation(emergency: Bool)throws  -> TrialDeviceRotation  {
      * Reads the state of one screen in one transaction. With a relationship,
      * it first selects that contact and restores the committed request or
      * reply. An unfinished key change pauses the contact and selects nothing.
+     * The read of the tasks drops an expired invitation, so the stage is then
+     * empty.
      *
      * # Errors
      *
@@ -11882,7 +11886,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() != 22368) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_snapshot() != 5976) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_snapshot() != 41292) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_apply_trust() != 48757) {

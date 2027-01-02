@@ -3,7 +3,7 @@
 use super::{Ordering, Phone, TrialDecision, TrialIntent, draft};
 use crate::{
     TrialContactLink, TrialFactSubject, TrialRemoteAction as Act, TrialRemoteView as View,
-    error::Result,
+    deferred::CLOCK_STEP, error::Result,
 };
 
 impl Phone {
@@ -347,7 +347,7 @@ fn planned_witness_uses_only_local_eligible_relationships() {
 
 #[test]
 fn recovery_does_not_revive_an_expired_or_rolled_back_invitation() {
-    for observed in [86_400_000, 45_000] {
+    for observed in [86_400_000, 10_000 + CLOCK_STEP] {
         let a = Phone::new(1);
         a.step(Act::Create, &[]);
         a.clock.store(observed, Ordering::SeqCst);

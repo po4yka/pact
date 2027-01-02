@@ -12,6 +12,8 @@ Keep five minutes as the default. A user can select a signed 24-hour deadline fo
 
 Store the last reading and the remaining time with the pending operation. On the same boot use the smaller of the remaining monotonic budget and the time to the UTC deadline. After reboot use the earlier budget as a cap on the UTC time left. Reject a backward UTC reading and close at the deadline. A reboot removes the independent measure of elapsed time across boots. A pending request does not keep the vault unlocked.
 
+A read of the journal moves a stored clock reading only in steps of one minute, so that most reads do not write. This applies to pending operations, introductions, remote invitations, the wait of [ADR-053](0053-new-request-types.md) and the overlap of receive keys. Check each deadline against the current clock at each use. A UTC clock that goes back by less than one minute after the stored reading is not seen. On the same boot, the monotonic clock still limits a pending operation, so this gives no extra time. After a reboot, a clock that goes back can add less than one minute. A remote invitation has only the UTC limit, so the same rollback can add less than one minute on any boot. Such a rollback can repeat: for a pending operation after each reboot, and for a remote invitation at any time. Thus the total has no fixed limit for a person who controls the clock of the device.
+
 ## Introduce one linked phone
 
 First pair the primary phone (D1) with the contact (C) in person. Pair and [link](0041-verified-device-links.md) D1 and the second phone (D2) in person. Select one contact and one link. Check the displayed devices at each step. Use encrypted `.pactdevice` files.

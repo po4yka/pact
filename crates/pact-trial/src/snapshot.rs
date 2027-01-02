@@ -43,6 +43,8 @@ impl TrialExchange {
     /// Reads the state of one screen in one transaction. With a relationship,
     /// it first selects that contact and restores the committed request or
     /// reply. An unfinished key change pauses the contact and selects nothing.
+    /// The read of the tasks drops an expired invitation, so the stage is then
+    /// empty.
     ///
     /// # Errors
     ///
@@ -61,7 +63,6 @@ impl TrialExchange {
                 }
             }
             let now = reading(local_time(self)?)?;
-            // This drops an expired invitation, so the stage comes after it.
             let tasks = s.journal.tasks(self)?;
             let journal = &s.journal;
             Ok(TrialSnapshot {

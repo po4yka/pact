@@ -1714,7 +1714,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_device_rotation() and 0xFFFF) != 22368) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_snapshot() and 0xFFFF) != 5976) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_snapshot() and 0xFFFF) != 41292) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_trust() and 0xFFFF) != 48757) {
@@ -3290,6 +3290,8 @@ public interface TrialExchangeInterface {
      * Reads the state of one screen in one transaction. With a relationship,
      * it first selects that contact and restores the committed request or
      * reply. An unfinished key change pauses the contact and selects nothing.
+     * The read of the tasks drops an expired invitation, so the stage is then
+     * empty.
      *
      * # Errors
      *
@@ -5048,6 +5050,8 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
      * Reads the state of one screen in one transaction. With a relationship,
      * it first selects that contact and restores the committed request or
      * reply. An unfinished key change pauses the contact and selects nothing.
+     * The read of the tasks drops an expired invitation, so the stage is then
+     * empty.
      *
      * # Errors
      *

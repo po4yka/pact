@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{Journal, Pairing, Result, Secret, Stale, TrialExchange, TrialStatus, digest, pin_mut};
-use crate::session::Session;
+use crate::{deferred::clock_moved, session::Session};
 use pact_protocol::binding::{AddressedRequest, LocalTime};
 use pact_trust::Reading;
 use pact_types::{CapsuleBinding, Route};
@@ -14,7 +14,9 @@ impl Journal {
         for pin in &mut self.pins {
             if let Some(old) = &mut pin.rotation.retired {
                 if available && old.permits(now) {
-                    old.last = now.elapsed;
+                    if clock_moved(old.last, now.elapsed) {
+                        old.last = now.elapsed;
+                    }
                 } else {
                     if pin
                         .live
@@ -110,12 +112,16 @@ impl Session {
         if !old.permits(now) {
             return Err(Stale);
         }
-        old.last = now.elapsed;
+        if clock_moved(old.last, now.elapsed) {
+            old.last = now.elapsed;
+        }
         if let Some(cut) = &mut self.journal.device_keys.overlap {
             if now.elapsed < cut.last {
                 return Err(Stale);
             }
-            cut.last = now.elapsed;
+            if clock_moved(cut.last, now.elapsed) {
+                cut.last = now.elapsed;
+            }
         }
         Ok(())
     }

@@ -6,6 +6,7 @@
 use crate::{
     TrialError::{NotOpen, Rejected},
     TrialExchange, TrialIntentKind,
+    deferred::clock_moved,
     error::Result,
     journal::{Journal, Pin, reading},
     meeting,
@@ -46,11 +47,11 @@ impl Wait {
         (now.utc < opens).then_some(opens)
     }
 
-    /// Keeps the latest reading of a running wait, so that an earlier clock
+    /// Keeps the latest clock step of a running wait, so that an earlier clock
     /// keeps the wait closed.
     pub(crate) fn advance(&mut self, accepted: u64, now: Reading) {
-        if self.opens(accepted, now).is_some() {
-            self.last = self.last.max(now.utc);
+        if self.opens(accepted, now).is_some() && clock_moved(self.last, now.utc) {
+            self.last = now.utc;
         }
     }
 }

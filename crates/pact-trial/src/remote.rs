@@ -12,6 +12,7 @@ pub(crate) use wait::Wait;
 use crate::{
     TrialError::{Rejected, Stale},
     TrialExchange, TrialManagement,
+    deferred::clock_moved,
     devices::proof::Authorization,
     error::Result,
     identity::{Card, read_side, side},
@@ -353,7 +354,7 @@ pub(crate) fn resumable(exchange: &TrialExchange, journal: &mut Journal) -> Resu
         journal.remote = Secret::default();
         return Ok(false);
     }
-    if time != pending.last {
+    if clock_moved(pending.last, time) {
         pending.last = time;
         journal.remote = pending.store()?;
     }

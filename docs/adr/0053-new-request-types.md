@@ -73,7 +73,7 @@ Rules of the wait:
 1. Each phone counts from its own stored time of acceptance. Rust applies the wait to a request that the phone signs and to a request that it receives. The later phone decides when both directions work.
 2. The wait is a local rule. No message carries it, and no message can shorten it.
 3. No button ends the wait. An in-person pairing of the same devices ends it at once. Each request type of the remote relationships with the other phones of this contact then closes, until these phones also pair in person.
-4. In the same boot, the UTC clock and the elapsed time must both reach 24 hours. After a restart, only UTC is available. A UTC reading that is earlier than the last stored reading keeps the wait closed. The phone checks the wait at each use.
+4. In the same boot, the UTC clock and the elapsed time must both reach 24 hours. After a restart, only UTC is available. A UTC reading that is earlier than the last stored reading keeps the wait closed. The stored reading moves in [steps of one minute](0045-device-continuity.md#deferred-checks-and-claims). The phone checks the wait at each use.
 5. The contact shows the date and time when the other requests open. A request that arrives too early shows the same date and time, and Pact sends no answer.
 6. A result keeps the fact that the keys were not verified in person.
 7. The wait belongs to the contact and not to one phone. A second phone of a remote contact gets no wait of its own: it has the requests that are open for the contact at that time.
