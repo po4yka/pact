@@ -36,6 +36,16 @@ Pact uses the fold bounds that Android reports for the app window. In book mode,
 
 Changing the window size keeps the active task. A change that stops the activity still locks the vault. If the screen turns off, the trial session ends. If two Pact windows are active at the same time, leave one active before you authorize a trial operation.
 
+The Android workflow runs the Fold and Flip jobs on pull requests and pushes to main that change Android, the Rust core, or the checks. Both jobs use the debug APKs from the same build. Each job checks both fold directions, the flat display and five QR decoder cases. It marks a row in the practice example and checks the code and mark after each posture change. Fold also checks the cover display. The [device test plan](../../docs/DEVICE-TEST-PLAN.md#android-foldable-phones) covers the remaining hardware tests.
+
+To repeat the checks from `apps/android`, set `ANDROID_HOME` and install the emulator, platform tools, command-line tools and the Android 37.0 Google APIs 16 KB image for the host ABI. Enable hardware acceleration. The script creates and removes a temporary AVD on port 5582 for Fold or 5584 for Flip.
+
+```sh
+./gradlew --warning-mode=fail :app:assembleDebug :app:assembleDebugAndroidTest
+python3 ../../tools/android_foldables.py Fold
+python3 ../../tools/android_foldables.py Flip
+```
+
 ### Layout and navigation checks
 
 - In local mode, the second and third destinations are **Examples** and **Codes**. In the trial they are **Requests** and **Contacts**. Open each trial destination without a screen lock. The selected tab and the heading must agree. Access still requires the lock.

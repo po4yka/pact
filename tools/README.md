@@ -51,6 +51,7 @@ These files are Python unit tests. The `tools tests` check of the repo area runs
 | [fuzz.sh](fuzz.sh) | Runs each cargo-fuzz target for a fixed time (`docs/STATIC-ANALYSIS.md` §3.6): `tools/fuzz.sh <seconds per target>`. It needs the pinned nightly toolchain and cargo-fuzz 0.13.2. `PACT_FUZZ_TOOLCHAIN` selects a different installed toolchain name. The `rust-fuzz-smoke` CI job runs a short run on each pull request, and the scheduled `fuzz` job runs a long one |
 | [merge_xcstrings.py](merge_xcstrings.py) | Resolves the conflicts of iOS string catalogs by key and by language after `git rebase origin/main`. See [DESIGN.md §6.1](../docs/DESIGN.md#61-languages-and-formats) |
 | [ios_results.py](ios_results.py) | Checks Xcode test bundles and compares the test identities of the sanitizer configurations |
+| [android_foldables.py](android_foldables.py) | Runs the [Fold and Flip checks](../apps/android/README.md#foldable-screens) with the debug APKs and a temporary Android 37 emulator |
 | [android_sarif.py](android_sarif.py) | Prepares the Android Lint and detekt reports for GitHub code scanning. It sets paths relative to the repository in a copy of each report |
 | [keymint.py](keymint.py) | Runs the Android enrollment probe on a physical test device and writes a JSON report. See [ARCHITECTURE §17.4.1](../docs/ARCHITECTURE.md#1741-android-biometric-enrollment-and-the-vault-wrapping-key) for the operator steps and the separate vault check |
 

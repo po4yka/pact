@@ -26,6 +26,7 @@ SETUP = re.compile(
     r'|apps/ios/crash-reports\.sh'
     r'|xcrun simctl bootstatus "\$PACT_SIMULATOR_ID" -b'
     r'|test "\$ALL_PASSED" = true'
+    r'|sudo chown "\$\(id -u\)" /dev/kvm'
     r"|sudo xcode-select --switch /Applications/Xcode_[\d.]+\.app"
     rf"|curl --fail --silent --show-error --location --proto '=https' --output {QUOTED} (?:https://[\w./-]+|{QUOTED})"
     rf"|echo {QUOTED} \| sha256sum --check --strict -"

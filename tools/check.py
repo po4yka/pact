@@ -47,6 +47,8 @@ MIRI_FILTERS = (*MIRI_MODULES, " ".join(f"--skip {module}" for module in MIRI_MO
 NOT_IOS_INPUTS: tuple[str, ...] = ("apps/android/", "docs/", "fuzz/", ".claude/", ".codex/", ".github/workflows/")
 IOS_INPUTS_THERE: tuple[str, ...] = (".github/workflows/ios.yml", "apps/android/core/ffi/bindings/")
 CI_ONLY: dict[str, str] = {
+    'python3 ../../tools/check.py --foldables-scope >> "$GITHUB_OUTPUT"': "it selects emulator jobs for the CI event",
+    'python3 ../../tools/android_foldables.py "$PROFILE"': "it runs the CI matrix on disposable Android 37 devices",
     'python3 tools/check.py --ios-scope >> "$GITHUB_OUTPUT"': "it selects the iOS jobs from the merge commit of CI",
     "nm -D --defined-only --format=just-symbols target/debug/libpact_ffi.so"
     " | grep -E '^uniffi_pact_ffi_fn_.*_(securestorageprovider|vaultfilesprovider)(_|$)'"
@@ -226,7 +228,7 @@ AREA_PREFIXES: dict[str, tuple[str, ...]] = {
     "rust": ("crates/", "fuzz/", "protocol/", "Cargo.", "rust-toolchain.toml", "rustfmt.toml", "clippy.toml",
              "deny.toml", "supply-chain/", "tools/packaging/", "tools/compatibility/", "tools/fuzz.sh",
              "tools/workspace_dependencies.py"),
-    "android": ("apps/android/", "crates/pact-ffi/", "tools/android_sarif.py", ".github/workflows/android.yml"),
+    "android": ("apps/android/", "crates/pact-ffi/", "tools/android_sarif.py", "tools/android_foldables.py", ".github/workflows/android.yml"),
     "ios": ("apps/ios/", "crates/pact-ffi/", "tools/packaging/", "tools/ios_results.py", ".github/workflows/ios.yml"),
 }
 
@@ -252,6 +254,21 @@ def changed_paths(base: str) -> list[str]:
 
     merge_base = git("merge-base", base, "HEAD")[0]
     return git("diff", "--name-only", "--no-renames", merge_base) + git("ls-files", "--others", "--exclude-standard")
+
+
+def foldables_changed() -> bool:
+    """Compare the PR merge with its first parent, or the entire push with the previous main."""
+    base = "HEAD^1"
+    if os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+        base = os.environ.get("PUSH_BEFORE", "")
+        if not re.fullmatch("[a-f0-9]{40}", base) or base == "0" * 40:
+            return True
+    inputs = (
+        *AREA_PREFIXES["android"], "crates/", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml",
+        "tools/check.py", "tools/test_check.py", "tools/test_android_foldables.py",
+    )
+    difference = subprocess.run(["git", "diff", "--quiet", base, "HEAD", "--", *inputs], cwd=ROOT)
+    return difference.returncode != 0
 
 
 def needs_ios(paths: Sequence[str]) -> bool:
@@ -402,7 +419,11 @@ def main(argv: Sequence[str]) -> int:
     parser.add_argument("--slow", action="store_true")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--ios-scope", action="store_true", help="CI: print ios=true when HEAD needs the iOS jobs")
+    parser.add_argument("--foldables-scope", action="store_true", help="CI: select the Fold and Flip jobs")
     options = parser.parse_args(argv)
+    if options.foldables_scope:
+        print(f"foldables={str(foldables_changed()).lower()}")
+        return 0
     if options.ios_scope:
         pull_request = os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
         print(f"ios={str(not pull_request or needs_ios(changed_paths('HEAD^1'))).lower()}")
