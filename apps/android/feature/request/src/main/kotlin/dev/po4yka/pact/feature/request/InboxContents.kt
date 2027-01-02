@@ -2,7 +2,6 @@
 
 package dev.po4yka.pact.feature.request
 
-import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RecordStatus
@@ -100,10 +99,12 @@ internal class InboxContents(
         engine: PersistentRequests?,
         contact: SavedContact?,
     ): RequestRecord? {
-        val device = contact?.deviceId ?: return null
-        return engine?.history()?.firstOrNull {
-            !it.incoming && it.status == RecordStatus.Pending && it.deviceId == device
-        }
+        if (contact == null) return null
+        return engine?.history()?.waiting(contact)
+    }
+
+    private fun List<RequestRecord>.waiting(contact: SavedContact): RequestRecord? = firstOrNull {
+        !it.incoming && it.status == RecordStatus.Pending && it.deviceId == contact.deviceId
     }
 
     suspend fun accept(session: RequestSession, capsule: ByteArray): ResponseResult {
@@ -187,26 +188,22 @@ internal class InboxContents(
         added: String? = null,
         kept: NewContact? = null,
     ) {
-        val devices = engine.contacts()
-        val hasIdentity = devices.isNotEmpty() || engine.hasIdentity()
-        val current = if (requested == null) engine.contact() else null
-        val selected = devices.singleOrNull {
-            it.deviceId == (requested?.deviceId ?: current) && it.access != ContactAccess.Paused
-        }
-        val active = selected?.let { engine.select(it) }
-        val sent = active?.takeIf { it.pending }?.let { waitingRequest(engine, it.contact) }
+        val saved = engine.snapshot(requested)
+        val devices = saved.contacts
+        val active = saved.selected
+        val sent = active?.takeIf { it.pending }?.let { saved.history.waiting(it.contact) }
         clear(mutableState.value.historyCount)
         mutableBook.value =
             ContactBook(
                 devices,
                 active?.contact,
-                hasIdentity,
-                engine.remoteStage(),
+                devices.isNotEmpty() || saved.hasIdentity,
+                saved.remoteStage,
                 NewContact.of(devices, added) ?: kept?.takeIf { it.isIn(devices) },
-                engine.savedDevices(),
+                saved.devices,
             )
         if (active != null) resume(active, sent?.kind)
-        else if (selected != null)
+        else if (saved.paused)
             mutableState.update { it.copy(message = InboxMessage.RotationPending) }
     }
 

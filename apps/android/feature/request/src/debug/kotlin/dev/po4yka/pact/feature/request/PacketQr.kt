@@ -196,7 +196,7 @@ internal fun ShowPacket(
                 var sent = 0
                 while (showing) {
                     if (sent == RECHECK_FRAMES) {
-                        check(packet.contentEquals(model.awaitPacket(screen)))
+                        check(model.stillDelivers(screen, packet))
                         sent = 0
                     }
                     val next = withContext(qrContext) { radio.matrix(parts.next()) }
@@ -215,6 +215,23 @@ internal fun ShowPacket(
         QrImage(image, Modifier.size(240.dp))
         Text(stringResource(R.string.qr_send_help))
     }
+}
+
+/** Checks the packet between two code parts. Only a changed packet needs a full read. */
+internal suspend fun InboxModel.stillDelivers(
+    screen: RequestRoute.Send,
+    packet: ByteArray,
+): Boolean {
+    val engine = persistent
+    if (engine != null) {
+        var saved: ByteArray? = null
+        if (screen !== route.value || !launchExclusive { saved = engine.handoff() }) {
+            return false
+        }
+        task?.join()
+        if (packet.contentEquals(saved)) return screen === route.value
+    }
+    return packet.contentEquals(awaitPacket(screen))
 }
 
 @Composable

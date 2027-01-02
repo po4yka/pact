@@ -133,11 +133,33 @@ public class ResumedContact(
     public val pending: Boolean = outgoing != null,
 )
 
+/** The committed journal as the inbox shows it. */
+public data class JournalSnapshot(
+    public val contacts: ImmutableList<SavedContact>,
+    public val hasIdentity: Boolean,
+    public val remoteStage: String,
+    /** Every saved device, including blocked devices. */
+    public val devices: ImmutableList<SavedDevice>,
+    public val history: ImmutableList<RequestRecord>,
+    public val selected: ResumedContact?,
+    /** A receive key change stopped the selection. */
+    public val paused: Boolean,
+)
+
 /** The local identity, verified contacts and revocations of one journal. */
 public interface SavedDevices {
     public suspend fun hasIdentity(): Boolean
 
     public suspend fun contacts(): ImmutableList<SavedContact>
+
+    /** Reads the inbox and selects [requested], or the current contact without one. */
+    public suspend fun snapshot(requested: SavedContact? = null): JournalSnapshot
+
+    /**
+     * The exact bytes that the selected contact can still receive. A transfer in parts calls this
+     * between the parts, because it does not read the inbox.
+     */
+    public suspend fun handoff(): ByteArray?
 
     /** Returns null and clears the selection while a receive key change pauses requests. */
     public suspend fun select(contact: SavedContact): ResumedContact?
@@ -156,9 +178,6 @@ public interface SavedDevices {
     public suspend fun beginPairing()
 
     public suspend fun revoke(contact: SavedContact)
-
-    /** Every saved device, including blocked devices. */
-    public suspend fun savedDevices(): ImmutableList<SavedDevice>
 
     /** Deletes the record with its requests and history. Only a new pairing can add it again. */
     public suspend fun remove(device: SavedDevice)
@@ -181,8 +200,6 @@ public interface DraftRequests {
 
 /** Capability of a request engine with durable storage. The UI cannot change trust itself. */
 public interface PersistentRequests : RequestSession, SavedDevices, DraftRequests {
-    public suspend fun remoteStage(): String = ""
-
     public suspend fun cancelPending()
 
     public suspend fun history(): ImmutableList<RequestRecord>

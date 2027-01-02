@@ -52,6 +52,8 @@ class ManageDevicesTest {
             PersistentRequests by Directory(),
             DeviceEnrollment by unexpected<DeviceEnrollment>(),
             ArchiveOperations by unexpected<ArchiveOperations>() {
+            override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
             override suspend fun hasIdentity() = identity
 
             override suspend fun contacts() = contacts

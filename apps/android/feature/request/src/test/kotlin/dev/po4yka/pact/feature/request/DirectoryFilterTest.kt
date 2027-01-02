@@ -97,6 +97,8 @@ class DirectoryFilterTest {
         var delayHistory = false
         val session =
             object : PersistentRequests by directory {
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun history() =
                     withContext(NonCancellable) {
                         if (delayHistory) release.await()

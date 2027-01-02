@@ -296,6 +296,8 @@ class RevocationDialogTest {
     fun aLargeDirectoryKeepsTheLockVisibleAndPausedContactsUnavailable() {
         val directory =
             object : PersistentRequests by Directory() {
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun contacts() =
                     List(100) {
                             SavedContact(

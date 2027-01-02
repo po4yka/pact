@@ -120,9 +120,18 @@ internal class TrialRequestSession(
 
     override suspend fun hasIdentity(): Boolean = call { it.hasIdentity() }
 
-    override suspend fun remoteStage(): String = call { it.remoteStage() }
+    override suspend fun snapshot(requested: SavedContact?): JournalSnapshot = call {
+        it.inbox(requested) { signer.value.biometricKeyEnded() }
+            .also { value ->
+                value.selected?.review?.noteOpinion()
+            }
+    }
 
-    override suspend fun contacts(): ImmutableList<SavedContact> = call { it.savedContacts() }
+    override suspend fun handoff(): ByteArray? = call { it.handoff() }
+
+    override suspend fun contacts(): ImmutableList<SavedContact> = call {
+        it.snapshot(null).savedContacts()
+    }
 
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
         it.resumeContact(contact, signer.value::biometricKeyEnded)?.also { resumed ->
@@ -149,10 +158,6 @@ internal class TrialRequestSession(
     override suspend fun beginPairing() = call { it.beginPairing() }
 
     override suspend fun revoke(contact: SavedContact) = call { it.revoke(contact.id()) }
-
-    override suspend fun savedDevices(): ImmutableList<SavedDevice> = call { exchange ->
-        exchange.savedDevices().map { it.toModel() }.toImmutableList()
-    }
 
     override suspend fun remove(device: SavedDevice) = call { it.removeDevice(device.id()) }
 

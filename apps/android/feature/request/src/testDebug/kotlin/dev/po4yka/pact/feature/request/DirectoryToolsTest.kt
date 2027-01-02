@@ -67,9 +67,10 @@ class DirectoryToolsTest {
     private var input by mutableStateOf<IncomingTransfer?>(null)
     private val engine =
         object : PersistentRequests by directory, RemotePairing {
-            override suspend fun hasIdentity() = identity
+            override suspend fun snapshot(requested: SavedContact?) =
+                composed(requested).copy(remoteStage = stage, devices = directory.saved)
 
-            override suspend fun remoteStage() = stage
+            override suspend fun hasIdentity() = identity
 
             override suspend fun contacts() = contacts
 

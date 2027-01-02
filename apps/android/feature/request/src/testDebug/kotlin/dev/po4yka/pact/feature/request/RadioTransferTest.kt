@@ -102,6 +102,8 @@ class RadioTransferTest {
         var received: ByteArray? = null
         val engine =
             object : PersistentRequests by directory {
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun select(contact: SavedContact): ResumedContact {
                     directory.select(contact)
                     return ResumedContact(contact, full.copyOf(), null, null)

@@ -41,8 +41,13 @@ fn one_transaction_gives_every_field_of_a_screen() {
     assert_eq!(screen.tasks[0].kind, TrialRecoveryKind::ResendRequest);
     assert_eq!(screen.remote_stage, e.remote_stage().unwrap());
     assert_eq!(screen.devices.len(), 2);
+    assert_eq!(screen.current, Some(id));
+    assert!(screen.trust.is_empty());
+    assert!(screen.contacts.iter().all(|c| !c.introduced));
     assert_eq!(screen.selected.unwrap().outgoing, Some(packet.clone()));
-    assert!(e.snapshot(None).unwrap().selected.is_none());
+    let next = e.snapshot(None).unwrap();
+    assert!(next.selected.is_none());
+    assert_eq!(next.current, screen.current);
 }
 
 #[test]
@@ -52,7 +57,7 @@ fn a_key_change_pauses_the_contact_and_an_unknown_contact_fails() {
     a.open().start_rotation(id.clone(), a.native()).unwrap();
     let e = a.open();
     let screen = e.snapshot(Some(id)).unwrap();
-    assert!(screen.paused && screen.selected.is_none());
+    assert!(screen.paused && screen.selected.is_none() && screen.current.is_none());
     assert!(e.contact().unwrap().is_none());
     assert_eq!(e.snapshot(Some(vec![7; 32])).err(), Some(TrialError::Stale));
 }

@@ -51,7 +51,9 @@ class InboxModel(
     internal val persistent = session as? PersistentRequests
     private val mutableBook = MutableStateFlow<ContactBook?>(null)
     internal val book = mutableBook.asStateFlow()
-    private var task: Job? = null
+    internal var task: Job? = null
+        private set
+
     private var busy = false
     private val mutableSending = MutableStateFlow(false)
 

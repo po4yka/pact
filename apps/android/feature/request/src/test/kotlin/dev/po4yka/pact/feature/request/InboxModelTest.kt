@@ -18,6 +18,7 @@ import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.SavedContact
 import dev.po4yka.pact.core.ffi.SignedAnswer
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -322,6 +323,8 @@ class InboxModelTest {
         val historyReady = CompletableDeferred<Unit>()
         val engine =
             object : PersistentRequests by directory {
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun history() =
                     directory.history().also { if ("review" in session.calls) historyReady.await() }
             }

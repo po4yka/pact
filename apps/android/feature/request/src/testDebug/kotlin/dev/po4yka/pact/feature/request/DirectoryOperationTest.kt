@@ -42,6 +42,8 @@ class DirectoryOperationTest {
         var devices = directory.contacts()
         val engine =
             object : PersistentRequests by directory {
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun contacts() = devices
             }
         val model = InboxModel(engine, this, authorizeDirectory = { true })
@@ -92,6 +94,8 @@ class DirectoryOperationTest {
         var paused = false
         val engine =
             object : PersistentRequests by directory {
+                override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                 override suspend fun select(contact: SavedContact): ResumedContact? {
                     if (paused && contact === directory.first) {
                         directory.beginPairing()

@@ -253,6 +253,8 @@ class InboxTaskTest {
         val model =
             inbox(
                 object : PersistentRequests by directory {
+                    override suspend fun snapshot(requested: SavedContact?) = composed(requested)
+
                     override suspend fun history() =
                         persistentListOf(
                             sentRecord(RequestKind.ContactCheck, directory.second),
