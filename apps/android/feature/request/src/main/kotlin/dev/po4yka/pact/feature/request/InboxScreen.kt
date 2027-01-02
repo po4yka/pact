@@ -86,8 +86,6 @@ internal fun InboxScreen(
     InboxPanes(
         durable && hasDevices,
         list,
-        modifier,
-        topBar = { InboxBar(state.historyCount, actions, directory, durable) },
         primary = { split ->
             state.message?.let {
                 item { MessageText(it, contactLabel, durable, state.opensAt) }
@@ -105,17 +103,20 @@ internal fun InboxScreen(
             if (!durable) endSessionAction(actions.endSession, state.holdsSession, false)
         },
         secondaryContent = if (directory) detail else tools,
-    )
+        modifier = modifier,
+    ) {
+        InboxBar(state.historyCount, actions, directory, durable)
+    }
 }
 
 @Composable
 private fun InboxPanes(
     canSplit: Boolean,
     list: LazyListState,
-    modifier: Modifier = Modifier,
-    topBar: @Composable () -> Unit,
     primary: LazyListScope.(Boolean) -> Unit,
     secondaryContent: (LazyListScope.() -> Unit)?,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
 ) {
     val secondary = rememberLazyListState()
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -127,7 +128,7 @@ private fun InboxPanes(
         SinglePane(fold = if (panes == null) fold else null) {
             Scaffold(
                 contentWindowInsets = WindowInsets.safeDrawing,
-                topBar = topBar,
+                topBar = content,
             ) { padding ->
                 Row(Modifier.fillMaxSize()) {
                     LazyColumn(
