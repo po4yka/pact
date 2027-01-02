@@ -137,7 +137,7 @@
 
     struct EmergencyRecovery: View {
         let scanner: PairingScanner
-        @State private var scanning = false
+        @State private var scanning: ScanSession?
         @State private var record: EmergencyRecord?
         @State private var document: TransferFile?
         @State private var confirm = false
@@ -177,11 +177,11 @@
                 DirectoryRow(
                     title: requestsText("Scan emergency copy"),
                     symbol: "qrcode.viewfinder"
-                ) { scanning = true }
-                .sheet(isPresented: $scanning) {
+                ) { scanning = ScanSession(.emergency) }
+                .sheet(item: $scanning) { session in
                     QrScan(
                         scanner: scanner,
-                        kind: .emergency,
+                        session: session,
                         instruction: requestsText(
                             "Scan each printed code once. Scanning does not revoke a device."
                         )

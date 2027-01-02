@@ -50,6 +50,8 @@ struct ApprovalConfirmationContent: View {
     private let callerAdvice: Bool
     private let now: Date?
     @State private var isProtected: Bool
+    @Environment(\.dynamicTypeSize) private var size
+    @State private var place = ReadingPlace()
     @State private var activations = 0
 
     init(
@@ -78,6 +80,7 @@ struct ApprovalConfirmationContent: View {
                     .font(.title2.bold()).accessibilityAddTraits(.isHeader)
             }
             RequesterIdentity(review: review)
+                .readingRow(.start, in: place)
                 .accessibilityIdentifier("confirm.requester")
             Text(sentence)
             if case .claimConfirmation = review.terms {
@@ -100,7 +103,9 @@ struct ApprovalConfirmationContent: View {
 
     private var confirmationTitle: LocalizedStringResource {
         switch review.terms {
-        case .claimConfirmation: return requestsText("Confirm request")
+        case .claimConfirmation:
+            return size.isAccessibilitySize
+                ? requestsText("Confirmation") : requestsText("Confirm request")
         case .paymentOpinion: return review.terms.intent.title
         default: return requestsText("Confirm your approval")
         }
@@ -143,10 +148,10 @@ struct ApprovalConfirmationContent: View {
         NavigationStack {
             List {
                 summary
-                TermsSection(terms: review.terms)
+                TermsSection(terms: review.terms, place: place)
                 ordinaryKeyWarning
                 if callerAdvice {
-                    CallerAdviceSection()
+                    CallerAdviceSection(place: place)
                 }
                 Section {
                     VStack(spacing: 12) {
@@ -158,11 +163,15 @@ struct ApprovalConfirmationContent: View {
                         .disabled(isProtected)
                         .accessibilityIdentifier("confirm.approve")
                     }
+                    .readingRow(.decision, in: place)
                     .controlSize(.large)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                 }
             }
+            .modifier(place)
+            .readingPane()
+            .keepsNavigationActionsVisible()
             .navigationTitle(Text(confirmationTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

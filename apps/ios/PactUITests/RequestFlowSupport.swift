@@ -51,7 +51,7 @@ extension RequestFlowTesting {
         arguments += extra
         app.launchArguments = arguments
         app.launch()
-        let requests = app.tabBars.buttons.element(boundBy: 1)
+        let requests = app.tab(.requests)
         XCTAssertTrue(requests.waitForExistence(timeout: Self.timeout))
         requests.tap()
         return app

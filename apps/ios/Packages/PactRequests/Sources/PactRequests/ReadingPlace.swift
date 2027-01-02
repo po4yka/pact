@@ -4,7 +4,8 @@ import SwiftUI
 
 /// Declaration order is reading order within a review or a comparison.
 enum ReadingRow: Comparable, Hashable {
-    case start, question, term(Int), deadline, freshness, keyStatus, transfer, prompts, decision
+    case start, question, opinion, term(Int), deadline, freshness, keyStatus, transfer, prompts
+    case caller, decision
     case code(Int)
 }
 
@@ -24,19 +25,21 @@ struct ReadingPlace: ViewModifier {
     }
 
     fileprivate let rows = Rows()
-    @State private var width: CGFloat = 0
+    @State private var size = CGSize.zero
 
     func body(content: Content) -> some View {
         ScrollViewReader { reader in
             content
-                .onGeometryChange(for: CGFloat.self) {
-                    $0.size.width
+                .onGeometryChange(for: CGSize.self) {
+                    $0.size
                 } action: { old, new in
-                    guard old > 0, new > 0 else { return }
+                    guard old.width > 0, old.height > 0, new.width > 0, new.height > 0 else {
+                        return
+                    }
                     rows.resize()
-                    width = new
+                    size = new
                 }
-                .task(id: width) {
+                .task(id: size) {
                     guard let target = rows.pending else { return }
                     try? await Task.sleep(for: .milliseconds(300))
                     guard !Task.isCancelled else { return }

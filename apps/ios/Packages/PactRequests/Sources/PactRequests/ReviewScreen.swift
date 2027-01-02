@@ -135,12 +135,13 @@ struct ReviewContent: View {
                     .readingRow(.question, in: place)
                 if case .paymentOpinion = review.terms {
                     Text(requestsText("Your answer is an opinion. It gives no permission to pay."))
+                        .readingRow(.opinion, in: place)
                 }
             }
             TermsSection(terms: review.terms, place: place)
             beforeYouDecide
             if callerAdvice {
-                CallerAdviceSection()
+                CallerAdviceSection(place: place)
             }
             Section {
                 DecisionBar(
@@ -155,6 +156,7 @@ struct ReviewContent: View {
             }
         }
         .modifier(place)
+        .readingPane()
         .navigationTitle(Text(requestsText("Review request")))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)

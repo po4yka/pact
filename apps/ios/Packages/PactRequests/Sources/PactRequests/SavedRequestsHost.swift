@@ -71,7 +71,7 @@ private struct DirectoryScreen: View {
         @State private var manage = false
         @State private var details: Data?
         @State private var remote: RemoteEditor?
-        @State private var archive = false
+        @State private var archive: ArchiveSession?
         @State private var search = DirectorySearch()
     #endif
 
@@ -94,9 +94,9 @@ private struct DirectoryScreen: View {
                 if model.snapshot != nil { FingerprintSheet(open: open) { enlarged = nil } }
             }
             #if DEBUG
-                .sheet(isPresented: $archive) {
+                .sheet(item: $archive) { session in
                     if model.snapshot != nil {
-                        ArchivePanel(model: model, showRequests: showRequests)
+                        ArchivePanel(model: model, showRequests: showRequests, session: session)
                     }
                 }
                 .sheet(isPresented: $circle) {
@@ -122,7 +122,8 @@ private struct DirectoryScreen: View {
                 guard locked else { return }
                 SharePresenter.dismiss()
                 #if DEBUG
-                    remote = nil; devices = false; archive = false; circle = false
+                    archive?.retire()
+                    remote = nil; devices = false; archive = nil; circle = false
                     tasks = false; details = nil; manage = false
                 #endif
                 revoking = nil; preparing = false; history = false;
@@ -174,7 +175,9 @@ private struct DirectoryScreen: View {
                     showRequests: showRequests,
                     openDevices: { devices = true },
                     openCircle: { circle = true },
-                    openArchive: { archive = true },
+                    openArchive: {
+                        archive = ArchiveSession(restores: model.snapshot?.hasIdentity == false)
+                    },
                     close: { manage = false }
                 )
             }

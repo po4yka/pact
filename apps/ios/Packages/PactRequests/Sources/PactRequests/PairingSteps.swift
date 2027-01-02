@@ -47,31 +47,38 @@ struct PairingScanStep: View {
                     .hidden()
             }
         } else {
-            VStack(spacing: 0) {
-                scanner.make(request)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .accessibilityIdentifier("pairing.camera")
-                if !scannerUnavailable {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 12) {
-                            title
-                            scanText
-                            Text(requestsText("Keep the camera on the code."))
-                            ScanProgress(
-                                accepted: Set(0..<(model.progress?.read ?? 0)),
-                                total: model.progress?.total
-                            )
-                            .accessibilityIdentifier("pairing.progress")
+            GeometryReader { proxy in
+                let panels = PairingPanels(proxy)
+                let layout = panels?.layout ?? AnyLayout(VStackLayout(spacing: 0))
+                layout {
+                    scanner.make(request)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(width: panels?.firstWidth, height: panels?.firstHeight)
+                        .accessibilityIdentifier("pairing.camera")
+                    if !scannerUnavailable {
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 12) {
+                                title
+                                scanText
+                                Text(requestsText("Keep the camera on the code."))
+                                ScanProgress(
+                                    accepted: Set(0..<(model.progress?.read ?? 0)),
+                                    total: model.progress?.total
+                                )
+                                .accessibilityIdentifier("pairing.progress")
+                            }
+                            .font(.body)
+                            .foregroundStyle(Color(uiColor: .label))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding()
                         }
-                        .font(.body)
-                        .foregroundStyle(Color(uiColor: .label))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding()
+                        .frame(maxHeight: panels == nil ? min(280, proxy.size.height / 2) : nil)
+                        .fixedSize(horizontal: false, vertical: panels == nil)
+                        .frame(width: panels?.secondWidth, height: panels?.secondHeight)
+                        .background(Color(uiColor: .systemBackground))
                     }
-                    .frame(maxHeight: 280)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .background(Color(uiColor: .systemBackground))
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
     }

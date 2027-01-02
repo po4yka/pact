@@ -170,7 +170,7 @@ extension ApprovalError {
         case .timedOut: requestsText("The system prompt closed after its time limit. Try again.")
         case .authorizationUnavailable:
             requestsText(
-                "This device cannot confirm your identity now. Check the passcode and Face ID in Settings, then try again."
+                "This device cannot confirm your identity now. Check the passcode and Face ID or Touch ID in Settings, then try again."
             )
         case .authenticationFailed:
             requestsText("The device could not confirm your identity. Try again.")

@@ -53,6 +53,7 @@
                     membership
                 }
                 .disabled(model.busy || reading)
+                .readingPane()
                 .navigationTitle(Text(requestsText("Trust circle")))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

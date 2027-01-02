@@ -175,6 +175,7 @@ CHECKS: tuple[Check, ...] = (
     Check("ios", "format", "apps/ios/format.sh --check", ci=_same("apps/ios/format.sh --check")),
     Check("ios", "SwiftLint", "apps/ios/lint.sh", ci=_same("apps/ios/lint.sh")),
     Check("ios", "SwiftLint analyzer", "apps/ios/analyze.sh", ci=_same("apps/ios/analyze.sh")),
+    Check("ios", "iPhone Duo", "apps/ios/duo.sh", slow=True, ci=_same("apps/ios/duo.sh")),
     Check("ios", "Enhanced Security", "apps/ios/check-enhanced-security.sh", slow=True,
           ci=_same("apps/ios/check-enhanced-security.sh")),
     Check("ios", "application and package tests", "apps/ios/test.sh", slow=True, ci=_same("apps/ios/test.sh")),

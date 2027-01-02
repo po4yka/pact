@@ -34,7 +34,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         openVaultIfNeeded(app)
-        let tab = app.tabBars.buttons["Vault"]
+        let tab = app.tab(.vault)
         XCTAssertTrue(tab.waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(tab.isSelected)
         XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: Self.timeout))
@@ -71,7 +71,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
             XCTAssertFalse(app.buttons["Create vault"].exists)
         }
         XCTAssertFalse(app.buttons["Rotate encryption key"].exists)
-        app.tabBars.buttons["Settings"].tap()
+        app.tab(.settings).tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: Self.timeout))
         tab.tap()
         XCTAssertTrue(app.buttons[title].waitForExistence(timeout: Self.timeout))
@@ -82,7 +82,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         openVaultIfNeeded(app)
-        app.tabBars.buttons["Settings"].tap()
+        app.tab(.settings).tap()
         let diagnostics = app.buttons["Diagnostics"]
         XCTAssertTrue(diagnostics.waitForExistence(timeout: Self.timeout))
         diagnostics.tap()
@@ -211,7 +211,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         app.launchArguments = [Self.fakeCoreArgument]
         app.launch()
         openVaultIfNeeded(app)
-        let about = app.tabBars.buttons["Settings"]
+        let about = app.tab(.settings)
         XCTAssertTrue(about.waitForExistence(timeout: Self.timeout))
         about.tap()
         app.buttons["About Pact"].tap()

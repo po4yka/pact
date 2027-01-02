@@ -66,7 +66,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         let app = guide("create")
         let start = app.buttons["See an example"]
         XCTAssertTrue(start.waitForExistence(timeout: 15))
-        XCTAssertFalse(app.tabBars.firstMatch.exists)
+        for tab in AppTab.allCases { XCTAssertFalse(app.tab(tab).exists) }
         capture(app, name: "welcome")
         try Self.audit(app, for: .all) { _ in false }
         start.tap()
@@ -85,7 +85,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         try Self.audit(app, for: .all) { _ in false }
         practice.tap()
         XCTAssertTrue(app.buttons["All rows match"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.tabBars.buttons["Codes"].isSelected)
+        XCTAssertTrue(app.tab(.contacts).isSelected)
         app.buttons["practice.finish"].tap()
         XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["How Pact works"].waitForExistence(timeout: 5))
@@ -125,7 +125,7 @@ nonisolated final class PracticeUITests: XCTestCase {
     func testCodeRowsKeepTheirSpacingAndReadingAfterAChoice() {
         continueAfterFailure = false
         let app = guide("resume")
-        let contacts = app.tabBars.buttons["Codes"]
+        let contacts = app.tab(.contacts)
         XCTAssertTrue(contacts.waitForExistence(timeout: 15))
         contacts.tap()
         let rows = (1...4).map { "Row \($0)" }
@@ -175,10 +175,10 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertTrue(sample.waitForExistence(timeout: 5))
         sample.tap()
         XCTAssertTrue(app.buttons["Request declined"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.tabBars.buttons["Requests"].isSelected)
+        XCTAssertTrue(app.tab(.requests).isSelected)
         app.buttons["practice.finish"].tap()
         XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: 5))
-        app.tabBars.buttons["Settings"].tap()
+        app.tab(.settings).tap()
         app.buttons["Read a sample reply"].tap()
         app.buttons["Request declined"].tap()
         app.buttons["Open requests"].tap()
@@ -191,7 +191,7 @@ nonisolated final class PracticeUITests: XCTestCase {
     func testRecoveryGuideOpensContactsWithoutBypassingTheScreenLock() {
         continueAfterFailure = false
         let app = guide("unlock", extra: ["-PactUITestTrial", "noPasscode"])
-        let settings = app.tabBars.buttons["Settings"]
+        let settings = app.tab(.settings)
         XCTAssertTrue(settings.waitForExistence(timeout: 15))
         settings.tap()
         let guide = app.descendants(matching: .any)["phone.loss"].firstMatch
@@ -207,7 +207,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertTrue(
             app.descendants(matching: .any)["requests.passcode"].waitForExistence(timeout: 5)
         )
-        XCTAssertTrue(app.tabBars.buttons["Contacts"].isSelected)
+        XCTAssertTrue(app.tab(.contacts).isSelected)
     }
 
     /// The currency moves below a long amount. The input must continue in the same field.
@@ -220,14 +220,16 @@ nonisolated final class PracticeUITests: XCTestCase {
         ]
         app.launch()
         openVaultIfNeeded(app)
-        let requests = app.tabBars.buttons["Examples"]
+        let requests = app.tab(.requests)
         XCTAssertTrue(requests.waitForExistence(timeout: 10))
         requests.tap()
         let preview = app.buttons["requests.preview"]
         XCTAssertTrue(preview.waitForExistence(timeout: 8))
         preview.tap()
         let review = app.buttons["Review request"]
-        XCTAssertTrue(review.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.textFields["Amount"].waitForExistence(timeout: 8))
+        for _ in 0..<4 where !review.isHittable { app.swipeUp() }
+        XCTAssertTrue(review.wait(for: \.isHittable, toEqual: true, timeout: 8))
         capture(app, name: "payment-form")
         review.tap()
         let error = app.staticTexts["payment.error.currency"]
@@ -248,7 +250,9 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(currency.frame.minY, amount.frame.maxY)
         capture(app, name: "payment-long-amount")
         XCTAssertFalse(app.buttons["Sign the request"].exists)
-        app.buttons["Cancel"].tap()
+        let cancel = app.buttons["Cancel"]
+        XCTAssertTrue(cancel.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        cancel.tap()
         XCTAssertTrue(preview.waitForExistence(timeout: 8))
     }
 
@@ -261,9 +265,8 @@ nonisolated final class PracticeUITests: XCTestCase {
         ]
         app.launch()
         openVaultIfNeeded(app)
-        let tabs = app.tabBars.buttons
-        XCTAssertTrue(tabs["Хранилище"].waitForExistence(timeout: 15))
-        tabs["Примеры"].tap()
+        XCTAssertTrue(app.tab(.vault).waitForExistence(timeout: 15))
+        app.tab(.requests).tap()
         XCTAssertTrue(app.buttons["Запрос отклонён"].waitForExistence(timeout: 10))
         capture(app, name: "requests")
         try auditInClearView(app)
@@ -282,7 +285,7 @@ nonisolated final class PracticeUITests: XCTestCase {
             app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Верно")).firstMatch
                 .waitForExistence(timeout: 5)
         )
-        tabs["Коды"].tap()
+        app.tab(.contacts).tap()
         let equal = app.buttons["Все строки совпадают"]
         XCTAssertTrue(equal.waitForExistence(timeout: 5))
         capture(app, name: "contacts")
@@ -298,7 +301,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         try audit(app, feedback: comparison)
         app.buttons["Новые коды"].tap()
         XCTAssertTrue(equal.waitForExistence(timeout: 5))
-        tabs["Настройки"].tap()
+        app.tab(.settings).tap()
         checkLocalGuide(app)
         app.buttons["О Pact"].tap()
         XCTAssertTrue(app.staticTexts["Криптографические профили"].waitForExistence(timeout: 10))
@@ -318,7 +321,7 @@ extension PracticeUITests {
         ]
         app.launch()
         openVaultIfNeeded(app)
-        let codes = app.tabBars.buttons["Коды"]
+        let codes = app.tab(.contacts)
         XCTAssertTrue(codes.waitForExistence(timeout: 15))
         codes.tap()
         let first = app.buttons["Строка 1"]
@@ -332,7 +335,7 @@ extension PracticeUITests {
     func testClosingAnExerciseReturnsToSettings() {
         continueAfterFailure = false
         let app = guide("unlock")
-        let settings = app.tabBars.buttons["Settings"]
+        let settings = app.tab(.settings)
         XCTAssertTrue(settings.waitForExistence(timeout: 15))
         settings.tap()
         for action in ["Compare sample codes", "Read a sample reply"] {
@@ -351,7 +354,7 @@ extension PracticeUITests {
     func testSettingsCanReplayAndDismissTheExampleWithoutOpeningTheVault() {
         continueAfterFailure = false
         let app = guide("unlock")
-        let settings = app.tabBars.buttons["Settings"]
+        let settings = app.tab(.settings)
         XCTAssertTrue(settings.waitForExistence(timeout: 15))
         settings.tap()
         let replay = app.buttons["settings.welcome"]

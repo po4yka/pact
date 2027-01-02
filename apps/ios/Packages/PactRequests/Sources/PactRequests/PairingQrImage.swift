@@ -4,6 +4,7 @@ public import CoreGraphics
 import CoreImage
 import CoreImage.CIFilterBuiltins
 import Foundation
+import PactDesign
 import SwiftUI
 
 /// The modules of one QR code: CoreImage `CIQRCodeGenerator`, error
@@ -183,22 +184,14 @@ struct PairingQrImage: View {
     /// Keep the quiet zone on one side of an active division. A hinge can
     /// be a line of zero width, so a rectangle intersection is not enough.
     static func pane(in bounds: CGRect, avoiding fold: CGRect) -> CGRect {
-        let vertical = fold.height > fold.width
-        let start = vertical ? fold.minX - bounds.minX : fold.minY - bounds.minY
-        let end = vertical ? bounds.maxX - fold.maxX : bounds.maxY - fold.maxY
-        guard start > 0, end > 0 else { return bounds }
-        let edge: CGRectEdge = vertical ? .minXEdge : .minYEdge
-        if start >= end {
-            return bounds.divided(atDistance: start, from: edge).slice
-        }
-        return bounds.divided(atDistance: end, from: vertical ? .maxXEdge : .maxYEdge).slice
+        readingArea(in: bounds, avoiding: fold)
     }
 
     /// The largest side in points that is a whole number of device pixels
     /// for each module.
     static func side(available: CGFloat, pixels: Int, displayScale: CGFloat) -> CGFloat {
         guard pixels > 0, displayScale > 0 else { return 0 }
-        let multiple = max(1, Int(available * displayScale) / pixels)
+        let multiple = max(0, Int(available * displayScale) / pixels)
         return CGFloat(multiple * pixels) / displayScale
     }
 }

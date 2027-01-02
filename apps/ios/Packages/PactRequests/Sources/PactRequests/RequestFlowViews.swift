@@ -311,10 +311,7 @@ struct DecisionFailureView: View {
         case .cancelled:
             requestsText("The system prompt was canceled. Try again when you are ready.")
         case .timedOut: requestsText("The system prompt closed after its time limit. Try again.")
-        case .authorizationUnavailable:
-            requestsText(
-                "This device cannot confirm your identity now. Check the passcode and Face ID in Settings, then try again."
-            )
+        case .authorizationUnavailable: error.journalMessage
         case .internalFailure:
             requestsText("Pact had an internal error. Try again. If it repeats, restart Pact.")
         case .authenticationFailed:

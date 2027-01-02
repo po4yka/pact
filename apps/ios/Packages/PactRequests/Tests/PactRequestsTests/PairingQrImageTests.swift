@@ -21,6 +21,12 @@ struct PairingQrImageTests {
         #expect(PairingQrImage.pane(in: bounds, avoiding: vertical).maxX == 450)
         #expect(PairingQrImage.pane(in: bounds, avoiding: horizontal).minY == 120)
         #expect(PairingQrImage.pane(in: bounds, avoiding: .zero) == bounds)
+        let edge = CGRect(x: -5, y: 0, width: 15, height: 360)
+        #expect(PairingQrImage.pane(in: bounds, avoiding: edge).minX == 10)
+        let outside = CGRect(x: 450, y: 500, width: 0, height: 360)
+        #expect(PairingQrImage.pane(in: bounds, avoiding: outside) == bounds)
+        let lower = CGRect(x: 0, y: 350, width: 900, height: 20)
+        #expect(PairingQrImage.pane(in: bounds, avoiding: lower).maxY == 350)
     }
 
     private struct Vectors: Decodable {
@@ -94,7 +100,8 @@ struct PairingQrImageTests {
         let side = PairingQrImage.side(available: 300, pixels: 61, displayScale: 3)
         #expect(Int((side * 3).rounded()) == 61 * 14)
         let smallest = PairingQrImage.side(available: 10, pixels: 61, displayScale: 3)
-        #expect(Int((smallest * 3).rounded()) == 61)
+        #expect(smallest == 0)
+        #expect(PairingQrImage.side(available: 21, pixels: 61, displayScale: 3) == 61.0 / 3)
         #expect(PairingQrImage.side(available: 300, pixels: 0, displayScale: 3) == 0)
     }
 }

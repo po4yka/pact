@@ -81,11 +81,12 @@ struct FingerprintPasteSection: View {
 /// green, because another person can change a code in a message (docs/DESIGN.md §4).
 struct FingerprintComparisonScreen: View {
     let open: OpenFingerprint
+    @State private var place = ReadingPlace()
     let close: () -> Void
 
     var body: some View {
         List {
-            Section { FingerprintOwner(contact: open.contact) }
+            Section { FingerprintOwner(contact: open.contact).readingRow(.start, in: place) }
             if case .compared(let comparison) = open.pasted {
                 Section { StatusView(comparison.status).statusRow() }
                     .accessibilityIdentifier("fingerprint.compare.result")
@@ -97,11 +98,14 @@ struct FingerprintComparisonScreen: View {
                             pasted: comparison.pasted[index],
                             allMatch: comparison.differentRows.isEmpty
                         )
+                        .readingRow(.code(index), in: place)
                     }
                 }
             }
             FingerprintPasteSection(open: open, title: requestsText("Compare a different code"))
         }
+        .modifier(place)
+        .readingPane()
         .tint(Color(uiColor: .label))
         .navigationTitle(Text(requestsText("Compare codes")))
         .navigationBarTitleDisplayMode(.inline)
