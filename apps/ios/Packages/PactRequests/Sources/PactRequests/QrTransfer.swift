@@ -87,7 +87,7 @@
                 while !Task.isCancelled {
                     frame = try parts.next()
                     try await Task.sleep(for: PairingModel.partInterval)
-                    guard await model.delivery(kind) == packet, !Task.isCancelled else {
+                    guard await model.stillDelivers(kind, packet), !Task.isCancelled else {
                         frame = nil
                         failed = true
                         return

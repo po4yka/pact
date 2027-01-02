@@ -59,6 +59,8 @@
             return try await base.perform(action, reason: reason)
         }
 
+        func handoff() async throws -> Data? { try await base.handoff() }
+
         func portable(
             _ action: PortableAction,
             deviceName: String?,

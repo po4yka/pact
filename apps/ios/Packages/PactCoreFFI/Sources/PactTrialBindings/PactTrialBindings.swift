@@ -1317,6 +1317,18 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func contacts() throws  -> [TrialContact]
 
     /**
+     * Returns the exact bytes that the selected contact can still receive: the
+     * pending request or the committed reply. Returns nothing after the
+     * deadline, a cancellation or a key change. A transfer in parts uses this
+     * between the parts.
+     *
+     * # Errors
+     *
+     * Fails on a lock or stale storage.
+     */
+    func handoff() throws  -> Data?
+
+    /**
      * Whether this device has an identity for a portable self-revocation.
      * Local distrust of the last contact does not retire the local identity.
      *
@@ -2505,6 +2517,25 @@ open func contacts()throws  -> [TrialContact]  {
     return try  FfiConverterSequenceTypeTrialContact.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
     uniffi_pact_trial_fn_method_trialexchange_contacts(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Returns the exact bytes that the selected contact can still receive: the
+     * pending request or the committed reply. Returns nothing after the
+     * deadline, a cancellation or a key change. A transfer in parts uses this
+     * between the parts.
+     *
+     * # Errors
+     *
+     * Fails on a lock or stale storage.
+     */
+open func handoff()throws  -> Data?  {
+    return try  FfiConverterOptionData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_handoff(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -11786,6 +11817,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_contacts() != 14710) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_handoff() != 8473) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_has_identity() != 32097) {

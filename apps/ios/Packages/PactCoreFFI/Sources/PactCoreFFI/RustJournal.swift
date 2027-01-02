@@ -55,6 +55,10 @@
             try await run { try $0.remoteStage() }
         }
 
+        func handoff() async throws(TrialFailure) -> Data? {
+            try await run { try $0.handoff() }
+        }
+
         func requestAction(_ terms: ApprovalTerms) async throws(TrialFailure) -> Data {
             try await run { exchange in
                 let value: TrialReviewTerms

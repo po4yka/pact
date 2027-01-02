@@ -533,8 +533,10 @@ fn managed_change_allows_only_the_delayed_reply_for_an_old_pending_request() {
         .unwrap();
     a.open().start_device_rotation(false).unwrap();
     rotate(&a, &b, &ab);
-    let waiting = a.open().select(ab.clone()).unwrap();
+    let e = a.open();
+    let waiting = e.select(ab.clone()).unwrap();
     assert!(waiting.pending && waiting.outgoing.is_none());
+    assert_eq!(e.handoff().unwrap(), None);
     let tasks = a.open().recovery_tasks().unwrap();
     assert_eq!(tasks.len(), 1);
     assert_eq!(tasks[0].kind, crate::TrialRecoveryKind::AwaitReply);

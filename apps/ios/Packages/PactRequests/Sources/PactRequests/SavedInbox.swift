@@ -23,6 +23,8 @@ public protocol JournalSession: PairingSession, PaymentSession {
     #endif
     /// Serializes a typed command with the other operations of this session.
     func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot
+    /// The exact bytes that the selected contact can still receive, or nothing.
+    func handoff() async throws -> Data?
 }
 
 /// Keeps only a view of the committed journal. A lock invalidates late calls.

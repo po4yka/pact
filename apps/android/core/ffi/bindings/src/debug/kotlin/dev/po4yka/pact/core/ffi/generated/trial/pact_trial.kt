@@ -991,6 +991,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_contacts(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_handoff(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_has_identity(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_history(
@@ -1224,6 +1226,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_clear_history(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_contacts(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_handoff(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_has_identity(`ptr`: Long,uniffi_out_err: Pointer,
     ): Byte
@@ -1645,6 +1649,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_contacts() and 0xFFFF) != 14710) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_handoff() and 0xFFFF) != 8473) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_has_identity() and 0xFFFF) != 32097) {
@@ -3081,6 +3088,18 @@ public interface TrialExchangeInterface {
      * Fails on lock, stale storage or invalid pins.
      */
     fun `contacts`(): List<TrialContact>
+
+    /**
+     * Returns the exact bytes that the selected contact can still receive: the
+     * pending request or the committed reply. Returns nothing after the
+     * deadline, a cancellation or a key change. A transfer in parts uses this
+     * between the parts.
+     *
+     * # Errors
+     *
+     * Fails on a lock or stale storage.
+     */
+    fun `handoff`(): kotlin.ByteArray?
 
     /**
      * Whether this device has an identity for a portable self-revocation.
@@ -4549,6 +4568,30 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
     callWithHandle {
     uniffiRustCallWithError(TrialException) { _status ->
     UniffiLib.uniffi_pact_trial_fn_method_trialexchange_contacts(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Returns the exact bytes that the selected contact can still receive: the
+     * pending request or the committed reply. Returns nothing after the
+     * deadline, a cancellation or a key change. A transfer in parts uses this
+     * between the parts.
+     *
+     * # Errors
+     *
+     * Fails on a lock or stale storage.
+     */
+    @Throws(TrialException::class)override fun `handoff`(): kotlin.ByteArray? {
+            return FfiConverterOptionalByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_handoff(
         it,
         _status)
 }
