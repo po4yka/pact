@@ -29,9 +29,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.SinglePane
+import dev.po4yka.pact.core.designsystem.WindowDialog
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RemoteCommand
 import dev.po4yka.pact.core.ffi.RemotePairing
@@ -87,31 +86,25 @@ private fun RemoteDialog(
     close: () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    Dialog(
-        onDismissRequest = close,
-        properties =
-            DialogProperties(
-                usePlatformDefaultWidth = false,
-                securePolicy = SecureFlagPolicy.SecureOn,
-            ),
-    ) {
-        ProtectWindow()
-        Surface(Modifier.fillMaxSize()) {
-            Column(
-                Modifier.safeDrawingPadding()
-                    .imePadding()
-                    .padding(horizontal = 20.dp)
-                    .sensitiveData(),
-            ) {
-                key(state) {
-                    Column(
-                        Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        content()
+    WindowDialog(close) { fold ->
+        SinglePane(fold = fold) {
+            Surface(Modifier.fillMaxSize()) {
+                Column(
+                    Modifier.safeDrawingPadding()
+                        .imePadding()
+                        .padding(horizontal = 20.dp)
+                        .sensitiveData(),
+                ) {
+                    key(state) {
+                        Column(
+                            Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            content()
+                        }
                     }
+                    TransferButton(R.string.remote_later, close)
                 }
-                TransferButton(R.string.remote_later, close)
             }
         }
     }

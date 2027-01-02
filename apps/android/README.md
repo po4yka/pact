@@ -30,6 +30,12 @@ The [local journal](../../docs/USER-GUIDE.md#local-journal-and-diagnostics) is a
 
 Select **Settings** → **About Pact** to see how Pact uses each profile.
 
+### Foldable screens
+
+Pact uses the fold bounds that Android reports for the app window. In book mode, each list and its details can use a separate side. The vault, profiles and trial directory use one side if either pane is too narrow. In tabletop mode the navigation bar stays at the bottom. QR codes and the camera preview use one side. Instructions and actions use the other side if there is space.
+
+Changing the window size keeps the active task. A change that stops the activity still locks the vault. If the screen turns off, the trial session ends. If two Pact windows are active at the same time, leave one active before you authorize a trial operation.
+
 ### Layout and navigation checks
 
 - In local mode, the second and third destinations are **Examples** and **Codes**. In the trial they are **Requests** and **Contacts**. Open each trial destination without a screen lock. The selected tab and the heading must agree. Access still requires the lock.

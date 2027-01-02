@@ -139,6 +139,7 @@
     <string name="requests_set_lock_title">Määritä näytön lukitus</string>
     <string name="requests_set_lock">Määritä PIN-koodi, kuvio tai salasana Androidin asetuksissa. Pact tarkistaa uudelleen, kun palaat.</string>
     <string name="pairing_close">Sulje parin muodostaminen</string>
+    <string name="qr_enlarge">Suurenna ikkunaa, jotta näet koko QR-koodin.</string>
     <string name="pairing_start_title">Muodosta pari</string>
     <string name="pairing_start_text">Tavatkaa kasvotusten. Puhelimet näyttävät vuorotellen viisi QR-koodia. Toinen teistä näyttää ensimmäisen koodin, ja toinen skannaa sen. Jos poistat näytön lukituksen, vaikka vain hetkeksi, tallennetut yhteyshenkilösi ja avaimesi menetetään, eikä niitä voi palauttaa.</string>
     <string name="pairing_show_title">Näytä tämä koodi</string>

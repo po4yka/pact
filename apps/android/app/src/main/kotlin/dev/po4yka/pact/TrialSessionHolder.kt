@@ -114,6 +114,10 @@ internal class TrialSessionHolder(
         if (started == 1) enterForeground()
     }
 
+    fun cancelPrompt() {
+        session?.retire?.invoke()
+    }
+
     /** Records the stop of an activity. The last stopped activity is the background entry. */
     fun activityStopped() {
         if (started > 0) started--
@@ -125,7 +129,7 @@ internal class TrialSessionHolder(
      * survives. The session ends now when the limit is zero.
      */
     fun enterBackground() {
-        session?.retire?.invoke()
+        cancelPrompt()
         if (backgroundSince != null || session == null) return
         if (limit <= Duration.ZERO) {
             end()

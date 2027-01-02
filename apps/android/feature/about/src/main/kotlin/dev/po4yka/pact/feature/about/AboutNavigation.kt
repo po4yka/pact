@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.SinglePane
+import dev.po4yka.pact.core.designsystem.paneWidths
 import dev.po4yka.pact.core.ffi.ProfileId
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
@@ -57,9 +59,6 @@ fun PolymorphicModuleBuilder<NavKey>.aboutNavKeys() {
     subclass(SettingsKey::class)
     subclass(ProfileKey::class)
 }
-
-/** Minimum content width after the navigation rail. */
-val profilePaneWidth = 720.dp
 
 /**
  * Adds the entries of this feature to the navigation display of the application.
@@ -127,19 +126,18 @@ internal fun AboutLayout(
     paneModifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
-        if (maxWidth >= profilePaneWidth) {
-            val listWidth = (maxWidth * 0.46f).coerceAtMost(440.dp)
+        val panes = paneWidths(maxWidth, PactTheme.contentFold)
+        if (panes != null) {
+            val listWidth = panes.list
             Row(Modifier.fillMaxSize()) {
                 Box(Modifier.width(listWidth)) { list() }
-                VerticalDivider()
+                VerticalDivider(Modifier.width(panes.gap), thickness = 1.dp)
                 Surface(Modifier.weight(1f).fillMaxSize().then(paneModifier)) {
                     ProfilePane(selection, detail)
                 }
             }
-        } else if (selection == null) {
-            list()
         } else {
-            detail(selection)
+            SinglePane { if (selection == null) list() else detail(selection) }
         }
     }
 }

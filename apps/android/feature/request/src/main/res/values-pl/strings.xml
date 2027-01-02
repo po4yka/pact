@@ -141,6 +141,7 @@
     <string name="requests_set_lock_title">Ustaw blokadę ekranu</string>
     <string name="requests_set_lock">Ustaw kod PIN, wzór lub hasło w ustawieniach Androida. Pact sprawdzi ponownie po Twoim powrocie.</string>
     <string name="pairing_close">Zamknij parowanie</string>
+    <string name="qr_enlarge">Powiększ okno, aby zobaczyć cały kod QR.</string>
     <string name="pairing_start_title">Sparuj się z kontaktem</string>
     <string name="pairing_start_text">Spotkajcie się osobiście. Telefony pokazują po kolei pięć kodów QR. Jedna osoba pokazuje pierwszy kod, a druga go skanuje. Jeśli usuniesz blokadę ekranu, nawet na krótko, zapisane kontakty i klucze zostaną utracone i nie będzie można ich odzyskać.</string>
     <string name="pairing_show_title">Pokaż ten kod</string>

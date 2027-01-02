@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -28,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.platform.AuthenticationSupport
 import dev.po4yka.pact.core.platform.BiometricKeyState
@@ -103,7 +103,7 @@ private fun BiometricKeySetting(io: CoroutineDispatcher = Dispatchers.IO) {
  */
 @Composable
 private fun TurnOffDialog(dismiss: () -> Unit, turnOff: () -> Unit) {
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = dismiss,
         title = { Text(stringResource(R.string.biometric_key_turn_off_title)) },
         text = {

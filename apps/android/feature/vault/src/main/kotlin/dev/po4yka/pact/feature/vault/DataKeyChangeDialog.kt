@@ -4,7 +4,6 @@ package dev.po4yka.pact.feature.vault
 
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -15,11 +14,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 
 @Composable
 internal fun ConfirmDataKeyChange(onConfirm: () -> Unit, onCancel: () -> Unit) {
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = onCancel,
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         title = { Text(stringResource(R.string.vault_rotate_title)) },

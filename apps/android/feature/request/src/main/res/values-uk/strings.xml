@@ -141,6 +141,7 @@
     <string name="requests_set_lock_title">Налаштуйте блокування екрана</string>
     <string name="requests_set_lock">Налаштуйте PIN-код, ключ або пароль у налаштуваннях Android. Коли ви повернетеся, Pact перевірить ще раз.</string>
     <string name="pairing_close">Закрити створення пари</string>
+    <string name="qr_enlarge">Збільште вікно, щоб побачити весь QR-код.</string>
     <string name="pairing_start_title">Створити пару з контактом</string>
     <string name="pairing_start_text">Зустріньтеся особисто. Телефони по черзі покажуть п’ять QR-кодів. Один із вас показує перший код, а інший його сканує. Якщо прибрати блокування екрана, навіть на короткий час, збережені контакти та ключі буде втрачено, і відновити їх неможливо.</string>
     <string name="pairing_show_title">Покажіть цей код</string>

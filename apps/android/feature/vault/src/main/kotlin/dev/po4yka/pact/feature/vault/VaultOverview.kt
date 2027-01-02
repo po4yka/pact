@@ -56,20 +56,21 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.PactBackHandler
 import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.PaneBackHandler
+import dev.po4yka.pact.core.designsystem.PaneWidths
+import dev.po4yka.pact.core.designsystem.SinglePane
 import dev.po4yka.pact.core.designsystem.SplitDisc
 import dev.po4yka.pact.core.designsystem.backPreview
+import dev.po4yka.pact.core.designsystem.paneWidths
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultStatus
 import kotlinx.coroutines.launch
 
-private const val OVERVIEW_WIDTH_FRACTION = 0.46f
 private const val SLIDE_DISTANCE_DIVISOR = 12
 
 internal class VaultOverview(
@@ -104,11 +105,13 @@ private fun VaultPanes(
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
-        if (maxWidth >= 720.dp) {
-            val overviewWidth = (maxWidth * OVERVIEW_WIDTH_FRACTION).coerceAtMost(440.dp)
-            WidePanes(selection, close, overviewWidth, overview, detail)
+        val fold = PactTheme.contentFold?.takeIf { it.vertical }
+        val panes =
+            paneWidths(maxWidth, fold)?.takeUnless { PactTheme.contentFold?.vertical == false }
+        if (panes != null) {
+            WidePanes(selection, close, panes, overview, detail)
         } else {
-            CompactPanes(selection, close, overview, detail)
+            SinglePane(fold = fold) { CompactPanes(selection, close, overview, detail) }
         }
     }
 }
@@ -121,7 +124,7 @@ private fun VaultPanes(
 private fun WidePanes(
     selection: VaultSection?,
     close: () -> Unit,
-    overviewWidth: Dp,
+    panes: PaneWidths,
     overview: @Composable (VaultSection?) -> Unit,
     detail: @Composable (VaultSection) -> Unit,
 ) {
@@ -129,8 +132,8 @@ private fun WidePanes(
     PaneBackHandler(enabled = selection != null, progress = backProgress, onBack = close)
     val selected = selection ?: VaultSection.NAME
     Row(Modifier.fillMaxSize()) {
-        Box(Modifier.width(overviewWidth)) { overview(selected) }
-        VerticalDivider()
+        Box(Modifier.width(panes.list)) { overview(selected) }
+        VerticalDivider(Modifier.width(panes.gap), thickness = 1.dp)
         val pane = Modifier.weight(1f).backPreview(backProgress)
         if (!PactTheme.motionEnabled) {
             Box(pane) { DetailPane(selected, null, detail) }

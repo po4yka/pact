@@ -141,6 +141,7 @@
     <string name="requests_set_lock_title">Nastavte zámek obrazovky</string>
     <string name="requests_set_lock">V nastavení Androidu nastavte PIN, gesto nebo heslo. Po návratu to Pact znovu zkontroluje.</string>
     <string name="pairing_close">Zavřít párování</string>
+    <string name="qr_enlarge">Zvětšete okno, aby se zobrazil celý QR kód.</string>
     <string name="pairing_start_title">Spárovat se s kontaktem</string>
     <string name="pairing_start_text">Sejděte se osobně. Telefony postupně ukážou pět QR kódů. Jeden z vás ukáže první kód a druhý ho naskenuje. Pokud odstraníte zámek obrazovky, i jen na krátkou dobu, uložené kontakty a klíče budou ztraceny a nelze je obnovit.</string>
     <string name="pairing_show_title">Ukažte tento kód</string>

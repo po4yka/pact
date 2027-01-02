@@ -139,6 +139,7 @@
     <string name="requests_set_lock_title">დააყენეთ ეკრანის ჩაკეტვა</string>
     <string name="requests_set_lock">დააყენეთ PIN, ნიმუში ან პაროლი Android-ის პარამეტრებში. დაბრუნებისას Pact ხელახლა შეამოწმებს.</string>
     <string name="pairing_close">დაწყვილების დახურვა</string>
+    <string name="qr_enlarge">სრული QR კოდის სანახავად გაადიდეთ ფანჯარა.</string>
     <string name="pairing_start_title">კონტაქტთან დაწყვილება</string>
     <string name="pairing_start_text">შეხვდით პირისპირ. ტელეფონები რიგრიგობით ხუთ QR-კოდს აჩვენებს. ერთი თქვენგანი პირველ კოდს აჩვენებს, მეორე კი ასკანერებს. თუ ეკრანის ჩაკეტვას მოხსნით, თუნდაც მცირე ხნით, შენახული კონტაქტები და გასაღებები დაიკარგება და მათი აღდგენა შეუძლებელია.</string>
     <string name="pairing_show_title">აჩვენეთ ეს კოდი</string>

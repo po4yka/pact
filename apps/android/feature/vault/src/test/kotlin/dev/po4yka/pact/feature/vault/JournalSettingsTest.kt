@@ -4,10 +4,9 @@ package dev.po4yka.pact.feature.vault
 
 import android.Manifest
 import android.view.WindowManager
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableStateSetOf
-import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
@@ -17,10 +16,13 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.ffi.VaultCapacity
 import dev.po4yka.pact.core.ffi.VaultContact
 import dev.po4yka.pact.core.ffi.VaultRecord
 import dev.po4yka.pact.core.ffi.VaultStatus
@@ -88,8 +90,7 @@ class JournalSettingsTest {
         compose.onNodeWithText("Prepare local journal").assertIsDisplayed()
     }
 
-    @Test
-    fun aLongJournalComposesOnlyTheVisibleRowsAndKeepsAnExpandedRow() {
+    private fun longJournal(): VaultStatus {
         val record =
             VaultRecord::class
                 .java
@@ -114,16 +115,51 @@ class JournalSettingsTest {
                     List(512) { record }.toImmutableList(),
                     persistentListOf(VaultContact.Access.Active),
                 ) as VaultContact
+        val constructor = VaultCapacity::class.java.declaredConstructors.single()
+        val capacity =
+            constructor.parameterTypes
+                .single()
+                .declaredConstructors
+                .first { it.parameterCount == 9 }
+                .apply { isAccessible = true }
+                .newInstance(512, 1024, 0, 2048, 8192, 0, 0, 30, false)
+        return VaultStatus(
+            1uL,
+            "Home",
+            1uL,
+            null,
+            persistentListOf(contact),
+            constructor.newInstance(capacity) as VaultCapacity,
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "w840dp-h900dp")
+    fun aLongJournalComposesOnlyTheVisibleRowsAndKeepsAnExpandedRow() {
+        val width = mutableStateOf(390.dp)
+        val status = longJournal()
         compose.setContent {
-            val expanded = remember { mutableStateSetOf<Int>() }
-            PactTheme(darkTheme = false) { LazyColumn { contactDetail(contact, expanded) } }
+            PactTheme(darkTheme = false) {
+                VaultSettings(
+                    status,
+                    null,
+                    null,
+                    VaultActions({}, {}, {}, {}),
+                    Modifier.width(width.value),
+                )
+            }
         }
+        compose.onNodeWithText("Local journal").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Dana", substring = true).performScrollTo().performClick()
         val list = compose.onNode(hasScrollToIndexAction())
         val rows = compose.onAllNodes(hasClickAction())
         assertTrue(rows.fetchSemanticsNodes().size < 50)
-        rows[0].performClick()
+        compose.onNodeWithText("1. Approved").performScrollTo().performClick()
+        compose.onNodeWithText("Incoming request").assertIsDisplayed()
+        width.value = 840.dp
         compose.onNodeWithText("Incoming request").assertIsDisplayed()
         list.performScrollToIndex(500)
+        width.value = 390.dp
         compose.onNodeWithText("Incoming request").assertDoesNotExist()
         list.performScrollToIndex(0)
         compose.onNodeWithText("Incoming request").assertIsDisplayed()

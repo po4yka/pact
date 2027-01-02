@@ -140,6 +140,7 @@
     <string name="requests_set_lock_title">Définissez un verrouillage d’écran</string>
     <string name="requests_set_lock">Définissez un code PIN, un schéma ou un mot de passe dans les paramètres Android. Pact vérifie de nouveau à votre retour.</string>
     <string name="pairing_close">Fermer l’appairage</string>
+    <string name="qr_enlarge">Agrandissez la fenêtre pour voir le code QR en entier.</string>
     <string name="pairing_start_title">Appairer un contact</string>
     <string name="pairing_start_text">Rencontrez-vous en personne. Les téléphones affichent cinq codes QR à tour de rôle. L’un de vous affiche le premier code et l’autre le scanne. Si vous supprimez le verrouillage de l’écran, même pour un court instant, vos contacts enregistrés et vos clés sont perdus et ne peuvent pas être récupérés.</string>
     <string name="pairing_show_title">Affichez ce code</string>

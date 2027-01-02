@@ -3,8 +3,10 @@
 package dev.po4yka.pact.feature.vault
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -42,7 +44,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
+import dev.po4yka.pact.core.designsystem.SinglePane
+import dev.po4yka.pact.core.designsystem.WindowDialog
 import dev.po4yka.pact.core.designsystem.rememberEmphasis
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultStatus
@@ -82,12 +87,13 @@ internal fun VaultSettings(
             current != null,
             compression,
         )
+    val journal = remember(status) { JournalPosition() }
     VaultLayout(overview, modifier) { section ->
         when (section) {
             VaultSection.NAME -> NameSettings(details, current, actions.save) { draft = it }
             VaultSection.DATA -> DataSettings(details, actions.rotate)
             VaultSection.INCOMING -> IncomingSettings(details, actions)
-            VaultSection.JOURNAL -> JournalSettings(status, operation, completed, actions)
+            VaultSection.JOURNAL -> JournalSettings(status, operation, completed, actions, journal)
         }
     }
 }
@@ -301,15 +307,7 @@ private fun ConfirmRecipientRotation(
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
 ) {
-    Dialog(
-        onDismissRequest = onCancel,
-        properties =
-            DialogProperties(
-                securePolicy = SecureFlagPolicy.SecureOn,
-                usePlatformDefaultWidth = false,
-            ),
-    ) {
-        ProtectDialogWindow()
+    val warning: @Composable () -> Unit = {
         Surface(
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(12.dp),
             shape = MaterialTheme.shapes.extraLarge,
@@ -332,6 +330,25 @@ private fun ConfirmRecipientRotation(
                 TextButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(android.R.string.cancel))
                 }
+            }
+        }
+    }
+    if (PactTheme.windowFold == null) {
+        Dialog(
+            onDismissRequest = onCancel,
+            properties =
+                DialogProperties(
+                    securePolicy = SecureFlagPolicy.SecureOn,
+                    usePlatformDefaultWidth = false,
+                ),
+        ) {
+            ProtectDialogWindow()
+            warning()
+        }
+    } else {
+        WindowDialog(onCancel) { fold ->
+            SinglePane(fold = fold) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { warning() }
             }
         }
     }

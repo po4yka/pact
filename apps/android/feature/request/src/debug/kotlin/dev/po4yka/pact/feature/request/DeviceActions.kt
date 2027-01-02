@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,9 +24,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
+import dev.po4yka.pact.core.designsystem.SinglePane
+import dev.po4yka.pact.core.designsystem.WindowDialog
 import dev.po4yka.pact.core.designsystem.isolated
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.DeviceAssociation
@@ -123,28 +122,22 @@ private fun DeviceDialog(
 
 @Composable
 internal fun DeviceTask(title: Int, close: () -> Unit, content: @Composable () -> Unit) {
-    Dialog(
-        onDismissRequest = close,
-        properties =
-            DialogProperties(
-                usePlatformDefaultWidth = false,
-                securePolicy = SecureFlagPolicy.SecureOn,
-            ),
-    ) {
-        ProtectWindow()
-        Surface(Modifier.fillMaxSize()) {
-            Column(Modifier.padding(horizontal = 16.dp)) {
-                TransferButton(R.string.transfer_close, close)
-                Column(
-                    Modifier.verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        stringResource(title),
-                        Modifier.semantics { heading() },
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                    content()
+    WindowDialog(close) { fold ->
+        SinglePane(fold = fold) {
+            Surface(Modifier.fillMaxSize()) {
+                Column(Modifier.padding(horizontal = 16.dp)) {
+                    TransferButton(R.string.transfer_close, close)
+                    Column(
+                        Modifier.verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            stringResource(title),
+                            Modifier.semantics { heading() },
+                            style = MaterialTheme.typography.headlineSmall,
+                        )
+                        content()
+                    }
                 }
             }
         }
@@ -292,7 +285,7 @@ internal fun DeliverDeviceDocument(
                 }
             }
         }
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = close,
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {

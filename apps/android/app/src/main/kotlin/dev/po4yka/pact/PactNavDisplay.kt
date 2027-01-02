@@ -4,7 +4,6 @@ package dev.po4yka.pact
 
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -45,7 +44,6 @@ import dev.po4yka.pact.feature.about.RequestsKey
 import dev.po4yka.pact.feature.about.SettingsKey
 import dev.po4yka.pact.feature.about.aboutEntries
 import dev.po4yka.pact.feature.about.aboutNavKeys
-import dev.po4yka.pact.feature.about.profilePaneWidth
 import dev.po4yka.pact.feature.vault.VaultKey
 import dev.po4yka.pact.feature.vault.WelcomeActions
 import dev.po4yka.pact.feature.vault.WelcomePractice
@@ -171,7 +169,16 @@ fun PactNavDisplay(
         current,
         select,
         adaptiveInfo,
-        modifier,
+        modifier = modifier,
+        span =
+            when (backStack.last()) {
+                VaultKey -> !welcomeVisible
+                AboutKey,
+                is ProfileKey -> true
+                ContactsKey -> contacts != null
+                RequestsKey -> TRIAL_AVAILABLE && requests != null
+                else -> false
+            },
         showNavigation = !taskScreen && !(current == VaultKey && welcomeVisible),
     ) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
@@ -275,11 +282,15 @@ private fun PactDestinations(
     current: NavKey,
     select: (NavKey) -> Unit,
     adaptiveInfo: WindowAdaptiveInfo,
+    span: Boolean,
     modifier: Modifier = Modifier,
     showNavigation: Boolean = true,
     content: @Composable (Boolean) -> Unit,
 ) {
-    val suiteType = navigationSuiteType(adaptiveInfo)
+    val fold = adaptiveInfo.windowFold()
+    val suiteType =
+        if (fold?.vertical == false) NavigationSuiteType.NavigationBar
+        else navigationSuiteType(adaptiveInfo)
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             destinations.forEach { item ->
@@ -294,7 +305,7 @@ private fun PactDestinations(
         modifier = modifier.fillMaxSize(),
         layoutType = if (showNavigation) suiteType else NavigationSuiteType.None,
     ) {
-        BoxWithConstraints(Modifier.fillMaxSize()) { content(maxWidth >= profilePaneWidth) }
+        DestinationPanes(fold, span, content)
     }
 }
 

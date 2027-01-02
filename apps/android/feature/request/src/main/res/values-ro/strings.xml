@@ -140,6 +140,7 @@
     <string name="requests_set_lock_title">Setează o blocare a ecranului</string>
     <string name="requests_set_lock">Setează un PIN, un model sau o parolă în setările Android. Pact verifică din nou când revii.</string>
     <string name="pairing_close">Închide asocierea</string>
+    <string name="qr_enlarge">Mărește fereastra pentru a vedea tot codul QR.</string>
     <string name="pairing_start_title">Fă o asociere cu un contact</string>
     <string name="pairing_start_text">Întâlniți-vă în persoană. Telefoanele arată pe rând cinci coduri QR. Unul dintre voi arată primul cod, iar celălalt îl scanează. Dacă elimini blocarea ecranului, chiar și pentru scurt timp, contactele și cheile salvate se pierd și nu pot fi recuperate.</string>
     <string name="pairing_show_title">Arată acest cod</string>

@@ -27,6 +27,7 @@ import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.SavedContact
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -116,6 +117,18 @@ class RequestCardsTest {
     }
 
     @Test
+    @Config(qualifiers = "w840dp-h900dp-mdpi")
+    fun wideInboxSeparatesASentRequestFromTheReceiveActions() {
+        saved { it.first }
+        val sent = compose.onNodeWithText("Request for Phone · A").assertIsDisplayed()
+        val receive = compose.onNodeWithText("Receive a request or an answer").assertIsDisplayed()
+        assertTrue(
+            sent.fetchSemanticsNode().boundsInRoot.right <
+                receive.fetchSemanticsNode().boundsInRoot.left,
+        )
+    }
+
+    @Test
     fun theTitleOfASentRequestNamesItsType() {
         show(InboxState(hasContact = true, outgoing = true))
         val titles =
@@ -174,6 +187,11 @@ class RequestCardsTest {
     @Test
     fun theDirectionTurnsWithTheLayout() {
         show(SENT.copy(incoming = request(), answer = true), LayoutDirection.Rtl)
+        compose.onNodeWithText(YOURS).assertIsDisplayed()
+        compose.onNodeWithText(THEIRS).assertIsDisplayed()
+        compose.mainClock.advanceTimeByFrame()
+        compose.waitForIdle()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/request_cards_rtl.png")
     }
 

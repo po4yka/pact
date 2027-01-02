@@ -138,6 +138,7 @@
     <string name="requests_set_lock_title">Pasang kunci layar</string>
     <string name="requests_set_lock">Pasang PIN, pola, atau sandi di setelan Android. Pact memeriksa lagi saat Anda kembali.</string>
     <string name="pairing_close">Tutup pemasangan</string>
+    <string name="qr_enlarge">Perbesar jendela untuk melihat seluruh kode QR.</string>
     <string name="pairing_start_title">Pasangkan perangkat dengan kontak</string>
     <string name="pairing_start_text">Bertemulah langsung. Kedua ponsel menampilkan lima kode QR secara bergantian. Salah satu dari Anda menampilkan kode pertama dan yang lain memindainya. Jika Anda menghapus kunci layar, meskipun hanya sebentar, kontak dan kunci tersimpan akan hilang dan tidak dapat dipulihkan.</string>
     <string name="pairing_show_title">Tampilkan kode ini</string>

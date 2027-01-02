@@ -26,7 +26,8 @@ import java.util.concurrent.TimeUnit
 
 /**
  * The luminance plane of one camera frame: [width] x [height] pixels, [rowStride] bytes for each
- * row. The last row can be shorter than [rowStride].
+ * row. CameraX rotates the output pixels to the target display before this read. The last row can
+ * be shorter than [rowStride].
  */
 internal class LumaFrame(
     val bytes: ByteArray,

@@ -316,7 +316,7 @@ In the USB test, label the offer as comparison 1 of 2 and the introduction as co
 
 Use equal tones for the two halves during transfer and while an operation runs. Highlight the upper half only for the first code and the lower half only for the second code. Keep the step label with the code. The seal cannot indicate success.
 
-Keep the QR code and its quiet zone on one side of a fold. On a wide, partially open iPhone, put the instructions and the action on the other side.
+Keep the QR code and its quiet zone on one side of a fold. On a wide, partially open iPhone, put the instructions and the action on the other side. On Android use the position of the fold in the window. Subtract the navigation rail and the insets of the content. For a separate dialog, use its own insets. Put the camera or code before the fold and the controls after it when both regions have room. Otherwise, use the larger continuous region. Keep each comparison, the terms and the decision controls clear of the hinge. Restart input protection if the confirmation moves to another region.
 
 For multipart QR input, count unique accepted parts for the current code only. Show an indeterminate indicator if the total is unknown. A complete scan does not establish trust.
 

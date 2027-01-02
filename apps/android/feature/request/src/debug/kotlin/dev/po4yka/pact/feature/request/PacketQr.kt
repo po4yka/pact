@@ -6,11 +6,11 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +29,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
+import dev.po4yka.pact.core.designsystem.WindowDialog
 import dev.po4yka.pact.core.ffi.QrKind
 import dev.po4yka.pact.core.ffi.QrProgress
 import dev.po4yka.pact.core.ffi.QrReader
@@ -108,29 +110,38 @@ internal fun ScanPacket(
         scanning = false
         notice = R.string.qr_stopped
     }
-    PacketDialog(action, { scanning = false }) {
-        radio.scan(
-            { frames.trySend(it) },
-            {
-                scanning = false
-                notice = R.string.pairing_camera_denied
-            },
-            Modifier.size(240.dp),
-        )
-        val current = progress
-        if (current != null && current.total > 0)
-            Text(
-                stringResource(R.string.qr_progress, current.read, current.total),
-                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    PacketDialog(
+        action,
+        { scanning = false },
+        media = { size ->
+            radio.scan(
+                { frames.trySend(it) },
+                {
+                    scanning = false
+                    notice = R.string.pairing_camera_denied
+                },
+                size,
             )
-        Text(stringResource(if (rejected) R.string.qr_ignored else R.string.qr_keep))
+        },
+    ) {
+        PacketProgress(progress, rejected)
     }
+}
+
+@Composable
+private fun PacketProgress(current: QrProgress?, rejected: Boolean) {
+    if (current != null && current.total > 0)
+        Text(
+            stringResource(R.string.qr_progress, current.read, current.total),
+            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+    Text(stringResource(if (rejected) R.string.qr_ignored else R.string.qr_keep))
 }
 
 @Composable
 internal fun CameraSettingsDialog(close: () -> Unit, failed: () -> Unit) {
     val context = LocalContext.current
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = close,
         text = {
             Text(
@@ -211,8 +222,7 @@ internal fun ShowPacket(
         showing = false
         error = R.string.qr_stopped
     }
-    PacketDialog(R.string.qr_show, { showing = false }) {
-        QrImage(image, Modifier.size(240.dp))
+    PacketDialog(R.string.qr_show, { showing = false }, media = { QrImage(image, it) }) {
         Text(stringResource(R.string.qr_send_help))
     }
 }
@@ -233,16 +243,21 @@ internal suspend fun InboxModel.stillDelivers(
 }
 
 @Composable
-private fun PacketDialog(action: Int, close: () -> Unit, content: @Composable () -> Unit) {
-    AlertDialog(
-        onDismissRequest = close,
-        title = { Text(stringResource(action)) },
-        text = {
-            Column(Modifier.keepScreenOn().verticalScroll(rememberScrollState())) { content() }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TransferButton(R.string.transfer_close, close)
-        },
-    )
+internal fun PacketDialog(
+    action: Int,
+    close: () -> Unit,
+    media: (@Composable (Modifier) -> Unit)?,
+    cancel: Int = R.string.transfer_close,
+    content: @Composable () -> Unit,
+) {
+    WindowDialog(close) { fold ->
+        Surface(Modifier.fillMaxSize().keepScreenOn()) {
+            CodeLayout(fold, media, limit = 240.dp) { code ->
+                StepTitle(stringResource(action))
+                code()
+                content()
+                TransferButton(cancel, close)
+            }
+        }
+    }
 }

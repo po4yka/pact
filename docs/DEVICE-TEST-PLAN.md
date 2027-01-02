@@ -44,6 +44,17 @@ Run each applicable case in English and Russian. Repeat UI2 to UI4 in Arabic or 
 | UI6 | On a separate vault, inspect format 2, cancel preparation, then confirm preparation and reopen. Preview a build report and cancel sharing. | Only confirmation upgrades the vault to format 3. Trial contacts do not appear. The report excludes vault contents and device check results. |
 | UI7 | Set one phone to Arabic or Hebrew and the other phone to English. Pair, then send a payment claim. Change the language of the app in the system settings and open the request again. | The fingerprints, accounts and amounts have the same characters in the same order on both phones. The digits are 0 to 9. No screen mixes two languages of Pact text. |
 
+### Android foldable phones
+
+Use one book-style phone and one clamshell phone. Record the posture and the fold bounds that Android reports. Test the cover display when the device permits apps there. Repeat UI2 through UI5 with a flat display, a vertical fold and a horizontal fold. Check both reading directions, TalkBack and 200% text. Keep the evidence for the emulator and each phone separate.
+
+| ID | Procedure | Expected result |
+| --- | --- | --- |
+| F1 | Open a journal contact and expand a record. Resize the window across 720 dp of content width in both directions. Repeat with a profile, a filtered contact list and a payment draft with the keyboard open. | The selection and expanded record survive a resize. The active field and submit action remain reachable. Selecting a contact for inspection does not change the request recipient. |
+| F2 | Change posture during each of the five pairing codes, a packet transfer and Bluetooth setup. Rotate by 90 and 180 degrees. | The full white margin and preview stay on one side. The camera reads the other phone in each orientation. A paused transfer follows its cancellation rule. No part is accepted twice. |
+| F3 | Move the fold during a comparison and during approval. Try the action immediately after the change. Repeat with two resumed windows. | The comparison marks remain. The terms and both actions are readable. The approval delay starts again. The shared session cannot start a prompt with two possible owners. |
+| F4 | Resize without a stop. In separate runs close the device until the activity stops, turn off the screen and recreate the activity. | A resize alone keeps the task. A stop locks the vault and clears its draft. Screen off ends the trial. No interrupted decision is sent. |
+
 Use the [platform matrix](ARCHITECTURE.md#174-device-tests) for the remaining device coverage. Record file protection and backup exclusions, reboot and restore, native page sizes, memory tagging and attestation separately. Mark a planned feature without an implementation as blocked. Keep [motion measurements](PERFORMANCE.md) separate from protocol results.
 
 Use the [simulator follow-up](ROADMAP.md#follow-up-to-the-simulator-checks) for the original display and pairing cases. Test the archive key field separately. Do not include the key in the evidence.

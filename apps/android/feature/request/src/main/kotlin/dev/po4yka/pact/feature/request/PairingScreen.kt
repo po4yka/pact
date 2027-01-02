@@ -2,16 +2,13 @@
 
 package dev.po4yka.pact.feature.request
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -28,7 +25,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.inside
 import dev.po4yka.pact.core.ffi.PairingProgress
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
@@ -57,20 +55,29 @@ fun PairingScreen(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = { PairingTopBar(actions.close.takeUnless { state.step is PairingStep.Added }) },
     ) { padding ->
-        Column(
-            Modifier.fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            when (val step = state.step) {
-                PairingStep.Start -> StartStep(state.notice, person, deviceName, actions)
-                is PairingStep.Show -> ShowStep(step.progress, state, qrMatrix, qrContext, actions)
-                is PairingStep.Scan -> ScanStep(state, scanner, actions)
-                is PairingStep.Review -> ReviewStep(step.progress, state.notice, actions.confirm)
-                is PairingStep.Added -> AddedStep(step.progress, actions)
-                PairingStep.Stopped -> StoppedStep(actions)
+        val fold = PactTheme.contentFold
+        val media: (@Composable (Modifier) -> Unit)? =
+            when {
+                state.step is PairingStep.Show && state.part != null -> { size ->
+                    QrImage(rememberQrMatrix(state.part, qrMatrix, qrContext), size)
+                }
+                state.step is PairingStep.Scan && !state.cameraDenied -> { size ->
+                    scanner(actions.scanned, actions.cameraDenied, size)
+                }
+                else -> null
+            }
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+            val local = fold.inside(padding, maxWidth, maxHeight)
+            CodeLayout(local, media) { code ->
+                when (val step = state.step) {
+                    PairingStep.Start -> StartStep(state.notice, person, deviceName, actions)
+                    is PairingStep.Show -> ShowStep(step.progress, state, actions, code)
+                    is PairingStep.Scan -> ScanStep(state, actions, code)
+                    is PairingStep.Review ->
+                        ReviewStep(step.progress, state.notice, actions.confirm)
+                    is PairingStep.Added -> AddedStep(step.progress, actions)
+                    PairingStep.Stopped -> StoppedStep(actions)
+                }
             }
         }
     }

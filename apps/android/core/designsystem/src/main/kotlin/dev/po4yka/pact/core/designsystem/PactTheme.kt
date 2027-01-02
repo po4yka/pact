@@ -9,9 +9,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -33,7 +35,9 @@ public fun PactTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Compo
     val statusColors = if (darkTheme) DarkStatusColors else LightStatusColors
     val layoutDirection = LocalLayoutDirection.current
     val typography = remember(layoutDirection) { pactTypography(layoutDirection) }
-    CompositionLocalProvider(LocalStatusColors provides statusColors) {
+    CompositionLocalProvider(
+        LocalPactTheme provides LocalPactTheme.current.copy(statusColors = statusColors),
+    ) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             motionScheme = MotionScheme.standard(),
@@ -49,7 +53,34 @@ public object PactTheme {
         @Composable get() = systemDiscEnvironment().motion
 
     public val statusColors: StatusColors
-        @Composable @ReadOnlyComposable get() = LocalStatusColors.current
+        @Composable @ReadOnlyComposable get() = LocalPactTheme.current.statusColors
+
+    public val windowFold: WindowFold?
+        @Composable @ReadOnlyComposable get() = LocalPactTheme.current.windowFold
+
+    /** The content excludes the navigation rail. A dialog uses the full window instead. */
+    public val contentFold: WindowFold?
+        @Composable @ReadOnlyComposable get() = LocalPactTheme.current.contentFold
+}
+
+@Immutable
+private data class ThemeValues(
+    val statusColors: StatusColors = LightStatusColors,
+    val windowFold: WindowFold? = null,
+    val contentFold: WindowFold? = null,
+)
+
+private val LocalPactTheme = compositionLocalOf { ThemeValues() }
+
+/** Scope the layout of a window or a nested pane without changing its colors. */
+@Composable
+public fun PactWindow(
+    windowFold: WindowFold? = PactTheme.windowFold,
+    contentFold: WindowFold? = windowFold,
+    content: @Composable () -> Unit,
+) {
+    val values = LocalPactTheme.current.copy(windowFold = windowFold, contentFold = contentFold)
+    CompositionLocalProvider(LocalPactTheme provides values, content = content)
 }
 
 @Composable

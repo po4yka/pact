@@ -4,9 +4,9 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -113,7 +113,7 @@ internal fun DetailsScreen(
     RequestScaffold(stringResource(R.string.details_title), close, modifier) { padding ->
         val result = editor.checked
         LazyColumn(
-            Modifier.fillMaxSize().imePadding(),
+            Modifier.fillMaxSize().consumeWindowInsets(padding),
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -101,6 +102,19 @@ internal fun FingerprintSheet(
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val open = remember(fingerprint) { OpenFingerprint(fingerprint) }
+    val body: @Composable () -> Unit = {
+        if (open.showsComparison) FingerprintComparisonContent(open, content)
+        else FingerprintSheetContent(title, open, canCompare, content)
+    }
+    if (PactTheme.windowFold != null) {
+        WindowDialog(onDismiss) { fold ->
+            SinglePane(fold = fold) {
+                Surface(Modifier.fillMaxSize()) { body() }
+            }
+        }
+        return
+    }
     ModalBottomSheet(
         onDismiss,
         sheetState =
@@ -111,9 +125,7 @@ internal fun FingerprintSheet(
         properties = ModalBottomSheetProperties(securePolicy = SecureFlagPolicy.SecureOn),
     ) {
         ProtectDialogWindow()
-        val open = remember(fingerprint) { OpenFingerprint(fingerprint) }
-        if (open.showsComparison) FingerprintComparisonContent(open, content)
-        else FingerprintSheetContent(title, open, canCompare, content)
+        body()
     }
 }
 

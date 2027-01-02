@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -25,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.SecretRows
 
@@ -78,7 +78,7 @@ private fun KeyNote(text: Int) {
 
 @Composable
 private fun ConfirmStoredKey(stored: () -> Unit, cancel: () -> Unit) {
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = cancel,
         title = { Text(stringResource(R.string.key_confirm)) },
         text = {

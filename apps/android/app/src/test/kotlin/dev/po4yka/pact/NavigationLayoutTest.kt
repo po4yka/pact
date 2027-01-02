@@ -4,13 +4,17 @@ package dev.po4yka.pact
 
 import android.content.ComponentName
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.adaptive.HingeInfo
 import androidx.compose.material3.adaptive.Posture
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -24,11 +28,14 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.window.core.layout.WindowSizeClass
 import androidx.window.core.layout.computeWindowSizeClass
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.WindowFold
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -48,6 +55,36 @@ class NavigationLayoutTest {
     }
 
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    @Config(qualifiers = "w840dp-h720dp-mdpi")
+    fun windowGeometryTracksPostureRailAndReadingDirection() {
+        val window = WindowSizeClass.BREAKPOINTS_V2.computeWindowSizeClass(840f, 720f)
+        var hinge by mutableStateOf(HingeInfo(Rect(380f, 0f, 400f, 720f), true, true, false, false))
+        var direction by mutableStateOf(LayoutDirection.Ltr)
+        var local: WindowFold? = null
+        compose.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                PactTheme {
+                    PactNavDisplay(
+                        onLeaveVault = {},
+                        adaptiveInfo = WindowAdaptiveInfo(window, Posture(false, listOf(hinge))),
+                    ) {
+                        local = PactTheme.contentFold
+                    }
+                }
+            }
+        }
+        compose.runOnIdle { assertEquals(null, local) }
+        hinge = HingeInfo(hinge.bounds, true, true, false, true)
+        compose.runOnIdle { assertEquals(WindowFold(true, 300.dp, 320.dp), local) }
+        direction = LayoutDirection.Rtl
+        compose.runOnIdle { assertEquals(WindowFold(true, 360.dp, 380.dp), local) }
+        hinge = HingeInfo(Rect(0f, 350f, 840f, 350f), false, false, true, false)
+        compose.waitForIdle()
+        compose.assertNavigationSuite(NavigationSuiteType.NavigationBar, LayoutDirection.Rtl)
+        compose.runOnIdle { assertEquals(WindowFold(false, 350.dp, 350.dp), local) }
+    }
 
     @Test
     @Config(qualifiers = "w360dp-h800dp")

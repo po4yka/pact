@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -35,6 +34,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import dev.po4yka.pact.core.designsystem.FingerprintBlock
+import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.designsystem.textLocale
@@ -47,9 +48,9 @@ import kotlinx.coroutines.delay
 internal const val INPUT_PROTECTION_MILLIS: Long = 1_000L
 
 /**
- * The confirmation step of an approval (docs/DESIGN.md §5.2, §9.3): an [AlertDialog] that repeats
- * the decision, the intent type, and the critical terms of the same [ReviewModel], with the approve
- * action and "Cancel".
+ * The confirmation step of an approval (docs/DESIGN.md §5.2, §9.3): a [PaneAlertDialog] that
+ * repeats the decision, the intent type, and the critical terms of the same [ReviewModel], with the
+ * approve action and "Cancel".
  *
  * The dialog window has `FLAG_SECURE`, hides overlay windows, and ignores touches that another
  * window covers (docs/ARCHITECTURE.md §14.9). The approve action has the input protection of
@@ -64,7 +65,7 @@ internal fun ConfirmationDialog(
 ) {
     val request = model.request
     val claim = request.terms as? RequestTerms.ClaimConfirmation
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = cancel,
         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
         title = {
@@ -239,8 +240,10 @@ private fun rememberStepVisible(): Boolean {
  */
 @Composable
 internal fun rememberInputReady(visible: Boolean): Boolean {
-    var ready by remember { mutableStateOf(false) }
-    LaunchedEffect(visible) {
+    val size = LocalWindowInfo.current.containerSize
+    val fold = PactTheme.windowFold
+    var ready by remember(visible, size, fold) { mutableStateOf(false) }
+    LaunchedEffect(visible, size, fold) {
         ready = false
         if (visible) {
             delay(INPUT_PROTECTION_MILLIS)

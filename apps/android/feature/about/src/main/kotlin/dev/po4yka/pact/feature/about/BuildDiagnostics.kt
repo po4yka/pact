@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 import dev.po4yka.pact.core.ffi.CoreInfo
 import dev.po4yka.pact.core.ffi.ProfileStatus
@@ -109,7 +109,7 @@ private fun DiagnosticsDialog(
             }
         }
     var failed by remember(report) { mutableStateOf(false) }
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(R.string.diagnostics)) },
         text = {

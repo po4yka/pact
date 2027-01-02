@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -23,6 +22,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.PaneAlertDialog
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import java.time.Instant
 import java.time.LocalDate
@@ -66,24 +67,35 @@ internal fun ConsentTimeField(atUtc: String, enabled: Boolean, change: (String) 
 private fun DayDialog(start: LocalDate, cancel: () -> Unit, choose: (LocalDate) -> Unit) {
     val state =
         rememberDatePickerState(start.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
-    DatePickerDialog(
-        onDismissRequest = cancel,
-        confirmButton = {
-            ProtectWindow()
-            TextButton(
-                {
-                    state.selectedDateMillis?.let {
-                        choose(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate())
-                    }
-                },
-                enabled = state.selectedDateMillis != null,
-            ) {
-                Text(stringResource(R.string.consent_next))
-            }
-        },
-        dismissButton = { TextButton(cancel) { Text(stringResource(R.string.confirm_cancel)) } },
-    ) {
+    val confirm: @Composable () -> Unit = {
+        ProtectWindow()
+        TextButton(
+            {
+                state.selectedDateMillis?.let {
+                    choose(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate())
+                }
+            },
+            enabled = state.selectedDateMillis != null,
+        ) {
+            Text(stringResource(R.string.consent_next))
+        }
+    }
+    val dismiss: @Composable () -> Unit = {
+        TextButton(cancel) { Text(stringResource(R.string.confirm_cancel)) }
+    }
+    val picker: @Composable () -> Unit = {
         DatePicker(state, Modifier.verticalScroll(rememberScrollState()))
+    }
+    if (PactTheme.windowFold != null) {
+        PaneAlertDialog(cancel, confirm, dismissButton = dismiss, text = picker)
+    } else {
+        DatePickerDialog(
+            onDismissRequest = cancel,
+            confirmButton = confirm,
+            dismissButton = dismiss,
+        ) {
+            picker()
+        }
     }
 }
 
@@ -91,7 +103,7 @@ private fun DayDialog(start: LocalDate, cancel: () -> Unit, choose: (LocalDate) 
 @Composable
 private fun HourDialog(start: LocalTime, cancel: () -> Unit, choose: (LocalTime) -> Unit) {
     val state = rememberTimePickerState(start.hour, start.minute)
-    AlertDialog(
+    PaneAlertDialog(
         onDismissRequest = cancel,
         text = { TimePicker(state, Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = {

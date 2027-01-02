@@ -140,6 +140,7 @@
     <string name="requests_set_lock_title">Imposta un blocco schermo</string>
     <string name="requests_set_lock">Imposta un PIN, una sequenza o una password nelle impostazioni di Android. Pact controlla di nuovo quando torni.</string>
     <string name="pairing_close">Chiudi abbinamento</string>
+    <string name="qr_enlarge">Ingrandisci la finestra per vedere tutto il codice QR.</string>
     <string name="pairing_start_title">Abbina un contatto</string>
     <string name="pairing_start_text">Incontratevi di persona. I telefoni mostrano a turno cinque codici QR. Uno di voi mostra il primo codice e l’altro lo scansiona. Se rimuovi il blocco schermo, anche per poco tempo, i contatti salvati e le chiavi vengono persi e non si possono recuperare.</string>
     <string name="pairing_show_title">Mostra questo codice</string>

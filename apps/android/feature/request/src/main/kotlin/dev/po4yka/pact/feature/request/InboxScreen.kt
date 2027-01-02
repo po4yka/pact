@@ -5,10 +5,14 @@ package dev.po4yka.pact.feature.request
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -20,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,7 +38,10 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.R as DesignR
+import dev.po4yka.pact.core.designsystem.SinglePane
+import dev.po4yka.pact.core.designsystem.paneWidths
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import java.time.Instant
 
@@ -57,35 +65,93 @@ internal fun InboxScreen(
     hasDevices: Boolean = false,
     list: LazyListState = rememberLazyListState(),
     sections: InboxSections = InboxSections(),
-    saved: LazyListScope.() -> Unit = {},
+    saved: LazyListScope.(Boolean) -> Unit = {},
+    detail: (LazyListScope.() -> Unit)? = null,
     cancel: @Composable (headline: String) -> Unit = {},
 ) {
     ShowMessage(state, list)
-    Scaffold(
-        modifier = modifier,
-        contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = { InboxBar(state.historyCount, actions, directory, durable) },
-    ) { padding ->
-        LazyColumn(
-            Modifier.fillMaxSize(),
-            list,
-            contentPadding = padding,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+    val receive: LazyListScope.() -> Unit = {
+        if (state.hasContact) sections.others(this)
+        receiveItems(state.canPaste(durable), actions.paste, sections.tools)
+    }
+    val cards: LazyListScope.() -> Unit = {
+        if (state.hasContact) contactItems(state, contactLabel, actions, durable, cancel)
+        else noContact(actions, hasDevices)
+    }
+    val tools: LazyListScope.() -> Unit = {
+        sections.header(this)
+        receive()
+        saved(true)
+    }
+    InboxPanes(
+        durable && hasDevices,
+        list,
+        primary = { split ->
             state.message?.let {
                 item { MessageText(it, contactLabel, durable, state.opensAt) }
             }
-            if (directory) directorySelection(state, contactLabel)
-            else {
-                sections.header(this)
-                if (state.hasContact) {
-                    contactItems(state, contactLabel, actions, durable, cancel)
-                    sections.others(this)
-                } else noContact(actions, hasDevices)
-                receiveItems(state.canPaste(durable), actions.paste, sections.tools)
+            when {
+                directory -> directorySelection(state, contactLabel)
+                split -> cards()
+                else -> {
+                    sections.header(this)
+                    cards()
+                    receive()
+                }
             }
-            saved()
+            if (directory || !split) saved(split)
             if (!durable) endSessionAction(actions.endSession, state.holdsSession, false)
+        },
+        secondaryContent = if (directory) detail else tools,
+        modifier = modifier,
+    ) {
+        InboxBar(state.historyCount, actions, directory, durable)
+    }
+}
+
+@Composable
+private fun InboxPanes(
+    canSplit: Boolean,
+    list: LazyListState,
+    primary: LazyListScope.(Boolean) -> Unit,
+    secondaryContent: (LazyListScope.() -> Unit)?,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val secondary = rememberLazyListState()
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val fold = PactTheme.contentFold
+        val panes = if (canSplit && secondaryContent != null) paneWidths(maxWidth, fold) else null
+        val listModifier =
+            if (panes == null) Modifier.fillMaxSize()
+            else Modifier.width(panes.list).fillMaxHeight()
+        SinglePane(fold = if (panes == null) fold else null) {
+            Scaffold(
+                contentWindowInsets = WindowInsets.safeDrawing,
+                topBar = content,
+            ) { padding ->
+                Row(Modifier.fillMaxSize()) {
+                    LazyColumn(
+                        listModifier,
+                        list,
+                        contentPadding = padding,
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        primary(panes != null)
+                    }
+                    if (panes != null) {
+                        VerticalDivider(thickness = panes.gap)
+                        LazyColumn(
+                            Modifier.weight(1f).fillMaxHeight(),
+                            secondary,
+                            contentPadding = padding,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            secondaryContent?.invoke(this)
+                        }
+                    }
+                }
+            }
         }
     }
 }
