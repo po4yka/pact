@@ -38,7 +38,7 @@ Changing the window size keeps the active task. A change that stops the activity
 
 The Android workflow runs the Fold and Flip jobs on pull requests and pushes to main that change Android, the Rust core, or the checks. Both jobs use the debug APKs from the same build. Each job checks both fold directions, the flat display and five QR decoder cases. It marks a row in the practice example and checks the code and mark after each posture change. Fold also checks the cover display. The [device test plan](../../docs/DEVICE-TEST-PLAN.md#android-foldable-phones) covers the remaining hardware tests.
 
-To repeat the checks from `apps/android`, set `ANDROID_HOME` and install the emulator, platform tools, command-line tools and the Android 37.0 Google APIs 16 KB image for the host ABI. Enable hardware acceleration. The script creates and removes a temporary AVD on port 5582 for Fold or 5584 for Flip.
+To repeat the checks from `apps/android`, set `ANDROID_HOME` and install the emulator, platform tools, command-line tools 23.0 or later and the Android 37.0 Google APIs 16 KB image for the host ABI. Enable hardware acceleration. The script creates and removes a temporary AVD on port 5582 for Fold or 5584 for Flip.
 
 ```sh
 ./gradlew --warning-mode=fail :app:assembleDebug :app:assembleDebugAndroidTest

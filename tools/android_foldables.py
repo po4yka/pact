@@ -150,6 +150,7 @@ def center(bounds: str) -> tuple[int, int]:
 @contextmanager
 def emulator(profile: str):
     sdk = Path(os.environ["ANDROID_HOME"])
+    tools = sdk / "cmdline-tools" / os.environ.get("ANDROID_CMDLINE_TOOLS_VERSION", "latest")
     adb = str(sdk / "platform-tools/adb")
     abi = "arm64-v8a" if platform.machine() in ("arm64", "aarch64") else "x86_64"
     image = f"system-images;android-37.0;google_apis_ps16k;{abi}"
@@ -160,11 +161,12 @@ def emulator(profile: str):
     with tempfile.TemporaryDirectory(prefix="pact-avd-") as home:
         env = dict(os.environ, ANDROID_AVD_HOME=home)
         name = f"Pact{profile}"
-        subprocess.run([sdk / "cmdline-tools/latest/bin/avdmanager", "create", "avd",
+        subprocess.run([tools / "bin/avdmanager", "create", "avd",
                         "-n", name, "-k", image, "-d", PROFILES[profile][0]],
                        input="no\n", text=True, env=env, check=True, timeout=90)
         command = [sdk / "emulator/emulator", "-avd", name, "-port", str(port), "-no-window", "-no-audio",
-                   "-no-snapshot", "-no-boot-anim", "-gpu", "swiftshader_indirect", "-accel", "on"]
+                   "-partition-size", "4096", "-no-snapshot", "-no-boot-anim", "-gpu", "swiftshader_indirect",
+                   "-accel", "on"]
         with subprocess.Popen(command, env=env) as process:
             try:
                 deadline = time.monotonic() + 300
@@ -180,6 +182,7 @@ def emulator(profile: str):
                     raise TimeoutError(f"Boot timed out for {name}")
                 if device.command("emu", "avd", "name").splitlines()[0] != name:
                     raise RuntimeError("Unexpected emulator on the selected port")
+                print(device.shell("df", "-h", "/data"), flush=True)
                 yield device
             finally:
                 if process.poll() is None:

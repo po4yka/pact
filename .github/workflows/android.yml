@@ -137,11 +137,12 @@ jobs:
       - name: Install the Android 37 emulator image
         run: >-
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install
-          "emulator" "platform-tools" "system-images;android-37.0;google_apis_ps16k;x86_64"
+          "cmdline-tools;23.0" "emulator" "platform-tools" "system-images;android-37.0;google_apis_ps16k;x86_64"
 
       - name: Check the hinge, QR decoders and practice session
         env:
           PROFILE: ${{ matrix.profile }}
+          ANDROID_CMDLINE_TOOLS_VERSION: "23.0"
         run: python3 ../../tools/android_foldables.py "$PROFILE"
 
   android-test:
