@@ -141,6 +141,7 @@
     <string name="qr_enlarge">Perbesar jendela untuk melihat seluruh kode QR.</string>
     <string name="pairing_start_title">Pasangkan perangkat dengan kontak</string>
     <string name="pairing_start_text">Bertemulah langsung. Kedua ponsel menampilkan lima kode QR secara bergantian. Salah satu dari Anda menampilkan kode pertama dan yang lain memindainya. Jika Anda menghapus kunci layar, meskipun hanya sebentar, kontak dan kunci tersimpan akan hilang dan tidak dapat dipulihkan.</string>
+    <string name="pairing_start_video">Jangan memasangkan perangkat lewat panggilan video. Pact tidak dapat membedakan apakah kode ada di ponsel di dekat Anda atau di panggilan video.</string>
     <string name="pairing_show_title">Tampilkan kode ini</string>
     <string name="pairing_show_text">Biarkan ponsel yang satunya memindai kode ini dari layar Anda. Jangan kirim fotonya.</string>
     <string name="pairing_show_scan">Pindai kode yang lain</string>

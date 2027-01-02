@@ -134,6 +134,7 @@
     <string name="qr_enlarge">Phóng to cửa sổ để xem toàn bộ mã QR.</string>
     <string name="pairing_start_title">Ghép đôi với liên hệ</string>
     <string name="pairing_start_text">Gặp trực tiếp. Hai điện thoại lần lượt hiện năm mã QR. Một người hiện mã đầu tiên và người kia quét mã đó. Nếu bạn gỡ khóa màn hình, dù chỉ trong thời gian ngắn, các liên hệ và khóa đã lưu sẽ bị mất và không thể khôi phục.</string>
+    <string name="pairing_start_video">Không ghép đôi qua cuộc gọi video. Pact không thể phân biệt mã nằm trên điện thoại ở gần bạn hay trong cuộc gọi video.</string>
     <string name="pairing_show_title">Đưa mã này ra</string>
     <string name="pairing_show_text">Để điện thoại kia quét mã này từ màn hình của bạn. Đừng gửi ảnh chụp mã.</string>
     <string name="pairing_show_scan">Quét mã kia</string>

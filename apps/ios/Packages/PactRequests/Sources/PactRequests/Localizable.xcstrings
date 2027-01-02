@@ -1911,6 +1911,197 @@
         }
       }
     },
+    "Do not pair over a video call. Pact cannot tell if the code is on a phone near you or in a video call." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا تُجرِ الإقران عبر مكالمة فيديو. لا يستطيع Pact التمييز بين رمز على هاتف قريب منك ورمز في مكالمة فيديو."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepárujte přes videohovor. Pact nerozezná, zda je kód na telefonu vedle vás, nebo ve videohovoru."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par ikke via et videoopkald. Pact kan ikke afgøre, om koden er på en telefon i nærheden eller i et videoopkald."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppeln Sie nicht über einen Videoanruf. Pact kann nicht erkennen, ob der Code auf einem Telefon in Ihrer Nähe oder in einem Videoanruf zu sehen ist."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μην κάνετε σύζευξη μέσω βιντεοκλήσης. Το Pact δεν μπορεί να διακρίνει αν ο κωδικός είναι σε τηλέφωνο κοντά σας ή σε βιντεοκλήση."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do not pair over a video call. Pact cannot tell if the code is on a phone near you or in a video call."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hagan el emparejamiento por videollamada. Pact no puede distinguir si el código está en un teléfono cercano o en una videollamada."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Älkää muodostako paria videopuhelussa. Pact ei erota, onko koodi lähellä olevassa puhelimessa vai videopuhelussa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’appairez pas les téléphones par appel vidéo. Pact ne peut pas savoir si le code se trouve sur un téléphone près de vous ou dans un appel vidéo."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין לבצע צימוד בשיחת וידאו. ⁨Pact⁩ לא יכולה להבחין אם הקוד מוצג בטלפון שלידך או בשיחת וידאו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वीडियो कॉल पर पेयर न करें। Pact यह नहीं पहचान सकता कि कोड आपके पास के फ़ोन पर है या वीडियो कॉल में।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne végezzenek párosítást videóhíváson keresztül. A Pact nem tudja megállapítani, hogy a kód egy közeli telefonon vagy egy videóhívásban látható-e."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan memasangkan perangkat lewat panggilan video. Pact tidak dapat membedakan apakah kode ada di ponsel di dekat Anda atau di panggilan video."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non eseguite l’abbinamento in videochiamata. Pact non può distinguere se il codice è su un telefono vicino o in una videochiamata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオ通話でペアリングしないでください。Pactは、コードが近くの端末にあるのか、ビデオ通話の画面にあるのかを区別できません。"
+          }
+        },
+        "ka" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ნუ დააწყვილებთ ვიდეოზარით. Pact ვერ არჩევს, კოდი თქვენ გვერდით მყოფ ტელეფონზეა თუ ვიდეოზარში."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "영상 통화로 페어링하지 마세요. Pact는 코드가 가까이 있는 휴대전화에 있는지 영상 통화 화면에 있는지 구분할 수 없어요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan buat gandingan melalui panggilan video. Pact tidak dapat membezakan sama ada kod berada pada telefon berdekatan atau dalam panggilan video."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke parkoble via en videosamtale. Pact kan ikke skille mellom en kode på en telefon i nærheten og en kode i en videosamtale."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppel niet via een videogesprek. Pact kan niet zien of de code op een telefoon bij jou in de buurt staat of in een videogesprek."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie parujcie telefonów przez rozmowę wideo. Pact nie rozpozna, czy kod jest na telefonie obok, czy w rozmowie wideo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não façam o emparelhamento por chamada de vídeo. O Pact não consegue distinguir se o código está em um celular próximo ou em uma chamada de vídeo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu faceți asocierea printr-un apel video. Pact nu poate distinge dacă codul este pe un telefon din apropiere sau într-un apel video."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не выполняйте сопряжение по видеозвонку. Pact не может отличить код на телефоне рядом с вами от кода в видеозвонке."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parkoppla inte via ett videosamtal. Pact kan inte avgöra om koden finns på en telefon i närheten eller i ett videosamtal."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อย่าจับคู่ผ่านวิดีโอคอล Pact ไม่สามารถแยกได้ว่ารหัสอยู่บนโทรศัพท์ใกล้คุณหรืออยู่ในวิดีโอคอล"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görüntülü arama üzerinden eşleştirme yapmayın. Pact, kodun yakınınızdaki bir telefonda mı yoksa görüntülü aramada mı olduğunu ayırt edemez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не створюйте пару через відеодзвінок. Pact не може відрізнити код на телефоні поруч із вами від коду у відеодзвінку."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không ghép đôi qua cuộc gọi video. Pact không thể phân biệt mã nằm trên điện thoại ở gần bạn hay trong cuộc gọi video."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请勿通过视频通话配对。Pact 无法分辨代码是在你身边的手机上，还是在视频通话中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請勿透過視訊通話配對。Pact 無法分辨代碼是在你身邊的手機上，還是在視訊通話中。"
+          }
+        }
+      }
+    },
     "Draft" : {
       "extractionState" : "manual",
       "localizations" : {

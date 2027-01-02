@@ -134,6 +134,7 @@
     <string name="qr_enlarge">请放大窗口以显示完整的二维码。</string>
     <string name="pairing_start_title">与联系人配对</string>
     <string name="pairing_start_text">当面会面。两部手机会依次显示五个二维码。一人显示第一个代码，另一人扫描它。如果你移除屏幕锁定，即使只是很短时间，已保存的联系人和密钥也会丢失且无法恢复。</string>
+    <string name="pairing_start_video">请勿通过视频通话配对。Pact 无法分辨代码是在你身边的手机上，还是在视频通话中。</string>
     <string name="pairing_show_title">出示此代码</string>
     <string name="pairing_show_text">让另一部手机直接扫描你屏幕上的此代码。不要发送它的照片。</string>
     <string name="pairing_show_scan">扫描另一个代码</string>

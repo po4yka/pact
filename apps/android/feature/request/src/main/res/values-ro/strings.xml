@@ -143,6 +143,7 @@
     <string name="qr_enlarge">Mărește fereastra pentru a vedea tot codul QR.</string>
     <string name="pairing_start_title">Fă o asociere cu un contact</string>
     <string name="pairing_start_text">Întâlniți-vă în persoană. Telefoanele arată pe rând cinci coduri QR. Unul dintre voi arată primul cod, iar celălalt îl scanează. Dacă elimini blocarea ecranului, chiar și pentru scurt timp, contactele și cheile salvate se pierd și nu pot fi recuperate.</string>
+    <string name="pairing_start_video">Nu faceți asocierea printr-un apel video. Pact nu poate distinge dacă codul este pe un telefon din apropiere sau într-un apel video.</string>
     <string name="pairing_show_title">Arată acest cod</string>
     <string name="pairing_show_text">Lasă celălalt telefon să scaneze acest cod de pe ecranul tău. Nu trimite o fotografie a lui.</string>
     <string name="pairing_show_scan">Scanează celălalt cod</string>

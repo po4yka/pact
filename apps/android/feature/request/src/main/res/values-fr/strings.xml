@@ -143,6 +143,7 @@
     <string name="qr_enlarge">Agrandissez la fenêtre pour voir le code QR en entier.</string>
     <string name="pairing_start_title">Appairer un contact</string>
     <string name="pairing_start_text">Rencontrez-vous en personne. Les téléphones affichent cinq codes QR à tour de rôle. L’un de vous affiche le premier code et l’autre le scanne. Si vous supprimez le verrouillage de l’écran, même pour un court instant, vos contacts enregistrés et vos clés sont perdus et ne peuvent pas être récupérés.</string>
+    <string name="pairing_start_video">N’appairez pas les téléphones par appel vidéo. Pact ne peut pas savoir si le code se trouve sur un téléphone près de vous ou dans un appel vidéo.</string>
     <string name="pairing_show_title">Affichez ce code</string>
     <string name="pairing_show_text">Laissez l’autre téléphone scanner ce code sur votre écran. N’en envoyez pas de photo.</string>
     <string name="pairing_show_scan">Scanner l’autre code</string>

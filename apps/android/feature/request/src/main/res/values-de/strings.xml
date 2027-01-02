@@ -142,6 +142,7 @@
     <string name="qr_enlarge">Vergrößere das Fenster, um den ganzen QR-Code zu sehen.</string>
     <string name="pairing_start_title">Mit Kontakt koppeln</string>
     <string name="pairing_start_text">Treffen Sie sich persönlich. Die Telefone zeigen abwechselnd fünf QR-Codes. Eine Person zeigt den ersten Code, die andere scannt ihn. Wenn Sie die Displaysperre entfernen, auch nur kurz, sind Ihre gespeicherten Kontakte und Schlüssel verloren und können nicht wiederhergestellt werden.</string>
+    <string name="pairing_start_video">Koppeln Sie nicht über einen Videoanruf. Pact kann nicht erkennen, ob der Code auf einem Telefon in Ihrer Nähe oder in einem Videoanruf zu sehen ist.</string>
     <string name="pairing_show_title">Diesen Code zeigen</string>
     <string name="pairing_show_text">Lassen Sie das andere Telefon diesen Code von Ihrem Bildschirm scannen. Senden Sie kein Foto davon.</string>
     <string name="pairing_show_scan">Anderen Code scannen</string>

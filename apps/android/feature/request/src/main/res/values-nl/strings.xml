@@ -142,6 +142,7 @@
     <string name="qr_enlarge">Vergroot het venster om de hele QR-code te zien.</string>
     <string name="pairing_start_title">Koppelen met een contact</string>
     <string name="pairing_start_text">Ontmoet elkaar persoonlijk. De telefoons tonen om de beurt vijf QR-codes. Een van jullie toont de eerste code en de ander scant die. Als je de schermvergrendeling verwijdert, ook al is het maar even, gaan je opgeslagen contacten en sleutels verloren en kunnen ze niet worden hersteld.</string>
+    <string name="pairing_start_video">Koppel niet via een videogesprek. Pact kan niet zien of de code op een telefoon bij jou in de buurt staat of in een videogesprek.</string>
     <string name="pairing_show_title">Toon deze code</string>
     <string name="pairing_show_text">Laat de andere telefoon deze code van je scherm scannen. Stuur er geen foto van.</string>
     <string name="pairing_show_scan">De andere code scannen</string>

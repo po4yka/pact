@@ -135,6 +135,7 @@
     <string name="qr_enlarge">पूरा क्यूआर कोड देखने के लिए विंडो बड़ी करें।</string>
     <string name="pairing_start_title">संपर्क के साथ पेयर करें</string>
     <string name="pairing_start_text">आमने-सामने मिलें। दोनों फ़ोन बारी-बारी से पाँच QR कोड दिखाते हैं। आप में से एक पहला कोड दिखाता है और दूसरा उसे स्कैन करता है। अगर आप स्क्रीन लॉक हटाते हैं, थोड़े समय के लिए भी, तो आपके सेव किए गए संपर्क और कुंजियाँ खो जाती हैं और वापस नहीं मिल सकतीं।</string>
+    <string name="pairing_start_video">वीडियो कॉल पर पेयर न करें। Pact यह नहीं पहचान सकता कि कोड आपके पास के फ़ोन पर है या वीडियो कॉल में।</string>
     <string name="pairing_show_title">यह कोड दिखाएँ</string>
     <string name="pairing_show_text">दूसरे फ़ोन को यह कोड इस फ़ोन की स्क्रीन से स्कैन करने दें। कोड की फ़ोटो न भेजें।</string>
     <string name="pairing_show_scan">दूसरा कोड स्कैन करें</string>

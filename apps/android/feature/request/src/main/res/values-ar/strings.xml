@@ -139,6 +139,7 @@
     <string name="qr_enlarge">كبّر النافذة لرؤية رمز QR بالكامل.</string>
     <string name="pairing_start_title">الإقران بجهة اتصال</string>
     <string name="pairing_start_text">يجب اللقاء حضوريًا. يعرض الهاتفان خمسة رموز QR بالتناوب. يعرض أحدكما الرمز الأول، ويمسحه الآخر. إذا أزلت قفل الشاشة، ولو لفترة قصيرة، فستُفقد جهات اتصالك ومفاتيحك المحفوظة ولا يمكن استردادها.</string>
+    <string name="pairing_start_video">لا تُجرِ الإقران عبر مكالمة فيديو. لا يستطيع Pact التمييز بين رمز على هاتف قريب منك ورمز في مكالمة فيديو.</string>
     <string name="pairing_show_title">إظهار هذا الرمز</string>
     <string name="pairing_show_text">يجب أن يمسح الهاتف الآخر هذا الرمز من شاشتك. لا يجوز إرسال صورة له.</string>
     <string name="pairing_show_scan">مسح الرمز الآخر</string>

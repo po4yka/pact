@@ -142,6 +142,7 @@
     <string name="qr_enlarge">Förstora fönstret för att se hela QR-koden.</string>
     <string name="pairing_start_title">Parkoppla med en kontakt</string>
     <string name="pairing_start_text">Träffas personligen. Telefonerna visar fem QR-koder i tur och ordning. En av er visar den första koden och den andra skannar den. Om du tar bort skärmlåset, även för en kort stund, går dina sparade kontakter och nycklar förlorade och kan inte återställas.</string>
+    <string name="pairing_start_video">Parkoppla inte via ett videosamtal. Pact kan inte avgöra om koden finns på en telefon i närheten eller i ett videosamtal.</string>
     <string name="pairing_show_title">Visa den här koden</string>
     <string name="pairing_show_text">Låt den andra telefonen skanna koden från din skärm. Skicka inget foto av den.</string>
     <string name="pairing_show_scan">Skanna den andra telefonens kod</string>

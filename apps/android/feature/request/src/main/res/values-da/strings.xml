@@ -142,6 +142,7 @@
     <string name="qr_enlarge">Gør vinduet større for at se hele QR-koden.</string>
     <string name="pairing_start_title">Par med en kontakt</string>
     <string name="pairing_start_text">Mød hinanden personligt. Telefonerne viser fem QR-koder på skift. Den ene af jer viser den første kode, og den anden scanner den. Fjerner du skærmlåsen, selv kortvarigt, går dine gemte kontakter og nøgler tabt og kan ikke gendannes.</string>
+    <string name="pairing_start_video">Par ikke via et videoopkald. Pact kan ikke afgøre, om koden er på en telefon i nærheden eller i et videoopkald.</string>
     <string name="pairing_show_title">Vis denne kode</string>
     <string name="pairing_show_text">Lad den anden telefon scanne koden fra din skærm. Send ikke et foto af den.</string>
     <string name="pairing_show_scan">Scan den anden kode</string>

@@ -135,6 +135,11 @@ struct PairingFlowView: View {
                     "Meet in person. Your phones show five QR codes in turn. One of you shows the first code, and the other one scans it. If you turn off the device passcode, even for a short time, your saved contacts and keys are lost and cannot be recovered."
                 )
             )
+            paragraph(
+                requestsText(
+                    "Do not pair over a video call. Pact cannot tell if the code is on a phone near you or in a video call."
+                )
+            )
         } actions: {
             PairingNoticeText(notice: model.notice)
             if !model.person.contacts.isEmpty {

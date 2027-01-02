@@ -142,6 +142,7 @@
     <string name="qr_enlarge">Gjør vinduet større for å se hele QR-koden.</string>
     <string name="pairing_start_title">Parkoble med en kontakt</string>
     <string name="pairing_start_text">Møt hverandre personlig. Telefonene viser fem QR-koder etter tur. En av dere viser den første koden, og den andre skanner den. Hvis du fjerner skjermlåsen, selv for en kort stund, går de lagrede kontaktene og nøklene dine tapt og kan ikke gjenopprettes.</string>
+    <string name="pairing_start_video">Ikke parkoble via en videosamtale. Pact kan ikke skille mellom en kode på en telefon i nærheten og en kode i en videosamtale.</string>
     <string name="pairing_show_title">Vis denne koden</string>
     <string name="pairing_show_text">La den andre telefonen skanne denne koden fra skjermen din. Ikke send et bilde av den.</string>
     <string name="pairing_show_scan">Skann den andre koden</string>

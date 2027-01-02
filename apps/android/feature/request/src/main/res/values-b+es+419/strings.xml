@@ -143,6 +143,7 @@
     <string name="qr_enlarge">Amplía la ventana para ver el código QR completo.</string>
     <string name="pairing_start_title">Emparejar con un contacto</string>
     <string name="pairing_start_text">Reúnanse en persona. Los teléfonos muestran por turnos cinco códigos QR. Uno de ustedes muestra el primer código y el otro lo escanea. Si quitas el bloqueo de pantalla, aunque sea por poco tiempo, los contactos guardados y las claves se pierden y no se pueden recuperar.</string>
+    <string name="pairing_start_video">No hagan el emparejamiento por videollamada. Pact no puede distinguir si el código está en un teléfono cercano o en una videollamada.</string>
     <string name="pairing_show_title">Muestra este código</string>
     <string name="pairing_show_text">Deja que el otro teléfono escanee este código desde tu pantalla. No envíes una foto de él.</string>
     <string name="pairing_show_scan">Escanear el otro código</string>
